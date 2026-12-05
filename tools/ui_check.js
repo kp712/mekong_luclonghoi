@@ -229,6 +229,18 @@ const CHECKS = [
     assert(JSON.stringify(fs[0]) === JSON.stringify(before), 'first field changed');
     assert(fs[1].name === 'Ruộng Trần Đề 2' && fs[1].site === 'tran_de', 'new field ' + JSON.stringify(fs[1].name));
   } },
+  { name: 'fresh', async run({ page, url }) {
+    // the Mekong map's salt key explains the pale "beyond the farthest 4‰ reach" colour, in both languages, without sideways scroll
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(url + '#vietnam'); await page.waitForSelector('.vn-fresh', { state: 'attached' });
+    const key = async () => (await page.locator('.vn-fresh').first().textContent()).trim();
+    const en = await page.locator('#lEn').count() ? (await page.locator('#lEn').click(), await page.waitForTimeout(300), await key()) : await key();
+    assert(/beyond the farthest 4‰ reach in KTTV bulletins \(\d+ km from the sea, \d{4}–\d{4}\)/.test(en), 'EN fresh key: ' + en);
+    await page.locator('#lVi').click(); await page.waitForTimeout(300);
+    const vi = await key();
+    assert(/xa hơn ranh mặn 4‰ xa nhất trong bản tin KTTV \(\d+ km tính từ cửa sông/.test(vi), 'VI fresh key: ' + vi);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
+  } },
   { name: 'layers', async run({ page, url }) {
     // 5 Jun 2026: inside the KTTV forecast period, the planting window, the SEAS5 run and the price month. 15 days after the forecast period the forecast must be gone.
     await page.clock.setFixedTime(new Date(2026, 5, 5, 9));
@@ -285,6 +297,12 @@ server.listen(0, async () => {
   for (const c of CHECKS.filter(c => !only.length || only.includes(c.name))) {
     const ctx = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' }), errs = [];
     await ctx.addInitScript(() => { try { localStorage.setItem('mre-onb1', '1'); localStorage.setItem('mre-onb2', '1'); } catch (e) {} });
+    // LEAFLET_JS=<path to leaflet.js> (npm pack leaflet, dist/leaflet-src.js): offline mode for a sandbox that cannot reach the CDN, tiles or Open-Meteo
+    if (process.env.LEAFLET_JS) {
+      await ctx.route('**/leaflet.min.js', r => r.fulfill({ path: process.env.LEAFLET_JS, contentType: 'text/javascript' }));
+      await ctx.route(/arcgisonline\.com|tile\./, r => r.fulfill({ status: 204 }));   // map tiles and the live forecast call are blocked there too
+      await ctx.route(/open-meteo/, r => r.fulfill({ json: {} }));
+    }
     const page = await ctx.newPage();
     page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
     try { await c.run({ page, url, errs }); if (errs.length) throw new Error('page errors: ' + errs.join(' | ')); console.log('ok ' + c.name); }

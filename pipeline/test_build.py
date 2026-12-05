@@ -1619,6 +1619,14 @@ def test_fresh_bound():
     assert not limits.is_fresh(11.9, 106.1, 250, m)  # a longer reach moves the bound inland
 
 
+def test_salt_fresh_in_build():
+    """build.salt_fresh exports 1.1 x the largest reach, the years of the bulletins that have limits and the 11 mouths; None without limits."""
+    g = limits.parse_limits(json.loads((build.HERE / "fixtures" / "kttv_limits_20240420.json").read_text(encoding="utf-8")))
+    f = build.salt_fresh(dict(salinity.DATA, bulletins={"2024-04-20": {"readings": {}, "limits": g}, "2026-05-31": {"readings": {}}}))
+    assert f["reach"] == 120 and f["km"] == 132.0 and f["years"] == "2024–2024" and len(f["mouths"]) == 11
+    assert build.salt_fresh(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}}})) is None
+    assert json.loads((build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8"))["salt_fresh"]["km"] > 100
+
 if __name__ == "__main__":
     import sys
     # Windows uses cp1252 when output is redirected; Vietnamese text would crash print().

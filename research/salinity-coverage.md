@@ -34,7 +34,18 @@ Question: what credible salinity data can colour all 6 provinces, in the order m
 | Đài KTTV TP. Cần Thơ bulletins (`hoinongdan.cantho.gov.vn/files/files/…`, `sonnmt.cantho.gov.vn/khi-tuong-thuy-van-va-bdkh`) | PC browser: both sites 200 | 2026 | Hoinongdan holds KTTV Cần Thơ tide and storm warnings. Sonnmt holds the monthly DWRM water-resource bulletin, 3-month climate and agro-met bulletins. **No salinity bulletin on either.** | not stated | Nothing for Sóc Trăng stations. The Cần Thơ XMAN bulletin is still not found. |
 | Rynan Mekong IoT, MRC API, SIWRP 2015 (Zenodo 4771261), Tổng cục Môi trường network | restricted, key needed or station names only on maps | 2015–2025 | various | restricted | Contact-by-letter sources, nothing to fetch. |
 
-**Province share added.** The 25 km share needs coordinates, which none of the new sources print. I did not compute it. The Nam Bộ maps and the Cà Mau notices would each need a station table with approximate positions first (as `kttv_stations.json` already does for the 28 KTTV stations).
+**Province share (5 Dec 2026, `python3 pipeline/coverage.py`; 0.02° cells inside each province).** Station = within 25 km of a KTTV station. Fresh = beyond 1.1 × the longest 4‰ reach printed in the stored bulletins (125 km, 2024–2026) from every river mouth, less the mouth's slack. The Nam Bộ maps and the Cà Mau notices carry no coordinates, so their share is still not computed (each needs an approximate station table first, as `kttv_stations.json` has for the KTTV stations).
+
+| Province | Station | Fresh | Gap |
+|---|---|---|---|
+| Tây Ninh | 35% | 18% | 46% |
+| Đồng Tháp | 31% | 0% | 69% |
+| An Giang | 30% | 0% | 70% |
+| Vĩnh Long | 76% | 0% | 24% |
+| Cần Thơ | 52% | 0% | 48% |
+| Cà Mau | 34% | 0% | 66% |
+
+The fresh bound helps only Tây Ninh (+18 points). Every other province keeps a gap of 24–70% that only more stations can fill.
 
 ## Layer 2: reported fresh limits
 

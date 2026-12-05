@@ -46,6 +46,7 @@ const VnMap = (() => {
     region: ["Region", "Vùng"],
     saltM: ["Salt", "Độ mặn"], saltH: ["Salt in the water (‰), at river stations", "Độ mặn của nước (‰), tại các trạm trên sông"],
     fresh: ["fresh", "ngọt"], shrimp: ["shrimp water", "nước nuôi tôm"],
+    saltFresh: ["Pale: beyond the farthest 4‰ reach in KTTV bulletins ({r} km from the sea, {y}). Under 4‰ there; colour only, not a reading.", "Màu nhạt: xa hơn ranh mặn 4‰ xa nhất trong bản tin KTTV ({r} km tính từ cửa sông, {y}). Dưới 4‰; chỉ là màu, không phải số đo."],
     saltNote: ["Colour blends between stations and is an estimate. Only areas within 25 km of a station are coloured; blank = no estimate. From station reports, not satellite.", "Màu hòa giữa các trạm và là ước tính. Chỉ vùng cách trạm đo trong 25 km mới có màu; để trống = chưa có ước tính. Từ báo cáo trạm đo, không phải vệ tinh."],
     saltNino: ["El Niño year. The 5 Sóc Trăng areas show a typical year.", "Năm El Niño. 5 khu vực Sóc Trăng hiển thị năm thường."],
     lvlSalt: { low: ["Low salt", "Mặn thấp"], medium: ["Medium salt", "Mặn vừa"], high: ["High salt", "Mặn cao"] },
@@ -142,7 +143,7 @@ const VnMap = (() => {
     const sx = small.getContext("2d"), img = sx.createImageData(gw, gh);
     for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
       const rgb = colour(unmerc(yN - (j + 0.5) / gh * (yN - yS)), B.w + (i + 0.5) / gw * (B.e - B.w)), k = (j * gw + i) * 4;
-      img.data[k] = rgb[0]; img.data[k + 1] = rgb[1]; img.data[k + 2] = rgb[2]; img.data[k + 3] = alpha;
+      img.data[k] = rgb[0]; img.data[k + 1] = rgb[1]; img.data[k + 2] = rgb[2]; img.data[k + 3] = rgb.length > 3 ? rgb[3] : alpha;  // a colour may carry its own alpha: 0 leaves the cell clear
     }
     sx.putImageData(img, 0, 0);
     const big = document.createElement("canvas"); big.width = W; big.height = H;
@@ -176,6 +177,19 @@ const VnMap = (() => {
     const rings = Object.values(G.province).flatMap((rs) => rs.map(ringPts));
     const url = pts.length ? clipImage(MAIN, rings, 110, 150, (lat, lon) => ramp(stops, (idw(pts, lat, lon) - lo) / span), 700, circles) : "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
     if (gradLayer) gradLayer.setUrl(url); else gradLayer = L.imageOverlay(url, [[MAIN.s, MAIN.w], [MAIN.n, MAIN.e]], { pane: "vn-grad", interactive: false }).addTo(map);
+    paintFresh(mode === "salt" && D.salt_fresh ? pts : null, rings);
+  }
+  /* the fresh bound (pipeline/limits.py is_fresh): cells outside every station circle and beyond km of every mouth, less its slack,
+     in one pale colour over the gap. The same rule as the pipeline's; colour only, never a place's salt level. */
+  const FRESH_RGB = [196, 208, 218, 170];
+  let freshLayer = null;
+  function paintFresh(stationPts, rings) {
+    const F = D.salt_fresh, near = (la, lo, p, km) => Math.hypot((la - p[0]) * 111.32, (lo - p[1]) * 111.32 * Math.cos(la * Math.PI / 180)) <= km;
+    const clear = [0, 0, 0, 0];
+    const url = stationPts ? clipImage(MAIN, rings, 110, 150, (lat, lon) =>
+      stationPts.some((s) => near(lat, lon, [s.lat, s.lon], D.salt_km)) || F.mouths.some(([la, lo, sl]) => near(lat, lon, [la, lo], F.km + sl)) ? clear : FRESH_RGB, 700) : null;
+    if (!url) { if (freshLayer) freshLayer.setOpacity(0); return; }
+    if (freshLayer) { freshLayer.setUrl(url); freshLayer.setOpacity(1); } else freshLayer = L.imageOverlay(url, [[MAIN.s, MAIN.w], [MAIN.n, MAIN.e]], { pane: "vn-grad", interactive: false }).addTo(map);
   }
   /* the month slider's salt line in the country view: the points on screen, not the 5 Sóc Trăng areas (null zoomed in) */
   function saltCount(m) {
@@ -206,7 +220,7 @@ const VnMap = (() => {
 <b class="vn-key-h">${esc(t(mode === "salt" ? "saltH" : mode === "rain" ? "rainH" : "balH"))}</b>
 <i class="vn-ramp" style="background:linear-gradient(90deg,${grad})"></i>
 <div class="vn-ends"><span>${esc(ends[0])}</span><span>${esc(ends[1])}</span></div>
-<p class="vn-note">${esc(t(mode === "salt" ? "saltNote" : "rainNote"))}</p>${mode === "salt" && yr === "elnino" ? `<p class="vn-note">${esc(t("saltNino"))}</p>` : ""}`;
+<p class="vn-note">${esc(t(mode === "salt" ? "saltNote" : "rainNote"))}</p>${mode === "salt" && D && D.salt_fresh ? `<p class="vn-note vn-fresh"><i class="vn-ramp" style="background:rgba(${FRESH_RGB.slice(0, 3)},.9);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltFresh"), { r: D.salt_fresh.reach, y: D.salt_fresh.years }))}</p>` : ""}${mode === "salt" && yr === "elnino" ? `<p class="vn-note">${esc(t("saltNino"))}</p>` : ""}`;
   }
   function findHTML() {
     return `<div class="vn-find"><label class="vn-find-l" for="vnFind">${esc(t("find"))}</label>

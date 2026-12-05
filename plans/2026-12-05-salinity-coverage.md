@@ -66,7 +66,7 @@
 - [ ] **Step 1: Write the failing tests:** `test_salt_fresh_in_build` (with the 120 km fixture bulletin: `km == 132`, 15 mouths, `src` has both languages; with `bulletins` lacking `limits`: `salt_fresh is None`), and a `ui_check` check `fresh`: the key shows the text `saltFresh` in EN and VI, no page error, no sideways scroll.
 - [ ] **Step 2: Run both**, confirm failure. **Step 3: Implement** `build.py` export; in `paint()` of `vn.js` add the fresh pass after the station pass (`clipImage` colour callback returns the hatch colour when the cell is outside every circle and beyond the bound). Strings: EN "Beyond the farthest 4‰ reach reported in KTTV bulletins (2024–2026): under 4‰, not a reading", VI equivalent. Note in the key that this layer is colour only.
 - [ ] **Step 4: Run** `python3 pipeline/build.py`, the Python tests and `node tools/ui_check.js layers fresh`; take a shot with `node tools/shot.js` and check Tây Ninh north.
-- [ ] **Step 5: Re-run `coverage.shares` with `fresh_km` and write the gain in the PR description** (a rough check before the 1.1 margin gave about +36 points for Tây Ninh and 0–1 elsewhere; An Giang, Đồng Tháp, Cần Thơ and Cà Mau keep gaps of 37–66% that only stations can fill). Commit, open the PR, merge.
+- [ ] **Step 5: Re-run `coverage.shares` with `fresh_km` and write the gain in the PR description** (measured result with the 1.1 margin and mouth slack: +18 points for Tây Ninh, 0 elsewhere (a rough check without them gave +36); written to provinces.json, not sites.json; An Giang, Đồng Tháp, Cần Thơ and Cà Mau keep gaps of 37–66% that only stations can fill). Commit, open the PR, merge.
 
 ---
 
