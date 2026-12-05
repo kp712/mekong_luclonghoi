@@ -72,6 +72,12 @@ def forecast_at(point, db=DATA):
     return {"station": name, "km": round(km, 1), "ppt": fc["stations"][name]}
 
 
+def max_reach(db=DATA):
+    """The longest 4‰ reach (km from a river mouth) printed in any stored KTTV bulletin, or None if none carries one."""
+    his = [x["hi"] for b in db["bulletins"].values() for x in b.get("limits", [])]
+    return max(his) if his else None
+
+
 def stations(db=DATA):
     return kttv_stations(db)
 

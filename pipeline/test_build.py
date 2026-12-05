@@ -10,6 +10,7 @@ from datetime import date, timedelta
 
 import appeears
 import build
+import coverage
 import fetch_chirps
 import fetch_gpm
 import fetch_hlsvi
@@ -17,6 +18,7 @@ import fetch_enso
 import fetch_era5
 import fetch_salinity_vietnam
 import hls
+import limits
 import salinity
 import ndvi
 import ndvi_from_appeears
@@ -1572,6 +1574,58 @@ def test_bare_kind():
             assert set(s["ndvi"]["bare_kind"]) <= {str(m) for m in s["ndvi"]["bare_months"]}, s["id"]  # JSON keys are month numbers as strings
             assert set(s["ndvi"]["bare_kind"].values()) <= {"dry", "flooded"}
 
+
+def test_limits_parse():
+    """The six 4‰ reach lines of the 31 May 2026 bulletin (the forecast block, after "Bảng 2"); a bulletin without the block gives none."""
+    pages = json.loads((build.HERE / "fixtures" / "kttv_forecast_20260531.json").read_text(encoding="utf-8"))
+    assert limits.parse_limits(pages) == []  # that fixture holds only the forecast block, not the one for the 10 days just past
+    got = [(x["rivers"], x["lo"], x["hi"]) for x in limits.parse_limits(pages, forecast=True)]
+    assert got == [(["Vàm Cỏ Đông", "Vàm Cỏ Tây"], 30, 40), (["Cửa Tiểu", "Cửa Đại"], 15, 20), (["Cổ Chiên"], 12, 17),
+                   (["Hàm Luông"], 22, 25), (["Hậu"], 20, 27), (["Cái Lớn"], 25, 30)], got
+    assert limits.parse_limits([{"text": "no block", "tables": []}]) == [] == limits.parse_limits([{"text": "no block"}], forecast=True)
+    # the 20 Apr 2024 bulletin (El Niño year; block text read from its PDF): the Vàm Cỏ line reached 90-120 km
+    p24 = json.loads((build.HERE / "fixtures" / "kttv_limits_20240420.json").read_text(encoding="utf-8"))
+    g24 = limits.parse_limits(p24)
+    assert len(g24) == 6 and (g24[0]["rivers"], g24[0]["lo"], g24[0]["hi"]) == (["Vàm Cỏ Đông", "Vàm Cỏ Tây"], 90, 120)
+    assert salinity.max_reach(dict(salinity.DATA, bulletins={"2024-04-20": {"readings": {}, "limits": g24}})) == 120
+
+
+def test_max_reach():
+    """salinity.max_reach is the largest hi of any stored bulletin's limits; None when no bulletin has them."""
+    pages = json.loads((build.HERE / "fixtures" / "kttv_forecast_20260531.json").read_text(encoding="utf-8"))
+    assert salinity.max_reach(dict(salinity.DATA, bulletins={})) is None
+    assert salinity.max_reach(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}}})) is None
+    assert salinity.max_reach(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}, "limits": limits.parse_limits(pages, forecast=True)}})) == 40
+
+
+def test_coverage_today():
+    """Station shares equal the handoff's numbers (30-76% per province); the fresh bound only moves cells out of the gap."""
+    base = coverage.shares()
+    want = {"tay_ninh": .35, "dong_thap": .31, "an_giang": .30, "vinh_long": .76, "can_tho": .52, "ca_mau": .34}
+    for pid, w in want.items():
+        assert abs(base[pid]["station"] - w) <= .03, (pid, base[pid])
+        assert abs(sum(base[pid].values()) - 1) < 1e-9 and base[pid]["fresh"] == 0 == base[pid]["estimate"]
+    fresh = coverage.shares(reach=125)
+    assert fresh["tay_ninh"]["fresh"] > .1 and all(fresh[p]["station"] == base[p]["station"] for p in want)
+    assert abs(sum(fresh["tay_ninh"].values()) - 1) < 1e-9
+
+
+def test_fresh_bound():
+    """A point is fresh only beyond 1.1 x the reach from every mouth (less its slack); no reach or a point near the sea is not."""
+    m = limits.mouths(salinity.DATA["stations"])
+    assert len(m) == 11 and all(s > 0 for _, _, s in m)
+    assert limits.is_fresh(11.9, 106.1, 125, m)  # far north of Tây Ninh
+    assert not limits.is_fresh(10.37, 105.43, 125, m)  # Long Xuyên: salt can reach it by the Gulf side canals
+    assert not limits.is_fresh(11.9, 106.1, 250, m)  # a longer reach moves the bound inland
+
+
+def test_salt_fresh_in_build():
+    """build.salt_fresh exports 1.1 x the largest reach, the years of the bulletins that have limits and the 11 mouths; None without limits."""
+    g = limits.parse_limits(json.loads((build.HERE / "fixtures" / "kttv_limits_20240420.json").read_text(encoding="utf-8")))
+    f = build.salt_fresh(dict(salinity.DATA, bulletins={"2024-04-20": {"readings": {}, "limits": g}, "2026-05-31": {"readings": {}}}))
+    assert f["reach"] == 120 and f["km"] == 132.0 and f["years"] == "2024–2024" and len(f["mouths"]) == 11
+    assert build.salt_fresh(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}}})) is None
+    assert json.loads((build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8"))["salt_fresh"]["km"] > 100
 
 if __name__ == "__main__":
     import sys

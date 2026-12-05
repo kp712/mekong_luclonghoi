@@ -11,6 +11,7 @@ from collections import defaultdict
 from datetime import date
 
 import hls
+import limits
 import ndvi
 from make_outlines import SRC as OUTLINE_SRC
 import salinity
@@ -943,6 +944,18 @@ def place(f, pr, rotations, chirps, imerg):
                 elnino={"climate": clim_e, "salinity": sal_e, "cards": cards_e, "summary": place_summary(clim_e, use, sal_e, scored, elnino=True)})
 
 
+def salt_fresh(db=None):
+    """The fresh bound for the Vietnam map (docs/app/vn.js): beyond km of every mouth less its slack, a point is past the longest
+    4‰ reach KTTV printed (limits.is_fresh), so it is coloured 'under 4‰, not a reading'. None while no bulletin carries a reach."""
+    db = db or salinity.DATA
+    reach = salinity.max_reach(db)
+    if reach is None:
+        return None
+    ds = sorted(d for d, b in db["bulletins"].items() if b.get("limits"))
+    return {"km": round(limits.FRESH_MARGIN * reach, 1), "reach": reach, "years": f"{ds[0][:4]}–{ds[-1][:4]}",
+            "mouths": [[round(la, 4), round(lo, 4), sl] for la, lo, sl in limits.mouths(salinity.DATA["stations"])]}
+
+
 def write_dated(path, data):
     """Write data under today's "generated" date, but keep the old date when nothing else changed (no date-only diffs)."""
     data = json.loads(json.dumps({"generated": date.today().isoformat(), **data}))
@@ -1085,7 +1098,7 @@ def build():
                  crops=s["ndvi"]["crops_per_year"] if s["ndvi"] else None) for s in sites]
     write_dated(PROV_OUT, {"regions": REGIONS, **head,
                            "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "provinces": provinces,
-                           "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM})
+                           "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_fresh": salt_fresh()})
     print("wrote", PROV_OUT, len(provinces), "provinces,", len(places), "province points")
 
 

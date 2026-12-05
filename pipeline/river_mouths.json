@@ -1,0 +1,72 @@
+{
+ "_readme": "Where salt enters the delta from the sea, for the fresh bound (pipeline/limits.py). A river's km-from-mouth is measured from the outlet; a point's straight-line distance to the outlet can only be shorter than its distance along the river. A mouth is either a point (lat, lon) or a KTTV station (position from data/raw/kttv_stations.json, approximate) that lies slack_km from the outlet.",
+ "mouths": [
+  {
+   "name": "Soài Rạp (Vàm Cỏ)",
+   "lat": 10.33,
+   "lon": 106.78,
+   "slack_km": 10,
+   "basis": "hand-kept, approximate: the Soài Rạp outlet between Gò Công Đông and Cần Giờ"
+  },
+  {
+   "name": "Cửa Tiểu",
+   "station": "Vàm Kênh",
+   "slack_km": 2,
+   "basis": "KTTV bulletin: Vàm Kênh is 2 km from the river mouth"
+  },
+  {
+   "name": "Cửa Đại",
+   "station": "Bình Đại",
+   "slack_km": 8,
+   "basis": "KTTV bulletin: Bình Đại is 8 km from the river mouth"
+  },
+  {
+   "name": "Hàm Luông",
+   "station": "An Thuận",
+   "slack_km": 6,
+   "basis": "KTTV bulletin: An Thuận is 6 km from the river mouth"
+  },
+  {
+   "name": "Cổ Chiên",
+   "station": "Bến Trại",
+   "slack_km": 10,
+   "basis": "KTTV bulletin: Bến Trại is 10 km from the river mouth"
+  },
+  {
+   "name": "Định An (Hậu)",
+   "station": "Trà Kha",
+   "slack_km": 7,
+   "basis": "KTTV bulletin: Trà Kha is 7 km from the river mouth"
+  },
+  {
+   "name": "Trần Đề",
+   "station": "Trần Đề",
+   "slack_km": 10,
+   "basis": "KTTV bulletin: Trần Đề is 10 km from the river mouth"
+  },
+  {
+   "name": "Gành Hào",
+   "station": "Gành Hào",
+   "slack_km": 2,
+   "basis": "KTTV bulletin: Gành Hào is 2 km from the river mouth"
+  },
+  {
+   "name": "Sông Đốc",
+   "station": "Sông Đốc",
+   "slack_km": 2,
+   "basis": "KTTV bulletin: Sông Đốc is 1.5 km from the river mouth"
+  },
+  {
+   "name": "Cái Bé (Gulf of Thailand)",
+   "station": "An Ninh",
+   "slack_km": 8,
+   "basis": "KTTV bulletin: An Ninh is 8 km from the river mouth"
+  },
+  {
+   "name": "Rạch Giá",
+   "station": "Rạch Giá",
+   "slack_km": 7,
+   "basis": "KTTV bulletin: Rạch Giá is on the coast, about 7 km from the mouth of the Kiên"
+  }
+ ]
+}
