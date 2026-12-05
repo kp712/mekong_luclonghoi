@@ -17,6 +17,7 @@ import fetch_enso
 import fetch_era5
 import fetch_salinity_vietnam
 import hls
+import limits
 import salinity
 import ndvi
 import ndvi_from_appeears
@@ -1571,6 +1572,29 @@ def test_bare_kind():
         if s["ndvi"]:
             assert set(s["ndvi"]["bare_kind"]) <= {str(m) for m in s["ndvi"]["bare_months"]}, s["id"]  # JSON keys are month numbers as strings
             assert set(s["ndvi"]["bare_kind"].values()) <= {"dry", "flooded"}
+
+
+def test_limits_parse():
+    """The six 4‰ reach lines of the 31 May 2026 bulletin (the forecast block, after "Bảng 2"); a bulletin without the block gives none."""
+    pages = json.loads((build.HERE / "fixtures" / "kttv_forecast_20260531.json").read_text(encoding="utf-8"))
+    assert limits.parse_limits(pages) == []  # that fixture holds only the forecast block, not the one for the 10 days just past
+    got = [(x["rivers"], x["lo"], x["hi"]) for x in limits.parse_limits(pages, forecast=True)]
+    assert got == [(["Vàm Cỏ Đông", "Vàm Cỏ Tây"], 30, 40), (["Cửa Tiểu", "Cửa Đại"], 15, 20), (["Cổ Chiên"], 12, 17),
+                   (["Hàm Luông"], 22, 25), (["Hậu"], 20, 27), (["Cái Lớn"], 25, 30)], got
+    assert limits.parse_limits([{"text": "no block", "tables": []}]) == [] == limits.parse_limits([{"text": "no block"}], forecast=True)
+    # the 20 Apr 2024 bulletin (El Niño year; block text read from its PDF): the Vàm Cỏ line reached 90-120 km
+    p24 = json.loads((build.HERE / "fixtures" / "kttv_limits_20240420.json").read_text(encoding="utf-8"))
+    g24 = limits.parse_limits(p24)
+    assert len(g24) == 6 and (g24[0]["rivers"], g24[0]["lo"], g24[0]["hi"]) == (["Vàm Cỏ Đông", "Vàm Cỏ Tây"], 90, 120)
+    assert salinity.max_reach(dict(salinity.DATA, bulletins={"2024-04-20": {"readings": {}, "limits": g24}})) == 120
+
+
+def test_max_reach():
+    """salinity.max_reach is the largest hi of any stored bulletin's limits; None when no bulletin has them."""
+    pages = json.loads((build.HERE / "fixtures" / "kttv_forecast_20260531.json").read_text(encoding="utf-8"))
+    assert salinity.max_reach(dict(salinity.DATA, bulletins={})) is None
+    assert salinity.max_reach(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}}})) is None
+    assert salinity.max_reach(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}, "limits": limits.parse_limits(pages, forecast=True)}})) == 40
 
 
 if __name__ == "__main__":

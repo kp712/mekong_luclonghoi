@@ -71,7 +71,53 @@
     "Rạch Giá": 0.5,
     "Gò Quao": 7.8,
     "An Ninh": 10.0
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 75,
+     "hi": 90
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 50,
+     "hi": 62
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 60,
+     "hi": 70
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 45,
+     "hi": 52
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 45,
+     "hi": 55
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 40,
+     "hi": 45
+    }
+   ]
   },
   "2024-03-31": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2024/3/31/dbqg_xman_20240331_1500.pdf",
@@ -104,7 +150,53 @@
     "Rạch Giá": 0.7,
     "Gò Quao": 12.7,
     "An Ninh": 10.1
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 75,
+     "hi": 80
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 50,
+     "hi": 55
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 60,
+     "hi": 63
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 45,
+     "hi": 50
+    }
+   ]
   },
   "2024-04-10": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2024/4/10/dbqg_xman_20240410_1500.pdf",
@@ -137,7 +229,53 @@
     "Rạch Giá": 1.0,
     "Gò Quao": 11.4,
     "An Ninh": 17.0
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 90,
+     "hi": 105
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 50,
+     "hi": 60
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 55,
+     "hi": 60
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 45,
+     "hi": 55
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 45,
+     "hi": 50
+    }
+   ]
   },
   "2024-04-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2024/4/20/dbqg_xman_20240420_1500.pdf",
@@ -170,7 +308,53 @@
     "Rạch Giá": 1.6,
     "Gò Quao": 13.6,
     "An Ninh": 19.8
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 90,
+     "hi": 120
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 45,
+     "hi": 52
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 55,
+     "hi": 60
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 40,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 45,
+     "hi": 55
+    }
+   ]
   },
   "2024-04-30": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2024/4/30/dbqg_xman_20240430_1500.pdf",
@@ -203,7 +387,53 @@
     "Rạch Giá": 5.8,
     "Gò Quao": 11.0,
     "An Ninh": 12.5
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 90,
+     "hi": 120
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 40,
+     "hi": 52
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 50,
+     "hi": 55
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 35,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 40,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 45,
+     "hi": 50
+    }
+   ]
   },
   "2024-05-10": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2024/5/10/dbqg_xman_20240510_1500.pdf",
@@ -236,7 +466,53 @@
     "Rạch Giá": 0.9,
     "Gò Quao": 13.3,
     "An Ninh": 9.7
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 90,
+     "hi": 125
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 40,
+     "hi": 44
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 50,
+     "hi": 52
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 35,
+     "hi": 41
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 41
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 45,
+     "hi": 50
+    }
+   ]
   },
   "2024-05-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2024/5/20/dbqg_xman_20240520_1500.pdf",
@@ -269,7 +545,53 @@
     "Rạch Giá": 0.6,
     "Gò Quao": 10.0,
     "An Ninh": 8.8
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 90,
+     "hi": 122
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 40,
+     "hi": 44
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 48,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 40,
+     "hi": 45
+    }
+   ]
   },
   "2025-01-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/1/20/dbqg_xman_20250120_1500.pdf",
@@ -301,7 +623,53 @@
     "Sông Đốc": 30.7,
     "Gò Quao": 1.4,
     "An Ninh": 10.1
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 40,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 30,
+     "hi": 37
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 30,
+     "hi": 36
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 20,
+     "hi": 25
+    }
+   ]
   },
   "2025-01-31": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/1/31/dbqg_xman_20250131_1500.pdf",
@@ -333,7 +701,53 @@
     "Sông Đốc": 29.7,
     "Gò Quao": 5.3,
     "An Ninh": 15.3
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 45,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 40,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 45,
+     "hi": 55
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 45,
+     "hi": 55
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 40
+    }
+   ]
   },
   "2025-02-10": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/2/10/dbqg_xman_20250210_1500.pdf",
@@ -364,7 +778,53 @@
     "Sông Đốc": 31.6,
     "Gò Quao": 4.9,
     "An Ninh": 13.5
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 40,
+     "hi": 48
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 40,
+     "hi": 46
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 35,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 40,
+     "hi": 47
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 37
+    }
+   ]
   },
   "2025-02-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan1/2025/2/20/dbqg_xman_20250220_1500.pdf",
@@ -396,7 +856,53 @@
     "Sông Đốc": 30.5,
     "Gò Quao": 3.8,
     "An Ninh": 10.7
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 40,
+     "hi": 52
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 35,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 40,
+     "hi": 48
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 35,
+     "hi": 38
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 38
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 35
+    }
+   ]
   },
   "2025-02-28": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/2/28/dbqg_xman_20250228_1500.pdf",
@@ -428,7 +934,53 @@
     "Sông Đốc": 30.9,
     "Gò Quao": 2.5,
     "An Ninh": 4.2
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 40,
+     "hi": 55
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 55,
+     "hi": 60
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 45,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 45,
+     "hi": 52
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 25,
+     "hi": 32
+    }
+   ]
   },
   "2025-03-10": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/3/10/dbqg_xman_20250310_1500.pdf",
@@ -460,7 +1012,53 @@
     "Sông Đốc": 33.5,
     "Gò Quao": 1.4,
     "An Ninh": 4.6
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 40,
+     "hi": 54
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 55,
+     "hi": 60
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 45,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 45,
+     "hi": 52
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 25,
+     "hi": 30
+    }
+   ]
   },
   "2025-03-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/3/20/dbqg_xman_20250320_1500.pdf",
@@ -492,7 +1090,53 @@
     "Sông Đốc": 33.1,
     "Gò Quao": 1.8,
     "An Ninh": 4.4
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 40,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 55,
+     "hi": 60
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 40,
+     "hi": 48
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 25,
+     "hi": 30
+    }
+   ]
   },
   "2025-03-31": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/3/31/dbqg_xman_20250331_1500.pdf",
@@ -524,7 +1168,53 @@
     "Sông Đốc": 34.4,
     "Gò Quao": 7.1,
     "An Ninh": 16.5
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 45,
+     "hi": 60
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 40,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 55,
+     "hi": 62
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 50,
+     "hi": 55
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 35,
+     "hi": 40
+    }
+   ]
   },
   "2025-04-10": {
    "url": "https://kttv.gov.vn/upload/thuyvan1/2025/4/10/dbqg_xman_20250410_1500.pdf",
@@ -556,7 +1246,53 @@
     "Sông Đốc": 33.5,
     "Gò Quao": 4.6,
     "An Ninh": 16.2
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 45,
+     "hi": 63
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 50,
+     "hi": 57
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 40,
+     "hi": 46
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 36
+    }
+   ]
   },
   "2025-04-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/4/20/dbqg_xman_20250420_1500.pdf",
@@ -588,7 +1324,53 @@
     "Sông Đốc": 34.1,
     "Gò Quao": 6.0,
     "An Ninh": 8.3
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 50,
+     "hi": 60
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 40,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 35,
+     "hi": 38
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 35,
+     "hi": 40
+    }
+   ]
   },
   "2025-04-30": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/4/30/dbqg_xman_20250430_1500.pdf",
@@ -620,7 +1402,53 @@
     "Sông Đốc": 34.3,
     "Gò Quao": 2.4,
     "An Ninh": 4.6
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 30,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 35,
+     "hi": 37
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 25,
+     "hi": 30
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 25,
+     "hi": 30
+    }
+   ]
   },
   "2025-05-10": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/5/10/dbqg_xman_20250510_1500.pdf",
@@ -652,7 +1480,53 @@
     "Sông Đốc": 34.3,
     "Gò Quao": 3.6,
     "An Ninh": 5.8
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 35,
+     "hi": 45
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 25,
+     "hi": 30
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 30,
+     "hi": 37
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 25,
+     "hi": 30
+    }
+   ]
   },
   "2025-05-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/5/20/dbqg_xman_20250520_1500.pdf",
@@ -684,7 +1558,53 @@
     "Sông Đốc": 34.1,
     "Gò Quao": 4.8,
     "An Ninh": 4.4
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 30,
+     "hi": 37
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 25,
+     "hi": 32
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 25,
+     "hi": 37
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 36
+    }
+   ]
   },
   "2025-05-31": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2025/5/31/dbqg_xman_20250531_1500.pdf",
@@ -715,7 +1635,53 @@
     "Sông Đốc": 33.0,
     "Gò Quao": 4.6,
     "An Ninh": 3.4
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu"
+     ],
+     "lo": 10,
+     "hi": 16
+    },
+    {
+     "rivers": [
+      "Cửa Đại",
+      "Cổ Chiên"
+     ],
+     "lo": 20,
+     "hi": 30
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 22,
+     "hi": 27
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 18,
+     "hi": 22
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 36
+    }
+   ]
   },
   "2026-03-10": {
    "url": "https://kttv.gov.vn/upload/thuyvan1/2026/3/10/dbqg_xman_20260310_1500.pdf",
@@ -747,7 +1713,53 @@
     "Sông Đốc": 27.5,
     "Gò Quao": 0.3,
     "An Ninh": 1.4
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 40,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 25,
+     "hi": 30
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 35,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 35
+    }
+   ]
   },
   "2026-03-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2026/3/20/dbqg_xman_20260320_1500.pdf",
@@ -779,7 +1791,53 @@
     "Sông Đốc": 29.8,
     "Gò Quao": 0.9,
     "An Ninh": 4.6
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 50,
+     "hi": 57
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 45,
+     "hi": 52
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 40,
+     "hi": 44
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 35
+    }
+   ]
   },
   "2026-03-31": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2026/3/31/dbqg_xman_20260331_1500.pdf",
@@ -811,7 +1869,53 @@
     "Sông Đốc": 29.6,
     "Gò Quao": 1.0,
     "An Ninh": 4.6
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 50,
+     "hi": 57
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 35,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 20,
+     "hi": 25
+    }
+   ]
   },
   "2026-04-10": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2026/4/10/dbqg_xman_20260410_1500.pdf",
@@ -843,7 +1947,53 @@
     "Sông Đốc": 29.1,
     "Gò Quao": 2.9,
     "An Ninh": 9.2
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 40,
+     "hi": 50
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 20,
+     "hi": 25
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 25,
+     "hi": 32
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 20,
+     "hi": 25
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 25,
+     "hi": 32
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 20,
+     "hi": 28
+    }
+   ]
   },
   "2026-04-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan1/2026/4/20/dbqg_xman_20260420_1500.pdf",
@@ -875,7 +2025,53 @@
     "Sông Đốc": 29.8,
     "Gò Quao": 13.6,
     "An Ninh": 17.7
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 50,
+     "hi": 60
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 30,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 30,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 30,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 30,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 40
+    }
+   ]
   },
   "2026-04-30": {
    "url": "https://kttv.gov.vn/upload/thuyvan1/2026/4/30/dbqg_xman_20260430_1500.pdf",
@@ -907,7 +2103,53 @@
     "Sông Đốc": 31.3,
     "Gò Quao": 14.7,
     "An Ninh": 11.2
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 50,
+     "hi": 57
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 30,
+     "hi": 38
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 30,
+     "hi": 38
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 27,
+     "hi": 34
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 42
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 40
+    }
+   ]
   },
   "2026-05-10": {
    "url": "https://kttv.gov.vn/upload/thuyvan1/2026/5/10/dbqg_xman_20260510_1500.pdf",
@@ -939,7 +2181,53 @@
     "Sông Đốc": 31.8,
     "Gò Quao": 15.5,
     "An Ninh": 6.9
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 60,
+     "hi": 75
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 25,
+     "hi": 32
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 27,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 35
+    }
+   ]
   },
   "2026-05-20": {
    "url": "https://kttv.gov.vn/upload/thuyvan2/2026/5/20/dbqg_xman_20260520_1500.pdf",
@@ -971,7 +2259,53 @@
     "Sông Đốc": 31.6,
     "Gò Quao": 8.6,
     "An Ninh": 13.6
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 70,
+     "hi": 75
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 25,
+     "hi": 32
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 30,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 27,
+     "hi": 35
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 35,
+     "hi": 40
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 35
+    }
+   ]
   },
   "2026-05-31": {
    "url": "https://kttv.gov.vn/upload/thuyvan1/2026/5/31/dbqg_xman_20260531_1500.pdf",
@@ -1003,7 +2337,53 @@
     "Sông Đốc": 29.2,
     "Gò Quao": 1.4,
     "An Ninh": 0.8
-   }
+   },
+   "limits": [
+    {
+     "rivers": [
+      "Vàm Cỏ Đông",
+      "Vàm Cỏ Tây"
+     ],
+     "lo": 40,
+     "hi": 55
+    },
+    {
+     "rivers": [
+      "Cửa Tiểu",
+      "Cửa Đại"
+     ],
+     "lo": 20,
+     "hi": 25
+    },
+    {
+     "rivers": [
+      "Cổ Chiên"
+     ],
+     "lo": 15,
+     "hi": 20
+    },
+    {
+     "rivers": [
+      "Hàm Luông"
+     ],
+     "lo": 22,
+     "hi": 27
+    },
+    {
+     "rivers": [
+      "Hậu"
+     ],
+     "lo": 20,
+     "hi": 30
+    },
+    {
+     "rivers": [
+      "Cái Lớn"
+     ],
+     "lo": 30,
+     "hi": 35
+    }
+   ]
   }
  }
 }

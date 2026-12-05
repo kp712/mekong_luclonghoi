@@ -18,6 +18,7 @@ import urllib.error
 import urllib.request
 from collections import defaultdict
 
+import limits
 import pdfplumber
 
 
@@ -199,6 +200,11 @@ def extract_forecast(pdf_bytes, known=()):
         return parse_forecast([{"text": p.extract_text(), "tables": p.extract_tables()} for p in pdf.pages], known)
 
 
+def extract_limits(pdf_bytes):
+    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+        return limits.parse_limits([{"text": p.extract_text()} for p in pdf.pages])
+
+
 def lost_dates(old_bulletins, new_bulletins):
     """Bulletin dates on file that a new run would drop (the file must never shrink)."""
     return sorted(set(old_bulletins) - set(new_bulletins))
@@ -228,6 +234,7 @@ def main():
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             pdf_bytes = urlopen_retry(req, 45).read()
             table = extract_measured_table(pdf_bytes)
+            lim = extract_limits(pdf_bytes)
             if dt == max(pdfs):
                 forecast = dict(extract_forecast(pdf_bytes, table), url=url)
         except Exception as e:
@@ -242,7 +249,7 @@ def main():
             print(f"  ERROR {dt}: no measured-table rows", flush=True)
             failed.append(dt)
             continue
-        bulletins[dt] = {"url": url, "readings": {k: v for k, (_, v) in table.items()}}
+        bulletins[dt] = {"url": url, "readings": {k: v for k, (_, v) in table.items()}, "limits": lim}
         for k, (river, _) in table.items():
             rivers.setdefault(k, river)
         print(f"  extracted {len(table)} stations", flush=True)
