@@ -1,0 +1,111 @@
+# Salinity coverage of the whole map (research, 2026-12-05)
+
+Question: what credible salinity data can colour all 6 provinces, in the order measured stations → reported 1‰/4‰ limits → a model for colour only, and how should monthly means sit next to maxima? Units: g/l and PSU are treated as ‰. Raw worker notes with URLs and short quotes: `data/salinity-coverage-south.md`, `-north.md`, `-models.md`, `-means.md`. Where a worker note disagrees with this one, this one wins (it was checked on Ken's PC).
+
+## Verdict in six lines
+1. **Almost no new open station series exists.** The one dense, official, measured network I found is Đài KTTV Nam Bộ's own max-salinity maps, but they are JPG pictures (31 Mar 2020 – 31 May 2024) and need hand transcription.
+2. **Layer 2 is already in our bulletins.** Every KTTV 10-day bulletin prints "Chiều sâu ranh mặn 4‰" per river as a km range. We download these PDFs but throw the text away.
+3. **Salt is not a rice issue in the upper delta.** Tây Ninh north, An Giang (Tứ giác Long Xuyên, Vàm Nao) and upper Đồng Tháp can be coloured "fresh, beyond the reported reach" with sources, no model.
+4. **No model is good enough to recommend as a physical layer.** The only open whole-delta grid (Eslami et al.) is a future-scenario run. The safest model layer is along-channel interpolation of our own KTTV maxima, stopped at sluice gates.
+5. **Means vs maxima:** no published mean/max ratio exists. Keep maxima as the safety trigger; add measured means only where a daily or 2-hourly record exists (GFZ Sơn Đốc, 1996–2016). Do not apply a fixed ratio.
+6. **Biggest data gap stays the same:** Bạc Liêu, Hậu Giang and Cà Mau interior have no open series. Cà Mau's shrimp-water notices (2026, spot samples, 23 sites) are the only new measured values there.
+
+## How access was tested
+- **Cloud sandbox** (`curl`): the egress proxy returns 403 for kttv.gov.vn, nchmf.gov.vn, vawr.org.vn, dwrm.mae.gov.vn, zenodo.org, datapub.gfz.de, cantho.gov.vn, baclieu, camau, app.angiang.gov.vn, kttv-nb.org.vn. WebFetch can read stored copies of some of them (the research workers used it; those results are "per WebFetch", not a live test).
+- **Ken's PC, built-in browser** (Claude desktop app, Windows; same-origin `fetch` from the page): **reachable:** angiang.gov.vn, app.angiang.gov.vn (a guessed file gave 404), cantho.gov.vn, hoinongdan.cantho.gov.vn, sonnmt.cantho.gov.vn, nchmf.gov.vn, kttv-nb.org.vn, zenodo.org. **Refused or failed to load:** soctrang.gov.vn, kttv.angiang.gov.vn. Cross-origin `fetch` is blocked by CORS, so each site needs its own page open.
+- Claude in Chrome is also connected (one Windows browser); I did not need it.
+- PDFs do not render in the built-in pane. I read them by fetching the bytes in the page and decoding them with a small in-page script (`DecompressionStream` plus the PDF's ToUnicode maps). Digits and Latin text come out clean; some Vietnamese letters show as "?".
+
+## Layer 1: measured stations
+
+| Source | Access test | Years | Form | Licence | What it adds |
+|---|---|---|---|---|---|
+| **Đài KTTV Nam Bộ "Hạn – Mặn" archive**, `kttv-nb.org.vn/index.php/thong-tin-kttv/han-man` | PC browser: 200. 163 posts, 31 Mar 2020 – 31 May 2024. Newest post is May 2024. Contents are JPG images (`/images/_Han-Man/<yyyy>/<mm>/<dd>/…jpg`) | 2020–2024 dry seasons | Weekly and monthly **maps of max salinity at measuring points**, a number printed at each point. Screenshot of 20–25 Mar 2024: about 87 points in the legend, about 32 with no data (read from a screenshot, not counted point by point). Feb 2024 monthly map covers the whole of Nam Bộ: Sóc Trăng, Cà Mau, Bạc Liêu, Vĩnh Châu, Kiên Giang, Vàm Cỏ, Tiền, Hậu | not stated, official agency | The densest official station set found. Includes places the national bulletin lacks (Cầu Nổi, Gò Công area, Bạc Liêu, Cà Mau interior, Mỹ Thanh). Needs hand transcription of images (about 6 monthly maps per season). Coordinates absent. |
+| KTTV national 10-day bulletin `dbqg_xman_<date>_1500.pdf` (kttv.gov.vn) | Already used (27–28 stations). Workers confirmed 2024-04-20, 2025-03-10, 2026-04-20 issues | 2024-03 → 2026-05 in our file (30 issues) | Smax per station per 10 days | not stated | Nothing new for stations. Missing from it: Cầu Nổi, Gò Công, Cái Bè, Tân Phú Đông, Mỹ Tho, Bạc Liêu, Hậu Giang, upper Đồng Tháp, north Tây Ninh. |
+| Đài KTTV Nam Bộ regional bulletin `NABO_XMAN_<date>_1530.pdf` | PC browser: 200, 242 KB (10 May 2024 issue) | 2024 | Smax, 7 stations only (Tuyên Nhơn, Bến Trại, Vàm Kênh, Trà Kha, Đại Ngãi, Sông Đốc, Rạch Giá) | not stated | No new stations. Also prints 4‰ line distances. Path holds an article id, so dates cannot be guessed. |
+| **Cà Mau brackish-shrimp water notices** (Chi cục Thủy sản Cà Mau, "Kết quả quan trắc chất lượng nước… đợt N năm 2026") | WebFetch only. PDFs on `storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/…` (blocked from sandbox `curl`). No stable index found | 2026 (rounds 4, 8, 9, 11, 12 opened; rounds 1–3, 10 not found) | One integer ‰ per site per round, 23 sites, every 1–3 weeks, **spot samples, max or mean not stated** | not stated, official notice | Former Bạc Liêu (Sông Bạc Liêu, Cái Cùng, Chùa Phật, Gò Cát, Hộ Phòng, 9000, Trường Sơn) and Cà Mau east and south channels (Gành Hào mouth, Đầm Dơi, Cái Đôi, Thị Tường, Độ Cường, Tân Hưng). No coordinates. Only 2026 online. |
+| Mendeley `fm996rrfyz` (Trà Vinh, Cầu Quan) and GFZ `10.5880/GFZ.4.4.2024.004` (Sơn Đốc) | Already in the app (`salinity_open_series.json`) | 1991/1996–2016 | Annual max; GFZ is 2-hourly dry-season readings | CC BY 4.0 | Nothing new (already used). GFZ 2-hourly data is the means source below. |
+| Nhân Dân, 15 Feb 2026 (Tiền Giang irrigation company readings) | WebFetch | Feb 2026 | Single readings: Hòa Định 4.1, Xuân Hòa 2.54, Tân Mỹ Chánh 1.2, Bảo Định 0.68, Trung An 0.45 g/l | news, flagged backup only | Gò Công/Tiền Giang canals, one date. |
+| Phong et al. 2023 (LJMU, CC BY 4.0) | WebFetch | 2016, 2020, 2022 | Season peaks at **Cầu Nổi** (lower Vàm Cỏ): 20.3, 21.6, 14.3 g/l; data on request | CC BY 4.0 (paper), data on request | A lower-Vàm Cỏ station the bulletin does not have. Three peaks only. |
+| Bến Lức district article (nsti.vista.gov.vn) | WebFetch | 2020–2022 | Cầu Bến Lức peak 15.7 (Apr 2020), 6.9 (2021), 2.85 (2022) | licence not stated | Cross-check for KTTV Bến Lức only. |
+| Viện Kỹ thuật Biển Quản Lộ–Phụng Hiệp bulletins (`marinemekong.com/forecast-bulletins/<n>/download`) | WebFetch | 2026 | 13 stations QL1–QL13, **forecast ranges only** in the 2 issues opened; sampling about every 14 days 2015–2022 per a 2023 paper, series not published | not stated | Inland Sóc Trăng/Cà Mau/Cần Thơ canals. Request-by-letter source. |
+| An Giang `AGIA_MAN_<date>_1100.pdf` weekly salinity bulletin | Workers saw the 2025 pattern `app.angiang.gov.vn/sites/default/files/angiang/2025-05/AGIA_MAN_20250424_1100_0.pdf` in search. **PC browser: that URL and the 2025-06 variant gave 404** (names are irregular) | 2022, 2025 seen | 4–8 inland stations on the old Kiên Giang side, all 0.1–0.3‰. Salt only on the Cái Sắn canal toward Rạch Giá (1‰ line at Cầu Rạch Sỏi) | not stated | Confirms fresh interior. Kiên Giang still has no station with a season record. |
+| An Giang `agiatvhn<date>1130.pdf` daily bulletin | PC browser: 200, 583 KB, 5 pages (26 Feb 2026) | 2026 | **Hydrology only** (water levels, tides, rain). Salinity appears as one sentence: "Độ mặn 4‰ xâm nhập sâu vào nội đồng" | not stated | **Nothing.** Settles the earlier open question: it holds no station salinity. |
+| Đài KTTV TP. Cần Thơ bulletins (`hoinongdan.cantho.gov.vn/files/files/…`, `sonnmt.cantho.gov.vn/khi-tuong-thuy-van-va-bdkh`) | PC browser: both sites 200 | 2026 | Hoinongdan holds KTTV Cần Thơ tide and storm warnings. Sonnmt holds the monthly DWRM water-resource bulletin, 3-month climate and agro-met bulletins. **No salinity bulletin on either.** | not stated | Nothing for Sóc Trăng stations. The Cần Thơ XMAN bulletin is still not found. |
+| Rynan Mekong IoT, MRC API, SIWRP 2015 (Zenodo 4771261), Tổng cục Môi trường network | restricted, key needed or station names only on maps | 2015–2025 | various | restricted | Contact-by-letter sources, nothing to fetch. |
+
+**Province share added.** The 25 km share needs coordinates, which none of the new sources print. I did not compute it. The Nam Bộ maps and the Cà Mau notices would each need a station table with approximate positions first (as `kttv_stations.json` already does for the 28 KTTV stations).
+
+## Layer 2: reported fresh limits
+
+- **Where it already is.** Every KTTV national 10-day bulletin ends with "Chiều sâu ranh mặn 4‰ tại các cửa sông chính", one km range per river. 31 May 2026 issue: Vàm Cỏ Đông/Tây 30–40 km, Cửa Tiểu/Cửa Đại 15–20, Cổ Chiên 12–17, Hàm Luông 22–25, Hậu 20–27, Cái Lớn 25–30 (verbatim in `pipeline/fixtures/kttv_forecast_20260531.json`). The current fetcher keeps the station tables and forecast but not this text. History in our file: 30 issues from 2024-03-20. The Nam Bộ regional bulletin prints the same lines (10 May 2024: Tiền 45–50 km, Hậu 40–45 km).
+- **1‰ lines** appear only occasionally (SIWRR weekly, March 2022: Tiền 52–54 km; SIWRR bulletins are forecast-heavy, irregular filenames, 2022–Feb 2024 seen, no licence stated).
+- **DWRM monthly report** (dwrm.mae.gov.vn, mirrored monthly on sonnmt.cantho.gov.vn): per river 4‰ reach by month plus a map image. 2026 reports: 15–17 Jan 36–40 km at the Mekong mouths; February and March peaks (see `research_notes/…/salinity.md`).
+- **Upper delta is fresh by distance.** Reported 4‰ reaches: 40–60 km in a normal dry season, about 93 km in 2016 and about 110 km in 2019–20 (worker note, `-models.md`; check before printing). Châu Đốc and Tân Châu are far beyond that. Tây Ninh north: in 2024, the El Niño year, Xuân Khánh read 4.5 and Tuyên Nhơn 3.9 g/l; in 2026 they read 0.2 and 0.1.
+- **Rule 2 can colour the interior with no model:** "Beyond the reported 1‰/4‰ reach in every year on record". Needs: one source per river for the longest reach on record, and a river-distance measure from the mouth for each polygon.
+- **Limits.** Ranges are transcribed from text, per river, per 10 days. Vàm Cỏ Đông and Tây are one line; Cửa Tiểu and Cửa Đại are one. No 4‰ line is printed for Gành Hào, Mỹ Thanh or the Cà Mau rivers.
+
+## Layer 3: model candidates
+
+| Candidate | Cover, years, licence | Fit against our stations | Verdict |
+|---|---|---|---|
+| **Eslami et al. 2021**, Zenodo 4772967 | Whole delta, 2 km grid (UTM 48N), PSU. **CC BY 4.0, open** (checked in the Zenodo API on the PC). Files `SWI_Projections_P50/P90/P100.npy` (22.8 MB each) + `scenarios_list.xlsx` (11.8 KB). P100 is the dry-season maximum. **Future-scenario Delft3D-FM runs** (subsidence, bed erosion, sea level), not a hindcast. Python 2.7 pickles. | Sister paper (ESurf 9, 953) validated on 2016 at Đại Ngãi and Cầu Quan (both our stations), "reasonably well", no RMSE/R² found. | Best physical option, but **unconfirmed whether any run is present-day**. Open `scenarios_list.xlsx` first. Load pickles only in a throwaway sandbox. 2 km cells cannot resolve canals or sluices. |
+| **Along-channel interpolation** of our KTTV station maxima, anchored by the reported 4‰ distances, stopped at sluice gates | Our own data, no licence risk | Testable: leave one station out, compare. Needs a river-centreline graph and one gradient per river estimated from our own station pairs | **Recommended.** Not a physical model, so label it "estimate from nearby stations" on the map. Cannot reach inland canals. |
+| DWRM 4 g/l map / KTTV bulletin Hình 3–4 maps | PDF images only, licence not stated | none stated | Constraint, not a grid. |
+| SIWRR/SIWRP MIKE 11 / VRSAP maps | Figures in papers and bulletins | one Cà Mau paper reports R² 0.958 Mỹ Thanh, 0.868 Gành Hào, 0.632 Sông Đốc, 0.940 Xẻo Rô; no RMSE | Not data. |
+| MRC / DHI MIKE+ platform (CTCN project) | planned Jan 2026 – Jan 2027, public access not stated | n/a | Watch. |
+| Copernicus GLORYS12V1, SMAP/SMOS, Sentinel-2/Landsat salinity retrieval | ocean at 8 km; satellite SSS coarse; Sentinel-2 Pearl River R² 0.92 on one date but weak at 0–5 PSU, no Mekong product | no overlap with our stations | **Reject.** |
+| Soil products (Zenodo 15653696, Hassani, FAO GLOSIS) | soil, already rejected | see `soil-salinity-maps.md` | **Reject.** ESSD 13, 3297 is groundwater TDS, not river water. |
+
+No Deltares, IHE, Wageningen or CTU open delta-salinity grid was found. No source gives a km-per-‰ gradient; measure it from our own station pairs. Do not interpolate across sluice gates (Cần Chong: 13.5 g/l outside, 2.5 behind the gate, 12.7 km apart). Trà Kha and Hưng Mỹ are called unreliable (canal-mouth or bank sites) in the worker notes.
+
+## Means vs maxima
+
+- **No published mean/max ratio** for the Mekong Delta. Two "mean vs max" tables found (Khanh 2025 Table 4, Nguyễn Văn Hồng 2023 Table 4) are means of yearly maxima, not mean salinity. Nguyen et al. 2014 (Ambio, Table 1) gives average/max about 0.75 (0.60–0.86, 17 pairs) for 3–4 day windows in 2005 only. A whole-season hourly record at Trần Đề gives about 0.28. A fixed multiplier would be wrong.
+- **Official bulletins publish maxima only** (KTTV 10-day Smax, VAWR weekly max). Circular 39/2016 says means exist in station records; they are not public.
+- **Crop science uses exposure over time:** FAO 29 rice threshold 3.0 dS/m ECe (2.0 dS/m irrigation water); Grattan et al. 2002: 1.9 dS/m on a seasonal time-weighted average; sensitive windows are seedling and about 20 days from 3-leaf to panicle initiation. Vietnamese extension advice is an instantaneous low-tide test (pump below 1–2‰). The 4‰ cut-off is an agency convention.
+
+| Rule | Needs | Verdict |
+|---|---|---|
+| **A.** Keep max as the safety trigger. Relabel the season average as "typical highest reading", never "average salinity". | nothing new | **Do now.** |
+| **B.** Measured monthly mean, max and days above 1, 2, 4‰ from the GFZ Sơn Đốc 2-hourly record (CC BY, 1996–2016, runs of days, gaps) | `fetch_salinity_open.py` already downloads it but keeps only yearly maxima; datapub.gfz.de is blocked in the cloud, so run it where reachable (GitHub Actions or Ken's PC) | **Do as a pilot.** One station, ends 2016, so mean-vs-max only for Hàm Luông. |
+| **C.** Apply a 0.75 (or any) ratio as an estimate | nothing | **Reject.** Modelled number that reads like a reading; breaks the house rule. |
+| **D.** Days above threshold from hourly KTTV series | data request to KTTV or the Cần Thơ station | Outreach; not scoped. |
+
+Wording fix for `SOURCES.md` (line 179 per the worker, not checked by me): the Sóc Trăng table's "mean" is the mean of yearly maxima.
+
+## Province verdict
+
+| Province | Today (25 km) | What can fill the rest |
+|---|---|---|
+| Tây Ninh | 35% | Fresh beyond the Vàm Cỏ reach: Layer 2 (Xuân Khánh 0.2‰ in 2026, 4.5 in 2024). Lower former Long An is the real exposure (Cầu Nổi, Bến Lức). |
+| Đồng Tháp | 31% | Former Tiền Giang: Gò Công/Cái Bè have no station; Nam Bộ maps + press readings. Upper Đồng Tháp is fresh by distance. |
+| An Giang | 30% | Upper delta fresh by distance. Kiên Giang side: Cái Sắn canal 1‰ line only; Rạch Giá/Gò Quao/An Ninh stay as is (no estimate for Rạch Giá). |
+| Vĩnh Long | 76% | Already good. Vĩnh Long XMAN bulletins would add about 20 stations but only 4 issues are online. |
+| Cần Thơ | 52% | Former Sóc Trăng interior: no open series. Nam Bộ maps (Mỹ Thanh, Thạnh Phú) and Quản Lộ–Phụng Hiệp are the leads. |
+| Cà Mau | 34% | Former Bạc Liêu and Cà Mau interior: shrimp-water notices (2026 only) and Nam Bộ maps. |
+
+## Blocked or unfound URLs
+
+| URL | Expected to hold | State |
+|---|---|---|
+| `soctrang.gov.vn`, `sotnmt/sonnmt.soctrang.gov.vn` | monthly KTTV bulletins, Dù Tho/Thạnh Thới Thuận readings (Mar 2020 etc.) | refused in the PC browser too; 502 from the cloud |
+| `kttv.angiang.gov.vn/thuy-van` | An Giang KTTV bulletins, possibly the AGIA_MAN index | refused in the PC browser |
+| `app.angiang.gov.vn/sites/default/files/angiang/2025-0x/AGIA_MAN_<date>_1100[_0].pdf` | An Giang weekly salinity | host reachable, guessed names 404; the real names need the news page that links them |
+| `storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/…` + index page (`sonnmt.camau.gov.vn` "Tin vắn", `khuyennongcamau.vn`) | Cà Mau shrimp-water rounds, 23 sites | files blocked from the cloud; no stable index found, rounds 1–3 and 10 and anything after 12 missing |
+| Đài KTTV TP. Cần Thơ XMAN bulletin (Sóc Trăng stations, with last-year column) | weekly Smax at Trần Đề, Đại Ngãi, Long Phú, Khánh Hòa, Dù Tho | not found on cantho.gov.vn, hoinongdan, sonnmt; ask the station |
+| `thanhduc.vinhlong.gov.vn/Portals/1216/VILO_XMAN_<date>_1700.pdf` | Vĩnh Long weekly, about 20 stations | 4 issues found, no index; January–March 2026 issues unfound |
+| `kttv-nb.org.vn/attachments/article/<id>/NABO_XMAN_<date>_1530.pdf` | regional 10-day bulletin | reachable, article id unguessable; only the 10 May 2024 issue seen |
+| `marinemekong.com/forecast-bulletins/<n>/download` | Quản Lộ–Phụng Hiệp 13 stations | forecast only in the two issues opened |
+| `vawr.org.vn/Upload/DUBAO-CANHBAO/…` | SIWRR weekly bulletins, 8 stations, forecasts | irregular filenames; 2022–Feb 2024 seen |
+| `dwrm.mae.gov.vn/noidung/Lists/ListTinTuc/Attachments/<id>/…` | monthly 4‰ reach and maps | readable via WebFetch; blocked from `curl`; month-by-month ids |
+| `datapub.gfz.de/download/10.5880.GFZ.4.4.2024.004-QWn/` | GFZ Sơn Đốc CSV | blocked from the cloud; the means pilot needs a reachable runner |
+| `web.archive.org`, `bentre.gov.vn`, `travinh.gov.vn`, `baclieu.gov.vn` | old portals | unreachable from the cloud, not retried on the PC |
+| Zenodo 4772967 `.npy` files and `scenarios_list.xlsx` | Eslami grid and scenario list | readable on the PC, not downloaded; `curl` from the cloud is blocked |
+
+## What I did not do
+- No file was downloaded from the cloud sandbox and no new data entered `data/raw/`.
+- The Eslami `.npy` files and scenario list were not opened; the scenario years are unknown.
+- The KTTV Nam Bộ images were seen at screenshot size (two maps), not transcribed; point counts are estimates.
+- No province share was computed for new sources (no coordinates).
+- Worker findings marked "per WebFetch" come from stored copies of pages, not live checks.
