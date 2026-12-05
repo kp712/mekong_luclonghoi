@@ -10,6 +10,7 @@ from datetime import date, timedelta
 
 import appeears
 import build
+import coverage
 import fetch_chirps
 import fetch_gpm
 import fetch_hlsvi
@@ -1595,6 +1596,27 @@ def test_max_reach():
     assert salinity.max_reach(dict(salinity.DATA, bulletins={})) is None
     assert salinity.max_reach(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}}})) is None
     assert salinity.max_reach(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}, "limits": limits.parse_limits(pages, forecast=True)}})) == 40
+
+
+def test_coverage_today():
+    """Station shares equal the handoff's numbers (30-76% per province); the fresh bound only moves cells out of the gap."""
+    base = coverage.shares()
+    want = {"tay_ninh": .35, "dong_thap": .31, "an_giang": .30, "vinh_long": .76, "can_tho": .52, "ca_mau": .34}
+    for pid, w in want.items():
+        assert abs(base[pid]["station"] - w) <= .03, (pid, base[pid])
+        assert abs(sum(base[pid].values()) - 1) < 1e-9 and base[pid]["fresh"] == 0 == base[pid]["estimate"]
+    fresh = coverage.shares(reach=125)
+    assert fresh["tay_ninh"]["fresh"] > .1 and all(fresh[p]["station"] == base[p]["station"] for p in want)
+    assert abs(sum(fresh["tay_ninh"].values()) - 1) < 1e-9
+
+
+def test_fresh_bound():
+    """A point is fresh only beyond 1.1 x the reach from every mouth (less its slack); no reach or a point near the sea is not."""
+    m = limits.mouths(salinity.DATA["stations"])
+    assert len(m) == 11 and all(s > 0 for _, _, s in m)
+    assert limits.is_fresh(11.9, 106.1, 125, m)  # far north of Tây Ninh
+    assert not limits.is_fresh(10.37, 105.43, 125, m)  # Long Xuyên: salt can reach it by the Gulf side canals
+    assert not limits.is_fresh(11.9, 106.1, 250, m)  # a longer reach moves the bound inland
 
 
 if __name__ == "__main__":
