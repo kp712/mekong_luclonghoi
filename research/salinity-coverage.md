@@ -49,13 +49,15 @@ Question: what credible salinity data can colour all 6 provinces, in the order m
 
 | Candidate | Cover, years, licence | Fit against our stations | Verdict |
 |---|---|---|---|
-| **Eslami et al. 2021**, Zenodo 4772967 | Whole delta, 2 km grid (UTM 48N), PSU. **CC BY 4.0, open** (checked in the Zenodo API on the PC). Files `SWI_Projections_P50/P90/P100.npy` (22.8 MB each) + `scenarios_list.xlsx` (11.8 KB). P100 is the dry-season maximum. **Future-scenario Delft3D-FM runs** (subsidence, bed erosion, sea level), not a hindcast. Python 2.7 pickles. | Sister paper (ESurf 9, 953) validated on 2016 at Đại Ngãi and Cầu Quan (both our stations), "reasonably well", no RMSE/R² found. | Best physical option, but **unconfirmed whether any run is present-day**. Open `scenarios_list.xlsx` first. Load pickles only in a throwaway sandbox. 2 km cells cannot resolve canals or sluices. |
+| **Eslami et al. 2021**, Zenodo 4772967 | Whole delta, 2 km grid (UTM 48N), PSU. **CC BY 4.0, open** (checked in the Zenodo API on the PC). Files `SWI_Projections_P50/P90/P100.npy` (22.8 MB each) + `scenarios_list.xlsx` (11.8 KB). P100 is the dry-season maximum. **Future-scenario Delft3D-FM runs** (subsidence, bed erosion, sea level), not a hindcast. Python 2.7 pickles. | Sister paper (ESurf 9, 953) validated on 2016 at Đại Ngãi and Cầu Quan (both our stations), "reasonably well", no RMSE/R² found. | Best physical option, but **future scenarios only (2030–2050), no present-day run** (checked). Not usable for today's colour. Load pickles only in a throwaway sandbox. 2 km cells cannot resolve canals or sluices. |
 | **Along-channel interpolation** of our KTTV station maxima, anchored by the reported 4‰ distances, stopped at sluice gates | Our own data, no licence risk | Testable: leave one station out, compare. Needs a river-centreline graph and one gradient per river estimated from our own station pairs | **Recommended.** Not a physical model, so label it "estimate from nearby stations" on the map. Cannot reach inland canals. |
 | DWRM 4 g/l map / KTTV bulletin Hình 3–4 maps | PDF images only, licence not stated | none stated | Constraint, not a grid. |
 | SIWRR/SIWRP MIKE 11 / VRSAP maps | Figures in papers and bulletins | one Cà Mau paper reports R² 0.958 Mỹ Thanh, 0.868 Gành Hào, 0.632 Sông Đốc, 0.940 Xẻo Rô; no RMSE | Not data. |
 | MRC / DHI MIKE+ platform (CTCN project) | planned Jan 2026 – Jan 2027, public access not stated | n/a | Watch. |
 | Copernicus GLORYS12V1, SMAP/SMOS, Sentinel-2/Landsat salinity retrieval | ocean at 8 km; satellite SSS coarse; Sentinel-2 Pearl River R² 0.92 on one date but weak at 0–5 PSU, no Mekong product | no overlap with our stations | **Reject.** |
 | Soil products (Zenodo 15653696, Hassani, FAO GLOSIS) | soil, already rejected | see `soil-salinity-maps.md` | **Reject.** ESSD 13, 3297 is groundwater TDS, not river water. |
+
+**Eslami check, done 2026-12-05 (Ken chose "check the grid first").** `scenarios_list.xlsx` (read on the PC) lists only future runs: RCP 4.5 and 8.5 for 2030, 2040 and 2050, plus subsidence, riverbed incision, drought (2040), sluice-removal, deeper Hậu channel, water-demand, tidal amplification and extreme sea-level-rise sensitivity runs. There is **no present-day or hindcast run**, so the grid cannot colour today's map. **Decision: use along-channel interpolation as the model layer.** The Eslami grid stays a possible "future scenario" layer only. Its 2040 no-sluice run could be used later to show where sluices hold salt back; not scoped.
 
 No Deltares, IHE, Wageningen or CTU open delta-salinity grid was found. No source gives a km-per-‰ gradient; measure it from our own station pairs. Do not interpolate across sluice gates (Cần Chong: 13.5 g/l outside, 2.5 behind the gate, 12.7 km apart). Trà Kha and Hưng Mỹ are called unreliable (canal-mouth or bank sites) in the worker notes.
 
@@ -105,7 +107,7 @@ Wording fix for `SOURCES.md` (line 179 per the worker, not checked by me): the S
 
 ## What I did not do
 - No file was downloaded from the cloud sandbox and no new data entered `data/raw/`.
-- The Eslami `.npy` files and scenario list were not opened; the scenario years are unknown.
+- The Eslami `.npy` files were not opened (the scenario list was: future runs only).
 - The KTTV Nam Bộ images were seen at screenshot size (two maps), not transcribed; point counts are estimates.
 - No province share was computed for new sources (no coordinates).
 - Worker findings marked "per WebFetch" come from stored copies of pages, not live checks.
