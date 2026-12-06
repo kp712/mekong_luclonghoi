@@ -1,24 +1,14 @@
-"""NASA HLS (Landsat + Sentinel-2, 30 m) greenness, used only to cross-check MODIS bare months (proposal #34).
-
-AppEEARS point CSV -> {pin id: {"YYYY-MM-DD": ndvi}} with one value per CLEAR DATE:
+"""NASA HLS (Landsat + Sentinel-2, 30 m) helpers for the pin search (appeears.py find-hls): the 9 points around a pin, Fmask
+clear-date test, NDVI scaling and the rice test (rice_stats, is_rice). The pins' greenness data itself is HLS-VI (fetch_hlsvi.py).
   - each pin is asked for at 9 points (the pin and its 8 neighbours 30 m away), see points();
   - a reading counts only if the SAME point, sensor and date has Fmask bits 1-3 clear (cloud, cloud edge/shadow,
     cloud shadow); bit 5 (water) is kept, because flooded paddy is part of the bare-month question;
   - both raw fill codes (-19999, -9999) are rejected before scaling, then anything outside -1..1;
   - the NDVI encoding (raw int16, scale 0.0001, or already scaled) is decided once per file from its cells (detect_encoding),
-    never per cell, so a raw 1 (= 0.0001) and a scaled 1 (= 1.0) cannot be confused;
-  - a pin whose rows are all cloudy or fill gets an EMPTY series (zero coverage), a pin with no rows at all makes the
-    download incomplete and refresh() writes nothing;
-  - readings from all points and both sensors are pooled per calendar date and the median is the date's value,
-    so nine points or two sensors never count as more than one date. No smoothing.
+    never per cell, so a raw 1 (= 0.0001) and a scaled 1 (= 1.0) cannot be confused.
 """
-import csv
-import json
 import math
-import pathlib
 import re
-import statistics
-from datetime import date
 
 FILL_RAW = (-19999, -9999)   # HLS User Guide Table 3 says -19999, the Earthdata catalogue says -9999: reject both
 CLOUD_BITS = 0b1110          # Fmask bits 1 (cloud), 2 (adjacent to cloud/shadow), 3 (cloud shadow)
@@ -115,51 +105,3 @@ def _columns(names):
         if m:
             out[(m.group(1), m.group(2))] = c
     return out
-
-
-def parse(lines, pin_ids, encoding=None):
-    """AppEEARS point CSV rows -> {pin id: {"YYYY-MM-DD": pooled median NDVI of the clear readings}}.
-    pin_ids: the sites' ids; AppEEARS can drop underscores, so IDs are matched without them. A pin with rows but no clear
-    reading maps to {} (zero coverage); a pin with no rows is absent. The median keeps 6 decimals: it is judged against
-    ndvi.BARE, so two clear readings of 0.2952 and 0.3047 must stay 0.29995, not become 0.3.
-    encoding: "raw" / "scaled", or None to detect it from the file (detect_encoding)."""
-    known = {p.replace("_", ""): p for p in pin_ids}
-    rows = csv.DictReader(lines)
-    cols = _columns(rows.fieldnames or [])
-    need = [(sensor, layer) for sensor in "LS" for layer in ("NDVI", "Fmask")]  # the four layers appeears.py asks for (LAYERS)
-    if [k for k in need if k not in cols]:
-        raise ValueError("HLS CSV needs NDVI and Fmask columns for both HLSL30 and HLSS30, missing: "
-                         + ", ".join(f"HLS{a}30 {b}" for a, b in need if (a, b) not in cols))
-    rows = list(rows)
-    mine = []
-    for r in rows:
-        m = re.fullmatch(r"(.+?)p([0-8])", r["ID"].replace("_", "").lower())
-        if m and known.get(m.group(1)):
-            try:
-                date.fromisoformat(r["Date"])  # build.py reads every key with date.fromisoformat
-            except (TypeError, ValueError):
-                raise ValueError(f"HLS CSV has a bad date {r['Date']!r} for {r['ID']}") from None
-            mine.append((known[m.group(1)], r))
-    if encoding is None:
-        encoding = detect_encoding(r[c] for _, r in mine for k, c in cols.items() if k[1] == "NDVI")
-    pooled = {pin: {} for pin, _ in mine}
-    for pin, r in mine:
-        for sensor in "LS":
-            nd, fm = cols[(sensor, "NDVI")], cols[(sensor, "Fmask")]
-            v = scaled_ndvi(r[nd], encoding)
-            if v is not None and clear(r[fm]):  # the mask of this very point, sensor and date
-                pooled[pin].setdefault(r["Date"], []).append(v)
-    return {pin: {d: round(statistics.median(vs), 6) for d, vs in sorted(days.items())} for pin, days in pooled.items()}
-
-
-def refresh(lines, pin_ids, raw_dir, encoding=None):
-    """Parse a results CSV and rewrite data/raw/hls_<id>.json for EVERY pin, all or nothing. A malformed download (missing
-    or incomplete columns, a malformed date, undecidable encoding) or one with no rows for some pin raises ValueError before any file is touched, so a failed
-    import never replaces valid data. A pin with rows but no clear date is written as {}: zero coverage, no stale dates."""
-    series = parse(lines, pin_ids, encoding)
-    missing = sorted(set(pin_ids) - series.keys())
-    if missing:
-        raise ValueError("HLS download has no rows for " + ", ".join(missing) + "; nothing written")
-    for sid, s in series.items():
-        pathlib.Path(raw_dir, f"hls_{sid}.json").write_text(json.dumps(s), encoding="utf-8")
-    return series

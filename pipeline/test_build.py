@@ -3,6 +3,7 @@ import contextlib
 import csv
 import io
 import json
+import math
 import pathlib
 import re
 import statistics
@@ -15,7 +16,6 @@ import fetch_chirps
 import fetch_gpm
 import fetch_hlsvi
 import fetch_enso
-import fetch_era5
 import fetch_salinity_vietnam
 import hls
 import limits
@@ -81,7 +81,6 @@ def test_whole_period():
 
 
 def test_elnino_year():
-    site = next(s for s in build.SITES if s["id"] == "tran_de")
     weather = build.read_weather("tran_de")
     assert build.ELNINO == [2002, 2004, 2006, 2009, 2014, 2015, 2018, 2023], build.ELNINO  # from NOAA's Dec-Feb RONI >= 0.5; 2019-20 is 0.14, not El Niño
     assert build.in_elnino(date(2015, 12, 1)) and build.in_elnino(date(2016, 11, 30)) and not build.in_elnino(date(2016, 12, 1))
@@ -474,7 +473,7 @@ def test_sites_json_contract():
                     else:
                         assert all(v[m] is None for m in ("sow_from", "sow_by", "harvest_by", "water_mm"))
         assert not s["ndvi"] or len(s["elnino"]["ndvi"]["monthly"]) == 12
-        h = s["hls_check"]  # None until data/raw/hls_<id>.json exists (python pipeline/appeears.py hls)
+        h = s["hls_check"]  # from data/raw/hlsvi_<id>.json; None where the pin has no MODIS file
         if h is not None:
             assert set(h) == {"bare_months", "unknown_months", "modis_bare_months", "clear_dates_per_month", "years_covered_per_month",
                               "peak", "low", "rice_like"}
@@ -612,36 +611,14 @@ def _raises(exc):
     raise AssertionError(f"{exc.__name__} not raised")
 
 
-def _hls_csv(rows):
-    """rows: (id, date, L ndvi, L fmask, S ndvi, S fmask); '' = no reading from that sensor."""
-    head = "ID,Latitude,Longitude,Date,HLSL30_VI_020_NDVI,HLSL30_020_Fmask,HLSS30_VI_020_NDVI,HLSS30_020_Fmask"
-    return [head] + [f"{r[0]},9.3,105.9,{r[1]},{r[2]},{r[3]},{r[4]},{r[5]}" for r in rows]
-
-
 def test_hls_clear_dates():
-    parse = lambda rows: hls.parse(_hls_csv(rows), ["vinh_chau"])
-    d = "2020-02-01"
-    # a cloud-flagged reading (bit 1) is dropped and the flag belongs to its own point: P1 is cloudy, P0 clear
-    assert parse([("vinhchauP0", d, 2000, 0, "", ""), ("vinhchauP1", d, 9000, 2, "", "")]) == {"vinh_chau": {d: 0.2}}
-    # bits 2 (cloud edge) and 3 (cloud shadow) drop too; water (bit 5 = 32) is kept
-    none = {"vinh_chau": {}}  # a pin with rows but no clear reading: zero coverage, not absent
-    assert parse([("vinhchauP0", d, 2000, 4, "", "")]) == none and parse([("vinhchauP0", d, 2000, 8, "", "")]) == none
-    assert parse([("vinhchauP0", d, 1500, 32, "", "")]) == {"vinh_chau": {d: 0.15}}
-    # the mask of the other sensor does not decide: Landsat is clear even if Sentinel-2 is cloudy on that date
-    assert parse([("vinhchauP0", d, 2000, 0, 7000, 2)]) == {"vinh_chau": {d: 0.2}}
-    # both raw no-data codes (and the same codes already scaled) never count; a fill-only date adds no clear date
-    for fill in (-19999, -9999, -1.9999, -0.9999):
-        assert parse([("vinhchauP0", d, fill, 0, "", "")]) == none
-    assert parse([("vinhchauP0", d, -9999, 0, -19999, 0), ("vinhchauP1", "2020-02-02", 3000, 0, "", "")]) == {"vinh_chau": {"2020-02-02": 0.3}}
+    """The Fmask and encoding helpers the pin search (appeears.py find-hls) uses."""
+    assert hls.clear(0) and hls.clear(32) and not hls.clear(2) and not hls.clear(4) and not hls.clear(8) and not hls.clear("")  # bits 1-3 are cloud; water (bit 5) is kept
     # AppEEARS's real export: scaled NDVI with the raw fill code -19999 is scaled, and the fill is no data
     assert hls.detect_encoding(["-19999.0", "0.5449"]) == "scaled" and hls.scaled_ndvi("-19999.0", "scaled") is None
     assert hls.scaled_ndvi(12000) is None and hls.scaled_ndvi("") is None and hls.scaled_ndvi(1.2, "scaled") is None  # out of -1..1, empty
-    # nine points on one date are one date (median of the nine), and Landsat + Sentinel-2 the same day are one date too
-    nine = [(f"vinhchauP{k}", d, 1000 * (k + 1), 0, "", "") for k in range(9)]
-    assert parse(nine) == {"vinh_chau": {d: 0.5}}
-    assert parse([("vinhchauP0", d, 2000, 0, 4000, 0)]) == {"vinh_chau": {d: 0.3}}
-    # AppEEARS may drop underscores and change case in IDs; unknown IDs are skipped
-    assert parse([("VinhChauP0", d, 2000, 0, "", ""), ("nowhereP0", d, 2000, 0, "", "")]) == {"vinh_chau": {d: 0.2}}
+    for fill in (-19999, -9999):  # both raw no-data codes never count
+        assert hls.scaled_ndvi(fill) is None and hls.scaled_ndvi(fill, "scaled") is None
     # every pin gets nine points about 30 m apart, ids unique and alphanumeric
     site = next(s for s in appeears.SITES if s["id"] == "vinh_chau")
     pts = hls.points(site)
@@ -666,57 +643,14 @@ def test_hls_rice_stats():
     assert hls.is_rice(*hls.rice_stats(rice)) and not hls.is_rice(*hls.rice_stats(pond)) and not hls.is_rice(*hls.rice_stats(trees))
 
 
-def test_hls_median_precision():
-    """Two clear Landsat points on 1 March of five years inside build.RECENT (raw 2952 and 3047, Fmask 0): the median is 0.29995, below
-    ndvi.BARE (0.3), so all five years vote bare. Rounding the median to 4 decimals made it 0.3 and dropped March (gpt, #59)."""
-    rows = [(f"vinhchauP{k}", f"{y}-03-01", raw, 0, "", "") for y in range(build.RECENT[0].year + 1, build.RECENT[0].year + 6) for k, raw in enumerate((2952, 3047))]
-    series = hls.parse(_hls_csv(rows), ["vinh_chau"])["vinh_chau"]
-    assert len(series) == 5 and all(v == 0.29995 for v in series.values()), series
-    r = build.hls_check(series)
-    assert 3 in r["bare_months"] and r["years_covered_per_month"][2] == 5
-
-
 def test_hls_encoding():
-    """Raw int16 1 is 0.0001, a scaled 1 is 1.0; the encoding comes from the file (or the caller), never from the cell (gpt, #59)."""
-    d = "2020-02-01"
-    one = [("vinhchauP0", d, 1, 0, "", "")]
+    """Raw int16 1 is 0.0001, a scaled 1 is 1.0; the encoding is given, never guessed from the cell (gpt, #59)."""
     assert hls.scaled_ndvi(1, "raw") == 0.0001 and hls.scaled_ndvi(1, "scaled") == 1.0 and hls.scaled_ndvi(-1, "scaled") == -1.0
-    assert hls.parse(_hls_csv(one), ["vinh_chau"], "raw") == {"vinh_chau": {d: 0.0001}}  # bare vote
-    assert hls.parse(_hls_csv(one), ["vinh_chau"], "scaled") == {"vinh_chau": {d: 1.0}}  # green vote
+    assert hls.detect_encoding(["1", "3000"]) == "raw" and hls.detect_encoding(["1", "0.52"]) == "scaled"
     with _raises(ValueError):  # a file of only 0 / 1 / -1 cannot say which encoding it is
-        hls.parse(_hls_csv(one), ["vinh_chau"])
-    # detected from the file: a raw file next to a 1, and a scaled file with a +1 endpoint
-    assert hls.parse(_hls_csv(one + [("vinhchauP1", d, 3000, 0, "", "")]), ["vinh_chau"]) == {"vinh_chau": {d: 0.15005}}
-    assert hls.parse(_hls_csv(one + [("vinhchauP1", d, 0.52, 0, "", "")]), ["vinh_chau"]) == {"vinh_chau": {d: 0.76}}
+        hls.detect_encoding(["1"])
     with _raises(ValueError):  # raw and scaled values in one file
-        hls.parse(_hls_csv(one + [("vinhchauP1", d, 3000, 0, "", ""), ("vinhchauP2", d, 0.52, 0, "", "")]), ["vinh_chau"])
-
-
-def test_hls_refresh():
-    """A successful refresh replaces what is on disk, also with zero clear dates; a failed one leaves it alone (gpt, #59)."""
-    import tempfile
-    ids = ["vinh_chau", "my_xuyen"]
-    d = "2020-02-01"
-    with tempfile.TemporaryDirectory() as tmp:
-        f = pathlib.Path(tmp, "hls_vinh_chau.json")
-        f.write_text(json.dumps({"2019-03-01": 0.2}), encoding="utf-8")
-        ok = [("vinhchauP0", d, 2000, 2, "", ""), ("myxuyenP0", d, 2000, 0, "", "")]  # Vinh Chau cloudy only, My Xuyen clear
-        hls.refresh(_hls_csv(ok), ids, tmp)
-        assert json.loads(f.read_text(encoding="utf-8")) == {}  # no stale date kept: zero coverage
-        assert json.loads(pathlib.Path(tmp, "hls_my_xuyen.json").read_text(encoding="utf-8")) == {d: 0.2}
-        assert build.hls_check({})["unknown_months"] == list(range(1, 13))  # build reads {} as unknown everywhere
-        f.write_text(json.dumps({"2019-03-01": 0.2}), encoding="utf-8")
-        before = {p.name: p.read_bytes() for p in pathlib.Path(tmp).iterdir()}
-        for bad in (_hls_csv(ok[:1]),  # no rows for My Xuyen: incomplete download
-                    ["ID,Date,Other", "vinhchauP0,2020-02-01,1"],  # wrong columns
-                    ["ID,Date,HLSL30_VI_020_NDVI,HLSS30_020_Fmask", "vinhchauP0,2020-03-01,2952,0",  # no sensor has both layers
-                     "myxuyenP0,2020-03-01,2952,0"],
-                    _hls_csv(ok + [("myxuyenP1", "bad-date", 2952, 0, "", "")]),  # a date build.py could not read
-                    _hls_csv(ok + [("myxuyenP1", "2020-13-45", 2952, 0, "", "")]),
-                    _hls_csv(ok + [("myxuyenP1", d, 3000, 0, "", ""), ("myxuyenP2", d, 0.5, 0, "", "")])):  # undecidable encoding
-            with _raises(ValueError):
-                hls.refresh(bad, ids, tmp)
-            assert {p.name: p.read_bytes() for p in pathlib.Path(tmp).iterdir()} == before
+        hls.detect_encoding(["3000", "0.52"])
 
 
 def _hls_series(per_year, month=3):
@@ -1651,6 +1585,9 @@ def test_salt_model():
     measured ratio, the Mekong side stays under 4‰ in the wet-rule months, the months with no anchor anywhere are three classes only,
     and the export decodes back to within 0.25‰."""
     db = salinity.DATA
+    edge = salt_model.coast()  # MAINLAND_ARCS are positions in vn_geo.js: make_outlines.py renumbers them when a province is added
+    km = sum(math.hypot((p[i + 1][0] - p[i][0]) * 110.57, (p[i + 1][1] - p[i][1]) * 109.6) for p in edge for i in range(len(p) - 1))
+    assert len(edge) == len(salt_model.MAINLAND_ARCS) and 700 < km < 900, ("the sea edge changed: re-pick salt_model.MAINLAND_ARCS", len(edge), km)
     r = salt_model.model(db)
     g = r["grid"]
     assert {c[2] for c in g} == {"E", "W", "I"} and all(c[2] == "I" for c in g if c[1] < 104.3)

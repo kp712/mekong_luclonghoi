@@ -10,7 +10,6 @@ const Hub = (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const lang = () => (typeof App !== "undefined" && App.lang ? App.lang() : "vi");
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.en || "");
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const R = () => (typeof RESEARCH !== "undefined" ? RESEARCH : {});
   const VAR = () => R().varieties || { areas: [], varieties: [], gaps: [] };
   const LIVE = () => R().live || { feeds: [], snapshot: {}, bulletins: [], gaps: [] };

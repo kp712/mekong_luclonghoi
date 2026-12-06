@@ -5,7 +5,6 @@ const SrcExtra = (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const lang = () => (typeof App !== "undefined" && App.lang ? App.lang() : "vi");
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.en || "");
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const T = {
     h: { vi: "Nguồn thêm trong bản nháp này", en: "More sources used in this draft" },
     cost: { vi: "Chi phí sản xuất (tiền vốn mỗi ha)", en: "Production costs (money put in per ha)" },

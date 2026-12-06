@@ -1,7 +1,7 @@
 /* onboard.js (Draft 5): a short first-visit tutorial.
    Part 1 runs the first time the farmer leaves the home page (Start): area list, salt by month, settings.
    Part 2 runs the first time the area panel opens: steps, next button, full screen.
-   Shown once each (localStorage d5-onb1 / d5-onb2); Settings > Guided tour replays it. */
+   Shown once each (localStorage mre-onb1 / mre-onb2); Settings > Guided tour replays it. */
 const Onboard = (() => {
   const $ = (s) => document.querySelector(s);
   const lang = () => (typeof App !== "undefined" && App.lang ? App.lang() : "vi");

@@ -92,7 +92,6 @@ const Core = (() => {
       <polyline points="${P(RIVER)}" fill="none" stroke="var(--rain)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
       ${opt.noPins ? "" : pins}</svg>`;
   }
-  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   return {
     get lang() { return lang; }, setLang, onLang: (f) => subs.push(f), L, KEYS, UI, CODE, codeOf, resFor, blocks,
     sites, site, setYear, get year() { return year; }, YEAR, mapSVG,

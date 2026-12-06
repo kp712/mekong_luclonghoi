@@ -23,7 +23,7 @@ const SiteData = (() => {
     };
   }
 
-  /* RX.DATA: the compact form of the prediction model (same rules as drafts/redesign/make_data.py) */
+  /* RX.DATA: the compact form of the prediction model */
   const one = (c) => (c.variants ? c.variants.watermelon || Object.values(c.variants)[0] : c);
   function rx(J) {
     const nino = (s) => {
@@ -48,33 +48,15 @@ const SiteData = (() => {
   return { get, app, rx };
 })();
 let SITES_JSON, DATA, COSTS, RESEARCH;
-/* saved settings from before the one prefix (d5-, d7-) move to mre- once, so nobody loses a setting */
-(() => {
-  const ren = {"d5-ha": "mre-ha", "d5-onb1": "mre-onb1", "d5-onb2": "mre-onb2", "d7-field": "mre-household", "d7-sel": "mre-sel", "d7-reports": "mre-reports", "d7-live": "mre-live"};
-  try { Object.entries(ren).forEach(([a, b]) => { const v = localStorage.getItem(a); if (v == null) return;
-    if (localStorage.getItem(b) == null) localStorage.setItem(b, v); localStorage.removeItem(a) }) } catch (e) {}
-})();
+/* esc: the one HTML escape for every script (they all load after this file); a missing value gives "" */
+const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 /* Farm: the one saved list of fields, shared by the planner (app.js) and the dashboard (dash.js), in "mre-farm".
-   Both change the same field objects: {id, name, site, size (ha), seasons, cur, rot, ...the dashboard's plan}.
-   Saves from before the merge (the planner's own "mre-fields", with ha) are moved in once, matched as before. */
+   Both change the same field objects: {id, name, site, size (ha), seasons, cur, rot, ...the dashboard's plan}. */
 const Farm = (() => {
   const get = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null") } catch (e) { return null } };
   const st = get("mre-farm") || { fields: [], sel: null };
   if (!Array.isArray(st.fields)) st.fields = [];
   const save = () => { try { localStorage.setItem("mre-farm", JSON.stringify(st)) } catch (e) {} };
-  const old = get("mre-fields");
-  if (Array.isArray(old)) {
-    let last = null; try { last = localStorage.getItem("mre-last") } catch (e) {}
-    old.forEach((a) => {
-      if (!a || !a.id || !a.site) return;
-      const d = st.fields.find((f) => f.appId === a.id || (!f.appId && f.site === a.site && f.name === a.name));
-      if (d) { delete d.appId; if (!(d.size > 0) && a.ha > 0) d.size = a.ha; if (!d.seasons && a.seasons) d.seasons = a.seasons; if (a.cur) d.cur = a.cur; if (last === a.id) last = d.id }
-      else st.fields.push({ id: a.id, name: a.name, site: a.site, size: a.ha > 0 ? a.ha : null, seasons: a.seasons, cur: a.cur });
-    });
-    st.fields.forEach((f) => delete f.appId);
-    save();
-    try { localStorage.removeItem("mre-fields"); if (last) localStorage.setItem("mre-last", last) } catch (e) {}
-  }
   return { st, save };
 })();
 /* Folds: every <details class="fold" data-fold="TYPE"> remembers open/closed per TYPE in "mre-folds" ({type: bool}).

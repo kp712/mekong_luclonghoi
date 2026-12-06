@@ -9,7 +9,6 @@ const Cost = (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const lang = () => (typeof App !== "undefined" && App.lang ? App.lang() : "vi");
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.en || "");
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const num = (n, d = 0) => (n == null || isNaN(n) ? "–" : n.toLocaleString(lang() === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 }));
   const money = (m) => { /* m in million ₫ */
     if (m == null || isNaN(m)) return "–";

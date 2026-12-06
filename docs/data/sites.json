@@ -2817,35 +2817,35 @@
      10
     ],
     "clear_dates_per_month": [
-     2.2,
+     2.1,
+     2.1,
+     2.8,
+     2.8,
      2.0,
-     3.0,
-     2.9,
-     1.7,
-     1.3,
      1.1,
-     1.6,
-     1.3,
-     1.3,
+     0.8,
      1.5,
-     2.0
+     1.1,
+     1.3,
+     1.4,
+     1.7
     ],
     "years_covered_per_month": [
+     9,
+     10,
      8,
      9,
-     7,
-     8,
-     8,
-     7,
+     9,
+     6,
      6,
      8,
-     7,
+     6,
      8,
-     7,
+     8,
      7
     ],
-    "peak": 0.852,
-    "low": 0.177,
+    "peak": 0.85,
+    "low": 0.182,
     "rice_like": true
    },
    "elnino": {
@@ -6300,35 +6300,35 @@
      10
     ],
     "clear_dates_per_month": [
-     1.9,
-     1.9,
-     1.5,
-     1.5,
+     2.1,
+     1.7,
      1.4,
+     1.6,
+     1.3,
      1.1,
      0.8,
-     1.5,
-     1.1,
-     1.1,
+     1.6,
+     0.9,
+     1.0,
      1.2,
      2.1
     ],
     "years_covered_per_month": [
+     8,
+     9,
      7,
+     9,
      8,
-     7,
-     8,
-     8,
-     5,
      6,
      6,
-     7,
      6,
-     7,
+     6,
+     6,
+     8,
      7
     ],
-    "peak": 0.882,
-    "low": 0.199,
+    "peak": 0.877,
+    "low": 0.195,
     "rice_like": true
    },
    "elnino": {
@@ -8163,7 +8163,8 @@
     "hls_bare_months": [
      3,
      5,
-     10
+     10,
+     11
     ]
    },
    "salinity": {
@@ -8910,8 +8911,8 @@
          ]
         },
         {
-         "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct.",
-         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10.",
+         "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct–Nov.",
+         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10–T11.",
          "src": [
           65
          ]
@@ -9140,8 +9141,8 @@
          ]
         },
         {
-         "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct.",
-         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10.",
+         "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct–Nov.",
+         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10–T11.",
          "src": [
           65
          ]
@@ -9354,8 +9355,8 @@
          ]
         },
         {
-         "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct.",
-         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10.",
+         "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct–Nov.",
+         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10–T11.",
          "src": [
           65
          ]
@@ -9547,8 +9548,8 @@
        ]
       },
       {
-       "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct.",
-       "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10.",
+       "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct–Nov.",
+       "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10–T11.",
        "src": [
         65
        ]
@@ -9665,7 +9666,8 @@
      4,
      5,
      6,
-     10
+     10,
+     11
     ],
     "unknown_months": [
      7
@@ -9675,35 +9677,35 @@
      6
     ],
     "clear_dates_per_month": [
-     1.8,
+     2.2,
+     1.2,
      1.4,
-     1.7,
-     2.4,
-     1.9,
+     2.6,
+     2.0,
      1.0,
      0.5,
      0.8,
-     1.0,
-     1.5,
+     0.9,
      1.4,
-     2.0
+     1.3,
+     1.9
     ],
     "years_covered_per_month": [
-     7,
+     8,
      8,
      9,
-     8,
+     9,
      7,
      7,
      3,
-     6,
-     6,
+     7,
+     7,
      8,
-     8,
+     6,
      8
     ],
-    "peak": 0.831,
-    "low": 0.213,
+    "peak": 0.828,
+    "low": 0.209,
     "rice_like": true
    },
    "elnino": {
@@ -10605,8 +10607,8 @@
           ]
          },
          {
-          "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct.",
-          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10.",
+          "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct–Nov.",
+          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10–T11.",
           "src": [
            65
           ]
@@ -10835,8 +10837,8 @@
           ]
          },
          {
-          "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct.",
-          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10.",
+          "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct–Nov.",
+          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10–T11.",
           "src": [
            65
           ]
@@ -11049,8 +11051,8 @@
           ]
          },
          {
-          "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct.",
-          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10.",
+          "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct–Nov.",
+          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10–T11.",
           "src": [
            65
           ]
@@ -11242,8 +11244,8 @@
         ]
        },
        {
-        "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct.",
-        "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10.",
+        "en": "NASA HLS NDVI (30 m): fields are usually bare in Mar, May, Oct–Nov.",
+        "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T3, T5, T10–T11.",
         "src": [
          65
         ]
@@ -13057,40 +13059,43 @@
      5,
      9
     ],
-    "unknown_months": [],
+    "unknown_months": [
+     7,
+     10
+    ],
     "modis_bare_months": [
      5
     ],
     "clear_dates_per_month": [
-     2.0,
-     1.3,
+     2.2,
+     1.5,
      1.4,
-     1.0,
-     1.2,
-     1.3,
-     0.7,
-     1.0,
+     1.4,
+     1.4,
+     1.1,
      0.6,
      0.8,
-     0.8,
-     2.0
+     0.5,
+     0.7,
+     1.0,
+     1.6
     ],
     "years_covered_per_month": [
-     7,
-     7,
      8,
-     5,
+     8,
+     8,
+     6,
+     8,
+     8,
+     4,
      7,
-     7,
      5,
-     7,
-     5,
-     5,
-     5,
+     4,
+     6,
      7
     ],
     "peak": 0.841,
-    "low": 0.238,
+    "low": 0.233,
     "rice_like": true
    },
    "elnino": {
@@ -14943,7 +14948,7 @@
      "11": "flooded"
     },
     "hls_bare_months": [
-     4
+     12
     ]
    },
    "salinity": {
@@ -15668,15 +15673,15 @@
          ]
         },
         {
-         "en": "NASA HLS NDVI (30 m): fields are usually bare in Apr.",
-         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T4.",
+         "en": "NASA HLS NDVI (30 m): fields are usually bare in Dec.",
+         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T12.",
          "src": [
           65
          ]
         }
        ],
        "crop": "watermelon",
-       "confidence": "medium",
+       "confidence": "low",
        "not_here": false,
        "plan": {
         "U": {
@@ -15883,15 +15888,15 @@
          ]
         },
         {
-         "en": "NASA HLS NDVI (30 m): fields are usually bare in Apr.",
-         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T4.",
+         "en": "NASA HLS NDVI (30 m): fields are usually bare in Dec.",
+         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T12.",
          "src": [
           65
          ]
         }
        ],
        "crop": "maize",
-       "confidence": "medium",
+       "confidence": "low",
        "not_here": false,
        "plan": {
         "U": {
@@ -16082,15 +16087,15 @@
          ]
         },
         {
-         "en": "NASA HLS NDVI (30 m): fields are usually bare in Apr.",
-         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T4.",
+         "en": "NASA HLS NDVI (30 m): fields are usually bare in Dec.",
+         "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T12.",
          "src": [
           65
          ]
         }
        ],
        "crop": "mungbean",
-       "confidence": "medium",
+       "confidence": "low",
        "not_here": false,
        "plan": {
         "U": {
@@ -16275,15 +16280,15 @@
        ]
       },
       {
-       "en": "NASA HLS NDVI (30 m): fields are usually bare in Apr.",
-       "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T4.",
+       "en": "NASA HLS NDVI (30 m): fields are usually bare in Dec.",
+       "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T12.",
        "src": [
         65
        ]
       }
      ],
      "crop": null,
-     "confidence": "high",
+     "confidence": "medium",
      "not_here": false,
      "plan": {
       "R1": {
@@ -16389,10 +16394,10 @@
    },
    "hls_check": {
     "bare_months": [
-     4,
      9,
      10,
-     11
+     11,
+     12
     ],
     "unknown_months": [],
     "modis_bare_months": [
@@ -16401,35 +16406,35 @@
      11
     ],
     "clear_dates_per_month": [
-     1.7,
+     1.5,
      1.8,
-     1.9,
-     2.1,
-     1.7,
-     1.3,
-     1.1,
-     0.7,
-     0.8,
-     1.4,
+     1.6,
      2.2,
-     1.2
+     1.6,
+     1.0,
+     1.2,
+     0.7,
+     1.0,
+     1.5,
+     2.1,
+     1.0
     ],
     "years_covered_per_month": [
-     7,
      8,
      9,
-     9,
+     8,
+     10,
      8,
      7,
-     7,
+     8,
      5,
-     7,
+     8,
      8,
      8,
      5
     ],
-    "peak": 0.859,
-    "low": 0.054,
+    "peak": 0.861,
+    "low": 0.015,
     "rice_like": true
    },
    "elnino": {
@@ -17309,15 +17314,15 @@
           ]
          },
          {
-          "en": "NASA HLS NDVI (30 m): fields are usually bare in Apr.",
-          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T4.",
+          "en": "NASA HLS NDVI (30 m): fields are usually bare in Dec.",
+          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T12.",
           "src": [
            65
           ]
          }
         ],
         "crop": "watermelon",
-        "confidence": "medium",
+        "confidence": "low",
         "not_here": false,
         "plan": {
          "U": {
@@ -17524,15 +17529,15 @@
           ]
          },
          {
-          "en": "NASA HLS NDVI (30 m): fields are usually bare in Apr.",
-          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T4.",
+          "en": "NASA HLS NDVI (30 m): fields are usually bare in Dec.",
+          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T12.",
           "src": [
            65
           ]
          }
         ],
         "crop": "maize",
-        "confidence": "medium",
+        "confidence": "low",
         "not_here": false,
         "plan": {
          "U": {
@@ -17723,15 +17728,15 @@
           ]
          },
          {
-          "en": "NASA HLS NDVI (30 m): fields are usually bare in Apr.",
-          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T4.",
+          "en": "NASA HLS NDVI (30 m): fields are usually bare in Dec.",
+          "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T12.",
           "src": [
            65
           ]
          }
         ],
         "crop": "mungbean",
-        "confidence": "medium",
+        "confidence": "low",
         "not_here": false,
         "plan": {
          "U": {
@@ -17916,15 +17921,15 @@
         ]
        },
        {
-        "en": "NASA HLS NDVI (30 m): fields are usually bare in Apr.",
-        "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T4.",
+        "en": "NASA HLS NDVI (30 m): fields are usually bare in Dec.",
+        "vi": "NASA HLS NDVI (30 m): ruộng thường để trống vào T12.",
         "src": [
          65
         ]
        }
       ],
       "crop": null,
-      "confidence": "high",
+      "confidence": "medium",
       "not_here": false,
       "plan": {
        "R1": {

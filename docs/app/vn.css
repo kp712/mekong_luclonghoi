@@ -108,8 +108,7 @@
 .sg-map path.vn-prov.is-hover { fill-opacity: .08; stroke-opacity: 1; stroke-dasharray: none; }
 .sg-map path.vn-prov.is-sel { fill-opacity: .05; stroke: var(--gold, #E3B866); stroke-opacity: 1; stroke-width: 3px; stroke-dasharray: none; }
 body.vn-country #mapKey { display: none; }  /* zoomed out: the country key replaces the salt key */
-.vn-pickrow { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
-.vn-pickrow select { min-height: 40px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--panel-solid); padding: 0 10px; font-weight: 500; color: var(--ink); }
+
 .vn-golink { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 #vnBtn { pointer-events: auto; }
 #vnBtn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
@@ -118,7 +117,7 @@ body.vn-country #mapKey { display: none; }  /* zoomed out: the country key repla
 .vn-two { display: flex; padding: 3px; gap: 3px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); }
 .vn-two button { flex: 1; min-height: 38px; padding: 0 12px; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--ink-2); }
 .vn-two button[aria-pressed="true"] { background: var(--gold); color: #1B1406; }
-.vn-two button:focus-visible, .vn-pickrow select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.vn-two button:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* ---- one box (desktop: the left panel #side; phones: the key pop-up): find, map colour, month ---- */
 @media (min-width: 761px) { #vnKey { display: none !important } }

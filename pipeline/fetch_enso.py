@@ -37,7 +37,7 @@ def main():
     fetch_enso()
     if sys.argv[1:] == ["enso"]:
         return
-    with urllib.request.urlopen(ONI_URL, timeout=120) as r:
+    with urllib.request.urlopen(RONI_URL, timeout=120) as r:
         (RAW / "roni.txt").write_bytes(r.read())
 
 

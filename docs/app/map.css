@@ -17,9 +17,6 @@
 }
 .sg-map .leaflet-tile { image-rendering: auto; }
 
-.sg-map path.sg-outline { fill: none; stroke: var(--gold, #E3B866); stroke-linejoin: round; pointer-events: none; }
-.sg-map path.sg-outline-hover { stroke-width: 1.5px; stroke-opacity: .95; }
-.sg-map path.sg-outline-sel { stroke-width: 2px; stroke-opacity: 1; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--gold) 55%, transparent)); }
 .sg-map path.sg-river {
   fill: none; stroke: var(--water, #5FB7CF); stroke-opacity: .35; stroke-width: 1px;
   stroke-dasharray: 2 5; pointer-events: none;
@@ -69,7 +66,6 @@
 .sg-pin-btn.is-sel .sg-p-core { background: #FFD98A; transform: scale(1.2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg) 80%, transparent), 0 0 18px rgba(255, 217, 138, .9); }
 .sg-pin-btn.is-sel .sg-p-pulse { animation: none; opacity: 0; }
 
-
 /* ---- Leaflet controls, dark ---- */
 .sg-map .leaflet-bottom { bottom: var(--sg-ticker-h, 64px); }
 .sg-map .leaflet-right { right: 0; }
@@ -111,41 +107,21 @@ body.calm .sg-p-pulse { animation: none; opacity: 0; }
 body.calm .sg-map path.sg-cell, body.calm .sg-pin-btn i { transition: none; }
 @media (max-width: 760px) { .sg-map .leaflet-control-zoom { display: none; } }  /* pinch to zoom; the buttons covered the area row */
 
-
 /* ---- areas: hex grid tinted by usual salt months (estimate from public reports, never satellite) ---- */
 .sg-map path.sg-cell {
   --hx: #E3B866; fill: var(--hx); fill-opacity: .2; stroke: var(--hx); stroke-opacity: 0; stroke-width: 1px;
   cursor: pointer; transition: fill-opacity .25s, stroke-opacity .25s;
 }
-.sg-map path.sg-cell.sg-salt-4 { --hx: #E8955A; fill-opacity: .27; }
-.sg-map path.sg-cell.sg-salt-5 { --hx: #E5664D; fill-opacity: .34; }
-.sg-map path.sg-cell.sg-edge { fill-opacity: .09; }
-.sg-map path.sg-cell.sg-edge.sg-salt-4 { fill-opacity: .12; }
-.sg-map path.sg-cell.sg-edge.sg-salt-5 { fill-opacity: .15; }
+
 .sg-map path.sg-cell.is-hover { fill-opacity: .48; stroke-opacity: .35; }
-.sg-map path.sg-cell.sg-edge.is-hover { fill-opacity: .2; }
+
 .sg-map path.sg-cell.is-sel { fill-opacity: .4; stroke: var(--gold, #E3B866); stroke-opacity: .7; }
-.sg-map path.sg-cell.sg-edge.is-sel { fill-opacity: .14; stroke-opacity: .35; }
+
 .sg-map.sg-has-sel path.sg-cell:not(.is-sel):not(.is-hover) { fill-opacity: .05; }
 
-.sg-legend { display: grid; gap: 5px; padding: 10px 12px; margin: calc(var(--top-h, 64px) + 16px) 16px 0 0 !important;
-  background: color-mix(in srgb, var(--panel-solid) 82%, transparent); border: 1px solid var(--line-2, color-mix(in srgb, var(--ink) 16%, transparent)); border-radius: 4px;
-  font: 500 13px/1.3 var(--font); letter-spacing: 0; color: var(--ink-2, #A39E94); }
-.sg-legend b { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ink, #F3EFE7); max-width: 22ch; }
-.sg-lg { display: flex; align-items: center; gap: 8px; }
-.sg-lg i { width: 12px; height: 14px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-.sg-lg-3 i { background: color-mix(in srgb, var(--gold) 55%, transparent); } .sg-lg-4 i { background: rgba(232,149,90,.7); } .sg-lg-5 i { background: color-mix(in srgb, var(--risk) 80%, transparent); }
-body.drawer-open .sg-legend { display: none; }
-@media (max-width: 760px) {
-  .sg-legend { display: none !important; }
-}
 /* Leaflet sizes its SVG layers wider than the map on purpose; the page's general
    `img, svg { max-width: 100% }` squeezed the custom "cells" pane and shifted the areas off their pins. */
 .leaflet-container svg, .leaflet-container img { max-width: none !important; }
-
-.sg-legend { gap: 7px; padding: 12px 14px; background: color-mix(in srgb, var(--panel-solid) 86%, transparent); }
-.sg-legend b { font-size: 13px; color: var(--ink-2, #A39E94); margin-bottom: 2px; }
-.sg-lg { font-size: 13px; letter-spacing: 0; color: var(--ink, #F3EFE7); }
 
 /* ---- pin names: solid plates that read on the satellite image in both themes ----
    Name + salt level dot (high / medium / low: estimate from station reports, never satellite)
@@ -198,69 +174,42 @@ body.drawer-open .sg-legend { display: none; }
 @media (prefers-reduced-motion: reduce) { .sg-label { transition: none; } }
 
 /* ---- salt / nitrogen hexes, clipped to the real district outlines ---- */
-.sg-map path.sg-cell.sg-hx { fill-opacity: .5; stroke: #fff; stroke-opacity: .28; stroke-width: .6px; }
-.sg-map path.sg-cell.sg-hx.is-hover { fill-opacity: .72; stroke-opacity: .7; }
-.sg-map path.sg-cell.sg-hx.is-sel { fill-opacity: .62; stroke: #fff; stroke-opacity: .55; }
-.sg-map.sg-has-sel path.sg-cell.sg-hx:not(.is-sel):not(.is-hover) { fill-opacity: .3; }
-.sg-map.sg-mode-n path.sg-cell.sg-hx { stroke-opacity: .2; }
-.sg-map path.sg-district { stroke: #fff; stroke-opacity: .75; stroke-dasharray: 5 4; fill: none; }
 
 /* ---- map key: what the colour means, always on screen ---- */
 .sg-key { width: min(300px, calc(100vw - 32px)); margin: calc(var(--top-h, 64px) + 12px) 16px 0 0 !important;
   background: var(--panel-solid); color: var(--ink); border: 1px solid var(--line-2); border-radius: 12px;
   box-shadow: 0 6px 20px rgba(0,0,0,.28); font: 400 14px/1.4 var(--font); overflow: hidden; }
-.sg-key-toggle { display: none; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px;
-  padding: 8px 14px; background: none; border: 0; color: var(--ink); font: 600 15px/1.2 var(--font); cursor: pointer; }
-.sg-key-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s; }
-.sg-key-body { padding: 12px 14px 12px; display: grid; gap: 8px; }
-.sg-key-seg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
 .sg-key-l { width: 100%; font-size: 13px; color: var(--ink-2); }
-.sg-key-seg button { flex: 1 1 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line-2); background: transparent; color: var(--ink);
-  font: 600 14px/1.2 var(--font); cursor: pointer; }
-.sg-key-seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel-solid); border-color: var(--ink); }
+
 .sg-key-ic { width: 14px; height: 14px; border-radius: 50%; flex: none; }
 .sg-ic-salt { background: conic-gradient(#2F7FD0 0 20%, #2FA36B 0 40%, #E2B33A 0 60%, #E5793A 0 80%, #C8372D 0); }
 .sg-ic-n { background: #8E5BD0; }
-.sg-key-h { font-weight: 600; font-size: 14px; }
+
 .sg-key-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .sg-key-list li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; font-size: 13.5px; }
 .sg-key-list i { width: 16px; height: 18px; margin-top: 1px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); opacity: .85; }
 .sg-key-ramp i { display: block; height: 14px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 12%, transparent), color-mix(in srgb, var(--c) 80%, transparent)); }
 .sg-key-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
-.sg-key-note { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
 body.drawer-open .sg-key { display: none; }
 @media (max-width: 760px) {
   .sg-key { width: auto; max-width: calc(100vw - 24px); margin: calc(var(--top-h, 56px) + 8px) 12px 0 0 !important; }
-  .sg-key-toggle { display: flex; }
-  .sg-key.sg-key-shut .sg-key-body { display: none; }
-  .sg-key.sg-key-shut .sg-key-toggle svg { transform: rotate(-90deg); }
+
 }
-.sg-key-water { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.sg-key-water button { flex: 1; min-height: 40px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font: 600 13.5px/1.2 var(--font); cursor: pointer; }
-.sg-key-water button[aria-pressed="true"] { background: var(--panel-solid); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
-.sg-mini { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 0 }
-.sg-mini i { display: flex; width: 140px; height: 10px; border-radius: 5px; overflow: hidden }
-.sg-mini i u { flex: 1 }
-.sg-mini-n i { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 12%, transparent), var(--c)) }
-.sg-mini em { font-style: normal; font: 600 13px/1.25 var(--font); text-align: left }
+
 @media (max-width: 760px) {
   .sg-key { position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); width: auto; max-width: none; margin: 0 !important;
     max-height: 58vh; overflow: auto; z-index: 900 }
   body.has-site .sg-key { bottom: calc(84px + env(safe-area-inset-bottom)) }
 }
 /* key folds at every size; folded it still shows the colour strip and one line of meaning */
-.sg-key-toggle { display: flex }
-.sg-key.sg-key-shut .sg-key-body { display: none }
-.sg-key.sg-key-shut .sg-key-toggle svg { transform: rotate(-90deg) }
-.sg-key:not(.sg-key-shut) .sg-key-toggle { border-bottom: 1px solid var(--line-2) }
+
 /* key sits bottom-left, right of the area list; it opens upward */
 .leaflet-bottom.leaflet-left .sg-key { margin: 0 0 16px var(--kl, 16px) !important; display: flex; flex-direction: column-reverse }
-.leaflet-bottom.leaflet-left .sg-key:not(.sg-key-shut) .sg-key-toggle { border-bottom: 0; border-top: 1px solid var(--line-2) }
-.sg-key-body { max-height: calc(100vh - 220px); overflow: auto }
+
 .sg-key-grad { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #2F7FD0, #2FA36B 25%, #E2B33A 50%, #E5793A 75%, #C8372D) }
-.sg-key-toggle svg { transform: rotate(180deg) }
-.sg-key.sg-key-shut .sg-key-toggle svg { transform: none }
+
 @media (max-width: 760px) { .leaflet-bottom.leaflet-left .sg-key { margin: 0 !important } }
 .leaflet-bottom.leaflet-left .sg-key { max-width: calc(100vw - var(--kl, 16px) - 32px) }
 body.drawer-open .leaflet-bottom.leaflet-left .sg-key { max-width: calc(100vw - var(--drawer-w, 460px) - var(--kl, 16px) - 32px) }
@@ -320,10 +269,10 @@ body.drawer-open .leaflet-bottom.leaflet-left .sg-key { max-width: calc(100vw - 
    (a blur behind a panel is recomputed on every frame of a pan or zoom); the selected outline's glow too.
    map.js puts the class on those panels only, never on <body>. */
 #side.map-moving, #drawer.map-moving { -webkit-backdrop-filter: none; backdrop-filter: none }
-.sg-map.map-moving path.sg-outline-sel { filter: none }
+
 @media (pointer: coarse), (max-width: 760px) {
   #fx .fx-scan, #fx .fx-grid, #fx .fx-sweep { display: none }
-  .sg-map path.sg-outline-sel { filter: none }
+
 }
 
 /* phone: the month bar sits where the map key and zoom buttons were; keep them off the bar */

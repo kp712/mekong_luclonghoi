@@ -162,7 +162,6 @@ const A = () => window.App || {};
 const L = () => (A().lang ? A().lang() : "en") === "vi" ? "vi" : "en";
 const t = k => { const a = A(); return a.t ? a.t(k) : STR[L()][k] };
 const pick = o => o[L()];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const num = x => L() === "vi" ? String(x).replace(".", ",") : String(x);
 const T = (k, ...a) => { const x = t(k); return typeof x === "function" ? x(...a) : x };
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("calm");
