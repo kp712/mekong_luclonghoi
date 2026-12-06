@@ -1,7 +1,7 @@
 /* vn.js: the Mekong Delta + Tây Ninh on the planner's own map (map.js), so there is one map: zoom out from the 5 Sóc Trăng
    areas to the provinces in sites.PROVINCES. Same look as the areas: white dashed outlines (the 34-province outlines since
    July 2025; the former provinces are points only), a see-through colour layer blended between the points and clipped to the
-   outlines (rain, or rain minus crop water need; salt only within D.salt_km of a station), gold pins with name plates, and a province panel. The colour, pins and key show when
+   outlines (rain, or rain minus crop water need; salt where data/salt_cells.json says a station reads or a rule covers it), gold pins with name plates, and a province panel. The colour, pins and key show when
    zoomed out past COUNTRY_Z (or with a province open); zoomed in, the planner looks as before.
    Data: data/provinces.json (pipeline/build.py), loaded after the app; outlines: VN_GEO (app/vn_geo.js, make_outlines.py).
    Globals used: L, VN_GEO, MapView (its Leaflet map), App, Dash, DISTRICTS. Exposes VnMap.country(). */
@@ -89,7 +89,7 @@ const VnMap = (() => {
   const isPhone = () => window.innerWidth <= 760;
   const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let D = null, P = {}, PL = {}, map = null, polys = {}, pins = {}, gradLayer = null;
+  let D = null, C = null, P = {}, PL = {}, map = null, polys = {}, pins = {}, gradLayer = null;
   // mode: the map colour this phone chose last time (salt the first time)
   let sel = null, view = "avg", yr = "typical", mode = ["salt", "rain", "bal"].includes(store.get("vn-mode")) ? store.get("vn-mode") : "salt", keyOpen = !isPhone(), hov = null, panelOpen = true;
   const curMon = () => (typeof D5 !== "undefined" && D5.mon ? D5.mon() : new Date().getMonth());  // the month slider (extra.js) drives every mode
@@ -111,7 +111,7 @@ const VnMap = (() => {
   const monPpt = (s, m) => (s.monthly && s.monthly[m] != null ? s.monthly[m] : RX.Model.profile(s.months, s.max_ppt, false)[m]);
   /* a place's station has a reading for month m (0-based)? Not so in Jun-Dec: then the month is "no data", or 0 (< 4‰) where a fresh rule covers the place (rule: true) */
   const readAt = (o, m) => { const st = (D.stations || []).find((x) => x.name === (salOf(o) || {}).station); return !st || !st.read || st.read.includes(m); };
-  const ruleAt = (o, m) => !readAt(o, m) && o.lat != null && freshAt(o.lat, o.lon, m);
+  const ruleAt = (o, m) => !readAt(o, m) && o.lat != null && stateAt(o.lat, o.lon, m) === 1;  // the map's own cell, so a place and the map agree
   const salMon = (o, m) => { const s = o && salOf(o); return s && s.level !== "unknown" && s.max_ppt != null ? (readAt(o, m) ? monPpt(s, m) : ruleAt(o, m) ? 0 : null) : null; };
   /* a month the profile gives 0 is not a salt month (under 4‰), not fresh water: it reads "< 4‰", never "0,0‰" */
   const salTxt = (sv) => (sv ? `${num(sv, 1)}‰` : "< 4‰");
@@ -177,8 +177,8 @@ const VnMap = (() => {
   }
   const idw = (pts, lat, lon) => { let w = 0, v = 0; for (const p of pts) { const d2 = (p.lat - lat) ** 2 + ((p.lon - lon) * 0.96) ** 2; if (d2 < 1e-10) return p.v; const q = 1 / (d2 * d2); w += q; v += q * p.v; } return v / w; };
   let range = [0, 1];
-  /* salt: the KTTV stations of this year view, blended between them and clipped to the outlines and to D.salt_km around each
-     station (the same rule as the points' estimates: beyond it there is none; map.js draws the 5 Sóc Trăng areas on top).
+  /* salt: the KTTV stations that read this month of this year view (SaltCells.readers), blended between them where cells.js gives state 0 or 2,
+     clipped to the outlines (map.js draws the 5 Sóc Trăng areas on top).
      rain / rain minus need: every province and the 5 areas, one colour scale for the year. */
   function paint() {
     if (!map || !G || !D) return;  // the month slider can fire before drawMap has made the panes
@@ -188,30 +188,22 @@ const VnMap = (() => {
     document.body.classList.toggle("vn-rainlayer", mode !== "salt");
     let pts, stops, lo = 0, span = 1, colour = null;
     if (mode === "salt") {  // a station colours only the months it has a reading for (s.read; a window station, only its own months)
-      pts = (D.stations || []).filter((s) => s[yr] && (s.window ? s[yr].monthly[mon] != null : !s.read || s.read.includes(mon))).map((s) => ({ lat: s.lat, lon: s.lon, v: monPpt(s[yr], mon) }));
+      const by = Object.fromEntries((D.stations || []).map((s) => [s.name, s]));
+      pts = C ? SaltCells.readers(C, yr, mon).map((n) => by[n]).filter(Boolean).map((s) => ({ lat: s.lat, lon: s.lon, v: monPpt(s[yr], mon) })) : [];
       stops = SALT; lo = 0.5; span = 14.5;
-      colour = (lat, lon) => { const k = cellState(lat, lon, pts); return k === 0 || k === 2 ? [...ramp(stops, (idw(pts, lat, lon) - lo) / span), k === 0 ? 150 : EST_ALPHA] : k === 4 ? [...ramp(stops, (modelAt(lat, lon).v - lo) / span), EST_ALPHA] : CLEAR; };
+      colour = (lat, lon) => { const k = stateAt(lat, lon), q = k === 4 && modelAt(lat, lon); return k === 0 || k === 2 ? [...ramp(stops, (idw(pts, lat, lon) - lo) / span), k === 0 ? 150 : EST_ALPHA] : q ? [...ramp(stops, (q.v - lo) / span), EST_ALPHA] : CLEAR; };
     } else { pts = points().map((p) => ({ lat: p.lat, lon: p.lon, v: pv(p, mon) })); range = yearRange(); stops = mode === "rain" ? BLUE : DIV; lo = range[0]; span = Math.max(1e-6, range[1] - range[0]); }
     const rings = Object.values(G.province).flatMap((rs) => rs.map(ringPts));
     colour = colour || ((lat, lon) => ramp(stops, (idw(pts, lat, lon) - lo) / span));
-    const url = pts.length || (mode === "salt" && M) ? clipImage(MAIN, rings, 110, 150, colour, 700) : "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const url = (mode === "salt" ? C : pts.length) ? clipImage(MAIN, rings, 110, 150, colour, 700) : "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
     if (gradLayer) gradLayer.setUrl(url); else gradLayer = L.imageOverlay(url, [[MAIN.s, MAIN.w], [MAIN.n, MAIN.e]], { pane: "vn-grad", interactive: false }).addTo(map);
-    paintRest(mode === "salt" ? pts : null, rings);
+    paintRest(mode === "salt" && C, rings);
   }
-  /* What colours a cell in the salt layer this month, in this order: 0 a station with a reading within D.salt_km; 1 a fresh rule (the dry-season
-     bound, pipeline/limits.py is_fresh, or the wet-season rule, limits.wet_fresh: colour only, never a reading); 2 an estimate from a station
-     within D.salt_est_km (lighter); 4 the model fill (as light as 2); 3 nothing (grey, only while the model is missing). Data saved before the estimate ring or the wet rule has neither: states 2 and the wet part of 1 never occur. */
+  /* What colours a cell in the salt layer this month: 0 a station with a reading within 25 km; 1 a fresh rule (colour only, never a reading);
+     2 an estimate from a station within 50 km (lighter); 4 the model fill (as light as 2); 3 nothing (grey). Decided in pipeline/salt_cells.py,
+     read from data/salt_cells.json (cells.js): the layer is blank until that file has loaded. */
   const FRESH_RGB = [176, 210, 238, 165], GREY_RGB = [120, 120, 120, 100], EST_ALPHA = 85, CLEAR = [0, 0, 0, 0];
-  const kmTo = (la, lo, a, b) => Math.hypot((la - a) * 111.32, (lo - b) * 111.32 * Math.cos(la * Math.PI / 180));
-  function freshAt(la, lo, m = mon) {
-    const F = D.salt_fresh, W = D.salt_wet;
-    return !!(F && F.mouths.every(([a, b, sl]) => kmTo(la, lo, a, b) > F.km + sl)) ||
-      !!(W && W.months.includes(m + 1) && lo < W.west_of && W.mouths.every(([a, b, sl]) => kmTo(la, lo, a, b) > W.km + sl) && W.notices.every(([a, b]) => kmTo(la, lo, a, b) > W.exclude_km));
-  }
-  function cellState(la, lo, pts) {
-    const d = Math.min(Infinity, ...pts.map((p) => kmTo(la, lo, p.lat, p.lon)));
-    return d <= D.salt_km ? 0 : freshAt(la, lo) ? 1 : d <= (D.salt_est_km || D.salt_km) ? 2 : modelAt(la, lo) ? 4 : 3;
-  }
+  const stateAt = (la, lo, m = mon, v = yr) => (C ? SaltCells.at(C, v, m, la, lo) : null);
   /* the model fill (data/salt_model.json, pipeline/salt_model.py): a value for every land cell in every month and both views; null while it loads or
      if the file is missing, then the cells it would fill stay grey. Cells are a lattice of mask chars; a point takes the nearest masked cell within one step. */
   let M = null;
@@ -241,9 +233,9 @@ const VnMap = (() => {
     return [fill(t("modelV"), { v: num(q.v, 0) }), fill(t("modelN"), { e: num(q.err, 0), h: fill(t(how), { n: q.n }) })];
   }
   let freshLayer = null;
-  function paintRest(pts, rings) {
-    if (!pts) { if (freshLayer) freshLayer.setOpacity(0); return; }
-    const url = clipImage(MAIN, rings, 110, 150, (la, lo) => [CLEAR, FRESH_RGB, CLEAR, GREY_RGB, CLEAR][cellState(la, lo, pts)], 700);
+  function paintRest(on, rings) {
+    if (!on) { if (freshLayer) freshLayer.setOpacity(0); return; }
+    const url = clipImage(MAIN, rings, 110, 150, (la, lo) => [CLEAR, FRESH_RGB, CLEAR, GREY_RGB, CLEAR][stateAt(la, lo)], 700);
     if (freshLayer) { freshLayer.setUrl(url); freshLayer.setOpacity(1); } else freshLayer = L.imageOverlay(url, [[MAIN.s, MAIN.w], [MAIN.n, MAIN.e]], { pane: "vn-grad", interactive: false }).addTo(map);
   }
   /* the month slider's salt line in the country view: the points on screen, not the 5 Sóc Trăng areas (null zoomed in) */
@@ -724,6 +716,7 @@ ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${
       D = d;
       d.provinces.forEach((p) => { P[p.id] = p; });
       d.places.forEach((x) => { PL[x.id] = x; });
+      fetch("data/salt_cells.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => { if (x && x.states) { C = x; paint(); drawKey(); render(); slider(); } });
       fetch("data/salt_model.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => { if (x && x.mask) { M = prepModel(x); paint(); drawKey(); } });
       map.attributionControl.addAttribution('<a href="https://data.humdata.org/dataset/cod-ab-vnm" target="_blank" rel="noopener">Provinces: OCHA COD-AB v02, CC BY-IGO</a> · <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">Sóc Trăng districts: geoBoundaries, CC BY 3.0 IGO</a>');
       drawMap();

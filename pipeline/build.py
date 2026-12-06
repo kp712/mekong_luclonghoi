@@ -13,6 +13,7 @@ from datetime import date
 import hls
 import limits
 import ndvi
+import salt_cells
 import salt_model
 from make_outlines import SRC as OUTLINE_SRC
 import salinity
@@ -28,6 +29,7 @@ OUT = ROOT / "docs" / "data" / "sites.json"
 BUILDER_OUT = ROOT / "docs" / "app" / "builder.js"  # the Plan Lab's constants (write_builder)
 PROV_OUT = ROOT / "docs" / "data" / "provinces.json"  # the 6 provinces and their 14 province points (the map)
 MODEL_OUT = ROOT / "docs" / "data" / "salt_model.json"  # the salt map's model fill (pipeline/salt_model.py), read by vn.js
+CELLS_OUT = ROOT / "docs" / "data" / "salt_cells.json"  # the salt map's cell states (pipeline/salt_cells.py), read by vn.js
 
 # Canal water of a rotation (FAO Manual 3 section 4.4, month by month): crop water use (FAO-56 Table 12 crop factor x ET0),
 # plus for flooded rice 200 mm to soak the soil the month before sowing, a 100 mm water layer at sowing and 4 mm/day seepage
@@ -950,27 +952,23 @@ def place(f, pr, rotations, chirps, imerg):
 
 
 def salt_fresh(db=None):
-    """The fresh bound for the Vietnam map (docs/app/vn.js): beyond km of every mouth less its slack, a point is past the longest
-    4‰ reach KTTV printed (limits.is_fresh), so it is coloured 'under 4‰, not a reading'. None while no bulletin carries a reach."""
+    """The fresh bound's numbers for the Vietnam map's key (docs/app/vn.js); the cells it covers are decided in salt_cells.py: beyond km of every
+    mouth less its slack, a point is past the longest 4‰ reach KTTV printed (limits.is_fresh). None while no bulletin carries a reach."""
     db = db or salinity.DATA
     reach = salinity.max_reach(db)
     if reach is None:
         return None
     ds = sorted(d for d, b in db["bulletins"].items() if b.get("limits"))
-    return {"km": round(limits.FRESH_MARGIN * reach, 1), "reach": reach, "years": f"{ds[0][:4]}–{ds[-1][:4]}",
-            "mouths": [[round(la, 4), round(lo, 4), sl] for la, lo, sl in limits.mouths(db["stations"])]}
+    return {"km": round(limits.FRESH_MARGIN * reach, 1), "reach": reach, "years": f"{ds[0][:4]}–{ds[-1][:4]}"}
 
 
-def salt_wet(db=None):
-    """The wet-season fresh rule for the Vietnam map (docs/app/vn.js): wet_rule.json, the mouths and the Cà Mau notice stations it
-    stays away from (limits.wet_fresh). None while no rule file exists."""
-    db = db or salinity.DATA
+def salt_wet():
+    """The wet-season fresh rule's months, distance and source for the Vietnam map's key (docs/app/vn.js); the cells it covers are decided in
+    salt_cells.py (limits.wet_fresh). None while no rule file exists."""
     rule = limits.wet_rule()
     if rule is None:
         return None
-    return {**{k: rule[k] for k in ("months", "km", "west_of", "exclude_km", "source")},
-            "mouths": [[round(la, 4), round(lo, 4), sl] for la, lo, sl in limits.mouths(db["stations"])],
-            "notices": [[s["lat"], s["lon"]] for s in db["stations"].values() if s.get("from") == "camau_notice"]}
+    return {k: rule[k] for k in ("months", "km", "source")}
 
 
 def write_dated(path, data):
@@ -1118,8 +1116,11 @@ def build():
                            "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "provinces": provinces,
                            "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_est_km": salinity.SALT_EST_KM, "salt_fresh": salt_fresh(), "salt_wet": salt_wet()})
     print("wrote", PROV_OUT, len(provinces), "provinces,", len(places), "province points")
-    write_dated(MODEL_OUT, salt_model.export(salt_model.model(salinity.DATA)))
+    fill = salt_model.export(salt_model.model(salinity.DATA))
+    write_dated(MODEL_OUT, fill)
     print("wrote", MODEL_OUT)
+    write_dated(CELLS_OUT, salt_cells.export(salt_cells.make(salinity.DATA, area_bounds(salinity.DATA["area"]), fill)))
+    print("wrote", CELLS_OUT)
 
 
 if __name__ == "__main__":
