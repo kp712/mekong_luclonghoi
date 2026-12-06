@@ -3,9 +3,8 @@
    there is saved back here with "Lưu vào Ruộng của tôi". Reads DATA, RX.Model, MapView, window.App. */
 const Dash = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch (e) { return d } };
-  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
-  const lang = () => (window.App && App.lang && App.lang()) || "vi";
+  const get = Prefs.getJson, put = Prefs.setJson;
+  const lang = () => Prefs.lang;
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.vi || o.en || "");
   const nf = (x, d = 0) => { const s = (+x).toFixed(d); return lang() === "vi" ? s.replace(".", ",") : s };
   let CM = Season.now().getMonth();   /* the month on show: today, or the month being played in the year simulation */
@@ -1311,7 +1310,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   function saveFromMap() {
     const A = window.App; if (!A || !A.site || !A.site()) return;
     const s = A.site(), cur = A.cur ? A.cur() : "rice3", w = A.weights ? A.weights() : null, m = A.mode ? A.mode() : "typical";
-    let wf = { p: 1, m: 0 }; try { wf = JSON.parse(localStorage.getItem("mre-wf2") || "null") || wf } catch (e) {}
+    const wf = Prefs.getJson("mre-wf2", null) || { p: 1, m: 0 };
     const base = (editing && st.fields.find((f) => f.id === editing)) || (A.fieldId && st.fields.find((f) => f.id === A.fieldId())) || null;   /* the field open in the planner, if any */
     const f = base || { id: "f" + Date.now(), name: T("fieldN")(st.fields.length + 1), size: null };
     Object.assign(f, { site: s.id, rot: A.planId ? A.planId() : null, weights: w, goal: null, year: m === "elnino" ? "elnino" : null, crop: A.upCrop ? A.upCrop() : null, seasons: SEAS_OF[cur] || ["R", "R", "R"], wfP: wf.p, wfM: wf.m, savedAt: Date.now() });

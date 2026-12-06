@@ -3,7 +3,7 @@
    the home page tips, and the crop-loss forecast. */
 const SrcExtra = (() => {
   const $ = (s, r = document) => r.querySelector(s);
-  const lang = () => (typeof App !== "undefined" && App.lang ? App.lang() : "vi");
+  const lang = () => Prefs.lang;
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.en || "");
   const T = {
     h: { vi: "Nguồn thêm trong bản nháp này", en: "More sources used in this draft" },

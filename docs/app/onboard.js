@@ -4,7 +4,7 @@
    Shown once each (localStorage mre-onb1 / mre-onb2); Settings > Guided tour replays it. */
 const Onboard = (() => {
   const $ = (s) => document.querySelector(s);
-  const lang = () => (typeof App !== "undefined" && App.lang ? App.lang() : "vi");
+  const lang = () => Prefs.lang;
   const L = (o) => o[lang()] || o.en;
   const get = (k) => { try { return localStorage.getItem(k) } catch (e) { return "1" } };
   const put = (k) => { try { localStorage.setItem(k, "1") } catch (e) {} };

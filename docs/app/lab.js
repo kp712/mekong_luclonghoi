@@ -1,7 +1,7 @@
 /* Plan Lab for Draft 4 "Sigma": "Test your own plan". Ported from drafts/sigma/ref/draft3.html lines 4723-5192
    (engine + text copied verbatim from 4728-4961; the UI is rewritten for the dark shell).
    Needs the globals DATA, EXTRA, BUILDER (data.js), STR (strings.js) and window.App
-   ({ t, lang, site, go }; optional: guide(), mode(), weights(), upCrop()). Public API: Lab.render(rootEl), Lab.refresh(). */
+   ({ t, site, go }; optional: guide(), mode(), weights(), upCrop()). Public API: Lab.render(rootEl), Lab.refresh(). */
 const Lab = (() => {
 "use strict";
 const B = BUILDER, C = B.const;
@@ -159,7 +159,7 @@ Object.assign(STR.vi, { plGuideBtn: "Cách dùng trang này" });
 const $ = s => root.querySelector(s);
 const $$ = s => [...root.querySelectorAll(s)];
 const A = () => window.App || {};
-const L = () => (A().lang ? A().lang() : "en") === "vi" ? "vi" : "en";
+const L = () => Prefs.lang;
 const t = k => { const a = A(); return a.t ? a.t(k) : STR[L()][k] };
 const pick = o => o[L()];
 const num = x => L() === "vi" ? String(x).replace(".", ",") : String(x);

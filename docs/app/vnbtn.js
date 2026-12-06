@@ -5,7 +5,7 @@
   const $ = (s) => document.querySelector(s);
   const T = { btn: { vi: "ĐBSCL", en: "Mekong Delta" }, link: { vi: "Bản đồ ĐBSCL", en: "Mekong Delta map" },
     title: { vi: "Xem Đồng bằng sông Cửu Long và Tây Ninh trên cùng bản đồ", en: "See the Mekong Delta and Tây Ninh on the same map" } };
-  const lang = () => (window.App && App.lang ? App.lang() : "vi");
+  const lang = () => Prefs.lang;
   const L = (o) => o[lang()] || o.vi;
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/></svg>';
   function go() {
@@ -27,7 +27,7 @@
       if (e.target.closest && e.target.closest("#hmVn")) { e.preventDefault(); go(); return; }
       if (e.target.closest && e.target.closest("#lEn, #lVi")) setTimeout(labels, 0);
     });
-    if (window.RX && RX.Core && RX.Core.onLang) RX.Core.onLang(() => setTimeout(labels, 0));
+    Prefs.onLang(() => setTimeout(labels, 0));
     labels();
     if (location.hash === "#vietnam") go();
   }

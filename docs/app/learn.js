@@ -13,8 +13,8 @@ const Learn = (() => {
   const LOSS = { none: 0, little: 0.1, some: 0.3, most: 0.6 };   /* answers -> reported loss; a typed % overrides */
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const store = {
-    get() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } },
-    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+    get() { return Prefs.getJson(KEY, []); },
+    set(v) { Prefs.setJson(KEY, v); }
   };
   let mem = null;
   const all = () => (mem || (mem = store.get()));
