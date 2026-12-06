@@ -1,5 +1,5 @@
 {
- "_readme": "Coordinates of the 28 KTTV salinity stations in data/raw/salinity_kttv_vietnam.json. No published coordinates were found (KTTV/NCHMF bulletins give each station's river, province and distance from the river mouth), so every entry is approximate: An Định and Sơn Đốc are placed at their published distance up the river's OpenStreetMap centre line; every other point is where OpenStreetMap Nominatim places the station's town, commune or (where OSM maps it) the hydrological station, not a surveyed location. Stations whose commune is not in OSM use a nearby substitute (An Thuận, Bến Trại, Hòa Bình); error can be 10 km or more. river is the river named in the bulletin.",
+ "_readme": "Coordinates of the 28 KTTV salinity stations in data/raw/salinity_kttv_vietnam.json. No published coordinates were found (KTTV/NCHMF bulletins give each station's river, province and distance from the river mouth), so every entry is approximate: An Định and Sơn Đốc are placed at their published distance up the river's OpenStreetMap centre line; every other point is where OpenStreetMap Nominatim places the station's town, commune or (where OSM maps it) the hydrological station, not a surveyed location. Stations whose commune is not in OSM use a nearby substitute (An Thuận, Bến Trại, Hòa Bình); error can be 10 km or more. river is the river named in the bulletin. The 16 stations marked from=namb_map come from the KTTV Nam Bộ maps of Mar 2024 and Mar 2022 (salinity_namb_maps.json): their position is fitted from the map image, error 1-10 km, and their river is not known.",
  "stations": {
   "An Ninh": {
    "lat": 9.8623653,
@@ -279,6 +279,182 @@
    "source": {
     "title": "OpenStreetMap Nominatim, place 'Trạm thủy văn Đại Ngãi'",
     "url": "https://nominatim.openstreetmap.org/search?format=json&countrycodes=vn&q=Tr%E1%BA%A1m+th%E1%BB%A7y+v%C4%83n+%C4%90%E1%BA%A1i+Ng%C3%A3i"
+   }
+  },
+  "Thới Bình": {
+   "lat": 9.3714,
+   "lon": 105.1096,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p4.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p4.jpg"
+   }
+  },
+  "Phước Long": {
+   "lat": 9.3831,
+   "lon": 105.3969,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p4.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p4.jpg"
+   }
+  },
+  "Chủ Chi": {
+   "lat": 9.3174,
+   "lon": 105.3228,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p4.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p4.jpg"
+   }
+  },
+  "Cà Mau": {
+   "lat": 9.1762,
+   "lon": 105.1508,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p4.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p4.jpg"
+   }
+  },
+  "Bạc Liêu": {
+   "lat": 9.2855,
+   "lon": 105.7239,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p4.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p4.jpg"
+   }
+  },
+  "Ngã Năm": {
+   "lat": 9.5332,
+   "lon": 105.5592,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p4.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p4.jpg"
+   }
+  },
+  "Cầu Đỏ": {
+   "lat": 9.606,
+   "lon": 105.3668,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p4.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p4.jpg"
+   }
+  },
+  "Long Thạnh": {
+   "lat": 9.864,
+   "lon": 105.2463,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p4.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p4.jpg"
+   }
+  },
+  "Đường Đức": {
+   "lat": 9.8012,
+   "lon": 106.0526,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p3.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p3.jpg"
+   }
+  },
+  "Long Toàn": {
+   "lat": 9.6357,
+   "lon": 106.4782,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p3.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p3.jpg"
+   }
+  },
+  "Đức Mỹ": {
+   "lat": 10.031,
+   "lon": 106.2641,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p3.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p3.jpg"
+   }
+  },
+  "Láng Thé": {
+   "lat": 9.9881,
+   "lon": 106.3077,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p3.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p3.jpg"
+   }
+  },
+  "Mỹ Tho": {
+   "lat": 10.355,
+   "lon": 106.3761,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p2.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p2.jpg"
+   }
+  },
+  "Kim Sơn": {
+   "lat": 10.3216,
+   "lon": 106.2281,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p2.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p2.jpg"
+   }
+  },
+  "Mỹ Hóa": {
+   "lat": 10.2079,
+   "lon": 106.3514,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p2.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p2.jpg"
+   }
+  },
+  "Cầu Nối": {
+   "lat": 10.4787,
+   "lon": 106.6124,
+   "river": "",
+   "approximate": true,
+   "from": "namb_map",
+   "source": {
+    "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p2.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
+    "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p2.jpg"
    }
   }
  }

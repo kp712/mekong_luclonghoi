@@ -38,7 +38,8 @@ def load():
     text = make_outlines.OUT.read_text(encoding="utf-8")
     g = json.loads(text[text.index("{"):text.rindex("}") + 1])
     kttv = json.loads((RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))
-    return {"bulletins": kttv["bulletins"], "forecast": kttv.get("forecast"),
+    namb = json.loads((RAW / "salinity_namb_maps.json").read_text(encoding="utf-8"))["maps"]  # KTTV Nam Bộ max-salinity maps, typed by hand
+    return {"bulletins": {**kttv["bulletins"], **{d: {"url": m["urls"][0], "readings": m["readings"]} for d, m in namb.items()}}, "forecast": kttv.get("forecast"),
             "stations": json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"],
             "open": json.loads((RAW / "salinity_open_series.json").read_text(encoding="utf-8"))["stations"],
             "table": json.loads((RAW / "salinity_stations.json").read_text(encoding="utf-8"))["stations"],
@@ -228,6 +229,8 @@ def nearest_station(db, lat, lon):
     for n in names:
         if n not in db["stations"]:
             raise ValueError(f"no coordinates for KTTV station {n}")
+    # a map-only station (Nam Bộ maps) serves a point only once it has both a typical and an El Niño season; before that it only colours the map
+    names = [n for n in names if db["stations"][n].get("from") != "namb_map" or all(station_views(db, n))]
     return min(((n, km_between(lat, lon, db["stations"][n]["lat"], db["stations"][n]["lon"])) for n in names), key=lambda x: x[1])
 
 

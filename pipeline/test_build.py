@@ -1030,7 +1030,7 @@ def test_kttv_station_coords():
     assert names <= set(st), names - set(st)
     for n, s in st.items():
         assert 8.3 <= s["lat"] <= 11.2 and 104.4 <= s["lon"] <= 107.1, n
-        assert s["source"]["url"] and type(s["approximate"]) is bool and s["river"], n
+        assert s["source"]["url"] and type(s["approximate"]) is bool and (s["river"] or s.get("from") == "namb_map"), n
 
 
 def kttv_raw():
@@ -1599,9 +1599,9 @@ def test_max_reach():
 
 
 def test_coverage_today():
-    """Station shares equal the handoff's numbers (30-76% per province); the fresh bound only moves cells out of the gap."""
+    """Station shares: the handoff's 30-76% per province plus the 16 Nam Bộ map stations (6 Dec 2026); the fresh bound only moves cells out of the gap."""
     base = coverage.shares()
-    want = {"tay_ninh": .35, "dong_thap": .31, "an_giang": .30, "vinh_long": .76, "can_tho": .52, "ca_mau": .34}
+    want = {"tay_ninh": .36, "dong_thap": .35, "an_giang": .35, "vinh_long": .86, "can_tho": .62, "ca_mau": .78}
     for pid, w in want.items():
         assert abs(base[pid]["station"] - w) <= .03, (pid, base[pid])
         assert abs(sum(base[pid].values()) - 1) < 1e-9 and base[pid]["fresh"] == 0 == base[pid]["estimate"]
@@ -1644,6 +1644,37 @@ def test_peak_wording():
     assert "average peak" not in t and "độ mặn cao nhất trung bình" not in t
     assert "typical highest reading" in t and "độ mặn cao nhất thường gặp" in t
 
+
+def test_namb_vs_bulletin():
+    """The hand-typed Nam Bộ maps: where the national bulletins exist (2024), a map's maximum over 20-25 Mar cannot exceed the larger of the two
+    10-day maxima (11-20 and 21-31 Mar); new stations are in no national bulletin, are placed (approximate) and are merged into salinity.DATA;
+    no two spellings of one name; a map-only station serves a point only with both a typical and an El Niño season."""
+    import unicodedata
+    maps = json.loads((build.RAW / "salinity_namb_maps.json").read_text(encoding="utf-8"))["maps"]
+    kttv = kttv_raw()
+    st = json.loads((build.RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
+    flat = lambda n: unicodedata.normalize("NFD", n).replace("\u0111", "d").replace("\u0110", "D").encode("ascii", "ignore").decode().lower().replace(" ", "")
+    for day, m in maps.items():
+        assert day not in kttv and day == m["period"][1] and m["urls"]
+        if m["checked"]:
+            near = [b for d, b in kttv.items() if m["period"][0] <= d <= "2024-03-31"]
+            assert len(near) == 2
+            for n, v in m["checked"].items():
+                top = max(b["readings"][n] for b in near if n in b["readings"])
+                assert v <= top, (n, v, top)
+        for n, v in m["readings"].items():
+            assert not any(n in b["readings"] for b in kttv.values()) and st[n]["approximate"] is True and st[n]["from"] == "namb_map", n
+            assert salinity.DATA["bulletins"][day]["readings"][n] == v and 0 <= v <= 35
+        names = list(m["readings"]) + list(m["checked"])
+        assert len({flat(n) for n in names}) == len(names)
+    assert sum(1 for s in st.values() if s.get("from") == "namb_map") == len(maps["2024-03-25"]["readings"]) == 16
+    both = {n for n in maps["2024-03-25"]["readings"] if all(salinity.station_views(salinity.DATA, n))}
+    assert both == set(maps["2022-03-28"]["readings"]) & set(maps["2024-03-25"]["readings"]) and len(both) == 12
+    only24 = set(maps["2024-03-25"]["readings"]) - both  # Đường Đức, Đức Mỹ, Láng Thé, Kim Sơn: El Niño season only
+    assert only24 == {"Đường Đức", "Đức Mỹ", "Láng Thé", "Kim Sơn"}
+    # a point on a one-view map station is served by the next nearest complete station, or none
+    n, km = salinity.nearest_station(salinity.DATA, st["Kim Sơn"]["lat"], st["Kim Sơn"]["lon"])
+    assert n not in only24 and km > 0
 
 if __name__ == "__main__":
     import sys
