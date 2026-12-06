@@ -36,16 +36,23 @@ Question: what credible salinity data can colour all 6 provinces, in the order m
 
 **Province share (5 Dec 2026, `python3 pipeline/coverage.py`; 0.02° cells inside each province).** Station = within 25 km of a KTTV station. Fresh = beyond 1.1 × the longest 4‰ reach printed in the stored bulletins (125 km, 2024–2026) from every river mouth, less the mouth's slack. The Nam Bộ maps and the Cà Mau notices carry no coordinates, so their share is still not computed (each needs an approximate station table first, as `kttv_stations.json` has for the KTTV stations).
 
-| Province | Station | Fresh | Gap |
-|---|---|---|---|
-| Tây Ninh | 35% | 18% | 46% |
-| Đồng Tháp | 31% | 0% | 69% |
-| An Giang | 30% | 0% | 70% |
-| Vĩnh Long | 76% | 0% | 24% |
-| Cần Thơ | 52% | 0% | 48% |
-| Cà Mau | 34% | 0% | 66% |
+| Province | Station before | Station after the Nam Bộ maps | Fresh | Gap now |
+|---|---|---|---|---|
+| Tây Ninh | 35% | 36% | 18% | 46% |
+| Đồng Tháp | 31% | 35% | 0% | 65% |
+| An Giang | 30% | 35% | 0% | 65% |
+| Vĩnh Long | 76% | 86% | 0% | 14% |
+| Cần Thơ | 52% | 62% | 0% | 38% |
+| Cà Mau | 34% | 78% | 0% | 22% |
 
-The fresh bound helps only Tây Ninh (+18 points). Every other province keeps a gap of 24–70% that only more stations can fill.
+The fresh bound helps only Tây Ninh (+18 points). Every other province keeps a gap of 14–65% that only more stations can fill.
+
+### Result of the Nam Bộ maps and the Cà Mau notices (6 Dec 2026)
+- **Cà Mau notices: stopped at the gate.** Searching the Cà Mau portal finds rounds of 2025 (round 5 sampled 31 Jul 2025, round 20 on 13 Nov 2025, rounds 21 and 22) and 2026 rounds 4, 8, 9, 11, 12, but none from January to April 2026. The two 2025 notices read give only ranges per group of sites (for example "13 sites 0–6‰, others 7–22‰") and no per-site value in their text, so they cannot be typed as station readings. No peak-season round exists, so nothing was built.
+- **Nam Bộ maps: built for two seasons.** The 20–25 Mar 2024 map (4 images, an El Niño season) and the 18–28 Mar 2022 map (1 image, a typical season) were typed at 2× zoom into `data/raw/salinity_namb_maps.json`. 16 new in-area stations (8 Cà Mau/Bạc Liêu/Kiên Giang, 4 Sóc Trăng–Trà Vinh, 3 Tiền Giang/Bến Tre, 1 Long An); 12 of them have both seasons, 4 (Đường Đức, Đức Mỹ, Láng Thé, Kim Sơn) only 2024. 25 stations also in the national bulletins were typed as a check: every map value is at most the bulletin's 10-day maximum (equal for Gành Hào, An Ninh, Sóc Trăng).
+- **Left out, not guessed:** An Lạc Tây (1.2 on p1 and p4, 1.8 on p3), Sóc Cung (two values), the "Định" point 6.9, a hidden "S…" point, Đồng Tâm (dot hidden), and Ho Chi Minh City points. Positions are not on the maps: they were fitted from the map's pixels on known stations (error 1–10 km), so all 16 are approximate.
+- **Other dry seasons:** 2020 and 2021 posts are daily bulletins and tables, not this map; 2022 has weekly maps (21 Mar, 28 Mar, 6 Apr…); 2023 has no posts; 2024 has 20. More maps would add seasons per station (salt months need 2 seasons at 4‰).
+- **Behaviour change:** a map-only station serves a province point only once it has both a typical and an El Niño season (`salinity.nearest_station`). Former Cà Mau and Bạc Liêu now get an estimate (high), former Tiền Giang one from Mỹ Tho (low), former Bến Tre one from Mỹ Hóa (medium; was An Định, low). All rest on one season per view.
 
 ## Layer 2: reported fresh limits
 
@@ -104,7 +111,7 @@ Wording fix for `SOURCES.md` line 179 (done 6 Dec 2026): the Sóc Trăng table's
 | An Giang | 30% | Upper delta fresh by distance. Kiên Giang side: Cái Sắn canal 1‰ line only; Rạch Giá/Gò Quao/An Ninh stay as is (no estimate for Rạch Giá). |
 | Vĩnh Long | 76% | Already good. Vĩnh Long XMAN bulletins would add about 20 stations but only 4 issues are online. |
 | Cần Thơ | 52% | Former Sóc Trăng interior: no open series. Nam Bộ maps (Mỹ Thanh, Thạnh Phú) and Quản Lộ–Phụng Hiệp are the leads. |
-| Cà Mau | 34% | Former Bạc Liêu and Cà Mau interior: shrimp-water notices (2026 only) and Nam Bộ maps. |
+| Cà Mau | 34% → 78% | Filled by the Nam Bộ maps (6 Dec 2026). The shrimp-water notices have no peak-season round. |
 
 ## Blocked or unfound URLs
 
