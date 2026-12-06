@@ -1,0 +1,292 @@
+{
+ "_readme": "Highest daily salinity (permille) at 5-7 stations on the issue day of the weekly water-resources bulletin of the Southern Institute of Water Resources Research (VAWR/SIWRR), Appendix 3 'Cap nhat va du bao do man lon nhat' (update and forecast). Only the first column (the issue day) is kept; the later columns are forecasts, and the bulletin does not say which days are measured, so these are anchors for the June fit in pipeline/salt_model.py only: never map stations, never a place's estimate. '<1' is stored as 0.5 with lt=true. The 2023 issues are https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-<d>_6_2023.pdf. The December 2023 issues are image-based and could not be read. Read in Ken's PC browser pane with an in-page PDF decoder (research/salinity-100pct.md).",
+ "anchors": [
+  {
+   "date": "2022-05-26",
+   "station": "An Thuận",
+   "ppt": 7.5,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan26-dubaonguonnuoc-26_5_2022a.pdf"
+  },
+  {
+   "date": "2022-05-26",
+   "station": "Vàm Kênh",
+   "ppt": 7.0,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan26-dubaonguonnuoc-26_5_2022a.pdf"
+  },
+  {
+   "date": "2022-05-26",
+   "station": "Cầu Quan",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan26-dubaonguonnuoc-26_5_2022a.pdf"
+  },
+  {
+   "date": "2022-05-26",
+   "station": "Trà Vinh",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan26-dubaonguonnuoc-26_5_2022a.pdf"
+  },
+  {
+   "date": "2022-05-26",
+   "station": "Gò Quao",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan26-dubaonguonnuoc-26_5_2022a.pdf"
+  },
+  {
+   "date": "2022-05-26",
+   "station": "Mỹ Hóa",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan26-dubaonguonnuoc-26_5_2022a.pdf"
+  },
+  {
+   "date": "2022-05-26",
+   "station": "Đại Ngãi",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan26-dubaonguonnuoc-26_5_2022a.pdf"
+  },
+  {
+   "date": "2022-06-02",
+   "station": "An Thuận",
+   "ppt": 10.8,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan27-dubaonguonnuoc-02_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-02",
+   "station": "Vàm Kênh",
+   "ppt": 8.9,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan27-dubaonguonnuoc-02_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-02",
+   "station": "Cầu Quan",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan27-dubaonguonnuoc-02_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-02",
+   "station": "Trà Vinh",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan27-dubaonguonnuoc-02_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-02",
+   "station": "Gò Quao",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan27-dubaonguonnuoc-02_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-02",
+   "station": "Mỹ Hóa",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan27-dubaonguonnuoc-02_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-02",
+   "station": "Đại Ngãi",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan27-dubaonguonnuoc-02_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-09",
+   "station": "An Thuận",
+   "ppt": 11.3,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan28-dubaonguonnuoc-09_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-09",
+   "station": "Vàm Kênh",
+   "ppt": 5.2,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan28-dubaonguonnuoc-09_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-09",
+   "station": "Cầu Quan",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan28-dubaonguonnuoc-09_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-09",
+   "station": "Trà Vinh",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan28-dubaonguonnuoc-09_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-09",
+   "station": "Gò Quao",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan28-dubaonguonnuoc-09_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-09",
+   "station": "Mỹ Hóa",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan28-dubaonguonnuoc-09_6_2022a.pdf"
+  },
+  {
+   "date": "2022-06-09",
+   "station": "Đại Ngãi",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan28-dubaonguonnuoc-09_6_2022a.pdf"
+  },
+  {
+   "date": "2023-06-01",
+   "station": "Trà Vinh",
+   "ppt": 4.6,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-1_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-01",
+   "station": "Mỹ Hóa",
+   "ppt": 2.6,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-1_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-01",
+   "station": "Cầu Quan",
+   "ppt": 1.1,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-1_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-01",
+   "station": "Gò Quao",
+   "ppt": 2.0,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-1_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-01",
+   "station": "Đại Ngãi",
+   "ppt": 4.3,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-1_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-08",
+   "station": "Trà Vinh",
+   "ppt": 3.9,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-8_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-08",
+   "station": "Mỹ Hóa",
+   "ppt": 1.5,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-8_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-08",
+   "station": "Cầu Quan",
+   "ppt": 2.8,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-8_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-08",
+   "station": "Gò Quao",
+   "ppt": 3.4,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-8_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-08",
+   "station": "Đại Ngãi",
+   "ppt": 2.8,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-8_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-15",
+   "station": "Trà Vinh",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-15_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-15",
+   "station": "Mỹ Hóa",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-15_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-15",
+   "station": "Cầu Quan",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-15_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-15",
+   "station": "Gò Quao",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-15_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-15",
+   "station": "Đại Ngãi",
+   "ppt": 0.5,
+   "lt": true,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-15_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-22",
+   "station": "Trà Vinh",
+   "ppt": 2.3,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-22_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-22",
+   "station": "Mỹ Hóa",
+   "ppt": 0.6,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-22_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-22",
+   "station": "Cầu Quan",
+   "ppt": 1.0,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-22_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-22",
+   "station": "Gò Quao",
+   "ppt": 2.5,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-22_6_2023.pdf"
+  },
+  {
+   "date": "2023-06-22",
+   "station": "Đại Ngãi",
+   "ppt": 1.2,
+   "lt": false,
+   "url": "https://vawr.org.vn/Upload/DUBAO-CANHBAO/ĐBSCL/NGUỒN NƯỚC/bantintuan-dubaonguonnuoc-22_6_2023.pdf"
+  }
+ ]
+}

@@ -23,7 +23,7 @@ SALT_HIGH, SALT_MED = 15, 4  # ‰ cut-offs of the salinity level rule (see sali
 SALT_SEASONS = (1999, 2026)
 SALT_KM = 25  # a province point takes its nearest KTTV station's salinity only this close (km, team rule); else no estimate
 SALT_EST_KM = 50  # from SALT_KM to here a point takes its nearest station's salinity as a Low-confidence estimate (far_km), 6 Dec 2026 (Ken)
-WINDOW_FROM = ("namb_map", "camau_notice")  # kttv_stations.json "from" of stations with short windows, not seasons
+WINDOW_FROM = ("namb_map", "camau_notice", "kg_survey")  # kttv_stations.json "from" of stations with short windows, not seasons
 UNKNOWN = "unknown"  # salinity level of a place with no salinity estimate (the province averages): salt is not assessed there# The 24 full Dec-Nov seasons where NASA POWER, NASA GPM and NASA MODIS all have data; data/raw holds longer records.
 SALT_ELNINO = {int(r[1]) for r in (ln.split() for ln in (RAW / "roni.txt").read_text(encoding="utf-8").splitlines())
                if r[:1] == ["DJF"] and float(r[2]) >= 0.5}
@@ -42,6 +42,7 @@ def load():
     kttv = json.loads((RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))
     namb = json.loads((RAW / "salinity_namb_maps.json").read_text(encoding="utf-8"))["maps"]  # KTTV Nam Bộ max-salinity maps, typed by hand
     namb |= json.loads((RAW / "salinity_camau_notices.json").read_text(encoding="utf-8"))["notices"]  # Cà Mau shrimp-water notices, May-Aug 2026
+    namb |= json.loads((RAW / "salinity_kg_survey_2020.json").read_text(encoding="utf-8"))["surveys"]  # Kiên Giang survey, Mar and Sep 2020 (read off a map)
     bulletins = dict(kttv["bulletins"])
     for d, m in namb.items():  # a map's last day can be a bulletin's day: add the map-only stations to that bulletin
         b = bulletins.get(d) or {"url": m["urls"][0], "readings": {}}
