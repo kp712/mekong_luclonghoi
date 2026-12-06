@@ -1,6 +1,111 @@
 {
- "_readme": "Maximum salinity (‰) at the measuring points on two maps of the KTTV Nam Bộ regional centre, 'Bản đồ độ mặn lớn nhất tại các điểm đo' for 20-25.03.2024 (an El Niño season) and 18-28.03.2022 (a typical season) (kttv-nb.org.vn, Hạn – Mặn), typed by hand from the map images (p1 whole region, p2 Long An–Tiền Giang, p3 Bến Tre–Trà Vinh–Sóc Trăng, p4 Cà Mau–Bạc Liêu–Kiên Giang), read at 2x zoom. 'readings' are the stations that no national bulletin has; they are merged into the bulletins in salinity.load under the period's last day. 'checked' are stations the national bulletins also report; they are kept only to test the typing (test_namb_vs_bulletin) and are not merged. Left out, not guessed: points whose label is hidden or read differently on two images (An Lạc Tây 1.2 on p1/p4, 1.8 on p3; Sóc Cung 0.1 and 0.7; the 'Định' point 6.9 and an 'S…' point near Kim Sơn; Đồng Tâm 2.8, whose dot is hidden), and points outside the app's area (Ho Chi Minh City). Station positions are not on the maps: they were placed by a straight-line fit of the map's pixels on known station positions (error 1-10 km), so every one is approximate. Mỹ Hóa is 'Mỹ Hóa' on the Bến Tre side of the Tiền river; Chủ Chi is spelled as printed. The 2022 map is one image with every point; four 2024 stations are not read on it because their label or value is hidden behind another label (Đường Đức, Đức Mỹ, Láng Thé, Kim Sơn). No national bulletin exists for 2022, so that typing has no cross-check; the 11 values were read on the whole image and again at 2x zoom and agree. Ngã Năm is left out: it is already the Sóc Trăng table's station nga_nam, whose season peaks (5.1‰ in 2022, 8.6‰ in 2024) are higher than these March windows.",
+ "_readme": "Maximum salinity (‰) at the measuring points on maps of the KTTV Nam Bộ regional centre, 'Bản đồ độ mặn lớn nhất tại các điểm đo': 2024 (an El Niño season) 20-25 Mar, 4-10 Apr, 17-23 Apr, 2-15 May; 2022 (a typical season) 25-28 Feb, 18-28 Mar, 1-6 Apr, 15-25 Apr, 1-6 May. Each map is keyed by its last day; when a bulletin has that day the map-only stations are added to it (kttv-nb.org.vn, Hạn – Mặn), typed by hand from the map images (p1 whole region, p2 Long An–Tiền Giang, p3 Bến Tre–Trà Vinh–Sóc Trăng, p4 Cà Mau–Bạc Liêu–Kiên Giang), read at 2x zoom. 'readings' are the stations that no national bulletin has; they are merged into the bulletins in salinity.load under the period's last day. 'checked' are stations the national bulletins also report; they are kept only to test the typing (test_namb_vs_bulletin) and are not merged. Left out, not guessed: points whose label is hidden or read differently on two images (An Lạc Tây 1.2 on p1/p4, 1.8 on p3; Sóc Cung 0.1 and 0.7; the 'Định' point 6.9 and an 'S…' point near Kim Sơn; Đồng Tâm 2.8, whose dot is hidden), and points outside the app's area (Ho Chi Minh City). Station positions are not on the maps: they were placed by a straight-line fit of the map's pixels on known station positions (error 1-10 km), so every one is approximate. Mỹ Hóa is 'Mỹ Hóa' on the Bến Tre side of the Tiền river; Chủ Chi is spelled as printed. The 2022 map is one image with every point; four 2024 stations are not read on it because their label or value is hidden behind another label (Đường Đức, Đức Mỹ, Láng Thé, Kim Sơn). No national bulletin exists for 2022, so that typing has no cross-check; the 11 values were read on the whole image and again at 2x zoom and agree. Ngã Năm is left out: it is already the Sóc Trăng table's station nga_nam, whose season peaks (5.1‰ in 2022, 8.6‰ in 2024) are higher than these March windows.",
  "maps": {
+  "2022-02-28": {
+   "urls": [
+    "https://kttv-nb.org.vn/images/_Han-Man/2022/28/-mn-ln-nht-ti-cc-im-o-t-ngy-25-n-7h-sng-ngy-28.02.2022--khu-vc-Nam-B.jpg"
+   ],
+   "period": [
+    "2022-02-25",
+    "2022-02-28"
+   ],
+   "readings": {
+    "Phước Long": 25.0,
+    "Cà Mau": 27.5,
+    "Long Toàn": 21.0,
+    "Mỹ Tho": 0.3,
+    "Mỹ Hóa": 8.0,
+    "Cầu Nối": 11.4,
+    "Long Thạnh": 0.1
+   },
+   "checked": {}
+  },
+  "2022-03-28": {
+   "urls": [
+    "https://kttv-nb.org.vn/images/_Han-Man/2022/3/28/mn-ln-nht-ti-cc-im-o-t-ngy-18-n-7h-sng-ngy-28.3.2022--khu-vc-Nam-B.jpg"
+   ],
+   "period": [
+    "2022-03-18",
+    "2022-03-28"
+   ],
+   "readings": {
+    "Thới Bình": 29.2,
+    "Phước Long": 27.9,
+    "Chủ Chi": 21.9,
+    "Cà Mau": 31.0,
+    "Bạc Liêu": 27.7,
+    "Cầu Đỏ": 4.2,
+    "Long Thạnh": 0.1,
+    "Long Toàn": 16.7,
+    "Mỹ Tho": 0.9,
+    "Mỹ Hóa": 5.0,
+    "Cầu Nối": 11.5
+   },
+   "checked": {}
+  },
+  "2022-04-06": {
+   "urls": [
+    "https://kttv-nb.org.vn/images/_Han-Man/2022/4/6/-mn-ln-nht-ti-cc-im-o-t-ngy-01-n-7h-sng-ngy-06.4.2022--khu-vc-Nam-B.jpg"
+   ],
+   "period": [
+    "2022-04-01",
+    "2022-04-06"
+   ],
+   "readings": {
+    "Thới Bình": 27.0,
+    "Phước Long": 23.9,
+    "Chủ Chi": 19.5,
+    "Cà Mau": 26.2,
+    "Bạc Liêu": 27.8,
+    "Cầu Đỏ": 4.4,
+    "Long Thạnh": 0.1,
+    "Long Toàn": 17.5,
+    "Mỹ Tho": 0.2,
+    "Mỹ Hóa": 0.9,
+    "Cầu Nối": 9.4
+   },
+   "checked": {}
+  },
+  "2022-04-25": {
+   "urls": [
+    "https://kttv-nb.org.vn/images/_Han-Man/2022/4/25/mn-ln-nht-ti-cc-im-o-t-ngy-15-n-7h-sng-ngy-25.04.2022--khu-vc-Nam-B.jpg"
+   ],
+   "period": [
+    "2022-04-15",
+    "2022-04-25"
+   ],
+   "readings": {
+    "Thới Bình": 18.6,
+    "Phước Long": 22.2,
+    "Chủ Chi": 16.0,
+    "Cà Mau": 26.7,
+    "Bạc Liêu": 14.7,
+    "Cầu Đỏ": 5.5,
+    "Long Thạnh": 0.1,
+    "Long Toàn": 17.6,
+    "Mỹ Tho": 0.3,
+    "Mỹ Hóa": 1.4,
+    "Cầu Nối": 7.4
+   },
+   "checked": {}
+  },
+  "2022-05-06": {
+   "urls": [
+    "https://kttv-nb.org.vn/images/_Han-Man/2022/5/06/-mn-ln-nht-ti-cc-im-o-t-ngy-01-n-7h-sng-ngy-06.5.2022--khu-vc-Nam-B.jpg"
+   ],
+   "period": [
+    "2022-05-01",
+    "2022-05-06"
+   ],
+   "readings": {
+    "Phước Long": 22.5,
+    "Cà Mau": 22.1,
+    "Long Toàn": 15.0,
+    "Mỹ Hóa": 0.2,
+    "Cầu Nối": 2.9
+   },
+   "checked": {}
+  },
   "2024-03-25": {
    "urls": [
     "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p1.jpg",
@@ -57,28 +162,136 @@
     "Hương Mỹ": 7.7
    }
   },
-  "2022-03-28": {
+  "2024-04-10": {
    "urls": [
-    "https://kttv-nb.org.vn/images/_Han-Man/2022/3/28/mn-ln-nht-ti-cc-im-o-t-ngy-18-n-7h-sng-ngy-28.3.2022--khu-vc-Nam-B.jpg"
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/04/10/p1.jpg",
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/04/10/p2.jpg",
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/04/10/p3.jpg",
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/04/10/p4.jpg"
    ],
    "period": [
-    "2022-03-18",
-    "2022-03-28"
+    "2024-04-04",
+    "2024-04-10"
    ],
    "readings": {
-    "Thới Bình": 29.2,
-    "Phước Long": 27.9,
-    "Chủ Chi": 21.9,
-    "Cà Mau": 31.0,
-    "Bạc Liêu": 27.7,
-    "Cầu Đỏ": 4.2,
-    "Long Thạnh": 0.1,
-    "Long Toàn": 16.7,
-    "Mỹ Tho": 0.9,
-    "Mỹ Hóa": 5.0,
-    "Cầu Nối": 11.5
+    "Thới Bình": 29.3,
+    "Phước Long": 27.2,
+    "Cà Mau": 35.0,
+    "Cầu Đỏ": 12.7,
+    "Long Thạnh": 1.0,
+    "Long Toàn": 18.2,
+    "Mỹ Tho": 3.1,
+    "Mỹ Hóa": 7.1,
+    "Cầu Nối": 19.7
    },
-   "checked": {}
+   "checked": {
+    "Xuân Khánh": 1.9,
+    "Tuyên Nhơn": 1.8,
+    "Bến Lức": 7.5,
+    "Tân An": 6.8,
+    "Hòa Bình": 11.5,
+    "Bình Đại": 23.9,
+    "Gò Quao": 11.4,
+    "Sóc Trăng": 2.7,
+    "Thạnh Phú": 1.9,
+    "Trần Đề": 19.2,
+    "Long Phú": 15.0,
+    "Trà Kha": 12.4,
+    "Cầu Quan": 6.0,
+    "Sơn Đốc": 17.6,
+    "An Thuận": 23.6,
+    "Bến Trại": 26.1,
+    "Hương Mỹ": 7.1,
+    "Gành Hào": 30.8,
+    "Sông Đốc": 35.5
+   }
+  },
+  "2024-04-23": {
+   "urls": [
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/04/23/p1.jpg",
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/04/23/p2.jpg",
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/04/23/p3.jpg",
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/04/23/p4.jpg"
+   ],
+   "period": [
+    "2024-04-17",
+    "2024-04-23"
+   ],
+   "readings": {
+    "Phước Long": 13.2,
+    "Cà Mau": 37.1,
+    "Cầu Đỏ": 13.3,
+    "Long Thạnh": 0.3,
+    "Long Toàn": 17.9,
+    "Mỹ Tho": 2.1,
+    "Mỹ Hóa": 6.6,
+    "Cầu Nối": 20.7
+   },
+   "checked": {
+    "Xuân Khánh": 4.1,
+    "Tuyên Nhơn": 3.9,
+    "Bến Lức": 10.1,
+    "Tân An": 8.9,
+    "Hòa Bình": 11.4,
+    "Bình Đại": 22.6,
+    "Gò Quao": 13.2,
+    "An Ninh": 14.9,
+    "Sóc Trăng": 2.2,
+    "Thạnh Phú": 2.6,
+    "Trần Đề": 14.2,
+    "Long Phú": 10.4,
+    "Trà Kha": 11.6,
+    "Cầu Quan": 6.2,
+    "Sơn Đốc": 15.6,
+    "An Thuận": 20.6,
+    "Bến Trại": 18.4,
+    "Hương Mỹ": 5.4,
+    "Gành Hào": 28.1,
+    "Sông Đốc": 36.5
+   }
+  },
+  "2024-05-15": {
+   "urls": [
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/05/15/p1.jpg",
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/05/15/p2.jpg",
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/05/15/p3.jpg",
+    "https://kttv-nb.org.vn/images/_Han-Man/2024/05/15/p4.jpg"
+   ],
+   "period": [
+    "2024-05-02",
+    "2024-05-15"
+   ],
+   "readings": {
+    "Phước Long": 33.8,
+    "Cà Mau": 37.3,
+    "Long Thạnh": 0.3,
+    "Long Toàn": 16.7,
+    "Mỹ Tho": 2.3,
+    "Mỹ Hóa": 5.2,
+    "Cầu Nối": 20.4
+   },
+   "checked": {
+    "Xuân Khánh": 4.6,
+    "Tuyên Nhơn": 6.8,
+    "Bến Lức": 9.8,
+    "Tân An": 10.5,
+    "Hòa Bình": 11.9,
+    "Bình Đại": 22.8,
+    "Gò Quao": 13.3,
+    "An Ninh": 9.7,
+    "Sóc Trăng": 4.4,
+    "Thạnh Phú": 8.0,
+    "Trần Đề": 20.0,
+    "Long Phú": 16.2,
+    "Trà Kha": 13.2,
+    "Cầu Quan": 4.2,
+    "Sơn Đốc": 14.1,
+    "An Thuận": 23.8,
+    "Bến Trại": 23.1,
+    "Hương Mỹ": 6.1,
+    "Gành Hào": 32.5,
+    "Sông Đốc": 37.8
+   }
   }
  }
 }

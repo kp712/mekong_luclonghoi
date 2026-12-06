@@ -46,7 +46,7 @@ const VnMap = (() => {
     region: ["Region", "Vùng"],
     saltM: ["Salt", "Độ mặn"], saltH: ["Salt in the water (‰), at river stations", "Độ mặn của nước (‰), tại các trạm trên sông"],
     fresh: ["fresh", "ngọt"], shrimp: ["shrimp water", "nước nuôi tôm"],
-    saltWin: ["Stations marked from KTTV Nam Bộ maps (March 2022 and 2024, highest reading of 6–11 days) colour the map in March only; outside March they are left blank, not 0‰.", "Các trạm lấy từ bản đồ KTTV Nam Bộ (tháng 3/2022 và 2024, độ mặn cao nhất trong 6–11 ngày) chỉ tô màu vào tháng 3; các tháng khác để trống, không phải 0‰."],
+    saltWin: ["Stations marked from KTTV Nam Bộ maps (Feb–May 2022 and Mar–May 2024, highest reading of 4–14 days) colour the map only in the months a map covers; other months are left blank, not 0‰.", "Các trạm lấy từ bản đồ KTTV Nam Bộ (tháng 2–5/2022 và 3–5/2024, độ mặn cao nhất trong 4–14 ngày) chỉ tô màu vào các tháng có bản đồ; các tháng khác để trống, không phải 0‰."],
     saltFresh: ["Pale: beyond the farthest 4‰ reach in KTTV bulletins ({r} km from the river mouth, {y}). Under 4‰ there; colour only, not a reading.", "Màu nhạt: xa hơn ranh mặn 4‰ xa nhất trong bản tin KTTV ({r} km tính từ cửa sông, {y}). Dưới 4‰; chỉ là màu, không phải số đo."],
     saltNote: ["Colour blends between stations and is an estimate. Only areas within 25 km of a station are coloured; blank = no estimate. From station reports, not satellite.", "Màu hòa giữa các trạm và là ước tính. Chỉ vùng cách trạm đo trong 25 km mới có màu; để trống = chưa có ước tính. Từ báo cáo trạm đo, không phải vệ tinh."],
     saltNino: ["El Niño year. The 5 Sóc Trăng areas show a typical year.", "Năm El Niño. 5 khu vực Sóc Trăng hiển thị năm thường."],
