@@ -22,6 +22,7 @@ SALT_HIGH, SALT_MED = 15, 4  # ‰ cut-offs of the salinity level rule (see sali
 # Salinity has its own window: dry seasons by the year they end, 1999-2026: the Sóc Trăng table starts in 1999, two open series (Mendeley, GFZ) give 1999-2016 for 3 KTTV stations, and the KTTV bulletins (2024-2026) end it.
 SALT_SEASONS = (1999, 2026)
 SALT_KM = 25  # a province point takes its nearest KTTV station's salinity only this close (km, team rule); else no estimate
+SALT_EST_KM = 50  # from SALT_KM to here a point takes its nearest station's salinity as a Low-confidence estimate (far_km), 6 Dec 2026 (Ken)
 WINDOW_FROM = ("namb_map", "camau_notice")  # kttv_stations.json "from" of stations with short windows, not seasons
 UNKNOWN = "unknown"  # salinity level of a place with no salinity estimate (the province averages): salt is not assessed there# The 24 full Dec-Nov seasons where NASA POWER, NASA GPM and NASA MODIS all have data; data/raw holds longer records.
 SALT_ELNINO = {int(r[1]) for r in (ln.split() for ln in (RAW / "roni.txt").read_text(encoding="utf-8").splitlines())
@@ -227,6 +228,11 @@ def kttv_stations(db):
             if view:
                 ppt, level, ms, _ = station_view(db, n, view)
                 s[key] = {"level": level, "max_ppt": ppt, "months": ms, "monthly": station_monthly(db, n, view)}
+        # the months (0-based) the station has a reading for, in either view: a month it has none for gets no colour from it (docs/app/vn.js);
+        # a window station's salt months are its readings, a whole-season station's salt months also count (the profile draws their shoulders)
+        views = [s[k] for k in ("typical", "elnino") if k in s]
+        s["read"] = sorted({i for v in views for i, x in enumerate(v["monthly"]) if x is not None}
+                           | ({m - 1 for v in views for m in v["months"]} if not s.get("window") else set()))
         out.append(s)
     return out
 
@@ -250,9 +256,9 @@ def no_estimate(db, lat, lon):
     if km > 100:  # the bulletins cover the south only: a far station's distance tells a farmer nothing
         why = line("this point is outside the area covered by KTTV's salinity bulletins for southern Vietnam",
                    "điểm này nằm ngoài khu vực bản tin độ mặn Nam Bộ của KTTV")
-    elif km > SALT_KM:
-        why = line(f"the nearest KTTV salinity station, {name}, is {d[0]} km away (over {SALT_KM} km)",
-                   f"trạm đo mặn KTTV gần nhất, {name}, cách {d[1]} km (xa hơn {SALT_KM} km)")
+    elif km > SALT_EST_KM:
+        why = line(f"the nearest KTTV salinity station, {name}, is {d[0]} km away (over {SALT_EST_KM} km)",
+                   f"trạm đo mặn KTTV gần nhất, {name}, cách {d[1]} km (xa hơn {SALT_EST_KM} km)")
     else:
         rec = {y: r for y, r in station_record(db, name).items() if in_salt_seasons(y)}
         ys = ", ".join(map(str, sorted(rec)))
@@ -270,15 +276,19 @@ def kttv_salinity(db, lat, lon):
     """(typical, El Niño) salinity of a province point from its nearest KTTV station (site_salinity's dict shape plus station,
     km, partial and caveat), or None when that station is over SALT_KM away or has no dry season in one of the views."""
     name, km = nearest_station(db, lat, lon)
-    if km > SALT_KM:
+    if km > SALT_EST_KM:
         return None
     km = round(km, 1)
+    far = km > SALT_KM
     views = station_views(db, name)
     rec = {**views[0], **views[1]}
     if not all(views):  # e.g. Rạch Giá: bulletins only in 2024, so no typical season to compare with
         return None
     at = line(f"Nearest KTTV salinity station: {name}, {km_text(km)} km away (station position approximate).",
               f"Trạm đo mặn KTTV gần nhất: {name}, cách {vi_num(km_text(km))} km (vị trí trạm gần đúng).")
+    if far:  # over SALT_KM: an estimate from a distant station, never a reading
+        at = line(f"Estimate from the nearest KTTV salinity station, {name}, {km_text(km)} km away (over {SALT_KM} km, so low confidence; station position approximate).",
+                  f"Ước tính từ trạm đo mặn KTTV gần nhất, {name}, cách {vi_num(km_text(km))} km (xa hơn {SALT_KM} km nên độ tin cậy thấp; vị trí trạm gần đúng).")
 
     def one(view, kind):
         ppt, _, ms, rule = station_view(db, name, view)
@@ -301,7 +311,7 @@ def kttv_salinity(db, lat, lon):
         note = {k: at[k] + peak[k] + (caveat[k] if caveat else "") + month_note[k] for k in ("en", "vi")}
         return dict(months=ms, note=note, station_ppt=ppt, estimate=True, seasons=len(rec), last_year=max(rec),
                     level=salt_level(ppt), max_ppt=ppt, station=name, km=km, partial=bool(part), caveat=caveat,
-                    monthly=station_monthly(db, name, view))
+                    monthly=station_monthly(db, name, view), **({"far_km": km} if far else {}))
     return one(views[0], ("typical", "năm thường")), one(views[1], ("El Niño", "năm El Niño"))
 
 
