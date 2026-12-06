@@ -56799,6 +56799,1394 @@
    ]
   },
   {
+   "name": "KG2020-02",
+   "lat": 10.4525,
+   "lon": 104.5708,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 15.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     15.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-03",
+   "lat": 10.4518,
+   "lon": 104.5514,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 19.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     19.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-04",
+   "lat": 10.3716,
+   "lon": 104.5208,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 26.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     26.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     11.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-05",
+   "lat": 10.3042,
+   "lon": 104.8317,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-06",
+   "lat": 10.3014,
+   "lon": 103.9133,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 30.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     30.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-07",
+   "lat": 10.29,
+   "lon": 104.6441,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 3.0,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     3.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-08",
+   "lat": 10.27,
+   "lon": 104.8097,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-09",
+   "lat": 10.2573,
+   "lon": 104.597,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 6.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     6.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-10",
+   "lat": 10.2556,
+   "lon": 104.976,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-11",
+   "lat": 10.2539,
+   "lon": 104.0164,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 17.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     17.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-12",
+   "lat": 10.2539,
+   "lon": 105.1298,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-13",
+   "lat": 10.2235,
+   "lon": 103.9685,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 26.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     26.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2
+   ]
+  },
+  {
+   "name": "KG2020-15",
+   "lat": 10.1915,
+   "lon": 104.9291,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-16",
+   "lat": 10.1817,
+   "lon": 104.0413,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 32.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     32.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-17",
+   "lat": 10.1782,
+   "lon": 105.2101,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-18",
+   "lat": 10.1255,
+   "lon": 105.0214,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-19",
+   "lat": 10.1195,
+   "lon": 105.2921,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-20",
+   "lat": 10.0726,
+   "lon": 105.2454,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-21",
+   "lat": 10.0578,
+   "lon": 105.1271,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-22",
+   "lat": 10.0279,
+   "lon": 105.0949,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-23",
+   "lat": 10.0211,
+   "lon": 105.3947,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-24",
+   "lat": 9.9582,
+   "lon": 105.1248,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 6.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     6.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-25",
+   "lat": 9.9113,
+   "lon": 105.3227,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-26",
+   "lat": 9.9072,
+   "lon": 105.1184,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 14.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     14.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-27",
+   "lat": 9.8801,
+   "lon": 105.1283,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 13.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     13.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-28",
+   "lat": 9.8629,
+   "lon": 105.1174,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 16.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     16.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     5.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-29",
+   "lat": 9.8487,
+   "lon": 105.2466,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 2.0,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-30",
+   "lat": 9.8194,
+   "lon": 105.0701,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 20.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     20.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     8.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-31",
+   "lat": 9.7749,
+   "lon": 105.3002,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 2.0,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     2.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-32",
+   "lat": 9.7571,
+   "lon": 105.0034,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 28.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     28.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-33",
+   "lat": 9.7435,
+   "lon": 105.4006,
+   "window": true,
+   "typical": {
+    "level": "low",
+    "max_ppt": 0.5,
+    "months": [],
+    "monthly": [
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-34",
+   "lat": 9.7303,
+   "lon": 104.9765,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 30.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     30.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-35",
+   "lat": 9.6794,
+   "lon": 105.3267,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 6.0,
+    "months": [
+     3
+    ],
+    "monthly": [
+     null,
+     null,
+     6.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-36",
+   "lat": 9.6718,
+   "lon": 105.1338,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 10.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     10.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     6.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-37",
+   "lat": 9.6615,
+   "lon": 105.1202,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 10.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     10.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     7.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-38",
+   "lat": 9.6539,
+   "lon": 104.9488,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 32.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     32.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     7.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-39",
+   "lat": 9.6152,
+   "lon": 105.0457,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 13.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     13.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     5.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-40",
+   "lat": 9.6124,
+   "lon": 104.9488,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 32.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     32.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-41",
+   "lat": 9.5615,
+   "lon": 104.9621,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 32.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     32.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     13.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-42",
+   "lat": 9.5095,
+   "lon": 105.2627,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 13.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     13.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     13.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-43",
+   "lat": 9.4765,
+   "lon": 105.2997,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 15.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     15.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     13.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-44",
+   "lat": 9.4668,
+   "lon": 105.2189,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 22.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     22.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     13.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
+   "name": "KG2020-45",
+   "lat": 9.4521,
+   "lon": 105.2025,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 24.0,
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "monthly": [
+     null,
+     null,
+     24.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     13.0,
+     null,
+     null,
+     null
+    ]
+   },
+   "read": [
+    2,
+    8
+   ]
+  },
+  {
    "name": "Kim Sơn",
    "lat": 10.3216,
    "lon": 106.2281,

@@ -1030,8 +1030,9 @@ def test_kttv_station_coords():
     b = json.loads((root / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))["bulletins"]
     names = {n for v in b.values() for n in v["readings"]}
     assert names <= set(st), names - set(st)
+    box = build.area_bounds(salinity.DATA["area"])  # the app's own box (Phú Quốc is inside it)
     for n, s in st.items():
-        assert 8.3 <= s["lat"] <= 11.2 and 104.4 <= s["lon"] <= 107.1, n
+        assert box["s"] <= s["lat"] <= box["n"] and box["w"] <= s["lon"] <= box["e"], n
         assert s["source"]["url"] and type(s["approximate"]) is bool and (s["river"] or s.get("from") in salinity.WINDOW_FROM), n
 
 
@@ -1724,11 +1725,32 @@ def test_namb_vs_bulletin():
     assert sum(1 for s in st.values() if s.get("from") == "namb_map") == len(mapped) == 15 and "Ngã Năm" not in mapped | set(st)  # nga_nam is the Sóc Trăng table's station
     # map stations colour the map in the months a map covers and never serve a province point
     exp = {x["name"]: x for x in salinity.kttv_stations(salinity.DATA)}
-    notice = {n for n, s in st.items() if s.get("from") == "camau_notice"}
+    notice = {n for n, s in st.items() if s.get("from") in ("camau_notice", "kg_survey") and n in exp}  # in the app's area
     assert all(exp[n].get("window") for n in mapped | notice) and not any(exp[n].get("window") for n in exp if n not in mapped | notice)
     assert exp["Cà Mau"]["elnino"]["monthly"][2] == 31.7 and exp["Cà Mau"]["elnino"]["monthly"][0] is None
     for n in mapped:
         assert salinity.nearest_station(salinity.DATA, st[n]["lat"], st[n]["lon"])[0] not in mapped, n
+
+
+def test_kg_survey():
+    """The Kiên Giang survey of March and September 2020 (read off the paper's Fig. 3 by research/scripts/kg_survey.py): 45 map dots, 44 of them
+    in both months; values inside the legends' ranges (0-31.77 and 0-13.25‰, values rounded); every site is a window station in its two months only
+    and never serves a province point; Phú Quốc is salty in March and fresh in September; Hà Tiên reads salt in both."""
+    sv = json.loads((build.RAW / "salinity_kg_survey_2020.json").read_text(encoding="utf-8"))["surveys"]
+    mar, sep = sv["2020-03-15"]["readings"], sv["2020-09-15"]["readings"]
+    st = json.loads((build.RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
+    assert len(mar) == 45 and len(sep) == 44 and set(sep) <= set(mar) == {n for n, s in st.items() if s.get("from") == "kg_survey"}
+    assert all(0 <= v <= 32 for v in mar.values()) and all(0 <= v <= 13.25 for v in sep.values())
+    island = [n for n, s in st.items() if s.get("from") == "kg_survey" and s["lon"] < 104.2]  # Phú Quốc
+    assert len(island) == 5 and all(mar[n] >= 17 for n in island) and all(sep.get(n, 0.5) <= 1 for n in island)
+    ha_tien = [n for n, s in st.items() if s.get("from") == "kg_survey" and abs(s["lat"] - 10.37) < 0.02 and abs(s["lon"] - 104.52) < 0.02]
+    assert len(ha_tien) == 1 and mar[ha_tien[0]] > 20 and sep[ha_tien[0]] > 4
+    exp = {x["name"]: x for x in salinity.kttv_stations(salinity.DATA)}
+    assert sum(1 for n in mar if n in exp) >= 43  # a site just outside the outline is not a map station
+    for n in mar:
+        if n in exp:
+            assert exp[n]["window"] and exp[n]["read"] == ([2, 8] if n in sep else [2]), n
+            assert salinity.nearest_station(salinity.DATA, st[n]["lat"], st[n]["lon"])[0] not in mar, n
 
 
 def test_read_months():
@@ -1738,7 +1760,7 @@ def test_read_months():
     for n, s in exp.items():
         got = {i for k in ("typical", "elnino") if k in s for i, v in enumerate(s[k]["monthly"]) if v is not None}
         assert got <= set(s["read"]), n
-        assert not set(s["read"]) & {6, 7, 8, 9, 10} - ({5, 6, 7} if s.get("window") else set()), n  # Jul-Nov: only the Cà Mau notices reach Jul and Aug
+        assert not set(s["read"]) & {6, 7, 8, 9, 10} - ({5, 6, 7, 8} if s.get("window") else set()), n  # Jul-Nov: only the Cà Mau notices (Jul, Aug) and the Kiên Giang survey (Sep) reach them
     assert exp["Tân Ân"]["read"] == [4, 5, 6, 7]
     assert exp["Bình Đại"]["read"] and all(m in exp["Bình Đại"]["read"] for m in (2, 3, 4))
 
