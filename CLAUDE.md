@@ -3,7 +3,7 @@
 A static PWA for Mekong Delta rice farmers and extension officers (started at NASA Space Apps 2026). Sóc Trăng farmers first; readers are farmers, extension officers, officials and researchers. This repo replaces `luclonghoi_jsc`.
 
 ## Commands
-- Tests: `python3 pipeline/test_build.py` (plain `test_*` functions, no pytest; needs `pip install pdfplumber tifffile imagecodecs` because it imports the salinity and CHIRPS fetchers). Run them after any change to `pipeline/` or `docs/data/`.
+- Tests: `python3 pipeline/test_build.py` (plain `test_*` functions, no pytest; needs `pip install pdfplumber tifffile imagecodecs openpyxl numpy` because it imports the salinity and CHIRPS fetchers). Run them after any change to `pipeline/` or `docs/data/`.
 - CI: `.github/workflows/ci.yml` runs `pyflakes pipeline` and `test_build.py` on every PR (not `ui_check`; run it by hand). Run `python3 -m pyflakes pipeline` yourself first: it finds undefined names no test reaches.
 - Rebuild data: `python3 pipeline/build.py` writes `docs/data/sites.json`, `docs/data/provinces.json` and `docs/app/builder.js`. It keeps the old `generated` date when nothing else changed, so any diff in `docs/data/` after a build is a real change: commit it.
 - Rain: `python3 pipeline/fetch_chirps.py` writes `data/raw/chirps.json` (CHIRPS v3.0, no login; skips saved months, saves after each, exits 1 if an older month fails; the newest month may 404 until CHC publishes it). `fetch_gpm.py` (IMERG) only feeds `rain_check`.

@@ -169,7 +169,7 @@ py pipeline/fetch_salinity_vietnam.py  # KTTV 10-day salinity bulletins -> data/
 py pipeline/build.py            # combines everything into docs/data/ and docs/app/builder.js
 py pipeline/test_build.py       # expect only ok lines, the unknown-ID fixture warning, a rebuild message and any unverified sources
 ```
-`build.py` also writes the Plan Lab's `docs/app/builder.js`; never edit it by hand. `build.py` needs only Python's standard library. `fetch_salinity_vietnam.py` needs `pdfplumber` to read the bulletin PDFs and `fetch_chirps.py` needs `tifffile` and `imagecodecs`: run `py -m pip install pdfplumber tifffile imagecodecs` once, before the tests (they load those scripts).
+`build.py` also writes the Plan Lab's `docs/app/builder.js`; never edit it by hand. `build.py` needs only Python's standard library. `fetch_salinity_vietnam.py` needs `pdfplumber` to read the bulletin PDFs and `fetch_chirps.py` needs `tifffile` and `imagecodecs`: run `py -m pip install pdfplumber tifffile imagecodecs openpyxl numpy` once, before the tests (they load those scripts).
 **NASA Earthdata login** (free account at https://urs.earthdata.nasa.gov; for `fetch_gpm.py` also approve **NASA GESDISC DATA ARCHIVE** under Applications → Authorized Apps). Type these two lines in the same PowerShell window before running `appeears.py` or `fetch_gpm.py`, with your own details between the quotes. They only last until you close the window:
 ```
 $env:EARTHDATA_USERNAME = "your-username"
