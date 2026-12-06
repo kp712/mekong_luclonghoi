@@ -21612,30 +21612,32 @@
     "km": 3
    },
    "salinity": {
-    "months": [],
+    "months": [
+     3
+    ],
     "note": {
-     "en": "Nearest KTTV salinity station: Mỹ Tho, 1.8 km away (station position approximate). Highest reading of the one typical dry season in the bulletins: 0.9‰ (2022); one season only, so a rough guide. Dry season 2022: highest in the bulletins found; may miss an earlier peak. No month reached 4‰ there in 2 dry seasons.",
-     "vi": "Trạm đo mặn KTTV gần nhất: Mỹ Tho, cách 1,8 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm thường duy nhất có trong bản tin: 0,9‰ (2022); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Chưa tháng nào độ mặn tại trạm đạt 4‰ trong 2 mùa khô."
+     "en": "Nearest KTTV salinity station: An Định, 2.5 km away (station position approximate). Highest reading of each typical dry season there: 3.0‰ on average (2025, 2026). Dry season 2026: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
+     "vi": "Trạm đo mặn KTTV gần nhất: An Định, cách 2,5 km (vị trí trạm gần đúng). Độ mặn cao nhất mỗi mùa khô năm thường tại trạm: trung bình 3,0‰ (2025, 2026). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
     },
-    "station_ppt": 0.9,
+    "station_ppt": 3.0,
     "estimate": true,
-    "seasons": 2,
-    "last_year": 2024,
+    "seasons": 3,
+    "last_year": 2026,
     "level": "low",
-    "max_ppt": 0.9,
-    "station": "Mỹ Tho",
-    "km": 1.8,
+    "max_ppt": 3.0,
+    "station": "An Định",
+    "km": 2.5,
     "partial": true,
     "caveat": {
-     "en": " Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-     "vi": " Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+     "en": " Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
+     "vi": " Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
     },
     "monthly": [
-     null,
-     null,
-     0.9,
-     null,
-     null,
+     0.5,
+     2.5,
+     2.8,
+     2.7,
+     2.1,
      null,
      null,
      null,
@@ -21701,8 +21703,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+       "en": "The salinity station has few recent readings (last: 2026).",
+       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
        "src": [
         66,
         67,
@@ -21742,7 +21744,7 @@
      },
      "scores": {
       "water": 1.0,
-      "salt": 5.0,
+      "salt": 4.2,
       "soil": 1.3,
       "pests": 1.8,
       "income": 3.0
@@ -21759,8 +21761,8 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 0 salt months (Mỹ Tho station 1.8 km away, typical highest reading 0.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/0 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 0,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 197 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 197 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         66,
         67,
@@ -21898,8 +21900,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+       "en": "The salinity station has few recent readings (last: 2026).",
+       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
        "src": [
         66,
         67,
@@ -21935,7 +21937,7 @@
      },
      "scores": {
       "water": 1.6,
-      "salt": 5.0,
+      "salt": 4.2,
       "soil": 2.0,
       "pests": 3.0,
       "income": 1.9
@@ -21952,8 +21954,8 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 0 salt months (Mỹ Tho station 1.8 km away, typical highest reading 0.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/0 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 0,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 197 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 197 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         66,
         67,
@@ -22093,8 +22095,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+       "en": "The salinity station has few recent readings (last: 2026).",
+       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
        "src": [
         66,
         67,
@@ -22155,8 +22157,8 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 0 salt months (Mỹ Tho station 1.8 km away, typical highest reading 0.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/0 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 0,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         66,
         67,
@@ -22298,8 +22300,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+         "en": "The salinity station has few recent readings (last: 2026).",
+         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
          "src": [
           66,
           67,
@@ -22342,7 +22344,7 @@
        },
        "scores": {
         "water": 2.3,
-        "salt": 5.0,
+        "salt": 4.2,
         "soil": 2.1,
         "pests": 2.8,
         "income": 4.4
@@ -22363,8 +22365,8 @@
          ]
         },
         {
-         "en": "Weather & salt 5.0: crops in the field in 0 of 0 salt months (Mỹ Tho station 1.8 km away, typical highest reading 0.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/0 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 0,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 197 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 197 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
          "src": [
           66,
           67,
@@ -22514,8 +22516,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+         "en": "The salinity station has few recent readings (last: 2026).",
+         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
          "src": [
           66,
           67,
@@ -22558,7 +22560,7 @@
        },
        "scores": {
         "water": 2.4,
-        "salt": 5.0,
+        "salt": 4.2,
         "soil": 2.1,
         "pests": 2.8,
         "income": 4.4
@@ -22579,8 +22581,8 @@
          ]
         },
         {
-         "en": "Weather & salt 5.0: crops in the field in 0 of 0 salt months (Mỹ Tho station 1.8 km away, typical highest reading 0.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/0 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 0,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 197 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 197 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
          "src": [
           66,
           67,
@@ -22734,8 +22736,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+         "en": "The salinity station has few recent readings (last: 2026).",
+         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
          "src": [
           66,
           67,
@@ -22768,7 +22770,7 @@
        "water_saved": 0.349,
        "scores": {
         "water": 2.4,
-        "salt": 5.0,
+        "salt": 4.2,
         "soil": 3.9,
         "pests": 2.8,
         "income": null
@@ -22789,8 +22791,8 @@
          ]
         },
         {
-         "en": "Weather & salt 5.0: crops in the field in 0 of 0 salt months (Mỹ Tho station 1.8 km away, typical highest reading 0.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/0 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 0,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.8 days at or above 35 °C while crops grow (ERA5); 197 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 197 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
          "src": [
           66,
           67,
@@ -22917,8 +22919,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+       "en": "The salinity station has few recent readings (last: 2026).",
+       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
        "src": [
         66,
         67,
@@ -22975,8 +22977,8 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 0 salt months (Mỹ Tho station 1.8 km away, typical highest reading 0.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.9 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/0 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 0,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.9 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         66,
         67,
@@ -23068,8 +23070,8 @@
      }
     },
     {
-     "en": "Salt: low at Mỹ Tho station, 1.8 km away (estimate from public reports, not satellite). Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-     "vi": "Mặn, mức thấp tại trạm Mỹ Tho, cách 1,8 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
+     "en": "Salt usually Mar: low at An Định station, 2.5 km away (estimate from public reports, not satellite). Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
+     "vi": "Mặn thường vào T3, mức thấp tại trạm An Định, cách 2,5 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
      "src": [
       66,
       67,
@@ -23084,8 +23086,8 @@
      ],
      "salt": true,
      "plain": {
-      "en": "Salt: low at Mỹ Tho station, 1.8 km away (estimate from public reports, not satellite). Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn, mức thấp tại trạm Mỹ Tho, cách 1,8 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+      "en": "Salt usually Mar: low at An Định station, 2.5 km away (estimate from public reports, not satellite). Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
+      "vi": "Mặn thường vào T3, mức thấp tại trạm An Định, cách 2,5 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
      }
     }
    ],
@@ -23202,17 +23204,17 @@
       3
      ],
      "note": {
-      "en": "Nearest KTTV salinity station: Mỹ Tho, 1.8 km away (station position approximate). Highest reading of the one El Niño dry season in the bulletins: 4.2‰ (2024); one season only, so a rough guide. Dry season 2024: highest in the bulletins found; may miss an earlier peak. Fewer than 2 dry seasons reached 4‰ in any month, so the months from the first to the last that reached 4‰ in any El Niño season are used.",
-      "vi": "Trạm đo mặn KTTV gần nhất: Mỹ Tho, cách 1,8 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm El Niño duy nhất có trong bản tin: 4,2‰ (2024); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Không tháng nào đạt 4‰ trong ít nhất 2 mùa khô, nên dùng các tháng từ tháng đầu đến tháng cuối đạt 4‰ trong bất kỳ mùa khô năm El Niño nào."
+      "en": "Nearest KTTV salinity station: An Định, 2.5 km away (station position approximate). Highest reading of the one El Niño dry season in the bulletins: 8.8‰ (2024); one season only, so a rough guide. Dry season 2024: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
+      "vi": "Trạm đo mặn KTTV gần nhất: An Định, cách 2,5 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm El Niño duy nhất có trong bản tin: 8,8‰ (2024); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
      },
-     "station_ppt": 4.2,
+     "station_ppt": 8.8,
      "estimate": true,
-     "seasons": 2,
-     "last_year": 2024,
+     "seasons": 3,
+     "last_year": 2026,
      "level": "medium",
-     "max_ppt": 4.2,
-     "station": "Mỹ Tho",
-     "km": 1.8,
+     "max_ppt": 8.8,
+     "station": "An Định",
+     "km": 2.5,
      "partial": true,
      "caveat": {
       "en": " Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
@@ -23221,9 +23223,9 @@
      "monthly": [
       null,
       null,
-      4.2,
-      null,
-      null,
+      8.8,
+      8.6,
+      3.9,
       null,
       null,
       null,
@@ -23287,8 +23289,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+        "en": "The salinity station has few recent readings (last: 2026).",
+        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
         "src": [
          66,
          67,
@@ -23345,8 +23347,8 @@
         ]
        },
        {
-        "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Tho station 1.8 km away, typical highest reading 4.2‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 4,2‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          66,
          67,
@@ -23484,8 +23486,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+        "en": "The salinity station has few recent readings (last: 2026).",
+        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
         "src": [
          66,
          67,
@@ -23538,8 +23540,8 @@
         ]
        },
        {
-        "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Tho station 1.8 km away, typical highest reading 4.2‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 4,2‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          66,
          67,
@@ -23683,8 +23685,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+        "en": "The salinity station has few recent readings (last: 2026).",
+        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
         "src": [
          66,
          67,
@@ -23741,8 +23743,8 @@
         ]
        },
        {
-        "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Mỹ Tho station 1.8 km away, typical highest reading 4.2‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 4,2‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          66,
          67,
@@ -23890,8 +23892,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+          "en": "The salinity station has few recent readings (last: 2026).",
+          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
           "src": [
            66,
            67,
@@ -23955,8 +23957,8 @@
           ]
          },
          {
-          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Tho station 1.8 km away, typical highest reading 4.2‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 4,2‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
           "src": [
            66,
            67,
@@ -24106,8 +24108,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+          "en": "The salinity station has few recent readings (last: 2026).",
+          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
           "src": [
            66,
            67,
@@ -24171,8 +24173,8 @@
           ]
          },
          {
-          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Tho station 1.8 km away, typical highest reading 4.2‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 4,2‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
           "src": [
            66,
            67,
@@ -24326,8 +24328,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+          "en": "The salinity station has few recent readings (last: 2026).",
+          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
           "src": [
            66,
            67,
@@ -24381,8 +24383,8 @@
           ]
          },
          {
-          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Tho station 1.8 km away, typical highest reading 4.2‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 4,2‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 9.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 9,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
           "src": [
            66,
            67,
@@ -24509,8 +24511,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+        "en": "The salinity station has few recent readings (last: 2026).",
+        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
         "src": [
          66,
          67,
@@ -24567,8 +24569,8 @@
         ]
        },
        {
-        "en": "Weather & salt 4.9: crops in the field in 0 of 1 salt months (Mỹ Tho station 1.8 km away, typical highest reading 4.2‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 3.6 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,9: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Tho cách 1,8 km, độ mặn cao nhất thường gặp 4,2‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 3,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 4.9: crops in the field in 0 of 1 salt months (An Định station 2.5 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 3.6 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 4,9: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 2,5 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 3,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          66,
          67,
@@ -24660,8 +24662,8 @@
       }
      },
      {
-      "en": "Salt usually Mar: medium at Mỹ Tho station, 1.8 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn thường vào T3, mức trung bình tại trạm Mỹ Tho, cách 1,8 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
+      "en": "Salt usually Mar: medium at An Định station, 2.5 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
+      "vi": "Mặn thường vào T3, mức trung bình tại trạm An Định, cách 2,5 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
       "src": [
        66,
        67,
@@ -24676,8 +24678,8 @@
       ],
       "salt": true,
       "plain": {
-       "en": "Salt usually Mar: medium at Mỹ Tho station, 1.8 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-       "vi": "Mặn thường vào T3, mức trung bình tại trạm Mỹ Tho, cách 1,8 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+       "en": "Salt usually Mar: medium at An Định station, 2.5 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
+       "vi": "Mặn thường vào T3, mức trung bình tại trạm An Định, cách 2,5 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
       }
      }
     ]
@@ -30567,8 +30569,8 @@
    "salinity": {
     "months": [],
     "note": {
-     "en": "No salinity estimate here: the nearest KTTV salinity station, Mỹ Hóa, is 42 km away (over 25 km). Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
-     "vi": "Chưa có ước tính độ mặn ở đây: trạm đo mặn KTTV gần nhất, Mỹ Hóa, cách 42 km (xa hơn 25 km). Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."
+     "en": "No salinity estimate here: the nearest KTTV salinity station, An Định, is 42 km away (over 25 km). Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
+     "vi": "Chưa có ước tính độ mặn ở đây: trạm đo mặn KTTV gần nhất, An Định, cách 42 km (xa hơn 25 km). Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."
     },
     "station_ppt": null,
     "estimate": true,
@@ -30577,8 +30579,8 @@
     "level": "unknown",
     "max_ppt": null,
     "reason": {
-     "en": "Salt: no estimate here: the nearest KTTV salinity station, Mỹ Hóa, is 42 km away (over 25 km) (salinity is never measured by satellite).",
-     "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Mỹ Hóa, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
+     "en": "Salt: no estimate here: the nearest KTTV salinity station, An Định, is 42 km away (over 25 km) (salinity is never measured by satellite).",
+     "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, An Định, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
     }
    },
    "scored": true,
@@ -31853,13 +31855,13 @@
      }
     },
     {
-     "en": "Salt: no estimate here: the nearest KTTV salinity station, Mỹ Hóa, is 42 km away (over 25 km) (salinity is never measured by satellite).",
-     "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Mỹ Hóa, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh).",
+     "en": "Salt: no estimate here: the nearest KTTV salinity station, An Định, is 42 km away (over 25 km) (salinity is never measured by satellite).",
+     "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, An Định, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh).",
      "src": [],
      "salt": true,
      "plain": {
-      "en": "Salt: no estimate here: the nearest KTTV salinity station, Mỹ Hóa, is 42 km away (over 25 km) (salinity is never measured by satellite).",
-      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Mỹ Hóa, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
+      "en": "Salt: no estimate here: the nearest KTTV salinity station, An Định, is 42 km away (over 25 km) (salinity is never measured by satellite).",
+      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, An Định, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
      }
     }
    ],
@@ -31974,8 +31976,8 @@
     "salinity": {
      "months": [],
      "note": {
-      "en": "No salinity estimate here: the nearest KTTV salinity station, Mỹ Hóa, is 42 km away (over 25 km). Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
-      "vi": "Chưa có ước tính độ mặn ở đây: trạm đo mặn KTTV gần nhất, Mỹ Hóa, cách 42 km (xa hơn 25 km). Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."
+      "en": "No salinity estimate here: the nearest KTTV salinity station, An Định, is 42 km away (over 25 km). Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
+      "vi": "Chưa có ước tính độ mặn ở đây: trạm đo mặn KTTV gần nhất, An Định, cách 42 km (xa hơn 25 km). Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."
      },
      "station_ppt": null,
      "estimate": true,
@@ -31984,8 +31986,8 @@
      "level": "unknown",
      "max_ppt": null,
      "reason": {
-      "en": "Salt: no estimate here: the nearest KTTV salinity station, Mỹ Hóa, is 42 km away (over 25 km) (salinity is never measured by satellite).",
-      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Mỹ Hóa, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
+      "en": "Salt: no estimate here: the nearest KTTV salinity station, An Định, is 42 km away (over 25 km) (salinity is never measured by satellite).",
+      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, An Định, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
      }
     },
     "cards": [
@@ -33258,13 +33260,13 @@
       }
      },
      {
-      "en": "Salt: no estimate here: the nearest KTTV salinity station, Mỹ Hóa, is 42 km away (over 25 km) (salinity is never measured by satellite).",
-      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Mỹ Hóa, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh).",
+      "en": "Salt: no estimate here: the nearest KTTV salinity station, An Định, is 42 km away (over 25 km) (salinity is never measured by satellite).",
+      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, An Định, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh).",
       "src": [],
       "salt": true,
       "plain": {
-       "en": "Salt: no estimate here: the nearest KTTV salinity station, Mỹ Hóa, is 42 km away (over 25 km) (salinity is never measured by satellite).",
-       "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Mỹ Hóa, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
+       "en": "Salt: no estimate here: the nearest KTTV salinity station, An Định, is 42 km away (over 25 km) (salinity is never measured by satellite).",
+       "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, An Định, cách 42 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
       }
      }
     ]
@@ -33392,28 +33394,28 @@
      3
     ],
     "note": {
-     "en": "Nearest KTTV salinity station: Mỹ Hóa, 4.8 km away (station position approximate). Highest reading of the one typical dry season in the bulletins: 5.0‰ (2022); one season only, so a rough guide. Dry season 2022: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
-     "vi": "Trạm đo mặn KTTV gần nhất: Mỹ Hóa, cách 4,8 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm thường duy nhất có trong bản tin: 5,0‰ (2022); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+     "en": "Nearest KTTV salinity station: An Định, 12 km away (station position approximate). Highest reading of each typical dry season there: 3.0‰ on average (2025, 2026). Dry season 2026: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
+     "vi": "Trạm đo mặn KTTV gần nhất: An Định, cách 12 km (vị trí trạm gần đúng). Độ mặn cao nhất mỗi mùa khô năm thường tại trạm: trung bình 3,0‰ (2025, 2026). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
     },
-    "station_ppt": 5.0,
+    "station_ppt": 3.0,
     "estimate": true,
-    "seasons": 2,
-    "last_year": 2024,
-    "level": "medium",
-    "max_ppt": 5.0,
-    "station": "Mỹ Hóa",
-    "km": 4.8,
+    "seasons": 3,
+    "last_year": 2026,
+    "level": "low",
+    "max_ppt": 3.0,
+    "station": "An Định",
+    "km": 11.7,
     "partial": true,
     "caveat": {
-     "en": " Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-     "vi": " Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+     "en": " Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
+     "vi": " Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
     },
     "monthly": [
-     null,
-     null,
-     5.0,
-     null,
-     null,
+     0.5,
+     2.5,
+     2.8,
+     2.7,
+     2.1,
      null,
      null,
      null,
@@ -33479,8 +33481,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+       "en": "The salinity station has few recent readings (last: 2026).",
+       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
        "src": [
         66,
         67,
@@ -33537,8 +33539,8 @@
        ]
       },
       {
-       "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 5.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 5,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         66,
         67,
@@ -33676,8 +33678,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+       "en": "The salinity station has few recent readings (last: 2026).",
+       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
        "src": [
         66,
         67,
@@ -33730,8 +33732,8 @@
        ]
       },
       {
-       "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 5.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 5,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         66,
         67,
@@ -33867,16 +33869,12 @@
        ]
       },
       {
-       "en": "Income rests on few or widely spread published figures for shrimp.",
-       "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-      },
-      {
        "en": "Satellite greenness (NDVI) is not loaded for this site.",
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+       "en": "The salinity station has few recent readings (last: 2026).",
+       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
        "src": [
         66,
         67,
@@ -33889,6 +33887,10 @@
         74,
         75
        ]
+      },
+      {
+       "en": "Inland freshwater area: brackish water is not normally available here.",
+       "vi": "Vùng nước ngọt nội đồng: thường không có nước lợ để nuôi tôm."
       },
       {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
@@ -33905,17 +33907,17 @@
      "water_mm": 455,
      "water_saved": 0.779,
      "profit_range": {
-      "lo": 56.5,
-      "mid": 76.2,
-      "hi": 125.8,
-      "n": 7
+      "lo": 27.5,
+      "mid": 37.5,
+      "hi": 54.1,
+      "n": 3
      },
      "scores": {
       "water": 4.1,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
-      "income": 2.4
+      "income": 1.0
      },
      "why": [
       {
@@ -33933,8 +33935,8 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 5.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 5,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         66,
         67,
@@ -33964,31 +33966,25 @@
        ]
       },
       {
-       "en": "Income 2.4: estimated profit ≈ 76.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-       "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+       "en": "Income 1.0: estimated profit ≈ 37.5 vs 95.4 M ₫/ha a year for 3 rice crops (0.4×; medians of 3 published figures, 2020–2026).",
+       "vi": "Thu nhập 1,0: lợi nhuận ước tính ≈ 37,5 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,4×; trung vị của 3 số liệu đã công bố, 2020–2026).",
        "src": [
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
         44,
         45,
+        35,
+        39,
         46,
         47,
-        48
+        40,
+        48,
+        36,
+        41
        ]
       }
      ],
      "crop": null,
      "confidence": "low",
-     "not_here": false,
+     "not_here": true,
      "plan": {
       "S": {
        "name": {
@@ -34082,8 +34078,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+         "en": "The salinity station has few recent readings (last: 2026).",
+         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
          "src": [
           66,
           67,
@@ -34147,8 +34143,8 @@
          ]
         },
         {
-         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 5.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 5,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
          "src": [
           66,
           67,
@@ -34298,8 +34294,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+         "en": "The salinity station has few recent readings (last: 2026).",
+         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
          "src": [
           66,
           67,
@@ -34363,8 +34359,8 @@
          ]
         },
         {
-         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 5.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 5,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
          "src": [
           66,
           67,
@@ -34518,8 +34514,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+         "en": "The salinity station has few recent readings (last: 2026).",
+         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
          "src": [
           66,
           67,
@@ -34573,8 +34569,8 @@
          ]
         },
         {
-         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 5.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 5,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
          "src": [
           66,
           67,
@@ -34701,8 +34697,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+       "en": "The salinity station has few recent readings (last: 2026).",
+       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
        "src": [
         66,
         67,
@@ -34759,8 +34755,8 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 5.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.5 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 5,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,5 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 3.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.5 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 3,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,5 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         66,
         67,
@@ -34852,8 +34848,8 @@
      }
     },
     {
-     "en": "Salt usually Mar: medium at Mỹ Hóa station, 4.8 km away (estimate from public reports, not satellite). Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-     "vi": "Mặn thường vào T3, mức trung bình tại trạm Mỹ Hóa, cách 4,8 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
+     "en": "Salt usually Mar: low at An Định station, 12 km away (estimate from public reports, not satellite). Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
+     "vi": "Mặn thường vào T3, mức thấp tại trạm An Định, cách 12 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
      "src": [
       66,
       67,
@@ -34868,8 +34864,8 @@
      ],
      "salt": true,
      "plain": {
-      "en": "Salt usually Mar: medium at Mỹ Hóa station, 4.8 km away (estimate from public reports, not satellite). Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn thường vào T3, mức trung bình tại trạm Mỹ Hóa, cách 4,8 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+      "en": "Salt usually Mar: low at An Định station, 12 km away (estimate from public reports, not satellite). Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
+      "vi": "Mặn thường vào T3, mức thấp tại trạm An Định, cách 12 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
      }
     }
    ],
@@ -34986,17 +34982,17 @@
       3
      ],
      "note": {
-      "en": "Nearest KTTV salinity station: Mỹ Hóa, 4.8 km away (station position approximate). Highest reading of the one El Niño dry season in the bulletins: 8.4‰ (2024); one season only, so a rough guide. Dry season 2024: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
-      "vi": "Trạm đo mặn KTTV gần nhất: Mỹ Hóa, cách 4,8 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm El Niño duy nhất có trong bản tin: 8,4‰ (2024); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+      "en": "Nearest KTTV salinity station: An Định, 12 km away (station position approximate). Highest reading of the one El Niño dry season in the bulletins: 8.8‰ (2024); one season only, so a rough guide. Dry season 2024: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
+      "vi": "Trạm đo mặn KTTV gần nhất: An Định, cách 12 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm El Niño duy nhất có trong bản tin: 8,8‰ (2024); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
      },
-     "station_ppt": 8.4,
+     "station_ppt": 8.8,
      "estimate": true,
-     "seasons": 2,
-     "last_year": 2024,
+     "seasons": 3,
+     "last_year": 2026,
      "level": "medium",
-     "max_ppt": 8.4,
-     "station": "Mỹ Hóa",
-     "km": 4.8,
+     "max_ppt": 8.8,
+     "station": "An Định",
+     "km": 11.7,
      "partial": true,
      "caveat": {
       "en": " Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
@@ -35005,9 +35001,9 @@
      "monthly": [
       null,
       null,
-      8.4,
-      null,
-      null,
+      8.8,
+      8.6,
+      3.9,
       null,
       null,
       null,
@@ -35071,8 +35067,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+        "en": "The salinity station has few recent readings (last: 2026).",
+        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
         "src": [
          66,
          67,
@@ -35129,8 +35125,8 @@
         ]
        },
        {
-        "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 8.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 8,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          66,
          67,
@@ -35268,8 +35264,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+        "en": "The salinity station has few recent readings (last: 2026).",
+        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
         "src": [
          66,
          67,
@@ -35322,8 +35318,8 @@
         ]
        },
        {
-        "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 8.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 8,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          66,
          67,
@@ -35467,8 +35463,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+        "en": "The salinity station has few recent readings (last: 2026).",
+        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
         "src": [
          66,
          67,
@@ -35525,8 +35521,8 @@
         ]
        },
        {
-        "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 8.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 8,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          66,
          67,
@@ -35674,8 +35670,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+          "en": "The salinity station has few recent readings (last: 2026).",
+          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
           "src": [
            66,
            67,
@@ -35739,8 +35735,8 @@
           ]
          },
          {
-          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 8.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 8,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
           "src": [
            66,
            67,
@@ -35890,8 +35886,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+          "en": "The salinity station has few recent readings (last: 2026).",
+          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
           "src": [
            66,
            67,
@@ -35955,8 +35951,8 @@
           ]
          },
          {
-          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 8.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 8,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
           "src": [
            66,
            67,
@@ -36110,8 +36106,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+          "en": "The salinity station has few recent readings (last: 2026).",
+          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
           "src": [
            66,
            67,
@@ -36165,8 +36161,8 @@
           ]
          },
          {
-          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 8.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 8,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt 4.0: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.9 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 4,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
           "src": [
            66,
            67,
@@ -36293,8 +36289,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
+        "en": "The salinity station has few recent readings (last: 2026).",
+        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
         "src": [
          66,
          67,
@@ -36351,8 +36347,8 @@
         ]
        },
        {
-        "en": "Weather & salt 4.9: crops in the field in 0 of 1 salt months (Mỹ Hóa station 4.8 km away, typical highest reading 8.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 2.8 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,9: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Mỹ Hóa cách 4,8 km, độ mặn cao nhất thường gặp 8,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 2,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 4.9: crops in the field in 0 of 1 salt months (An Định station 12 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 2.8 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 4,9: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm An Định cách 12 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 2,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          66,
          67,
@@ -36444,8 +36440,8 @@
       }
      },
      {
-      "en": "Salt usually Mar: medium at Mỹ Hóa station, 4.8 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn thường vào T3, mức trung bình tại trạm Mỹ Hóa, cách 4,8 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
+      "en": "Salt usually Mar: medium at An Định station, 12 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
+      "vi": "Mặn thường vào T3, mức trung bình tại trạm An Định, cách 12 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
       "src": [
        66,
        67,
@@ -36460,8 +36456,8 @@
       ],
       "salt": true,
       "plain": {
-       "en": "Salt usually Mar: medium at Mỹ Hóa station, 4.8 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-       "vi": "Mặn thường vào T3, mức trung bình tại trạm Mỹ Hóa, cách 4,8 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+       "en": "Salt usually Mar: medium at An Định station, 12 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
+       "vi": "Mặn thường vào T3, mức trung bình tại trạm An Định, cách 12 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
       }
      }
     ]
@@ -48619,40 +48615,21 @@
     "km": 3
    },
    "salinity": {
-    "months": [
-     3
-    ],
+    "months": [],
     "note": {
-     "en": "Nearest KTTV salinity station: Cà Mau, 0.2 km away (station position approximate). Highest reading of the one typical dry season in the bulletins: 31.0‰ (2022); one season only, so a rough guide. Dry season 2022: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
-     "vi": "Trạm đo mặn KTTV gần nhất: Cà Mau, cách 0,2 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm thường duy nhất có trong bản tin: 31,0‰ (2022); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+     "en": "No salinity estimate here: the nearest KTTV salinity station, Gành Hào, is 33 km away (over 25 km). Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
+     "vi": "Chưa có ước tính độ mặn ở đây: trạm đo mặn KTTV gần nhất, Gành Hào, cách 33 km (xa hơn 25 km). Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."
     },
-    "station_ppt": 31.0,
+    "station_ppt": null,
     "estimate": true,
-    "seasons": 2,
-    "last_year": 2024,
-    "level": "high",
-    "max_ppt": 31.0,
-    "station": "Cà Mau",
-    "km": 0.2,
-    "partial": true,
-    "caveat": {
-     "en": " Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-     "vi": " Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
-    },
-    "monthly": [
-     null,
-     null,
-     31.0,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ]
+    "seasons": 0,
+    "last_year": null,
+    "level": "unknown",
+    "max_ppt": null,
+    "reason": {
+     "en": "Salt: no estimate here: the nearest KTTV salinity station, Gành Hào, is 33 km away (over 25 km) (salinity is never measured by satellite).",
+     "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Gành Hào, cách 33 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
+    }
    },
    "scored": true,
    "not_scored": null,
@@ -48710,20 +48687,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
-       ]
+       "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+       "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
       },
       {
        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
@@ -48751,7 +48716,7 @@
      },
      "scores": {
       "water": 1.0,
-      "salt": 4.1,
+      "salt": null,
       "soil": 1.3,
       "pests": 1.8,
       "income": 3.0
@@ -48768,22 +48733,11 @@
        ]
       },
       {
-       "en": "Weather & salt 4.1: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 2.2 days at or above 35 °C while crops grow (ERA5); 179 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 4,1: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 179 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt not scored: no salinity estimate for this area yet. 2.2 days at or above 35 °C while crops grow (ERA5).",
+       "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
        "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
         0,
-        10,
-        1
+        10
        ]
       },
       {
@@ -48907,20 +48861,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
-       ]
+       "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+       "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
       },
       {
        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
@@ -48944,7 +48886,7 @@
      },
      "scores": {
       "water": 1.3,
-      "salt": 4.1,
+      "salt": null,
       "soil": 2.0,
       "pests": 3.0,
       "income": 1.9
@@ -48961,22 +48903,11 @@
        ]
       },
       {
-       "en": "Weather & salt 4.1: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 2.2 days at or above 35 °C while crops grow (ERA5); 179 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 4,1: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 179 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt not scored: no salinity estimate for this area yet. 2.2 days at or above 35 °C while crops grow (ERA5).",
+       "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
        "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
         0,
-        10,
-        1
+        10
        ]
       },
       {
@@ -49077,6 +49008,10 @@
      ],
      "risks": [
       {
+       "en": "No salinity estimate here: check that brackish water reaches your field before stocking shrimp.",
+       "vi": "Chưa có ước tính độ mặn ở đây: hãy kiểm tra nước lợ có vào được ruộng của bạn không trước khi thả tôm."
+      },
+      {
        "en": "Shrimp disease can wipe out a season; needs capital and skills.",
        "vi": "Dịch bệnh tôm có thể làm mất trắng cả vụ; cần vốn và kỹ thuật."
       },
@@ -49106,20 +49041,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
-       ]
+       "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+       "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
       },
       {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
@@ -49143,7 +49066,7 @@
      },
      "scores": {
       "water": 4.6,
-      "salt": 5.0,
+      "salt": null,
       "soil": 1.4,
       "pests": 3.3,
       "income": 2.4
@@ -49164,22 +49087,11 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt not scored: no salinity estimate for this area yet. 0 days at or above 35 °C while crops grow (ERA5).",
+       "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
        "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
         0,
-        10,
-        1
+        10
        ]
       },
       {
@@ -49192,22 +49104,6 @@
        "src": [
         0,
         11
-       ]
-      },
-      {
-       "en": "High salinity estimate here: this option is designed for salty dry seasons.",
-       "vi": "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn.",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
        ]
       },
       {
@@ -49329,20 +49225,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-         "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75
-         ]
+         "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+         "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
         },
         {
          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -49373,7 +49257,7 @@
        },
        "scores": {
         "water": 2.7,
-        "salt": 4.1,
+        "salt": null,
         "soil": 2.1,
         "pests": 2.8,
         "income": 4.4
@@ -49394,22 +49278,11 @@
          ]
         },
         {
-         "en": "Weather & salt 4.1: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 2.2 days at or above 35 °C while crops grow (ERA5); 179 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 4,1: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 179 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt not scored: no salinity estimate for this area yet. 2.2 days at or above 35 °C while crops grow (ERA5).",
+         "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
          "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75,
           0,
-          10,
-          1
+          10
          ]
         },
         {
@@ -49545,20 +49418,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-         "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75
-         ]
+         "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+         "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
         },
         {
          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -49589,7 +49450,7 @@
        },
        "scores": {
         "water": 2.7,
-        "salt": 4.1,
+        "salt": null,
         "soil": 2.1,
         "pests": 2.8,
         "income": 4.4
@@ -49610,22 +49471,11 @@
          ]
         },
         {
-         "en": "Weather & salt 4.1: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 2.2 days at or above 35 °C while crops grow (ERA5); 179 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 4,1: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 179 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt not scored: no salinity estimate for this area yet. 2.2 days at or above 35 °C while crops grow (ERA5).",
+         "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
          "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75,
           0,
-          10,
-          1
+          10
          ]
         },
         {
@@ -49765,20 +49615,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-         "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75
-         ]
+         "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+         "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
         },
         {
          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -49799,7 +49637,7 @@
        "water_saved": 0.441,
        "scores": {
         "water": 2.8,
-        "salt": 4.1,
+        "salt": null,
         "soil": 3.9,
         "pests": 2.8,
         "income": null
@@ -49820,22 +49658,11 @@
          ]
         },
         {
-         "en": "Weather & salt 4.1: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 2.2 days at or above 35 °C while crops grow (ERA5); 179 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 4,1: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 179 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt not scored: no salinity estimate for this area yet. 2.2 days at or above 35 °C while crops grow (ERA5).",
+         "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 2,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
          "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75,
           0,
-          10,
-          1
+          10
          ]
         },
         {
@@ -49948,20 +49775,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
-       ]
+       "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+       "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
       },
       {
        "en": "Uses team estimates: salt-tolerant rice counted as half a rice month in salt months; soil score weights and dry-break months; break credit for pests.",
@@ -49985,7 +49800,7 @@
      },
      "scores": {
       "water": 2.6,
-      "salt": 5.0,
+      "salt": null,
       "soil": 2.8,
       "pests": 3.0,
       "income": 3.0
@@ -50006,22 +49821,11 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.0‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.6 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,0‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.6 days at or above 35 °C while crops grow (ERA5).",
+       "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
        "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
         0,
-        10,
-        1
+        10
        ]
       },
       {
@@ -50099,24 +49903,13 @@
      }
     },
     {
-     "en": "Salt usually Mar: high at Cà Mau station, 0.2 km away (estimate from public reports, not satellite). Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-     "vi": "Mặn thường vào T3, mức cao tại trạm Cà Mau, cách 0,2 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
-     "src": [
-      66,
-      67,
-      68,
-      69,
-      70,
-      71,
-      72,
-      73,
-      74,
-      75
-     ],
+     "en": "Salt: no estimate here: the nearest KTTV salinity station, Gành Hào, is 33 km away (over 25 km) (salinity is never measured by satellite).",
+     "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Gành Hào, cách 33 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh).",
+     "src": [],
      "salt": true,
      "plain": {
-      "en": "Salt usually Mar: high at Cà Mau station, 0.2 km away (estimate from public reports, not satellite). Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn thường vào T3, mức cao tại trạm Cà Mau, cách 0,2 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+      "en": "Salt: no estimate here: the nearest KTTV salinity station, Gành Hào, is 33 km away (over 25 km) (salinity is never measured by satellite).",
+      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Gành Hào, cách 33 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
      }
     }
    ],
@@ -50229,40 +50022,21 @@
      ]
     },
     "salinity": {
-     "months": [
-      3
-     ],
+     "months": [],
      "note": {
-      "en": "Nearest KTTV salinity station: Cà Mau, 0.2 km away (station position approximate). Highest reading of the one El Niño dry season in the bulletins: 31.7‰ (2024); one season only, so a rough guide. Dry season 2024: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
-      "vi": "Trạm đo mặn KTTV gần nhất: Cà Mau, cách 0,2 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm El Niño duy nhất có trong bản tin: 31,7‰ (2024); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+      "en": "No salinity estimate here: the nearest KTTV salinity station, Gành Hào, is 33 km away (over 25 km). Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
+      "vi": "Chưa có ước tính độ mặn ở đây: trạm đo mặn KTTV gần nhất, Gành Hào, cách 33 km (xa hơn 25 km). Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."
      },
-     "station_ppt": 31.7,
+     "station_ppt": null,
      "estimate": true,
-     "seasons": 2,
-     "last_year": 2024,
-     "level": "high",
-     "max_ppt": 31.7,
-     "station": "Cà Mau",
-     "km": 0.2,
-     "partial": true,
-     "caveat": {
-      "en": " Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-      "vi": " Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
-     },
-     "monthly": [
-      null,
-      null,
-      31.7,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
+     "seasons": 0,
+     "last_year": null,
+     "level": "unknown",
+     "max_ppt": null,
+     "reason": {
+      "en": "Salt: no estimate here: the nearest KTTV salinity station, Gành Hào, is 33 km away (over 25 km) (salinity is never measured by satellite).",
+      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Gành Hào, cách 33 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
+     }
     },
     "cards": [
      {
@@ -50318,20 +50092,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
-        ]
+        "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+        "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
        },
        {
         "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
@@ -50359,7 +50121,7 @@
       },
       "scores": {
        "water": 1.0,
-       "salt": 3.8,
+       "salt": null,
        "soil": 1.3,
        "pests": 1.8,
        "income": 3.0
@@ -50376,22 +50138,11 @@
         ]
        },
        {
-        "en": "Weather & salt 3.8: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 196 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 3,8: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 196 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt not scored: no salinity estimate for this area yet. 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+        "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
         "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75,
          0,
-         10,
-         1
+         10
         ]
        },
        {
@@ -50515,20 +50266,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
-        ]
+        "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+        "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
        },
        {
         "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
@@ -50552,7 +50291,7 @@
       },
       "scores": {
        "water": 1.2,
-       "salt": 3.8,
+       "salt": null,
        "soil": 2.0,
        "pests": 3.0,
        "income": 1.9
@@ -50569,22 +50308,11 @@
         ]
        },
        {
-        "en": "Weather & salt 3.8: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 196 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 3,8: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 196 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt not scored: no salinity estimate for this area yet. 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+        "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
         "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75,
          0,
-         10,
-         1
+         10
         ]
        },
        {
@@ -50685,6 +50413,10 @@
       ],
       "risks": [
        {
+        "en": "No salinity estimate here: check that brackish water reaches your field before stocking shrimp.",
+        "vi": "Chưa có ước tính độ mặn ở đây: hãy kiểm tra nước lợ có vào được ruộng của bạn không trước khi thả tôm."
+       },
+       {
         "en": "Shrimp disease can wipe out a season; needs capital and skills.",
         "vi": "Dịch bệnh tôm có thể làm mất trắng cả vụ; cần vốn và kỹ thuật."
        },
@@ -50714,20 +50446,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
-        ]
+        "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+        "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
        },
        {
         "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
@@ -50751,7 +50471,7 @@
       },
       "scores": {
        "water": 4.8,
-       "salt": 5.0,
+       "salt": null,
        "soil": 1.4,
        "pests": 3.2,
        "income": 2.4
@@ -50772,22 +50492,11 @@
         ]
        },
        {
-        "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt not scored: no salinity estimate for this area yet. 0 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+        "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
         "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75,
          0,
-         10,
-         1
+         10
         ]
        },
        {
@@ -50800,22 +50509,6 @@
         "src": [
          0,
          11
-        ]
-       },
-       {
-        "en": "High salinity estimate here: this option is designed for salty dry seasons.",
-        "vi": "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn.",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
         ]
        },
        {
@@ -50937,20 +50630,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-          "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75
-          ]
+          "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+          "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
          },
          {
           "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -50981,7 +50662,7 @@
         },
         "scores": {
          "water": 2.5,
-         "salt": 3.8,
+         "salt": null,
          "soil": 2.1,
          "pests": 2.8,
          "income": 4.4
@@ -51002,22 +50683,11 @@
           ]
          },
          {
-          "en": "Weather & salt 3.8: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 196 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 3,8: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 196 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt not scored: no salinity estimate for this area yet. 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+          "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
           "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75,
            0,
-           10,
-           1
+           10
           ]
          },
          {
@@ -51153,20 +50823,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-          "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75
-          ]
+          "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+          "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
          },
          {
           "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -51197,7 +50855,7 @@
         },
         "scores": {
          "water": 2.6,
-         "salt": 3.8,
+         "salt": null,
          "soil": 2.1,
          "pests": 2.8,
          "income": 4.4
@@ -51218,22 +50876,11 @@
           ]
          },
          {
-          "en": "Weather & salt 3.8: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 196 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 3,8: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 196 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt not scored: no salinity estimate for this area yet. 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+          "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
           "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75,
            0,
-           10,
-           1
+           10
           ]
          },
          {
@@ -51373,20 +51020,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-          "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75
-          ]
+          "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+          "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
          },
          {
           "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -51407,7 +51042,7 @@
         "water_saved": 0.404,
         "scores": {
          "water": 2.6,
-         "salt": 3.8,
+         "salt": null,
          "soil": 3.9,
          "pests": 2.8,
          "income": null
@@ -51428,22 +51063,11 @@
           ]
          },
          {
-          "en": "Weather & salt 3.8: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 196 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 3,8: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 196 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt not scored: no salinity estimate for this area yet. 15.4 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+          "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 15,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
           "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75,
            0,
-           10,
-           1
+           10
           ]
          },
          {
@@ -51556,20 +51180,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
-        ]
+        "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+        "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
        },
        {
         "en": "Uses team estimates: salt-tolerant rice counted as half a rice month in salt months; soil score weights and dry-break months; break credit for pests.",
@@ -51593,7 +51205,7 @@
       },
       "scores": {
        "water": 2.8,
-       "salt": 4.9,
+       "salt": null,
        "soil": 2.8,
        "pests": 3.0,
        "income": 3.0
@@ -51614,22 +51226,11 @@
         ]
        },
        {
-        "en": "Weather & salt 4.9: crops in the field in 0 of 1 salt months (Cà Mau station 0.2 km away, typical highest reading 31.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 4.5 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,9: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Cà Mau cách 0,2 km, độ mặn cao nhất thường gặp 31,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 4,5 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt not scored: no salinity estimate for this area yet. 4.5 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+        "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 4,5 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
         "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75,
          0,
-         10,
-         1
+         10
         ]
        },
        {
@@ -51707,24 +51308,13 @@
       }
      },
      {
-      "en": "Salt usually Mar: high at Cà Mau station, 0.2 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn thường vào T3, mức cao tại trạm Cà Mau, cách 0,2 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
-      "src": [
-       66,
-       67,
-       68,
-       69,
-       70,
-       71,
-       72,
-       73,
-       74,
-       75
-      ],
+      "en": "Salt: no estimate here: the nearest KTTV salinity station, Gành Hào, is 33 km away (over 25 km) (salinity is never measured by satellite).",
+      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Gành Hào, cách 33 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh).",
+      "src": [],
       "salt": true,
       "plain": {
-       "en": "Salt usually Mar: high at Cà Mau station, 0.2 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-       "vi": "Mặn thường vào T3, mức cao tại trạm Cà Mau, cách 0,2 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+       "en": "Salt: no estimate here: the nearest KTTV salinity station, Gành Hào, is 33 km away (over 25 km) (salinity is never measured by satellite).",
+       "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Gành Hào, cách 33 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
       }
      }
     ]
@@ -51848,40 +51438,21 @@
     "km": 3
    },
    "salinity": {
-    "months": [
-     3
-    ],
+    "months": [],
     "note": {
-     "en": "Nearest KTTV salinity station: Bạc Liêu, 1.0 km away (station position approximate). Highest reading of the one typical dry season in the bulletins: 27.7‰ (2022); one season only, so a rough guide. Dry season 2022: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
-     "vi": "Trạm đo mặn KTTV gần nhất: Bạc Liêu, cách 1,0 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm thường duy nhất có trong bản tin: 27,7‰ (2022); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+     "en": "No salinity estimate here: the nearest KTTV salinity station, Thạnh Phú, is 27 km away (over 25 km). Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
+     "vi": "Chưa có ước tính độ mặn ở đây: trạm đo mặn KTTV gần nhất, Thạnh Phú, cách 27 km (xa hơn 25 km). Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."
     },
-    "station_ppt": 27.7,
+    "station_ppt": null,
     "estimate": true,
-    "seasons": 2,
-    "last_year": 2024,
-    "level": "high",
-    "max_ppt": 27.7,
-    "station": "Bạc Liêu",
-    "km": 1.0,
-    "partial": true,
-    "caveat": {
-     "en": " Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-     "vi": " Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
-    },
-    "monthly": [
-     null,
-     null,
-     27.7,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ]
+    "seasons": 0,
+    "last_year": null,
+    "level": "unknown",
+    "max_ppt": null,
+    "reason": {
+     "en": "Salt: no estimate here: the nearest KTTV salinity station, Thạnh Phú, is 27 km away (over 25 km) (salinity is never measured by satellite).",
+     "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Thạnh Phú, cách 27 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
+    }
    },
    "scored": true,
    "not_scored": null,
@@ -51939,20 +51510,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
-       ]
+       "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+       "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
       },
       {
        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
@@ -51980,7 +51539,7 @@
      },
      "scores": {
       "water": 1.0,
-      "salt": 4.2,
+      "salt": null,
       "soil": 1.3,
       "pests": 1.8,
       "income": 3.0
@@ -51997,22 +51556,11 @@
        ]
       },
       {
-       "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 27.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 27,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.1 days at or above 35 °C while crops grow (ERA5).",
+       "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
        "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
         0,
-        10,
-        1
+        10
        ]
       },
       {
@@ -52136,20 +51684,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
-       ]
+       "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+       "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
       },
       {
        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
@@ -52173,7 +51709,7 @@
      },
      "scores": {
       "water": 1.4,
-      "salt": 4.2,
+      "salt": null,
       "soil": 2.0,
       "pests": 3.0,
       "income": 1.9
@@ -52190,22 +51726,11 @@
        ]
       },
       {
-       "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 27.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 27,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.1 days at or above 35 °C while crops grow (ERA5).",
+       "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
        "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
         0,
-        10,
-        1
+        10
        ]
       },
       {
@@ -52306,6 +51831,10 @@
      ],
      "risks": [
       {
+       "en": "No salinity estimate here: check that brackish water reaches your field before stocking shrimp.",
+       "vi": "Chưa có ước tính độ mặn ở đây: hãy kiểm tra nước lợ có vào được ruộng của bạn không trước khi thả tôm."
+      },
+      {
        "en": "Shrimp disease can wipe out a season; needs capital and skills.",
        "vi": "Dịch bệnh tôm có thể làm mất trắng cả vụ; cần vốn và kỹ thuật."
       },
@@ -52335,20 +51864,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
-       ]
+       "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+       "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
       },
       {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
@@ -52372,7 +51889,7 @@
      },
      "scores": {
       "water": 4.3,
-      "salt": 5.0,
+      "salt": null,
       "soil": 1.4,
       "pests": 3.3,
       "income": 2.4
@@ -52393,22 +51910,11 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 27.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 27,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt not scored: no salinity estimate for this area yet. 0 days at or above 35 °C while crops grow (ERA5).",
+       "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
        "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
         0,
-        10,
-        1
+        10
        ]
       },
       {
@@ -52421,22 +51927,6 @@
        "src": [
         0,
         11
-       ]
-      },
-      {
-       "en": "High salinity estimate here: this option is designed for salty dry seasons.",
-       "vi": "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn.",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
        ]
       },
       {
@@ -52558,20 +52048,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-         "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75
-         ]
+         "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+         "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
         },
         {
          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -52602,7 +52080,7 @@
        },
        "scores": {
         "water": 2.5,
-        "salt": 4.2,
+        "salt": null,
         "soil": 2.1,
         "pests": 2.8,
         "income": 4.4
@@ -52623,22 +52101,11 @@
          ]
         },
         {
-         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 27.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 27,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.1 days at or above 35 °C while crops grow (ERA5).",
+         "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
          "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75,
           0,
-          10,
-          1
+          10
          ]
         },
         {
@@ -52774,20 +52241,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-         "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75
-         ]
+         "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+         "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
         },
         {
          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -52818,7 +52273,7 @@
        },
        "scores": {
         "water": 2.5,
-        "salt": 4.2,
+        "salt": null,
         "soil": 2.1,
         "pests": 2.8,
         "income": 4.4
@@ -52839,22 +52294,11 @@
          ]
         },
         {
-         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 27.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 27,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.1 days at or above 35 °C while crops grow (ERA5).",
+         "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
          "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75,
           0,
-          10,
-          1
+          10
          ]
         },
         {
@@ -52994,20 +52438,8 @@
          "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2024).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-         "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75
-         ]
+         "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+         "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
         },
         {
          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -53028,7 +52460,7 @@
        "water_saved": 0.386,
        "scores": {
         "water": 2.5,
-        "salt": 4.2,
+        "salt": null,
         "soil": 3.9,
         "pests": 2.8,
         "income": null
@@ -53049,22 +52481,11 @@
          ]
         },
         {
-         "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 27.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.1 days at or above 35 °C while crops grow (ERA5); 199 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 27,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 199 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.1 days at or above 35 °C while crops grow (ERA5).",
+         "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
          "src": [
-          66,
-          67,
-          68,
-          69,
-          70,
-          71,
-          72,
-          73,
-          74,
-          75,
           0,
-          10,
-          1
+          10
          ]
         },
         {
@@ -53177,20 +52598,8 @@
        "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2024).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-       "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
-       ]
+       "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+       "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
       },
       {
        "en": "Uses team estimates: salt-tolerant rice counted as half a rice month in salt months; soil score weights and dry-break months; break credit for pests.",
@@ -53214,7 +52623,7 @@
      },
      "scores": {
       "water": 2.4,
-      "salt": 5.0,
+      "salt": null,
       "soil": 2.8,
       "pests": 3.0,
       "income": 3.0
@@ -53235,22 +52644,11 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 27.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 27,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt not scored: no salinity estimate for this area yet. 0 days at or above 35 °C while crops grow (ERA5).",
+       "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5).",
        "src": [
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
         0,
-        10,
-        1
+        10
        ]
       },
       {
@@ -53328,24 +52726,13 @@
      }
     },
     {
-     "en": "Salt usually Mar: high at Bạc Liêu station, 1.0 km away (estimate from public reports, not satellite). Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-     "vi": "Mặn thường vào T3, mức cao tại trạm Bạc Liêu, cách 1,0 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
-     "src": [
-      66,
-      67,
-      68,
-      69,
-      70,
-      71,
-      72,
-      73,
-      74,
-      75
-     ],
+     "en": "Salt: no estimate here: the nearest KTTV salinity station, Thạnh Phú, is 27 km away (over 25 km) (salinity is never measured by satellite).",
+     "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Thạnh Phú, cách 27 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh).",
+     "src": [],
      "salt": true,
      "plain": {
-      "en": "Salt usually Mar: high at Bạc Liêu station, 1.0 km away (estimate from public reports, not satellite). Dry season 2022: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn thường vào T3, mức cao tại trạm Bạc Liêu, cách 1,0 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2022: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+      "en": "Salt: no estimate here: the nearest KTTV salinity station, Thạnh Phú, is 27 km away (over 25 km) (salinity is never measured by satellite).",
+      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Thạnh Phú, cách 27 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
      }
     }
    ],
@@ -53458,40 +52845,21 @@
      ]
     },
     "salinity": {
-     "months": [
-      3
-     ],
+     "months": [],
      "note": {
-      "en": "Nearest KTTV salinity station: Bạc Liêu, 1.0 km away (station position approximate). Highest reading of the one El Niño dry season in the bulletins: 24.7‰ (2024); one season only, so a rough guide. Dry season 2024: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
-      "vi": "Trạm đo mặn KTTV gần nhất: Bạc Liêu, cách 1,0 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm El Niño duy nhất có trong bản tin: 24,7‰ (2024); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+      "en": "No salinity estimate here: the nearest KTTV salinity station, Thạnh Phú, is 27 km away (over 25 km). Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
+      "vi": "Chưa có ước tính độ mặn ở đây: trạm đo mặn KTTV gần nhất, Thạnh Phú, cách 27 km (xa hơn 25 km). Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."
      },
-     "station_ppt": 24.7,
+     "station_ppt": null,
      "estimate": true,
-     "seasons": 2,
-     "last_year": 2024,
-     "level": "high",
-     "max_ppt": 24.7,
-     "station": "Bạc Liêu",
-     "km": 1.0,
-     "partial": true,
-     "caveat": {
-      "en": " Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-      "vi": " Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
-     },
-     "monthly": [
-      null,
-      null,
-      24.7,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
+     "seasons": 0,
+     "last_year": null,
+     "level": "unknown",
+     "max_ppt": null,
+     "reason": {
+      "en": "Salt: no estimate here: the nearest KTTV salinity station, Thạnh Phú, is 27 km away (over 25 km) (salinity is never measured by satellite).",
+      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Thạnh Phú, cách 27 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
+     }
     },
     "cards": [
      {
@@ -53547,20 +52915,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
-        ]
+        "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+        "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
        },
        {
         "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
@@ -53588,7 +52944,7 @@
       },
       "scores": {
        "water": 1.0,
-       "salt": 4.2,
+       "salt": null,
        "soil": 1.3,
        "pests": 1.8,
        "income": 3.0
@@ -53605,22 +52961,11 @@
         ]
        },
        {
-        "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 24.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 24,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+        "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
         "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75,
          0,
-         10,
-         1
+         10
         ]
        },
        {
@@ -53744,20 +53089,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
-        ]
+        "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+        "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
        },
        {
         "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
@@ -53781,7 +53114,7 @@
       },
       "scores": {
        "water": 1.3,
-       "salt": 4.2,
+       "salt": null,
        "soil": 2.0,
        "pests": 3.0,
        "income": 1.9
@@ -53798,22 +53131,11 @@
         ]
        },
        {
-        "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 24.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 24,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+        "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
         "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75,
          0,
-         10,
-         1
+         10
         ]
        },
        {
@@ -53914,6 +53236,10 @@
       ],
       "risks": [
        {
+        "en": "No salinity estimate here: check that brackish water reaches your field before stocking shrimp.",
+        "vi": "Chưa có ước tính độ mặn ở đây: hãy kiểm tra nước lợ có vào được ruộng của bạn không trước khi thả tôm."
+       },
+       {
         "en": "Shrimp disease can wipe out a season; needs capital and skills.",
         "vi": "Dịch bệnh tôm có thể làm mất trắng cả vụ; cần vốn và kỹ thuật."
        },
@@ -53943,20 +53269,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
-        ]
+        "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+        "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
        },
        {
         "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
@@ -53980,7 +53294,7 @@
       },
       "scores": {
        "water": 4.5,
-       "salt": 5.0,
+       "salt": null,
        "soil": 1.4,
        "pests": 3.3,
        "income": 2.4
@@ -54001,22 +53315,11 @@
         ]
        },
        {
-        "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 24.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 24,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt not scored: no salinity estimate for this area yet. 0 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+        "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
         "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75,
          0,
-         10,
-         1
+         10
         ]
        },
        {
@@ -54029,22 +53332,6 @@
         "src": [
          0,
          11
-        ]
-       },
-       {
-        "en": "High salinity estimate here: this option is designed for salty dry seasons.",
-        "vi": "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn.",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
         ]
        },
        {
@@ -54166,20 +53453,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-          "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75
-          ]
+          "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+          "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
          },
          {
           "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -54210,7 +53485,7 @@
         },
         "scores": {
          "water": 2.5,
-         "salt": 4.2,
+         "salt": null,
          "soil": 2.1,
          "pests": 2.8,
          "income": 4.4
@@ -54231,22 +53506,11 @@
           ]
          },
          {
-          "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 24.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 24,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+          "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
           "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75,
            0,
-           10,
-           1
+           10
           ]
          },
          {
@@ -54382,20 +53646,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-          "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75
-          ]
+          "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+          "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
          },
          {
           "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -54426,7 +53678,7 @@
         },
         "scores": {
          "water": 2.5,
-         "salt": 4.2,
+         "salt": null,
          "soil": 2.1,
          "pests": 2.8,
          "income": 4.4
@@ -54447,22 +53699,11 @@
           ]
          },
          {
-          "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 24.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 24,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+          "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
           "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75,
            0,
-           10,
-           1
+           10
           ]
          },
          {
@@ -54602,20 +53843,8 @@
           "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2024).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-          "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75
-          ]
+          "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+          "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
          },
          {
           "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
@@ -54636,7 +53865,7 @@
         "water_saved": 0.381,
         "scores": {
          "water": 2.5,
-         "salt": 4.2,
+         "salt": null,
          "soil": 3.9,
          "pests": 2.8,
          "income": null
@@ -54657,22 +53886,11 @@
           ]
          },
          {
-          "en": "Weather & salt 4.2: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 24.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average); 200 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 24,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 200 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.3 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+          "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
           "src": [
-           66,
-           67,
-           68,
-           69,
-           70,
-           71,
-           72,
-           73,
-           74,
-           75,
            0,
-           10,
-           1
+           10
           ]
          },
          {
@@ -54785,20 +54003,8 @@
         "vi": "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2024).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2024).",
-        "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75
-        ]
+        "en": "No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
+        "vi": "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."
        },
        {
         "en": "Uses team estimates: salt-tolerant rice counted as half a rice month in salt months; soil score weights and dry-break months; break credit for pests.",
@@ -54822,7 +54028,7 @@
       },
       "scores": {
        "water": 2.5,
-       "salt": 5.0,
+       "salt": null,
        "soil": 2.8,
        "pests": 3.0,
        "income": 3.0
@@ -54843,22 +54049,11 @@
         ]
        },
        {
-        "en": "Weather & salt 5.0: crops in the field in 0 of 1 salt months (Bạc Liêu station 1.0 km away, typical highest reading 24.7‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.2 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/1 tháng mặn (trạm Bạc Liêu cách 1,0 km, độ mặn cao nhất thường gặp 24,7‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt not scored: no salinity estimate for this area yet. 0.2 days at or above 35 °C while crops grow (ERA5, El Niño average).",
+        "vi": "Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. 0,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño).",
         "src": [
-         66,
-         67,
-         68,
-         69,
-         70,
-         71,
-         72,
-         73,
-         74,
-         75,
          0,
-         10,
-         1
+         10
         ]
        },
        {
@@ -54936,24 +54131,13 @@
       }
      },
      {
-      "en": "Salt usually Mar: high at Bạc Liêu station, 1.0 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn thường vào T3, mức cao tại trạm Bạc Liêu, cách 1,0 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
-      "src": [
-       66,
-       67,
-       68,
-       69,
-       70,
-       71,
-       72,
-       73,
-       74,
-       75
-      ],
+      "en": "Salt: no estimate here: the nearest KTTV salinity station, Thạnh Phú, is 27 km away (over 25 km) (salinity is never measured by satellite).",
+      "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Thạnh Phú, cách 27 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh).",
+      "src": [],
       "salt": true,
       "plain": {
-       "en": "Salt usually Mar: high at Bạc Liêu station, 1.0 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-       "vi": "Mặn thường vào T3, mức cao tại trạm Bạc Liêu, cách 1,0 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+       "en": "Salt: no estimate here: the nearest KTTV salinity station, Thạnh Phú, is 27 km away (over 25 km) (salinity is never measured by satellite).",
+       "vi": "Mặn: chưa có ước tính ở đây: trạm đo mặn KTTV gần nhất, Thạnh Phú, cách 27 km (xa hơn 25 km) (độ mặn không đo bằng vệ tinh)."
       }
      }
     ]
@@ -55278,6 +54462,7 @@
    "name": "Bạc Liêu",
    "lat": 9.2855,
    "lon": 105.7239,
+   "window": true,
    "typical": {
     "level": "high",
     "max_ppt": 27.7,
@@ -55423,6 +54608,7 @@
    "name": "Chủ Chi",
    "lat": 9.3174,
    "lon": 105.3228,
+   "window": true,
    "typical": {
     "level": "high",
     "max_ppt": 21.9,
@@ -55470,6 +54656,7 @@
    "name": "Cà Mau",
    "lat": 9.1762,
    "lon": 105.1508,
+   "window": true,
    "typical": {
     "level": "high",
     "max_ppt": 31.0,
@@ -55517,6 +54704,7 @@
    "name": "Cầu Nối",
    "lat": 10.4787,
    "lon": 106.6124,
+   "window": true,
    "typical": {
     "level": "medium",
     "max_ppt": 11.5,
@@ -55615,6 +54803,7 @@
    "name": "Cầu Đỏ",
    "lat": 9.606,
    "lon": 105.3668,
+   "window": true,
    "typical": {
     "level": "medium",
     "max_ppt": 4.2,
@@ -55917,6 +55106,7 @@
    "name": "Kim Sơn",
    "lat": 10.3216,
    "lon": 106.2281,
+   "window": true,
    "elnino": {
     "level": "low",
     "max_ppt": 1.6,
@@ -55994,6 +55184,7 @@
    "name": "Long Thạnh",
    "lat": 9.864,
    "lon": 105.2463,
+   "window": true,
    "typical": {
     "level": "low",
     "max_ppt": 0.1,
@@ -56037,6 +55228,7 @@
    "name": "Long Toàn",
    "lat": 9.6357,
    "lon": 106.4782,
+   "window": true,
    "typical": {
     "level": "high",
     "max_ppt": 16.7,
@@ -56084,6 +55276,7 @@
    "name": "Láng Thé",
    "lat": 9.9881,
    "lon": 106.3077,
+   "window": true,
    "elnino": {
     "level": "medium",
     "max_ppt": 5.3,
@@ -56161,6 +55354,7 @@
    "name": "Mỹ Hóa",
    "lat": 10.2079,
    "lon": 106.3514,
+   "window": true,
    "typical": {
     "level": "medium",
     "max_ppt": 5.0,
@@ -56208,6 +55402,7 @@
    "name": "Mỹ Tho",
    "lat": 10.355,
    "lon": 106.3761,
+   "window": true,
    "typical": {
     "level": "low",
     "max_ppt": 0.9,
@@ -56250,52 +55445,10 @@
    }
   },
   {
-   "name": "Ngã Năm",
-   "lat": 9.5332,
-   "lon": 105.5592,
-   "typical": {
-    "level": "low",
-    "max_ppt": 3.6,
-    "months": [],
-    "monthly": [
-     null,
-     null,
-     3.6,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ]
-   },
-   "elnino": {
-    "level": "low",
-    "max_ppt": 1.8,
-    "months": [],
-    "monthly": [
-     null,
-     null,
-     1.8,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ]
-   }
-  },
-  {
    "name": "Phước Long",
    "lat": 9.3831,
    "lon": 105.3969,
+   "window": true,
    "typical": {
     "level": "high",
     "max_ppt": 27.9,
@@ -56573,6 +55726,7 @@
    "name": "Thới Bình",
    "lat": 9.3714,
    "lon": 105.1096,
+   "window": true,
    "typical": {
     "level": "high",
     "max_ppt": 29.2,
@@ -56969,6 +56123,7 @@
    "name": "Đường Đức",
    "lat": 9.8012,
    "lon": 106.0526,
+   "window": true,
    "elnino": {
     "level": "medium",
     "max_ppt": 4.3,
@@ -57046,6 +56201,7 @@
    "name": "Đức Mỹ",
    "lat": 10.031,
    "lon": 106.2641,
+   "window": true,
    "elnino": {
     "level": "low",
     "max_ppt": 3.8,

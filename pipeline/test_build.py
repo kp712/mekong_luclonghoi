@@ -1199,7 +1199,7 @@ def test_kttv_stations_export():
     assert set(st) == set(salinity.bulletin_stations(salinity.DATA))
     assert sum("typical" in s for s in st.values()) >= 20 and sum("elnino" in s for s in st.values()) >= 20
     for n, s in st.items():
-        assert set(s) <= {"name", "lat", "lon", "typical", "elnino"} and ("typical" in s or "elnino" in s), n
+        assert set(s) <= {"name", "lat", "lon", "typical", "elnino", "window"} and ("typical" in s or "elnino" in s), n
         for k, view in zip(("typical", "elnino"), salinity.station_views(salinity.DATA, n)):
             assert (k in s) == bool(view), (n, k)
             if view:
@@ -1599,11 +1599,11 @@ def test_max_reach():
 
 
 def test_coverage_today():
-    """Station shares: the handoff's 30-76% per province plus the 16 Nam Bộ map stations (6 Dec 2026); the fresh bound only moves cells out of the gap."""
+    """Station shares are at least the handoff's 30-76% per province (the Nam Bộ map stations only add); the fresh bound only moves cells out of the gap."""
     base = coverage.shares()
-    want = {"tay_ninh": .36, "dong_thap": .35, "an_giang": .35, "vinh_long": .86, "can_tho": .62, "ca_mau": .78}
+    want = {"tay_ninh": .35, "dong_thap": .31, "an_giang": .30, "vinh_long": .76, "can_tho": .52, "ca_mau": .34}  # the handoff's numbers, before the map stations
     for pid, w in want.items():
-        assert abs(base[pid]["station"] - w) <= .03, (pid, base[pid])
+        assert base[pid]["station"] >= w - .03, (pid, base[pid])  # a floor: a new bulletin station only adds coverage
         assert abs(sum(base[pid].values()) - 1) < 1e-9 and base[pid]["fresh"] == 0 == base[pid]["estimate"]
     fresh = coverage.shares(reach=125)
     assert fresh["tay_ninh"]["fresh"] > .1 and all(fresh[p]["station"] == base[p]["station"] for p in want)
@@ -1667,14 +1667,14 @@ def test_namb_vs_bulletin():
             assert salinity.DATA["bulletins"][day]["readings"][n] == v and 0 <= v <= 35
         names = list(m["readings"]) + list(m["checked"])
         assert len({flat(n) for n in names}) == len(names)
-    assert sum(1 for s in st.values() if s.get("from") == "namb_map") == len(maps["2024-03-25"]["readings"]) == 16
-    both = {n for n in maps["2024-03-25"]["readings"] if all(salinity.station_views(salinity.DATA, n))}
-    assert both == set(maps["2022-03-28"]["readings"]) & set(maps["2024-03-25"]["readings"]) and len(both) == 12
-    only24 = set(maps["2024-03-25"]["readings"]) - both  # Đường Đức, Đức Mỹ, Láng Thé, Kim Sơn: El Niño season only
-    assert only24 == {"Đường Đức", "Đức Mỹ", "Láng Thé", "Kim Sơn"}
-    # a point on a one-view map station is served by the next nearest complete station, or none
-    n, km = salinity.nearest_station(salinity.DATA, st["Kim Sơn"]["lat"], st["Kim Sơn"]["lon"])
-    assert n not in only24 and km > 0
+    assert sum(1 for s in st.values() if s.get("from") == "namb_map") == len(maps["2024-03-25"]["readings"]) == 15 and "Ngã Năm" not in st["Cà Mau"].get("river", "")
+    assert "Ngã Năm" not in maps["2024-03-25"]["readings"] and "Ngã Năm" not in st  # the Sóc Trăng table's nga_nam station, not a map station
+    # map stations colour the map in their March window only and never serve a province point
+    exp = {x["name"]: x for x in salinity.kttv_stations(salinity.DATA)}
+    assert all(exp[n].get("window") for n in maps["2024-03-25"]["readings"]) and not any(exp[n].get("window") for n in exp if n not in maps["2024-03-25"]["readings"])
+    assert exp["Cà Mau"]["elnino"]["monthly"][2] == 31.7 and exp["Cà Mau"]["elnino"]["monthly"][0] is None
+    for n in maps["2024-03-25"]["readings"]:
+        assert salinity.nearest_station(salinity.DATA, st[n]["lat"], st[n]["lon"])[0] not in maps["2024-03-25"]["readings"], n
 
 if __name__ == "__main__":
     import sys
