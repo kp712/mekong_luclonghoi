@@ -42,17 +42,18 @@ Question: what credible salinity data can colour all 6 provinces, in the order m
 | Đồng Tháp | 31% | 35% | 0% | 65% |
 | An Giang | 30% | 35% | 0% | 65% |
 | Vĩnh Long | 76% | 86% | 0% | 14% |
-| Cần Thơ | 52% | 62% | 0% | 38% |
+| Cần Thơ | 52% | 59% | 0% | 41% |
 | Cà Mau | 34% | 78% | 0% | 22% |
 
 The fresh bound helps only Tây Ninh (+18 points). Every other province keeps a gap of 14–65% that only more stations can fill.
 
 ### Result of the Nam Bộ maps and the Cà Mau notices (6 Dec 2026)
 - **Cà Mau notices: stopped at the gate.** Searching the Cà Mau portal finds rounds of 2025 (round 5 sampled 31 Jul 2025, round 20 on 13 Nov 2025, rounds 21 and 22) and 2026 rounds 4, 8, 9, 11, 12, but none from January to April 2026. The two 2025 notices read give only ranges per group of sites (for example "13 sites 0–6‰, others 7–22‰") and no per-site value in their text, so they cannot be typed as station readings. No peak-season round exists, so nothing was built.
-- **Nam Bộ maps: built for two seasons.** The 20–25 Mar 2024 map (4 images, an El Niño season) and the 18–28 Mar 2022 map (1 image, a typical season) were typed at 2× zoom into `data/raw/salinity_namb_maps.json`. 16 new in-area stations (8 Cà Mau/Bạc Liêu/Kiên Giang, 4 Sóc Trăng–Trà Vinh, 3 Tiền Giang/Bến Tre, 1 Long An); 12 of them have both seasons, 4 (Đường Đức, Đức Mỹ, Láng Thé, Kim Sơn) only 2024. 25 stations also in the national bulletins were typed as a check: every map value is at most the bulletin's 10-day maximum (equal for Gành Hào, An Ninh, Sóc Trăng).
+- **Nam Bộ maps: built for two seasons.** The 20–25 Mar 2024 map (4 images, an El Niño season) and the 18–28 Mar 2022 map (1 image, a typical season) were typed at 2× zoom into `data/raw/salinity_namb_maps.json`. 15 new in-area stations (7 Cà Mau/Bạc Liêu/Kiên Giang, 4 Sóc Trăng–Trà Vinh, 3 Tiền Giang/Bến Tre, 1 Long An); 11 of them have both years, 4 (Đường Đức, Đức Mỹ, Láng Thé, Kim Sơn) only 2024. 25 stations also in the national bulletins were typed as a check: every map value is at most the bulletin's 10-day maximum (equal for Gành Hào, An Ninh, Sóc Trăng).
 - **Left out, not guessed:** An Lạc Tây (1.2 on p1 and p4, 1.8 on p3), Sóc Cung (two values), the "Định" point 6.9, a hidden "S…" point, Đồng Tâm (dot hidden), and Ho Chi Minh City points. Positions are not on the maps: they were fitted from the map's pixels on known stations (error 1–10 km), so all 16 are approximate.
 - **Other dry seasons:** 2020 and 2021 posts are daily bulletins and tables, not this map; 2022 has weekly maps (21 Mar, 28 Mar, 6 Apr…); 2023 has no posts; 2024 has 20. More maps would add seasons per station (salt months need 2 seasons at 4‰).
-- **Behaviour change:** a map-only station serves a province point only once it has both a typical and an El Niño season (`salinity.nearest_station`). Former Cà Mau and Bạc Liêu now get an estimate (high), former Tiền Giang one from Mỹ Tho (low), former Bến Tre one from Mỹ Hóa (medium; was An Định, low). All rest on one season per view.
+- **Task 7 gate (estimate along rivers): not built.** Prototype: points every 10 km (radius 10 km) between neighbouring stations of the same river (4 points over 8 river groups) add 0.0 points to every province. Stations already sit about 30–50 km apart along each river, so their 25 km circles cover the corridors; the remaining gaps are broad interior areas (Đồng Tháp 65%, An Giang 65%, Tây Ninh 46%, Cần Thơ 38%) that no river interpolation reaches. A per-river reach would not help either: the Vàm Cỏ reach (125 km) covers Đồng Tháp by straight line, and cutting that needs river centrelines. What fills them is more stations (Vĩnh Long XMAN bulletins, KTTV or Cần Thơ data requests, more Nam Bộ map seasons), not a model.
+- **Use (after the fresh review, 6 Dec 2026):** a map covers one March window (6–11 days) per season, so a map station is a March reading, not a season record. It colours the map in March only (left blank in other months, never 0‰ or a model profile: `window` flag, `docs/app/vn.js`), a key line says so, and it never serves a province point's estimate (`salinity.nearest_station`), so no place's level, salt months or score changed. Ngã Năm was dropped because it is the Sóc Trăng table's own station `nga_nam` (peaks 5.1‰ in 2022, 8.6‰ in 2024, above its March windows). The coverage table above counts these stations, so for Cà Mau (34% → 78%), Cần Thơ, Vĩnh Long, Đồng Tháp and An Giang the gain is for the March map only.
 
 ## Layer 2: reported fresh limits
 
@@ -111,7 +112,7 @@ Wording fix for `SOURCES.md` line 179 (done 6 Dec 2026): the Sóc Trăng table's
 | An Giang | 30% | Upper delta fresh by distance. Kiên Giang side: Cái Sắn canal 1‰ line only; Rạch Giá/Gò Quao/An Ninh stay as is (no estimate for Rạch Giá). |
 | Vĩnh Long | 76% | Already good. Vĩnh Long XMAN bulletins would add about 20 stations but only 4 issues are online. |
 | Cần Thơ | 52% | Former Sóc Trăng interior: no open series. Nam Bộ maps (Mỹ Thanh, Thạnh Phú) and Quản Lộ–Phụng Hiệp are the leads. |
-| Cà Mau | 34% → 78% | Filled by the Nam Bộ maps (6 Dec 2026). The shrimp-water notices have no peak-season round. |
+| Cà Mau | 34% → 78% (March map only) | Filled by the Nam Bộ maps (6 Dec 2026). The shrimp-water notices have no peak-season round. |
 
 ## Blocked or unfound URLs
 

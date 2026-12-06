@@ -235,7 +235,7 @@ const CHECKS = [
     await page.goto(url + '#vietnam'); await page.waitForSelector('.vn-fresh', { state: 'attached' });
     const key = async () => (await page.locator('.vn-fresh').first().textContent()).trim();
     const en = await page.locator('#lEn').count() ? (await page.locator('#lEn').click(), await page.waitForTimeout(300), await key()) : await key();
-    assert(/beyond the farthest 4‰ reach in KTTV bulletins \(\d+ km from the sea, \d{4}–\d{4}\)/.test(en), 'EN fresh key: ' + en);
+    assert(/beyond the farthest 4‰ reach in KTTV bulletins \(\d+ km from the river mouth, \d{4}–\d{4}\)/.test(en), 'EN fresh key: ' + en);
     await page.locator('#lVi').click(); await page.waitForTimeout(300);
     const vi = await key();
     assert(/xa hơn ranh mặn 4‰ xa nhất trong bản tin KTTV \(\d+ km tính từ cửa sông/.test(vi), 'VI fresh key: ' + vi);

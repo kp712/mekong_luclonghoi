@@ -953,7 +953,7 @@ def salt_fresh(db=None):
         return None
     ds = sorted(d for d, b in db["bulletins"].items() if b.get("limits"))
     return {"km": round(limits.FRESH_MARGIN * reach, 1), "reach": reach, "years": f"{ds[0][:4]}–{ds[-1][:4]}",
-            "mouths": [[round(la, 4), round(lo, 4), sl] for la, lo, sl in limits.mouths(salinity.DATA["stations"])]}
+            "mouths": [[round(la, 4), round(lo, 4), sl] for la, lo, sl in limits.mouths(db["stations"])]}
 
 
 def write_dated(path, data):

@@ -215,6 +215,8 @@ def kttv_stations(db):
     out = []
     for n in names:
         s = {"name": n, "lat": db["stations"][n]["lat"], "lon": db["stations"][n]["lon"]}
+        if db["stations"][n].get("from") == "namb_map":
+            s["window"] = True  # one March window per season: the map shows it in March only (docs/app/vn.js)
         for key, view in zip(("typical", "elnino"), station_views(db, n)):
             if view:
                 ppt, level, ms, _ = station_view(db, n, view)
@@ -229,8 +231,8 @@ def nearest_station(db, lat, lon):
     for n in names:
         if n not in db["stations"]:
             raise ValueError(f"no coordinates for KTTV station {n}")
-    # a map-only station (Nam Bộ maps) serves a point only once it has both a typical and an El Niño season; before that it only colours the map
-    names = [n for n in names if db["stations"][n].get("from") != "namb_map" or all(station_views(db, n))]
+    # the Nam Bộ map stations hold one March window per season: they colour the map in March only and never serve a point's estimate
+    names = [n for n in names if db["stations"][n].get("from") != "namb_map"]
     return min(((n, km_between(lat, lon, db["stations"][n]["lat"], db["stations"][n]["lon"])) for n in names), key=lambda x: x[1])
 
 
