@@ -958,6 +958,18 @@ def salt_fresh(db=None):
             "mouths": [[round(la, 4), round(lo, 4), sl] for la, lo, sl in limits.mouths(db["stations"])]}
 
 
+def salt_wet(db=None):
+    """The wet-season fresh rule for the Vietnam map (docs/app/vn.js): wet_rule.json, the mouths and the Cà Mau notice stations it
+    stays away from (limits.wet_fresh). None while no rule file exists."""
+    db = db or salinity.DATA
+    rule = limits.wet_rule()
+    if rule is None:
+        return None
+    return {**{k: rule[k] for k in ("months", "km", "west_of", "exclude_km", "source")},
+            "mouths": [[round(la, 4), round(lo, 4), sl] for la, lo, sl in limits.mouths(db["stations"])],
+            "notices": [[s["lat"], s["lon"]] for s in db["stations"].values() if s.get("from") == "camau_notice"]}
+
+
 def write_dated(path, data):
     """Write data under today's "generated" date, but keep the old date when nothing else changed (no date-only diffs)."""
     data = json.loads(json.dumps({"generated": date.today().isoformat(), **data}))
@@ -1100,7 +1112,7 @@ def build():
                  crops=s["ndvi"]["crops_per_year"] if s["ndvi"] else None) for s in sites]
     write_dated(PROV_OUT, {"regions": REGIONS, **head,
                            "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "provinces": provinces,
-                           "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_est_km": salinity.SALT_EST_KM, "salt_fresh": salt_fresh()})
+                           "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_est_km": salinity.SALT_EST_KM, "salt_fresh": salt_fresh(), "salt_wet": salt_wet()})
     print("wrote", PROV_OUT, len(provinces), "provinces,", len(places), "province points")
 
 

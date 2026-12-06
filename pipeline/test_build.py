@@ -1645,6 +1645,24 @@ def test_salt_fresh_in_build():
     assert build.salt_fresh(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}}})) is None
     assert json.loads((build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8"))["salt_fresh"]["km"] > 100
 
+def test_wet_fresh():
+    """The wet-season rule: fresh in Jul-Nov on the Mekong side beyond 25 km of every mouth, never in February, never on the Soài Rạp side
+    (east of 106.2), never near the Cà Mau notice stations, never without a rule; exported with the 11 mouths and the 17 notice stations."""
+    m = limits.mouths(salinity.DATA["stations"])
+    rule, notices = limits.wet_rule(), [(s["lat"], s["lon"]) for s in salinity.DATA["stations"].values() if s.get("from") == "camau_notice"]
+    assert rule["months"] == [7, 8, 9, 10, 11] and rule["source"]["url"] and rule["source"]["quote"]
+    f = lambda lat, lon, mon, r=rule: limits.wet_fresh(lat, lon, mon, r, m, notices)
+    assert f(10.03, 105.78, 7) and f(10.03, 105.78, 11)  # Cần Thơ
+    assert not f(10.03, 105.78, 2) and not f(10.03, 105.78, 6) and not f(10.03, 105.78, 12)  # dry months and June are not fresh
+    assert not f(10.53, 106.41, 8)  # Tân An, Vàm Cỏ side
+    assert not f(9.18, 105.15, 8) and not f(9.55, 105.45, 9)  # Cà Mau and Hồng Dân: brackish in the notices
+    assert not f(10.24, 106.6, 8)  # within 25 km of the Cửa Đại / Cổ Chiên mouths
+    assert not f(10.03, 105.78, 7, None)
+    w = build.salt_wet()
+    assert len(w["mouths"]) == 11 and len(w["notices"]) == 17 and w["months"] == rule["months"] and w["source"]["quote"]
+    assert json.loads((build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8"))["salt_wet"]["km"] == 25
+
+
 def test_monthly_stats():
     """fetch_salinity_open.monthly_stats: per-month mean, max, readings, days and days at or above 1/2/4 ‰; Jul-Sep and empty readings dropped."""
     import fetch_salinity_open as fo
