@@ -54711,14 +54711,14 @@
    "window": true,
    "typical": {
     "level": "medium",
-    "max_ppt": 11.5,
+    "max_ppt": 14.3,
     "months": [
      3,
      4
     ],
     "monthly": [
      null,
-     11.4,
+     14.3,
      11.5,
      9.4,
      2.9,
@@ -55421,7 +55421,7 @@
     "months": [],
     "monthly": [
      null,
-     0.3,
+     0.6,
      0.9,
      0.3,
      null,
@@ -55745,7 +55745,7 @@
    "window": true,
    "typical": {
     "level": "high",
-    "max_ppt": 29.2,
+    "max_ppt": 31.3,
     "months": [
      3,
      4
@@ -55753,7 +55753,7 @@
     "monthly": [
      null,
      null,
-     29.2,
+     31.3,
      27.0,
      null,
      null,
