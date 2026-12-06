@@ -7,7 +7,7 @@
    Shown on each rotation card (step 3) and as a cash plan by crop in step 4. Advice wording needs claude-pro2's check. */
 const Cost = (() => {
   const $ = (s, r = document) => r.querySelector(s);
-  const lang = () => (typeof App !== "undefined" && App.lang ? App.lang() : "vi");
+  const lang = () => Prefs.lang;
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.en || "");
   const num = (n, d = 0) => (n == null || isNaN(n) ? "–" : n.toLocaleString(lang() === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 }));
   const money = (m) => { /* m in million ₫ */
@@ -87,7 +87,7 @@ const Cost = (() => {
       const f = own || a.fields().find((x) => x.site === s.id && x.size > 0);
       if (f && f.size > 0) return { ha: +f.size, field: f };
     }
-    try { const v = parseFloat(localStorage.getItem("mre-ha")); if (v > 0) return { ha: v, field: null } } catch (e) {}
+    { const v = parseFloat(Prefs.get("mre-ha")); if (v > 0) return { ha: v, field: null } }
     return { ha: null, field: null };
   }
   function calc(c) {
@@ -183,7 +183,7 @@ const Cost = (() => {
   document.addEventListener("input", (e) => {
     const i = e.target.closest && e.target.closest("[data-cost-ha]"); if (!i) return;
     const v = parseFloat(String(i.value).replace(",", "."));
-    try { if (v > 0) localStorage.setItem("mre-ha", String(v)); else localStorage.removeItem("mre-ha") } catch (er) {}
+    if (v > 0) Prefs.set("mre-ha", String(v)); else Prefs.drop("mre-ha");
     clearTimeout(i._t); i._t = setTimeout(() => {
       const pos = i.selectionStart, sel = i.closest("#d5Cost") ? "#d5Cost [data-cost-ha]" : "#csTop [data-cost-ha]";
       refresh();

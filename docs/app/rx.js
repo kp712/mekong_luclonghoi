@@ -4,11 +4,7 @@ const DATA = SiteData.rx(SITES_JSON);   /* compact model data, made from docs/da
 
 /* core.js — shared by all 4 concepts: language, scoring (same rule as docs/app.js scoreOf), month codes. */
 const Core = (() => {
-  let lang = "vi";
-  try { lang = localStorage.getItem("mre-lang") || "vi"; } catch (e) {}
-  const subs = [];
-  const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang] || o.en || "");
-  const setLang = (l) => { lang = l; try { localStorage.setItem("mre-lang", l); } catch (e) {} document.documentElement.lang = l; subs.forEach((f) => f(l)); };
+  const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[Prefs.lang] || o.en || "");
   const KEYS = ["salt", "water", "soil", "income", "pests"];
   const UI = {
     score: { water: { vi: "Tiết kiệm nước", en: "Saves water" }, salt: { vi: "An toàn mặn", en: "Salt safety" },
@@ -59,9 +55,9 @@ const Core = (() => {
     return tot ? ks.reduce((a, k) => a + w[k] * card.scores[k], 0) / tot : ks.reduce((a, k) => a + card.scores[k], 0) / ks.length;
   }
   const rank = (site, w) => site.cards.map((c) => ({ c, s: scoreOf(c, w) })).sort((a, b) => b.s - a.s);
-  const fmt = (n, d = 1) => n == null ? "–" : (lang === "vi" ? n.toFixed(d).replace(".", ",") : n.toFixed(d));
+  const fmt = (n, d = 1) => n == null ? "–" : (Prefs.lang === "vi" ? n.toFixed(d).replace(".", ",") : n.toFixed(d));
   const short = (s) => L(s.name).split(" (")[0].replace(/^(Former |Khu vực )/, "").replace(/( area| cũ)$/, "");
-  const saltRange = (s) => { const m = MONTHS[lang]; return m[s.salt[0] - 1] + "–" + m[s.salt[s.salt.length - 1] - 1]; };
+  const saltRange = (s) => { const m = MONTHS[Prefs.lang]; return m[s.salt[0] - 1] + "–" + m[s.salt[s.salt.length - 1] - 1]; };
   /* typical vs El Niño year: El Niño swaps in that year's rain, water need, salt and scores (all from sites.json) */
   let year = "typical";
   const nino = DATA.sites.map((s) => !s.nino ? s : Object.assign({}, s, { rain: s.nino.rain, et0: s.nino.et0,
@@ -69,7 +65,7 @@ const Core = (() => {
     cards: s.cards.map((c) => Object.assign({}, c, { scores: s.nino.scores[c.id] || c.scores })) }));
   const sites = () => (year === "elnino" ? nino : DATA.sites);
   const site = (id) => sites().find((x) => x.id === id) || sites()[0];
-  const setYear = (y) => { year = y; subs.forEach((f) => f(lang)); };
+  const setYear = (y) => { year = y; };
   const YEAR = { typical: { vi: "Năm bình thường", en: "Typical year" }, elnino: { vi: "Năm El Niño", en: "El Niño year" } };
   /* stylised area map (coast outline from Draft 3/4, not a survey line) with the 5 pins */
   const LAND = [[105.40,9.91],[105.84,9.91],[105.93,9.81],[106.05,9.72],[106.17,9.64],[106.27,9.56],[106.33,9.50],[106.30,9.45],[106.22,9.41],[106.12,9.36],[106.03,9.31],[105.93,9.27],[105.82,9.23],[105.70,9.20],[105.58,9.18],[105.40,9.17]];
@@ -86,19 +82,18 @@ const Core = (() => {
         <circle cx="${cx}" cy="${cy}" r="${on ? 7 : 5.5}" fill="${col[s.level]}" stroke="var(--card)" stroke-width="2"/>
         <text x="${lx}" y="${cy + 4}" text-anchor="${s.lon > 106.1 ? "end" : "start"}" font-size="12.5" font-weight="${on ? 700 : 500}" fill="var(--ink)" font-family="inherit">${esc(short(s))}</text></g>`;
     }).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" class="amap" role="group" aria-label="${lang === "vi" ? "Bản đồ khu vực" : "Area map"}">
+    return `<svg viewBox="0 0 ${W} ${H}" class="amap" role="group" aria-label="${Prefs.lang === "vi" ? "Bản đồ khu vực" : "Area map"}">
       <rect width="${W}" height="${H}" fill="var(--sea, var(--bg))"/>
       <polygon points="${P(LAND)}" fill="var(--land, var(--card))" stroke="var(--line)" stroke-width="1"/>
       <polyline points="${P(RIVER)}" fill="none" stroke="var(--rain)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
       ${opt.noPins ? "" : pins}</svg>`;
   }
   return {
-    get lang() { return lang; }, setLang, onLang: (f) => subs.push(f), L, KEYS, UI, CODE, codeOf, resFor, blocks,
+    L, KEYS, UI, CODE, codeOf, resFor, blocks,
     sites, site, setYear, get year() { return year; }, YEAR, mapSVG,
-    months: () => MONTHS[lang], monthsLong: () => MONTHS_LONG[lang], scoreOf, rank, fmt, short, saltRange, esc
+    months: () => MONTHS[Prefs.lang], monthsLong: () => MONTHS_LONG[Prefs.lang], scoreOf, rank, fmt, short, saltRange, esc
   };
 })();
-document.documentElement.lang = Core.lang;
 /* keyboard for the SVG map pins (role=button) */
 document.addEventListener("keydown", (e) => {
   const g = e.target.closest && e.target.closest(".mp");
@@ -119,9 +114,9 @@ const Model = (() => {
   const P_NINO = OUT.pct ? OUT.pct / 100 : OUT.elnino ? 0.5 : 0;   /* NOAA's latest El Niño chance (sites.json). shortcut: 0.5 when NOAA gives an El Niño status without a %, until the outlook parser reads more wordings */
   const TOL = { rice: { a: 3.0, b: 12 }, maize: { a: 1.7, b: 12 } };  /* FAO Annex 1 (Maas & Grattan 1999) */
   const ans = { cur: "rice3", brackish: "yes", fresh: "sometimes", money: "yes", labour: "enough" };
-  try { Object.assign(ans, JSON.parse(localStorage.getItem("mre-ans") || "{}")); } catch (e) {}
+  Object.assign(ans, Prefs.getJson("mre-ans", {}));
   const subs = [];
-  const set = (k, v) => { ans[k] = v; try { localStorage.setItem("mre-ans", JSON.stringify(ans)); } catch (e) {} subs.forEach((f) => f()); };
+  const set = (k, v) => { ans[k] = v; Prefs.setJson("mre-ans", ans); subs.forEach((f) => f()); };
   const ec = (g) => (g <= 3.2 ? g / 0.64 : g / 0.8);
   function profile(salt, peak, fresh) {
     const out = Array(12).fill(0);

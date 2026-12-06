@@ -22,7 +22,7 @@ const D5 = (() => {
     pred: { vi: "Dự báo cho ruộng của bạn", en: "Forecast for your field" },
     theme: { vi: "Đổi nền sáng / tối", en: "Switch light / dark" }, light: { vi: "Nền sáng", en: "Light" }, dark: { vi: "Nền tối", en: "Dark" }
   };
-  const L = (o) => o[C.lang] || o.en;
+  const L = (o) => o[Prefs.lang] || o.en;
   const COL = { R: "var(--rice)", U: "var(--upland)", S: "var(--shrimp)", "-": "var(--rest)" };
   const sites = () => C.sites();
   const anySalt = (m) => sites().some((s) => s.salt.includes(m + 1));
@@ -31,13 +31,13 @@ const D5 = (() => {
 
   /* ---------- theme ---------- */
   const root = document.documentElement;
-  const getT = () => { try { return localStorage.getItem("mre-theme") } catch (e) { return null } };
+  const getT = () => Prefs.get("mre-theme");
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   function themeBtn() {
     const b = document.createElement("button");
     b.type = "button"; b.className = "icon-btn"; b.id = "d5Theme";
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
-    b.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem("mre-theme", t) } catch (e) {} paintTheme(); });
+    b.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; Prefs.set("mre-theme", t); paintTheme(); });
     const tools = $("#topbar .tools"); tools && tools.insertBefore(b, $(".set-wrap", tools));
   }
   function paintTheme() {
@@ -75,7 +75,7 @@ const D5 = (() => {
     const vnSalt = !rain && typeof VnMap !== "undefined" && VnMap.saltCount ? VnMap.saltCount(mon) : null;
     $("#d5MCount").textContent = rain ? rain.count : vnSalt || (n ? L(T.count)(n, t) : L(T.none));
     $("#d5Range").value = mon; $("#d5Range").setAttribute("aria-label", L(T.month) + ": " + C.monthsLong()[mon]);
-    $("#d5Ticks").innerHTML = C.months().map((x, i) => `<span class="${rain ? (rain.wet[i] ? "w" : "") : anySalt(i) ? "s" : ""}${i === mon ? " on" : ""}">${C.lang === "en" ? x.charAt(0) : x.replace(/^Th/, "")}</span>`).join("");
+    $("#d5Ticks").innerHTML = C.months().map((x, i) => `<span class="${rain ? (rain.wet[i] ? "w" : "") : anySalt(i) ? "s" : ""}${i === mon ? " on" : ""}">${Prefs.lang === "en" ? x.charAt(0) : x.replace(/^Th/, "")}</span>`).join("");
     $("#d5Note").textContent = rain ? rain.note : L(T.est);
     const p = $("#d5Play"); p.textContent = timer ? L(T.stop) : L(T.play); p.setAttribute("aria-pressed", !!timer);
     typeof MapView !== "undefined" && MapView.month && MapView.month(ids);
@@ -116,11 +116,11 @@ const D5 = (() => {
         <div class="ctr"><div><p class="big">${sc ? fmtN(sc.s) : "–"}<small>/5</small></p><p class="nm">${C.esc(L(c.name).split(" (")[0])}</p></div></div></div>
       <div class="d5-legend">${leg}</div>
       <dl class="d5-mon"><dt>${C.monthsLong()[mon]}</dt><dd></dd>
-        <dt>${L(T.grow)}</dt><dd>${C.esc(L(C.codeOf(m)))}${m.length > 1 ? " · " + (C.lang === "vi" ? "vụ " : "crop ") + m[1] : ""}</dd>
+        <dt>${L(T.grow)}</dt><dd>${C.esc(L(C.codeOf(m)))}${m.length > 1 ? " · " + (Prefs.lang === "vi" ? "vụ " : "crop ") + m[1] : ""}</dd>
         <dt>${L(T.salty)}</dt><dd class="${salty ? "risk" : ""}">${L(salty ? T.yes : T.no)}${salty ? " (" + L(C.UI.salt[s.level]).toLowerCase() + ")" : ""}</dd>
         <dt>${L(T.rain)}</dt><dd>${s.rain[mon]} mm · ${L(T.need)} ~${s.et0[mon]} mm <span class="src">(CHIRPS, ERA5)</span></dd></dl>`;
   }
-  const fmtN = (n) => C.lang === "vi" ? n.toFixed(1).replace(".", ",") : n.toFixed(1);
+  const fmtN = (n) => Prefs.lang === "vi" ? n.toFixed(1).replace(".", ",") : n.toFixed(1);
   function host(id, after) {
     let el = document.getElementById(id);
     if (!el && after) { el = document.createElement("div"); el.id = id; el.className = "box d5-box"; after.insertAdjacentElement("afterend", el); }
@@ -138,7 +138,6 @@ const D5 = (() => {
 
   /* ---------- sync language and year with Draft 4 ---------- */
   function sync() {
-    if (C.lang !== App.lang()) C.setLang(App.lang());
     const y = App.mode() === "elnino" ? "elnino" : "typical"; if (C.year !== y) C.setYear(y);
   }
 

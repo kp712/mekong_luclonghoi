@@ -121,15 +121,13 @@ const $ = s => document.querySelector(s) || document.createElement("div");
 const $$ = s => [...document.querySelectorAll(s)];
 const has = s => !!document.querySelector(s);
 const chk = s => !!(document.querySelector(s) || {}).checked;
-const load = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
-const save = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
-const drop = k => { try { localStorage.removeItem(k) } catch (e) {} };
+const load = Prefs.get, save = Prefs.set, drop = Prefs.drop;
 const MV = () => (typeof MapView !== "undefined" ? MapView : window.MapView) || null;
 const mv = (fn, ...a) => { const m = MV(); if (m && typeof m[fn] === "function") { try { return m[fn](...a) } catch (e) { console.warn("MapView." + fn, e) } } };
 const PL = () => (typeof Lab !== "undefined" ? Lab : null) || window.PlanLab || null;
 
 /* ---------- state (same names and defaults as Draft 3) ---------- */
-let lang = load("mre-lang") === "en" ? "en" : "vi", mode = "typical", site = null, cur = "rice3", planId = null, upCrop = null;
+let lang = Prefs.lang, mode = "typical", site = null, cur = "rice3", planId = null, upCrop = null;
 const KEYS = ["water", "income", "soil", "salt", "pests"];
 const w = { water: 2, income: 2, soil: 2, salt: 2, pests: 2 };
 let step = 1, exOn = false, exGo = false, curPicked = false, wPicked = false;
@@ -1197,7 +1195,7 @@ $("#setBody").innerHTML = `<p class="set-note">${esc(t("setNote"))}</p>
 ${dlApi && copyB64.length > 100 ? `<button type="button" class="ghost-btn" id="saveCopy">${esc(t("saveCopy"))}</button><span class="share-msg" id="saveMsg" role="status"></span>` : ""}
 <p class="copy4">${esc(t("copy4"))}</p>`;
 }
-const setLang = l => { lang = l; save("mre-lang", l); applyAll() };
+Prefs.onLang(l => { lang = l; applyAll() });
 function setFm(m, banner) {
 fm = m; save("mre-fm", m); document.body.classList.toggle("field-mode", m === "wet");
 $$("[data-fm]").forEach(b => b.setAttribute("aria-pressed", b.dataset.fm === m));
@@ -1403,7 +1401,7 @@ if ((b = c("[data-thm]"))) { const v = b.dataset.thm;   /* not data-theme: <html
 if (c("#saveCopy")) { saveCopy(); return }
 if ((b = c("[data-gd]"))) { guide(b.dataset.gd === "x" ? -1 : +b.dataset.gd); return }
 /* top bar */
-if (c("#lEn")) return setLang("en"); if (c("#lVi")) return setLang("vi");
+if (c("#lEn")) return Prefs.setLang("en"); if (c("#lVi")) return Prefs.setLang("vi");
 /* hero */
 if (c("#heroCta") || c("[data-pickarea]")) { if (c("[data-pickarea]")) closePanel(); pulsePins(); const m = document.querySelector("#map"); if (m) { if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }) } return }
 if (c("#ex3Btn")) { exGo = true; try { choose(siteById(EX_ID), true) } finally { exGo = false } exOn = true; mv("focus", EX_ID); applyAll(); go(2); return }
@@ -1477,7 +1475,7 @@ if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() 
 });
 
 /* ---------- start ---------- */
-window.App = { refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, lang: () => lang, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, guide, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
+window.App = { refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, guide, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
   fields: () => fields(), removeField, planDoc: () => planDocHTML(), openField: id => openField(id), openFieldForm: siteId => openFieldForm(siteId), startAdd: on => { adding = on; if (on) fieldId = null } };
 function start() {
 ensureSkeleton(); buildExtras();

@@ -8,14 +8,14 @@
 const Hub = (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const lang = () => (typeof App !== "undefined" && App.lang ? App.lang() : "vi");
+  const lang = () => Prefs.lang;
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.en || "");
   const R = () => (typeof RESEARCH !== "undefined" ? RESEARCH : {});
   const VAR = () => R().varieties || { areas: [], varieties: [], gaps: [] };
   const LIVE = () => R().live || { feeds: [], snapshot: {}, bulletins: [], gaps: [] };
   const D = () => (typeof RX !== "undefined" ? RX.DATA : null);
   const nf = (n, d = 0) => (n == null || isNaN(n) ? "–" : (+n).toLocaleString(lang() === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: d }));
-  const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; };
+  const store = (k, v) => (v === undefined ? Prefs.getJson(k, null) : (Prefs.setJson(k, v), null));
   const T = {
     btn: { vi: "Công cụ", en: "Tools" }, close: { vi: "Đóng", en: "Close" },
     tabs: { field: { vi: "Ruộng của tôi", en: "My field" }, var: { vi: "Giống lúa", en: "Rice varieties" }, src: { vi: "Kiểm tra nguồn", en: "Check sources" },
@@ -276,7 +276,7 @@ const Hub = (() => {
     $("#hbClose").onclick = () => $("#hub").close();
     $("#hbTabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.t); });
     $("#hub").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-    if (window.RX && RX.Core.onLang) RX.Core.onLang(() => $("#hub").open ? show() : show());
+    Prefs.onLang(() => show());
     show();
   }
   if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(init); else setTimeout(init, 0);

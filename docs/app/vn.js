@@ -7,9 +7,7 @@
    Globals used: L, VN_GEO, MapView (its Leaflet map), App, Dash, DISTRICTS. Exposes VnMap.country(). */
 const VnMap = (() => {
   const $ = (s) => document.querySelector(s);
-  const store = { get: (k) => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} } };
-  const appLang = () => (window.App && App.lang ? App.lang() : store.get("mre-lang") === "en" ? "en" : "vi");
-  let lang = appLang();
+  let lang = Prefs.lang;
   const COUNTRY_Z = 9.25;  // the planner's own view starts at zoom 9 (map.js used to stop there)
   document.body.insertAdjacentHTML("beforeend", '<div class="vn-key vn-app" id="vnKey" hidden></div><aside class="vn-panel vn-app" id="vnPanel" hidden aria-live="polite"></aside>');
   const T = {
@@ -91,7 +89,7 @@ const VnMap = (() => {
 
   let D = null, C = null, P = {}, PL = {}, map = null, polys = {}, pins = {}, gradLayer = null;
   // mode: the map colour this phone chose last time (salt the first time)
-  let sel = null, view = "avg", yr = "typical", mode = ["salt", "rain", "bal"].includes(store.get("vn-mode")) ? store.get("vn-mode") : "salt", keyOpen = !isPhone(), hov = null, panelOpen = true;
+  let sel = null, view = "avg", yr = "typical", mode = ["salt", "rain", "bal"].includes(Prefs.get("vn-mode")) ? Prefs.get("vn-mode") : "salt", keyOpen = !isPhone(), hov = null, panelOpen = true;
   const curMon = () => (typeof D5 !== "undefined" && D5.mon ? D5.mon() : new Date().getMonth());  // the month slider (extra.js) drives every mode
   let mon = curMon();
   const desktop = () => !isPhone();
@@ -300,7 +298,7 @@ const VnMap = (() => {
   }
   function onLayer(e) {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.mode && b.dataset.mode !== mode) { mode = b.dataset.mode; store.set("vn-mode", mode); paint(); drawKey(); slider(); }
+    if (b.dataset.mode && b.dataset.mode !== mode) { mode = b.dataset.mode; Prefs.set("vn-mode", mode); paint(); drawKey(); slider(); }
     else if (b.dataset.yr && b.dataset.yr !== yr) { yr = b.dataset.yr; paint(); drawKey(); render(); labels(); slider(); }
   }
   const slider = () => { try { typeof D5 !== "undefined" && D5.month && D5.month(curMon()); } catch (er) {} };
@@ -685,11 +683,11 @@ ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${
   /* ---------- language follows the app; the planner's drawer and this panel never show together ---------- */
   function applyLang() { if (D) { if (findEl) { findEl.innerHTML = findHTML(); wireFind(); } labels(); drawKey(); render(); slider(); } }
   function sync() {
-    const l = appLang(); if (l !== lang) { lang = l; applyLang(); }
+    const l = Prefs.lang; if (l !== lang) { lang = l; applyLang(); }
     if (sel && document.body.classList.contains("drawer-open")) choose(null);
   }
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  if (window.RX && RX.Core && RX.Core.onLang) RX.Core.onLang(() => setTimeout(sync, 0));
+  Prefs.onLang(() => setTimeout(sync, 0));
 
   /* the whole area on this map; from the dashboard, step out to the map first */
   function showCountry() {

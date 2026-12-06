@@ -53,20 +53,19 @@ const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&":
 /* Farm: the one saved list of fields, shared by the planner (app.js) and the dashboard (dash.js), in "mre-farm".
    Both change the same field objects: {id, name, site, size (ha), seasons, cur, rot, ...the dashboard's plan}. */
 const Farm = (() => {
-  const get = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null") } catch (e) { return null } };
-  const st = get("mre-farm") || { fields: [], sel: null };
+  const st = Prefs.getJson("mre-farm", null) || { fields: [], sel: null };
   if (!Array.isArray(st.fields)) st.fields = [];
-  const save = () => { try { localStorage.setItem("mre-farm", JSON.stringify(st)) } catch (e) {} };
+  const save = () => Prefs.setJson("mre-farm", st);
   return { st, save };
 })();
 /* Folds: every <details class="fold" data-fold="TYPE"> remembers open/closed per TYPE in "mre-folds" ({type: bool}).
    Dynamic HTML adds Folds.attrs(type); static folds are set by Folds.apply(). Storage may throw: folds then start closed. */
 const Folds = (() => {
-  const read = () => { try { return JSON.parse(localStorage.getItem("mre-folds") || "{}") || {} } catch (e) { return {} } };
+  const read = () => Prefs.getJson("mre-folds", {}) || {};
   document.addEventListener("toggle", (e) => {
     const d = e.target; if (!d.matches || !d.matches("details[data-fold]")) return;
     const s = read(); s[d.dataset.fold] = d.open;
-    try { localStorage.setItem("mre-folds", JSON.stringify(s)) } catch (x) {}
+    Prefs.setJson("mre-folds", s);
   }, true);
   return {
     attrs: (type) => ` data-fold="${type}"${read()[type] ? " open" : ""}`,

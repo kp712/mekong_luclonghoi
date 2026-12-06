@@ -1587,6 +1587,36 @@ def test_salt_model():
     assert all(abs(ord(x["val"]["typical"][1][i]) - 33 - 2 * r["val"]["typical"][1][k]) <= 0.5 + 1e-9 for i, k in enumerate(order[:50]))
 
 
+def test_prefs():
+    """Prefs (docs/app/prefs.js) is the one owner of the language and of saved settings: "en" only when saved as "en"; setLang saves it, sets
+    <html lang> and tells the subscribers in the order they subscribed; JSON values round trip and fall back; storage that throws never throws."""
+    import subprocess
+    js = r"""
+    const path = process.argv[1] + "/app/prefs.js", doc = { documentElement: { lang: "" } };
+    const fresh = (storage) => { globalThis.localStorage = storage; globalThis.document = doc; delete require.cache[require.resolve(path)]; return require(path); };
+    const mem = (init) => { const m = { ...init }; return { m, getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v) }, removeItem: (k) => { delete m[k] } }; };
+    const out = {};
+    out.en = fresh(mem({ "mre-lang": "en" })).lang;
+    out.junk = fresh(mem({ "mre-lang": "fr" })).lang;
+    let st = mem({}), P = fresh(st);
+    out.dflt = [P.lang, doc.documentElement.lang];
+    const seen = []; P.onLang((l) => seen.push("a" + l)); P.onLang((l) => seen.push("b" + l));
+    P.setLang("en"); P.setLang("xx");
+    out.set = [P.lang, st.m["mre-lang"], doc.documentElement.lang, seen];
+    P.setJson("k", { a: [1, 2] }); st.m.bad = "{"; P.set("r", "x"); P.drop("r");
+    out.json = [P.getJson("k", null), P.getJson("none", 7), P.getJson("bad", 8), P.get("r"), P.get("k")];
+    const boom = { getItem() { throw new Error("blocked") }, setItem() { throw new Error("blocked") }, removeItem() { throw new Error("blocked") } };
+    P = fresh(boom); P.setLang("en"); P.set("a", "1"); P.drop("a");
+    out.boom = [P.lang, P.get("a"), P.getJson("a", 5), P.setJson("a", 1) === null];
+    console.log(JSON.stringify(out));
+    """
+    r = json.loads(subprocess.run(["node", "-e", js, str(build.ROOT / "docs")], capture_output=True, text=True, check=True).stdout)
+    assert r["dflt"] == ["vi", "vi"] and r["en"] == "en" and r["junk"] == "vi", r
+    assert r["set"] == ["vi", "vi", "vi", ["aen", "ben", "avi", "bvi"]], r  # setLang("xx") falls back to vi
+    assert r["json"] == [{"a": [1, 2]}, 7, 8, None, '{"a":[1,2]}'], r
+    assert r["boom"] == ["en", None, 5, True], r
+
+
 def test_salt_cells():
     """The cell state is the rule applied cell by cell (readers within 25 km, then the fresh rules, then the 50 km ring, then the model fill),
     in every month and both views: sampled cells match the rule written one point at a time, no cell inside the provinces is left

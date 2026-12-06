@@ -30,6 +30,7 @@ A static PWA for Mekong Delta rice farmers and extension officers (started at NA
   - `score.js`: the card scores in JS (`Score.evaluate`, `ofCard`, `monthPest`) for the Plan Lab and the dashboard's pest card. `test_score_parity` checks it against `sites.json`: change a scoring rule in `build.py` and here together.
   - `strings.js`: EN/VI text.
   - `extra.js`: layout glue.
+  - `prefs.js`: `Prefs`, the one owner of the language (`Prefs.lang`, `setLang`, `onLang`) and of saved settings (`get`/`set`/`drop`, `getJson`/`setJson`; storage that throws never throws). Loaded first; `test_prefs` runs it in Node. `onboard.js` keeps its own storage helpers on purpose (a storage failure there means "tour already seen").
   - `load.js`: loads data, registers `sw.js`, and holds `Farm`, the one saved field list shared by `app.js` and `dash.js`, and `Folds` (open state of each `<details class="fold" data-fold>` per type, key `mre-folds`).
 - `docs/app/ahead.js` is the four "season ahead" layers (`Ahead.salt`, `planting`, `outlook`, `price`) with their hide-when-old rules; `pipeline/planting_windows.json` feeds `planting`.
 - `docs/sw.js` is the offline cache. When you add a file the app needs offline, add it to `PRECACHE`; `test_offline_precache` checks this.
@@ -61,7 +62,7 @@ A static PWA for Mekong Delta rice farmers and extension officers (started at NA
 - Use subagents only for long web research. Make code changes and reviews inline.
 - Store research findings in `research/<topic>.md`, with raw quotes in `research/data/`.
 - Keep the app bilingual: every user-facing string gets EN and VI. The README is Vietnamese first, English below; SOURCES.md is English.
-- Saved settings use the `mre-` prefix only.
+- Saved settings use the `mre-` prefix only and go through `Prefs`; read the language from `Prefs.lang`, never from `App` or `RX`.
 - Licence: code MIT (`LICENSE`), content CC BY 4.0 (`LICENSE-CONTENT.md`). Contact is the GitHub Issues page.
 
 ## Gotchas
