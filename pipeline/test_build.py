@@ -20,6 +20,7 @@ import fetch_salinity_vietnam
 import hls
 import limits
 import salinity
+import salt_model
 import ndvi
 import ndvi_from_appeears
 
@@ -1475,7 +1476,7 @@ def test_offline_precache():
     sw, idx = (docs / "sw.js").read_text(encoding="utf-8"), (docs / "index.html").read_text(encoding="utf-8")
     pre = set(re.findall(r'^  "([^"]+)",?$', sw, re.M)) - {"./"}
     need = set(re.findall(r'(?:src|href)="((?:app|data)/[^"#?]+)"', idx)) | set(re.findall(r'data-src="([^"]+)"', idx))
-    need |= {"index.html", "data/sites.json", "data/provinces.json", "app/vn_geo.js", "app/costs.json", "app/research.json", "manifest.webmanifest"}
+    need |= {"index.html", "data/sites.json", "data/provinces.json", "data/salt_model.json", "app/vn_geo.js", "app/costs.json", "app/research.json", "manifest.webmanifest"}
     assert need <= pre, sorted(need - pre)
     assert all((docs / p).is_file() for p in pre), [p for p in pre if not (docs / p).is_file()]
     man = json.loads((docs / "manifest.webmanifest").read_text(encoding="utf-8"))
@@ -1643,6 +1644,51 @@ def test_coverage_whole_map():
     sep = coverage.shares(dict(salinity.DATA, bulletins={}), wet=(limits.wet_rule(), 9, notice))
     assert all(v["station"] == 0 == v["estimate"] and abs(sum(v.values()) - 1) < 1e-9 for v in sep.values())
     assert sep["dong_thap"]["fresh"] > .5 and sep["ca_mau"]["fresh"] < .02, sep
+
+
+def test_salt_model():
+    """The model fill: islands never get a river-distance value, an El Niño month with no reading of its own is the typical value times the
+    measured ratio, the Mekong side stays under 4‰ in the wet-rule months, the months with no anchor anywhere are three classes only,
+    and the export decodes back to within 0.25‰."""
+    db = salinity.DATA
+    r = salt_model.model(db)
+    g = r["grid"]
+    assert {c[2] for c in g} == {"E", "W", "I"} and all(c[2] == "I" for c in g if c[1] < 104.3)
+    assert all(s != "fit" and s != "fit, few anchors" for v in r["src"].values() for s in v["I"]), "islands use no river-distance fit"
+    assert all(e >= 2 and e == e for v in r["err"].values() for z in v.values() for e in z)
+    assert r["cls"] and r["cls"] == [m + 1 for m in range(12) if not any(salt_model.anchors(db, "typical", m).values())]
+    ok = {c for _, c in salt_model.CLASSES}
+    for v in r["val"]:
+        assert all(set(r["val"][v][m - 1]) <= ok for m in r["cls"]), "class months hold class values only"
+        assert all(0 <= x <= salt_model.CHARS / 2 for ms in r["val"][v] for x in ms)
+    ratios = [salt_model.elnino_ratio(db, m) for m in range(12)]
+    e = [k for k, c in enumerate(g) if c[2] == "E"]
+    for m in range(12):
+        if r["src"]["elnino"]["E"][m] == "derived" and ratios[m] is not None and m + 1 not in r["cls"]:
+            assert all(abs(r["val"]["elnino"][m][k] - r["val"]["typical"][m][k] * ratios[m]) < 1e-9 for k in e), m
+        if r["src"]["typical"]["E"][m] == "interpolated, capped":
+            assert max(r["val"]["typical"][m][k] for k in e) <= salt_model.WET_CAP and m + 1 in salt_model.WET_MONTHS
+    x = salt_model.export(r)
+    assert len(x["mask"]) == x["cols"] * (len(x["mask"]) // x["cols"]) and x["mask"].count(".") < len(x["mask"])
+    n = len(x["mask"]) - x["mask"].count(".")
+    assert n == len(g) and all(len(s) == n for v in x["val"].values() for s in v) and len(x["val"]["elnino"]) == 12
+    order = sorted(range(len(g)), key=lambda k: (round(g[k][0] / salt_model.STEP), round(g[k][1] / salt_model.STEP)))
+    assert all(abs(ord(x["val"]["typical"][1][i]) - 33 - 2 * r["val"]["typical"][1][k]) <= 0.5 + 1e-9 for i, k in enumerate(order[:50]))
+
+
+def test_full_coverage():
+    """With the model every land cell of the 6 provinces has a colour in every month and both views: the model has a value for each cell
+    (12 months in both views), it takes only what the readings, the fresh rules and the 50 km estimate leave grey, and nothing is left."""
+    x = salt_model.export(salt_model.model(salinity.DATA))
+    fill = lambda la, lo: salt_model.lookup(x, la, lo) is not None
+    pts = [(salinity.DATA["stations"][n]["lat"], salinity.DATA["stations"][n]["lon"]) for n in salinity.bulletin_stations(salinity.DATA)]
+    notice = [(s["lat"], s["lon"]) for s in salinity.DATA["stations"].values() if s.get("from") == "camau_notice"]
+    for kw in (dict(reach=salinity.max_reach(), estimates=pts, est_km=salinity.SALT_EST_KM),
+               dict(db=dict(salinity.DATA, bulletins={}), wet=(limits.wet_rule(), 9, notice))):
+        old, new = coverage.shares(**kw), coverage.shares(model=fill, **kw)
+        for pid, v in new.items():
+            assert v["gap"] == 0 and abs(sum(v.values()) - 1) < 1e-9, (pid, v)
+            assert all(v[k] == old[pid][k] for k in ("station", "fresh", "estimate")) and abs(v["model"] - old[pid]["gap"]) < 1e-9, pid
 
 
 def test_fresh_bound():

@@ -13,6 +13,7 @@ from datetime import date
 import hls
 import limits
 import ndvi
+import salt_model
 from make_outlines import SRC as OUTLINE_SRC
 import salinity
 from salinity import SALT_EST_KM, SALT_KM, UNKNOWN
@@ -26,6 +27,7 @@ RAW = ROOT / "data" / "raw"
 OUT = ROOT / "docs" / "data" / "sites.json"
 BUILDER_OUT = ROOT / "docs" / "app" / "builder.js"  # the Plan Lab's constants (write_builder)
 PROV_OUT = ROOT / "docs" / "data" / "provinces.json"  # the 6 provinces and their 14 province points (the map)
+MODEL_OUT = ROOT / "docs" / "data" / "salt_model.json"  # the salt map's model fill (pipeline/salt_model.py), read by vn.js
 
 # Canal water of a rotation (FAO Manual 3 section 4.4, month by month): crop water use (FAO-56 Table 12 crop factor x ET0),
 # plus for flooded rice 200 mm to soak the soil the month before sowing, a 100 mm water layer at sowing and 4 mm/day seepage
@@ -1115,6 +1117,8 @@ def build():
                            "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "provinces": provinces,
                            "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_est_km": salinity.SALT_EST_KM, "salt_fresh": salt_fresh(), "salt_wet": salt_wet()})
     print("wrote", PROV_OUT, len(provinces), "provinces,", len(places), "province points")
+    write_dated(MODEL_OUT, salt_model.export(salt_model.model(salinity.DATA)))
+    print("wrote", MODEL_OUT)
 
 
 if __name__ == "__main__":

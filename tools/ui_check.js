@@ -242,7 +242,7 @@ const CHECKS = [
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
   } },
   { name: 'salt-whole', async run({ page, url }) {
-    // every month is coloured by what it rests on: no blue placeholder where no station read, the pale fresh rule and grey in September, full colour in February; keys in both languages
+    // every month is coloured by what it rests on: the pale fresh rule and the model fill (no grey) in September, full colour in February; keys in both languages
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(url + '#vietnam'); await page.waitForSelector('.vn-fresh', { state: 'attached' });
     const month = async m => { await page.evaluate(m => { window.MapView && MapView.setMonth(m); document.dispatchEvent(new CustomEvent('mre:month', { detail: m })); }, m); await page.waitForTimeout(700); };
@@ -262,17 +262,47 @@ const CHECKS = [
     });
     await month(8);   // September: no station read it
     const sep = await pixels();
-    assert(sep.blue === 0 && sep.other < 0.05 * (sep.fresh + sep.grey) && sep.fresh > 1000 && sep.grey > 1000, 'September colours ' + JSON.stringify(sep));
+    assert(sep.grey < 50 && sep.fresh > 1000 && sep.other > 1000, 'September colours ' + JSON.stringify(sep));
     await month(1);   // February: stations read it
     const feb = await pixels();
     assert(feb.other > 5000, 'February has station colour ' + JSON.stringify(feb));
     const key = async () => (await page.locator('#sdLayer, #vnKey').first().textContent());
     await page.locator('#lEn').click().catch(() => {}); await page.waitForTimeout(300);
     const en = await key();
-    for (const w of ['Lighter: an estimate from a station 25–50 km away', 'Pale in July–November', 'Grey: no reading for this month']) assert(en.includes(w), 'EN key lacks "' + w + '": ' + en.slice(0, 200));
+    for (const w of ['Lighter: an estimate from a station 25–50 km away', 'Pale in July–November', 'Lighter, dashed edge: modelled where there is no reading']) assert(en.includes(w), 'EN key lacks "' + w + '": ' + en.slice(0, 200));
     await page.locator('#lVi').click(); await page.waitForTimeout(300);
     const vi = await key();
-    for (const w of ['Màu nhạt hơn: ước tính từ trạm cách 25–50 km', 'Màu nhạt vào tháng 7–11', 'Màu xám: tháng này chưa có số liệu']) assert(vi.includes(w), 'VI key lacks "' + w + '": ' + vi.slice(0, 200));
+    for (const w of ['Màu nhạt hơn: ước tính từ trạm cách 25–50 km', 'Màu nhạt vào tháng 7–11', 'Màu nhạt, viền nét đứt: mô hình']) assert(vi.includes(w), 'VI key lacks "' + w + '": ' + vi.slice(0, 200));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
+  } },
+  { name: 'salt-100', async run({ page, url }) {
+    // no grey cell in any of the 12 months, typical or El Niño; the three-band note shows in the months with no reading anywhere; the model has its own key line; no sideways scroll
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(url + '#vietnam'); await page.waitForSelector('.vn-fresh', { state: 'attached' });
+    await page.locator('#lEn').click().catch(() => {});
+    const month = async m => { await page.evaluate(m => { window.MapView && MapView.setMonth(m); document.dispatchEvent(new CustomEvent('mre:month', { detail: m })); }, m); await page.waitForTimeout(500); };
+    const count = () => page.evaluate(async () => {   // pixels of the colour layer that are grey (alpha 100; the model's blended edges are alpha 85), and all
+      let grey = 0, all = 0;
+      for (const im of document.querySelectorAll('.leaflet-vn-grad-pane img')) {
+        await im.decode().catch(() => {}); if (!im.naturalWidth) continue;
+        const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; const x = cv.getContext('2d'); x.drawImage(im, 0, 0);
+        const d = x.getImageData(0, 0, cv.width, cv.height).data;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3] >= 40) { all++; if (d[i + 3] > 90 && d[i + 3] < 110 && Math.abs(d[i] - 120) + Math.abs(d[i + 1] - 120) + Math.abs(d[i + 2] - 120) < 25) grey++; }
+      }
+      return { grey, all };
+    });
+    const key = () => page.locator('#sdLayer, #vnKey').first().textContent();
+    for (const yr of ['typical', 'elnino']) {
+      await page.evaluate(y => document.querySelector(`[data-yr=${y}]`).click(), yr); await page.waitForTimeout(300);
+      for (let m = 0; m < 12; m++) {
+        await month(m);
+        const c = await count();
+        assert(c.all > 5000 && c.grey < 50, `${yr} month ${m + 1}: ${JSON.stringify(c)}`);
+        const k = await key();
+        assert(k.includes('modelled where there is no reading') && !k.includes('Grey: no reading'), `${yr} ${m + 1} key lacks the model line`);
+        assert([9, 10, 11].includes(m) === k.includes('three bands only'), `${yr} ${m + 1} three-band note: ${k.slice(-300)}`);
+      }
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
   } },
   { name: 'layers', async run({ page, url }) {

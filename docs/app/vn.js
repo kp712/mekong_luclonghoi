@@ -51,6 +51,15 @@ const VnMap = (() => {
     saltGrey: ["Grey: no reading for this month and no rule that covers it.", "Màu xám: tháng này chưa có số liệu và chưa có quy tắc nào áp dụng."],
     saltWet: ["Pale in {m}: fresh by the wet-season rule, beyond {k} km of the coast on the Mekong side (Eslami et al. 2021; July readings at Sơn Đốc 1999–2016 all under 4‰). Not near the brackish Cà Mau and Bạc Liêu rivers (7–25‰ in the 2025–26 notices). Colour only.", "Màu nhạt vào {m}: ngọt theo quy tắc mùa mưa, cách bờ biển trên {k} km phía sông Mê Kông (Eslami và cộng sự 2021; số đo tháng 7 tại Sơn Đốc 1999–2016 đều dưới 4‰). Không áp dụng gần các sông nước lợ Cà Mau, Bạc Liêu (7–25‰ trong thông báo 2025–26). Chỉ là màu."],
     saltFresh: ["Pale: beyond the farthest 4‰ reach in KTTV bulletins ({r} km from the river mouth, {y}). Under 4‰ there; colour only, not a reading.", "Màu nhạt: xa hơn ranh mặn 4‰ xa nhất trong bản tin KTTV ({r} km tính từ cửa sông, {y}). Dưới 4‰; chỉ là màu, không phải số đo."],
+    saltModel: ["Lighter, dashed edge: modelled where there is no reading, rule or station within 50 km. Fitted to this month's readings (distance to the sea on the Mekong side, the nearest reading on the Gulf side and the islands). Not a reading; the place card gives the range.", "Màu nhạt, viền nét đứt: mô hình, dùng ở nơi chưa có số đo, quy tắc hay trạm trong 50 km. Khớp với số đo của tháng này (khoảng cách tới biển ở phía sông Mê Kông, số đo gần nhất ở phía vịnh và các đảo). Không phải số đo; thẻ địa điểm cho biết khoảng sai số."],
+    saltBand: ["{m}: no station has a reading in this month of the year, so the model shows three bands only: fresh (< 1‰), brackish (1–4‰), salty (4‰ and over).", "{m}: tháng này chưa trạm nào có số đo nên mô hình chỉ cho ba mức: ngọt (< 1‰), lợ (1–4‰), mặn (từ 4‰)."],
+    modelV: ["≈ {v}‰ (model)", "≈ {v}‰ (mô hình)"], modelN: ["Modelled, not a reading: about ±{e}‰; {h}", "Mô hình, không phải số đo: sai số khoảng ±{e}‰; {h}"],
+    howFit: ["fitted to {n} stations that read this month", "khớp với {n} trạm có số đo tháng này"], howFew: ["fitted to only {n} stations", "chỉ khớp với {n} trạm"],
+    howNear: ["the nearest of {n} readings", "số đo gần nhất trong {n} số đo"], howNino: ["the typical-year value times the measured El Niño uplift", "giá trị năm thường nhân với mức tăng El Niño đã đo"],
+    howInt: ["no reading this month: between the months that have one", "tháng này chưa có số đo: nội suy giữa các tháng có số đo"],
+    howCap: ["no reading this month: between the months that have one, kept under 4‰ by the wet-season rule", "tháng này chưa có số đo: nội suy giữa các tháng có số đo, giữ dưới 4‰ theo quy tắc mùa mưa"],
+    band: { f: ["Fresh (< 1‰)", "Ngọt (< 1‰)"], b: ["Brackish (1–4‰)", "Lợ (1–4‰)"], s: ["Salty (4‰ and over)", "Mặn (từ 4‰)"] },
+    bandNote: ["Modelled band, not a reading: no station reads this month of the year", "Mức theo mô hình, không phải số đo: tháng này chưa trạm nào có số đo"],
     saltNote: ["Colour blends between stations and is an estimate. Full colour: within 25 km of a station that has a reading this month. From station reports, not satellite.", "Màu hòa giữa các trạm và là ước tính. Màu đậm: trong phạm vi 25 km quanh trạm có số liệu trong tháng này. Từ báo cáo trạm đo, không phải vệ tinh."],
     saltNino: ["El Niño year. The 5 Sóc Trăng areas show a typical year.", "Năm El Niño. 5 khu vực Sóc Trăng hiển thị năm thường."],
     lvlSalt: { low: ["Low salt", "Mặn thấp"], medium: ["Medium salt", "Mặn vừa"], high: ["High salt", "Mặn cao"] },
@@ -182,17 +191,17 @@ const VnMap = (() => {
     if (mode === "salt") {  // a station colours only the months it has a reading for (s.read; a window station, only its own months)
       pts = (D.stations || []).filter((s) => s[yr] && (s.window ? s[yr].monthly[mon] != null : !s.read || s.read.includes(mon))).map((s) => ({ lat: s.lat, lon: s.lon, v: monPpt(s[yr], mon) }));
       stops = SALT; lo = 0.5; span = 14.5;
-      colour = (lat, lon) => { const k = cellState(lat, lon, pts); return k === 0 || k === 2 ? [...ramp(stops, (idw(pts, lat, lon) - lo) / span), k === 0 ? 150 : EST_ALPHA] : CLEAR; };
+      colour = (lat, lon) => { const k = cellState(lat, lon, pts); return k === 0 || k === 2 ? [...ramp(stops, (idw(pts, lat, lon) - lo) / span), k === 0 ? 150 : EST_ALPHA] : k === 4 ? [...ramp(stops, (modelAt(lat, lon).v - lo) / span), EST_ALPHA] : CLEAR; };
     } else { pts = points().map((p) => ({ lat: p.lat, lon: p.lon, v: pv(p, mon) })); range = yearRange(); stops = mode === "rain" ? BLUE : DIV; lo = range[0]; span = Math.max(1e-6, range[1] - range[0]); }
     const rings = Object.values(G.province).flatMap((rs) => rs.map(ringPts));
     colour = colour || ((lat, lon) => ramp(stops, (idw(pts, lat, lon) - lo) / span));
-    const url = pts.length ? clipImage(MAIN, rings, 110, 150, colour, 700) : "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const url = pts.length || (mode === "salt" && M) ? clipImage(MAIN, rings, 110, 150, colour, 700) : "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
     if (gradLayer) gradLayer.setUrl(url); else gradLayer = L.imageOverlay(url, [[MAIN.s, MAIN.w], [MAIN.n, MAIN.e]], { pane: "vn-grad", interactive: false }).addTo(map);
     paintRest(mode === "salt" ? pts : null, rings);
   }
   /* What colours a cell in the salt layer this month, in this order: 0 a station with a reading within D.salt_km; 1 a fresh rule (the dry-season
      bound, pipeline/limits.py is_fresh, or the wet-season rule, limits.wet_fresh: colour only, never a reading); 2 an estimate from a station
-     within D.salt_est_km (lighter); 3 nothing (grey). Data saved before the estimate ring or the wet rule has neither: states 2 and the wet part of 1 never occur. */
+     within D.salt_est_km (lighter); 4 the model fill (as light as 2); 3 nothing (grey, only while the model is missing). Data saved before the estimate ring or the wet rule has neither: states 2 and the wet part of 1 never occur. */
   const FRESH_RGB = [176, 210, 238, 165], GREY_RGB = [120, 120, 120, 100], EST_ALPHA = 85, CLEAR = [0, 0, 0, 0];
   const kmTo = (la, lo, a, b) => Math.hypot((la - a) * 111.32, (lo - b) * 111.32 * Math.cos(la * Math.PI / 180));
   function freshAt(la, lo, m = mon) {
@@ -202,12 +211,40 @@ const VnMap = (() => {
   }
   function cellState(la, lo, pts) {
     const d = Math.min(Infinity, ...pts.map((p) => kmTo(la, lo, p.lat, p.lon)));
-    return d <= D.salt_km ? 0 : freshAt(la, lo) ? 1 : d <= (D.salt_est_km || D.salt_km) ? 2 : 3;
+    return d <= D.salt_km ? 0 : freshAt(la, lo) ? 1 : d <= (D.salt_est_km || D.salt_km) ? 2 : modelAt(la, lo) ? 4 : 3;
+  }
+  /* the model fill (data/salt_model.json, pipeline/salt_model.py): a value for every land cell in every month and both views; null while it loads or
+     if the file is missing, then the cells it would fill stay grey. Cells are a lattice of mask chars; a point takes the nearest masked cell within one step. */
+  let M = null;
+  function prepModel(x) {
+    const idx = new Int32Array(x.mask.length), zc = [];
+    for (let q = 0; q < x.mask.length; q++) idx[q] = x.mask[q] === "." ? -1 : zc.push(x.mask[q]) - 1;
+    return Object.assign(x, { rows: x.mask.length / x.cols, idx, zc });
+  }
+  function modelAt(la, lo, m = mon, v = yr) {
+    if (!M) return null;
+    const i = Math.round((la - M.s) / M.step), j = Math.round((lo - M.w) / M.step);
+    let k = -1, bd = 9;
+    for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) {
+      const q = a >= 0 && b >= 0 && a < M.rows && b < M.cols ? M.idx[a * M.cols + b] : -1, d = Math.abs(a - i) + Math.abs(b - j);
+      if (q >= 0 && d < bd) { bd = d; k = q; }
+    }
+    if (k < 0) return null;
+    const z = M.zc[k], x = (M.val[v][m].charCodeAt(k) - 33) / 2;
+    return { v: x, band: M.cls.includes(m + 1) ? (x < 1 ? "f" : x < 4 ? "b" : "s") : null, err: M.err[v][z][m], n: M.n[v][z][m], src: M.src[v][z][m] };
+  }
+  /* [headline, small print] of a place's modelled salt this month, or null (no model, or a province average) */
+  function modelTxt(o) {
+    const q = o && o.lat != null && modelAt(o.lat, o.lon);
+    if (!q) return null;
+    if (q.band) return [t("band", q.band), t("bandNote")];
+    const how = { fit: "howFit", "fit, few anchors": "howFew", nearest: "howNear", derived: "howNino", interpolated: "howInt", "interpolated, capped": "howCap" }[q.src];
+    return [fill(t("modelV"), { v: num(q.v, 0) }), fill(t("modelN"), { e: num(q.err, 0), h: fill(t(how), { n: q.n }) })];
   }
   let freshLayer = null;
   function paintRest(pts, rings) {
     if (!pts) { if (freshLayer) freshLayer.setOpacity(0); return; }
-    const url = clipImage(MAIN, rings, 110, 150, (la, lo) => [CLEAR, FRESH_RGB, CLEAR, GREY_RGB][cellState(la, lo, pts)], 700);
+    const url = clipImage(MAIN, rings, 110, 150, (la, lo) => [CLEAR, FRESH_RGB, CLEAR, GREY_RGB, CLEAR][cellState(la, lo, pts)], 700);
     if (freshLayer) { freshLayer.setUrl(url); freshLayer.setOpacity(1); } else freshLayer = L.imageOverlay(url, [[MAIN.s, MAIN.w], [MAIN.n, MAIN.e]], { pane: "vn-grad", interactive: false }).addTo(map);
   }
   /* the month slider's salt line in the country view: the points on screen, not the 5 Sóc Trăng areas (null zoomed in) */
@@ -240,7 +277,7 @@ const VnMap = (() => {
 <b class="vn-key-h">${esc(t(mode === "salt" ? "saltH" : mode === "rain" ? "rainH" : "balH"))}</b>
 <i class="vn-ramp" style="background:linear-gradient(90deg,${grad})"></i>
 <div class="vn-ends"><span>${esc(ends[0])}</span><span>${esc(ends[1])}</span></div>
-<p class="vn-note">${esc(t(mode === "salt" ? "saltNote" : "rainNote"))}</p>${mode === "salt" && D && D.salt_fresh ? `<p class="vn-note vn-fresh"><i class="vn-ramp" style="background:rgba(${FRESH_RGB.slice(0, 3)},.9);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltFresh"), { r: D.salt_fresh.reach, y: D.salt_fresh.years }))}</p>` : ""}${mode === "salt" && D && D.salt_est_km > D.salt_km ? `<p class="vn-note"><i class="vn-ramp" style="background:linear-gradient(90deg,rgba(226,179,58,.35),rgba(229,121,58,.35));height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltEst"), { a: D.salt_km, b: D.salt_est_km }))}</p>` : ""}${mode === "salt" && D && D.salt_wet ? `<p class="vn-note vn-fresh"><i class="vn-ramp" style="background:rgba(${FRESH_RGB.slice(0, 3)},.9);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltWet"), { m: wetMonths(), k: D.salt_wet.km }))}</p>` : ""}${mode === "salt" ? `<p class="vn-note"><i class="vn-ramp" style="background:rgba(${GREY_RGB.slice(0, 3)},.55);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(t("saltGrey"))}</p>` : ""}${mode === "salt" && D && (D.stations || []).some((s) => s.window) ? `<p class="vn-note">${esc(t("saltWin"))}</p>` : ""}${mode === "salt" && yr === "elnino" ? `<p class="vn-note">${esc(t("saltNino"))}</p>` : ""}`;
+<p class="vn-note">${esc(t(mode === "salt" ? "saltNote" : "rainNote"))}</p>${mode === "salt" && D && D.salt_fresh ? `<p class="vn-note vn-fresh"><i class="vn-ramp" style="background:rgba(${FRESH_RGB.slice(0, 3)},.9);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltFresh"), { r: D.salt_fresh.reach, y: D.salt_fresh.years }))}</p>` : ""}${mode === "salt" && D && D.salt_est_km > D.salt_km ? `<p class="vn-note"><i class="vn-ramp" style="background:linear-gradient(90deg,rgba(226,179,58,.35),rgba(229,121,58,.35));height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltEst"), { a: D.salt_km, b: D.salt_est_km }))}</p>` : ""}${mode === "salt" && D && D.salt_wet ? `<p class="vn-note vn-fresh"><i class="vn-ramp" style="background:rgba(${FRESH_RGB.slice(0, 3)},.9);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltWet"), { m: wetMonths(), k: D.salt_wet.km }))}</p>` : ""}${mode === "salt" ? (M ? `<p class="vn-note"><i class="vn-ramp" style="background:linear-gradient(90deg,rgba(47,127,208,.35),rgba(226,179,58,.35),rgba(200,55,45,.35));height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px;outline:1px dashed #777"></i>${esc(t("saltModel"))}</p>${M.cls.includes(mon + 1) ? `<p class="vn-note">${esc(fill(t("saltBand"), { m: MONL[lang][mon] }))}</p>` : ""}` : `<p class="vn-note"><i class="vn-ramp" style="background:rgba(${GREY_RGB.slice(0, 3)},.55);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(t("saltGrey"))}</p>`) : ""}${mode === "salt" && D && (D.stations || []).some((s) => s.window) ? `<p class="vn-note">${esc(t("saltWin"))}</p>` : ""}${mode === "salt" && yr === "elnino" ? `<p class="vn-note">${esc(t("saltNino"))}</p>` : ""}`;
   }
   function findHTML() {
     return `<div class="vn-find"><label class="vn-find-l" for="vnFind">${esc(t("find"))}</label>
@@ -280,7 +317,7 @@ const VnMap = (() => {
     const b = e.target.closest("[data-key]"); if (!b) return;
     keyOpen = b.dataset.key === "toggle" ? !keyOpen : false; drawKey();
   });
-  document.addEventListener("mre:month", (e) => { mon = e.detail; paint(); if (sel) render(); });
+  document.addEventListener("mre:month", (e) => { mon = e.detail; paint(); if (M && mode === "salt") drawKey(); if (sel) render(); });  // the key names the three-band months
 
   /* ---------- "find your area": provinces, former provinces, the 5 Sóc Trăng areas; else a place search, then the nearest data ---------- */
   const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase().replace(/^(tinh|thanh pho|tp\.?|huyen|thi xa|quan|province|city)\s+/, "").trim();
@@ -393,7 +430,7 @@ const VnMap = (() => {
 <div class="sd-title"><h2 class="sd-h">${esc(nm(view !== "avg" && view !== p.id ? PL[view].name : p.name))}</h2><span class="sd-chip vn-chip"><i class="sg-dot vn-dot-${esc(p.region)}" aria-hidden="true"></i>${esc(nm(D.regions[p.region]).split(" và ")[0].split(" and ")[0])}</span></div>
 <dl class="sd-stats vn-cstats">
 <div class="sd-stat"><dt>${esc(t("rainM"))}</dt><dd><b>${num(rain)} mm</b></dd></div>
-<div class="sd-stat"><dt>${esc(t("saltMon"))}</dt>${sv == null ? `<dd class="vn-nodata"><b>${esc(t("noData"))}</b>${avg ? `<small>${esc(t("seeF"))}</small>` : ""}</dd>` : `<dd><b>${esc((sv ? "" : t("lvlSalt", salOf(o).level) + " · ") + salTxt(sv))}</b><small>${esc(ruleAt(o, mon) ? t("ruleTxt") : fill(t("stn"), { n: salOf(o).station, k: kmText(salOf(o).km) }))}</small></dd>`}</div>
+<div class="sd-stat"><dt>${esc(t("saltMon"))}</dt>${sv == null && !avg && modelTxt(o) ? `<dd class="vn-model"><b>${esc(modelTxt(o)[0])}</b><small>${esc(modelTxt(o)[1])}</small></dd>` : sv == null ? `<dd class="vn-nodata"><b>${esc(t("noData"))}</b>${avg ? `<small>${esc(t("seeF"))}</small>` : ""}</dd>` : `<dd><b>${esc((sv ? "" : t("lvlSalt", salOf(o).level) + " · ") + salTxt(sv))}</b><small>${esc(ruleAt(o, mon) ? t("ruleTxt") : fill(t("stn"), { n: salOf(o).station, k: kmText(salOf(o).km) }))}</small></dd>`}</div>
 <div class="sd-stat"><dt>${esc(t("cropsY"))}</dt><dd><b>${crops == null ? "–" : num(crops, 1)}</b></dd></div></dl>`;
   }
   document.addEventListener("click", (e) => {
@@ -431,7 +468,7 @@ ${!o && p.former.length > 1 ? `<p class="vn-hc-sub">${esc(fill(ht("avgOf"), { n:
 <div class="hc-m" aria-hidden="true">${MON[lang].map((x0, i) => `<span${i === m ? ' class="on"' : ""}>${x0}</span>`).join("")}</div>
 ${green}${heat}
 <p class="vn-hc-now"><b>${esc(fill(ht("now"), { m: MONL[lang][m], r: num(r), e: num(e) }))}</b><span class="${d >= 0 ? "up" : "down"}">${esc(fill(ht(d >= 0 ? "surplus" : "deficit"), { v: num(Math.abs(d)) }))}</span>${hot >= .5 ? `<span class="hot">${esc(fill(ht("hotN"), { n: num(hot) }))}</span>` : ""}</p>
-<p class="hc-salt"><span class="k-salt vn-k-none"></span>${esc(ht("salt"))}: <b>${sv == null ? esc(ht(!o && p.former.length > 1 ? "seeF" : "noSalt")) : `${esc(HC.lvl[salOf(x).level][lang === "vi" ? 1 : 0])} · ${esc(salTxt(sv))}`}</b></p>
+<p class="hc-salt"><span class="k-salt vn-k-none"></span>${esc(ht("salt"))}: <b>${sv == null ? esc(modelTxt(o) ? modelTxt(o)[0] : ht(!o && p.former.length > 1 ? "seeF" : "noSalt")) : `${esc(HC.lvl[salOf(x).level][lang === "vi" ? 1 : 0])} · ${esc(salTxt(sv))}`}</b></p>
 <p class="hc-key"><span><i class="k-wet"></i>${esc(ht("wet"))}</span><span><i class="k-dry"></i>${esc(ht("dry"))}</span><span><i class="k-e"></i>ET₀ ERA5</span><span><i class="vn-k-w"></i>${esc(ht("range"))}</span></p>
 <small class="hc-tip">${esc(ht("tip"))}</small>`;
   }
@@ -688,6 +725,7 @@ ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${
       D = d;
       d.provinces.forEach((p) => { P[p.id] = p; });
       d.places.forEach((x) => { PL[x.id] = x; });
+      fetch("data/salt_model.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => { if (x && x.mask) { M = prepModel(x); paint(); drawKey(); } });
       map.attributionControl.addAttribution('<a href="https://data.humdata.org/dataset/cod-ab-vnm" target="_blank" rel="noopener">Provinces: OCHA COD-AB v02, CC BY-IGO</a> · <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">Sóc Trăng districts: geoBoundaries, CC BY 3.0 IGO</a>');
       drawMap();
       paint();

@@ -43,12 +43,18 @@ def load():
     namb = json.loads((RAW / "salinity_namb_maps.json").read_text(encoding="utf-8"))["maps"]  # KTTV Nam Bộ max-salinity maps, typed by hand
     namb |= json.loads((RAW / "salinity_camau_notices.json").read_text(encoding="utf-8"))["notices"]  # Cà Mau shrimp-water notices, May-Aug 2026
     namb |= json.loads((RAW / "salinity_kg_survey_2020.json").read_text(encoding="utf-8"))["surveys"]  # Kiên Giang survey, Mar and Sep 2020 (read off a map)
+    siwrr = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))  # June anchors for pipeline/salt_model.py: {month (0-based): {station: {year: [‰]}}}
+    for a in json.loads((RAW / "salinity_siwrr_weekly.json").read_text(encoding="utf-8"))["anchors"]:
+        siwrr[int(a["date"][5:7]) - 1][a["station"]][a["date"][:4]].append(a["ppt"])
     bulletins = dict(kttv["bulletins"])
     for d, m in namb.items():  # a map's last day can be a bulletin's day: add the map-only stations to that bulletin
         b = bulletins.get(d) or {"url": m["urls"][0], "readings": {}}
         bulletins[d] = {**b, "readings": {**b["readings"], **m["readings"]}}
+    st_ = json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
     return {"bulletins": bulletins, "forecast": kttv.get("forecast"),
             "stations": json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"],
+            "siwrr": {m: [(st_[n]["lat"], st_[n]["lon"], round(sum(max(v) for v in yrs.values()) / len(yrs), 1)) for n, yrs in sts.items()]
+                      for m, sts in siwrr.items()},
             "open": json.loads((RAW / "salinity_open_series.json").read_text(encoding="utf-8"))["stations"],
             "table": json.loads((RAW / "salinity_stations.json").read_text(encoding="utf-8"))["stations"],
             "pins": json.loads((pathlib.Path(__file__).resolve().parent / "salinity.json").read_text(encoding="utf-8")),

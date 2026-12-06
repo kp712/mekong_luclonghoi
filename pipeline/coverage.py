@@ -1,5 +1,5 @@
 """How much of each province's map is coloured by what: a KTTV station within SALT_KM, an estimate point, or the fresh bound
-(limits.is_fresh); the rest is the gap. Run: python3 pipeline/coverage.py"""
+(limits.is_fresh), the model fill (salt_model.py); the rest is the gap. Run: python3 pipeline/coverage.py"""
 import json
 
 import limits
@@ -15,18 +15,18 @@ def provinces():
     return {k: [make_outlines.ring_pts(g["arcs"], r) for r in rs] for k, rs in g["province"].items()}
 
 
-def shares(db=salinity.DATA, reach=None, estimates=(), est_km=10, step=STEP, wet=None):
-    """{province: {"station", "estimate", "fresh", "gap"}} as fractions of the cells inside it; a cell counts once, in that order.
+def shares(db=salinity.DATA, reach=None, estimates=(), est_km=10, step=STEP, wet=None, model=None):
+    """{province: {"station", "estimate", "fresh", "model", "gap"}} as fractions of the cells inside it; a cell counts once, in that order.
     reach: the longest 4‰ reach (km) for the fresh bound, None for no fresh bound. estimates: [(lat, lon)] points of radius est_km.
     wet: (rule, month, notice_pts) to count the wet-season fresh rule as fresh too. The map paints a fresh cell before an estimate cell,
-    so the order here is station, fresh, estimate, gap."""
+    so the order here is station, fresh, estimate, model, gap. model: f(lat, lon) -> True where the model fill has a value (None: no model)."""
     names = salinity.bulletin_stations(db)
     st = [(db["stations"][n]["lat"], db["stations"][n]["lon"]) for n in names]
     mouth_list = limits.mouths(db["stations"])
     out = {}
     for pid, rings in provinces().items():
         pts = [p for r in rings for p in r]
-        n = dict(station=0, estimate=0, fresh=0, gap=0)
+        n = dict(station=0, estimate=0, fresh=0, model=0, gap=0)
         lat = min(p[1] for p in pts)
         while lat < max(p[1] for p in pts):
             lon = min(p[0] for p in pts)
@@ -39,6 +39,8 @@ def shares(db=salinity.DATA, reach=None, estimates=(), est_km=10, step=STEP, wet
                         n["fresh"] += 1
                     elif any(salinity.km_between(lat, lon, a, b) <= est_km for a, b in estimates):
                         n["estimate"] += 1
+                    elif model and model(lat, lon):
+                        n["model"] += 1
                     else:
                         n["gap"] += 1
                 lon += step
@@ -61,4 +63,9 @@ if __name__ == "__main__":
         print(f"{pid:10s} " + "  ".join(f"{k} {x:4.0%}" for k, x in v.items()))
     print("Sep (wet rule; no station has a September reading, so the rest is grey)")
     for pid, v in shares(dict(salinity.DATA, bulletins={}), wet=(rule, 9, notice)).items():
+        print(f"{pid:10s} " + "  ".join(f"{k} {x:4.0%}" for k, x in v.items()))
+    import salt_model
+    x = salt_model.export(salt_model.model(salinity.DATA))
+    print("Sep with the model fill (the gap is what the model does not reach)")
+    for pid, v in shares(dict(salinity.DATA, bulletins={}), wet=(rule, 9, notice), model=lambda la, lo: salt_model.lookup(x, la, lo) is not None).items():
         print(f"{pid:10s} " + "  ".join(f"{k} {x:4.0%}" for k, x in v.items()))
