@@ -1628,6 +1628,22 @@ def test_coverage_today():
     assert abs(sum(fresh["tay_ninh"].values()) - 1) < 1e-9
 
 
+def test_coverage_whole_map():
+    """The 50 km estimate ring and the wet rule only move cells out of the gap: station cells stay, shares sum to 1, the Feb gap shrinks
+    in every province, and September has no station or estimate cell (no reading that month), only fresh and grey."""
+    r = salinity.max_reach()
+    pts = [(salinity.DATA["stations"][n]["lat"], salinity.DATA["stations"][n]["lon"]) for n in salinity.bulletin_stations(salinity.DATA)]
+    feb = coverage.shares(reach=r, estimates=pts, est_km=salinity.SALT_EST_KM)
+    old = coverage.shares(reach=r)
+    for pid, v in feb.items():
+        assert abs(sum(v.values()) - 1) < 1e-9 and v["station"] == old[pid]["station"] and v["gap"] <= old[pid]["gap"], pid
+    assert feb["can_tho"]["gap"] < .1 and feb["ca_mau"]["gap"] < .05
+    notice = [(s["lat"], s["lon"]) for s in salinity.DATA["stations"].values() if s.get("from") == "camau_notice"]
+    sep = coverage.shares(dict(salinity.DATA, bulletins={}), wet=(limits.wet_rule(), 9, notice))
+    assert all(v["station"] == 0 == v["estimate"] and abs(sum(v.values()) - 1) < 1e-9 for v in sep.values())
+    assert sep["dong_thap"]["fresh"] > .5 and sep["ca_mau"]["fresh"] < .02, sep
+
+
 def test_fresh_bound():
     """A point is fresh only beyond 1.1 x the reach from every mouth (less its slack); no reach or a point near the sea is not."""
     m = limits.mouths(salinity.DATA["stations"])
