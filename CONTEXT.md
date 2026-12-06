@@ -14,7 +14,7 @@ The project's own words. Use them in code, docs and reviews.
 - **View:** typical year or El Niño year (Dec–Feb RONI of 0.5 or more (NOAA's Relative Oceanic Niño Index)).
 - **Station:** a KTTV river or canal salinity station. A point's salinity comes from its nearest station within 25 km; from 25 to 50 km it is a distant estimate (Low confidence); beyond that none.
 - **Estimate ring:** the lighter colour on the salt map within 50 km of a station that has a reading that month. Always labelled an estimate.
-- **No reading:** grey on the salt map: no station within 50 km has a reading that month and no fresh rule applies.
+- **Model fill:** the paler colour on the salt map for every cell no reading, fresh rule or 50 km estimate reaches (`pipeline/salt_model.py`). A fitted value with a stated error, never a reading; October–December show three bands only. Grey now shows only while `salt_model.json` is missing.
 - **Fresh rule:** a cited reason a place is fresh with no reading: beyond the longest reported 4‰ reach in the dry season, or in July to November on the Mekong side (`wet_rule.json`). Colour and estimate only, never a measured value.
 - **Salt months:** months that reached 4‰ or more in at least 2 dry seasons at the station.
 - **Bare months / field calendar:** months when the fields are usually bare (MODIS or HLS greenness below 0.3); bare February–April raises the upland and salt-tolerant cards one confidence level.
