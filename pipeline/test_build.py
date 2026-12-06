@@ -1627,6 +1627,24 @@ def test_salt_fresh_in_build():
     assert build.salt_fresh(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}}})) is None
     assert json.loads((build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8"))["salt_fresh"]["km"] > 100
 
+def test_monthly_stats():
+    """fetch_salinity_open.monthly_stats: per-month mean, max, readings, days and days at or above 1/2/4 ‰; Jul-Sep and empty readings dropped."""
+    import fetch_salinity_open as fo
+    csv_text = "\n".join(["DATETIME;SALINITY [g/l]", "1998-12-31 22:00:00;0.5", "1999-01-01 00:00:00;1.0", "1999-01-01 02:00:00;4.0",
+                          "1999-01-02 00:00:00;2.0", "1999-01-02 02:00:00;", "1999-01-03 00:00:00;0.5", "1999-08-01 00:00:00;9.0"])
+    out = fo.monthly_stats(csv_text)
+    assert list(out) == ["1999"] and list(out["1999"]) == ["1", "12"]
+    assert out["1999"]["1"] == {"mean": 1.875, "max": 4.0, "readings": 4, "days": 3, "days_over": {"1": 2, "2": 2, "4": 1}}
+    assert out["1999"]["12"]["readings"] == 1 and out["1999"]["12"]["days_over"] == {"1": 0, "2": 0, "4": 0}
+
+
+def test_peak_wording():
+    """The season average of yearly maxima is worded as a typical highest reading, never an 'average peak'."""
+    t = (build.ROOT / "docs" / "data" / "sites.json").read_text(encoding="utf-8") + (build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8")
+    assert "average peak" not in t and "độ mặn cao nhất trung bình" not in t
+    assert "typical highest reading" in t and "độ mặn cao nhất thường gặp" in t
+
+
 if __name__ == "__main__":
     import sys
     # Windows uses cp1252 when output is redirected; Vietnamese text would crash print().

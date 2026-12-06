@@ -4,6 +4,7 @@
       Trà Vinh and Cầu Quan. No month.
   GFZ 10.5880/GFZ.4.4.2024.004 (CC BY 4.0), csv of Sơn Đốc every 2 hours: each dry season (Oct-Jun, named by its end year)
       keeps its maximum and the month of it; partial = no February or no March reading (the rule of salinity.kttv_seasons).
+      `monthly_stats` (not used by the app yet) keeps each month's mean, maximum and days at or above 1/2/4 ‰ for the same record.
 
 Run: python3 pipeline/fetch_salinity_open.py   (needs openpyxl; exits 1 on any download or name failure)
 """
@@ -67,10 +68,34 @@ def gfz(text):
     return out
 
 
+def monthly_stats(text):
+    """season year -> month -> {mean, max, readings, days, days_over}; Oct-Jun readings only, empty readings skipped.
+    days = days with any reading; days_over[t] = days with a reading at or above t ‰ (the 4‰ rule of the salt months)."""
+    raw = {}
+    for r in csv.reader(io.StringIO(text.lstrip("\ufeff")), delimiter=";"):
+        if not r or r[0].startswith("#") or r[0] == "DATETIME" or not r[1].strip():
+            continue
+        m = int(r[0][5:7])
+        if 7 <= m <= 9:
+            continue
+        raw.setdefault(int(r[0][:4]) + (m >= 10), {}).setdefault(m, []).append((r[0][:10], float(r[1])))
+    out = {}
+    for y, ms in sorted(raw.items()):
+        if not FIRST <= y <= LAST:
+            continue
+        out[str(y)] = {str(m): {
+            "mean": round(sum(v for _, v in rs) / len(rs), 3), "max": round(max(v for _, v in rs), 1), "readings": len(rs),
+            "days": len({d for d, _ in rs}), "days_over": {str(t): len({d for d, v in rs if v >= t}) for t in (1, 2, 4)}}
+            for m, rs in sorted(ms.items())}
+    return out
+
+
 def main():
     try:
         st = mendeley(get(MENDELEY))
-        st["Sơn Đốc"] = gfz(get(GFZ).decode("utf-8"))
+        csv_text = get(GFZ).decode("utf-8")
+        st["Sơn Đốc"] = gfz(csv_text)
+        ms = {"Sơn Đốc": monthly_stats(csv_text)}
         known = json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
         missing = [n for n in st if n not in known]
         if missing or any(not s for s in st.values()):
@@ -81,7 +106,7 @@ def main():
     sources = {"mendeley": {"doi": "10.17632/fm996rrfyz.1", "licence": "CC BY 4.0", "url": MENDELEY},
                "gfz": {"doi": "10.5880/GFZ.4.4.2024.004", "licence": "CC BY 4.0", "url": GFZ}}
     (RAW / "salinity_open_series.json").write_text(
-        json.dumps({"_readme": README, "sources": sources, "stations": st}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        json.dumps({"_readme": README, "sources": sources, "stations": st, "monthly_stats": ms}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print({n: f"{min(s)}-{max(s)} ({len(s)})" for n, s in st.items()})
     return 0
 

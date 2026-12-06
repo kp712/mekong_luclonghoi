@@ -85,7 +85,15 @@ No Deltares, IHE, Wageningen or CTU open delta-salinity grid was found. No sourc
 | **C.** Apply a 0.75 (or any) ratio as an estimate | nothing | **Reject.** Modelled number that reads like a reading; breaks the house rule. |
 | **D.** Days above threshold from hourly KTTV series | data request to KTTV or the Cần Thơ station | Outreach; not scoped. |
 
-Wording fix for `SOURCES.md` (line 179 per the worker, not checked by me): the Sóc Trăng table's "mean" is the mean of yearly maxima.
+### Pilot result: GFZ Sơn Đốc, 6 Dec 2026 (rule B)
+Run in Ken's PC Chrome (same-origin `fetch` from `datapub.gfz.de`; the built-in pane refused the host, the cloud proxy blocks it), same logic as `fetch_salinity_open.monthly_stats` (Oct–Jun, 1999–2016, 18 seasons, 16,788 readings, 2-hourly; Jul–Sep dropped).
+- **The record is campaign sampling, not continuous.** A month has 8–16 sampled days (mean 12.6), each with 12 readings. A "mean" and "days at or above 4‰" are over the sampled days only.
+- **Peak month (month of each season's maximum, 18 seasons):** 2 in 3, 3 in 8, 4 in 7. Its monthly mean over its monthly max: median 0.49, quartiles 0.41–0.54, range 0.25–0.63. The mean-of-readings is about half of the highest reading, well below the 0.75 of Nguyen et al. 2014 (3–4 day windows, a different measure).
+- **By month, mean ÷ max (median, min–max):** Feb 0.35 (0.13–0.53), Mar 0.48 (0.25–0.66), Apr 0.55 (0.31–0.68), May 0.48 (0.30–0.63), Jun 0.29 (0.07–0.75). The median share of sampled days at or above 4‰ is 1.0 in Mar, Apr and May, 0.58 in Feb and 0.15 in Jun.
+- **Verdict:** the ratio varies about 2.5× across seasons at one station, so rule C stays rejected. The monthly mean is a different quantity from the maximum, not a scaled copy of it. Nothing shows in the app until Ken decides how to word it (see the plan, Task 4).
+- **Not stored:** the per-month stats were computed in the browser and are not in `data/raw/salinity_open_series.json` (`monthly_stats` is empty there). The cloud cannot run the fetcher; run `python3 pipeline/fetch_salinity_open.py` from a machine that reaches `datapub.gfz.de` and `data.mendeley.com` to write them. The Action does not run this fetcher.
+
+Wording fix for `SOURCES.md` line 179 (done 6 Dec 2026): the Sóc Trăng table's "mean" is the mean of yearly maxima.
 
 ## Province verdict
 
