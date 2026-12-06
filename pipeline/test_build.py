@@ -930,8 +930,10 @@ def test_provinces_output():
         assert x["scored"] == (x["region"] == "mekong_delta" or x["id"] in sites.SCORED_PLACES) and bool(x["cards"]) == x["scored"] == bool(x["elnino"]["cards"])
         sal, sal_e = x["salinity"], x["elnino"]["salinity"]
         assert (sal["level"] == "unknown") == (sal_e["level"] == "unknown"), x["id"]
-        if sal["level"] != "unknown":  # nearest KTTV station within SALT_KM: an estimate naming the station and its distance
-            assert sal["station"] == sal_e["station"] and sal["km"] <= build.SALT_KM and sal["max_ppt"] is not None, x["id"]
+        if sal["level"] != "unknown":  # nearest KTTV station within SALT_EST_KM: an estimate naming the station and its distance
+            assert sal["station"] == sal_e["station"] and sal["km"] <= build.SALT_EST_KM and sal["max_ppt"] is not None, x["id"]
+            assert ("far_km" in sal) == ("far_km" in sal_e) == (sal["km"] > build.SALT_KM), x["id"]
+            assert all(c["confidence"] == "low" for c in flat(x)) or "far_km" not in sal, x["id"]  # 25-50 km: always Low
             salt = [s for s in x["summary"] if s.get("salt")] + [s for s in x["elnino"]["summary"] if s.get("salt")]
             assert all(sal["station"] in s["en"] and f"{build.km_text(sal['km'])} km" in s["en"] and sal["station"] in s["vi"] for s in salt), x["id"]
             assert all(c["scores"]["salt"] is not None for c in flat(x)), x["id"]
@@ -1030,7 +1032,7 @@ def test_kttv_station_coords():
     assert names <= set(st), names - set(st)
     for n, s in st.items():
         assert 8.3 <= s["lat"] <= 11.2 and 104.4 <= s["lon"] <= 107.1, n
-        assert s["source"]["url"] and type(s["approximate"]) is bool and (s["river"] or s.get("from") == "namb_map"), n
+        assert s["source"]["url"] and type(s["approximate"]) is bool and (s["river"] or s.get("from") in salinity.WINDOW_FROM), n
 
 
 def kttv_raw():
@@ -1096,7 +1098,9 @@ def test_kttv_nearest():
         assert got[0].get("station") not in ("Vàm Kênh", "Gò Quao", "An Ninh"), (pid, got[0].get("station"))
     t, e = point_salinity(*station_at("Sông Đốc", 25.0))
     assert t["station"] == e["station"] == "Sông Đốc" and t["km"] == 25.0
-    assert point_salinity(*station_at("Sông Đốc", 25.5))[0]["level"] == build.UNKNOWN
+    far, _ = point_salinity(*station_at("Sông Đốc", 25.5))  # 25-50 km: a Low-confidence estimate (far_km); beyond 50 km none
+    assert far["station"] == "Sông Đốc" and far["far_km"] == 25.5 and "far_km" not in t
+    assert point_salinity(*station_at("Sông Đốc", 50.5))[0]["level"] == build.UNKNOWN
     t, _ = point_salinity(*station_at("Trần Đề"))
     assert t["station"] == "Trần Đề" and t["km"] == 0 and t["seasons"] == 27 and t["last_year"] == 2025  # the table's whole record, 1999-2025 (2026 is partial, left out)
 
@@ -1146,10 +1150,24 @@ def test_no_estimate_reasons():
     for v in ("t", "e"):
         assert "Rạch Giá" in salt(kg, v)["en"] and "only for El Niño" in salt(kg, v)["en"] and "no typical-year estimate" in salt(kg, v)["en"]
         assert "Rạch Giá" in salt(kg, v)["vi"] and "năm El Niño" in salt(kg, v)["vi"]
-    far = d["can_tho"]  # Đại Ngãi is the nearest station, about 50 km away
+    far = d["dong_thap"]  # no station within 50 km
     st, km = salinity.nearest_station(salinity.DATA, far["lat"], far["lon"])
-    assert km > build.SALT_KM and all(st in salt(far, v)["en"] and f"{whole_km(km)} km" in salt(far, v)["en"] and st in salt(far, v)["vi"] for v in ("t", "e"))
+    assert km > build.SALT_EST_KM and all(st in salt(far, v)["en"] and f"{whole_km(km)} km" in salt(far, v)["en"] and st in salt(far, v)["vi"] for v in ("t", "e"))
     assert "no public report" not in json.dumps([s for x in d.values() for s in x["summary"] + x["elnino"]["summary"]])
+
+
+def test_far_estimate():
+    """A point 25-50 km from its nearest station takes that station's salinity as an estimate: far_km, Low confidence on every card,
+    text saying so; within 25 km nothing changes; beyond 50 km there is none (the Kiên Giang station with one kind of year stays unknown)."""
+    d = {x["id"]: x for x in json.loads(build.PROV_OUT.read_text(encoding="utf-8"))["places"]}
+    for pid, st in (("vinh_long", "An Định"), ("ca_mau", "Gành Hào"), ("can_tho", "Đại Ngãi")):
+        s = d[pid]["salinity"]
+        assert s["station"] == st and build.SALT_KM < s["far_km"] <= build.SALT_EST_KM and s["level"] != "unknown", pid
+        assert "low confidence" in s["note"]["en"] and "độ tin cậy thấp" in s["note"]["vi"] and "over 25 km" in s["note"]["en"], pid
+        assert all(c["confidence"] == "low" for c in flat(d[pid])), pid
+    assert "far_km" not in d["ben_tre"]["salinity"] and "far_km" not in d["tien_giang"]["salinity"]
+    assert all(d[p]["salinity"]["level"] == "unknown" for p in ("tay_ninh", "dong_thap", "an_giang", "kien_giang"))
+    assert salinity.kttv_salinity(salinity.DATA, 11.3, 106.1) is None  # Tây Ninh: no station within 50 km
 
 
 def whole_km(km):
@@ -1199,7 +1217,7 @@ def test_kttv_stations_export():
     assert set(st) == set(salinity.bulletin_stations(salinity.DATA))
     assert sum("typical" in s for s in st.values()) >= 20 and sum("elnino" in s for s in st.values()) >= 20
     for n, s in st.items():
-        assert set(s) <= {"name", "lat", "lon", "typical", "elnino", "window"} and ("typical" in s or "elnino" in s), n
+        assert set(s) <= {"name", "lat", "lon", "typical", "elnino", "window", "read"} and ("typical" in s or "elnino" in s), n
         for k, view in zip(("typical", "elnino"), salinity.station_views(salinity.DATA, n)):
             assert (k in s) == bool(view), (n, k)
             if view:
@@ -1493,7 +1511,7 @@ def test_kttv_missing_station():
     except ValueError as e:
         assert "Gò Quao" in str(e)
     pts = points()
-    for pid in ("can_tho", "vinh_long"):  # inland on the Hậu / Cổ Chiên: no coastal station within 25 km
+    for pid in ("dong_thap", "an_giang"):  # inland on the Tiền / Hậu: no station within 50 km
         assert point_salinity(pts[pid]["lat"], pts[pid]["lon"])[0]["level"] == build.UNKNOWN, pid
 
 
@@ -1610,6 +1628,22 @@ def test_coverage_today():
     assert abs(sum(fresh["tay_ninh"].values()) - 1) < 1e-9
 
 
+def test_coverage_whole_map():
+    """The 50 km estimate ring and the wet rule only move cells out of the gap: station cells stay, shares sum to 1, the Feb gap shrinks
+    in every province, and September has no station or estimate cell (no reading that month), only fresh and grey."""
+    r = salinity.max_reach()
+    pts = [(salinity.DATA["stations"][n]["lat"], salinity.DATA["stations"][n]["lon"]) for n in salinity.bulletin_stations(salinity.DATA)]
+    feb = coverage.shares(reach=r, estimates=pts, est_km=salinity.SALT_EST_KM)
+    old = coverage.shares(reach=r)
+    for pid, v in feb.items():
+        assert abs(sum(v.values()) - 1) < 1e-9 and v["station"] == old[pid]["station"] and v["gap"] <= old[pid]["gap"], pid
+    assert feb["can_tho"]["gap"] < .1 and feb["ca_mau"]["gap"] < .05
+    notice = [(s["lat"], s["lon"]) for s in salinity.DATA["stations"].values() if s.get("from") == "camau_notice"]
+    sep = coverage.shares(dict(salinity.DATA, bulletins={}), wet=(limits.wet_rule(), 9, notice))
+    assert all(v["station"] == 0 == v["estimate"] and abs(sum(v.values()) - 1) < 1e-9 for v in sep.values())
+    assert sep["dong_thap"]["fresh"] > .5 and sep["ca_mau"]["fresh"] < .02, sep
+
+
 def test_fresh_bound():
     """A point is fresh only beyond 1.1 x the reach from every mouth (less its slack); no reach or a point near the sea is not."""
     m = limits.mouths(salinity.DATA["stations"])
@@ -1626,6 +1660,24 @@ def test_salt_fresh_in_build():
     assert f["reach"] == 120 and f["km"] == 132.0 and f["years"] == "2024–2024" and len(f["mouths"]) == 11
     assert build.salt_fresh(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}}})) is None
     assert json.loads((build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8"))["salt_fresh"]["km"] > 100
+
+def test_wet_fresh():
+    """The wet-season rule: fresh in Jul-Nov on the Mekong side beyond 25 km of every mouth, never in February, never on the Soài Rạp side
+    (east of 106.2), never near the Cà Mau notice stations, never without a rule; exported with the 11 mouths and the 17 notice stations."""
+    m = limits.mouths(salinity.DATA["stations"])
+    rule, notices = limits.wet_rule(), [(s["lat"], s["lon"]) for s in salinity.DATA["stations"].values() if s.get("from") == "camau_notice"]
+    assert rule["months"] == [7, 8, 9, 10, 11] and rule["source"]["url"] and rule["source"]["quote"]
+    f = lambda lat, lon, mon, r=rule: limits.wet_fresh(lat, lon, mon, r, m, notices)
+    assert f(10.03, 105.78, 7) and f(10.03, 105.78, 11)  # Cần Thơ
+    assert not f(10.03, 105.78, 2) and not f(10.03, 105.78, 6) and not f(10.03, 105.78, 12)  # dry months and June are not fresh
+    assert not f(10.53, 106.41, 8)  # Tân An, Vàm Cỏ side
+    assert not f(9.18, 105.15, 8) and not f(9.55, 105.45, 9)  # Cà Mau and Hồng Dân: brackish in the notices
+    assert not f(10.24, 106.6, 8)  # within 25 km of the Cửa Đại / Cổ Chiên mouths
+    assert not f(10.03, 105.78, 7, None)
+    w = build.salt_wet()
+    assert len(w["mouths"]) == 11 and len(w["notices"]) == 17 and w["months"] == rule["months"] and w["source"]["quote"]
+    assert json.loads((build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8"))["salt_wet"]["km"] == 25
+
 
 def test_monthly_stats():
     """fetch_salinity_open.monthly_stats: per-month mean, max, readings, days and days at or above 1/2/4 ‰; Jul-Sep and empty readings dropped."""
@@ -1672,10 +1724,46 @@ def test_namb_vs_bulletin():
     assert sum(1 for s in st.values() if s.get("from") == "namb_map") == len(mapped) == 15 and "Ngã Năm" not in mapped | set(st)  # nga_nam is the Sóc Trăng table's station
     # map stations colour the map in the months a map covers and never serve a province point
     exp = {x["name"]: x for x in salinity.kttv_stations(salinity.DATA)}
-    assert all(exp[n].get("window") for n in mapped) and not any(exp[n].get("window") for n in exp if n not in mapped)
+    notice = {n for n, s in st.items() if s.get("from") == "camau_notice"}
+    assert all(exp[n].get("window") for n in mapped | notice) and not any(exp[n].get("window") for n in exp if n not in mapped | notice)
     assert exp["Cà Mau"]["elnino"]["monthly"][2] == 31.7 and exp["Cà Mau"]["elnino"]["monthly"][0] is None
     for n in mapped:
         assert salinity.nearest_station(salinity.DATA, st[n]["lat"], st[n]["lon"])[0] not in mapped, n
+
+
+def test_read_months():
+    """Every map station lists the months it has a reading for (0-based): its monthly readings in either view, plus a whole-season
+    station's salt months. No station reads July to November: the dry-season bulletins and tables do not cover them."""
+    exp = {x["name"]: x for x in salinity.kttv_stations(salinity.DATA)}
+    for n, s in exp.items():
+        got = {i for k in ("typical", "elnino") if k in s for i, v in enumerate(s[k]["monthly"]) if v is not None}
+        assert got <= set(s["read"]), n
+        assert not set(s["read"]) & {6, 7, 8, 9, 10} - ({5, 6, 7} if s.get("window") else set()), n  # Jul-Nov: only the Cà Mau notices reach Jul and Aug
+    assert exp["Tân Ân"]["read"] == [4, 5, 6, 7]
+    assert exp["Bình Đại"]["read"] and all(m in exp["Bình Đại"]["read"] for m in (2, 3, 4))
+
+
+def test_camau_notices():
+    """The Cà Mau shrimp-water notices (May-Aug 2026, 23 sites per round, typed by research/scripts/camau_notices.py): every round's commune
+    reading is the highest of its sites; the stations are placed (approximate), merged into salinity.DATA, colour the map in their months only,
+    never serve a province point, and none shares a name with a KTTV or Nam Bộ map station."""
+    nt = json.loads((build.RAW / "salinity_camau_notices.json").read_text(encoding="utf-8"))["notices"]
+    st = json.loads((build.RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
+    kttv, others = kttv_raw(), {n for n, s in st.items() if s.get("from") != "camau_notice"}
+    assert sorted(m["round"] for m in nt.values()) == [4, 8, 9, 11, 12] and all(len(m["sites"]) == 23 for m in nt.values())
+    for day, m in nt.items():
+        assert day == m["period"][1] and m["urls"] and day not in kttv
+        for n, v in m["readings"].items():
+            assert n in st and st[n]["from"] == "camau_notice" and st[n]["approximate"] is True and n not in others, n
+            assert 0 <= v <= 40 and salinity.DATA["bulletins"][day]["readings"][n] == v
+    places = {n for m in nt.values() for n in m["readings"]}
+    assert places == {n for n, s in st.items() if s.get("from") == "camau_notice"} and len(places) == 17
+    exp = {x["name"]: x for x in salinity.kttv_stations(salinity.DATA)}
+    mon = exp["Tân Ân"]["typical"]["monthly"]
+    assert exp["Tân Ân"]["window"] and [i for i, v in enumerate(mon) if v is not None] == [4, 5, 6, 7] and max(mon[4:8]) == 33.0
+    for n in places:
+        assert salinity.nearest_station(salinity.DATA, st[n]["lat"], st[n]["lon"])[0] not in places, n
+
 
 if __name__ == "__main__":
     import sys

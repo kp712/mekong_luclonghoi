@@ -1,0 +1,12 @@
+{
+  "_readme": "The wet-season fresh rule (pipeline/limits.py wet_fresh), hand-kept. In the months listed, a point is 'fresh by the wet-season rule' when it is farther than km from every river mouth in river_mouths.json (less each mouth's slack), lies west of west_of (the Soai Rap / Vam Co side was not checked), and is farther than exclude_km from every Ca Mau notice station (those read 5-33 permille in Jun-Aug 2026, and the 2025 notices report 7-25 permille in Oct-Nov). It is a reported rule, never a reading. Evidence and limits: research/salinity-wet-season.md.",
+  "months": [7, 8, 9, 10, 11],
+  "km": 25,
+  "west_of": 106.2,
+  "exclude_km": 50,
+  "source": {
+    "title": "Eslami et al. 2021, Earth Surface Dynamics 9, 953; GFZ Son Doc record (Apel et al., CC BY 4.0), July readings 1999-2016",
+    "url": "https://esurf.copernicus.org/articles/9/953/2021/",
+    "quote": "ocean saline water cannot penetrate more than a few kilometres into the estuarine channels"
+  }
+}

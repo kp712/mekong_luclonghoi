@@ -241,6 +241,40 @@ const CHECKS = [
     assert(/xa hơn ranh mặn 4‰ xa nhất trong bản tin KTTV \(\d+ km tính từ cửa sông/.test(vi), 'VI fresh key: ' + vi);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
   } },
+  { name: 'salt-whole', async run({ page, url }) {
+    // every month is coloured by what it rests on: no blue placeholder where no station read, the pale fresh rule and grey in September, full colour in February; keys in both languages
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(url + '#vietnam'); await page.waitForSelector('.vn-fresh', { state: 'attached' });
+    const month = async m => { await page.evaluate(m => { window.MapView && MapView.setMonth(m); document.dispatchEvent(new CustomEvent('mre:month', { detail: m })); }, m); await page.waitForTimeout(700); };
+    const pixels = () => page.evaluate(async () => {   // count the colour layer's pixels: the salt ramp's blue, the pale fresh, the grey, any other colour
+      const c = { blue: 0, fresh: 0, grey: 0, other: 0 };
+      for (const im of document.querySelectorAll('.leaflet-vn-grad-pane img')) {
+        await im.decode().catch(() => {}); if (!im.naturalWidth) continue;
+        const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; const x = cv.getContext('2d'); x.drawImage(im, 0, 0);
+        const d = x.getImageData(0, 0, cv.width, cv.height).data;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 40) continue;
+          const [r, g, b] = [d[i], d[i + 1], d[i + 2]], near = (a, e) => Math.abs(r - a[0]) + Math.abs(g - a[1]) + Math.abs(b - a[2]) < e;
+          if (near([47, 127, 208], 40)) c.blue++; else if (near([176, 210, 238], 25)) c.fresh++; else if (near([120, 120, 120], 25)) c.grey++; else c.other++;
+        }
+      }
+      return c;
+    });
+    await month(8);   // September: no station read it
+    const sep = await pixels();
+    assert(sep.blue === 0 && sep.other < 0.05 * (sep.fresh + sep.grey) && sep.fresh > 1000 && sep.grey > 1000, 'September colours ' + JSON.stringify(sep));
+    await month(1);   // February: stations read it
+    const feb = await pixels();
+    assert(feb.other > 5000, 'February has station colour ' + JSON.stringify(feb));
+    const key = async () => (await page.locator('#sdLayer, #vnKey').first().textContent());
+    await page.locator('#lEn').click().catch(() => {}); await page.waitForTimeout(300);
+    const en = await key();
+    for (const w of ['Lighter: an estimate from a station 25–50 km away', 'Pale in July–November', 'Grey: no reading for this month']) assert(en.includes(w), 'EN key lacks "' + w + '": ' + en.slice(0, 200));
+    await page.locator('#lVi').click(); await page.waitForTimeout(300);
+    const vi = await key();
+    for (const w of ['Màu nhạt hơn: ước tính từ trạm cách 25–50 km', 'Màu nhạt vào tháng 7–11', 'Màu xám: tháng này chưa có số liệu']) assert(vi.includes(w), 'VI key lacks "' + w + '": ' + vi.slice(0, 200));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
+  } },
   { name: 'layers', async run({ page, url }) {
     // 5 Jun 2026: inside the KTTV forecast period, the planting window, the SEAS5 run and the price month. 15 days after the forecast period the forecast must be gone.
     await page.clock.setFixedTime(new Date(2026, 5, 5, 9));

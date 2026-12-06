@@ -41,3 +41,17 @@ def is_fresh(lat, lon, reach, mouth_list):
     FRESH_MARGIN * reach. Straight-line distance never exceeds the distance along a river, so such a point cannot have been reached."""
     import salinity  # lazy: the fetcher imports this module and must not load every data file
     return all(salinity.km_between(lat, lon, la, lo) - s > FRESH_MARGIN * reach for la, lo, s in mouth_list)
+
+
+def wet_rule(path=pathlib.Path(__file__).resolve().parent / "wet_rule.json"):
+    """The hand-kept wet-season fresh rule (wet_rule.json), or None while the file is absent."""
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def wet_fresh(lat, lon, month, rule, mouth_list, notice_pts):
+    """True if a point is fresh by the wet-season rule: month (1-12) in rule["months"], west of rule["west_of"], beyond rule["km"] of every
+    mouth (less its slack) and beyond rule["exclude_km"] of every Cà Mau notice station ([(lat, lon)]). Colour only, never a reading."""
+    import salinity  # lazy, as is_fresh
+    return bool(rule) and month in rule["months"] and lon < rule["west_of"] \
+        and all(salinity.km_between(lat, lon, la, lo) - s > rule["km"] for la, lo, s in mouth_list) \
+        and all(salinity.km_between(lat, lon, la, lo) > rule["exclude_km"] for la, lo in notice_pts)

@@ -139,3 +139,17 @@ Wording fix for `SOURCES.md` line 179 (done 6 Dec 2026): the Sóc Trăng table's
 - The KTTV Nam Bộ images were seen at screenshot size (two maps), not transcribed; point counts are estimates.
 - No province share was computed for new sources (no coordinates).
 - Worker findings marked "per WebFetch" come from stored copies of pages, not live checks.
+
+## Whole-map result (6 Dec 2026, `python3 pipeline/coverage.py`)
+Share of each province's cells by colour state (station = reading within 25 km; estimate = 25-50 km ring; fresh = a cited rule; gap = grey).
+
+| Province | Feb: station | estimate | fresh | gap | Sep: fresh | grey |
+|---|---|---|---|---|---|---|
+| Tây Ninh | 36% | 19% | 18% | 26% | 51% | 49% |
+| Đồng Tháp | 35% | 19% | 0% | 47% | 75% | 25% |
+| An Giang | 35% | 24% | 0% | 41% | 58% | 42% |
+| Vĩnh Long | 86% | 13% | 0% | 1% | 30% | 70% |
+| Cần Thơ | 61% | 35% | 0% | 4% | 30% | 70% |
+| Cà Mau | 96% | 4% | 0% | 0% | 0% | 100% |
+
+September has no reading anywhere, so the rest is grey by design, not a data bug. Cà Mau in Feb is 96% only because the Nam Bộ map and notice stations (window stations) colour the map; they never serve a place's estimate. Wet-season evidence is in `research/salinity-wet-season.md`.

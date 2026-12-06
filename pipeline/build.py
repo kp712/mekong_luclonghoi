@@ -15,7 +15,7 @@ import limits
 import ndvi
 from make_outlines import SRC as OUTLINE_SRC
 import salinity
-from salinity import SALT_KM, UNKNOWN
+from salinity import SALT_EST_KM, SALT_KM, UNKNOWN
 from text import MONTHS, km_text, line, month_names, vi_num, whole
 import sites
 from sites import PROVINCES, REGION_SRC, REGIONS, SCORED_PLACES, SCORED_REGIONS, SITES
@@ -577,8 +577,9 @@ def summary(clim, nd, sal, elnino=False):
     else:
         at = (f" at {sal['station']} station, {km_text(sal['km'])} km away", f" tại trạm {sal['station']}, cách {vi_num(km_text(sal['km']))} km") if "station" in sal else ("", "")
         when = (f"Salt usually {month_names(sal['months'], 'en')}", f"Mặn thường vào {month_names(sal['months'], 'vi')}") if sal["months"] else ("Salt", "Mặn")
-        salt = line(f"{when[0]}: {lvl}{at[0]} (estimate from public reports, not satellite).",
-                    f"{when[1]}, mức {LEVEL_VI[lvl]}{at[1]} (ước tính từ báo cáo công khai, không đo bằng vệ tinh).")
+        far = sal.get("far_km")  # 25-50 km from its station: say so in the line, not only in the note
+        salt = line(f"{when[0]}: {lvl}{at[0]} ({'distant estimate, low confidence; ' if far else 'estimate '}from public reports, not satellite).",
+                    f"{when[1]}, mức {LEVEL_VI[lvl]}{at[1]} ({'ước tính từ trạm xa, độ tin cậy thấp; ' if far else 'ước tính '}từ báo cáo công khai, không đo bằng vệ tinh).")
         if sal.get("caveat"):
             salt = line(salt["en"] + sal["caveat"]["en"], salt["vi"] + sal["caveat"]["vi"])
     out = [dict(sourced(line(f"{water['en']} (ERA5 + CHIRPS{', El Niño average' if elnino else ''}; FAO method).",
@@ -671,6 +672,8 @@ def confidence(rot, nd, sal, not_here, elnino=False):
         why.append(line("Satellite greenness (NDVI) is not loaded for this site.", "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."))
     elif (set(nd["bare_months"]) | set(nd.get("hls_bare_months", ()))) & {2, 3, 4} and rot["id"] in ("rice_upland", "salt_tolerant"):
         conf += 1  # team rule: the dry-season gap this option needs already exists (bare in MODIS or in 30 m HLS)
+    if sal.get("far_km"):  # a point 25-50 km from its station: an estimate, never above Low (Ken, 6 Dec 2026)
+        why.append(line(f"The salinity estimate comes from a station {km_text(sal['far_km'])} km away, so confidence is low.", f"Ước tính độ mặn lấy từ trạm cách {vi_num(km_text(sal['far_km']))} km nên độ tin cậy thấp."))
     if sal["level"] == UNKNOWN:
         conf -= 1
         why.append(line("No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
@@ -706,7 +709,7 @@ def confidence(rot, nd, sal, not_here, elnino=False):
         why.append(line("Uses team estimates: " + "; ".join(e[0] for e in est) + ".", "Dùng ước tính của nhóm: " + "; ".join(e[1] for e in est) + "."))
     if weak or none:
         conf -= 1
-    return LEVELS[min(max(conf, 0), 1 if weak or none else len(LEVELS) - 1)], why
+    return LEVELS[min(max(conf, 0), 0 if sal.get("far_km") else 1 if weak or none else len(LEVELS) - 1)], why
 
 
 def make_card(rot, clim, nd, sal, elnino=False):
@@ -896,8 +899,8 @@ def province(pr, rotations, chirps, imerg):
     clim_e = mean_climate([climate(weather[f["id"]], in_elnino, chirps[f["id"]]) for f in pr["former"]])
     soil, soil_ids = mean_soil(ids)
     sal = dict(salinity.unknown(), note=line(
-        f"No single salinity estimate for the whole province: salt is shown per former province, from its nearest KTTV station where one lies within {SALT_KM} km.",
-        f"Không có một ước tính độ mặn chung cho cả tỉnh: độ mặn được hiển thị theo từng tỉnh cũ, theo trạm KTTV gần nhất nếu có trạm trong phạm vi {SALT_KM} km."),
+        f"No single salinity estimate for the whole province: salt is shown per former province, from its nearest KTTV station where one lies within {SALT_KM} km, or as a low-confidence estimate within {SALT_EST_KM} km.",
+        f"Không có một ước tính độ mặn chung cho cả tỉnh: độ mặn được hiển thị theo từng tỉnh cũ, theo trạm KTTV gần nhất nếu có trạm trong phạm vi {SALT_KM} km, hoặc là ước tính có độ tin cậy thấp trong phạm vi {SALT_EST_KM} km."),
                reason=line("Salt: no estimate for the whole province; salt is shown per former province: pick a former province to see its salt.",
                            "Mặn: chưa có ước tính chung cho cả tỉnh; độ mặn được hiển thị theo từng tỉnh cũ: hãy chọn một tỉnh cũ để xem độ mặn."))
     scored = pr["region"] in SCORED_REGIONS
@@ -954,6 +957,18 @@ def salt_fresh(db=None):
     ds = sorted(d for d, b in db["bulletins"].items() if b.get("limits"))
     return {"km": round(limits.FRESH_MARGIN * reach, 1), "reach": reach, "years": f"{ds[0][:4]}–{ds[-1][:4]}",
             "mouths": [[round(la, 4), round(lo, 4), sl] for la, lo, sl in limits.mouths(db["stations"])]}
+
+
+def salt_wet(db=None):
+    """The wet-season fresh rule for the Vietnam map (docs/app/vn.js): wet_rule.json, the mouths and the Cà Mau notice stations it
+    stays away from (limits.wet_fresh). None while no rule file exists."""
+    db = db or salinity.DATA
+    rule = limits.wet_rule()
+    if rule is None:
+        return None
+    return {**{k: rule[k] for k in ("months", "km", "west_of", "exclude_km", "source")},
+            "mouths": [[round(la, 4), round(lo, 4), sl] for la, lo, sl in limits.mouths(db["stations"])],
+            "notices": [[s["lat"], s["lon"]] for s in db["stations"].values() if s.get("from") == "camau_notice"]}
 
 
 def write_dated(path, data):
@@ -1098,7 +1113,7 @@ def build():
                  crops=s["ndvi"]["crops_per_year"] if s["ndvi"] else None) for s in sites]
     write_dated(PROV_OUT, {"regions": REGIONS, **head,
                            "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "provinces": provinces,
-                           "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_fresh": salt_fresh()})
+                           "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_est_km": salinity.SALT_EST_KM, "salt_fresh": salt_fresh(), "salt_wet": salt_wet()})
     print("wrote", PROV_OUT, len(provinces), "provinces,", len(places), "province points")
 
 

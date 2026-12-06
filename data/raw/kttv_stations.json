@@ -445,6 +445,193 @@
     "title": "KTTV Nam Bộ map of 20-25 Mar 2024 (p2.jpg); position fitted from the map's pixels on known station positions, error 1-10 km",
     "url": "https://kttv-nb.org.vn/images/_Han-Man/2024/03/25/p2.jpg"
    }
+  },
+  "Hiệp Thành": {
+   "lat": 9.2492,
+   "lon": 105.7706,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Vĩnh Trạch": {
+   "lat": 9.2982,
+   "lon": 105.7739,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Vĩnh Hậu": {
+   "lat": 9.2064,
+   "lon": 105.6539,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Long Điền": {
+   "lat": 9.1574,
+   "lon": 105.4522,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Hồng Dân": {
+   "lat": 9.5375,
+   "lon": 105.4552,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Cửa biển Gành Hào": {
+   "lat": 9.0269,
+   "lon": 105.4197,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Sông Bạc Liêu": {
+   "lat": 9.2855,
+   "lon": 105.7239,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Tân Tiến": {
+   "lat": 8.9623,
+   "lon": 105.2466,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Đầm Dơi": {
+   "lat": 8.9949,
+   "lon": 105.1978,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Phú Tân": {
+   "lat": 8.9156,
+   "lon": 104.868,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Phú Mỹ": {
+   "lat": 8.9586,
+   "lon": 104.922,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Hưng Mỹ (nước nuôi tôm)": {
+   "lat": 9.0018,
+   "lon": 104.9994,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Lương Thế Trân": {
+   "lat": 9.1051,
+   "lon": 105.0902,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Cái Đôi Vàm": {
+   "lat": 8.8533,
+   "lon": 104.8199,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Tân Ân": {
+   "lat": 8.7271,
+   "lon": 105.0773,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Trần Phán": {
+   "lat": 9.0183,
+   "lon": 105.1404,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
+  },
+  "Tân Hưng": {
+   "lat": 9.0099,
+   "lon": 105.079,
+   "river": "",
+   "approximate": true,
+   "from": "camau_notice",
+   "source": {
+    "title": "Cà Mau Fisheries Sub-department shrimp-water notices, 2026; position is the centre of the commune or ward (OpenStreetMap Nominatim), error up to 10 km",
+    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   }
   }
  }
 }
