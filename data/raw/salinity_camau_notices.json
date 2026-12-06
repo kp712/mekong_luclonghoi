@@ -1,0 +1,275 @@
+{
+ "_readme": "Salinity (‰) at the 23 sampling sites of the Cà Mau Fisheries Sub-department's shrimp-water notices, 2026 rounds 4, 8, 9, 11 and 12 (10 May - 3 Aug; rounds 1-3, 5-7 and 10 were not found). One spot sample per site and round, taken over 3-4 days; sites in one commune are merged to the highest reading ('readings'), 'sites' keeps every site by row number. The 2025 notices (rounds 5, 15, 20-22) print ranges only: 7-25‰ at some sites and 0-6‰ at others on 31 Jul, 9 Oct and 13-28 Nov 2025, not typed. Typed by research/scripts/camau_notices.py.",
+ "notices": {
+  "2026-05-13": {
+   "urls": [
+    "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-kq-qtmt-nuoi-tom-nuoc-lo.signed.signed.pdf"
+   ],
+   "period": [
+    "2026-05-10",
+    "2026-05-13"
+   ],
+   "round": 4,
+   "readings": {
+    "Hiệp Thành": 22.0,
+    "Vĩnh Trạch": 20.0,
+    "Vĩnh Hậu": 25.0,
+    "Long Điền": 26.0,
+    "Hồng Dân": 5.0,
+    "Cửa biển Gành Hào": 27.0,
+    "Sông Bạc Liêu": 18.0,
+    "Tân Tiến": 31.0,
+    "Đầm Dơi": 30.0,
+    "Phú Tân": 31.0,
+    "Phú Mỹ": 30.0,
+    "Hưng Mỹ (nước nuôi tôm)": 29.0,
+    "Lương Thế Trân": 29.0,
+    "Cái Đôi Vàm": 31.0,
+    "Tân Ân": 33.0,
+    "Trần Phán": 30.0,
+    "Tân Hưng": 30.0
+   },
+   "sites": {
+    "1": 22.0,
+    "2": 20.0,
+    "3": 25.0,
+    "4": 24.0,
+    "5": 26.0,
+    "6": 25.0,
+    "7": 5.0,
+    "8": 27.0,
+    "9": 18.0,
+    "10": 20.0,
+    "11": 24.0,
+    "12": 25.0,
+    "13": 31.0,
+    "14": 30.0,
+    "15": 31.0,
+    "16": 30.0,
+    "17": 29.0,
+    "18": 29.0,
+    "19": 31.0,
+    "20": 33.0,
+    "21": 30.0,
+    "22": 29.0,
+    "23": 30.0
+   }
+  },
+  "2026-06-10": {
+   "urls": [
+    "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-kq-qtmt-nuoi-tom-nuoc-lo-dot-8.2026.signed.signed.pdf"
+   ],
+   "period": [
+    "2026-06-07",
+    "2026-06-10"
+   ],
+   "round": 8,
+   "readings": {
+    "Hiệp Thành": 13.0,
+    "Vĩnh Trạch": 9.0,
+    "Vĩnh Hậu": 24.0,
+    "Long Điền": 22.0,
+    "Hồng Dân": 5.0,
+    "Cửa biển Gành Hào": 23.0,
+    "Sông Bạc Liêu": 8.0,
+    "Tân Tiến": 30.0,
+    "Đầm Dơi": 23.0,
+    "Phú Tân": 24.0,
+    "Phú Mỹ": 22.0,
+    "Hưng Mỹ (nước nuôi tôm)": 22.0,
+    "Lương Thế Trân": 22.0,
+    "Cái Đôi Vàm": 27.0,
+    "Tân Ân": 30.0,
+    "Trần Phán": 23.0,
+    "Tân Hưng": 22.0
+   },
+   "sites": {
+    "1": 13.0,
+    "2": 9.0,
+    "3": 19.0,
+    "4": 16.0,
+    "5": 22.0,
+    "6": 21.0,
+    "7": 5.0,
+    "8": 23.0,
+    "9": 8.0,
+    "10": 10.0,
+    "11": 24.0,
+    "12": 18.0,
+    "13": 30.0,
+    "14": 23.0,
+    "15": 24.0,
+    "16": 22.0,
+    "17": 22.0,
+    "18": 22.0,
+    "19": 27.0,
+    "20": 30.0,
+    "21": 23.0,
+    "22": 21.0,
+    "23": 22.0
+   }
+  },
+  "2026-06-17": {
+   "urls": [
+    "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-9.2026.signed.signed.pdf"
+   ],
+   "period": [
+    "2026-06-14",
+    "2026-06-17"
+   ],
+   "round": 9,
+   "readings": {
+    "Hiệp Thành": 15.0,
+    "Vĩnh Trạch": 9.0,
+    "Vĩnh Hậu": 22.0,
+    "Long Điền": 21.0,
+    "Hồng Dân": 8.0,
+    "Cửa biển Gành Hào": 24.0,
+    "Sông Bạc Liêu": 7.0,
+    "Tân Tiến": 29.0,
+    "Đầm Dơi": 21.0,
+    "Phú Tân": 22.0,
+    "Phú Mỹ": 20.0,
+    "Hưng Mỹ (nước nuôi tôm)": 20.0,
+    "Lương Thế Trân": 20.0,
+    "Cái Đôi Vàm": 26.0,
+    "Tân Ân": 30.0,
+    "Trần Phán": 21.0,
+    "Tân Hưng": 20.0
+   },
+   "sites": {
+    "1": 15.0,
+    "2": 9.0,
+    "3": 18.0,
+    "4": 19.0,
+    "5": 13.0,
+    "6": 21.0,
+    "7": 8.0,
+    "8": 24.0,
+    "9": 7.0,
+    "10": 14.0,
+    "11": 22.0,
+    "12": 22.0,
+    "13": 29.0,
+    "14": 21.0,
+    "15": 22.0,
+    "16": 20.0,
+    "17": 20.0,
+    "18": 20.0,
+    "19": 26.0,
+    "20": 30.0,
+    "21": 21.0,
+    "22": 19.0,
+    "23": 20.0
+   }
+  },
+  "2026-07-14": {
+   "urls": [
+    "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-11.2026.signed.pdf"
+   ],
+   "period": [
+    "2026-07-12",
+    "2026-07-14"
+   ],
+   "round": 11,
+   "readings": {
+    "Hiệp Thành": 10.0,
+    "Vĩnh Trạch": 5.0,
+    "Vĩnh Hậu": 23.0,
+    "Long Điền": 21.0,
+    "Hồng Dân": 5.0,
+    "Cửa biển Gành Hào": 24.0,
+    "Sông Bạc Liêu": 5.0,
+    "Tân Tiến": 21.0,
+    "Đầm Dơi": 12.0,
+    "Phú Tân": 14.0,
+    "Phú Mỹ": 12.0,
+    "Hưng Mỹ (nước nuôi tôm)": 9.0,
+    "Lương Thế Trân": 9.0,
+    "Cái Đôi Vàm": 19.0,
+    "Tân Ân": 23.0,
+    "Trần Phán": 9.0,
+    "Tân Hưng": 12.0
+   },
+   "sites": {
+    "1": 10.0,
+    "2": 5.0,
+    "3": 20.0,
+    "4": 23.0,
+    "5": 19.0,
+    "6": 21.0,
+    "7": 5.0,
+    "8": 24.0,
+    "9": 5.0,
+    "10": 10.0,
+    "11": 20.0,
+    "12": 21.0,
+    "13": 21.0,
+    "14": 12.0,
+    "15": 14.0,
+    "16": 12.0,
+    "17": 9.0,
+    "18": 9.0,
+    "19": 19.0,
+    "20": 23.0,
+    "21": 9.0,
+    "22": 8.0,
+    "23": 12.0
+   }
+  },
+  "2026-08-03": {
+   "urls": [
+    "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/tb-ccts-ket-qua-qtmt-nuoi-tom-nuoc-lo-dot-12.2026.signed.signed.pdf"
+   ],
+   "period": [
+    "2026-08-01",
+    "2026-08-03"
+   ],
+   "round": 12,
+   "readings": {
+    "Hiệp Thành": 9.0,
+    "Vĩnh Trạch": 6.0,
+    "Vĩnh Hậu": 21.0,
+    "Long Điền": 22.0,
+    "Hồng Dân": 5.0,
+    "Cửa biển Gành Hào": 25.0,
+    "Sông Bạc Liêu": 6.0,
+    "Tân Tiến": 19.0,
+    "Đầm Dơi": 10.0,
+    "Phú Tân": 13.0,
+    "Phú Mỹ": 11.0,
+    "Hưng Mỹ (nước nuôi tôm)": 8.0,
+    "Lương Thế Trân": 7.0,
+    "Cái Đôi Vàm": 17.0,
+    "Tân Ân": 22.0,
+    "Trần Phán": 8.0,
+    "Tân Hưng": 10.0
+   },
+   "sites": {
+    "1": 9.0,
+    "2": 6.0,
+    "3": 17.0,
+    "4": 15.0,
+    "5": 15.0,
+    "6": 22.0,
+    "7": 5.0,
+    "8": 25.0,
+    "9": 6.0,
+    "10": 7.0,
+    "11": 21.0,
+    "12": 16.0,
+    "13": 19.0,
+    "14": 10.0,
+    "15": 13.0,
+    "16": 11.0,
+    "17": 8.0,
+    "18": 7.0,
+    "19": 17.0,
+    "20": 22.0,
+    "21": 8.0,
+    "22": 7.0,
+    "23": 10.0
+   }
+  }
+ }
+}

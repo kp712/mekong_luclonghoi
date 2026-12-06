@@ -22,6 +22,7 @@ SALT_HIGH, SALT_MED = 15, 4  # ‰ cut-offs of the salinity level rule (see sali
 # Salinity has its own window: dry seasons by the year they end, 1999-2026: the Sóc Trăng table starts in 1999, two open series (Mendeley, GFZ) give 1999-2016 for 3 KTTV stations, and the KTTV bulletins (2024-2026) end it.
 SALT_SEASONS = (1999, 2026)
 SALT_KM = 25  # a province point takes its nearest KTTV station's salinity only this close (km, team rule); else no estimate
+WINDOW_FROM = ("namb_map", "camau_notice")  # kttv_stations.json "from" of stations with short windows, not seasons
 UNKNOWN = "unknown"  # salinity level of a place with no salinity estimate (the province averages): salt is not assessed there# The 24 full Dec-Nov seasons where NASA POWER, NASA GPM and NASA MODIS all have data; data/raw holds longer records.
 SALT_ELNINO = {int(r[1]) for r in (ln.split() for ln in (RAW / "roni.txt").read_text(encoding="utf-8").splitlines())
                if r[:1] == ["DJF"] and float(r[2]) >= 0.5}
@@ -39,6 +40,7 @@ def load():
     g = json.loads(text[text.index("{"):text.rindex("}") + 1])
     kttv = json.loads((RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))
     namb = json.loads((RAW / "salinity_namb_maps.json").read_text(encoding="utf-8"))["maps"]  # KTTV Nam Bộ max-salinity maps, typed by hand
+    namb |= json.loads((RAW / "salinity_camau_notices.json").read_text(encoding="utf-8"))["notices"]  # Cà Mau shrimp-water notices, May-Aug 2026
     bulletins = dict(kttv["bulletins"])
     for d, m in namb.items():  # a map's last day can be a bulletin's day: add the map-only stations to that bulletin
         b = bulletins.get(d) or {"url": m["urls"][0], "readings": {}}
@@ -219,8 +221,8 @@ def kttv_stations(db):
     out = []
     for n in names:
         s = {"name": n, "lat": db["stations"][n]["lat"], "lon": db["stations"][n]["lon"]}
-        if db["stations"][n].get("from") == "namb_map":
-            s["window"] = True  # map windows of 4-14 days: the map shows only the months a map covers (docs/app/vn.js)
+        if db["stations"][n].get("from") in WINDOW_FROM:
+            s["window"] = True  # map or notice windows of 3-14 days: the map shows only the months they cover (docs/app/vn.js)
         for key, view in zip(("typical", "elnino"), station_views(db, n)):
             if view:
                 ppt, level, ms, _ = station_view(db, n, view)
@@ -235,8 +237,8 @@ def nearest_station(db, lat, lon):
     for n in names:
         if n not in db["stations"]:
             raise ValueError(f"no coordinates for KTTV station {n}")
-    # the Nam Bộ map stations hold short windows (Feb-May), not whole seasons: they colour the map in those months only and never serve a point's estimate
-    names = [n for n in names if db["stations"][n].get("from") != "namb_map"]
+    # the Nam Bộ map and Cà Mau notice stations hold short windows, not whole seasons: they colour the map in those months only and never serve a point's estimate
+    names = [n for n in names if db["stations"][n].get("from") not in WINDOW_FROM]
     return min(((n, km_between(lat, lon, db["stations"][n]["lat"], db["stations"][n]["lon"])) for n in names), key=lambda x: x[1])
 
 

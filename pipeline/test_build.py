@@ -1030,7 +1030,7 @@ def test_kttv_station_coords():
     assert names <= set(st), names - set(st)
     for n, s in st.items():
         assert 8.3 <= s["lat"] <= 11.2 and 104.4 <= s["lon"] <= 107.1, n
-        assert s["source"]["url"] and type(s["approximate"]) is bool and (s["river"] or s.get("from") == "namb_map"), n
+        assert s["source"]["url"] and type(s["approximate"]) is bool and (s["river"] or s.get("from") in salinity.WINDOW_FROM), n
 
 
 def kttv_raw():
@@ -1672,10 +1672,34 @@ def test_namb_vs_bulletin():
     assert sum(1 for s in st.values() if s.get("from") == "namb_map") == len(mapped) == 15 and "Ngã Năm" not in mapped | set(st)  # nga_nam is the Sóc Trăng table's station
     # map stations colour the map in the months a map covers and never serve a province point
     exp = {x["name"]: x for x in salinity.kttv_stations(salinity.DATA)}
-    assert all(exp[n].get("window") for n in mapped) and not any(exp[n].get("window") for n in exp if n not in mapped)
+    notice = {n for n, s in st.items() if s.get("from") == "camau_notice"}
+    assert all(exp[n].get("window") for n in mapped | notice) and not any(exp[n].get("window") for n in exp if n not in mapped | notice)
     assert exp["Cà Mau"]["elnino"]["monthly"][2] == 31.7 and exp["Cà Mau"]["elnino"]["monthly"][0] is None
     for n in mapped:
         assert salinity.nearest_station(salinity.DATA, st[n]["lat"], st[n]["lon"])[0] not in mapped, n
+
+
+def test_camau_notices():
+    """The Cà Mau shrimp-water notices (May-Aug 2026, 23 sites per round, typed by research/scripts/camau_notices.py): every round's commune
+    reading is the highest of its sites; the stations are placed (approximate), merged into salinity.DATA, colour the map in their months only,
+    never serve a province point, and none shares a name with a KTTV or Nam Bộ map station."""
+    nt = json.loads((build.RAW / "salinity_camau_notices.json").read_text(encoding="utf-8"))["notices"]
+    st = json.loads((build.RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
+    kttv, others = kttv_raw(), {n for n, s in st.items() if s.get("from") != "camau_notice"}
+    assert sorted(m["round"] for m in nt.values()) == [4, 8, 9, 11, 12] and all(len(m["sites"]) == 23 for m in nt.values())
+    for day, m in nt.items():
+        assert day == m["period"][1] and m["urls"] and day not in kttv
+        for n, v in m["readings"].items():
+            assert n in st and st[n]["from"] == "camau_notice" and st[n]["approximate"] is True and n not in others, n
+            assert 0 <= v <= 40 and salinity.DATA["bulletins"][day]["readings"][n] == v
+    places = {n for m in nt.values() for n in m["readings"]}
+    assert places == {n for n, s in st.items() if s.get("from") == "camau_notice"} and len(places) == 17
+    exp = {x["name"]: x for x in salinity.kttv_stations(salinity.DATA)}
+    mon = exp["Tân Ân"]["typical"]["monthly"]
+    assert exp["Tân Ân"]["window"] and [i for i, v in enumerate(mon) if v is not None] == [4, 5, 6, 7] and max(mon[4:8]) == 33.0
+    for n in places:
+        assert salinity.nearest_station(salinity.DATA, st[n]["lat"], st[n]["lon"])[0] not in places, n
+
 
 if __name__ == "__main__":
     import sys

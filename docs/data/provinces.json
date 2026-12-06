@@ -54705,6 +54705,36 @@
    }
   },
   {
+   "name": "Cái Đôi Vàm",
+   "lat": 8.8533,
+   "lon": 104.8199,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 31.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     31.0,
+     27.0,
+     19.0,
+     17.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
    "name": "Cầu Nối",
    "lat": 10.4787,
    "lon": 106.6124,
@@ -54856,6 +54886,36 @@
    }
   },
   {
+   "name": "Cửa biển Gành Hào",
+   "lat": 9.0269,
+   "lon": 105.4197,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 27.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     27.0,
+     24.0,
+     24.0,
+     25.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
    "name": "Gành Hào",
    "lat": 9.0314557,
    "lon": 105.4196446,
@@ -54950,6 +55010,36 @@
      null,
      null,
      null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Hiệp Thành",
+   "lat": 9.2492,
+   "lon": 105.7706,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 22.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     22.0,
+     15.0,
+     10.0,
+     9.0,
      null,
      null,
      null,
@@ -55060,6 +55150,36 @@
    }
   },
   {
+   "name": "Hưng Mỹ (nước nuôi tôm)",
+   "lat": 9.0018,
+   "lon": 104.9994,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 29.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     29.0,
+     22.0,
+     9.0,
+     8.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
    "name": "Hương Mỹ",
    "lat": 10.0163285,
    "lon": 106.3998739,
@@ -55103,6 +55223,36 @@
      null,
      null,
      null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Hồng Dân",
+   "lat": 9.5375,
+   "lon": 105.4552,
+   "window": true,
+   "typical": {
+    "level": "medium",
+    "max_ppt": 8.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     5.0,
+     8.0,
+     5.0,
+     5.0,
      null,
      null,
      null,
@@ -55285,6 +55435,36 @@
    }
   },
   {
+   "name": "Long Điền",
+   "lat": 9.1574,
+   "lon": 105.4522,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 26.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     26.0,
+     22.0,
+     21.0,
+     22.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
    "name": "Láng Thé",
    "lat": 9.9881,
    "lon": 106.3077,
@@ -55304,6 +55484,36 @@
      null,
      null,
      null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Lương Thế Trân",
+   "lat": 9.1051,
+   "lon": 105.0902,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 29.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     29.0,
+     22.0,
+     9.0,
+     7.0,
      null,
      null,
      null,
@@ -55457,6 +55667,66 @@
    }
   },
   {
+   "name": "Phú Mỹ",
+   "lat": 8.9586,
+   "lon": 104.922,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 30.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     30.0,
+     22.0,
+     12.0,
+     11.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Phú Tân",
+   "lat": 8.9156,
+   "lon": 104.868,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 31.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     31.0,
+     24.0,
+     14.0,
+     13.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
    "name": "Phước Long",
    "lat": 9.3831,
    "lon": 105.3969,
@@ -55576,6 +55846,36 @@
      null,
      null,
      null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Sông Bạc Liêu",
+   "lat": 9.2855,
+   "lon": 105.7239,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 18.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     18.0,
+     8.0,
+     5.0,
+     6.0,
      null,
      null,
      null,
@@ -55891,6 +56191,36 @@
    }
   },
   {
+   "name": "Trần Phán",
+   "lat": 9.0183,
+   "lon": 105.1404,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 30.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     30.0,
+     23.0,
+     9.0,
+     8.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
    "name": "Trần Đề",
    "lat": 9.523897,
    "lon": 106.2027891,
@@ -56041,6 +56371,96 @@
    }
   },
   {
+   "name": "Tân Hưng",
+   "lat": 9.0099,
+   "lon": 105.079,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 30.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     30.0,
+     22.0,
+     12.0,
+     10.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Tân Tiến",
+   "lat": 8.9623,
+   "lon": 105.2466,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 31.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     31.0,
+     30.0,
+     21.0,
+     19.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Tân Ân",
+   "lat": 8.7271,
+   "lon": 105.0773,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 33.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     33.0,
+     30.0,
+     23.0,
+     22.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
    "name": "Vàm Kênh",
    "lat": 10.2752937,
    "lon": 106.7377656,
@@ -56084,6 +56504,66 @@
      null,
      null,
      null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Vĩnh Hậu",
+   "lat": 9.2064,
+   "lon": 105.6539,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 25.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     25.0,
+     24.0,
+     23.0,
+     21.0,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Vĩnh Trạch",
+   "lat": 9.2982,
+   "lon": 105.7739,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 20.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     20.0,
+     9.0,
+     5.0,
+     6.0,
      null,
      null,
      null,
@@ -56208,6 +56688,36 @@
      null,
      null,
      null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "Đầm Dơi",
+   "lat": 8.9949,
+   "lon": 105.1978,
+   "window": true,
+   "typical": {
+    "level": "high",
+    "max_ppt": 30.0,
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "monthly": [
+     null,
+     null,
+     null,
+     null,
+     30.0,
+     23.0,
+     12.0,
+     10.0,
      null,
      null,
      null,
