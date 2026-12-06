@@ -742,13 +742,13 @@ def make_card(rot, clim, nd, sal, elnino=False):
     else:
         if "station" in sal:  # a province point: its nearest KTTV station
             part = ("; highest in the bulletins found; may miss an earlier peak", "; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn") if sal["partial"] else ("", "")
-            peak_en = f"{sal['station']} station {km_text(sal['km'])} km away, average peak {w['ppt']}‰{part[0]}; estimate from station reports"
-            peak_vi = f"trạm {sal['station']} cách {vi_num(km_text(sal['km']))} km, độ mặn cao nhất trung bình {vi_num(w['ppt'])}‰{part[1]}; ước tính từ báo cáo trạm"
+            peak_en = f"{sal['station']} station {km_text(sal['km'])} km away, typical highest reading {w['ppt']}‰{part[0]}; estimate from station reports"
+            peak_vi = f"trạm {sal['station']} cách {vi_num(km_text(sal['km']))} km, độ mặn cao nhất thường gặp {vi_num(w['ppt'])}‰{part[1]}; ước tính từ báo cáo trạm"
         elif sal["max_ppt"] is not None:
-            peak_en, peak_vi = f"station average peak {w['ppt']}‰, estimate from station reports", f"độ mặn cao nhất trung bình tại trạm {vi_num(w['ppt'])}‰, ước tính từ báo cáo trạm"
+            peak_en, peak_vi = f"station typical highest reading {w['ppt']}‰, estimate from station reports", f"độ mặn cao nhất thường gặp tại trạm {vi_num(w['ppt'])}‰, ước tính từ báo cáo trạm"
         else:
-            peak_en = f"station average peak {w['ppt']}‰, but rated low here: sluices keep salt out of the fields; estimate from station reports"
-            peak_vi = f"độ mặn cao nhất trung bình tại trạm {vi_num(w['ppt'])}‰, nhưng được xếp mức thấp ở đây: cống ngăn mặn giữ cho ruộng không bị mặn; ước tính từ báo cáo trạm"
+            peak_en = f"station typical highest reading {w['ppt']}‰, but rated low here: sluices keep salt out of the fields; estimate from station reports"
+            peak_vi = f"độ mặn cao nhất thường gặp tại trạm {vi_num(w['ppt'])}‰, nhưng được xếp mức thấp ở đây: cống ngăn mặn giữ cho ruộng không bị mặn; ước tính từ báo cáo trạm"
         why.append(sourced(line(f"Weather & salt {x}: crops in the field in {w['salt_k']} of {w['salt_n']} salt months ({peak_en}); {whole(w['hot_days'])} days at or above 35 °C while crops grow ({pw['en']}); {w['canal_mm']} mm of canal water needed in salty months ({wsrc['en']}).",
                         f"Thời tiết & mặn {vi_num(x)}: có cây trồng trên ruộng trong {w['salt_k']}/{w['salt_n']} tháng mặn ({peak_vi}); {vi_num(whole(w['hot_days']))} ngày từ 35 °C trở lên khi cây đang sinh trưởng ({pw['vi']}); cần {w['canal_mm']} mm nước tưới từ kênh trong các tháng mặn ({wsrc['vi']})."), salinity.SOURCES, ERA5_SRC, HEAT_SRC, CHIRPS_SRC))
 
