@@ -19,7 +19,9 @@ import fetch_enso
 import fetch_salinity_vietnam
 import hls
 import limits
+import make_outlines
 import salinity
+import salt_cells
 import salt_model
 import ndvi
 import ndvi_from_appeears
@@ -1552,34 +1554,6 @@ def test_max_reach():
     assert salinity.max_reach(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}, "limits": limits.parse_limits(pages, forecast=True)}})) == 40
 
 
-def test_coverage_today():
-    """Station shares are at least the handoff's 30-76% per province (the Nam Bộ map stations only add); the fresh bound only moves cells out of the gap."""
-    base = coverage.shares()
-    want = {"tay_ninh": .35, "dong_thap": .31, "an_giang": .30, "vinh_long": .76, "can_tho": .52, "ca_mau": .34}  # the handoff's numbers, before the map stations
-    for pid, w in want.items():
-        assert base[pid]["station"] >= w - .03, (pid, base[pid])  # a floor: a new bulletin station only adds coverage
-        assert abs(sum(base[pid].values()) - 1) < 1e-9 and base[pid]["fresh"] == 0 == base[pid]["estimate"]
-    fresh = coverage.shares(reach=125)
-    assert fresh["tay_ninh"]["fresh"] > .1 and all(fresh[p]["station"] == base[p]["station"] for p in want)
-    assert abs(sum(fresh["tay_ninh"].values()) - 1) < 1e-9
-
-
-def test_coverage_whole_map():
-    """The 50 km estimate ring and the wet rule only move cells out of the gap: station cells stay, shares sum to 1, the Feb gap shrinks
-    in every province, and September has no station or estimate cell (no reading that month), only fresh and grey."""
-    r = salinity.max_reach()
-    pts = [(salinity.DATA["stations"][n]["lat"], salinity.DATA["stations"][n]["lon"]) for n in salinity.bulletin_stations(salinity.DATA)]
-    feb = coverage.shares(reach=r, estimates=pts, est_km=salinity.SALT_EST_KM)
-    old = coverage.shares(reach=r)
-    for pid, v in feb.items():
-        assert abs(sum(v.values()) - 1) < 1e-9 and v["station"] == old[pid]["station"] and v["gap"] <= old[pid]["gap"], pid
-    assert feb["can_tho"]["gap"] < .1 and feb["ca_mau"]["gap"] < .05
-    notice = [(s["lat"], s["lon"]) for s in salinity.DATA["stations"].values() if s.get("from") == "camau_notice"]
-    sep = coverage.shares(dict(salinity.DATA, bulletins={}), wet=(limits.wet_rule(), 9, notice))
-    assert all(v["station"] == 0 == v["estimate"] and abs(sum(v.values()) - 1) < 1e-9 for v in sep.values())
-    assert sep["dong_thap"]["fresh"] > .5 and sep["ca_mau"]["fresh"] < .02, sep
-
-
 def test_salt_model():
     """The model fill: islands never get a river-distance value, an El Niño month with no reading of its own is the typical value times the
     measured ratio, the Mekong side stays under 4‰ in the wet-rule months, the months with no anchor anywhere are three classes only,
@@ -1613,19 +1587,73 @@ def test_salt_model():
     assert all(abs(ord(x["val"]["typical"][1][i]) - 33 - 2 * r["val"]["typical"][1][k]) <= 0.5 + 1e-9 for i, k in enumerate(order[:50]))
 
 
-def test_full_coverage():
-    """With the model every land cell of the 6 provinces has a colour in every month and both views: the model has a value for each cell
-    (12 months in both views), it takes only what the readings, the fresh rules and the 50 km estimate leave grey, and nothing is left."""
-    x = salt_model.export(salt_model.model(salinity.DATA))
-    fill = lambda la, lo: salt_model.lookup(x, la, lo) is not None
-    pts = [(salinity.DATA["stations"][n]["lat"], salinity.DATA["stations"][n]["lon"]) for n in salinity.bulletin_stations(salinity.DATA)]
-    notice = [(s["lat"], s["lon"]) for s in salinity.DATA["stations"].values() if s.get("from") == "camau_notice"]
-    for kw in (dict(reach=salinity.max_reach(), estimates=pts, est_km=salinity.SALT_EST_KM),
-               dict(db=dict(salinity.DATA, bulletins={}), wet=(limits.wet_rule(), 9, notice))):
-        old, new = coverage.shares(**kw), coverage.shares(model=fill, **kw)
-        for pid, v in new.items():
-            assert v["gap"] == 0 and abs(sum(v.values()) - 1) < 1e-9, (pid, v)
-            assert all(v[k] == old[pid][k] for k in ("station", "fresh", "estimate")) and abs(v["model"] - old[pid]["gap"]) < 1e-9, pid
+def test_salt_cells():
+    """The cell state is the rule applied cell by cell (readers within 25 km, then the fresh rules, then the 50 km ring, then the model fill),
+    in every month and both views: sampled cells match the rule written one point at a time, no cell inside the provinces is left
+    without a state, a month no station reads has no reading or estimate cell, the run-length export decodes back to the grid, and
+    docs/data/salt_cells.json is the one build.py would write."""
+    import numpy as np
+    db, bounds = salinity.DATA, build.area_bounds(salinity.DATA["area"])
+    fill = salt_model.export(salt_model.model(db))
+    c = salt_cells.make(db, bounds, fill)
+    mouths, reach, rule = limits.mouths(db["stations"]), salinity.max_reach(db), limits.wet_rule()
+    notices = [(x["lat"], x["lon"]) for x in db["stations"].values() if x.get("from") == "camau_notice"]
+    sts = salinity.stations(db)
+
+    def direct(view, m, la, lo):
+        near = [salinity.km_between(la, lo, x["lat"], x["lon"]) for x in sts if salt_cells.reads(x, view, m)]
+        d = min(near, default=1e9)
+        if d <= salinity.SALT_KM:
+            return salt_cells.READING
+        if (reach is not None and limits.is_fresh(la, lo, reach, mouths)) or limits.wet_fresh(la, lo, m + 1, rule, mouths, notices):
+            return salt_cells.FRESH
+        if d <= salinity.SALT_EST_KM:
+            return salt_cells.ESTIMATE
+        return salt_cells.MODEL if salt_model.lookup(fill, la, lo) is not None else salt_cells.NONE
+    for view in salt_cells.VIEWS:
+        for m in (1, 5, 8, 11):
+            for i in range(3, c["rows"], 23):
+                for j in range(5, c["cols"], 29):
+                    la, lo = c["s"] + (i + .5) * c["step"], c["w"] + (j + .5) * c["step"]
+                    assert c["grid"][view][m][i, j] == direct(view, m, la, lo), (view, m, la, lo)
+    prov = list(coverage.provinces().values())
+    inside = [(la, lo) for la in np.arange(bounds["s"], bounds["n"], .04) for lo in np.arange(bounds["w"], bounds["e"], .04)
+              if any(make_outlines.inside(lo, la, rings) for rings in prov)]
+    assert len(inside) > 1000
+    for view in salt_cells.VIEWS:
+        for m in range(12):
+            names, g = c["sets"][c["readers"][view][m]], c["grid"][view][m]
+            assert all(salt_cells.state_at(c, view, m, la, lo) != salt_cells.NONE for la, lo in inside), (view, m)
+            assert bool(names) == bool((g == salt_cells.READING).any()) and (names or not (g == salt_cells.ESTIMATE).any()), (view, m)
+    feb = coverage.shares(c, "typical", 1)
+    want = {"tay_ninh": .35, "dong_thap": .31, "an_giang": .30, "vinh_long": .76, "can_tho": .52, "ca_mau": .34}  # the handoff's station shares
+    for pid, w in want.items():
+        assert feb[pid]["station"] >= w - .03 and feb[pid]["gap"] == 0 and abs(sum(feb[pid].values()) - 1) < 1e-9, (pid, feb[pid])
+    assert not (salt_cells.make(db, bounds)["grid"]["typical"][1] == salt_cells.MODEL).any()  # no model, no state 4
+    x = salt_cells.export(c)
+    assert all(np.array_equal(salt_cells.decode(x, v, m), c["grid"][v][m]) for v in salt_cells.VIEWS for m in range(12))
+    assert json.loads(build.CELLS_OUT.read_text(encoding="utf-8"))["states"] == x["states"], "docs/data/salt_cells.json is stale: run pipeline/build.py"
+
+
+def test_salt_cells_js():
+    """docs/app/cells.js gives the state salt_cells.state_at gives for the same point (3 outside the box) and the same reader names, read from the
+    file the app loads."""
+    import random
+    import subprocess
+    x = json.loads(build.CELLS_OUT.read_text(encoding="utf-8"))
+    c = salt_cells.make(salinity.DATA, build.area_bounds(salinity.DATA["area"]), salt_model.export(salt_model.model(salinity.DATA)))
+    rng = random.Random(7)
+    pts = [(v, m, c["s"] - .2 + rng.random() * (c["rows"] * c["step"] + .4), c["w"] - .2 + rng.random() * (c["cols"] * c["step"] + .4))
+           for v in salt_cells.VIEWS for m in range(12) for _ in range(12)]
+    js = r"""
+    const fs = require("fs"), root = process.argv[1], C = require(root + "/app/cells.js");
+    const x = JSON.parse(fs.readFileSync(root + "/data/salt_cells.json", "utf8"));
+    const pts = JSON.parse(process.argv[2]);
+    console.log(JSON.stringify({ at: pts.map(([v, m, la, lo]) => C.at(x, v, m, la, lo)), names: ["typical", "elnino"].map(v => [...Array(12).keys()].map(m => C.readers(x, v, m))) }));
+    """
+    r = json.loads(subprocess.run(["node", "-e", js, str(build.ROOT / "docs"), json.dumps(pts)], capture_output=True, text=True, check=True).stdout)
+    assert r["at"] == [3 if (k := salt_cells.state_at(c, v, m, la, lo)) is None else k for v, m, la, lo in pts]
+    assert r["names"] == [[c["sets"][k] for k in c["readers"][v]] for v in salt_cells.VIEWS] and x["rows"] == c["rows"]
 
 
 def test_fresh_bound():
@@ -1638,16 +1666,16 @@ def test_fresh_bound():
 
 
 def test_salt_fresh_in_build():
-    """build.salt_fresh exports 1.1 x the largest reach, the years of the bulletins that have limits and the 11 mouths; None without limits."""
+    """build.salt_fresh exports 1.1 x the largest reach and the years of the bulletins that have limits; None without limits."""
     g = limits.parse_limits(json.loads((build.HERE / "fixtures" / "kttv_limits_20240420.json").read_text(encoding="utf-8")))
     f = build.salt_fresh(dict(salinity.DATA, bulletins={"2024-04-20": {"readings": {}, "limits": g}, "2026-05-31": {"readings": {}}}))
-    assert f["reach"] == 120 and f["km"] == 132.0 and f["years"] == "2024–2024" and len(f["mouths"]) == 11
+    assert f["reach"] == 120 and f["km"] == 132.0 and f["years"] == "2024–2024"
     assert build.salt_fresh(dict(salinity.DATA, bulletins={"2026-05-31": {"readings": {}}})) is None
     assert json.loads((build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8"))["salt_fresh"]["km"] > 100
 
 def test_wet_fresh():
     """The wet-season rule: fresh in Jul-Nov on the Mekong side beyond 25 km of every mouth, never in February, never on the Soài Rạp side
-    (east of 106.2), never near the Cà Mau notice stations, never without a rule; exported with the 11 mouths and the 17 notice stations."""
+    (east of 106.2), never near the Cà Mau notice stations, never without a rule; exported with its months, distance and source."""
     m = limits.mouths(salinity.DATA["stations"])
     rule, notices = limits.wet_rule(), [(s["lat"], s["lon"]) for s in salinity.DATA["stations"].values() if s.get("from") == "camau_notice"]
     assert rule["months"] == [7, 8, 9, 10, 11] and rule["source"]["url"] and rule["source"]["quote"]
@@ -1659,7 +1687,7 @@ def test_wet_fresh():
     assert not f(10.24, 106.6, 8)  # within 25 km of the Cửa Đại / Cổ Chiên mouths
     assert not f(10.03, 105.78, 7, None)
     w = build.salt_wet()
-    assert len(w["mouths"]) == 11 and len(w["notices"]) == 17 and w["months"] == rule["months"] and w["source"]["quote"]
+    assert w["months"] == rule["months"] and w["km"] == rule["km"] and w["source"]["quote"]
     assert json.loads((build.ROOT / "docs" / "data" / "provinces.json").read_text(encoding="utf-8"))["salt_wet"]["km"] == 25
 
 
