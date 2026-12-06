@@ -1214,19 +1214,39 @@ def test_salt_forecast_in_build():
     assert not any("salt_forecast" in f for p in pv for f in p["former"])  # nothing reads a per-former-province forecast
 
 
+NODE_PRELUDE = r"""
+const fs = require("fs"), vm = require("vm"), root = process.argv[1];
+const sites = () => JSON.parse(fs.readFileSync(root + "/data/sites.json", "utf8"));
+// load(["ahead.js", ...], {SITES_JSON: ...}): a fresh context holding those docs/app files; each top-level `const Name =` becomes ctx.Name
+const load = (files, globals = {}) => {
+  const ctx = { ...globals }; vm.createContext(ctx);
+  for (const f of files) {
+    const src = fs.readFileSync(root + "/app/" + f, "utf8"); vm.runInContext(src, ctx);
+    for (const m of src.matchAll(/^const ([A-Z]\w*) =/gm)) try { vm.runInContext("globalThis." + m[1] + " = " + m[1], ctx) } catch (e) { /* a const inside a block, not top level */ }
+  }
+  return ctx;
+};
+"""
+
+
+def node_eval(js, *args):
+    """Run js in Node after NODE_PRELUDE (fs, vm, root = docs/, sites(), load()); js prints one JSON line, which comes back parsed.
+    The one place the browser rules in docs/app are run from the tests."""
+    import subprocess
+    p = subprocess.run(["node", "-e", NODE_PRELUDE + js, str(build.ROOT / "docs"), *args], capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)
+
+
 def test_forecast_stale():
     """Ahead.salt (docs/app/ahead.js) shows the forecast until 14 days after its period ends, then hides it; a missing one is hidden too."""
-    import subprocess
     js = r"""
-    const fs = require("fs"), vm = require("vm"), root = process.argv[1];
-    const J = JSON.parse(fs.readFileSync(root + "/data/sites.json", "utf8")), ctx = { SITES_JSON: J };
-    vm.createContext(ctx);
-    vm.runInContext(fs.readFileSync(root + "/app/ahead.js", "utf8").replace(/^const Ahead =/m, "globalThis.Ahead ="), ctx);
+    const ctx = load(["ahead.js"], { SITES_JSON: sites() });
     const at = (id, y, m, d) => ctx.Ahead.salt(id, new Date(y, m - 1, d));
     const r = { on: at("tran_de", 2026, 6, 24), off: at("tran_de", 2026, 6, 25), now: at("tran_de", 2026, 11, 24), before: at("tran_de", 2026, 6, 1), none: at("nga_nam", 2026, 6, 5) };
     console.log(JSON.stringify(r));
     """
-    r = json.loads(subprocess.run(["node", "-e", js, str(build.ROOT / "docs")], capture_output=True, text=True, check=True).stdout)
+    r = node_eval(js)
     assert r["on"] and r["before"] and not r["off"] and not r["now"] and not r["none"], r  # period ends 10 Jun: shown to 24 Jun, hidden from 25 Jun
     assert r["on"]["en"] == "KTTV forecast, 1\u201310 Jun: up to 4.8\u2030 at Tr\u1ea7n \u0110\u1ec1 station (issued 31 May 2026)."
     assert r["on"]["vi"].startswith("D\u1ef1 b\u00e1o KTTV, 1\u201310/6: t\u1ed1i \u0111a 4,8\u2030") and r["on"]["vi"].endswith("(b\u1ea3n tin ng\u00e0y 31/5/2026).")
@@ -1234,18 +1254,14 @@ def test_forecast_stale():
 
 def test_planting_window_stale():
     """Ahead.planting shows the official planting windows until finish_by (10 Jan 2027) and hides them the day after."""
-    import subprocess
     js = r"""
-    const fs = require("fs"), vm = require("vm"), root = process.argv[1];
-    const ctx = { SITES_JSON: JSON.parse(fs.readFileSync(root + "/data/sites.json", "utf8")) };
-    vm.createContext(ctx);
-    vm.runInContext(fs.readFileSync(root + "/app/ahead.js", "utf8").replace(/^const Ahead =/m, "globalThis.Ahead ="), ctx);
+    const ctx = load(["ahead.js"], { SITES_JSON: sites() });
     const at = (y, m, d, reg) => ctx.Ahead.planting(reg, new Date(y, m - 1, d));
     const w0 = ctx.SITES_JSON.planting[0];  // a second Delta entry, finishing later: it takes over once the first has expired
     ctx.SITES_JSON.planting.push({ ...w0, id: "next", finish_by: "2027-06-30", season_en: "next" });
     console.log(JSON.stringify({ now: at(2026, 11, 24), last: at(2027, 1, 10), off: at(2027, 1, 11), tn: at(2026, 11, 24, "southeast"), two: at(2027, 1, 11, "mekong_delta"), oct30: at(2026, 10, 30), dec31: at(2026, 12, 31), jan: at(2027, 1, 1) }));
     """
-    r = json.loads(subprocess.run(["node", "-e", js, str(build.ROOT / "docs")], capture_output=True, text=True, check=True).stdout)
+    r = node_eval(js)
     assert r["now"] and r["last"] and not r["tn"], r  # Tay Ninh (southeast) gets no Delta window
     assert r["off"]["en"].find("next") > 0 and r["two"]["en"] == r["off"]["en"] and "next" not in r["last"]["en"], r  # second entry shown after the first expires
     assert "10\u201330 Oct" not in r["now"]["en"] and "10\u201330 Oct" in r["oct30"]["en"], r  # a window is listed until its end date has passed
@@ -1258,7 +1274,6 @@ def test_planting_window_stale():
 
 def test_seasonal_outlook():
     """The fetcher turns a saved Open-Meteo response into 3 months of anomaly % (anomaly / (mean - anomaly)) and the +-20% label."""
-    import subprocess
     import fetch_seasonal
     resp = json.loads((build.HERE / "fixtures" / "seasonal_vinh_chau.json").read_text(encoding="utf-8"))
     got = fetch_seasonal.parse(resp)
@@ -1282,10 +1297,7 @@ def test_seasonal_outlook():
     sea = json.loads((build.RAW / "seasonal.json").read_text(encoding="utf-8"))
     assert d["seasonal"] == {"issued": sea["issued"], "model": sea["model"]} and all(s["outlook3"] == sea["points"][s["id"]] for s in d["sites"])
     js = r"""
-    const fs = require("fs"), vm = require("vm"), root = process.argv[1];
-    const ctx = { SITES_JSON: JSON.parse(fs.readFileSync(root + "/data/sites.json", "utf8")) };
-    vm.createContext(ctx);
-    vm.runInContext(fs.readFileSync(root + "/app/ahead.js", "utf8").replace(/^const Ahead =/m, "globalThis.Ahead ="), ctx);
+    const ctx = load(["ahead.js"], { SITES_JSON: sites() });
     const S = ctx.SITES_JSON; S.seasonal = { issued: "2026-11-01", model: "x" };
     S.sites.find((x) => x.id === "tran_de").outlook3 = [{ month: "2026-11", label: "normal" }, { month: "2026-12", label: "drier" }, { month: "2027-01", label: "wetter" }, { month: "2027-02", label: null }];  // unlabelled month is skipped
     const at = (y, m, d, id = "tran_de") => ctx.Ahead.outlook(id, new Date(y, m - 1, d));
@@ -1293,7 +1305,7 @@ def test_seasonal_outlook():
     S.seasonal.issued = "2026-12-20";  // a late issue, so the months run out (1 Feb) before the 45 days do (3 Feb)
     console.log(JSON.stringify({ on, dec, last, old, pt, jan: at(2027, 1, 31), end: at(2027, 2, 1) }));
     """
-    r = json.loads(subprocess.run(["node", "-e", js, str(build.ROOT / "docs")], capture_output=True, text=True, check=True).stdout)
+    r = node_eval(js)
     assert r["on"] and r["dec"] and r["last"] and r["jan"] and not r["end"] and not r["old"] and not r["pt"], r  # 45 days from 1 Nov is 16 Dec: hidden from 17 Dec
     assert r["on"]["en"].startswith("Rain outlook, Nov near normal; Dec drier; Jan wetter. ECMWF SEAS5 via Open-Meteo, not bias-corrected, run of 1 Nov 2026, the start of the first forecast month.") and "Feb" not in r["on"]["en"].split(".")[0] and "mm" not in r["on"]["en"].split()
     assert r["on"]["vi"].startswith("D\u1ef1 b\u00e1o m\u01b0a: th\u00e1ng 11 g\u1ea7n m\u1ee9c th\u01b0\u1eddng l\u1ec7; th\u00e1ng 12 m\u01b0a \u00edt h\u01a1n th\u01b0\u1eddng l\u1ec7;") and "l\u1ea7n ch\u1ea1y ng\u00e0y 1/11/2026" in r["on"]["vi"]
@@ -1302,7 +1314,6 @@ def test_seasonal_outlook():
 
 def test_rice_price():
     """The fetcher finds the Bac Lieu 5% series by name in a saved FPMA listing and keeps monthly averages; build gives the 2020-26 median and %; Ahead.price hides it after 3 months."""
-    import subprocess
     from datetime import date
     import fetch_prices
     fx = json.loads((build.HERE / "fixtures" / "fpma_bac_lieu_rice.json").read_text(encoding="utf-8"))
@@ -1326,10 +1337,7 @@ def test_rice_price():
     d = json.loads(build.OUT.read_text(encoding="utf-8"))
     assert d["rice_price"] and d["rice_price"]["n"] >= 60 and d["rice_price"]["month"] >= "2026-10", d["rice_price"]
     js = r"""
-    const fs = require("fs"), vm = require("vm"), root = process.argv[1];
-    const ctx = { SITES_JSON: JSON.parse(fs.readFileSync(root + "/data/sites.json", "utf8")) };
-    vm.createContext(ctx);
-    vm.runInContext(fs.readFileSync(root + "/app/ahead.js", "utf8").replace(/^const Ahead =/m, "globalThis.Ahead ="), ctx);
+    const ctx = load(["ahead.js"], { SITES_JSON: sites() });
     const S = ctx.SITES_JSON; S.rice_price = { month: "2026-11", vnd_kg: 12000, median: 10550, pct: 13.7, n: 83, uuid: "u" };
     const at = (y, m, d) => ctx.Ahead.price(new Date(y, m - 1, d));
     const sh = ctx.Ahead.price(new Date(2026, 10, 24), true), on = at(2026, 11, 24), feb = at(2027, 2, 28), mar = at(2027, 3, 1);
@@ -1337,7 +1345,7 @@ def test_rice_price():
     S.rice_price = null;
     console.log(JSON.stringify({ sh, on, feb, mar, dn, none: at(2026, 11, 24) }));
     """
-    o = json.loads(subprocess.run(["node", "-e", js, str(build.ROOT / "docs")], capture_output=True, text=True, check=True).stdout)
+    o = node_eval(js)
     assert o["on"] and o["feb"] and not o["mar"] and not o["none"], o  # month 2026-11 is 3 months old on 28 Feb 2027, 4 on 1 Mar
     assert o["on"]["en"] == ("Rice price (B\u1ea1c Li\u00eau wholesale, FAO/VFA, Nov 2026): 12,000 \u20ab/kg (milled, 5% broken), 13.7% above its 2020\u201326 median (83 months). "
                              "Profit figures are fixed published medians; they do not move with this price."), o["on"]["en"]
@@ -1349,12 +1357,8 @@ def test_rice_price():
 
 def test_score_parity():
     """docs/app/score.js (Plan Lab, dashboard pests) gives every card in sites.json the same scores as build.py."""
-    import subprocess
     js = r"""
-    const fs = require("fs"), vm = require("vm"), root = process.argv[1];
-    const ctx = { SITES_JSON: JSON.parse(fs.readFileSync(root + "/data/sites.json", "utf8")), module: {} };
-    vm.createContext(ctx);
-    for (const f of ["builder.js", "score.js"]) vm.runInContext(fs.readFileSync(root + "/app/" + f, "utf8").replace(/^const (BUILDER|EXTRA|Score) =/gm, "globalThis.$1 ="), ctx);
+    const ctx = load(["builder.js", "score.js"], { SITES_JSON: sites(), module: {} });
     const out = [];
     for (const s of ctx.SITES_JSON.sites) for (const view of ["typical", "elnino"]) {
       for (const c of (view === "typical" ? s.cards : s.elnino.cards)) {
@@ -1365,7 +1369,7 @@ def test_score_parity():
     }
     console.log(JSON.stringify(out));
     """
-    res = json.loads(subprocess.run(["node", "-e", js, str(build.ROOT / "docs")], capture_output=True, text=True, check=True).stdout)
+    res = node_eval(js)
     assert len(res) >= 5 * 2 * 7, len(res)  # 5 pins x 2 views x (4 cards + 3 upland crops)
     bad = [(r["site"], r["view"], r["id"], r["crop"], {k: (r["py"][k], r["js"][k]) for k in r["py"] if r["py"][k] != r["js"][k]})
            for r in res if r["py"] != r["js"]]
@@ -1590,9 +1594,8 @@ def test_salt_model():
 def test_prefs():
     """Prefs (docs/app/prefs.js) is the one owner of the language and of saved settings: "en" only when saved as "en"; setLang saves it, sets
     <html lang> and tells the subscribers in the order they subscribed; JSON values round trip and fall back; storage that throws never throws."""
-    import subprocess
     js = r"""
-    const path = process.argv[1] + "/app/prefs.js", doc = { documentElement: { lang: "" } };
+    const path = root + "/app/prefs.js", doc = { documentElement: { lang: "" } };
     const fresh = (storage) => { globalThis.localStorage = storage; globalThis.document = doc; delete require.cache[require.resolve(path)]; return require(path); };
     const mem = (init) => { const m = { ...init }; return { m, getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v) }, removeItem: (k) => { delete m[k] } }; };
     const out = {};
@@ -1610,11 +1613,79 @@ def test_prefs():
     out.boom = [P.lang, P.get("a"), P.getJson("a", 5), P.setJson("a", 1) === null];
     console.log(JSON.stringify(out));
     """
-    r = json.loads(subprocess.run(["node", "-e", js, str(build.ROOT / "docs")], capture_output=True, text=True, check=True).stdout)
+    r = node_eval(js)
     assert r["dflt"] == ["vi", "vi"] and r["en"] == "en" and r["junk"] == "vi", r
     assert r["set"] == ["vi", "vi", "vi", ["aen", "ben", "avi", "bvi"]], r  # setLang("xx") falls back to vi
     assert r["json"] == [{"a": [1, 2]}, 7, 8, None, '{"a":[1,2]}'], r
     assert r["boom"] == ["en", None, 5, True], r
+
+
+def test_season_js():
+    """Season (docs/app/season.js, no DOM): the clock and its subscribers, who may harvest early, and the 12-month window from what is in the
+    field now: the crop in the field first, a season that would start while the field is busy waits, or is sown late when 3 months are left."""
+    js = r"""
+    const S = load(["season.js"]).Season, noon = (y, m, d) => new Date(y, m - 1, d, 12), day = (y, m, d) => new Date(y, m - 1, d);
+    // rice Dec-Mar and Jun-Sep, indexed by calendar month like every rotation card
+    const card = { months: ["R1", "R1", "R1", "-", "-", "R2", "R2", "R2", "R2", "-", "-", "R1"] }, from = noon(2026, 11, 1), out = {};
+    const win = (nw) => S.windowOf(card, nw, from);
+    const codes = (w) => w.cells.map((c) => c.code + (c.late ? "L" : "") + (c.src === "wait" ? "w" : ""));
+    const rice = (weeks) => ({ k: "R", weeks, at: +from });
+    out.busy4 = codes(win(rice(4))); out.busy12 = codes(win(rice(12))); out.busy8 = codes(win(rice(8)));
+    out.free = codes(win({ k: "-", at: +from })); out.none = codes(win(null));
+    out.valid = [S.valid(null), S.valid({ k: "X", at: 1 }), S.valid({ k: "R", at: 0 }), S.valid({ k: "-", at: 1 }), S.growing({ k: "-", at: 1 }), S.growing(rice(4))];
+    out.early = [S.earlyOk({ ...rice(3) }), S.earlyOk(rice(6)), S.earlyOk(rice(1)), S.earlyOk({ ...rice(6), k: "S" }), S.earlyOk({ k: "-", at: 1, weeks: 3 }),
+                 S.earlyWeeks(rice(3)), S.earlyWeeks({ ...rice(6), k: "S" })];
+    out.harvest = [S.harvestOf(rice(3), "early") - from, S.harvestOf(rice(6), "early") - from, S.harvestOf(rice(3), "keep") - from].map((ms) => ms / S.WEEK);
+    out.left = S.weeksLeft(rice(4), noon(2026, 11, 15));
+    const w = win(rice(4)), r = w.runs;
+    out.runs = r.map((x) => [x.code, x.cur, x.len]);  // the crop now (95 days to its harvest), then two seasons cut to 100 days
+    out.marks = S.marks(r[1]).map((x) => x.k); out.upland = S.marks({ k: "U" }).length;
+    out.drain = S.days(S.marks(r[1])[3].date, r[1].har);
+    const inRun = S.at(w, day(2027, 1, 15)), gap = S.at(w, day(2027, 4, 15));
+    out.at = [inRun.run.code, inRun.day, inRun.left, gap.run, gap.next.code, gap.wait];
+    const seen = []; console.error = () => {};
+    S.on(() => { throw new Error("a bad subscriber") }); S.on((d) => seen.push(+d));
+    const off = S.simOn(); S.set(noon(2026, 5, 5)); const on = [S.simOn(), +S.now() === +noon(2026, 5, 5)]; S.set(null);
+    out.clock = [off, ...on, S.simOn(), seen.length];  // a subscriber that throws does not stop the next one
+    console.log(JSON.stringify(out));
+    """
+    r = node_eval(js)
+    keep = ["R0", "R1", "R1", "R1", "R1", "-", "-", "R2", "R2", "R2", "R2", "-"]
+    assert r["busy4"] == keep, r["busy4"]  # harvest 29 Nov: Dec-Mar starts on time
+    assert r["busy12"] == ["R0", "R0", "R0", "-w", "-w", "-", "-", "R2", "R2", "R2", "R2", "-"], r["busy12"]  # harvest 24 Jan: only Feb-Mar of Dec-Mar are left, so it waits
+    assert r["busy8"] == ["R0", "R0", "R1L", "R1L", "R1L", "-", "-", "R2", "R2", "R2", "R2", "-"], r["busy8"]  # harvest 27 Dec: 3 months are left, so it is sown late
+    assert r["free"] == ["-"] + keep[1:] == r["none"], (r["free"], r["none"])  # nothing in the field, or nothing entered: the card as it is
+    assert r["valid"] == [False, False, False, True, False, True], r["valid"]
+    assert r["early"] == [True, False, False, True, False, 1, 1], r["early"]  # rice only in its last 4 weeks (and 2 weeks out), shrimp any time
+    assert r["harvest"] == [1, 6, 3], r["harvest"]
+    assert r["left"] == 2, r["left"]
+    assert r["runs"] == [["R0", True, 95], ["R1", False, 100], ["R2", False, 100]], r["runs"]
+    assert r["marks"] == ["top1", "top2", "top3", "drain"] and r["upland"] == 0 and r["drain"] == 11, r
+    assert r["at"] == ["R1", 25, 75, None, "R2", 68], r["at"]
+    assert r["clock"] == [False, True, True, False, 2], r["clock"]
+
+
+def test_cost_js():
+    """Cost.calc (docs/app/cost.js) adds up the middle of each crop's published cost figures (lowest and highest as the range; a figure marked
+    use:false is left out), marks the total partial when a crop has none, and finds the first month of a block that wraps over December."""
+    js = r"""
+    const g = { Prefs: { lang: "en", get: () => null }, document: { readyState: "loading", addEventListener() {} }, AppReady: { on() {} }, COSTS: { figures: [
+      { key: "rice", cost: 10 }, { key: "rice", cost: 20, range: [15, 30] }, { key: "rice", cost: 40, use: false }, { key: "shrimp", cost: "n/a" }] },
+      BUILDER: { rot_profit: { r1: { months: [], profit: { R1: "rice", R2: "rice", S: "shrimp" } } } } };
+    const C = load(["cost.js"], g).Cost, out = {};  // document and AppReady are stubs so the card drawing never starts
+    const card = { id: "r1", months: ["R1", "R1", "-", "S", "-", "-", "R2", "R2", "-", "-", "-", "R1"], profit_range: { mid: 50, lo: 30, hi: 90 } };
+    const x = C.calc(card);
+    out.calc = [x.crops.map((c) => [c.code, c.key, c.start]), x.cost, x.lo, x.hi, x.partial, x.profit, x.plo, x.phi];
+    out.nofig = C.calc({ id: "r1", months: ["R1", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"] }).partial;
+    out.noprofit = C.calc({ id: "r1", months: card.months }).profit;
+    out.en = [C.money(12.34), C.money(150.4), C.money(null)]; g.Prefs.lang = "vi"; out.vi = C.money(12.34);
+    console.log(JSON.stringify(out));
+    """
+    r = node_eval(js)
+    # rice: figures 10 and 20 (range 15-30) -> middle 15, lowest 10, highest 30, for each of 2 crops; the shrimp figure is not a number, so shrimp has none
+    assert r["calc"] == [[["R1", "rice", 11], ["S", "shrimp", 3], ["R2", "rice", 6]], 30, 20, 60, True, 50, 30, 90], r["calc"]
+    assert r["nofig"] is False and r["noprofit"] is None, r
+    assert r["en"] == ["₫12.3 million", "₫150 million", "–"] and r["vi"] == "12,3 triệu ₫", r
 
 
 def test_salt_cells():
@@ -1669,19 +1740,18 @@ def test_salt_cells_js():
     """docs/app/cells.js gives the state salt_cells.state_at gives for the same point (3 outside the box) and the same reader names, read from the
     file the app loads."""
     import random
-    import subprocess
     x = json.loads(build.CELLS_OUT.read_text(encoding="utf-8"))
     c = salt_cells.make(salinity.DATA, build.area_bounds(salinity.DATA["area"]), salt_model.export(salt_model.model(salinity.DATA)))
     rng = random.Random(7)
     pts = [(v, m, c["s"] - .2 + rng.random() * (c["rows"] * c["step"] + .4), c["w"] - .2 + rng.random() * (c["cols"] * c["step"] + .4))
            for v in salt_cells.VIEWS for m in range(12) for _ in range(12)]
     js = r"""
-    const fs = require("fs"), root = process.argv[1], C = require(root + "/app/cells.js");
+    const C = require(root + "/app/cells.js");
     const x = JSON.parse(fs.readFileSync(root + "/data/salt_cells.json", "utf8"));
     const pts = JSON.parse(process.argv[2]);
     console.log(JSON.stringify({ at: pts.map(([v, m, la, lo]) => C.at(x, v, m, la, lo)), names: ["typical", "elnino"].map(v => [...Array(12).keys()].map(m => C.readers(x, v, m))) }));
     """
-    r = json.loads(subprocess.run(["node", "-e", js, str(build.ROOT / "docs"), json.dumps(pts)], capture_output=True, text=True, check=True).stdout)
+    r = node_eval(js, json.dumps(pts))
     assert r["at"] == [3 if (k := salt_cells.state_at(c, v, m, la, lo)) is None else k for v, m, la, lo in pts]
     assert r["names"] == [[c["sets"][k] for k in c["readers"][v]] for v in salt_cells.VIEWS] and x["rows"] == c["rows"]
 
