@@ -14,7 +14,6 @@ const Side = (() => {
   const C = () => (typeof RX !== "undefined" ? RX.Core : null);
   const lang = () => (window.App && App.lang ? App.lang() : (C() ? C().lang : "vi"));
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.en || "");
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const desktop = () => window.matchMedia("(min-width: 761px)").matches;
   const mon = () => (typeof D5 !== "undefined" && D5.mon ? D5.mon() : new Date().getMonth());
   const nf = (n, d = 0) => { const t = (+n).toFixed(d); return lang() === "vi" ? t.replace(".", ",") : t; };

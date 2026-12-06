@@ -2,3 +2,5 @@
 __pycache__/
 shots/
 data/appeears/
+# 2020 province outlines for fetch_soil.py: make_outlines.load() downloads them (pinned commit) when missing
+data/raw/adm1_vnm_2020.geojson

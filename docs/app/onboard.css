@@ -1,14 +1,10 @@
 /* onboard.css (Draft 5): first-visit tutorial + declutter of the map page. */
 
 /* ---------- declutter ---------- */
-.sg-legend { display: none !important }                /* repeats the left panel's salt chips */
 .sg-label small { display: none }                      /* "MODIS · 2,9 vụ/năm": kept in the area panel instead */
 .sg-label.is-hover small, .sg-label.is-sel small { display: block }
 body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter once an area is picked */
 .sg-map path.sg-cell { fill-opacity: .1 }
-.sg-map path.sg-cell.sg-salt-4 { fill-opacity: .14 }
-.sg-map path.sg-cell.sg-salt-5 { fill-opacity: .18 }
-.sg-map path.sg-cell.sg-edge { fill-opacity: .04 }
 
 /* ---------- tutorial ---------- */
 #ob { position: fixed; inset: 0; z-index: 90; pointer-events: none }

@@ -3,7 +3,6 @@
    there is saved back here with "Lưu vào Ruộng của tôi". Reads DATA, RX.Model, MapView, window.App. */
 const Dash = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = (x) => String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch (e) { return d } };
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
   const lang = () => (window.App && App.lang && App.lang()) || "vi";
@@ -525,7 +524,7 @@ const Dash = (() => {
     sgSize: "Nhập diện tích ruộng để xem tiền vốn và tiền lời cho cả ruộng.", sgSrc: "Theo khuyến cáo của ngành nông nghiệp Sóc Trăng (báo Nhân Dân 20/5/2024; Nông nghiệp và Môi trường 23/2/2024). Độ mặn là ước tính.",
     sgGo: "Xem", sgOpen: "Đổi cách trồng", sgEdit: "Sửa ruộng", sgPrev: "Gợi ý trước", sgNext: "Gợi ý sau",
     pgH: "Tiến độ 12 tháng", pgOf: (n) => `${n}/12 tháng xong`, pgD: "Tháng đã qua được đánh dấu tự động. Chạm một tháng để đánh dấu hoặc bỏ đánh dấu.",
-    pgTick: (m) => `Xong việc tháng ${m}`, pgDone: (m) => `Đã xong tháng ${m}`, pgAuto: "tự động", pgFuture: "chưa tới",
+    pgTick: (m) => `Xong việc tháng ${m}`, pgDone: (m) => `Đã xong tháng ${m}`,
     pgStart: (m, y) => `Bắt đầu: tháng ${m}/${y}`, pgAt: (k) => `Tháng ${k}/12`,
     yourPlan: "Kế hoạch của bạn", pgLeft: (n) => (n ? `Còn ${n} tháng nữa` : "Đã đi hết 12 tháng"), pgToday: "Hôm nay", pgDoneL: "Đã qua", pgNextL: "Sắp tới",
     rmH: "Nhắc việc gieo và thu hoạch", rmSow: "Gieo sạ", rmStock: "Thả giống", rmHar: "Thu hoạch",
@@ -551,7 +550,7 @@ const Dash = (() => {
     sgSize: "Enter your field size to see cost and profit for the whole field.", sgSrc: "From Sóc Trăng farm-sector advice (Nhân Dân 20 May 2024; Nông nghiệp và Môi trường 23 Feb 2024). Salt is an estimate.",
     sgGo: "See", sgOpen: "Change plan", sgEdit: "Edit field", sgPrev: "Previous tip", sgNext: "Next tip",
     pgH: "12-month progress", pgOf: (n) => `${n} of 12 months done`, pgD: "Months that have passed are ticked for you. Tap a month to tick or untick it.",
-    pgTick: (m) => `Month ${m} done`, pgDone: (m) => `Month ${m} is done`, pgAuto: "auto", pgFuture: "not yet",
+    pgTick: (m) => `Month ${m} done`, pgDone: (m) => `Month ${m} is done`,
     pgStart: (m, y) => `Started: ${m}/${y}`, pgAt: (k) => `Month ${k} of 12`,
     yourPlan: "Your plan", pgLeft: (n) => (n ? `${n} months to go` : "All 12 months done"), pgToday: "Today", pgDoneL: "Passed", pgNextL: "Coming",
     rmH: "Sowing and harvest reminders", rmSow: "Sow", rmStock: "Stock", rmHar: "Harvest",
@@ -572,10 +571,8 @@ const Dash = (() => {
   function months12(f, now = Season.now()) {
     const s0 = startOf(f), ni = now.getFullYear() * 12 + now.getMonth(), d = f.done || {};
     return [...Array(12)].map((_, i) => { const idx = s0.y * 12 + s0.m + i, y = Math.floor(idx / 12), m = idx % 12, key = `${y}-${m + 1}`, v = d[key];
-      return { i, y, m, key, past: idx < ni, cur: idx === ni, future: idx > ni, done: v === true || v === "auto", auto: v === "auto" } });
+      return { i, y, m, key, past: idx < ni, cur: idx === ni, future: idx > ni, done: v === true || v === "auto" } });
   }
-  /* a month that is over counts as done unless the farmer unticked it (false) */
-  function autoTick(f) { f.done = f.done || {}; let ch = false; months12(f, Season.real()).forEach((x) => { if (x.past && f.done[x.key] === undefined) { f.done[x.key] = "auto"; ch = true } }); if (ch) save() }
   /* sow / harvest moments in the plan: a crop starts (sow or stock) and ends (harvest) */
   function moments(c) {
     if (c.cells) { const cur = Season.absOf(Season.now()), out = [];

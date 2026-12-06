@@ -108,9 +108,7 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 .wf-h { font-weight: 700; font-size: 1.0625rem }
 .wf-sub, .wf-pen { margin: 0; font-size: .875rem; color: var(--ink-2) }
 .wf input[type=range] { width: 100%; min-height: 44px; accent-color: var(--gold) }
-.wf-ticks { display: flex; justify-content: space-between; padding: 0 6px; font-size: .8125rem; color: var(--ink-3) }
-.wf-ticks .on { color: var(--ink); font-weight: 800 }
-.wf-now { margin: 0; font-weight: 700; font-size: 1rem }
+
 .f-seasons { border: 0; padding: 0; margin: 0; display: grid; gap: 8px }
 .f-seasons legend { font-weight: 600; margin-bottom: 4px }
 .f-seas small { color: var(--ink-2); font-weight: 400 }

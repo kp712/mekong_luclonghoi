@@ -28,7 +28,7 @@ body:not(.more15) #cards > .card:nth-child(n+4):not(.isplan):not(.isnow) { displ
 .ghost-btn { border: 1px solid var(--line-2); color: var(--ink); background: transparent }
 .ghost-btn:hover { border-color: var(--gold); background: var(--gold-soft) }
 body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-size: 1rem }
-.sub-h { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2) }
+
 .disclaimer { font-size: .8125rem; color: var(--ink-2); line-height: 1.5 }
 .copy4 { font: 400 .8125rem/1.5 var(--font); color: var(--ink-3); letter-spacing: 0 }
 .talk { border-left: 2px solid var(--gold); padding-left: .8rem; color: var(--ink) }
@@ -57,7 +57,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 
 /* ---------- step 1: area head, year box ---------- */
 .rg-badge { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold) }
-.area-name { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin: .25rem 0 .7rem }
+
 .nasa8 { display: flex; flex-wrap: wrap; gap: 4px }
 .nb { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .5rem; border: 1px solid var(--line-2); border-radius: 2px;
   font: 400 .8125rem/1.4 var(--font); color: var(--ink-2) }
@@ -89,10 +89,25 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .green { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin-top: .5rem }
 .green i { display: block; height: 8px; background: var(--rice); border-radius: 1px }
 .glab { font: 500 .8125rem/1.6 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-top: 3px }
-.ykey, .fskey, .hc-key, .mini-key, .strip-key, .pp-key, .ic15-key { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: .6rem;
+.ykey,
+.fskey,
+.hc-key,
+.strip-key,
+.pp-key,
+.ic15-key{ display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: .6rem;
   font-size: .75rem; color: var(--ink-2) }
-.ykey span, .fskey span, .hc-key span, .mini-key span, .strip-key span, .pp-key span, .ic15-key span { display: inline-flex; align-items: center; gap: .35rem }
-.ykey i, .fskey i, .hc-key i, .mini-key i, .strip-key i, .pp-key i, .ic15-key i { display: inline-block; width: 10px; height: 10px; border-radius: 1px; flex: none }
+.ykey span,
+.fskey span,
+.hc-key span,
+.strip-key span,
+.pp-key span,
+.ic15-key span{ display: inline-flex; align-items: center; gap: .35rem }
+.ykey i,
+.fskey i,
+.hc-key i,
+.strip-key i,
+.pp-key i,
+.ic15-key i{ display: inline-block; width: 10px; height: 10px; border-radius: 1px; flex: none }
 .k-wet, .fskey .wet, .w-wet { background: var(--water) }
 .k-dry, .fskey .dry, .w-dry { background: color-mix(in srgb, var(--water) 30%, var(--bg-2)); outline: 1px solid var(--line-2) }
 .k-salt, .fskey .salt, .w-salt, .pp-key .salt, .ic15-s { background: var(--risk) }
@@ -187,9 +202,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 #hoverCard .hc-tip { display: block; margin-top: .45rem; font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold) }
 
 /* ---------- step 2: priorities ---------- */
-.grow-now .chip { flex-direction: column; align-items: flex-start; gap: 1px }
-.def-tag { font: 400 .8125rem/1.3 var(--font); color: var(--ink-3); letter-spacing: 0 }
-.chip.cur-def { border-style: dashed }
+
 .how { font-size: .875rem; color: var(--ink-2) }
 .goals15 { display: grid; gap: .6rem }
 .q15-h { font-size: .875rem; color: var(--ink-2) }
@@ -228,7 +241,7 @@ body.field-mode .track { display: none }
 .limits { display: grid; gap: 2px }
 
 /* best match now */
-.best-now:empty, #bestNow:empty { display: none }
+#bestNow:empty{ display: none }
 .bn-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center }
 .bn-badge { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold) }
 .bn-head h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; margin: .15rem 0 }
@@ -270,12 +283,9 @@ body.field-mode .track { display: none }
 .tag.now { color: var(--water); border-color: color-mix(in srgb, var(--water) 50%, transparent) }
 .tag.warn { color: var(--risk); border-color: color-mix(in srgb, var(--risk) 55%, transparent) }
 .card h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2 }
-.mini, .mini-w, .mini-m { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px }
+.mini{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px }
 .mini i { display: block; height: 12px; border-radius: 1px }
-.mini-w i { display: block; height: 3px }
-.mini-m span { font: 500 .8125rem/1.4 var(--font); color: var(--ink-3); text-align: center }
-.mini-w .wet { background: var(--water) } .mini-w .dry { background: color-mix(in srgb, var(--water) 30%, var(--bg-2)) } .mini-w .salt { background: var(--risk) }
-.mini-key .sep { width: 1px; height: 12px; background: var(--line-2) }
+
 /* month codes: rice, upland crop, shrimp, rest; salt marked in red underneath */
 .m-R, .m-T, .sk-R, .k-R, .k-T { background: var(--rice) }
 .m-U, .sk-U, .k-U { background: var(--gold-2) }

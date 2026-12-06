@@ -267,11 +267,11 @@ HLS_MIN_YEARS = 5  # a calendar month is judged only when at least 5 of the 10 R
 
 
 def hls_check(series, modis_bare=()):
-    """Cross-check of the MODIS bare months with NASA HLS 30 m greenness (proposal #34). series = {"YYYY-MM-DD": ndvi},
-    one value per clear date (hls.py). A year-month with at least one clear date is covered; its mean per-date value gives
+    """Cross-check of the MODIS bare months with NASA HLS-VI 30 m greenness (proposal #34). series = {"YYYY-MM-DD": ndvi},
+    one value per clear date (data/raw/hlsvi_<id>.json). A year-month with at least one clear date is covered; its mean per-date value gives
     one vote, bare if below ndvi.BARE. A month is bare when more than half of its covered years vote bare, and unknown
     when fewer than HLS_MIN_YEARS years are covered (so a month missing from bare_months never stands for "green").
-    Cross-check only: no score reads it."""
+    The months bare in HLS but not in MODIS also count for the field-calendar rule (hls_bare_months)."""
     n_years = RECENT[1].year - RECENT[0].year
     by_ym = {}
     for d, v in series.items():
@@ -1071,10 +1071,11 @@ def build():
             nd = dict(chart(typical_year), bare_months=bare, crops_per_year=ndvi.crops_per_year(recent),
                       bare_kind={str(m): k for m, k in bare_kind(hv_all, bare).items()})  # JSON keys: month numbers as strings
             nd_e = chart(in_elnino)
-        hls_file = RAW / f"hls_{s['id']}.json"
-        hls_result = hls_check(json.loads(hls_file.read_text(encoding="utf-8")), nd["bare_months"] if nd else ()) if hls_file.exists() else None
-        if nd and hls_result:  # a month bare in HLS but not MODIS also counts for the field-calendar rule
-            nd = dict(nd, hls_bare_months=[m for m in hls_result["bare_months"] if m not in nd["bare_months"]])
+            hls_result = hls_check(hv, bare)
+            # a month bare in HLS-VI but not MODIS also counts for the field-calendar rule
+            nd = dict(nd, hls_bare_months=[m for m in hls_result["bare_months"] if m not in bare])
+        else:
+            hls_result = None
         if hls_result and not hls_result["rice_like"]:
             print(f"WARNING: {s['id']} does not look like rice at 30 m (HLS peak {hls_result['peak']}, low {hls_result['low']}); try appeears.py find-hls {s['id']}")
         soil_file = RAW / f"soil_{s['id']}.json"

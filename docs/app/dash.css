@@ -1,45 +1,40 @@
 /* dash.css: "Ruộng của tôi" glass panel over the satellite map. Same tokens and panel look as #side (side.css). */
-body.dv-on #side, body.dv-on #drawer, body.dv-on #hero, body.dv-on #hoverCard, body.dv-on #steps,
-body.dv-on #ob, body.dv-on #home, body.dv-on #areaDock, body.dv-on #sheetPlan, body.dv-on .off-chip { display:none !important }
+body.dv-on #side,
+body.dv-on #drawer,
+body.dv-on #hero,
+body.dv-on #hoverCard,
+body.dv-on #steps,
+body.dv-on #ob,
+body.dv-on #home,
+body.dv-on #areaDock,
+body.dv-on #sheetPlan{ display:none !important }
 body:not(.dv-on) #dvPanel { display:none }
 
 .dv-page :focus-visible, .dv-sheet :focus-visible { outline:2px solid var(--water); outline-offset:2px }
 .dv-i { display:block; flex:none }
-.dv-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
-.dv-mode button { padding:5px 10px; font-size:.8125rem; min-height:34px }
-.dv-fields { margin-top:12px }
+
 .dv-add { display:flex; align-items:center; gap:8px; width:100%; min-height:48px; padding:10px 14px; border:1.5px dashed var(--line-2); border-radius:12px; color:var(--gold); font-weight:600 }
 .dv-add:hover { border-color:var(--gold); background:var(--gold-soft) }
 .dv-addbig { width:100%; justify-content:center; min-height:52px; gap:8px }
 .dv-link { color:var(--gold); font-weight:600; text-decoration:underline; text-underline-offset:3px; padding:6px 0 }
 .dv-link.back { display:inline-flex; align-items:center; gap:6px; text-decoration:none }
-.dv-link.danger { color:var(--risk) }
 
 /* selected field */
-.dv-sel { display:grid; gap:12px; padding-top:14px; border-top:1px solid var(--line-2) }
-.dv-sel .sd-title { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap }
+
 .dv-plan { margin:0; font-size:1.125rem; font-weight:700; line-height:1.3 }
-.dv-card { display:block; width:100%; text-align:left; padding:14px; border:1px solid var(--line); border-radius:var(--r); background:var(--bg-2); color:var(--ink) }
-.dv-ch { display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:.8125rem; font-weight:600; color:var(--ink-2) }
-.dv-ch .dv-i { color:var(--gold) }
-.dv-ch.sub { margin-top:12px }
+
 .dv-hero { border-color:color-mix(in srgb, var(--gold) 55%, transparent); background:color-mix(in srgb, var(--gold) 9%, var(--bg-2)); cursor:pointer }
 .dv-hero .sd-k { margin:0 0 6px }
 .dv-job { display:flex; align-items:flex-start; gap:8px; margin:0; font-size:1.1875rem; font-weight:700; line-height:1.3 }
 .dv-job .dv-i { color:var(--gold); margin-top:4px }
 .dv-job.sm { font-size:1rem; margin:0 0 10px }
-.dv-nextj { margin:8px 0 0; color:var(--ink-2); font-size:.9375rem }
+
 .dv-salt { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:var(--r); border:1px solid var(--line); background:var(--bg-2) }
 .dv-salt .sd-dot { margin-top:5px }
 .dv-salt b { display:block; font-size:.9375rem } .dv-salt small { display:block; color:var(--ink-3); font-size:.75rem; margin-top:2px }
-.dv-clash { display:flex; align-items:flex-start; gap:8px; margin:0; padding:9px 12px; border-radius:var(--r); font-size:.875rem; font-weight:600 }
-.dv-clash .dv-i { margin-top:2px }
-.dv-clash.ok { color:var(--ok); background:color-mix(in srgb, var(--ok) 12%, transparent) }
-.dv-clash.bad { color:var(--risk); background:color-mix(in srgb, var(--risk) 12%, transparent) }
-.dv-alert { margin:0; padding:9px 12px; border-left:3px solid var(--risk); border-radius:0 var(--r) var(--r) 0; background:color-mix(in srgb, var(--risk) 9%, transparent); font-size:.875rem; color:var(--ink) }
 
 /* ribbon */
-.dv-ribbon { cursor:pointer }
+
 .rb { list-style:none; margin:0 0 10px; padding:0; display:grid; grid-template-columns:repeat(12, 1fr); gap:3px }
 .rb li { display:grid; justify-items:center; gap:4px; padding:7px 0 0; border-radius:8px; background:var(--bg); min-width:0; color:var(--ink-2) }
 .rb li.R { color:var(--rice); background:color-mix(in srgb, var(--rice) 14%, var(--bg)) }
@@ -54,35 +49,13 @@ body:not(.dv-on) #dvPanel { display:none }
 .rb-key i.sb { display:inline-block; width:16px; height:6px; border-radius:3px }
 .dv-more { display:flex; align-items:center; gap:4px; margin-top:10px; font-size:.875rem; font-weight:600; color:var(--gold) }
 
-.dv-money { margin:0; font-size:.9375rem; line-height:1.55 } .dv-money b { font-size:1.25rem; color:var(--ink) }
 .dv-page .sd-src, .dv-sheet .sd-src { margin:8px 0 0; font-size:.75rem; color:var(--ink-3) }
-.dv-ul { margin:0; padding:0; list-style:none; display:grid; gap:6px; font-size:.875rem }
-.dv-ul li { position:relative; padding-left:16px; color:var(--ink) }
-.dv-ul li::before { content:""; position:absolute; left:2px; top:.6em; width:6px; height:6px; border-radius:50% }
-.dv-ul.ok li::before { background:var(--ok) } .dv-ul.no li::before { background:var(--risk) }
-.scb { display:grid; gap:8px }
-.scb div { display:grid; grid-template-columns:112px 1fr 30px; gap:8px; align-items:center; font-size:.8125rem; color:var(--ink-2) }
-.scb i { height:8px; border-radius:4px; background:var(--bg); overflow:hidden } .scb b { display:block; height:100%; background:var(--gold); border-radius:4px }
-.scb em { font-style:normal; font-weight:700; text-align:right; color:var(--ink) }
+
 .dv-acts { display:grid; grid-template-columns:1fr 1fr; gap:8px }
 .dv-acts .btn { justify-content:center; gap:6px; min-height:46px; font-size:.875rem }
 .dv-page .sd-note, .dv-sheet .sd-note { margin:0; font-size:.8125rem; color:var(--ink-2) }
 
 /* advanced */
-.dv-tabs { display:flex; gap:2px; margin:-4px 0 10px; border-bottom:1px solid var(--line-2) }
-.dv-tabs button { padding:8px 10px; font-size:.8125rem; font-weight:600; color:var(--ink-3); border-bottom:2px solid transparent; margin-bottom:-1px }
-.dv-tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--gold) }
-.sb2 { display:grid; grid-template-columns:repeat(12,1fr); gap:3px; height:120px; align-items:end }
-.sb2-c { position:relative; height:100%; display:flex; align-items:flex-end; justify-content:center; gap:1px; padding-bottom:16px }
-.sb2-c i { display:block; width:42%; border-radius:2px 2px 0 0; min-height:1px } .sb2-c i.r { background:var(--ink-3) }
-.sb2-c i.g.ngot { background:var(--ok) } .sb2-c i.g.lo { background:var(--gold) } .sb2-c i.g.man { background:var(--risk) }
-.sb2-c span { position:absolute; bottom:0; font-size:.625rem; color:var(--ink-3) }
-.sb2-k { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0; font-size:.75rem; color:var(--ink-2) }
-.sb2-k i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px } .sb2-k i.r { background:var(--ink-3) } .sb2-k i.g { background:var(--gold) }
-.dv-list { list-style:none; margin:0; padding:0; display:grid; gap:6px }
-.dv-list li { display:grid; gap:2px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; font-size:.875rem }
-.dv-list li span { color:var(--ink-2) } .dv-list li.no { opacity:.55 }
-.dv-facts { list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:.875rem }
 
 /* plan table */
 .dv-table { width:100%; border-collapse:collapse; font-size:.875rem }
@@ -124,12 +97,6 @@ body:not(.dv-on) #dvPanel { display:none }
 .dv-dl { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; margin:0; font-size:.875rem } .dv-dl dt { font-weight:700 } .dv-dl dd { margin:0 }
 .dv-steps { margin:0; padding-left:20px; list-style:decimal; display:grid; gap:6px; font-size:.875rem }
 .dv-full { width:100%; justify-content:center; min-height:48px }
-.paper-wrap { padding:10px; border-radius:var(--r); background:var(--bg); max-height:52dvh; overflow:auto }
-.paper-wrap .paper { background:#fff; color:#111; padding:16px; border-radius:6px; font-size:12px }
-.paper-wrap .paper h1 { font-size:1.125rem; margin:4px 0 } .paper-wrap .pp-k { margin:0; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:#555 }
-.paper-wrap .dv-table th, .paper-wrap .dv-table td { color:#111; border-color:#ccc; padding:5px 4px; font-size:11px } .paper-wrap .dv-tc { color:#111 } .paper-wrap .dv-i { display:none }
-.paper-wrap .pp-tick { width:100%; border-collapse:collapse; text-align:center; font-size:11px; margin-top:8px } .paper-wrap .pp-tick td { border:1px solid #bbb; padding:3px }
-.paper-wrap footer { margin-top:8px; font-size:10px; border-top:1px solid #bbb; color:#333 }
 
 /* save-to-dashboard button in the map flow's plan box */
 .dv-savefield { justify-content:center; gap:6px; min-height:48px }
@@ -144,7 +111,7 @@ body:not(.dv-on) #dvPanel { display:none }
 @media (max-width:760px) {
   body.dv-on #mapKey { display:none !important }
   .dv-backmap { left:12px; bottom:auto; top:calc(var(--top-h) + 10px) }
-  .scb div { grid-template-columns:96px 1fr 28px }
+
   .dv-table thead th:nth-child(1), .dv-table tbody th { width:70px }
 }
 
@@ -177,7 +144,7 @@ body:not(.dv-on) #dvPanel { display:none }
 
 /* ---------- SIMPLE: few big cards, plain words ---------- */
 .dv-s { display:grid; grid-template-columns:minmax(0, 1fr); gap:14px }
-.dv-splan { display:grid; gap:2px } .dv-splan span { font-size:.875rem; color:var(--ink-2) } .dv-splan b { font-size:1.25rem }
+
 .s-card { display:grid; gap:8px; align-content:start; width:100%; text-align:left; padding:20px; border-radius:20px; border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink) }
 button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold) }
 .s-k { display:flex; align-items:center; gap:8px; font-size:.9375rem; font-weight:600; color:var(--ink-2) }
@@ -200,7 +167,11 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold) 
 .s-acts .btn { min-height:52px; font-size:.9375rem }
 @media (min-width:761px) {
   .dv-s { grid-template-columns:1fr 1fr }
-  .dv-splan, .s-job, .s-warn, .s-cal, .s-acts, .dv-s > .sd-note { grid-column:1 / -1 }
+  .s-job,
+.s-warn,
+.s-cal,
+.s-acts,
+.dv-s > .sd-note{ grid-column:1 / -1 }
   .s-acts { grid-template-columns:repeat(4, 1fr) }
 }
 
@@ -388,7 +359,7 @@ body.dv-zoomed { overflow:hidden }
 .s-row .s-light { margin-top:6px }
 .s-sub { display:flex; align-items:center; gap:6px }
 .s-warn p { display:flex; align-items:center; gap:6px }
-.dv-delbtn { color:var(--risk) !important; border-color:color-mix(in srgb, var(--risk) 45%, transparent) !important }
+
 .dv-delq { display:grid; gap:10px; justify-items:center; text-align:center }
 .dv-delico { display:grid; place-items:center; width:64px; height:64px; border-radius:50%; color:var(--risk); background:color-mix(in srgb, var(--risk) 14%, transparent) }
 .dv-delq .dv-acts { width:100%; margin-top:6px }
@@ -409,21 +380,11 @@ body.dv-zoomed { overflow:hidden }
 .dv-sug .sg-i { width:32px; height:32px; display:grid; place-items:center; border-radius:50%; background:color-mix(in srgb, var(--gold) 16%, transparent); color:var(--gold) }
 .dv-sug li.warn .sg-i { background:color-mix(in srgb, var(--risk) 18%, transparent); color:var(--risk) }
 .dv-sug .sg-a { grid-column:2; justify-self:start; min-height:40px; padding:0 12px; gap:4px; font-size:.875rem }
-.dv-prog .pg-top { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap }
+
 .dv-prog .pg-n { font-size:.875rem; color:var(--ink-2); font-variant-numeric:tabular-nums }
-.dv-prog .pg-bar { height:6px; border-radius:3px; background:var(--line-2); overflow:hidden }
-.dv-prog .pg-bar i { display:block; height:100%; background:var(--ok); transform-origin:0 50%; transition:transform .4s cubic-bezier(.22, 1, .36, 1) }
-.dv-prog .pg-ms { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px }
-.dv-prog .pg-m { width:100%; min-height:48px; display:grid; place-items:center; gap:2px; padding:4px 0; border-radius:10px; border:1.5px solid var(--line-2); background:var(--bg-2); color:var(--ink-2); font:600 .8125rem var(--font); cursor:pointer; transition:background-color .15s, border-color .15s, transform .12s }
-.dv-prog .pg-m:active:not(:disabled) { transform:scale(.95) }
-.dv-prog .pg-m .pg-ck { height:14px; color:var(--ok) }
-.dv-prog .pg-m.done { border-color:color-mix(in srgb, var(--ok) 60%, transparent); background:color-mix(in srgb, var(--ok) 14%, var(--bg-2)); color:var(--ink) }
-.dv-prog .pg-m.auto { border-style:dashed }
-.dv-prog .pg-m.cur { border-color:var(--gold); box-shadow:0 0 0 2px color-mix(in srgb, var(--gold) 30%, transparent) }
-.dv-prog .pg-m:disabled { opacity:.45; cursor:default }
+
 .dv-prog .pg-d { margin:0; font-size:.8125rem; line-height:1.4; color:var(--ink-2) }
-.dv-prog .pg-tick { min-height:48px; justify-content:center; gap:8px }
-.dv-prog .pg-ok { margin:0; display:flex; align-items:center; gap:6px; font-weight:600; color:var(--ok) }
+
 .dv-prog .pg-fb { display:grid; gap:8px; padding:12px; border-radius:12px; background:color-mix(in srgb, var(--gold) 12%, var(--bg-2)); border:1px solid color-mix(in srgb, var(--gold) 40%, transparent) }
 .dv-prog .pg-fb.ok { background:var(--bg-2); border-color:var(--line) }
 .dv-prog .pg-fb p { margin:0; font-size:.9375rem; color:var(--ink) }
@@ -449,11 +410,13 @@ body.dv-zoomed { overflow:hidden }
 .fb-note { display:grid; gap:6px; font-weight:600; color:var(--ink) }
 .fb-note textarea { width:100%; min-height:84px; padding:10px 12px; border-radius:12px; border:1.5px solid var(--line-2); background:var(--bg); color:var(--ink); font:400 1rem/1.4 var(--font); resize:vertical }
 .fb-err { margin:0; min-height:1em; font-weight:600; color:var(--risk) }
-@media (prefers-reduced-motion: reduce) { .dv-prog .pg-bar i, .dv-prog .pg-m { transition:none } }
 
 /* QA pass: card style matches the Simple cards, tap targets 44px, stars fill up to the pick */
 .dv-sug, .dv-prog { border-radius:20px; padding:16px; border-color:var(--line-2) }
-.dv-mode button, .pg-early, .dv-sug .sg-a, .dv-link.back, .a-acts .btn { min-height:44px }
+.pg-early,
+.dv-sug .sg-a,
+.dv-link.back,
+.a-acts .btn{ min-height:44px }
 .fb-stars label:has(~ label input:checked) span { color:var(--gold); border-color:color-mix(in srgb, var(--gold) 50%, var(--line-2)) }
 .pg-stars { color:var(--gold); letter-spacing:1px }
 .dv-ftabs b { max-width:60vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
@@ -480,18 +443,14 @@ body.dv-zoomed { overflow:hidden }
 @media (prefers-reduced-motion: reduce) { .dv-sug .sg-c { transition:none } .dv-sug .sg-c:active { transform:none } }
 
 /* delete this field: one icon button at the top, next to the field name (asks before deleting) */
-.dv-splan { grid-template-columns:minmax(0, 1fr) auto; align-items:start; gap:10px }
-.dv-splan > div { display:grid; gap:2px; min-width:0 }
+
 .a-bar-r { display:flex; align-items:center; gap:8px }
 .dv-deltop { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:12px; border:1.5px solid color-mix(in srgb, var(--risk) 40%, var(--line-2)); background:transparent; color:var(--risk); cursor:pointer; transition:background-color .15s, transform .12s }
 .dv-deltop:hover, .dv-deltop:focus-visible { background:color-mix(in srgb, var(--risk) 14%, transparent) }
 .dv-deltop:active { transform:scale(.94) }
 
 /* 12-month progress is read-only: it shows how far the plan has run since it started */
-.dv-prog .pg-m { cursor:default }
-.dv-prog .pg-m.fut { opacity:.45 }
-.dv-prog .pg-m .pg-dot { display:block; width:8px; height:8px; margin-top:3px; border-radius:50%; background:var(--gold) }
-.dv-prog .pg-m.cur { color:var(--ink) }
+
 .dv-sheethead { display:flex; align-items:flex-start; justify-content:space-between; gap:12px } .dv-sheethead h2 { margin:0; min-width:0 }
 
 /* ================= farmer polish: field name title, reminders, season path, full width ================= */
@@ -637,11 +596,6 @@ body.dv-zoomed { overflow:hidden }
 .y-sum { display:grid; gap:8px; padding-top:10px; border-top:1px solid var(--line) }
 .y-sum-h { margin:0; font-size:.875rem; font-weight:700 } .y-sum-h span { font-weight:500; color:var(--ink-2) }
 /* larger screens: the years sit side by side, so 3 years read as one 36-month band; 5 years scroll sideways */
-@media (min-width:900px) {
-  .y-track.n3 { grid-template-columns:repeat(3, minmax(0, 1fr)) }
-  .y-track.n5 { grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:minmax(300px, 1fr); overflow-x:auto; padding-bottom:6px }
-  .y-track.n1 { grid-template-columns:minmax(0, 560px) }
-}
 
 /* tile "open large" is a real button (the tile itself is not a button: it holds other buttons) */
 .a-h .a-exp { min-width:44px; min-height:44px; margin:-14px -12px -14px auto; padding:0; justify-content:center; align-items:center; border:0; border-radius:10px; background:none; color:var(--ink-3); cursor:pointer }

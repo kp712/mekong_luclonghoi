@@ -2,7 +2,6 @@
 Needs environment variables EARTHDATA_USERNAME and EARTHDATA_PASSWORD (free account: urs.earthdata.nasa.gov).
 
   python pipeline/appeears.py ndvi                             # NDVI for every pin -> data/raw/ndvi_<id>.json
-  python pipeline/appeears.py hls                              # NASA HLS 30 m greenness for every pin -> data/raw/hls_<id>.json (cross-check only)
   python pipeline/appeears.py find-hls <pin_id> [half] [--apply]  # 30 m HLS check of a grid (half=5: 11x11, ~6 km) around a pin; moves it to the nearest rice
   python pipeline/appeears.py find vinh_chau my_xuyen          # search ~5 km around pins for rice-like pixels
   python pipeline/appeears.py find vinh_chau my_xuyen --apply  # ...and move each pin to the best one
@@ -59,7 +58,7 @@ def login():
 
 
 MODIS_LAYERS = [{"product": "MOD13Q1.061", "layer": "_250m_16_days_NDVI"}]
-HLS_START, HLS_END = "12-01-2014", "11-30-2024"  # the RECENT seasons in build.py (Sentinel-2 starts late 2015)
+HLS_END = "11-30-2024"  # end of the pin search window (find-hls)
 
 
 def run_task(name, coords, layers=None, start=START, end="12-31-2025"):
@@ -215,17 +214,6 @@ def main(args):
     if args[:1] == ["ndvi"]:
         pts = [{"id": s["id"].replace("_", ""), "category": "pin", "latitude": s["lat"], "longitude": s["lon"]} for s in SITES]
         convert(run_task("ndvi", pts))
-    elif args[:1] == ["hls"]:
-        pts = [p for s in SITES for p in hls.points(s)]
-        layers = [{"product": p, "layer": l} for p, l in hls.LAYERS]
-        out = run_task("hls", pts, layers, HLS_START, HLS_END)
-        try:
-            with open(out, encoding="utf-8", newline="") as f:
-                series = hls.refresh(f, [s["id"] for s in SITES], DATA / "raw")
-        except ValueError as e:
-            sys.exit(f"ERROR: {e}. Existing data/raw/hls_*.json left untouched.")
-        for sid, s in series.items():
-            print(sid, len(s), "clear HLS dates" + ("  (WARNING: zero coverage, every month unknown)" if not s else ""))
     elif args[:1] == ["find-hls"] and len(args) > 1:
         wide = [a for a in args[2:] if a.isdigit()]
         find_hls(args[1], "--apply" in args, int(wide[0]) if wide else 5)

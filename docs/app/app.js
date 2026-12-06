@@ -143,7 +143,6 @@ const ymText = ym => { const [y, m] = ym.split("-"); return `${STR[lang].monthsL
 window.ymText = ymText;   // strings.js (yearEyebrowLt) calls it
 const t = k => STR[lang][k];
 const pick = o => o[lang];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const num = x => lang === "vi" ? String(x).replace(".", ",") : String(x);
 const coarse = matchMedia("(hover: none)");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1087,7 +1086,6 @@ return `<li class="field${f.id === fieldId ? " on" : ""}"><button type="button" 
 /* ---------- drawer and steps ---------- */
 const VIEW = { 1: "v1", 2: "v2", 3: "v3", 4: "v4", lab: "vLab" };
 const NAV = { 1: "navArea", 2: "navPri", 3: "navCards", 4: "navPlan", lab: "navLab" };
-const STEPS = [1, 2, 3, 4, "lab"];
 function drawerOpen() { return document.body.classList.contains("drawer-open") }
 function openPanel(s) { go(s == null ? step : s) }
 function closePanel() {

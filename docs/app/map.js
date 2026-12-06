@@ -8,7 +8,6 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   const RIVER = [[105.86,9.95],[105.955,9.84],[106.06,9.755],[106.175,9.672],[106.28,9.595],[106.40,9.53]];
 
   const BBOX = { w: 105.40, e: 106.40, s: 9.12, n: 9.91 };
-  const PAD = 0.6;   // bbox padding for maxBounds (0.25 was too tight to centre an area clear of the drawer / bottom sheet)
   const LAYER_ZOOM = { sat: [9, 12] };
 
   let map, el, coordsEl, cb = {};
@@ -16,7 +15,6 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   let cells = {};            // id -> { ring: [[lon,lat]...], poly, bounds }
   let pins = {};             // id -> { btn, label, marker, labelMarker }
   let selId = null, cellOver = null, pinOver = null, lastEmit = null;
-  let hovOutline = null, selOutline = null;
   let lastLL = null;
 
   const ll = (p) => [p[1], p[0]];                       // [lon,lat] -> Leaflet [lat,lon]
@@ -29,20 +27,6 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     document.body.classList.contains("calm");
 
   /* ---------- geometry ---------- */
-  /* Keep the part of a polygon where f(p) <= 0 (Sutherland-Hodgman, one half-plane). */
-  function clipHalf(poly, f) {
-    const out = [];
-    for (let i = 0; i < poly.length; i++) {
-      const a = poly[i], b = poly[(i + 1) % poly.length];
-      const fa = f(a), fb = f(b);
-      if (fa <= 0) out.push(a);
-      if ((fa < 0 && fb > 0) || (fa > 0 && fb < 0)) {
-        const t = fa / (fa - fb);
-        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
-      }
-    }
-    return out;
-  }
   /* Data area of each site: a ~17 km circle around the pin (the data describes the pin's
      neighbourhood), split between neighbours like a Voronoi diagram. Draft 3's LAND outline
      is stylised and does not follow the real coast on satellite imagery, so it is not used. */
@@ -94,7 +78,6 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     { max: 10, col: "#E5793A", vi: "4–10‰ · lợ: không trồng được cây", en: "4–10‰ · brackish: no field crop" },
     { max: 1e9, col: "#C8372D", vi: "Từ 10‰ · nước nuôi tôm", en: "10‰ and over · shrimp water" }
   ];
-  const bandOf = (g) => BANDS.findIndex((b) => g < b.max);
   /* Gradient: colour stops at the middle of each band (0.5, 1.5, 3, 7, 15 ‰), mixed in between. */
   const STOPS = [[0.5, [47, 127, 208]], [1.5, [47, 163, 107]], [3, [226, 179, 58]], [7, [229, 121, 58]], [15, [200, 55, 45]]];
   function rampCol(g) {
