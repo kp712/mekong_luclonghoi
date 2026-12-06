@@ -229,7 +229,7 @@ const VnMap = (() => {
 
   /* ---------- the layer box: in the left panel (#sdLayer, side.js) on desktop, in the key pop-up on phones ---------- */
   const SALT = [[0, [47, 127, 208]], [0.1, [47, 163, 107]], [0.2, [226, 179, 58]], [0.47, [229, 121, 58]], [1, [200, 55, 45]]];  // map.js salt colours, 0.5–15 ‰
-  const wetMonths = () => { const m = D.salt_wet.months, f = (i) => MONL[lang][i - 1]; return m.length > 1 ? `${f(m[0])}–${f(m[m.length - 1])}` : f(m[0]); };
+  const wetMonths = () => { const m = D.salt_wet.months, a = m[0], z = m[m.length - 1]; return lang === "vi" ? `tháng ${a}${z > a ? "–" + z : ""}` : z > a ? `${MONL.en[a - 1]}–${MONL.en[z - 1]}` : MONL.en[a - 1]; };
   function layerHTML() {
     const stops = mode === "salt" ? SALT : mode === "rain" ? BLUE : DIV;
     const grad = stops.map(([f, c]) => `rgb(${c}) ${Math.round(f * 100)}%`).join(",");

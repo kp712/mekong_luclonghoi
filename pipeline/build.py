@@ -577,8 +577,9 @@ def summary(clim, nd, sal, elnino=False):
     else:
         at = (f" at {sal['station']} station, {km_text(sal['km'])} km away", f" tại trạm {sal['station']}, cách {vi_num(km_text(sal['km']))} km") if "station" in sal else ("", "")
         when = (f"Salt usually {month_names(sal['months'], 'en')}", f"Mặn thường vào {month_names(sal['months'], 'vi')}") if sal["months"] else ("Salt", "Mặn")
-        salt = line(f"{when[0]}: {lvl}{at[0]} (estimate from public reports, not satellite).",
-                    f"{when[1]}, mức {LEVEL_VI[lvl]}{at[1]} (ước tính từ báo cáo công khai, không đo bằng vệ tinh).")
+        far = sal.get("far_km")  # 25-50 km from its station: say so in the line, not only in the note
+        salt = line(f"{when[0]}: {lvl}{at[0]} ({'distant estimate, low confidence; ' if far else 'estimate '}from public reports, not satellite).",
+                    f"{when[1]}, mức {LEVEL_VI[lvl]}{at[1]} ({'ước tính từ trạm xa, độ tin cậy thấp; ' if far else 'ước tính '}từ báo cáo công khai, không đo bằng vệ tinh).")
         if sal.get("caveat"):
             salt = line(salt["en"] + sal["caveat"]["en"], salt["vi"] + sal["caveat"]["vi"])
     out = [dict(sourced(line(f"{water['en']} (ERA5 + CHIRPS{', El Niño average' if elnino else ''}; FAO method).",

@@ -272,7 +272,7 @@ const CHECKS = [
     for (const w of ['Lighter: an estimate from a station 25–50 km away', 'Pale in July–November', 'Grey: no reading for this month']) assert(en.includes(w), 'EN key lacks "' + w + '": ' + en.slice(0, 200));
     await page.locator('#lVi').click(); await page.waitForTimeout(300);
     const vi = await key();
-    for (const w of ['Màu nhạt hơn: ước tính từ trạm cách 25–50 km', 'Màu nhạt vào Tháng 7–Tháng 11', 'Màu xám: tháng này chưa có số liệu']) assert(vi.includes(w), 'VI key lacks "' + w + '": ' + vi.slice(0, 200));
+    for (const w of ['Màu nhạt hơn: ước tính từ trạm cách 25–50 km', 'Màu nhạt vào tháng 7–11', 'Màu xám: tháng này chưa có số liệu']) assert(vi.includes(w), 'VI key lacks "' + w + '": ' + vi.slice(0, 200));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
   } },
   { name: 'layers', async run({ page, url }) {
