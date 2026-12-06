@@ -54465,7 +54465,7 @@
    "window": true,
    "typical": {
     "level": "high",
-    "max_ppt": 27.7,
+    "max_ppt": 27.8,
     "months": [
      3
     ],
@@ -54473,7 +54473,7 @@
      null,
      null,
      27.7,
-     null,
+     27.8,
      null,
      null,
      null,
@@ -54619,7 +54619,7 @@
      null,
      null,
      21.9,
-     null,
+     19.5,
      null,
      null,
      null,
@@ -54661,14 +54661,16 @@
     "level": "high",
     "max_ppt": 31.0,
     "months": [
-     3
+     3,
+     4,
+     5
     ],
     "monthly": [
      null,
-     null,
+     27.5,
      31.0,
-     null,
-     null,
+     26.7,
+     22.1,
      null,
      null,
      null,
@@ -54680,16 +54682,18 @@
    },
    "elnino": {
     "level": "high",
-    "max_ppt": 31.7,
+    "max_ppt": 37.3,
     "months": [
-     3
+     3,
+     4,
+     5
     ],
     "monthly": [
      null,
      null,
      31.7,
-     null,
-     null,
+     37.1,
+     37.3,
      null,
      null,
      null,
@@ -54709,14 +54713,15 @@
     "level": "medium",
     "max_ppt": 11.5,
     "months": [
-     3
+     3,
+     4
     ],
     "monthly": [
      null,
-     null,
+     11.4,
      11.5,
-     null,
-     null,
+     9.4,
+     2.9,
      null,
      null,
      null,
@@ -54728,16 +54733,17 @@
    },
    "elnino": {
     "level": "high",
-    "max_ppt": 17.9,
+    "max_ppt": 20.7,
     "months": [
-     3
+     3,
+     4
     ],
     "monthly": [
      null,
      null,
      17.9,
-     null,
-     null,
+     20.7,
+     20.4,
      null,
      null,
      null,
@@ -54806,15 +54812,16 @@
    "window": true,
    "typical": {
     "level": "medium",
-    "max_ppt": 4.2,
+    "max_ppt": 5.5,
     "months": [
-     3
+     3,
+     4
     ],
     "monthly": [
      null,
      null,
      4.2,
-     null,
+     5.5,
      null,
      null,
      null,
@@ -54827,15 +54834,16 @@
    },
    "elnino": {
     "level": "medium",
-    "max_ppt": 10.1,
+    "max_ppt": 13.3,
     "months": [
-     3
+     3,
+     4
     ],
     "monthly": [
      null,
      null,
      10.1,
-     null,
+     13.3,
      null,
      null,
      null,
@@ -55191,9 +55199,9 @@
     "months": [],
     "monthly": [
      null,
-     null,
      0.1,
-     null,
+     0.1,
+     0.1,
      null,
      null,
      null,
@@ -55206,14 +55214,14 @@
    },
    "elnino": {
     "level": "low",
-    "max_ppt": 0.1,
+    "max_ppt": 1.0,
     "months": [],
     "monthly": [
      null,
      null,
      0.1,
-     null,
-     null,
+     1.0,
+     0.3,
      null,
      null,
      null,
@@ -55231,16 +55239,18 @@
    "window": true,
    "typical": {
     "level": "high",
-    "max_ppt": 16.7,
+    "max_ppt": 21.0,
     "months": [
-     3
+     3,
+     4,
+     5
     ],
     "monthly": [
      null,
-     null,
+     21.0,
      16.7,
-     null,
-     null,
+     17.6,
+     15.0,
      null,
      null,
      null,
@@ -55252,16 +55262,18 @@
    },
    "elnino": {
     "level": "high",
-    "max_ppt": 17.4,
+    "max_ppt": 18.2,
     "months": [
-     3
+     3,
+     4,
+     5
     ],
     "monthly": [
      null,
      null,
      17.4,
-     null,
-     null,
+     18.2,
+     16.7,
      null,
      null,
      null,
@@ -55357,16 +55369,16 @@
    "window": true,
    "typical": {
     "level": "medium",
-    "max_ppt": 5.0,
+    "max_ppt": 8.0,
     "months": [
      3
     ],
     "monthly": [
      null,
-     null,
+     8.0,
      5.0,
-     null,
-     null,
+     1.4,
+     0.2,
      null,
      null,
      null,
@@ -55386,8 +55398,8 @@
      null,
      null,
      8.4,
-     null,
-     null,
+     7.1,
+     5.2,
      null,
      null,
      null,
@@ -55409,9 +55421,9 @@
     "months": [],
     "monthly": [
      null,
-     null,
+     0.3,
      0.9,
-     null,
+     0.3,
      null,
      null,
      null,
@@ -55432,8 +55444,8 @@
      null,
      null,
      4.2,
-     null,
-     null,
+     3.1,
+     2.3,
      null,
      null,
      null,
@@ -55453,14 +55465,16 @@
     "level": "high",
     "max_ppt": 27.9,
     "months": [
-     3
+     3,
+     4,
+     5
     ],
     "monthly": [
      null,
-     null,
+     25.0,
      27.9,
-     null,
-     null,
+     23.9,
+     22.5,
      null,
      null,
      null,
@@ -55472,16 +55486,18 @@
    },
    "elnino": {
     "level": "high",
-    "max_ppt": 24.9,
+    "max_ppt": 33.8,
     "months": [
-     3
+     3,
+     4,
+     5
     ],
     "monthly": [
      null,
      null,
      24.9,
-     null,
-     null,
+     27.2,
+     33.8,
      null,
      null,
      null,
@@ -55731,13 +55747,14 @@
     "level": "high",
     "max_ppt": 29.2,
     "months": [
-     3
+     3,
+     4
     ],
     "monthly": [
      null,
      null,
      29.2,
-     null,
+     27.0,
      null,
      null,
      null,
@@ -55750,15 +55767,16 @@
    },
    "elnino": {
     "level": "high",
-    "max_ppt": 26.2,
+    "max_ppt": 29.3,
     "months": [
-     3
+     3,
+     4
     ],
     "monthly": [
      null,
      null,
      26.2,
-     null,
+     29.3,
      null,
      null,
      null,

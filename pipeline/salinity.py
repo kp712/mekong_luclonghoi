@@ -39,7 +39,11 @@ def load():
     g = json.loads(text[text.index("{"):text.rindex("}") + 1])
     kttv = json.loads((RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))
     namb = json.loads((RAW / "salinity_namb_maps.json").read_text(encoding="utf-8"))["maps"]  # KTTV Nam Bộ max-salinity maps, typed by hand
-    return {"bulletins": {**kttv["bulletins"], **{d: {"url": m["urls"][0], "readings": m["readings"]} for d, m in namb.items()}}, "forecast": kttv.get("forecast"),
+    bulletins = dict(kttv["bulletins"])
+    for d, m in namb.items():  # a map's last day can be a bulletin's day: add the map-only stations to that bulletin
+        b = bulletins.get(d) or {"url": m["urls"][0], "readings": {}}
+        bulletins[d] = {**b, "readings": {**b["readings"], **m["readings"]}}
+    return {"bulletins": bulletins, "forecast": kttv.get("forecast"),
             "stations": json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"],
             "open": json.loads((RAW / "salinity_open_series.json").read_text(encoding="utf-8"))["stations"],
             "table": json.loads((RAW / "salinity_stations.json").read_text(encoding="utf-8"))["stations"],
@@ -216,7 +220,7 @@ def kttv_stations(db):
     for n in names:
         s = {"name": n, "lat": db["stations"][n]["lat"], "lon": db["stations"][n]["lon"]}
         if db["stations"][n].get("from") == "namb_map":
-            s["window"] = True  # one March window per season: the map shows it in March only (docs/app/vn.js)
+            s["window"] = True  # map windows of 4-14 days: the map shows only the months a map covers (docs/app/vn.js)
         for key, view in zip(("typical", "elnino"), station_views(db, n)):
             if view:
                 ppt, level, ms, _ = station_view(db, n, view)
@@ -231,7 +235,7 @@ def nearest_station(db, lat, lon):
     for n in names:
         if n not in db["stations"]:
             raise ValueError(f"no coordinates for KTTV station {n}")
-    # the Nam Bộ map stations hold one March window per season: they colour the map in March only and never serve a point's estimate
+    # the Nam Bộ map stations hold short windows (Feb-May), not whole seasons: they colour the map in those months only and never serve a point's estimate
     names = [n for n in names if db["stations"][n].get("from") != "namb_map"]
     return min(((n, km_between(lat, lon, db["stations"][n]["lat"], db["stations"][n]["lon"])) for n in names), key=lambda x: x[1])
 
