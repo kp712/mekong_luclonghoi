@@ -43,7 +43,7 @@
 .sd-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px }
 .sd-row {
   width: 100%; min-height: 58px; display: flex; align-items: center; gap: 12px;
-  padding: 9px 10px 9px 12px; border-radius: 12px; text-align: left; cursor: pointer;
+  padding: 9px 10px 9px 12px; border-radius: var(--r); text-align: left; cursor: pointer;
   background: var(--panel-solid); border: 1px solid var(--line); color: var(--ink); font: inherit;
   transition: border-color .2s, background .2s, box-shadow .2s;
 }
@@ -64,7 +64,7 @@
 .sd-ex:hover { color: var(--ink) }
 .sd-ex svg, .sd-open svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
 .sd-open {
-  width: 100%; justify-content: space-between; margin-top: 0; padding: 0 16px; border-radius: 12px;
+  width: 100%; justify-content: space-between; margin-top: 0; padding: 0 16px; border-radius: var(--r);
   background: var(--ink); color: var(--panel-solid); border: 0;
 }
 .sd-open:hover svg { transform: translateX(2px) }
@@ -79,7 +79,7 @@
 /* the month slider inside the panel (extra.js builds it; side.js moves it here on desktop) */
 #side #d5Month {
   position: static; inset: auto; width: auto; z-index: auto;
-  padding: 14px; border-radius: 12px; opacity: 1; visibility: visible; pointer-events: auto;
+  padding: 14px; border-radius: var(--r); opacity: 1; visibility: visible; pointer-events: auto;
   background: var(--bg-2); border: 0; box-shadow: none;
   -webkit-backdrop-filter: none; backdrop-filter: none; transition: none;
 }
@@ -94,7 +94,7 @@
 .sd-mon b { font-size: 1rem; font-weight: 700; color: var(--ink) }
 .sd-mon span { font-size: .8125rem; color: var(--ink-2) }
 .sd-stats { margin: 10px 0 0; display: grid; gap: 8px }
-.sd-stat { padding: 12px 14px; border-radius: 12px; background: var(--panel-solid); border: 1px solid var(--line) }
+.sd-stat { padding: 12px 14px; border-radius: var(--r); background: var(--panel-solid); border: 1px solid var(--line) }
 .sd-stat dt { font-size: .8125rem; font-weight: 600; color: var(--ink-2) }
 .sd-stat dd { margin: 0 }
 .sd-stat dd:nth-of-type(1) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px }
@@ -139,7 +139,7 @@ body.calm #side, body.calm .sd-row { transition: none }
 #side:is(.is-hud, .is-prov) .sd-h { font-size: 1.0625rem }
 #side.is-hud .sd-title { margin-top: 2px }
 #side:is(.is-hud, .is-prov) .sd-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px }
-#side:is(.is-hud, .is-prov) .sd-stat { padding: 7px 8px; border-radius: 10px}
+#side:is(.is-hud, .is-prov) .sd-stat { padding: 7px 8px; border-radius: var(--r)}
 #side:is(.is-hud, .is-prov) .sd-stat dt { font-size: .6875rem; line-height: 1.25 }
 #side:is(.is-hud, .is-prov) .sd-stat dd b { font-size: 1rem }
 #side.is-hud .sd-stat dd span { display: none }

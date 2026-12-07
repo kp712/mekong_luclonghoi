@@ -33,7 +33,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-nw { white-space:nowrap }
 .ck-live { flex:none; width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); animation:ckPulse 2.4s infinite }
 @keyframes ckPulse { 0% { box-shadow:0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent) } 70%, 100% { box-shadow:0 0 0 7px transparent } }
-.ck-tag { display:inline-flex; align-items:center; min-height:20px; padding:0 8px; border-radius:10px; background:var(--gold); color:#14110A; font-size:.75rem; font-weight:700 }
+.ck-tag { display:inline-flex; align-items:center; min-height:20px; padding:0 8px; border-radius:var(--r); background:var(--gold); color:#14110A; font-size:.75rem; font-weight:700 }
 .ck-reset { flex:none; display:inline-flex; align-items:center; gap:6px; min-height:var(--tap); padding:0 12px; white-space:nowrap; border-radius:var(--r); border:2px solid var(--ink); background:transparent; font-size:.875rem; font-weight:600; color:var(--ink) }
 .ck-reset .dv-i { color:var(--gold-ink) }
 .ck-row2 { display:flex; align-items:center; gap:8px }
@@ -55,13 +55,13 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-range { position:absolute; inset:0 0 auto; width:100%; height:44px; margin:0; background:transparent; -webkit-appearance:none; appearance:none; cursor:pointer }
 .ck-range::-webkit-slider-runnable-track { height:44px; background:transparent }
 .ck-range::-moz-range-track { height:44px; background:transparent }
-.ck-range::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; margin-top:9px; border-radius:50%; background:var(--panel-solid); border:3px solid var(--gold-ink); box-shadow:0 1px 6px rgba(0,0,0,.3) }
-.ck-range::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:var(--panel-solid); border:3px solid var(--gold-ink); box-shadow:0 1px 6px rgba(0,0,0,.3) }
+.ck-range::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; margin-top:9px; border-radius:50%; background:var(--panel-solid); border:3px solid var(--gold-ink); box-shadow:none}
+.ck-range::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:var(--panel-solid); border:3px solid var(--gold-ink); box-shadow:none}
 .ck-range:focus-visible { outline:none } .ck-range:focus-visible::-webkit-slider-thumb { outline:3px solid var(--ink); outline-offset:2px }
 .ck-note { margin:0; font-size:.75rem; line-height:1.4; color:var(--ink-2) }
 /* a new event while the year plays: one short line under the bar */
 .ck-flash { position:absolute; left:50%; top:calc(100% + 8px); transform:translate(-50%, -6px); width:max-content; max-width:min(92vw, 560px); display:flex; align-items:center; gap:8px; margin:0;
-  padding:10px 16px; border-radius:var(--r); background:var(--ink); color:var(--panel-solid); font-size:.9375rem; font-weight:600; line-height:1.35; box-shadow:0 6px 20px rgba(0,0,0,.25); opacity:0; pointer-events:none; transition:opacity .2s var(--ease), transform .2s var(--ease) }
+  padding:10px 16px; border-radius:var(--r); background:var(--ink); color:var(--panel-solid); font-size:.9375rem; font-weight:600; line-height:1.35; box-shadow:none; opacity:0; pointer-events:none; transition:opacity .2s var(--ease), transform .2s var(--ease) }
 .ck-flash.on { opacity:1; transform:translate(-50%, 0) }
 .ck-flash.warn { background:var(--risk); color:#fff }
 .ck-flash .dv-i { color:var(--gold-ink); flex:none } .ck-flash.warn .dv-i { color:#fff } .ck-flash em { font-style:normal; opacity:.7 }
@@ -125,7 +125,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .hx-bar { position:relative; height:14px; border-radius:7px; background:color-mix(in srgb, var(--kc) 16%, var(--bg-2)); margin:6px 0 2px }
 .hx-fill { position:absolute; left:0; top:0; bottom:0; border-radius:7px; background:linear-gradient(90deg, color-mix(in srgb, var(--kc) 55%, var(--panel-solid)), var(--kc)); transition:width .45s var(--ease) }
 .hx-tk { position:absolute; top:3px; width:2px; height:8px; margin-left:-1px; border-radius:1px; background:var(--ink-3) } .hx-tk.past { background:var(--panel-solid) }
-.hx-dot { position:absolute; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:var(--panel-solid); border:4px solid var(--kc); box-shadow:0 1px 6px rgba(0,0,0,.25); transition:left .45s var(--ease) }
+.hx-dot { position:absolute; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:var(--panel-solid); border:4px solid var(--kc); box-shadow:none; transition:left .45s var(--ease) }
 .hx-ends { display:flex; justify-content:space-between; gap:12px; margin:0; font-size:.875rem; color:var(--ink-2); font-variant-numeric:tabular-nums }
 .hx-row { display:grid; grid-template-columns:20px minmax(0, 1fr); gap:10px; align-items:start; margin:0; padding-top:12px; border-top:1px solid var(--line) }
 .hx-row .dv-i { margin-top:2px; color:var(--gold-ink) } .hx-row span { display:grid; gap:2px } .hx-row small { font-size:.8125rem; color:var(--ink-2) } .hx-row b { font-size:1rem; line-height:1.4 }
@@ -159,16 +159,16 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ss-dot { position:relative; z-index:1; display:grid; place-items:center; width:40px; height:40px; margin-top:8px; border-radius:50%; background:var(--panel-solid); border:2px solid var(--line-2); color:var(--ink-2) }
 .ss-st.ssk-R .ss-dot { color:var(--rice) } .ss-st.ssk-S .ss-dot { color:var(--water) } .ss-st.ssk-U .ss-dot { color:var(--gold-ink) }
 .ss-st.st-done .ss-dot { background:var(--ok); border-color:var(--ok); color:#fff }
-.ss-st.st-now .ss-dot { background:var(--gold); border-color:var(--gold-ink); color:#14110A; box-shadow:0 0 0 5px var(--gold-soft) }
+.ss-st.st-now .ss-dot { background:var(--gold); border-color:var(--gold-ink); color:#14110A; box-shadow:none}
 .ss-card { display:grid; gap:4px; width:100%; padding:14px 16px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); text-align:left; transition:border-color .15s var(--ease), transform .12s var(--ease) }
 .ss-card:active { transform:scale(.99) }
 .ss-st.st-now .ss-card { border:2px solid var(--gold-ink); padding:13px 15px; background:color-mix(in srgb, var(--gold) 7%, var(--panel-solid)) }
 .ss-st.st-done .ss-card { background:var(--bg-2) }
 .ss-l1 { display:flex; align-items:center; justify-content:space-between; gap:10px } .ss-l1 b { font-size:1.0625rem; line-height:1.35 }
-.ss-tag { flex:none; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:11px; background:var(--bg-2); color:var(--ink-2) }
+.ss-tag { flex:none; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:var(--r); background:var(--bg-2); color:var(--ink-2) }
 .ss-st.st-now .ss-tag { background:var(--gold); color:#14110A } .ss-st.st-done .ss-tag { background:var(--panel-solid) }
 .ss-when { font-size:.9375rem; font-weight:600; color:var(--ink-2); font-variant-numeric:tabular-nums } .ss-det { font-size:.875rem; color:var(--ink-2) }
-.ss-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px } .ss-tags em { display:inline-flex; align-items:center; gap:4px; font-style:normal; font-size:.75rem; font-weight:600; padding:3px 10px; border-radius:11px}
+.ss-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px } .ss-tags em { display:inline-flex; align-items:center; gap:4px; font-style:normal; font-size:.75rem; font-weight:600; padding:3px 10px; border-radius:var(--r)}
 .ss-tags .late { background:var(--gold-soft); color:var(--gold-ink) } .ss-tags .salt { background:color-mix(in srgb, var(--risk) 12%, transparent); color:var(--risk) }
 
 /* ---------- Fields ---------- */
@@ -193,7 +193,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .nw-k:active { transform:scale(.97) }
 .nw-q { margin:6px 0 0; font-weight:700; font-size:1rem }
 .nw-step { display:grid; grid-template-columns:var(--tap) minmax(0, 1fr) var(--tap); align-items:center; gap:10px; padding:6px; border-radius:var(--r); background:var(--bg-2) }
-.nw-pm { display:grid; place-items:center; width:var(--tap); height:var(--tap); border-radius:12px; background:var(--panel-solid); border:1px solid var(--line-2); font-size:1.5rem; font-weight:600; line-height:1; color:var(--ink) }
+.nw-pm { display:grid; place-items:center; width:var(--tap); height:var(--tap); border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line-2); font-size:1.5rem; font-weight:600; line-height:1; color:var(--ink) }
 .nw-pm:disabled { opacity:.35 } .nw-pm:active:not(:disabled) { transform:scale(.94) }
 .nw-wk { display:grid; justify-items:center; gap:0 } .nw-wk b { font-size:1.5rem; line-height:1.2; font-variant-numeric:tabular-nums } .nw-wk small { font-size:.8125rem; color:var(--ink-2) }
 .nw-chips { display:flex; flex-wrap:wrap; gap:8px }
@@ -204,7 +204,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .nw-o[aria-pressed="true"] { border:2px solid var(--gold-ink); padding:13px 15px; background:color-mix(in srgb, var(--gold) 7%, var(--panel-solid)) }
 .nw-o:disabled { opacity:.6; cursor:default; background:var(--bg-2) }
 .nw-ot { display:flex; align-items:center; gap:10px } .nw-ot b { font-size:1rem; line-height:1.35 }
-.nw-ot em { margin-left:auto; flex:none; font-style:normal; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:11px; background:var(--ok); color:#fff }
+.nw-ot em { margin-left:auto; flex:none; font-style:normal; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:var(--r); background:var(--ok); color:#fff }
 .nw-rd { flex:none; width:20px; height:20px; border-radius:50%; border:2px solid var(--line-2); background:var(--panel-solid) }
 .nw-o[aria-pressed="true"] .nw-rd { border:6px solid var(--gold-ink) }
 .nw-os { padding-left:30px; font-size:.875rem; line-height:1.4; color:var(--ink-2) }
@@ -268,7 +268,7 @@ body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom
 /* icon holders: square-cut, like everything else */
 .hx-ic, .t-ti, .t-fi, .t-aki, .nw-ki, .t-tic { border-radius:var(--r) !important }
 .ss-dot { border-radius:var(--r) }
-.ss-st.st-now .ss-dot { box-shadow:0 0 0 5px var(--gold-soft) }
+.ss-st.st-now .ss-dot { box-shadow:none}
 
 /* the paddy scene at the top of the crop card */
 .hx { padding-top:0 }

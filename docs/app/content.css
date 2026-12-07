@@ -226,7 +226,7 @@ body:not(.field-mode) .q15-tap { display: none }
 .track input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--gold) var(--p), var(--line-2) var(--p)) }
 .track input[type=range]::-moz-range-track { height: 2px; background: var(--line-2) }
 .track input[type=range]::-moz-range-progress { height: 2px; background: var(--gold) }
-.track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold-ink); box-shadow: 0 0 0 4px var(--gold-soft) }
+.track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold-ink); box-shadow: none}
 .track input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold-ink) }
 .ticks { position: absolute; left: 11px; right: 11px; top: 50%; display: flex; justify-content: space-between; pointer-events: none }
 .ticks i { width: 1px; height: 8px; margin-top: 6px; background: var(--ink-3) }
@@ -479,7 +479,7 @@ body.field-mode .track { display: none }
 
 /* ---------- tour, lab guide, offline note ---------- */
 .gd { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tk-h) + 16px); transform: translateX(-50%); width: min(440px, calc(100vw - 32px));
-  padding: 1rem; border: 1px solid var(--gold-ink); border-radius: var(--r); background: var(--panel-solid); box-shadow: 0 30px 80px rgba(0,0,0,.6) }
+  padding: 1rem; border: 1px solid var(--gold-ink); border-radius: var(--r); background: var(--panel-solid); box-shadow: none}
 .gd { left: auto; right: calc(var(--drawer-w) + 16px); transform: none }
 .gd-n { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; color: var(--gold-ink) }
 .gd-act { display: flex; align-items: center; gap: .4rem }

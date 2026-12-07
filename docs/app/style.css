@@ -267,7 +267,7 @@ body.drawer-open .fx-c.tr, body.drawer-open .fx-c.br { right: calc(var(--drawer-
   position: absolute; top: calc(100% + 10px); right: 0; z-index: 35;
   width: 320px; max-height: calc(100dvh - var(--top-h) - 24px); overflow: auto;
   padding: 1rem; border-radius: var(--r);
-  display: none; box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  display: none; box-shadow: none;
 }
 #gearBtn[aria-expanded="true"] + #setPanel { display: block; animation: popIn .22s var(--ease) }
 #setPanel > .eyebrow { margin-bottom: .75rem; color: var(--gold-ink) }
@@ -360,7 +360,7 @@ body:not(.has-site) #metaLinks { opacity: 0; visibility: hidden }
   width: 236px; margin: 16px 0 0 16px; padding: .75rem .85rem .8rem; border-radius: var(--r);
   opacity: 0; transform: translateY(4px);
   transition: opacity .15s, transform .2s var(--ease);
-  box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  box-shadow: none;
 }
 #hoverCard.show { opacity: 1; transform: none }
 #hoverCard::before { opacity: 1 }
@@ -379,7 +379,7 @@ body:not(.has-site) #metaLinks { opacity: 0; visibility: hidden }
   top: var(--top-h); right: 0; bottom: 0; width: var(--drawer-w);
   display: flex; flex-direction: column;
   border-width: 0 0 0 1px; border-radius: 0;
-  box-shadow: -30px 0 80px rgba(0,0,0,.5);
+  box-shadow: none;
   transform: translateX(100%); visibility: hidden;
   transition: transform .42s var(--ease), visibility 0s .42s;
 }
@@ -473,7 +473,7 @@ body.drawer-open #ticker { right: var(--drawer-w) }
   max-height: min(86vh, 900px); padding: 0; overflow: hidden;
   border: 1px solid var(--line-2); border-radius: var(--r);
   background: var(--panel-solid); color: var(--ink);
-  box-shadow: 0 40px 120px rgba(0,0,0,.7);
+  box-shadow: none;
 }
 #modal[open] { display: flex; flex-direction: column; animation: modalIn .3s var(--ease) }
 #modal::backdrop { background: rgba(0,0,0,.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px) }
@@ -507,7 +507,7 @@ body.drawer-open #ticker { right: var(--drawer-w) }
   max-width: min(460px, calc(100vw - 32px)); padding: .75rem 1rem .75rem 1.1rem;
   border: 1px solid var(--line-2); border-left: 2px solid var(--gold-ink); border-radius: var(--r);
   background: var(--panel-solid); color: var(--ink); font-size: .875rem;
-  box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  box-shadow: none;
   opacity: 0; visibility: hidden; transform: translate(-50%, 10px); pointer-events: none;
   transition: opacity .25s, transform .3s var(--ease), visibility 0s .3s;
 }
@@ -576,7 +576,7 @@ body.field-mode #topbar .seg button { min-height: 38px; font-size: .8125rem }
     top: auto; left: 0; right: 0; bottom: 0; width: auto;
     max-height: min(88vh, calc(100dvh - var(--top-h) - 52px));
     border-width: 1px 0 0; border-radius: 16px 16px 0 0;
-    box-shadow: 0 -24px 60px rgba(0,0,0,.6);
+    box-shadow: none;
     transform: translateY(100%);
   }
   body.drawer-open #drawer { transform: none }
@@ -656,7 +656,7 @@ body.calm #modal::backdrop { -webkit-backdrop-filter: none; backdrop-filter: non
     padding: 4px max(16px, env(safe-area-inset-right, 0px)) 4px max(16px, env(safe-area-inset-left, 0px)) }
   #areaDock::-webkit-scrollbar { display: none }
   #areaDock .ad-l { flex: none; font: 500 .8125rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink) }
-  #areaDock button { flex: none; scroll-snap-align: start; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  #areaDock button { flex: none; scroll-snap-align: start; min-height: 44px; padding: 0 14px; border-radius: var(--r);
     border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel-solid) 88%, transparent); color: var(--ink); font: 600 .9375rem/1 var(--font); cursor: pointer }
   #areaDock button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--on-gold); background: var(--gold) }
   #areaDock button:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
@@ -686,7 +686,7 @@ body.lang-vi #aboutLink{ letter-spacing: 0 }
 body.lang-vi .brand-tag{ letter-spacing: 0 }
 /* drawer: quieter header, clearer step progress */
 .d-head { border-bottom: 0 }
-.d-prog i { height: 3px; border-radius: 2px }
+.d-prog i { height: 3px; border-radius: 2px}
 #dNum { font-variant-numeric: tabular-nums }
 /* ticker: a little more air and a gold rule on the active column */
 .tk { padding-top: 1rem }
