@@ -87,7 +87,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .mlab .ny3, .yr3 .ny3 { color: var(--gold-ink) }
 .yr3 span { border-top: 1px solid var(--line); text-align: left; padding-left: 2px }
 .green { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin-top: .5rem }
-.green i { display: block; height: 8px; background: var(--rice); border-radius: 1px }
+.green i { display: block; height: 8px; background: var(--rice); border-radius: 1px}
 .glab { font: 500 .8125rem/1.6 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-top: 3px }
 .ykey,
 .fskey,
@@ -129,7 +129,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .s8 h4, .season h4, .wk h4 { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-bottom: .6rem }
 .fsbar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px }
 .fs { display: grid; gap: 3px; text-align: center }
-.fs i { display: block; height: 18px; border-radius: 1px }
+.fs i { display: block; height: 18px; border-radius: 1px}
 .fs.wet i { background: var(--water) }
 .fs.dry i { background: color-mix(in srgb, var(--water) 30%, var(--bg-2)) }
 .fs.salt i { background: var(--risk) }
@@ -158,7 +158,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .months button.w i { background: color-mix(in srgb, var(--water) 55%, transparent) }
 .months button.s { border-bottom: 2px solid var(--risk) }
 .months button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--on-gold) }
-.months button[aria-pressed="true"] span { background: var(--gold); padding: 2px 3px; border-radius: 2px }
+.months button[aria-pressed="true"] span { background: var(--gold); padding: 2px 3px; border-radius: 2px}
 .s-now { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .7rem 0 .4rem }
 .s-now b { font: 700 1.125rem/1 var(--font); margin-right: .3rem }
 .s-chip, .f-alert { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .5rem; border-radius: 2px; border: 1px solid var(--line-2);
@@ -277,14 +277,14 @@ body.field-mode .track { display: none }
 .cards.shimmer10 .card { animation: shim .5s var(--ease) }
 @keyframes shim { 40% { border-color: var(--gold-ink) } }
 .c-top { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem }
-.ribbon { font: 600 .8125rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--on-gold); background: var(--gold); padding: .3rem .45rem; border-radius: 2px }
+.ribbon { font: 600 .8125rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--on-gold); background: var(--gold); padding: .3rem .45rem; border-radius: 2px}
 .c-tags { display: inline-flex; flex-wrap: wrap; gap: .3rem }
 .tag { display: inline-flex; align-items: center; font: 500 .8125rem/1.3 var(--font); letter-spacing: 0; text-transform: none; padding: .25rem .45rem; border: 1px solid var(--line-2); border-radius: 2px; color: var(--ink-2) }
 .tag.now { color: var(--water); border-color: color-mix(in srgb, var(--water) 50%, transparent) }
 .tag.warn { color: var(--risk); border-color: color-mix(in srgb, var(--risk) 55%, transparent) }
 .card h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2 }
 .mini{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px }
-.mini i { display: block; height: 12px; border-radius: 1px }
+.mini i { display: block; height: 12px; border-radius: 1px}
 
 /* month codes: rice, upland crop, shrimp, rest; salt marked in red underneath */
 .m-R, .m-T, .sk-R, .k-R, .k-T { background: var(--rice) }
@@ -295,16 +295,16 @@ body.field-mode .track { display: none }
 .mini .salt, .strip i.salt, .pp-m.salt i, .ic15-m.salt i { box-shadow: inset 0 -3px 0 var(--risk) }
 .ic15 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px }
 .ic15-m { display: grid; gap: 3px; text-align: center; font: 500 .75rem/1 var(--font); color: var(--ink-2) }
-.ic15-m i { display: block; height: 22px; border-radius: 2px }
-.ic15-m b { display: block; height: 4px; border-radius: 2px }                 /* Advanced: rainy or dry month, under its tile */
+.ic15-m i { display: block; height: 22px; border-radius: 2px}
+.ic15-m b { display: block; height: 4px; border-radius: 2px}                 /* Advanced: rainy or dry month, under its tile */
 .ic15.has-w { row-gap: 8px }
 .ic15-key .sep { width: 1px; height: 12px; background: var(--line-2); align-self: center }
-.ic15-key .sep ~ span i { width: 16px; height: 4px; border-radius: 2px }   /* rain swatches are bars, like the bar under each month, so "Mưa" is not mistaken for "Tôm" */
+.ic15-key .sep ~ span i { width: 16px; height: 4px; border-radius: 2px}   /* rain swatches are bars, like the bar under each month, so "Mưa" is not mistaken for "Tôm" */
 .ic15-m.k-R i { background: var(--rice) } .ic15-m.k-U i { background: var(--gold-2) } .ic15-m.k-S i { background: var(--water) } .ic15-m.k-F i { background: var(--line-2) }
 .ic15-m.k-R, .ic15-m.k-U, .ic15-m.k-S, .ic15-m.k-F { background: none }
 .crop-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem }
 .crop-pick span { font: 500 .8125rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-right: .2rem }
-.crop-pick button { min-height: 44px; padding: .3rem .7rem; border: 1px solid var(--line-2); border-radius: 999px; font-size: .8125rem }
+.crop-pick button { min-height: 44px; padding: .3rem .7rem; border: 1px solid var(--line-2); border-radius:var(--r); font-size: .8125rem }
 .crop-pick button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--gold-ink); background: var(--gold-soft) }
 .match { display: flex; align-items: center; gap: .9rem }
 .match-txt { display: grid; gap: .4rem; flex: 1; min-width: 0 }
@@ -376,7 +376,7 @@ body.field-mode .track { display: none }
 .cal-now { position: absolute; top: -1px; right: -1px; font: 600 .5rem/1 var(--font); letter-spacing: 0; text-transform: none; background: var(--gold); color: var(--on-gold); padding: 3px 6px; border-radius: 0 var(--r) 0 8px }   /* top-right follows the card corner */
 .strip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px }
 .strip > div { display: grid; gap: 3px; text-align: center }
-.strip i { display: block; height: 22px; border-radius: 1px }
+.strip i { display: block; height: 22px; border-radius: 1px}
 .strip span { font: 400 .8125rem/1.3 var(--font); color: var(--ink-3) }
 .strip span.yr { color: var(--gold-ink) }
 .timeline { display: grid; gap: 0; border-left: 1px solid var(--line-2); margin-left: 4px }
@@ -407,7 +407,7 @@ body.field-mode .track { display: none }
 .pp-where { color: var(--ink-2); font-size: .875rem }
 .pp-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px }
 .pp-m { display: grid; gap: 3px; text-align: center; font: 500 .8125rem/1 var(--font); color: var(--ink-2) }
-.pp-m i { display: block; height: 26px; border-radius: 2px }
+.pp-m i { display: block; height: 26px; border-radius: 2px}
 .pp-m.k-R, .pp-m.k-T, .pp-m.k-U, .pp-m.k-S, .pp-m.k-F { background: none }
 .pp-m.k-R i, .pp-m.k-T i { background: var(--rice) } .pp-m.k-U i { background: var(--gold-2) } .pp-m.k-S i { background: var(--water) } .pp-m.k-F i { background: var(--line-2) }
 .pp-m.k-T i { box-shadow: inset 0 0 0 2px var(--gold-ink) }

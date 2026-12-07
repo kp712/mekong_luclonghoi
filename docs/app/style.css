@@ -7,8 +7,8 @@
 /* Bricolage Grotesque, own subset: Basic Latin, Latin-1, Vietnamese and the ‰ sign the web fonts lack (SIL OFL) */
 :root {
   /* Lúa chín: pale rice-yellow ground (60), dark silt ink (30), water-cyan accent (10, fills only; text on it is ink).
-     Bold yellow (--leaf) is for the one hero block per screen. */
-  --bg:#F9EDB8; --bg-2:#F0DD8A; --leaf:#F0D25B;
+     Bold yellow (--straw) is for the one hero block per screen. */
+  --bg:#F9EDB8; --bg-2:#F0DD8A; --straw:#F0D25B;
   --panel:rgba(255,248,220,.94); --panel-solid:#FFF8DC;
   --line:rgba(43,32,22,.22); --line-2:rgba(43,32,22,.55);
   --ink:#2B2016; --ink-2:#4F3F26; --ink-3:#6B5A2E;
@@ -27,7 +27,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg:#241A11; --bg-2:#2E2216; --leaf:#F0D25B;
+  --bg:#241A11; --bg-2:#2E2216; --straw:#F0D25B;
   --panel:rgba(51,39,27,.94); --panel-solid:#33271B;
   --line:rgba(249,237,184,.16); --line-2:rgba(249,237,184,.45);
   --ink:#F9EDB8; --ink-2:#D9C98C; --ink-3:#B3A26B;
@@ -38,7 +38,7 @@
   color-scheme:dark;
 } }
 :root[data-theme="dark"] {
-  --bg:#241A11; --bg-2:#2E2216; --leaf:#F0D25B;
+  --bg:#241A11; --bg-2:#2E2216; --straw:#F0D25B;
   --panel:rgba(51,39,27,.94); --panel-solid:#33271B;
   --line:rgba(249,237,184,.16); --line-2:rgba(249,237,184,.45);
   --ink:#F9EDB8; --ink-2:#D9C98C; --ink-3:#B3A26B;

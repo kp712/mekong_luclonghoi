@@ -30,7 +30,7 @@
 .vn-ramp-s { width: 34px; height: 8px; }
 .vn-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .vn-note { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
-.vn-pill { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--panel-solid); box-shadow: 0 0 0 1px var(--line-2), 0 6px 18px rgba(0,0,0,.22); font-weight: 600; font-size: 14px; }
+.vn-pill { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: var(--r); background: var(--panel-solid); box-shadow: 0 0 0 1px var(--line-2), 0 6px 18px rgba(0,0,0,.22); font-weight: 600; font-size: 14px; }
 .vn-pill em { font-style: normal; font-weight: 500; color: var(--ink-2); }
 .vn-x { width: 40px; height: 40px; border-radius: 10px; color: var(--ink-2); font-size: 16px; }
 .vn-x:hover { background: var(--gold-soft); color: var(--ink); }
@@ -44,7 +44,7 @@
 }
 .vn-grab { display: none; }
 @media (max-width: 760px) {
-  .vn-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 58%; border-radius: 18px 18px 0 0; padding: 8px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .vn-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 58%; border-radius: var(--r) var(--r) 0 0; padding: 8px 16px calc(24px + env(safe-area-inset-bottom)); }
   .vn-grab { display: block; width: 40px; height: 4px; margin: 2px auto 8px; border-radius: 2px; background: var(--line-2); }
 }
 .vn-panel h2 { font-size: 26px; line-height: 1.15; font-weight: 700; padding-right: 44px; margin-top: 2px; }
@@ -55,7 +55,7 @@
 .vn-eye { font-size: 13px; font-weight: 600; color: var(--gold-ink); }
 .vn-sub { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
 .vn-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
-.vn-tabs button { min-height: 38px; padding: 0 12px; border-radius: 19px; border: 1px solid var(--line-2); font-weight: 500; font-size: 14px; }
+.vn-tabs button { min-height: 38px; padding: 0 12px; border-radius: var(--r); border: 1px solid var(--line-2); font-weight: 500; font-size: 14px; }
 .vn-tabs button small { color: var(--ink-3); font-size: 12px; }
 .vn-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--panel-solid); border-color: var(--ink); }
 .vn-tabs button[aria-pressed="true"] small { color: inherit; opacity: .75; }
@@ -94,7 +94,7 @@
 .vn-scores b { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
 .vn-card summary { min-height: 36px; display: flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--gold-ink); cursor: pointer; }
 .vn-card details ul { display: grid; gap: 6px; font-size: 13px; line-height: 1.45; padding-left: 16px; list-style: disc; }
-.vn-golink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 0 16px; border-radius: 22px; background: var(--gold); color: #1B1406; font-weight: 600; text-decoration: none; }
+.vn-golink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 0 16px; border-radius: var(--r); background: var(--gold); color: #1B1406; font-weight: 600; text-decoration: none; }
 .vn-src { display: grid; gap: 6px; padding-left: 20px; list-style: decimal; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 .vn-src a { color: var(--ink-2); }
 .vn-src a:hover { color: var(--gold-ink); }
@@ -150,7 +150,7 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 .vn-fh { padding: 10px 8px 4px; font-size: .6875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3) }
 .vn-fo { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border-radius: 8px; cursor: pointer }
 .vn-fo:hover, .vn-fo[aria-selected="true"] { background: var(--gold-soft) }
-.vn-fo .sg-dot { flex: none; width: 9px; height: 9px; border-radius: 50% }
+.vn-fo .sg-dot { flex: none; width: 9px; height: 9px; border-radius: 50%}
 .vn-fo span { flex: 1; min-width: 0; display: grid }
 .vn-fo b { font-size: .875rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .vn-fo small { font-size: .75rem; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
@@ -186,10 +186,10 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 #hoverCard.vn-hc .hc-name small { display: block; font-size: .75rem; font-weight: 500; color: var(--ink-3) }
 .vn-hc-sub { margin: 2px 0 0; font-size: .75rem; color: var(--ink-3) }
 #hoverCard .vn-hc-bars { height: 72px; gap: 3px; margin-top: .6rem }
-#hoverCard .vn-hc-bars .hb .w { left: 45%; right: 45%; background: color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 1px }
+#hoverCard .vn-hc-bars .hb .w { left: 45%; right: 45%; background: color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 1px}
 #hoverCard .vn-hc-bars .hb .r { left: 12%; right: 12%; border-radius: 2px 2px 0 0; transform-origin: bottom; animation: vnGrow .45s var(--ease) both }
 #hoverCard .vn-hc-bars .hb:nth-child(2n) .r { animation-delay: .03s } #hoverCard .vn-hc-bars .hb:nth-child(3n) .r { animation-delay: .06s }
-#hoverCard .vn-hc-bars .hb.now { background: color-mix(in srgb, var(--gold) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold-ink) 70%, transparent); border-radius: 3px }
+#hoverCard .vn-hc-bars .hb.now { background: color-mix(in srgb, var(--gold) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold-ink) 70%, transparent); border-radius: 3px}
 @keyframes vnGrow { from { transform: scaleY(0) } to { transform: none } }
 #hoverCard.vn-hc .hc-m .on { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
 #hoverCard .vn-heat i { background: #E5793A }

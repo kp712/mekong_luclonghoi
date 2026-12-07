@@ -218,9 +218,9 @@ const Dash = (() => {
     const d = document.createElement("div"); d.id = "dv";
     d.innerHTML = `<section id="dvClock" class="dv-clock" aria-labelledby="ckDate"><h1 class="sr">Mekong Rotation Explorer</h1><div class="ck-in">
         <div class="ck-row"><button type="button" id="ckPlay" class="ck-play"></button>
-          <div class="ck-d"><b id="ckDate"></b><small id="ckSub" class="ck-sub"></small></div>
+          <div class="ck-d"><span id="ckDay" class="ck-day" aria-hidden="true"></span><div class="ck-dt"><b id="ckDate"></b><small id="ckSub" class="ck-sub"></small></div></div>
           <div id="ckHz" class="ck-hz" role="group"><button type="button" data-hz="1"></button><button type="button" data-hz="2"></button><button type="button" data-hz="3"></button></div></div>
-        <div class="ck-row2"><div class="ck-track"><div id="ckMap" class="ck-map" aria-hidden="true"></div><div id="ckYrs" class="ck-yrs" aria-hidden="true"></div><input id="ckRange" class="ck-range" type="range" min="0" max="52" step="1" value="0"></div>
+        <div class="ck-row2"><button type="button" id="ckPrev" class="ck-step">${ic("back", 18)}</button><div class="ck-track"><div id="ckMap" class="ck-map" aria-hidden="true"></div><div id="ckYrs" class="ck-yrs" aria-hidden="true"></div><input id="ckRange" class="ck-range" type="range" min="0" max="52" step="1" value="0"></div><button type="button" id="ckNext" class="ck-step go">${ic("back", 18)}</button>
           <button type="button" id="ckReset" class="ck-reset" hidden>${ic("back", 16)}<span></span></button></div>
         <p id="ckNote" class="ck-note" hidden></p></div><p id="ckFlash" class="ck-flash" role="status" aria-live="polite"></p></section>
       <main id="dvPanel" class="dv-page" aria-labelledby="dvH"></main>
@@ -701,7 +701,7 @@ const Dash = (() => {
   Object.assign(W.vi, {
     demoB: "Xem thử với ruộng mẫu", demoP: "Ruộng mẫu ở khu vực Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
     navLabel: "Các trang", waterW: (w) => `Nước ${w.toLowerCase()}`, navToday: "Hôm nay", navSeason: "Mùa vụ", navPlan: "Kế hoạch", navData: "Số liệu", navFields: "Ruộng",
-    clkToday: "Bây giờ", clkNow: "Bây giờ", clkSim: (y) => `Xem thử năm ${y}`, clkPlay: (y) => `Chạy thử ${y} năm tới`, clkPause: "Tạm dừng", clkReset: "Về hôm nay", clkSlider: (y) => `Kéo để xem thử một ngày trong ${y} năm tới`,
+    clkToday: "Bây giờ", clkNow: "Bây giờ", clkSim: (y) => `Xem thử năm ${y}`, clkPlay: (y) => `Chạy thử ${y} năm tới`, clkPause: "Tạm dừng", clkReset: "Về hôm nay", clkPrev: "Lùi một tuần", clkNext: "Lật sang tuần sau", clkSlider: (y) => `Kéo để xem thử một ngày trong ${y} năm tới`,
     hzH: "Xem thử bao xa", hzL: (y) => `${y} năm`,
     clkNote: (y2) => `Đang xem thử: không lưu gì. Mưa, nước và độ mặn là trung bình nhiều năm, không phải dự báo.${y2 ? " Năm 2–3 dùng năm điển hình (dự báo El Niño chỉ cho mùa này)." : ""}`,
     heroRest: "Ruộng đang nghỉ", dayOf: (a, b) => `ngày ${a}/${b}`, daysTo: { R: "ngày nữa gặt", S: "ngày nữa thu tôm", U: "ngày nữa thu hoạch" }, daysSow: (k, n) => `ngày nữa ${k === "S" ? "thả" : "sạ"} ${n}`,
@@ -740,7 +740,7 @@ const Dash = (() => {
   Object.assign(W.en, {
     demoB: "Try a sample field", demoP: "A sample field in the Mỹ Xuyên area, with rice 6 weeks from harvest. You can delete it any time.", demoN: "Sample field",
     navLabel: "Pages", waterW: (w) => `${w} water`, navToday: "Today", navSeason: "Season", navPlan: "Plan", navData: "Data", navFields: "Fields",
-    clkToday: "Now", clkNow: "Now", clkSim: (y) => `Preview · year ${y}`, clkPlay: (y) => `Play the next ${y} year${y > 1 ? "s" : ""}`, clkPause: "Pause", clkReset: "Back to today", clkSlider: (y) => `Drag to preview a day in the next ${y} year${y > 1 ? "s" : ""}`,
+    clkToday: "Now", clkNow: "Now", clkSim: (y) => `Preview · year ${y}`, clkPlay: (y) => `Play the next ${y} year${y > 1 ? "s" : ""}`, clkPause: "Pause", clkReset: "Back to today", clkPrev: "Back one week", clkNext: "Flip to next week", clkSlider: (y) => `Drag to preview a day in the next ${y} year${y > 1 ? "s" : ""}`,
     hzH: "How far to preview", hzL: (y) => `${y} yr`,
     clkNote: (y2) => `Preview only: nothing is saved. Rain, water and salt are long-term averages, not a forecast.${y2 ? " Years 2–3 use the typical year (the El Niño outlook covers this season only)." : ""}`,
     heroRest: "Field is resting", dayOf: (a, b) => `day ${a}/${b}`, daysTo: { R: "days to harvest", S: "days to shrimp harvest", U: "days to harvest" }, daysSow: (k, n) => `days to ${k === "S" ? "stock" : "sow"} ${n}`,
@@ -1057,6 +1057,8 @@ const Dash = (() => {
     const sp = Season.span(hz()), d = Season.now(), rl = Season.real(), on2 = Season.simOn(), pl = Sim.playing();
     const pb = $("#ckPlay"); pb.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">${pl ? PAUSE : PLAY}</svg>`; pb.setAttribute("aria-label", pl ? T("clkPause") : T("clkPlay")(hz())); pb.classList.toggle("on", pl);
     $("#ckDate").textContent = fD(on2 ? d : rl);
+    const dd = (on2 ? d : rl).getDate(), dy = $("#ckDay"); if (dy.textContent !== String(dd)) { dy.textContent = dd; dy.classList.remove("flip"); void dy.offsetWidth; dy.classList.add("flip") }
+    const pv = $("#ckPrev"), nx = $("#ckNext"); pv.setAttribute("aria-label", T("clkPrev")); nx.setAttribute("aria-label", T("clkNext")); pv.disabled = Sim.week() <= 0; nx.disabled = Sim.week() >= sp.weeks;
     $("#ckSub").innerHTML = on2 ? `<span class="ck-tag">${esc(T("clkSim")(Season.yearOf() + 1))}</span><span class="ck-now">${esc(T("clkNow"))} ${hhmm(rl)}</span>` : `<span class="ck-live" aria-hidden="true"></span><span class="ck-nw">${esc(wday(rl))} · ${hhmm(rl)}</span>`;
     const rg = $("#ckRange"); rg.max = sp.weeks; rg.value = Sim.week(); rg.setAttribute("aria-label", T("clkSlider")(hz())); rg.setAttribute("aria-valuetext", fD(d)); ck.style.setProperty("--p", `${((Sim.week() / sp.weeks) * 100).toFixed(2)}%`);
     const rs = $("#ckReset"); rs.hidden = !on2; rs.querySelector("span").textContent = T("clkReset");
@@ -1114,6 +1116,7 @@ const Dash = (() => {
     if (!e.target.closest) return;
     const nb = e.target.closest("[data-dvnav]"); if (nb) { const v = nb.dataset.dvnav; Sim.stop(); if (v === "plan+") return toMap(fieldSel()); return go(v) }
     if (e.target.closest("#ckPlay")) return Sim.playing() ? Sim.stop() : Sim.play();
+    const fl = e.target.closest("#ckPrev, #ckNext"); if (fl) { Sim.stop(); Sim.to(Sim.week() + (fl.id === "ckNext" ? 1 : -1), false); return }
     if (e.target.closest("#ckReset")) { Sim.reset(); const p = $("#ckPlay"); p && p.focus(); return }
     const hb = e.target.closest("#ckHz [data-hz]"); if (hb) { st.hz = +hb.dataset.hz; save(); const w = Sim.week(), mx = Season.span(hz()).weeks; Sim.stop(); if (w > mx) Sim.to(mx, true); paintClock(); return }
   });

@@ -56,7 +56,7 @@
 .sg-pin-btn.is-hover .sg-p-core, .sg-pin-btn:focus-visible .sg-p-core { transform: scale(1.25); }
 .sg-pin-btn.is-hover .sg-p-ring { opacity: 1; transform: scale(1.12); }
 /* selected: crosshair ticks, brighter, pulse off */
-.sg-p-tick { background: var(--gold, #E3B866); border-radius: 0 !important; opacity: 0; transition: opacity .2s; }
+.sg-p-tick { background: var(--gold, #E3B866); border-radius: 0!important; opacity: 0; transition: opacity .2s; }
 .sg-t-n, .sg-t-s { width: 1px; height: 7px; margin-left: -.5px; }
 .sg-t-e, .sg-t-w { width: 7px; height: 1px; margin-top: -.5px; }
 .sg-t-n { margin-top: -21px; } .sg-t-s { margin-top: 14px; }
@@ -222,7 +222,7 @@ body.drawer-open .leaflet-bottom.leaflet-left .sg-key { max-width: calc(100vw - 
 .mk-strip { display: block; width: 56px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #2F7FD0, #2FA36B 25%, #E2B33A 50%, #E5793A 75%, #C8372D) }
 .mk-strip-n { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 12%, transparent), var(--c)) }
 .mk-pop { width: min(340px, calc(100vw - 40px)); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); display: flex; flex-direction: column;
-  background: var(--panel-solid); color: var(--ink); border: 1px solid var(--line-2); border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.35); overflow: hidden;
+  background: var(--panel-solid); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r); box-shadow: 0 16px 40px rgba(0,0,0,.35); overflow: hidden;
   animation: mkUp .22s var(--ease, ease-out) }
 @keyframes mkUp { from { opacity: 0; transform: translateY(8px) } }
 .mk-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line-2) }
