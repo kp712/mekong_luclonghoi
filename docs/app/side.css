@@ -9,7 +9,7 @@
   max-height: calc(100vh - var(--top-h) - 36px); max-height: calc(100dvh - var(--top-h) - 36px);
   overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
   scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
-  padding: 18px 18px 16px; border-radius: 16px;
+  padding: 18px 18px 16px; border-radius: var(--r);
   background: var(--panel); border: 1px solid var(--line-2);
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
   box-shadow: 0 1px 2px color-mix(in srgb, #000 12%, transparent), 0 16px 40px color-mix(in srgb, #000 22%, transparent);
@@ -31,7 +31,7 @@
 .sd-chip {
   --lv: var(--gold);
   display: inline-flex; align-items: center; gap: 6px; flex: none;
-  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  padding: 3px 10px; border-radius:var(--r); white-space: nowrap;
   font-size: .8125rem; font-weight: 600; color: var(--ink);
   background: color-mix(in srgb, var(--lv) 13%, var(--panel-solid));
   border: 1px solid color-mix(in srgb, var(--lv) 42%, transparent);
@@ -43,7 +43,7 @@
 .sd-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px }
 .sd-row {
   width: 100%; min-height: 58px; display: flex; align-items: center; gap: 12px;
-  padding: 9px 10px 9px 12px; border-radius: 12px; text-align: left; cursor: pointer;
+  padding: 9px 10px 9px 12px; border-radius: var(--r); text-align: left; cursor: pointer;
   background: var(--panel-solid); border: 1px solid var(--line); color: var(--ink); font: inherit;
   transition: border-color .2s, background .2s, box-shadow .2s;
 }
@@ -64,7 +64,7 @@
 .sd-ex:hover { color: var(--ink) }
 .sd-ex svg, .sd-open svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
 .sd-open {
-  width: 100%; justify-content: space-between; margin-top: 0; padding: 0 16px; border-radius: 12px;
+  width: 100%; justify-content: space-between; margin-top: 0; padding: 0 16px; border-radius: var(--r);
   background: var(--ink); color: var(--panel-solid); border: 0;
 }
 .sd-open:hover svg { transform: translateX(2px) }
@@ -79,7 +79,7 @@
 /* the month slider inside the panel (extra.js builds it; side.js moves it here on desktop) */
 #side #d5Month {
   position: static; inset: auto; width: auto; z-index: auto;
-  padding: 14px; border-radius: 12px; opacity: 1; visibility: visible; pointer-events: auto;
+  padding: 14px; border-radius: var(--r); opacity: 1; visibility: visible; pointer-events: auto;
   background: var(--bg-2); border: 0; box-shadow: none;
   -webkit-backdrop-filter: none; backdrop-filter: none; transition: none;
 }
@@ -94,7 +94,7 @@
 .sd-mon b { font-size: 1rem; font-weight: 700; color: var(--ink) }
 .sd-mon span { font-size: .8125rem; color: var(--ink-2) }
 .sd-stats { margin: 10px 0 0; display: grid; gap: 8px }
-.sd-stat { padding: 12px 14px; border-radius: 12px; background: var(--panel-solid); border: 1px solid var(--line) }
+.sd-stat { padding: 12px 14px; border-radius: var(--r); background: var(--panel-solid); border: 1px solid var(--line) }
 .sd-stat dt { font-size: .8125rem; font-weight: 600; color: var(--ink-2) }
 .sd-stat dd { margin: 0 }
 .sd-stat dd:nth-of-type(1) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px }
@@ -104,7 +104,7 @@
 .sd-stat .sd-src { margin-top: 4px; font-size: .8125rem; color: var(--ink-2) }
 .sd-stat .sd-say { margin-top: 6px; font-size: .875rem; color: var(--ink) }
 .sd-bars { margin-top: 8px; display: grid; gap: 4px }
-.sd-bars i { display: block; height: 6px; min-width: 4px; border-radius: 3px }
+.sd-bars i { display: block; height: 6px; min-width: 4px; border-radius: 3px}
 .sd-bars .r { background: var(--water) }
 .sd-bars .n { background: color-mix(in srgb, var(--ink) 30%, transparent) }
 
@@ -113,7 +113,7 @@
 #sdFoot > .sd-open + .sd-other { margin-top: 14px }
 .sd-chips { display: flex; flex-wrap: wrap; gap: 6px }
 .sd-chips button {
-  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius:var(--r);
   background: var(--panel-solid); border: 1px solid var(--line-2); color: var(--ink); font: 600 .875rem var(--font); cursor: pointer;
 }
 .sd-chips button:hover { border-color: color-mix(in srgb, var(--ink) 40%, transparent) }
@@ -133,13 +133,13 @@ body.calm #side, body.calm .sd-row { transition: none }
 
 /* ---------- area HUD: small data-only box; click opens the full box ---------- */
 .sd-hudh { display: flex; align-items: center; justify-content: space-between; gap: 8px }
-.sd-hudbtn { font-size: .75rem; font-weight: 600; color: var(--gold); padding: 4px 0; min-height: 28px }
+.sd-hudbtn { font-size: .75rem; font-weight: 600; color: var(--gold-ink); padding: 4px 0; min-height: 28px }
 #side.is-hud #sdTop { cursor: pointer }
 #side.is-hud .sd-mon, #side.is-hud .sd-say, #side.is-hud .sd-bars, #side.is-hud .sd-src, #side.is-hud #sdFoot { display: none }
 #side:is(.is-hud, .is-prov) .sd-h { font-size: 1.0625rem }
 #side.is-hud .sd-title { margin-top: 2px }
 #side:is(.is-hud, .is-prov) .sd-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px }
-#side:is(.is-hud, .is-prov) .sd-stat { padding: 7px 8px; border-radius: 10px }
+#side:is(.is-hud, .is-prov) .sd-stat { padding: 7px 8px; border-radius: var(--r)}
 #side:is(.is-hud, .is-prov) .sd-stat dt { font-size: .6875rem; line-height: 1.25 }
 #side:is(.is-hud, .is-prov) .sd-stat dd b { font-size: 1rem }
 #side.is-hud .sd-stat dd span { display: none }
