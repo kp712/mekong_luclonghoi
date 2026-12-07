@@ -357,7 +357,7 @@ body.dv-on .rm-ic { border-radius:var(--r) }
 .hx-scene .sc-pan { stroke-width:3.2; stroke-dasharray:2.4 1.4 }
 /* smooth press feedback on everything tappable in the dashboard */
 body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit) { transition:transform .16s cubic-bezier(.2,.8,.2,1), background-color .16s, border-color .16s }
-body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit):active { transform:scale(.98) }
+body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit):active { transform:translateY(2px) }
 @media (prefers-reduced-motion:reduce) { body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit) { transition:none } }
 /* field chip: the badge sits inside the outline, with the name right next to it */
 .t-field { gap:10px; min-height:52px; padding:5px 14px 5px 5px; border-width:2px; border-radius:var(--r); text-align:left }
@@ -411,3 +411,8 @@ body.dv-on .a-line .ax { font-size:12px } body.dv-on .a-gauge text { font-size:1
 .nv-plan .nv-fab { box-shadow:0 4px 12px rgb(0 0 0 / .28) }   /* a plain lift, not a coloured glow */
 .ss-card, .fl-it, .dv-rm { border-color:var(--frame) }
 .ss-st.st-now .ss-card { border-color:var(--gold-ink) }
+/* a tap is answered by a 2px press; the nav's cyan tick grows from the middle when a tab turns on */
+@media (prefers-reduced-motion:no-preference) {
+  .nv-b[aria-current="page"]::before { animation:nvTick .18s var(--ease) }
+  @keyframes nvTick { from { transform:scaleX(0) } }
+}
