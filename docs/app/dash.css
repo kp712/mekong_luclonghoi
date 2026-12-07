@@ -138,7 +138,7 @@ body:not(.dv-on) #dvPanel { display:none }
 .dv-welcome h3 { margin:0 0 8px; font-size:1.5rem; line-height:1.25 } .dv-welcome > p { margin:0 auto; color:var(--ink-2); max-width:44ch }
 .dv-wsteps { list-style:none; padding:0; margin:20px 0; display:grid; gap:8px; text-align:left }
 .dv-wsteps li { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:var(--r); background:var(--bg-2); font-weight:600 }
-.dv-wsteps b { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:50%; background:var(--gold); color:#14110A }
+.dv-wsteps b { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:var(--r); background:var(--gold); color:#14110A }
 .dv-welcome .dv-addbig { font-size:1.0625rem; min-height:56px }
 .dv-welcome .sd-note { margin-top:14px !important }
 
@@ -268,7 +268,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .a-mstrip button { position:relative; display:grid; justify-items:center; gap:3px; padding:7px 0 0; min-height:52px; border-radius:var(--r); background:var(--bg); color:var(--ink-2); border:1px solid transparent; overflow:hidden; transition:transform .15s var(--ease), background .15s }
 .a-mstrip button span { font-size:.6875rem; font-weight:700 }
 .a-mstrip button i { align-self:end; width:100%; height:6px }
-.a-mstrip .lv-ngot i { background:var(--ok) } .a-mstrip .lv-lo i { background:var(--gold) } .a-mstrip .lv-man i { background:var(--risk) }
+.a-mstrip .lv-ngot i { background:var(--ok); height:4px } .a-mstrip .lv-lo i { background:var(--gold) } .a-mstrip .lv-man i { height:8px; background:repeating-linear-gradient(135deg, var(--risk) 0 3px, color-mix(in srgb, var(--risk) 45%, var(--bg)) 3px 6px) }   /* level also shows as height and stripes, not colour alone */
 .a-mstrip button.now::after { content:""; position:absolute; top:4px; right:4px; width:5px; height:5px; border-radius:50%; background:var(--gold) }
 .a-mstrip button.on { background:color-mix(in srgb, var(--straw) var(--sel-p), var(--bg)); border-color:var(--gold-ink); color:var(--ink); transform:translateY(-2px) }
 /* chart: month columns are buttons */
@@ -317,7 +317,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .z-dl dt { display:flex; align-items:center; gap:6px; font-weight:700; color:var(--gold-ink) } .z-dl dd { margin:4px 0 0; font-size:.875rem; color:var(--ink-2) }
 .z-steps { margin:0; padding:0; list-style:none; counter-reset:st; display:grid; gap:8px }
 .z-steps li { counter-increment:st; display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:start; font-size:.9375rem }
-.z-steps li::before { content:counter(st); display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--gold); color:#14110A; font-weight:800 }
+.z-steps li::before { content:counter(st); display:grid; place-items:center; width:28px; height:28px; border-radius:var(--r); background:var(--gold); color:#14110A; font-weight:800 }
 .a-job.sm { font-size:.9375rem; font-weight:600 }
 .z-why { margin:0; padding-left:18px; display:grid; gap:8px; font-size:.875rem; color:var(--ink-2) }
 .z-sc div { grid-template-columns:minmax(0, 1fr) 2fr 36px; font-size:.875rem }
@@ -361,7 +361,7 @@ body.dv-zoomed { overflow:hidden }
 .s-warn p { display:flex; align-items:center; gap:6px }
 
 .dv-delq { display:grid; gap:10px; justify-items:center; text-align:center }
-.dv-delico { display:grid; place-items:center; width:64px; height:64px; border-radius:50%; color:var(--risk); background:color-mix(in srgb, var(--risk) 14%, transparent) }
+.dv-delico { display:grid; place-items:center; width:64px; height:64px; border-radius:var(--r); color:var(--risk); background:color-mix(in srgb, var(--risk) 14%, transparent) }
 .dv-delq .dv-acts { width:100%; margin-top:6px }
 .dv-delyes { background:var(--risk) !important; color:#fff !important; border-color:var(--risk) !important }
 .s-acts { grid-template-columns:1fr 1fr }
@@ -377,7 +377,7 @@ body.dv-zoomed { overflow:hidden }
 .dv-sug li { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:4px 10px; align-items:start; padding:10px 12px; border-radius:var(--r); background:var(--bg-2) }
 .dv-sug li.warn { background:color-mix(in srgb, var(--risk) 12%, var(--bg-2)) }
 .dv-sug li p { margin:0; font-size:.9375rem; line-height:1.45; color:var(--ink) }
-.dv-sug .sg-i { width:32px; height:32px; display:grid; place-items:center; border-radius:50%; background:color-mix(in srgb, var(--gold) 16%, transparent); color:var(--gold-ink) }
+.dv-sug .sg-i { width:32px; height:32px; display:grid; place-items:center; border-radius:var(--r); background:color-mix(in srgb, var(--gold) 16%, transparent); color:var(--gold-ink) }
 .dv-sug li.warn .sg-i { background:color-mix(in srgb, var(--risk) 18%, transparent); color:var(--risk) }
 .dv-sug .sg-a { grid-column:2; justify-self:start; min-height:40px; padding:0 12px; gap:4px; font-size:.875rem }
 
@@ -427,7 +427,7 @@ body.dv-zoomed { overflow:hidden }
 /* suggestions as icon chips: tap one to read it (text stays in aria-label/title for screen readers) */
 .dv-sug h3 .sg-n { margin-left:auto; min-width:22px; height:22px; padding:0 6px; display:grid; place-items:center; border-radius:var(--r); background:var(--bg-2); font:700 .75rem/1 var(--font); color:var(--ink-2) }
 .dv-sug .sg-row { display:flex; flex-wrap:wrap; gap:8px }
-.dv-sug .sg-c { position:relative; width:48px; height:48px; display:grid; place-items:center; border-radius:50%; border:1.5px solid transparent; background:color-mix(in srgb, var(--gold) 14%, var(--bg-2)); color:var(--gold-ink); cursor:pointer; transition:background-color .15s, border-color .15s, transform .12s }
+.dv-sug .sg-c { position:relative; width:48px; height:48px; display:grid; place-items:center; border-radius:var(--r); border:1.5px solid transparent; background:color-mix(in srgb, var(--gold) 14%, var(--bg-2)); color:var(--gold-ink); cursor:pointer; transition:background-color .15s, border-color .15s, transform .12s }
 .dv-sug .sg-c.warn { background:color-mix(in srgb, var(--risk) 16%, var(--bg-2)); color:var(--risk) }
 .dv-sug .sg-c.warn::after { content:""; position:absolute; top:3px; right:3px; width:9px; height:9px; border-radius:50%; background:var(--risk); box-shadow:0 0 0 2px var(--panel-solid) }
 .dv-sug .sg-c.on { border-color:var(--gold-ink); background:color-mix(in srgb, var(--gold) 28%, var(--bg-2)); box-shadow:0 0 0 3px color-mix(in srgb, var(--gold-ink) 25%, transparent) }
@@ -473,7 +473,7 @@ body.dv-zoomed { overflow:hidden }
 .rm-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px }
 .rm-it { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:12px; align-items:start; padding:14px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line-2) }
 .rm-it.now { border:2px solid var(--gold-ink); box-shadow:0 0 0 4px color-mix(in srgb, var(--gold-ink) 18%, transparent) }
-.rm-ic { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:color-mix(in srgb, var(--rice) 18%, transparent); color:var(--rice) }
+.rm-ic { display:grid; place-items:center; width:52px; height:52px; border-radius:var(--r); background:color-mix(in srgb, var(--rice) 18%, transparent); color:var(--rice) }
 .rm-it.k-har .rm-ic { background:color-mix(in srgb, var(--upland) 20%, transparent); color:var(--upland) }
 .rm-tx { display:grid; gap:2px; min-width:0 }
 .rm-k { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; font-size:.8125rem; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink-2) }
@@ -552,7 +552,7 @@ body.dv-zoomed { overflow:hidden }
 .dv-sug.deck[style*="--left:0"] .sg-stack::before, .dv-sug.deck[style*="--left:0"] .sg-stack::after, .dv-sug.deck[style*="--left:1"] .sg-stack::after { display:none }
 .dv-sug.deck .sg-p { position:relative; z-index:1; display:flex; flex-direction:column; gap:10px; padding:18px; border-radius:var(--r); border:1px solid var(--line-2); border-left:1px solid var(--line-2); background:color-mix(in srgb, var(--gold) 8%, var(--bg-2)); min-height:150px }
 .dv-sug.deck .sg-p.warn { background:color-mix(in srgb, var(--risk) 10%, var(--bg-2)); border-color:color-mix(in srgb, var(--risk) 45%, var(--line-2)) }
-.dv-sug.deck .sg-big { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:color-mix(in srgb, var(--gold) 18%, transparent); color:var(--gold-ink) }
+.dv-sug.deck .sg-big { display:grid; place-items:center; width:52px; height:52px; border-radius:var(--r); background:color-mix(in srgb, var(--gold) 18%, transparent); color:var(--gold-ink) }
 .dv-sug.deck .sg-p.warn .sg-big { background:color-mix(in srgb, var(--risk) 18%, transparent); color:var(--risk) }
 .dv-sug.deck .sg-t { margin:0; font-size:1.125rem; font-weight:600; line-height:1.4; color:var(--ink) }
 .dv-sug.deck .a-src { margin-top:auto }
@@ -563,7 +563,7 @@ body.dv-zoomed { overflow:hidden }
 .sg-nav { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .dv-sug.deck .sg-row { flex-wrap:nowrap; gap:6px; justify-content:center }
 .dv-sug.deck .sg-c { width:44px; height:44px }
-.sg-arr { display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); cursor:pointer }
+.sg-arr { display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); cursor:pointer }
 .sg-arr:hover { border-color:var(--gold-ink) } .sg-arr:focus-visible { outline:3px solid var(--water); outline-offset:2px }
 @media (prefers-reduced-motion: reduce) { .dv-sug.flip-f .sg-p, .dv-sug.flip-b .sg-p { animation:none !important } }
 

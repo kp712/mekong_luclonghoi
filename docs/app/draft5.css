@@ -91,7 +91,7 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
   border-radius: 12px; border: 1.5px solid var(--line-2); background: color-mix(in srgb, var(--ink) 3%, transparent); color: var(--ink-2);
   font: 600 .875rem/1.15 var(--font); text-align: center; cursor: pointer; transition: border-color .15s, background-color .15s, color .15s, transform .12s }
 .sz-o.sz-R { --c: var(--rice) } .sz-o.sz-S { --c: var(--shrimp) } .sz-o.sz-U { --c: var(--upland) } .sz-o.sz-rest { --c: var(--ink-3) }
-.sz-ic { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent) }
+.sz-ic { width: 36px; height: 36px; display: grid; place-items: center; border-radius:var(--r); color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent) }
 .sz-t { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .sz-o:active { transform: scale(.96) }
 .sz-o[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--ink); box-shadow: inset 0 0 0 1px var(--c) }
@@ -136,7 +136,7 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 .sz-quick > div { display: flex; flex-wrap: wrap; gap: 6px }
 .sz-ex { min-height: 44px; padding: 6px 12px; border-radius: var(--r); border: 1.5px solid var(--line-2); color: var(--ink); font: 600 .875rem/1.2 var(--font); cursor: pointer }
 .sz-ex[aria-pressed="true"] { border-color: var(--gold-ink); background: var(--gold-soft) }
-.sz-n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: var(--gold); color: #1a1408; font-size: .8125rem; font-weight: 800 }
+.sz-n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius:var(--r); background: var(--gold); color: #1a1408; font-size: .8125rem; font-weight: 800 }
 .sz-year { display: grid; gap: 4px }
 .sz-year > span { font-size: .875rem; font-weight: 600; color: var(--ink-2) }
 .sz-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px }
@@ -156,7 +156,7 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 .fc-h { margin: 0; font-weight: 700; font-size: .9375rem }
 .sz-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px }
 .sz-checks li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; padding: 8px 10px; border-radius: var(--r); font-size: .9rem; line-height: 1.45 }
-.sz-checks i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-weight: 800; font-size: .8125rem; color: #fff }
+.sz-checks i { display: grid; place-items: center; width: 22px; height: 22px; border-radius:var(--r); font-style: normal; font-weight: 800; font-size: .8125rem; color: #fff }
 .sz-checks .ok { background: color-mix(in srgb, var(--ok) 10%, transparent) } .sz-checks .ok i { background: var(--ok) }
 .sz-checks .no { background: color-mix(in srgb, var(--risk) 10%, transparent) } .sz-checks .no i { background: var(--risk) }
 .sz-checks .mid { background: color-mix(in srgb, var(--gold) 12%, transparent) } .sz-checks .mid i { background: var(--gold) }
@@ -175,7 +175,7 @@ body.dv-on #d5Month { display: none !important }
 .s4-st { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 64px; padding: 10px 12px; border-left: 4px solid transparent }
 .s4-st + .s4-st { border-top: 1px solid var(--line) }
 .s4-st.now { border-left-color: var(--gold-ink); background: var(--gold-soft) }
-.s4-ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); background: color-mix(in srgb, var(--ink) 6%, transparent) }
+.s4-ico { width: 36px; height: 36px; border-radius:var(--r); display: grid; place-items: center; color: var(--ink-2); background: color-mix(in srgb, var(--ink) 6%, transparent) }
 .s4k-R .s4-ico { color: var(--rice); background: color-mix(in srgb, var(--rice) 16%, transparent) }
 .s4k-S .s4-ico { color: var(--water); background: color-mix(in srgb, var(--water) 16%, transparent) }
 .s4k-U .s4-ico { color: var(--gold-ink); background: color-mix(in srgb, var(--gold) 16%, transparent) }
