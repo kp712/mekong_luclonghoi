@@ -115,7 +115,7 @@ body.vn-country #mapKey { display: none; }  /* zoomed out: the country key repla
 @media (max-width: 760px) { #vnBtn span { display: none; } #vnBtn { min-width: 44px; padding: 0 .6rem; } #vnBtn svg { width: 20px; height: 20px; } }
 /* two-way switches in the key and the panel */
 .vn-two { display: flex; padding: 3px; gap: 3px; border-radius: var(--r); background: var(--bg-2); border: 1px solid var(--line); }
-.vn-two button { flex: 1; min-height: 38px; padding: 0 12px; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--ink-2); }
+.vn-two button { flex: 1; min-height: 38px; padding: 0 12px; border-radius: var(--r); font-weight: 600; font-size: 14px; color: var(--ink-2); }
 .vn-two button[aria-pressed="true"] { background: var(--gold); color: #1B1406; }
 .vn-two button:focus-visible{ outline: 2px solid var(--gold-ink); outline-offset: 2px; }
 
@@ -126,7 +126,7 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 .vn-lay-h { margin: 0; font-size: .8125rem; font-weight: 700; color: var(--ink-2) }
 .vn-three, .vn-two { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r); border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel-solid) 60%, transparent) }
 .vn-two { grid-template-columns: 1fr 1fr }
-.vn-three button, .vn-two button { min-height: 40px; padding: 4px 6px; border-radius: 9px; font: 600 .8125rem/1.2 var(--font); color: var(--ink-2); text-wrap: balance }
+.vn-three button, .vn-two button { min-height: 40px; padding: 4px 6px; border-radius: var(--r); font: 600 .8125rem/1.2 var(--font); color: var(--ink-2); text-wrap: balance }
 .vn-three button:hover, .vn-two button:hover { color: var(--ink); background: var(--gold-soft) }
 .vn-three button[aria-pressed="true"], .vn-two button[aria-pressed="true"] { background: var(--gold); color: #1d1a12 }
 .vn-yrs button { min-height: 34px }
@@ -142,13 +142,13 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 .vn-find input::placeholder { color: var(--ink-3) }
 .vn-find input:focus { border-color: var(--gold-ink) }
 .vn-find input::-webkit-search-cancel-button { display: none }
-.vn-loc { position: absolute; right: 4px; width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; color: var(--ink-2) }
+.vn-loc { position: absolute; right: 4px; width: 38px; height: 38px; border-radius: var(--r); display: grid; place-items: center; color: var(--ink-2) }
 .vn-loc:hover { background: var(--gold-soft); color: var(--ink) }
 .vn-loc svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
 .vn-find-list { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; max-height: min(360px, 55vh); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px; list-style: none; border-radius: var(--r); background: var(--panel-solid); box-shadow: none}
 .vn-find:has(.vn-find-msg:not(:empty)) .vn-find-list { top: calc(100% - 18px) }
 .vn-fh { padding: 10px 8px 4px; font-size: .6875rem; font-weight: 700; letter-spacing:0; text-transform:none; color: var(--ink-3) }
-.vn-fo { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border-radius: 8px; cursor: pointer }
+.vn-fo { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border-radius: var(--r); cursor: pointer }
 .vn-fo:hover, .vn-fo[aria-selected="true"] { background: var(--gold-soft) }
 .vn-fo .sg-dot { flex: none; width: 9px; height: 9px; border-radius: 50%}
 .vn-fo span { flex: 1; min-width: 0; display: grid }
@@ -193,7 +193,7 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 @keyframes vnGrow { from { transform: scaleY(0) } to { transform: none } }
 #hoverCard.vn-hc .hc-m .on { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
 #hoverCard .vn-heat i { background: #E5793A }
-.vn-hc-now { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: .55rem 0 0; padding: 7px 9px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: .75rem; color: var(--ink-2) }
+.vn-hc-now { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: .55rem 0 0; padding: 7px 9px; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: .75rem; color: var(--ink-2) }
 .vn-hc-now b { flex-basis: 100%; font-weight: 600; color: var(--ink) }
 .vn-hc-now .up { color: var(--water); font-weight: 600 } .vn-hc-now .down { color: #E5793A; font-weight: 600 } .vn-hc-now .hot { color: var(--risk) }
 #hoverCard .vn-k-none { background: none; outline: 1px dashed var(--line-2) }

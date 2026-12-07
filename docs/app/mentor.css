@@ -35,7 +35,7 @@
 .hb-b.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.hb-b.no{background:color-mix(in srgb,var(--risk) 14%,transparent);color:var(--risk)}
 .hb-leg{list-style:none!important;padding:0!important;display:grid;gap:.5rem}
 .hb-leg li{display:flex;gap:.8rem;align-items:center;min-height:44px}
-.hb-leg i{width:28px;height:28px;border-radius:8px;flex:none;border:1px solid var(--line-2)}
+.hb-leg i{width:28px;height:28px;border-radius:var(--r);flex:none;border:1px solid var(--line-2)}
 .hb-leg div{display:grid}.hb-leg span{font-size:.875rem;color:var(--ink-2)}
 .hb-q{font-weight:600;margin-top:.3rem}
 .hb-seg{display:flex;flex-wrap:wrap;gap:.4rem}

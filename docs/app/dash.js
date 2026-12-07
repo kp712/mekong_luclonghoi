@@ -1210,23 +1210,23 @@ const Dash = (() => {
   const PAPER_CSS = `*{box-sizing:border-box}body{margin:0;background:#fff;color:#1a1a1a;font:13px/1.45 "Be Vietnam Pro",Arial,sans-serif}
 .paper{max-width:820px;margin:0 auto;padding:22px}.pi{display:inline-block;vertical-align:-.2em;flex:none}
 .ph{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid #1a1a1a;padding-bottom:10px}
-.pp-k{margin:0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#666}h1{margin:2px 0;font-size:24px}.who{margin:0;color:#333}
-.pm{display:flex;gap:8px;align-items:center;padding:8px 12px;border:2px solid #b8860b;border-radius:10px;color:#7a5a00}.pm small{display:block;font-size:10px;color:#666}.pm b{font-size:20px}
-h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 6px;color:#444}
-.strip{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}.strip td{text-align:center;padding:5px 2px;border-radius:6px;border:1px solid #ccc;vertical-align:top}
+.pp-k{margin:0;font-size:10px;letter-spacing:.08em;color:#666}h1{margin:2px 0;font-size:24px}.who{margin:0;color:#333}
+.pm{display:flex;gap:8px;align-items:center;padding:8px 12px;border:2px solid #1a1a1a;border-radius:4px;color:#1a1a1a}.pm small{display:block;font-size:10px;color:#666}.pm b{font-size:20px}
+h2{font-size:13px;letter-spacing:.06em;margin:14px 0 6px;color:#444}
+.strip{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}.strip td{text-align:center;padding:5px 2px;border-radius:4px;border:1px solid #ccc;vertical-align:top}
 .strip td b{display:block;font-size:11px}.strip td .pi{display:block;margin:2px auto}
 .c-R{background:#eef6e8}.c-S{background:#e8f1f7}.c-U{background:#fbf3e0}.c-rest{background:#f3f3f3}
 .w{display:inline-flex;align-items:center;gap:2px}.w.ngot{color:#1f8a4c}.w.lo{color:#b8860b}.w.man{color:#c0392b}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;margin:6px 0}.legend span{display:inline-flex;align-items:center;gap:3px}
-.tip{margin:4px 0 10px;padding:6px 10px;background:#fff8e1;border-left:4px solid #b8860b;font-size:12px}
+.tip{margin:4px 0 10px;padding:6px 10px;background:#fff8e1;border-left:4px solid #1a1a1a;font-size:12px}
 .boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mb{border:1.5px solid #999;border-radius:10px;padding:8px 10px;break-inside:avoid;page-break-inside:avoid}.mb.now{border:2.5px solid #b8860b}
+.mb{border:1.5px solid #999;border-radius:4px;padding:8px 10px;break-inside:avoid;page-break-inside:avoid}.mb.now{border:2.5px solid #1a1a1a}
 .mb header{display:flex;align-items:center;gap:8px;border-bottom:1px dashed #bbb;padding-bottom:4px;margin-bottom:6px}
 .mn{font-weight:800;font-size:15px}.cr{display:inline-flex;align-items:center;gap:4px;font-weight:600}.tick{margin-left:auto;font-size:12px;color:#444;white-space:nowrap}
-.job{display:flex;gap:8px;align-items:flex-start;margin:0 0 4px}.job small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#666}.job b{font-size:13.5px}
+.job{display:flex;gap:8px;align-items:flex-start;margin:0 0 4px}.job small{display:block;font-size:10px;letter-spacing:.06em;color:#666}.job b{font-size:13.5px}
 .k-wait{color:#c0392b}.k-wait b{color:#c0392b}.k-sow .pi{color:#1f8a4c}.k-harvest .pi{color:#b8860b}.k-rest .pi{color:#777}.k-tend .pi{color:#2c6e9b}
 .wat{display:flex;gap:6px;align-items:flex-start;margin:0 0 4px;font-size:12px}.wat.ngot{color:#1f6e3c}.wat.lo{color:#7a5a00}.wat.man{color:#c0392b}
-.res{margin:4px 0;padding:6px 8px;background:#f7f7f2;border-radius:8px;font-size:11.5px}.res p{margin:0 0 3px;display:flex;gap:5px;align-items:flex-start}.res .st{font-weight:700;color:#1f8a4c}
+.res{margin:4px 0;padding:6px 8px;background:#f7f7f2;border-radius:4px;font-size:11.5px}.res p{margin:0 0 3px;display:flex;gap:5px;align-items:flex-start}.res .st{font-weight:700;color:#1f8a4c}
 .res ol{margin:2px 0 0;padding-left:18px}.res li{margin:1px 0}
 .nt{margin:6px 0 0;font-size:11px;color:#888;white-space:nowrap;overflow:hidden}
 footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;padding-top:6px}
