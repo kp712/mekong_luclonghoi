@@ -28,7 +28,7 @@
 .cs-src q { display: block; font-style: italic }
 #d5Cost { display: grid; gap: 10px }
 .cs-plan li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 12px; padding: 10px 12px; border-radius: 12px; background: var(--bg-2) }
-.cs-when { font-size: .8125rem; font-weight: 700; color: var(--gold); white-space: nowrap }
+.cs-when { font-size: .8125rem; font-weight: 700; color: var(--gold-ink); white-space: nowrap }
 .cs-what { font-size: .9375rem; color: var(--ink) }
 .cs-plan b { font-size: 1rem; color: var(--ink) }
 @media (max-width: 400px) { .cs-plan li { grid-template-columns: 1fr auto } .cs-when { grid-column: 1 / -1 } }

@@ -12,7 +12,7 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 #ob .ob-shade { position: fixed; inset: 0; background: rgba(8, 16, 13, .55); pointer-events: auto }
 #ob .ob-ring {
   position: fixed; border-radius: 14px; pointer-events: none;
-  box-shadow: 0 0 0 9999px rgba(8, 16, 13, .55), 0 0 0 3px var(--gold);
+  box-shadow: 0 0 0 9999px rgba(8, 16, 13, .55), 0 0 0 3px var(--gold-ink);
   transition: top .25s ease, left .25s ease, width .25s ease, height .25s ease;
 }
 #ob.has-ring .ob-shade { background: transparent }
@@ -24,7 +24,7 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 #ob .ob-step { font-size: .875rem; font-weight: 600; color: var(--ink-2) }
 #ob .ob-card h2 { margin: 4px 0 6px; font-size: 1.25rem; line-height: 1.3; font-weight: 700 }
 #ob .ob-card p { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2) }
-#ob .ob-art { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 10px; border-radius: 14px; background: var(--gold-soft); color: var(--gold) }
+#ob .ob-art { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 10px; border-radius: 14px; background: var(--gold-soft); color: var(--gold-ink) }
 #ob .ob-art svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 #ob .ob-dots { display: flex; gap: 6px; margin: 14px 0 12px }
 #ob .ob-dots i { width: 22px; height: 5px; border-radius: 3px; background: var(--line-2) }
