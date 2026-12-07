@@ -11,7 +11,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .dv-page[data-view="dash"] > *, .dv-page[data-view="season"] > *, .dv-page[data-view="fields"] > * { max-width:720px }
 
 /* ---------- live date bar ---------- */
-.dv-clock { position:fixed; z-index:18; left:0; right:0; top:var(--top-h); background:var(--straw); border-bottom:2px solid var(--ink); color:var(--ink); font-family:var(--font) }
+.dv-clock { --ink:#2B2016; --ink-2:#4F3F26; --ink-3:#6B5A2E; --panel-solid:#FFF8DC; --bg:#F9EDB8; --gold-ink:#2B2016; position:fixed; z-index:18; left:0; right:0; top:var(--top-h); background:var(--straw); border-bottom:2px solid var(--ink); color:var(--ink); font-family:var(--font) }
 .ck-in { max-width:720px; margin:0 auto; padding:8px clamp(16px, 3vw, 24px) 6px; display:grid; gap:4px }
 .dv-clock.sim { box-shadow:inset 0 6px 0 var(--ink) }   /* the leaf's dark binding shows while previewing a future date */
 .ck-row { display:flex; align-items:center; gap:10px; min-height:var(--tap) }
@@ -68,16 +68,16 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 
 /* ---------- bottom bar ---------- */
 .dv-nav { position:fixed; z-index:18; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); align-items:end;
-  min-height:calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); padding:0 4px env(safe-area-inset-bottom, 0px); background:var(--ink); color:var(--bg); font-family:var(--font) }
-.nv-b { position:relative; display:grid; justify-items:center; align-content:center; gap:3px; min-height:var(--nav-h); padding:6px 2px 8px; color:var(--bg) }
+  min-height:calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); padding:0 4px env(safe-area-inset-bottom, 0px); background:var(--bar); color:var(--on-bar); font-family:var(--font) }
+.nv-b { position:relative; display:grid; justify-items:center; align-content:center; gap:3px; min-height:var(--nav-h); padding:6px 2px 8px; color:var(--on-bar) }
 .nv-i { display:grid; place-items:center; width:56px; height:30px }
 .nv-l { font-size:.75rem; font-weight:600; line-height:1.2; text-align:center }
 .nv-b[aria-current="page"] { color:var(--straw) } .nv-b[aria-current="page"]::before { content:""; position:absolute; top:0; left:18%; right:18%; height:4px; background:var(--gold) }
 .nv-b:disabled { opacity:.4; cursor:default }
 .nv-b:active .nv-i { opacity:.6 }
-.nv-plan .nv-fab { display:grid; place-items:center; width:56px; height:56px; margin-top:-24px; border-radius:var(--r); background:var(--gold); color:var(--on-gold); border:4px solid var(--ink); transition:transform .12s var(--ease) }
+.nv-plan .nv-fab { display:grid; place-items:center; width:56px; height:56px; margin-top:-24px; border-radius:var(--r); background:var(--gold); color:var(--on-gold); border:4px solid var(--bar); transition:transform .12s var(--ease) }
 .nv-plan:active .nv-fab { transform:scale(.94) }
-.nv-plan .nv-l { color:var(--bg) }
+.nv-plan .nv-l { color:var(--on-bar) }
 @media (min-width:760px) {
   .dv-nav { left:50%; right:auto; bottom:16px; width:560px; transform:translateX(-50%); border-radius:var(--r); padding:0 8px; min-height:var(--nav-h) }
   body.dv-on .dv-page { padding-bottom:calc(var(--nav-h) + 48px) }
@@ -217,7 +217,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 
 @media (hover:hover) and (pointer:fine) {
   .ss-card:hover, .fl-it:hover, .nw-k:hover, .nw-o:not(:disabled):hover, .nw-chips button:hover, .t-field:hover, .ck-reset:hover { border-color:var(--gold-ink) }
-  .nv-b:not(:disabled):hover { color:var(--ink) } .ck-hz button:hover { color:var(--ink) }
+  .nv-b:not(:disabled):hover { color:var(--straw) } .ck-hz button:hover { color:var(--ink) }
 }
 @media (prefers-reduced-motion:reduce) {
   .ck-live { animation:none } .hx-fill, .hx-dot, .ck-flash, .ss-card, .nv-i { transition:none }
@@ -307,8 +307,8 @@ body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom
 
 /* ---------- bold and big: square-cut cards, thick outlines, large icons (easy to see in the field) ---------- */
 .t-card, .hx, .dv-rm, .ss-card, .fl-it { border-width:2px !important; border-radius:var(--card-r) !important }
-.t-card { border-color:var(--ink) }
-.hx { border-color:var(--ink); background:var(--panel-solid) }   /* the clock leaf at the top is the screen's one bold yellow block */
+.t-card { border-color:var(--frame) }
+.hx { border-color:var(--frame); background:var(--panel-solid) }   /* the clock leaf at the top is the screen's one bold yellow block */
 /* card titles: a plain icon in front of every title, no badge */
 .t-k { gap:12px; font-size:1.125rem; font-weight:700; color:var(--ink) }
 .t-k > .dv-i { width:28px; height:28px; padding:0; background:none; color:var(--ink); stroke-width:2 }
@@ -409,3 +409,5 @@ body.dv-on .a-line .ax { font-size:12px } body.dv-on .a-gauge text { font-size:1
 @media (max-width:420px) { body.dv-on .a-line text, body.dv-on .a-line text.ax { font-size:14px } body.dv-on .a-gauge text { font-size:13px } }   /* the chart shrinks on narrow phones: larger units keep the rendered text at about 12 px */
 @media (max-width:420px) { body.dv-on .a-line text.alt:not(.on) { display:none } }   /* every other month label on narrow phones, so the larger labels never touch */
 .nv-plan .nv-fab { box-shadow:0 4px 12px rgb(0 0 0 / .28) }   /* a plain lift, not a coloured glow */
+.ss-card, .fl-it, .dv-rm { border-color:var(--frame) }
+.ss-st.st-now .ss-card { border-color:var(--gold-ink) }

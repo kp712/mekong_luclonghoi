@@ -13,7 +13,7 @@
   --line:rgba(43,32,22,.22); --line-2:rgba(43,32,22,.55);
   --ink:#2B2016; --ink-2:#4F3F26; --ink-3:#6B5A2E;
   --gold:#29B6CF; --gold-2:#1F9DB5; --gold-soft:rgba(41,182,207,.2);
-  --gold-ink:#2B2016; --on-gold:#2B2016;   /* gold = accent fill; gold-ink = accent text, lines and icons */
+  --gold-ink:#2B2016; --on-gold:#2B2016; --frame:#2B2016; --bar:#2B2016; --on-bar:#F9EDB8;   /* gold = accent fill; gold-ink = accent text, lines and icons */
   --water:#1B6E8C; --rice:#3F7A28; --risk:#B53A22;
   --tile-filter:saturate(.85) brightness(1.03);
   /* aliases used by the shared prediction module */
@@ -32,7 +32,7 @@
   --line:rgba(249,237,184,.16); --line-2:rgba(249,237,184,.45);
   --ink:#F9EDB8; --ink-2:#D9C98C; --ink-3:#B3A26B;
   --gold:#29B6CF; --gold-2:#5CCBDF; --gold-soft:rgba(41,182,207,.22);
-  --gold-ink:#F0D25B; --on-gold:#2B2016;
+  --gold-ink:#F0D25B; --on-gold:#2B2016; --frame:rgba(249,237,184,.4); --bar:#120D08; --on-bar:#F9EDB8;
   --water:#6EC1D6; --rice:#A5C95B; --risk:#F28A6B; --ok:#8CCB7A; --warn:#E5B24F;
   --tile-filter:saturate(.8) brightness(.78);
   color-scheme:dark;
@@ -43,7 +43,7 @@
   --line:rgba(249,237,184,.16); --line-2:rgba(249,237,184,.45);
   --ink:#F9EDB8; --ink-2:#D9C98C; --ink-3:#B3A26B;
   --gold:#29B6CF; --gold-2:#5CCBDF; --gold-soft:rgba(41,182,207,.22);
-  --gold-ink:#F0D25B; --on-gold:#2B2016;
+  --gold-ink:#F0D25B; --on-gold:#2B2016; --frame:rgba(249,237,184,.4); --bar:#120D08; --on-bar:#F9EDB8;
   --water:#6EC1D6; --rice:#A5C95B; --risk:#F28A6B; --ok:#8CCB7A; --warn:#E5B24F;
   --tile-filter:saturate(.8) brightness(.78);
   color-scheme:dark;
