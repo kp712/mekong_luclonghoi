@@ -1088,8 +1088,9 @@ function renderHead() {
 const sv = step, need = sv !== 1 && sv !== "lab" && !site;
 if (has("#dNum")) $("#dNum").textContent = "";  // draft5: no step numbers
 $("#dTitle").textContent = sv === 1 ? (site ? pick(site.name) : t("step1")) : sv === 3 ? t("step4") : sv === 4 ? t("step5") : t("navLab");
-$("#dSub").textContent = need ? t("lockedSub") : sv === 1 ? (site ? t(mode === "elnino" ? "yearEyebrowEl" : "yearEyebrow") : t(coarse.matches ? "step1hintTap" : "step1hint"))
-: sv === 3 ? t("openSub4") : sv === 4 ? t("openSub5") : t("lab3");
+const sub = need ? t("lockedSub") : sv === 1 ? (site ? t("step1ask") : t(coarse.matches ? "step1hintTap" : "step1hint"))
+: sv === 3 ? t("openSub4") : sv === 4 ? t("openSub5") : t("lab3"), sn = { 1: 1, 3: 2, 4: 3 }[sv];   /* the three progress bars are steps 1 to 3 */
+$("#dSub").textContent = sn && !need ? `${t("stepWord")} ${sn}/3 · ${sub}` : sub;
 $$("[data-go]").forEach(b => { if (b.closest("#drawer section.view, #tkArea, #home")) return; const on = String(b.dataset.go) === String(sv); b.classList.toggle("active", on); if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current") });
 /* draft5: the side rail and its step numbers are gone */
 ["#v3", "#v4"].forEach(id => { if (has(id)) $(id).classList.toggle("locked", !site) });

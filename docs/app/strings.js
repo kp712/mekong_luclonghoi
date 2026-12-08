@@ -2,7 +2,7 @@ const STR = {
 en: {
 title: "Mekong Rotation Explorer", tagline: "Plan your next 12 months of rice, shrimp or upland crops with NASA data.",
 
-step1: "Pick your area", step1hint: "Hover over the map to see each area's typical year. Click to choose it.",
+step1: "Pick your area", step1ask: "Is this your area?", stepWord: "Step", step1hint: "Hover over the map to see each area's typical year. Click to choose it.",
 hoverHint: "Hover an area, click to choose", tapHint: "Tap an area to choose it", legendT: "Usual salt months", lg3: "3 months", lg4: "4 months", lg5: "5 months",
 yearEyebrow: "Your area's typical year (average since Dec 2000)", yearEyebrowEl: "Your area in an El Niño year (a dry year: salt comes earlier and further inland)",
 rainy: "Rainy", dryS: "Dry", wet: "Rain above crop water use", dry: "Drier than crops need", salt: "Usual salt months (estimate)",
@@ -16,7 +16,7 @@ current: "What you grow now:", rice3: "3 rice crops", rice2: "2 rice crops", ric
 w_water: "Save water", w_income: "More income", w_soil: "Better soil", w_salt: "Lower weather & salt risk", w_pests: "Fewer pests",
 levels: ["Not important", "A little", "Important", "Very important"],
 c_brackish: "I cannot use brackish water", c_labour: "I have little extra labour",
-step4: "Compare rotations", openSub4: "Best match for your priorities first. Pick one to build your plan.",
+step4: "Compare rotations", openSub4: "Best match first. Pick one.",
 allOptions: "For every option here:",
 yourNow: "Your rotation now", vsH: (n, guess) => guess ? `If you grow ${n} now:` : `Compared with ${n} (what you grow now):`, vsProfit: d => `profit about ${d} a year`, vsProfitSame: "profit about the same", vsProfitNone: "profit: no figure yet", vsCost: d => `cost about ${d} a year`, vsCostSame: "cost about the same", vsCostNone: "cost: not enough figures yet", vsSaltLess: n => `${n} fewer month(s) with crops in salty water`, vsSaltMore: n => `${n} more month(s) with crops in salty water`, vsSaltSame: "same months with crops in salty water", vsSrc: "(estimate from published figures)", notHere: "Needs brackish water", match: "Match with your priorities", of5: "/ 5",
 scoreNames: { water: "Water", income: "Income", soil: "Soil", salt: "Weather & salt", pests: "Pests" }, noScore: "no figure",
@@ -66,9 +66,9 @@ months: ["J","F","M","A","M","J","J","A","S","O","N","D"], monthsLong: ["Jan","F
 vi: {
 title: "Khám phá luân canh Mê Kông", tagline: "Lập kế hoạch 12 tháng tới cho lúa, tôm hoặc cây màu với dữ liệu NASA.",
 
-step1: "Chọn khu vực của bạn", step1hint: "Rê chuột trên bản đồ để xem một năm điển hình của từng khu vực. Bấm để chọn.",
+step1: "Chọn khu vực của bạn", step1ask: "Đây có phải khu vực của bạn không?", stepWord: "Bước", step1hint: "Rê chuột trên bản đồ để xem một năm điển hình của từng khu vực. Bấm để chọn.",
 hoverHint: "Rê chuột lên khu vực, bấm để chọn", tapHint: "Chạm vào một khu vực để chọn", legendT: "Số tháng thường bị mặn", lg3: "3 tháng", lg4: "4 tháng", lg5: "5 tháng",
-yearEyebrow: "Một năm điển hình của khu vực (trung bình từ tháng 12/2000)", yearEyebrowEl: "Khu vực của bạn trong năm El Niño (năm nắng hạn, mặn vào sớm và sâu hơn)",
+yearEyebrow: "Một năm thường của khu vực (trung bình từ tháng 12/2000)", yearEyebrowEl: "Khu vực của bạn trong năm El Niño (năm nắng hạn, mặn vào sớm và sâu hơn)",
 rainy: "Mùa mưa", dryS: "Mùa khô", wet: "Mưa nhiều hơn nhu cầu nước", dry: "Khô hơn nhu cầu của cây", salt: "Tháng thường bị mặn (ước tính)",
 green: (h, el) => `Độ xanh của ruộng (NASA HLS-VI NDVI, 30 m${h ? `, 12/${h.from} – 11/${h.to}` : ""}${h ? `; tháng mờ là tháng có quá ít ngày trời quang${el ? `, và chế độ El Niño chỉ dựa trên ${h.elnino} mùa` : ""}` : ""})`,
 yearSrc: "Mưa: CHIRPS. Nhu cầu nước (ET₀): ERA5. Tháng mặn: ước tính từ báo cáo trạm đo, không phải vệ tinh.",
@@ -80,7 +80,7 @@ current: "Bạn đang trồng:", rice3: "3 vụ lúa", rice2: "2 vụ lúa", ric
 w_water: "Tiết kiệm nước", w_income: "Tăng thu nhập", w_soil: "Đất tốt hơn", w_salt: "Giảm rủi ro thời tiết & mặn", w_pests: "Ít sâu bệnh",
 levels: ["Không quan trọng", "Hơi quan trọng", "Quan trọng", "Rất quan trọng"],
 c_brackish: "Tôi không dùng được nước lợ", c_labour: "Tôi ít người làm",
-step4: "So sánh các cách luân canh", openSub4: "Phương án hợp nhất với ưu tiên của bạn đứng đầu. Chọn một để lập kế hoạch.",
+step4: "So sánh các cách luân canh", openSub4: "Hợp nhất với bạn đứng đầu. Chọn một.",
 allOptions: "Với mọi phương án ở đây:",
 yourNow: "Cách bạn đang làm", vsH: (n, guess) => guess ? `Nếu bạn đang trồng ${n}:` : `So với ${n} (bạn đang trồng):`, vsProfit: d => `lời khoảng ${d}/năm`, vsProfitSame: "lời gần như bằng", vsProfitNone: "lời: chưa có số liệu", vsCost: d => `vốn khoảng ${d}/năm`, vsCostSame: "vốn gần như bằng", vsCostNone: "vốn: chưa đủ số liệu", vsSaltLess: n => `ít hơn ${n} tháng cây bị mặn`, vsSaltMore: n => `nhiều hơn ${n} tháng cây bị mặn`, vsSaltSame: "số tháng cây bị mặn như nhau", vsSrc: "(ước tính từ số liệu đã công bố)", notHere: "Cần nước lợ", match: "Mức hợp với ưu tiên của bạn", of5: "/ 5",
 scoreNames: { water: "Nước", income: "Thu nhập", soil: "Đất", salt: "Thời tiết & mặn", pests: "Sâu bệnh" }, noScore: "chưa có số liệu",
@@ -129,8 +129,8 @@ months: ["1","2","3","4","5","6","7","8","9","10","11","12"], monthsLong: ["T1",
 }
 };
 Object.assign(STR.en, {
-foldArea: "See the area's numbers", foldCard: "Why & sources", foldChecks: "Check the season plan", foldField: "Check my field", foldPlan: "See the detailed calendar", foldMonth: "See the numbers", foldScore: "See the numbers",
-modeLatest: "Latest 12 months", modeElnino: "El Niño (worst case)",
+foldArea: "See the area's rain and salt", foldCard: "Why & sources", foldChecks: "Check the season plan", foldField: "Check my field", foldPlan: "See the detailed calendar", foldMonth: "See the numbers", foldScore: "See the numbers",
+modeLatest: "Latest 12 months", modeElnino: "Dry, salty year (El Niño)",
 yearEyebrowLt: o => `Your area, latest 12 months on record (${ymText(o.from)} – ${ymText(o.to)})`,
 modeNoteLt: "Rain: the newest 12 months of CHIRPS data. Salt months and all scores stay those of the typical year, because there are no newer station readings. Nov–Dec bars are from 2025, Jan–Oct from 2026.",
 ltRain: (a, b) => `Rain in these 12 months: ${a} mm (typical year: ${b} mm).`,
@@ -168,8 +168,8 @@ h_lang: "Switch all text between English and Vietnamese.",
 h_text: "Make text and boxes bigger (A+) or smaller (A−).", h_theme: "Auto follows your phone's light or dark setting.", h_motion: "Turn animations down to save battery on older phones."
 });
 Object.assign(STR.vi, {
-foldArea: "Xem số liệu khu vực", foldCard: "Vì sao & nguồn", foldChecks: "Kiểm tra lịch vụ", foldField: "Kiểm tra ruộng", foldPlan: "Xem lịch chi tiết", foldMonth: "Xem số đo", foldScore: "Xem số đo",
-modeLatest: "12 tháng gần nhất", modeElnino: "El Niño (xấu nhất)",
+foldArea: "Xem mưa và độ mặn của khu vực", foldCard: "Vì sao & nguồn", foldChecks: "Kiểm tra lịch vụ", foldField: "Kiểm tra ruộng", foldPlan: "Xem lịch chi tiết", foldMonth: "Xem số đo", foldScore: "Xem số đo",
+modeLatest: "12 tháng vừa qua", modeElnino: "Năm hạn mặn (El Niño)",
 yearEyebrowLt: o => `Khu vực của bạn, 12 tháng gần nhất có số liệu (${ymText(o.from)} – ${ymText(o.to)})`,
 modeNoteLt: "Mưa: 12 tháng mới nhất của dữ liệu CHIRPS. Tháng mặn và mọi điểm số vẫn theo năm điển hình, vì chưa có số liệu trạm đo mới hơn. Cột T11–T12 là năm 2025, T1–T10 là năm 2026.",
 ltRain: (a, b) => `Mưa trong 12 tháng này: ${a} mm (năm điển hình: ${b} mm).`,

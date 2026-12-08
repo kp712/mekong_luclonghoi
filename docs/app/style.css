@@ -108,7 +108,7 @@ img, svg { max-width: 100% }
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 .btn.gold { background: var(--gold); border-color: var(--gold-ink); color: var(--on-gold) }
 .btn.gold:hover { background: var(--gold-2) }
-.btn.sm { min-height: 44px; padding: .35rem .7rem; font-size: .8125rem }
+.btn.sm { min-height: 44px; padding: .35rem .7rem; font-size: .875rem }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .4; pointer-events: none }
 .btn .arr { transition: transform .25s var(--ease) }
 .btn:hover .arr { transform: translateX(3px) }
@@ -275,7 +275,7 @@ body.drawer-open .fx-c.tr, body.drawer-open .fx-c.br { right: calc(var(--drawer-
 #setBody { display: grid; gap: .75rem }
 #setBody .seg { width: 100% }
 #setBody .seg button { flex: 1 }
-.set-note { font-size: .8125rem; color: var(--ink-3) }
+.set-note { font-size: .875rem; color: var(--ink-3) }
 @keyframes popIn { from { opacity: 0; transform: translateY(-6px) } }
 
 /* =====================================================================
@@ -294,7 +294,7 @@ body.drawer-open .fx-c.tr, body.drawer-open .fx-c.br { right: calc(var(--drawer-
 #railList { display: flex; flex-direction: column; align-items: center; gap: .1rem }
 #railList li {
   position: relative; display: grid; place-items: center; width: 44px; height: 32px;
-  font-size: .8125rem; color: var(--ink-3); transition: color .2s;
+  font-size: .875rem; color: var(--ink-3); transition: color .2s;
 }
 #railList li::before {
   content: ""; position: absolute; left: -10px; top: 50%; width: 2px; height: 0;
@@ -342,7 +342,7 @@ body.has-site #hero { opacity: 0; visibility: hidden; transform: translateX(-24p
   right: 40px; bottom: calc(var(--tk-h) + 12px);
   transition: right .42s var(--ease);
   display: flex; align-items: baseline; gap: .6rem;
-  font-size: .8125rem; color: var(--ink-2); white-space: nowrap;
+  font-size: .875rem; color: var(--ink-2); white-space: nowrap;
 }
 #coords .eyebrow { color: var(--ink-3) }
 #coords .z { color: var(--gold-ink) }
@@ -365,12 +365,12 @@ body:not(.has-site) #metaLinks { opacity: 0; visibility: hidden }
 }
 #hoverCard.show { opacity: 1; transform: none }
 #hoverCard::before { opacity: 1 }
-#hoverCard .eyebrow { color: var(--gold-ink); font-size: .8125rem }
+#hoverCard .eyebrow { color: var(--gold-ink); font-size: .875rem }
 .hc-name { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; margin-top: .1rem }
 .hc-bars { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 3px; height: 34px; margin: .55rem 0 .45rem; border-bottom: 1px solid var(--line-2) }
 .hc-bars i { display: block; background: var(--water); opacity: .85; min-height: 2px }
-.hc-line { font-size: .75rem; color: var(--ink-2) }
-.hc-line .k { color: var(--ink-3); font-size: .8125rem; letter-spacing: 0; text-transform: none }
+.hc-line { font-size: .875rem; color: var(--ink-2) }
+.hc-line .k { color: var(--ink-3); font-size: .875rem; letter-spacing: 0; text-transform: none }
 
 /* =====================================================================
    Drawer — right panel (desktop) / bottom sheet (phone)
@@ -393,7 +393,7 @@ body.drawer-open #drawer { transform: none; visibility: visible; transition: tra
 }
 #dNum { font-weight: 800; font-size: 2.25rem; letter-spacing: -.04em; line-height: 1; color: var(--gold-ink) }
 .d-titles { min-width: 0 }
-#dSub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#dSub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }   /* two lines, not "…" */
 #dTitle { margin-top: .15rem; font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15 }
 
 /* step progress: driven by which view is on, no JS needed */
@@ -488,15 +488,16 @@ body.drawer-open #ticker { right: var(--drawer-w) }
 .m-part > h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; margin-bottom: 1rem }
 #sourceList { list-style: decimal; padding-left: 1.4rem; display: grid; gap: .5rem; font-size: .875rem; color: var(--ink-2) }
 #sourceList li::marker { font-family: var(--font); color: var(--gold-ink) }
-.disclaimer, .f-note { margin-top: 1rem; font-size: .8125rem; color: var(--ink-3) }
+.disclaimer, .f-note { margin-top: 1rem; font-size: .875rem; color: var(--ink-3) }
 #fieldForm { display: grid; gap: .9rem }
 #fieldForm label { display: grid; gap: .35rem; font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2) }
 #fieldForm input, #fieldForm select {
   min-height: 48px; padding: .6rem .8rem; border-radius: var(--r);
-  border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink);
+  border: 2px solid var(--line-2); background: var(--panel-solid); color: var(--ink);   /* paper, not straw: an empty field must not be the loudest thing on the form */
   font: 400 1rem/1.3 var(--font); letter-spacing: 0; text-transform: none;
 }
-#fieldForm input:focus-visible, #fieldForm select:focus-visible { border-color: var(--gold-ink) }
+#fieldForm input::placeholder { color: var(--ink-3); opacity: 1 }
+#fieldForm input:focus-visible, #fieldForm select:focus-visible { border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 2px }
 .f-actions { display: flex; flex-wrap: wrap; gap: .6rem }
 
 /* =====================================================================
@@ -522,13 +523,13 @@ body.field-mode .btn, body.field-mode .icon-btn, body.field-mode .chip, body.fie
 body.field-mode .icon-btn { width: 56px; height: 56px }
 body.field-mode .seg button { min-height: 50px; font-size: .9375rem }
 body.field-mode .btn { font-size: 1rem; padding-inline: 1.2rem }
-body.field-mode .eyebrow { font-size: .75rem }
+body.field-mode .eyebrow { font-size: .875rem }
 body.field-mode #dTitle { font-size: 1.5rem }
 body.field-mode .d-body { font-size: 1.0625rem }
 .d-foot .btn { white-space: nowrap }
 /* the top bar keeps its compact 44px controls so it never wraps */
 body.field-mode #topbar .icon-btn { width: 44px; height: 44px; min-height: 44px }
-body.field-mode #topbar .seg button { min-height: 38px; font-size: .8125rem }
+body.field-mode #topbar .seg button { min-height: 38px; font-size: .875rem }
 
 /* =====================================================================
    Responsive
@@ -540,7 +541,7 @@ body.field-mode #topbar .seg button { min-height: 38px; font-size: .8125rem }
   .brand-tag { display: none }
 }
 @media (max-width: 980px) {
-  #steps button { font-size: .8125rem }
+  #steps button { font-size: .875rem }
   :root { --drawer-w: 420px }
 }
 
@@ -558,7 +559,7 @@ body.field-mode #topbar .seg button { min-height: 38px; font-size: .8125rem }
   /* steps: a second, swipeable row only while the sheet is open */
   #steps { display: none; order: 3; flex: 1 0 100%; height: 44px; margin: 0 calc(-1 * var(--gut)) 0 0; padding: 0 var(--gut); border-top: 1px solid var(--line); overflow-x: auto; overscroll-behavior-x: contain }
   body.drawer-open #steps { display: flex }
-  #steps button { padding: 0 .7rem; font-size: .8125rem }
+  #steps button { padding: 0 .7rem; font-size: .875rem }
   #setPanel { position: fixed; top: calc(var(--top-h) + 8px); left: var(--gut); right: var(--gut); width: auto }
 
   #rail, #coords, #metaLinks { display: none }
@@ -706,7 +707,7 @@ body.lang-vi .brand-tag{ letter-spacing: 0 }
 .seg button, .seg button[aria-pressed="true"] { font-weight: 600 }
 #topbar .seg button, #topbar #lEn, #topbar #lVi, #topbar #hubBtn span, #topbar #gearBtn span { font: 600 .8125rem/1.2 var(--font); letter-spacing: 0 }
 @media (max-width: 760px) {   /* phones: the same one size, a step smaller, so the top bar stays on one row */
-  #topbar .seg button, #topbar #lEn, #topbar #lVi { font-size: .75rem }
+  #topbar .seg button, #topbar #lEn, #topbar #lVi { font-size: .875rem }
 }
 @media (max-width: 760px) {   /* the bar's row is 56px; --top-h follows the whole bar (app.js) when it wraps to two rows on narrow phones */
   #topbar { min-height: 56px } #brand, .tools { height: 56px }
@@ -1040,7 +1041,7 @@ body:not(.more15) #cards > .card:nth-child(n+4):not(.isplan):not(.isnow) { displ
 .ghost-btn:hover { border-color: var(--gold-ink); background: var(--gold-soft) }
 body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-size: 1rem }
 
-.disclaimer { font-size: .8125rem; color: var(--ink-2); line-height: 1.5 }
+.disclaimer { font-size: .875rem; color: var(--ink-2); line-height: 1.5 }
 .copy4 { font: 400 .8125rem/1.5 var(--font); color: var(--ink-3); letter-spacing: 0 }
 .talk { border-left: 2px solid var(--gold-ink); padding-left: .8rem; color: var(--ink) }
 
@@ -1106,7 +1107,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .strip-key,
 .pp-key,
 .ic15-key{ display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: .6rem;
-  font-size: .75rem; color: var(--ink-2) }
+  font-size: .875rem; color: var(--ink-2) }
 .ykey span,
 .fskey span,
 .hc-key span,
@@ -1128,8 +1129,8 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .ylines li { padding-left: .9rem; position: relative }
 .ylines li::before { content: ""; position: absolute; left: 0; top: .65em; width: 5px; height: 1px; background: var(--ink-3) }
 .ylines li.s::before { background: var(--risk); height: 5px; top: .45em }
-.src, .s-src, .scale3, .c-src { font-size: .75rem; color: var(--ink-3); margin-top: .6rem; line-height: 1.5 }
-.mode-note { font-size: .8125rem; color: var(--ink-2); border-left: 2px solid var(--gold-ink); padding-left: .7rem }
+.src, .s-src, .scale3, .c-src { font-size: .875rem; color: var(--ink-3); margin-top: .6rem; line-height: 1.5 }
+.mode-note { font-size: .875rem; color: var(--ink-2); border-left: 2px solid var(--gold-ink); padding-left: .7rem }
 .outlook { margin-top: .6rem; font-size: .875rem; padding: .7rem .8rem; border: 1px solid color-mix(in srgb, var(--risk) 45%, transparent);
   border-radius: var(--r); background: color-mix(in srgb, var(--risk) 8%, transparent) }
 .outlook b { font: 600 .8125rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--risk) }
@@ -1145,7 +1146,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .fs.dry i { background: color-mix(in srgb, var(--water) 30%, var(--bg-2)) }
 .fs.salt i { background: var(--risk) }
 .fs span { font: 500 .8125rem/1 var(--font); color: var(--ink-3) }
-.pri { display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: .8125rem; color: var(--ink-2); margin-bottom: .7rem }
+.pri { display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: .875rem; color: var(--ink-2); margin-bottom: .7rem }
 .pri b { color: var(--ink); font-weight: 600 }
 .pri-l { width: 100%; font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none }
 .fit8 { display: grid; gap: 6px; margin-bottom: .8rem }
@@ -1154,7 +1155,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .fit8 li.nothere { opacity: .6 }
 .f8-t { display: grid; gap: 2px; min-width: 0 }
 .f8-t b { font-weight: 700 }
-.f8-t small { color: var(--ink-2); font-size: .8125rem }
+.f8-t small { color: var(--ink-2); font-size: .875rem }
 .cf { display: grid; gap: .7rem }
 .cf-q { font-weight: 700; font-size: 1.0625rem }
 .cf-row { display: flex; flex-wrap: wrap; gap: .5rem }
@@ -1182,13 +1183,13 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 #saveArea { margin-top: .8rem; width: 100% }
 .wk { margin-top: 1rem }
 .wk-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center }
-.wk-day { display: grid; gap: 2px; font-size: .75rem }
+.wk-day { display: grid; gap: 2px; font-size: .875rem }
 .wk-bar { position: relative; display: block; height: 44px; border-bottom: 1px solid var(--line-2) }
 .wk-bar i { position: absolute; bottom: 0; left: 25%; right: 25%; background: var(--water) }
 .wk-day b { font: 600 .75rem/1.2 var(--font) }
 .wk-day small, .wk-d { font: 400 .8125rem/1.2 var(--font); color: var(--ink-3) }
-.wk-off { color: var(--ink-3); font-size: .8125rem }
-.wk-key { font-size: .75rem; color: var(--ink-2); margin-top: .4rem; display: flex; align-items: center; gap: .4rem }
+.wk-off { color: var(--ink-3); font-size: .875rem }
+.wk-key { font-size: .875rem; color: var(--ink-2); margin-top: .4rem; display: flex; align-items: center; gap: .4rem }
 .wk-key i { width: 10px; height: 10px; background: var(--water); display: inline-block }
 
 /* ---------- hover readout ---------- */
@@ -1205,10 +1206,10 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 #hoverCard .hc-green { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; margin-top: .35rem }
 #hoverCard .hc-green i { display: block; height: 4px; background: var(--rice) }
 #hoverCard .hc-gl { font: 400 .8125rem/1.5 var(--font); color: var(--ink-3); letter-spacing: 0 }
-#hoverCard .hc-salt { display: flex; align-items: center; gap: .35rem; margin-top: .4rem; font-size: .75rem; color: var(--ink-2) }
+#hoverCard .hc-salt { display: flex; align-items: center; gap: .35rem; margin-top: .4rem; font-size: .875rem; color: var(--ink-2) }
 #hoverCard .hc-salt b { color: var(--ink); font-weight: 600 }
 #hoverCard .hc-salt .k-salt { width: 8px; height: 8px; flex: none }
-#hoverCard .hc-key { margin-top: .35rem; font-size: .8125rem; gap: .2rem .6rem }
+#hoverCard .hc-key { margin-top: .35rem; font-size: .875rem; gap: .2rem .6rem }
 #hoverCard .hc-key i { width: 8px; height: 8px }
 #hoverCard .hc-tip { display: block; margin-top: .45rem; font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink) }
 
@@ -1220,18 +1221,18 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .q15-h b { font: 600 .8125rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink); margin-right: .3rem }
 .q15-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
 .q15-row button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 64px; padding: .5rem;
-  border: 1px solid var(--line-2); border-radius: var(--r); font-size: .8125rem; font-weight: 600; text-align: center; line-height: 1.2 }
+  border: 1px solid var(--line-2); border-radius: var(--r); font-size: .875rem; font-weight: 600; text-align: center; line-height: 1.2 }
 .q15-row button:hover { border-color: var(--gold-ink) }
 .q15-row button[aria-pressed="true"] { border-color: var(--gold-ink); background: var(--gold-soft); color: var(--gold-ink) }
 .q15-tap { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-3) }
 body:not(.field-mode) .q15-tap { display: none }
-.def-note { font-size: .8125rem; color: var(--ink-3); border-left: 1px solid var(--line-2); padding-left: .6rem }
+.def-note { font-size: .875rem; color: var(--ink-3); border-left: 1px solid var(--line-2); padding-left: .6rem }
 .sliders { display: grid; gap: 1.1rem }
 .sl { display: grid; gap: .4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line) }
 .sl-top { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem }
 .sl-top label { font-weight: 700; font-size: .9375rem }
 .lvl { font: 500 .8125rem/1.2 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink); text-align: right }
-.sl-why { font-size: .8125rem; color: var(--ink-2) }
+.sl-why { font-size: .875rem; color: var(--ink-2) }
 .track { position: relative; height: 44px; display: flex; align-items: center }
 .track input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; position: relative; z-index: 1; cursor: pointer }
 .track input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--gold) var(--p), var(--line-2) var(--p)) }
@@ -1242,7 +1243,7 @@ body:not(.field-mode) .q15-tap { display: none }
 .ticks { position: absolute; left: 11px; right: 11px; top: 50%; display: flex; justify-content: space-between; pointer-events: none }
 .ticks i { width: 1px; height: 8px; margin-top: 6px; background: var(--ink-3) }
 .tapset { display: none; grid-template-columns: 44px repeat(4, minmax(0, 1fr)) 44px; gap: 4px }
-.tapset button { min-height: 52px; padding: 4px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: .8125rem; font-weight: 600; line-height: 1.15 }
+.tapset button { min-height: 52px; padding: 4px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: .875rem; font-weight: 600; line-height: 1.15 }
 .tapset .tp-pm { font: 500 1.4rem/1 var(--font) }
 .tapset button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold-ink); color: var(--on-gold) }
 .tapset button:disabled { opacity: .35; cursor: default }
@@ -1257,7 +1258,7 @@ body.field-mode .track { display: none }
 .bn-badge { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink) }
 .bn-head h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; margin: .15rem 0 }
 .bn-why { margin-top: .8rem; font-size: .875rem }
-.bn-rec { margin-top: .6rem; display: grid; gap: .4rem; font-size: .8125rem; color: var(--ink-2) }
+.bn-rec { margin-top: .6rem; display: grid; gap: .4rem; font-size: .875rem; color: var(--ink-2) }
 .bn-rec li { border-left: 2px solid var(--risk); padding-left: .6rem }
 .bn-act { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem }
 .bn-act > * { flex: 1 1 160px }
@@ -1276,7 +1277,7 @@ body.field-mode .track { display: none }
 .ring b, .ring small { display: none }
 .rw15 { display: block; font: 700 .75rem/1.1 var(--font); font-style: normal; text-align: center; max-width: 60px; color: var(--ink) }
 .rw15n { display: block; font: 400 .8125rem/1.3 var(--font); color: var(--ink-2) }
-.ring.sm .rw15 { font-size: .8125rem; max-width: 44px }
+.ring.sm .rw15 { font-size: .875rem; max-width: 44px }
 
 /* ---------- step 3: cards ---------- */
 .cards { display: grid; gap: 10px }
@@ -1315,14 +1316,14 @@ body.field-mode .track { display: none }
 .ic15-m.k-R, .ic15-m.k-U, .ic15-m.k-S, .ic15-m.k-F { background: none }
 .crop-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem }
 .crop-pick span { font: 500 .8125rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-right: .2rem }
-.crop-pick button { min-height: 44px; padding: .3rem .7rem; border: 1px solid var(--line-2); border-radius:var(--r); font-size: .8125rem }
+.crop-pick button { min-height: 44px; padding: .3rem .7rem; border: 1px solid var(--line-2); border-radius:var(--r); font-size: .875rem }
 .crop-pick button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--gold-ink); background: var(--gold-soft) }
 .match { display: flex; align-items: center; gap: .9rem }
 .match-txt { display: grid; gap: .4rem; flex: 1; min-width: 0 }
 .match-txt > span { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2) }
 .meter { height: 3px; background: var(--line); position: relative }
 .meter i { position: absolute; inset: 0 auto 0 0; background: var(--gold) }
-.subs { display: grid; gap: .25rem; font-size: .8125rem }
+.subs { display: grid; gap: .25rem; font-size: .875rem }
 .subs li { display: flex; justify-content: space-between; gap: .6rem; border-bottom: 1px dashed var(--line); padding: .2rem 0 }
 .dots { display: inline-flex; align-items: center; gap: 3px; font: 500 .75rem/1 var(--font); color: var(--ink) }
 .dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--ink-3) }
@@ -1333,7 +1334,7 @@ body.field-mode .track { display: none }
 .vs-now, .vs-price { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--r); background: var(--bg-2); font-size: .875rem; color: var(--ink) }
 .vs-now small, .vs-price small { color: var(--ink-2) }
 .vs-ask { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; cursor: pointer }
-.field8 { display: flex; gap: .4rem; font-size: .8125rem; color: var(--ink-2) }
+.field8 { display: flex; gap: .4rem; font-size: .875rem; color: var(--ink-2) }
 .field8 .ico { color: var(--water); margin-top: .15em }
 .card details { border-top: 1px solid var(--line); padding-top: .2rem }
 .card summary { min-height: 44px; display: flex; align-items: center; gap: .4rem; cursor: pointer; font-size: .875rem; font-weight: 600; list-style: none }
@@ -1341,7 +1342,7 @@ body.field-mode .track { display: none }
 .card summary::before { content: "+"; font: 500 1rem/1 var(--font); color: var(--gold-ink); width: 1rem }
 .card details[open] > summary::before { content: "−" }
 .card details.fold > summary::before { content: none }
-.card details ul { display: grid; gap: .3rem; margin: .2rem 0 .7rem; font-size: .8125rem; color: var(--ink-2) }
+.card details ul { display: grid; gap: .3rem; margin: .2rem 0 .7rem; font-size: .875rem; color: var(--ink-2) }
 .card details li { padding-left: .8rem; position: relative }
 .card details li::before { content: ""; position: absolute; left: 0; top: .65em; width: 4px; height: 1px; background: var(--gold-2) }
 .card details b { font: 600 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink) }
@@ -1351,11 +1352,11 @@ body.field-mode .track { display: none }
 .plan-btn[aria-pressed="true"] { background: var(--gold); color: var(--on-gold) }
 .plan-btn, body.field-mode .plan-btn { min-height: 56px; font-size: 1.0625rem }
 .listen-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .4rem .7rem;
-  border: 1px solid var(--line-2); border-radius: var(--r); font-size: .8125rem; color: var(--ink-2) }
+  border: 1px solid var(--line-2); border-radius: var(--r); font-size: .875rem; color: var(--ink-2) }
 .listen-btn:hover { border-color: var(--gold-ink); color: var(--ink) }
 .listen-btn[aria-pressed="true"] { border-color: var(--water); color: var(--water) }
-.common { font-size: .8125rem; color: var(--ink-2); border-left: 2px solid var(--risk); padding-left: .7rem }
-#common { font-size: .8125rem; color: var(--ink-2); border-left: 2px solid var(--risk); padding-left: .7rem }
+.common { font-size: .875rem; color: var(--ink-2); border-left: 2px solid var(--risk); padding-left: .7rem }
+#common { font-size: .875rem; color: var(--ink-2); border-left: 2px solid var(--risk); padding-left: .7rem }
 .more15-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border: 1px dashed var(--line-2); border-radius: var(--r); font-weight: 600; color: var(--ink) }
 .lab3 { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 48px; border: 1px solid var(--line-2); border-radius: var(--r); font-weight: 600 }
 .lab3:hover { border-color: var(--gold-ink); color: var(--gold-ink) }
@@ -1367,7 +1368,7 @@ body.field-mode .track { display: none }
 .plan-tools { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center }
 .plan-tools .btn { flex: 1 1 140px }
 #readPlan[aria-pressed="true"] { border-color: var(--water); color: var(--water) }
-.warn { font-size: .8125rem; padding: .6rem .8rem; border: 1px solid color-mix(in srgb, var(--risk) 50%, transparent); border-radius: var(--r); background: color-mix(in srgb, var(--risk) 8%, transparent) }
+.warn { font-size: .875rem; padding: .6rem .8rem; border: 1px solid color-mix(in srgb, var(--risk) 50%, transparent); border-radius: var(--r); background: color-mix(in srgb, var(--risk) 8%, transparent) }
 .calendar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px }
 .cal-m { position: relative; display: grid; gap: .25rem; align-content: start; min-height: 96px; padding: .55rem; border: 1px solid var(--line); border-radius: var(--r);
   background: transparent; border-top: 3px solid var(--line-2) }
@@ -1379,10 +1380,10 @@ body.field-mode .track { display: none }
 .cal-top { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem }
 .cal-top b { font: 700 .9375rem/1 var(--font) }
 .cal-top span { font: 400 .8125rem/1 var(--font); color: var(--ink-3) }
-.cal-act { font-size: .8125rem; font-weight: 700 }
+.cal-act { font-size: .875rem; font-weight: 700 }
 .cal-m.sow .cal-act, .cal-m.harvest .cal-act { color: var(--gold-ink) }
 .cal-m.rest .cal-act { color: var(--ink-3) }
-.cal-crop { font-size: .75rem; color: var(--ink-2); line-height: 1.25 }
+.cal-crop { font-size: .875rem; color: var(--ink-2); line-height: 1.25 }
 .cal-salt { font: 500 .8125rem/1.3 var(--font); letter-spacing: 0; text-transform: none; color: var(--risk) }
 .cal-now { position: absolute; top: -1px; right: -1px; font: 600 .5rem/1 var(--font); letter-spacing: 0; text-transform: none; background: var(--gold); color: var(--on-gold); padding: 3px 6px; border-radius: 0 var(--r) 0 8px }   /* top-right follows the card corner */
 .strip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px }
@@ -1398,10 +1399,10 @@ body.field-mode .track { display: none }
 .timeline li.S::before { background: var(--water) }
 .timeline li b { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2) }
 .timeline li.rest { color: var(--ink-2); font-weight: 400 }
-.timeline .hint { font-size: .8125rem; font-weight: 400; color: var(--ink-2) }
+.timeline .hint { font-size: .875rem; font-weight: 400; color: var(--ink-2) }
 .salt-badge { justify-self: start; display: inline-block; font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--risk);
   border: 1px solid color-mix(in srgb, var(--risk) 55%, transparent); padding: .15rem .45rem; border-radius: 2px; font-weight: 500 }
-.cong-note { font-size: .75rem; color: var(--ink-3) }
+.cong-note { font-size: .875rem; color: var(--ink-3) }
 .needs { display: grid; gap: 8px }
 .need { padding: .9rem; border: 1px solid var(--line); border-radius: var(--r) }
 .need h4 { font-weight: 800; font-size: 1rem; margin-bottom: .5rem }
@@ -1436,11 +1437,11 @@ body.field-mode .track { display: none }
 .pp-word { font-size: 1.6rem; font-weight: 800 }
 .pp-say { grid-column: 1 / -1; font-size: .875rem; color: var(--ink-2) }
 .pp-bars { display: grid; gap: .45rem }
-.pp-bars li { display: grid; grid-template-columns: 9em minmax(0, 1fr) 2.5em; gap: .6rem; align-items: center; font-size: .8125rem }
+.pp-bars li { display: grid; grid-template-columns: 9em minmax(0, 1fr) 2.5em; gap: .6rem; align-items: center; font-size: .875rem }
 .pp-bar { height: 4px; background: var(--line); position: relative }
 .pp-bar i { position: absolute; inset: 0 auto 0 0; background: var(--gold) }
 .pp-bars b { font: 600 .8125rem/1 var(--font); text-align: right }
-.pp-hint { font-size: .8125rem; color: var(--ink-3) }
+.pp-hint { font-size: .875rem; color: var(--ink-3) }
 .pp-act { display: flex; flex-wrap: wrap; gap: .5rem }
 .pp-act > * { flex: 1 1 200px }
 .about-grid { display: grid; gap: 1rem }
@@ -1450,8 +1451,8 @@ body.field-mode .track { display: none }
 #sourceList li { font-size: .875rem; line-height: 1.5; padding: .2rem .3rem; border-radius: 2px; overflow-wrap: anywhere }
 #sourceList li a { color: var(--ink); text-decoration-color: var(--gold-ink) }
 #sourceList li.flash { background: var(--gold-soft); outline: 1px solid var(--gold-ink) }
-.unv { color: var(--ink-3); font-size: .75rem }
-.f-cong { font-size: .75rem; color: var(--ink-3) }
+.unv { color: var(--ink-3); font-size: .875rem }
+.f-cong { font-size: .875rem; color: var(--ink-3) }
 
 /* ---------- settings ---------- */
 #setBody > * + * { margin-top: .9rem }
@@ -1459,34 +1460,34 @@ body.field-mode .track { display: none }
 .set-cap { font: 500 .8125rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2) }
 .set-row .seg { display: flex }
 .set-row .seg button { flex: 1 }
-.set-hint { font-size: .75rem; color: var(--ink-3); line-height: 1.45 }
+.set-hint { font-size: .875rem; color: var(--ink-3); line-height: 1.45 }
 .set-guide { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 52px; padding: .55rem .7rem; text-align: left; border: 1px solid var(--line-2); border-radius: var(--r) }
 .set-guide:hover { border-color: var(--gold-ink) }
 .set-guide .ico { color: var(--gold-ink) }
 .set-guide span { display: grid }
 .set-guide b { font-size: .875rem }
-.set-guide small { font-size: .75rem; color: var(--ink-2) }
+.set-guide small { font-size: .875rem; color: var(--ink-2) }
 .set-links { display: flex; gap: .4rem }
 .set-links > * { flex: 1 }
 
 /* ---------- ticker: fields, outlook, area ---------- */
-.tk-t { font-size: .8125rem; line-height: 1.45; color: var(--ink) }
+.tk-t { font-size: .875rem; line-height: 1.45; color: var(--ink) }
 .tk-t.risk { border-left: 2px solid var(--risk); padding-left: .55rem }
 .tk-empty { color: var(--ink-3) }
 .tk-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem }
 .tk-name { font-weight: 800; font-size: 1rem }
-.tk-best { width: 100%; font-size: .75rem; color: var(--ink-2) }
+.tk-best { width: 100%; font-size: .875rem; color: var(--ink-2) }
 .tk-open { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .2rem; color: var(--gold-ink); font: 600 .8125rem/1 var(--font); letter-spacing: 0; text-transform: none }
 .tk-open:hover { color: var(--ink) }
 #fieldList li.field { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px; gap: 2px; align-items: center; border-bottom: 1px solid var(--line) }
 #fieldList li.field.on { box-shadow: inset 2px 0 0 var(--gold-ink) }
 .f-open { display: grid; gap: 1px; min-height: 44px; padding: .3rem .4rem; text-align: left; min-width: 0 }
 .f-open b { font-size: .875rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.f-open small { font-size: .8125rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.f-open .f-alert { justify-self: start; font-size: .8125rem; padding: 0 .35rem }
+.f-open small { font-size: .875rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.f-open .f-alert { justify-self: start; font-size: .875rem; padding: 0 .35rem }
 .f-edit, .f-del { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink-3) }
 .f-edit:hover { color: var(--gold-ink) } .f-del:hover { color: var(--risk) }
-.f-empty { font-size: .75rem; color: var(--ink-3); padding: .3rem 0; border: 0 !important }
+.f-empty { font-size: .875rem; color: var(--ink-3); padding: .3rem 0; border: 0 !important }
 
 /* ---------- tour, lab guide, offline note ---------- */
 .gd { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tk-h) + 16px); transform: translateX(-50%); width: min(440px, calc(100vw - 32px));
@@ -1777,17 +1778,17 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2
 }
 #d5Month .row { display: flex; align-items: center; gap: 10px }
 #d5Month .row b { display: block; font-size: 1rem; font-weight: 700; color: var(--ink) }
-#d5Month .row span { display: block; font-size: .8125rem; color: var(--ink-2) }
+#d5Month .row span { display: block; font-size: .875rem; color: var(--ink-2) }
 #d5Month .play {
   flex: none; min-height: 36px; padding: 0 12px; border-radius: var(--r); border: 1px solid var(--line-2);
   background: var(--panel-solid); color: var(--ink); font: 600 .8125rem var(--font); cursor: pointer;
 }
 #d5Month .play[aria-pressed="true"] { background: var(--ink); color: var(--bg) }
 #d5Range { display: block; width: 100%; margin: 10px 0 6px; accent-color: var(--risk); min-height: 28px }
-#d5Month .ticks { position: static; inset: auto; height: auto; margin: 0; display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; font-size: .75rem; font-weight: 600; color: var(--ink-3) }
+#d5Month .ticks { position: static; inset: auto; height: auto; margin: 0; display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; font-size: .875rem; font-weight: 600; color: var(--ink-3) }
 #d5Month .ticks .s { color: var(--risk) }
 #d5Month .ticks .on { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
-#d5Month .note { margin: 6px 0 0; font-size: .75rem; color: var(--ink-3) }
+#d5Month .note { margin: 6px 0 0; font-size: .875rem; color: var(--ink-3) }
 body.drawer-open #d5Month { right: calc(var(--drawer-w) + 20px) }
 body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 #d5Month { bottom: calc(var(--tk-h) + 20px + env(safe-area-inset-bottom, 0px)) }
@@ -1803,8 +1804,8 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 .d5-wheel .ctr > div { width: 34%; text-align: center }
 .d5-wheel .big { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums }
 .d5-wheel .big small { font-size: .9375rem; font-weight: 500; color: var(--ink-3) }
-.d5-wheel .nm { margin: 6px 0 0; font-size: .8125rem; line-height: 1.3; color: var(--ink-2) }
-.d5-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 6px; font-size: .8125rem; color: var(--ink-2) }
+.d5-wheel .nm { margin: 6px 0 0; font-size: .875rem; line-height: 1.3; color: var(--ink-2) }
+.d5-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 6px; font-size: .875rem; color: var(--ink-2) }
 .d5-legend span { display: inline-flex; align-items: center; gap: 6px }
 .d5-legend i { width: 12px; height: 12px; border-radius: 3px }
 .d5-mon { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 12px 0 0; padding: 12px 14px; border-radius: var(--r); background: var(--bg-2) }
@@ -1813,7 +1814,7 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 .d5-mon dt { font-size: .875rem; color: var(--ink-3) }
 .d5-mon dd { margin: 0; font-size: .9375rem; font-weight: 500; color: var(--ink) }
 .d5-mon dd.risk { color: var(--risk) }
-.d5-mon .src { color: var(--ink-3); font-weight: 400; font-size: .8125rem }
+.d5-mon .src { color: var(--ink-3); font-weight: 400; font-size: .875rem }
 
 /* prediction panel */
 #d5Pred { margin-top: 14px }
@@ -1857,7 +1858,7 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 .fc-h { margin: 0; font-weight: 700; font-size: .9375rem }
 .sz-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px }
 .sz-checks li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; padding: 8px 10px; border-radius: var(--r); font-size: .9rem; line-height: 1.45 }
-.sz-checks i { display: grid; place-items: center; width: 22px; height: 22px; border-radius:var(--r); font-style: normal; font-weight: 800; font-size: .8125rem; color: #fff }
+.sz-checks i { display: grid; place-items: center; width: 22px; height: 22px; border-radius:var(--r); font-style: normal; font-weight: 800; font-size: .875rem; color: #fff }
 .sz-checks .ok { background: color-mix(in srgb, var(--ok) 10%, transparent) } .sz-checks .ok i { background: var(--ok) }
 .sz-checks .no { background: color-mix(in srgb, var(--risk) 10%, transparent) } .sz-checks .no i { background: var(--risk) }
 .sz-checks .mid { background: color-mix(in srgb, var(--gold) 12%, transparent) } .sz-checks .mid i { background: var(--gold) }
@@ -1883,21 +1884,21 @@ body.dv-on #d5Month { display: none !important }
 .s4-b { min-width: 0; display: grid; gap: 1px }
 .s4-what { font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--ink) }
 .s4-act { font-size: .875rem; line-height: 1.35; color: var(--ink-2) }
-.s4-salt { display: inline-flex; align-items: center; gap: 3px; font-size: .8125rem; font-weight: 600; color: var(--risk) }
+.s4-salt { display: inline-flex; align-items: center; gap: 3px; font-size: .875rem; font-weight: 600; color: var(--risk) }
 .s4-when { min-width: 56px; white-space: nowrap; display: grid; justify-items: end; text-align: right; font-variant-numeric: tabular-nums }
-.s4-when b { font-size: .9375rem; font-weight: 700 } .s4-when small { font-size: .6875rem; color: var(--ink-3) }
+.s4-when b { font-size: .9375rem; font-weight: 700 } .s4-when small { font-size: .875rem; color: var(--ink-3) }
 .s4-st.now .s4-when small { color: var(--gold-ink); font-weight: 700 }
 .s4-money { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; padding: 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel-solid) }
-.s4-money span { display: block; font-size: .8125rem; color: var(--ink-2) }
+.s4-money span { display: block; font-size: .875rem; color: var(--ink-2) }
 .s4-money b { font-size: 1.125rem; font-weight: 800; font-variant-numeric: tabular-nums } .s4-money .c b { color: var(--risk) } .s4-money .p b { color: var(--ok) }
-.s4-est { grid-column: 1 / -1; margin: 2px 0 0; font-size: .75rem; line-height: 1.4; color: var(--ink-3) }
+.s4-est { grid-column: 1 / -1; margin: 2px 0 0; font-size: .875rem; line-height: 1.4; color: var(--ink-3) }
 .s4-need { border-radius: var(--r); border: 1px solid var(--line); background: var(--panel-solid); padding: 0 12px }
 .s4-need summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: .9375rem; font-weight: 600; color: var(--ink) }
 .s4-need ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px }
 .s4-need li { display: grid; gap: 2px; font-size: .875rem; line-height: 1.4; color: var(--ink-2) } .s4-need li b { color: var(--ink) }
 .s4-l1 { display: flex; align-items: center; gap: 8px; min-width: 0 }
 .s4-what, .s4-act { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.s4-salt { flex: none; padding: 1px 7px; border-radius: var(--r); background: color-mix(in srgb, var(--risk) 14%, transparent); font-size: .75rem; white-space: nowrap }
+.s4-salt { flex: none; padding: 1px 7px; border-radius: var(--r); background: color-mix(in srgb, var(--risk) 14%, transparent); font-size: .875rem; white-space: nowrap }
 .s4-st { height: 64px; min-height: 0 }
 .s4-b { align-content: center }
 /* step 1, Simple: the area chart already shows the 12 months; the rotation wheel waits for Advanced and step 4 */
@@ -1951,10 +1952,10 @@ body.dv-on #d5Month { display: none !important }
 #side #sdMonthHost:empty { display: none }
 #side :focus-visible { outline: 2px solid var(--water); outline-offset: 2px }
 
-.sd-eyebrow { margin: 0; font-size: .8125rem; font-weight: 600; color: var(--ink-2) }
+.sd-eyebrow { margin: 0; font-size: .875rem; font-weight: 600; color: var(--ink-2) }
 .sd-h { margin: 4px 0 0; font-size: 1.375rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; color: var(--ink) }
 .sd-lead { margin: 6px 0 0; font-size: .9375rem; line-height: 1.5; color: var(--ink-2) }
-.sd-k { margin: 0 0 8px; font-size: .8125rem; font-weight: 600; color: var(--ink-2) }
+.sd-k { margin: 0 0 8px; font-size: .875rem; font-weight: 600; color: var(--ink-2) }
 
 /* salt level dot + chip: high var(--risk), medium var(--gold), low var(--ok) */
 .sd-dot { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--gold) }
@@ -1963,7 +1964,7 @@ body.dv-on #d5Month { display: none !important }
   --lv: var(--gold);
   display: inline-flex; align-items: center; gap: 6px; flex: none;
   padding: 3px 10px; border-radius:var(--r); white-space: nowrap;
-  font-size: .8125rem; font-weight: 600; color: var(--ink);
+  font-size: .875rem; font-weight: 600; color: var(--ink);
   background: color-mix(in srgb, var(--lv) 13%, var(--panel-solid));
   border: 1px solid color-mix(in srgb, var(--lv) 42%, transparent);
 }
@@ -1983,7 +1984,7 @@ body.dv-on #d5Month { display: none !important }
 .sd-row.is-now:hover { box-shadow: inset 3px 0 0 var(--risk), 0 4px 14px color-mix(in srgb, #000 10%, transparent) }
 .sd-row-t { flex: 1 1 auto; min-width: 0 }
 .sd-row-t b { display: block; font-size: 1rem; font-weight: 600; line-height: 1.3 }
-.sd-row-t small { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.35; color: var(--ink-2) }
+.sd-row-t small { display: block; margin-top: 2px; font-size: .875rem; line-height: 1.35; color: var(--ink-2) }
 .sd-chev { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease), stroke .2s }
 .sd-row:hover .sd-chev { transform: translateX(2px); stroke: var(--ink) }
 
@@ -2005,7 +2006,7 @@ body.dv-on #d5Month { display: none !important }
 .sd-legend { padding-top: 14px; border-top: 1px solid var(--line) }
 .sd-legend ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px }
 .sd-legend li { display: inline-flex; align-items: center; gap: 7px; font-size: .875rem; color: var(--ink) }
-.sd-note { margin: 10px 0 0; font-size: .8125rem; line-height: 1.45; color: var(--ink-2) }
+.sd-note { margin: 10px 0 0; font-size: .875rem; line-height: 1.45; color: var(--ink-2) }
 
 /* the month slider inside the panel (extra.js builds it; side.js moves it here on desktop) */
 #side #d5Month {
@@ -2023,16 +2024,16 @@ body.dv-on #d5Month { display: none !important }
 .sd-title .sd-h { margin: 0; min-width: 0 }
 .sd-mon { margin: 12px 0 0; display: flex; flex-direction: column; gap: 2px }
 .sd-mon b { font-size: 1rem; font-weight: 700; color: var(--ink) }
-.sd-mon span { font-size: .8125rem; color: var(--ink-2) }
+.sd-mon span { font-size: .875rem; color: var(--ink-2) }
 .sd-stats { margin: 10px 0 0; display: grid; gap: 8px }
 .sd-stat { padding: 12px 14px; border-radius: var(--r); background: var(--panel-solid); border: 1px solid var(--line) }
-.sd-stat dt { font-size: .8125rem; font-weight: 600; color: var(--ink-2) }
+.sd-stat dt { font-size: .875rem; font-weight: 600; color: var(--ink-2) }
 .sd-stat dd { margin: 0 }
 .sd-stat dd:nth-of-type(1) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px }
 .sd-stat dd b { font-size: 1.375rem; font-weight: 700; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums }
 .sd-stat dd span { font-size: .9375rem; color: var(--ink-2) }
 .sd-stat dd.risk b { color: var(--risk) }
-.sd-stat .sd-src { margin-top: 4px; font-size: .8125rem; color: var(--ink-2) }
+.sd-stat .sd-src { margin-top: 4px; font-size: .875rem; color: var(--ink-2) }
 .sd-stat .sd-say { margin-top: 6px; font-size: .875rem; color: var(--ink) }
 .sd-bars { margin-top: 8px; display: grid; gap: 4px }
 .sd-bars i { display: block; height: 6px; min-width: 4px; border-radius: 3px}
@@ -2064,14 +2065,14 @@ body.calm #side, body.calm .sd-row { transition: none }
 
 /* ---------- area HUD: small data-only box; click opens the full box ---------- */
 .sd-hudh { display: flex; align-items: center; justify-content: space-between; gap: 8px }
-.sd-hudbtn { font-size: .75rem; font-weight: 600; color: var(--gold-ink); padding: 4px 0; min-height: 28px }
+.sd-hudbtn { font-size: .875rem; font-weight: 600; color: var(--gold-ink); padding: 4px 0; min-height: 28px }
 #side.is-hud #sdTop { cursor: pointer }
 #side.is-hud .sd-mon, #side.is-hud .sd-say, #side.is-hud .sd-bars, #side.is-hud .sd-src, #side.is-hud #sdFoot { display: none }
 #side:is(.is-hud, .is-prov) .sd-h { font-size: 1.0625rem }
 #side.is-hud .sd-title { margin-top: 2px }
 #side:is(.is-hud, .is-prov) .sd-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px }
 #side:is(.is-hud, .is-prov) .sd-stat { padding: 7px 8px; border-radius: var(--r)}
-#side:is(.is-hud, .is-prov) .sd-stat dt { font-size: .6875rem; line-height: 1.25 }
+#side:is(.is-hud, .is-prov) .sd-stat dt { font-size: .875rem; line-height: 1.25 }
 #side:is(.is-hud, .is-prov) .sd-stat dd b { font-size: 1rem }
 #side.is-hud .sd-stat dd span { display: none }
 /* "← Ruộng của tôi" sits above the box, so they never overlap */
@@ -2133,12 +2134,12 @@ body:has(#gearBtn[aria-expanded="true"]) :is(#d5Month, #dvBack, #mapKey, #side) 
 #d5Month .ticks span { cursor: pointer; padding: 6px 0 }
 /* Simple / Advanced in Settings and at the top of the planner */
 .dv-setlang { display: grid; gap: 6px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line) }
-.dv-ml { margin: 0; font-size: .8125rem; font-weight: 700; color: var(--ink-2) }
+.dv-ml { margin: 0; font-size: .875rem; font-weight: 700; color: var(--ink-2) }
 .dv-setlang .seg { display: flex } .dv-setlang .seg button { flex: 1; min-height: 44px }
 #side :is(#sdFind, #sdLayer, #sdFoot):empty { display: none }
 /* the parts of the one box sit on hairlines: card, map colour, month */
 #side #sdLayer, #side #sdMonthHost { border-top: 1px solid var(--line); padding-top: 14px }
-#side .sd-hint { font-size: .8125rem; color: var(--ink-2); margin: 0 }
+#side .sd-hint { font-size: .875rem; color: var(--ink-2); margin: 0 }
 /* ======== onboard.css (merged) ======== */
 /* onboard.css (Draft 5): first-visit tutorial + declutter of the map page. */
 
@@ -2190,7 +2191,7 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .cs-ha span { font-weight: 600; color: var(--ink) }
 .cs-ha input { width: 7.5em; min-height: 44px; padding: 0 12px; border-radius: var(--r); border: 1.5px solid var(--line-2); background: var(--bg); color: var(--ink); font: 600 1.0625rem var(--font); text-align: right }
 .cs-ha input:focus-visible { outline: 3px solid var(--water); outline-offset: 1px }
-.cs-ha small { grid-column: 1 / -1; font-size: .8125rem; color: var(--ink-2) }
+.cs-ha small { grid-column: 1 / -1; font-size: .875rem; color: var(--ink-2) }
 .cs-from { margin: 0; padding: 10px 14px; border-radius: var(--r); background: var(--bg-2); font-size: .875rem; font-weight: 600; color: var(--ink) }
 .cs-box { margin: 12px 0 4px; padding: 12px 14px; border-radius: var(--r); background: var(--bg-2); display: grid; gap: 6px }
 .cs-h { margin: 0 0 2px; font-size: .875rem; font-weight: 700; color: var(--ink) }
@@ -2198,7 +2199,7 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .cs-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 10px }
 .cs-row span { font-size: .9375rem; color: var(--ink-2) }
 .cs-row b { font-size: 1.0625rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right }
-.cs-row small { grid-column: 1 / -1; justify-self: end; font-size: .8125rem; color: var(--ink-2) }
+.cs-row small { grid-column: 1 / -1; justify-self: end; font-size: .875rem; color: var(--ink-2) }
 .cs-row.c b { color: var(--risk) }
 .cs-row.p b { color: var(--ok) }
 .cs-row.g { padding-top: 6px; border-top: 1px solid var(--line) }
@@ -2206,15 +2207,15 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .cs-crops li { display: flex; justify-content: space-between; gap: 10px; font-size: .9375rem; color: var(--ink) }
 .cs-crops b, .cs-plan b { font-variant-numeric: tabular-nums }
 .cs-crops em, .cs-plan em { font-style: normal; font-weight: 500; color: var(--ink-2) }
-.cs-note, .cs-warn { margin: 6px 0 0; font-size: .8125rem; line-height: 1.45; color: var(--ink-2) }
+.cs-note, .cs-warn { margin: 6px 0 0; font-size: .875rem; line-height: 1.45; color: var(--ink-2) }
 .cs-warn { color: var(--risk); font-weight: 600 }
-.cs-src-h { margin: 10px 0 4px; font-size: .8125rem; font-weight: 700; color: var(--ink) }
-.cs-src { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .8125rem; line-height: 1.45; color: var(--ink-2) }
+.cs-src-h { margin: 10px 0 4px; font-size: .875rem; font-weight: 700; color: var(--ink) }
+.cs-src { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .875rem; line-height: 1.45; color: var(--ink-2) }
 .cs-src a { color: var(--ink); text-underline-offset: 3px }
 .cs-src q { display: block; font-style: italic }
 #d5Cost { display: grid; gap: 10px }
 .cs-plan li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 12px; padding: 10px 12px; border-radius: var(--r); background: var(--bg-2) }
-.cs-when { font-size: .8125rem; font-weight: 700; color: var(--gold-ink); white-space: nowrap }
+.cs-when { font-size: .875rem; font-weight: 700; color: var(--gold-ink); white-space: nowrap }
 .cs-what { font-size: .9375rem; color: var(--ink) }
 .cs-plan b { font-size: 1rem; color: var(--ink) }
 @media (max-width: 400px) { .cs-plan li { grid-template-columns: 1fr auto } .cs-when { grid-column: 1 / -1 } }
@@ -2224,18 +2225,18 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .x-src h4 { margin: 12px 0 6px; font-size: .9375rem; font-weight: 700; color: var(--ink) }
 .x-src ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: .875rem; line-height: 1.45; color: var(--ink) }
 .x-src q { font-style: italic; color: var(--ink-2) }
-.x-src small { font-size: .8125rem; color: var(--ink-2) }
+.x-src small { font-size: .875rem; color: var(--ink-2) }
 
 /* the four money numbers in one tile, 2 x 2, no scrolling */
 .cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
 .cs-cell { min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--r); background: var(--panel-solid); border: 1px solid var(--line) }
-.cs-cell > span { font-size: .8125rem; line-height: 1.3; color: var(--ink-2) }
+.cs-cell > span { font-size: .875rem; line-height: 1.3; color: var(--ink-2) }
 .cs-cell > b { font-size: 1.125rem; font-weight: 700; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
-.cs-cell > small { font-size: .75rem; line-height: 1.3; color: var(--ink-3) }
+.cs-cell > small { font-size: .875rem; line-height: 1.3; color: var(--ink-3) }
 .cs-cell.c > b { color: var(--risk) }
 .cs-cell.p > b { color: var(--ok) }
 .cs-cell.k .cs-crops { gap: 2px; margin-top: 2px }
-.cs-cell.k .cs-crops li { font-size: .8125rem; gap: 6px }
+.cs-cell.k .cs-crops li { font-size: .875rem; gap: 6px }
 .cs-cell.k .cs-crops li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2) }
 .cs-box .cs-cell > b { font-size: 1.25rem }
 @media (max-width: 340px) { .cs-grid { grid-template-columns: 1fr } }
@@ -2245,9 +2246,9 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 
 /* what a cost figure counts: machines and labour */
 .cs-mach { margin-top: 8px; padding: 10px 12px; border-radius: var(--r); border: 1px dashed var(--line); background: var(--panel-solid) }
-.cs-mach-h { margin: 0 0 6px; font-size: .8125rem; font-weight: 700; color: var(--ink) }
+.cs-mach-h { margin: 0 0 6px; font-size: .875rem; font-weight: 700; color: var(--ink) }
 .cs-mach ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
-.cs-mach li { display: grid; gap: 1px; font-size: .8125rem; line-height: 1.4; color: var(--ink-2) }
+.cs-mach li { display: grid; gap: 1px; font-size: .875rem; line-height: 1.4; color: var(--ink-2) }
 .cs-mach li b { color: var(--ink); font-weight: 600 }
 /* ======== mentor.css (merged) ======== */
 /* mentor.css (Draft 7): the Tools hub. Uses only the shell tokens from style.css. */
@@ -2265,10 +2266,10 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 #hbBody h3{font-size:1rem;margin-top:.6rem}
 #hbBody label{display:grid;gap:.3rem;font:500 .8125rem/1.35 var(--font);color:var(--ink-2)}
 #hbBody input,#hbBody select,#hbBody textarea{min-height:46px;padding:.55rem .75rem;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg-2);color:var(--ink);font:400 1rem/1.3 var(--font);width:100%}
-#hbBody textarea{min-height:0;font-size:.8125rem}
+#hbBody textarea{min-height:0;font-size:.875rem}
 .hb-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .hb-lead{font-size:.9375rem;color:var(--ink-2)}
-.hb-note{font-size:.8125rem;color:var(--ink-3)}
+.hb-note{font-size:.875rem;color:var(--ink-3)}
 .hb-k{font:600 .8125rem/1.4 var(--font);color:var(--ink-2)}
 .hb-ans{display:grid;gap:.5rem;padding:1rem;border:1px solid var(--line-2);border-radius:var(--r);background:color-mix(in srgb,var(--ink) 3%,transparent)}
 .hb-big{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
@@ -2282,8 +2283,8 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .hb-card summary small{color:var(--ink-3);font-weight:500}
 .hb-card[open]{padding-bottom:.7rem}.hb-card.open{padding:.8rem .9rem;display:grid;gap:.5rem}
 .hb-card ul,.hb-gap{list-style:disc;padding-left:1.2rem;display:grid;gap:.35rem;font-size:.875rem}
-.hb-src li small{display:block;color:var(--ink-3)}.hb-src q{display:block;margin-top:.15rem;color:var(--ink-2);font-size:.8125rem;quotes:"“" "”"}
-.hb-b{display:inline-block;padding:.05rem .45rem;border-radius: var(--r);font-size:.75rem;font-weight:600}
+.hb-src li small{display:block;color:var(--ink-3)}.hb-src q{display:block;margin-top:.15rem;color:var(--ink-2);font-size:.875rem;quotes:"“" "”"}
+.hb-b{display:inline-block;padding:.05rem .45rem;border-radius: var(--r);font-size:.875rem;font-weight:600}
 .hb-b.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.hb-b.no{background:color-mix(in srgb,var(--risk) 14%,transparent);color:var(--risk)}
 .hb-leg{list-style:none!important;padding:0!important;display:grid;gap:.5rem}
 .hb-leg li{display:flex;gap:.8rem;align-items:center;min-height:44px}
@@ -2295,7 +2296,7 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .hb-seg button[aria-pressed="true"]{border-color:var(--gold-ink);background:var(--gold-soft);color:var(--gold-ink);font-weight:700}
 .hb-msg{min-height:1.2em;color:var(--gold-ink);font-size:.875rem}
 .hb-rain{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:90px}
-.hb-rain div{display:grid;grid-template-rows:1fr auto;height:100%;text-align:center;font-size:.75rem;color:var(--ink-2)}
+.hb-rain div{display:grid;grid-template-rows:1fr auto;height:100%;text-align:center;font-size:.875rem;color:var(--ink-2)}
 .hb-rain i{align-self:end;background:var(--water);border-radius:4px 4px 0 0;min-height:3px}
 .cf-high{color:var(--ok)!important}.cf-low{color:var(--risk)!important}
 @media (max-width:760px){#hub{width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:var(--r) var(--r) 0 0}.hb-row{grid-template-columns:1fr}}
