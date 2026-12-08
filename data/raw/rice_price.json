@@ -6,7 +6,7 @@
  "unit": "VND/kg",
  "source": "Vietnam Food Association",
  "source_url": "https://vietfood.org.vn/thi-truong/gia-noi-dia/",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-08",
  "months": [
   {
    "month": "2018-10",
@@ -395,6 +395,10 @@
   {
    "month": "2026-10",
    "vnd_kg": 10970.0
+  },
+  {
+   "month": "2026-11",
+   "vnd_kg": 12000.0
   }
  ]
 }
