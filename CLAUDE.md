@@ -61,7 +61,7 @@ A static PWA for Mekong Delta rice farmers and extension officers (started at NA
 - Ask the user with multiple-choice question boxes (AskUserQuestion), as often as useful. Give a recommended option first.
 - Work on a `claude/*` branch with one PR per finished task; batch small notes and fixes into it. Create the PR as a draft, mark it ready, then merge it into `main` right away (the user's standing rule). Merge needs the full 40-character head SHA (`git rev-parse HEAD`).
 - End commit messages with the attribution lines from the session reminder. Never put model names in commits, code or PRs.
-- Use subagents only for long web research. Make code changes and reviews inline.
+- Use subagents only for long web research. Make code changes and reviews inline. One exception (Ken, 8 Dec 2026): `/impeccable` review commands (`critique`, `audit`) run as the skill directs, with isolated subagents for their assessments and no "degraded" banner. Spawning them is allowed without asking again.
 - Store research findings in `research/<topic>.md`, with raw quotes in `research/data/`.
 - Keep the app bilingual: every user-facing string gets EN and VI. The README is Vietnamese first, English below; SOURCES.md is English.
 - Saved settings use the `mre-` prefix only and go through `Prefs`; read the language from `Prefs.lang`, never from `App` or `RX`.
