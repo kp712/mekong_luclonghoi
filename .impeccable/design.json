@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T06:07:34Z",
+  "title": "Design System: Mekong Rotation Explorer",
+  "extensions": {
+    "colorMeta": {
+      "rice-ground": {
+        "role": "neutral",
+        "displayName": "Rice Ground",
+        "canonical": "#F9EDB8",
+        "tonalRamp": [
+          "#25241C",
+          "#625D48",
+          "#9E9775",
+          "#DBD0A2",
+          "#FAEFC0",
+          "#FBF3D0",
+          "#FCF7E1",
+          "#FEFBF1"
+        ]
+      },
+      "straw": {
+        "role": "secondary",
+        "displayName": "Straw",
+        "canonical": "#F0D25B",
+        "tonalRamp": [
+          "#24200E",
+          "#5E5224",
+          "#99863A",
+          "#D3B850",
+          "#F2D76E",
+          "#F5E193",
+          "#F9ECB9",
+          "#FCF6DE"
+        ]
+      },
+      "silt-ink": {
+        "role": "neutral",
+        "displayName": "Silt Ink",
+        "canonical": "#2B2016",
+        "tonalRamp": [
+          "#060503",
+          "#110D09",
+          "#1B140E",
+          "#261C13",
+          "#433931",
+          "#746C66",
+          "#A49F9B",
+          "#D5D2D0"
+        ]
+      },
+      "water-cyan": {
+        "role": "primary",
+        "displayName": "Water Cyan",
+        "canonical": "#29B6CF",
+        "tonalRamp": [
+          "#061B1F",
+          "#104751",
+          "#1A7484",
+          "#24A0B6",
+          "#41BED4",
+          "#72CFDF",
+          "#A3E0EA",
+          "#D4F0F5"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFF8DC",
+        "tonalRamp": [
+          "#262521",
+          "#646156",
+          "#A29E8C",
+          "#E0DAC1",
+          "#FFF9E0",
+          "#FFFAE8",
+          "#FFFCF0",
+          "#FFFEF8"
+        ]
+      },
+      "status-risk": {
+        "role": "status",
+        "displayName": "Risk",
+        "canonical": "#B53A22",
+        "tonalRamp": [
+          "#1B0905",
+          "#47170D",
+          "#732516",
+          "#9F331E",
+          "#BD513B",
+          "#CE7E6E",
+          "#DFABA0",
+          "#F0D8D3"
+        ]
+      },
+      "status-rice": {
+        "role": "status",
+        "displayName": "Rice",
+        "canonical": "#3F7A28",
+        "tonalRamp": [
+          "#091206",
+          "#193010",
+          "#284E19",
+          "#376B23",
+          "#558941",
+          "#81A872",
+          "#ADC6A3",
+          "#D9E4D4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles, the clock day and big numerals, Bricolage 800 at 75% width."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, never below 16px for farmer-facing sentences."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "The system is flat. The only exceptions are the clock bar's inset 6px ink strip (previewing a future date) and the live pulse."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Every state change; 0.12 to 0.25s. Press is translateY(2px)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "small-phone",
+        "value": "420px"
+      },
+      {
+        "name": "desktop-columns",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "description": "One per view: the cyan fill, silt ink text and ink border.",
+      "html": "<button class=\"ds-btn-primary\">Tạo ruộng</button>",
+      "css": ".ds-btn-primary{font-family:Bricolage,system-ui,sans-serif;min-height:44px;padding:9px 16px;border:2px solid #2B2016;border-radius:4px;background:#29B6CF;color:#2B2016;font-weight:600;font-size:.875rem;cursor:pointer;transition:background .2s,transform .2s}.ds-btn-primary:hover{background:#1F9DB5}.ds-btn-primary:active{transform:translateY(2px)}.ds-btn-primary:focus-visible{outline:2px solid #2B2016;outline-offset:2px}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "description": "Outlined, transparent; for the second action next to a primary.",
+      "html": "<button class=\"ds-btn-secondary\">Xem thử</button>",
+      "css": ".ds-btn-secondary{font-family:Bricolage,system-ui,sans-serif;min-height:44px;padding:9px 16px;border:2px solid #2B2016;border-radius:4px;background:transparent;color:#2B2016;font-weight:600;font-size:.875rem;cursor:pointer;transition:background .2s,transform .2s}.ds-btn-secondary:hover{background:rgba(240,210,91,.5)}.ds-btn-secondary:active{transform:translateY(2px)}.ds-btn-secondary:focus-visible{outline:2px solid #2B2016;outline-offset:2px}",
+      "refersTo": "button-secondary"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "description": "One outline, the selected segment fills with water cyan.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">1 năm</button><button aria-pressed=\"false\">2 năm</button><button aria-pressed=\"false\">3 năm</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:2px;border:2px solid #2B2016;border-radius:4px}.ds-seg button{font-family:Bricolage,system-ui,sans-serif;min-height:38px;padding:4px 12px;border:0;border-radius:2px;background:transparent;color:#4F3F26;font-weight:500;font-size:.8125rem;cursor:pointer}.ds-seg button:hover{color:#2B2016}.ds-seg button[aria-pressed=true]{background:#29B6CF;color:#2B2016;font-weight:600}.ds-seg button:focus-visible{outline:2px solid #2B2016;outline-offset:2px}",
+      "refersTo": "segmented-selected"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "description": "Flat paper card with a 2px ink frame and 20px padding.",
+      "html": "<div class=\"ds-card\"><h3>Lúa đang trồng</h3><p>42 ngày nữa gặt</p></div>",
+      "css": ".ds-card{font-family:Bricolage,system-ui,sans-serif;display:grid;gap:12px;padding:20px;border:2px solid #2B2016;border-radius:4px;background:#FFF8DC;color:#2B2016}.ds-card h3{margin:0;font-size:1.5rem;font-weight:700;line-height:1.25}.ds-card p{margin:0;font-size:1rem;line-height:1.5}",
+      "refersTo": "card"
+    },
+    {
+      "name": "Bottom Bar",
+      "kind": "nav",
+      "description": "Dark silt bar; the current tab is straw with a cyan bar on top; Plan is the raised centre square.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-t on\">Hôm nay</span><span class=\"ds-t\">Mùa vụ</span><span class=\"ds-fab\">+</span><span class=\"ds-t\">Thêm</span></nav>",
+      "css": ".ds-nav{font-family:Bricolage,system-ui,sans-serif;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;min-height:68px;background:#2B2016;color:#F9EDB8}.ds-t{position:relative;text-align:center;padding:24px 2px 10px;font-size:.75rem;font-weight:600}.ds-t.on{color:#F0D25B}.ds-t.on::before{content:\"\";position:absolute;top:0;left:18%;right:18%;height:4px;background:#29B6CF}.ds-fab{justify-self:center;display:grid;place-items:center;width:56px;height:56px;margin-top:-24px;border:4px solid #2B2016;border-radius:4px;background:#29B6CF;color:#2B2016;font-size:1.75rem;font-weight:700}",
+      "refersTo": "bottom-nav"
+    },
+    {
+      "name": "Calendar Leaf",
+      "kind": "custom",
+      "description": "The one straw hero block: big day, date, play and a year switch.",
+      "html": "<div class=\"ds-leaf\"><b>8</b><span>8/12/2026<br><small>Thứ ba</small></span></div>",
+      "css": ".ds-leaf{font-family:Bricolage,system-ui,sans-serif;display:flex;align-items:center;gap:16px;padding:16px;background:#F0D25B;color:#2B2016;border-bottom:2px solid #2B2016}.ds-leaf b{font-size:3.25rem;font-weight:800;font-stretch:75%;line-height:.9;letter-spacing:-.02em}.ds-leaf span{font-size:1.25rem;font-weight:600}.ds-leaf small{font-size:.9rem;font-weight:400;color:#4F3F26}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Lúa chín (the ripe paddy)",
+    "overview": "The app looks like a farmer's wall calendar for the weeks before harvest: a pale rice-yellow ground, dark silt for ink, and one cool water-cyan for the things you can press. It is flat, heavy-lined and square-cornered: no blur, no soft shadows. It reads as printed paper, not as glass.",
+    "keyCharacteristics": [
+      "Pale rice-yellow ground, silt-ink text, water-cyan fills for every pressable thing.",
+      "4px corners and 2px ink outlines; no shadows at rest.",
+      "One condensed, heavy heading cut over normal-width text.",
+      "One straw-yellow hero block per screen.",
+      "Status never relies on colour alone.",
+      "Light by default, dark by system setting, fast on low-end phones."
+    ],
+    "rules": [
+      {
+        "name": "The Fill-Only Cyan Rule",
+        "body": "Water Cyan is for fills. Text, lines, icons and focus rings use --gold-ink; text on cyan uses --on-gold.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Hero Rule",
+        "body": "One straw block per screen, never two.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never-Yellow-Red Rule",
+        "body": "Yellow is never paired with red: in Vietnam it reads as a flag.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never-Colour-Alone Rule",
+        "body": "Every status carries an icon, a word, a height or a stripe in addition to its colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legacy-Name Rule",
+        "body": "--gold is water-cyan; --straw is the yellow. Do not fix the name.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "One family, 3 to 4 sizes in a view, 2 to 3 weights.",
+        "section": "typography"
+      },
+      {
+        "name": "The Headings-Only Condensed Rule",
+        "body": "font-stretch 75% is for h1, h2, the wordmark and big numerals only.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces never lift; a pressed button moves down 2px.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the three-colour split: ground (#F9EDB8) 60%, silt ink (#2B2016) 30%, water cyan (#29B6CF) 10%.",
+      "Do keep the cyan to fills, and put text, lines and focus rings in --gold-ink.",
+      "Do keep 4px corners, 2px ink outlines, 44px touch targets and the 4-8-12-16-20-24 spacing scale.",
+      "Do give every status an icon, word, height or stripe, and say where every number comes from.",
+      "Do write every string in Vietnamese and English; Vietnamese first.",
+      "Do reach for tokens in docs/app/style.css; add a new token there rather than hard-coding a hex.",
+      "Do respect body.calm and prefers-reduced-motion: motion appears only as the answer to a tap."
+    ],
+    "donts": [
+      "Don't use shadows, glass, blur, gradients or glow on surfaces.",
+      "Don't put yellow beside red, and never show red or green alone for a status.",
+      "Don't use more than one straw hero block per screen.",
+      "Don't put white text on cyan, or cyan text on yellow.",
+      "Don't add a second font family, or condensed width on body text.",
+      "Don't use Google Fonts or any external font, script or image the offline cache can't hold.",
+      "Don't show model or map values as measured readings.",
+      "Don't nest cards inside cards or add cards where spacing and alignment would do."
+    ]
+  }
+}
