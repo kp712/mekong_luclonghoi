@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-08",
  "rice_price": {
-  "month": "2026-10",
-  "vnd_kg": 10970.0,
-  "median": 10495.0,
-  "pct": 4.5,
-  "n": 82,
+  "month": "2026-11",
+  "vnd_kg": 12000.0,
+  "median": 10550.0,
+  "pct": 13.7,
+  "n": 83,
   "from": "2020-01",
   "to": "2026-12",
   "market": "Bac Lieu",
@@ -14,7 +14,7 @@
   "uuid": "756c8234-c859-404c-9752-20bd51745801"
  },
  "seasonal": {
-  "issued": "2026-11-01",
+  "issued": "2026-12-01",
   "model": "ECMWF SEAS5 via Open-Meteo (not bias-corrected)"
  },
  "bounds": {
@@ -989,18 +989,18 @@
    },
    "outlook3": [
     {
-     "month": "2026-11",
-     "anom_pct": -8.9,
-     "label": "normal"
-    },
-    {
      "month": "2026-12",
-     "anom_pct": -35.3,
+     "anom_pct": -56.8,
      "label": "drier"
     },
     {
      "month": "2027-01",
-     "anom_pct": -79.1,
+     "anom_pct": -87.2,
+     "label": "drier"
+    },
+    {
+     "month": "2027-02",
+     "anom_pct": -80.0,
      "label": "drier"
     }
    ],
@@ -4616,18 +4616,18 @@
    },
    "outlook3": [
     {
-     "month": "2026-11",
-     "anom_pct": -8.9,
-     "label": "normal"
-    },
-    {
      "month": "2026-12",
-     "anom_pct": -35.3,
+     "anom_pct": -56.8,
      "label": "drier"
     },
     {
      "month": "2027-01",
-     "anom_pct": -79.1,
+     "anom_pct": -87.2,
+     "label": "drier"
+    },
+    {
+     "month": "2027-02",
+     "anom_pct": -80.0,
      "label": "drier"
     }
    ],
@@ -7979,18 +7979,18 @@
    },
    "outlook3": [
     {
-     "month": "2026-11",
-     "anom_pct": -4.5,
-     "label": "normal"
-    },
-    {
      "month": "2026-12",
-     "anom_pct": -28.7,
+     "anom_pct": -48.6,
      "label": "drier"
     },
     {
      "month": "2027-01",
-     "anom_pct": -76.3,
+     "anom_pct": -85.3,
+     "label": "drier"
+    },
+    {
+     "month": "2027-02",
+     "anom_pct": -83.7,
      "label": "drier"
     }
    ],
@@ -9705,7 +9705,7 @@
      8
     ],
     "peak": 0.828,
-    "low": 0.209,
+    "low": 0.203,
     "rice_like": true
    },
    "elnino": {
@@ -11366,18 +11366,18 @@
    },
    "outlook3": [
     {
-     "month": "2026-11",
-     "anom_pct": 10.1,
-     "label": "normal"
-    },
-    {
      "month": "2026-12",
-     "anom_pct": -19.8,
-     "label": "normal"
+     "anom_pct": -33.0,
+     "label": "drier"
     },
     {
      "month": "2027-01",
-     "anom_pct": -73.6,
+     "anom_pct": -85.1,
+     "label": "drier"
+    },
+    {
+     "month": "2027-02",
+     "anom_pct": -87.7,
      "label": "drier"
     }
    ],
@@ -13095,7 +13095,7 @@
      7
     ],
     "peak": 0.841,
-    "low": 0.233,
+    "low": 0.238,
     "rice_like": true
    },
    "elnino": {
@@ -14764,18 +14764,18 @@
    "salt_forecast": null,
    "outlook3": [
     {
-     "month": "2026-11",
-     "anom_pct": 6.8,
-     "label": "normal"
-    },
-    {
      "month": "2026-12",
-     "anom_pct": -11.3,
-     "label": "normal"
+     "anom_pct": -25.5,
+     "label": "drier"
     },
     {
      "month": "2027-01",
-     "anom_pct": -70.3,
+     "anom_pct": -80.4,
+     "label": "drier"
+    },
+    {
+     "month": "2027-02",
+     "anom_pct": -85.3,
      "label": "drier"
     }
    ],
@@ -16434,7 +16434,7 @@
      5
     ],
     "peak": 0.861,
-    "low": 0.015,
+    "low": 0.011,
     "rice_like": true
    },
    "elnino": {
