@@ -1,13 +1,9 @@
-/* onboard.js (Draft 5): a short first-visit tutorial.
-   Part 1 runs the first time the farmer leaves the home page (Start): area list, salt by month, settings.
-   Part 2 runs the first time the area panel opens: steps, next button, full screen.
-   Shown once each (localStorage mre-onb1 / mre-onb2); Settings > Guided tour replays it. */
+/* onboard.js: the guided tour. It never starts by itself: Settings > Guided tour replays it.
+   Part 1 (home pages): the four tabs and the date bar. Part 2 (the plan panel): steps, full screen, next button. */
 const Onboard = (() => {
   const $ = (s) => document.querySelector(s);
   const lang = () => Prefs.lang;
   const L = (o) => o[lang()] || o.en;
-  const get = (k) => { try { return localStorage.getItem(k) } catch (e) { return "1" } };
-  const put = (k) => { try { localStorage.setItem(k, "1") } catch (e) {} };
   const vis = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden" };
   const first = (sels) => { for (const s of sels) { const el = $(s); if (vis(el)) return el } return null };
   const ICON = {
@@ -20,17 +16,16 @@ const Onboard = (() => {
     full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'
   };
   const P1 = [
-    { t: { vi: "Chào bà con!", en: "Welcome!" }, d: { vi: "Chỉ 3 bước: chọn khu vực, cho biết về ruộng, rồi xem lịch 12 tháng. Hướng dẫn này mất chưa đến 1 phút.", en: "Just 3 steps: pick your area, tell us about your field, then see a 12-month plan. This guide takes under a minute." }, i: "hi" },
-    { sel: ["#side .sd-list", "#side", "#areaDock", "#map"], t: { vi: "Chọn khu vực của bạn", en: "Pick your area" }, d: { vi: "Chạm vào tên khu vực gần ruộng của bạn, ở đây hoặc trên bản đồ. Chấm màu cho biết mức mặn.", en: "Tap the area nearest your field, here or on the map. The coloured dot shows how salty it gets." }, i: "pin" },
-    { sel: ["#d5Month"], t: { vi: "Mặn theo tháng", en: "Salt by month" }, d: { vi: "Kéo thanh này để xem tháng nào khu vực nào thường bị mặn. Đây là ước tính từ báo cáo trạm đo, không phải vệ tinh.", en: "Drag this to see which areas are usually salty each month. It is an estimate from station reports, not satellite." }, i: "cal" },
-    { sel: ["#gearBtn"], t: { vi: "Cài đặt", en: "Settings" }, d: { vi: "Đổi cỡ chữ, nền sáng hoặc tối, và xem lại hướng dẫn này bất cứ lúc nào.", en: "Change text size, light or dark, and replay this guide at any time." }, i: "gear" }
+    { t: { vi: "Chào bà con!", en: "Welcome!" }, d: { vi: "Chỉ 3 bước: chọn khu vực, cho biết về ruộng, rồi xem lịch 12 tháng. Hướng dẫn này mất chưa đến 1 phút.", en: "Just 3 steps: pick your area, tell us about your field, then read your 12-month calendar. This guide takes under a minute." }, i: "hi" },
+    { sel: ["#dvNav"], t: { vi: "Bốn nút phía dưới", en: "The four buttons below" }, d: { vi: "Hôm nay: việc cần làm. Mùa vụ: lịch 12 tháng. Kế hoạch: chọn khu vực, thêm ruộng hoặc đổi cách trồng. Thêm: số liệu, bản đồ, cài đặt.", en: "Today: what to do. Season: your 12-month calendar. Plan: pick an area, add a field or change your rotation. More: data, the map, settings." }, i: "pin" },
+    { sel: ["#dvClock"], t: { vi: "Xem thử các tuần tới", en: "Look weeks ahead" }, d: { vi: "Kéo thanh này để xem thử ngày gặt và độ mặn trong 1 đến 3 năm tới. Không lưu gì cả.", en: "Drag this bar to preview harvest days and salt for 1 to 3 years ahead. Nothing is saved." }, i: "cal" }
   ];
   const P2 = [
-    { sel: [".d-head"], t: { vi: "Đi từng bước", en: "One step at a time" }, d: { vi: "Thanh màu cho biết bạn đang ở bước nào: khu vực, điều bạn cần, các cách luân canh, rồi lịch 12 tháng.", en: "The bars show which step you are on: area, priorities, rotations, then your 12-month plan." }, i: "steps" },
+    { sel: [".d-head"], t: { vi: "Đi từng bước", en: "One step at a time" }, d: { vi: "Thanh màu cho biết bạn đang ở bước nào: khu vực, các cách luân canh, rồi lịch 12 tháng.", en: "The bars show which step you are on: area, rotations, then your 12-month plan." }, i: "steps" },
     { sel: ["#dFull"], t: { vi: "Xem to hơn", en: "See it bigger" }, d: { vi: "Chạm vào đây để mở toàn màn hình cho dễ đọc. Chạm lại để thu nhỏ.", en: "Tap here to fill the screen so it is easier to read. Tap again to go back." }, i: "full" },
     { sel: ["#dNext", ".d-foot"], t: { vi: "Bước tiếp theo", en: "Next step" }, d: { vi: "Khi xong mỗi bước, chạm nút này để đi tiếp.", en: "When a step is done, tap this button to go on." }, i: "next" }
   ];
-  let list = [], i = 0, key = null, root = null, lastFocus = null;
+  let list = [], i = 0, root = null, lastFocus = null;
 
   function build() {
     root = document.createElement("div"); root.id = "ob"; root.hidden = true;
@@ -38,7 +33,7 @@ const Onboard = (() => {
     document.body.appendChild(root);
     root.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.ob === "skip") { put("mre-onb1"); put("mre-onb2"); end(); }   /* skip = the whole guide, not just this part */
+      if (b.dataset.ob === "skip") end();
       else if (b.dataset.ob === "back") show(i - 1);
       else if (b.dataset.ob === "next") (i >= list.length - 1 ? end() : show(i + 1));
     });
@@ -50,10 +45,10 @@ const Onboard = (() => {
     }, true);
     addEventListener("resize", () => { if (!root.hidden) place() });
   }
-  function start(steps, k) {
+  function start(steps) {
     if (!root) build();
     list = steps.filter((s) => !s.sel || first(s.sel)); if (!list.length) return;
-    key = k; i = 0; lastFocus = document.activeElement; root.hidden = false; show(0);
+    i = 0; lastFocus = document.activeElement; root.hidden = false; show(0);
   }
   function show(n) {
     i = Math.max(0, Math.min(list.length - 1, n)); const s = list[i], card = root.querySelector(".ob-card");
@@ -83,28 +78,20 @@ const Onboard = (() => {
     card.style.left = x + "px"; card.style.top = y + "px";
   }
   function end() {
-    if (key) put(key);
     root.hidden = true; list = [];
     if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }) } catch (e) {}
   }
   const running = () => root && !root.hidden;
 
-  /* triggers */
+  /* Settings > Guided tour replays the tutorial */
   function watch() {
-    const b = document.body;
-    new MutationObserver(() => {
-      if (running()) return;
-      if (!b.classList.contains("drawer-open") && !get("mre-onb1")) setTimeout(() => { if (!running() && !b.classList.contains("drawer-open")) start(P1, "mre-onb1") }, 120);
-      else if (b.classList.contains("drawer-open") && !get("mre-onb2")) setTimeout(() => { if (!running() && b.classList.contains("drawer-open")) start(P2, "mre-onb2") }, 700);
-    }).observe(b, { attributes: true, attributeFilter: ["class"] });
-    /* Settings > Guided tour: replay this tutorial instead of the old tour */
     addEventListener("click", (e) => {
       if (!e.target.closest || !e.target.closest("#tourBtn")) return;
       e.preventDefault(); e.stopPropagation();
       const g = $("#gearBtn"); if (g && g.getAttribute("aria-expanded") === "true") g.click();
-      setTimeout(() => start(document.body.classList.contains("drawer-open") ? P2 : P1, null), 150);
+      setTimeout(() => start(document.body.classList.contains("drawer-open") ? P2 : P1), 150);
     }, true);
   }
   if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(watch); else watch();
-  return { start: (part) => start(part === 2 ? P2 : P1, null), running };
+  return { start: (part) => start(part === 2 ? P2 : P1), running };
 })();

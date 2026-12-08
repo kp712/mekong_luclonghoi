@@ -12,7 +12,7 @@ const server = http.createServer((q, r) => {
 });
 
 const home = (page, url) => page.goto(url).then(() => page.waitForSelector('.sg-pin'));
-// Home -> a new field on Trần Đề -> step 3 (step 2 may be skipped after saving, so test #v3, not click counts).
+// Home -> a new field on Trần Đề -> step 3 (the steps are area, rotations, plan).
 async function toCards(page, url) {
   await home(page, url);
   await page.locator('.dv-welcome [data-dv=add]').click();
@@ -28,8 +28,10 @@ async function toCards(page, url) {
   for (let i = 0; i < 4 && !(await page.locator('#v3.on').count()); i++) { await page.locator('#dNext').click({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(300); } // #dNext hides once step 3 is on: a short timeout, not 30 s
   await page.waitForSelector('#v3.on');
 }
+// More tab -> one of its rows (data, fields, areamap, tools, settings)
+const toMore = async (page, row) => { await page.locator('[data-dvnav=more]').click(); await page.locator(`[data-dv=${row}]:visible`).first().click(); };
 const toStep = async (page, n) => {
-  if (await page.locator('body.dv-on').count()) { await page.locator('.nv-b', { hasText: /Ruộng|Fields/ }).click(); await page.locator('[data-dv=editmap]').first().click(); } // after a reload the dashboard shows: "edit on the map" opens the planner
+  if (await page.locator('body.dv-on').count()) { await toMore(page, 'fields'); await page.locator('[data-dv=editmap]').first().click(); } // after a reload the dashboard shows: "edit on the map" opens the planner
   const b = page.locator(`[data-go="${n}"]:visible`);
   if (await b.count()) await b.first().click(); else await page.evaluate(n => App.go(n), n);
   await page.waitForSelector(`#v${n}.on`);
@@ -75,10 +77,15 @@ const CHECKS = [
     await toCards(page, url); await toStep(page, 1);
     assert(await page.locator('#modeSeg').isVisible(), '#modeSeg hidden on step 1');
     assert(await page.locator('#v1 #areaFold .nasa8').count() === 1 && await page.locator('#v1 #areaFold p.scale3[data-t]').count() === 1, '.nasa8 / .scale3 not in the area fold');
-    await toStep(page, 2); await page.evaluate(() => Side.sub && Side.sub('b')); await page.waitForTimeout(200);
+    await toStep(page, 3);
+    const pr = page.locator('#v3 details#prio');
+    assert(await pr.count() === 1 && !(await pr.evaluate(d => d.open)), 'priorities fold missing or open on step 3');
+    assert(await page.locator('#v2, #growNow, #myFields').count() === 0, 'step 2 markup still there');
+    await pr.locator(':scope > summary').click(); await page.waitForTimeout(200);
     assert(await page.locator('#sliders').isVisible(), '#sliders hidden');
-    assert(await page.locator('#howText').isVisible() && await page.locator('#wDef').isVisible(), '#howText / #wDef hidden on step 2');
-    assert(await page.locator('#v2 details.fold[data-fold="checks"]').count() >= 1, 'checks fold missing');
+    assert(await page.locator('#howText').isVisible() && await page.locator('#wDef').isVisible(), '#howText / #wDef hidden in the priorities fold');
+    assert(await page.locator('#noBrackish').isVisible() && await page.locator('#bestNow').isVisible(), 'brackish switch / best box hidden in the fold');
+    assert(await page.locator('.d-prog i').count() === 3, 'progress bar should have 3 steps');
     await toStep(page, 4);
     for (const s of ['#s4', '#d5Cost']) assert(await page.locator(s).isVisible(), s + ' hidden');
     const pf = page.locator('#planFold');
@@ -93,7 +100,7 @@ const CHECKS = [
   } },
   { name: 'width', async run({ page, url }) {
     await toCards(page, url);
-    for (const n of [1, 2, 3, 4]) {
+    for (const n of [1, 3, 4]) {
       await toStep(page, n);
       await page.evaluate(() => document.querySelectorAll('details.fold').forEach(d => { d.open = true }));
       await page.waitForTimeout(250);
@@ -117,7 +124,22 @@ const CHECKS = [
   } },
   { name: 'dash', async run({ page, url }) {
     await toCards(page, url); await page.reload(); await page.waitForSelector('body.dv-on');
-    await page.locator('#hubBtn').waitFor({ state: 'visible', timeout: 5000 }).catch(() => { throw new Error('#hubBtn hidden') }); // mentor.js adds it after load
+    await page.waitForSelector('#hubBtn', { state: 'attached', timeout: 5000 });   // mentor.js adds it after load; it stays hidden, More opens the same dialog
+    assert(await page.locator('#topbar #hubBtn, #topbar #vnBtn, #topbar #gearBtn, #topbar #d5Theme').evaluateAll(els => els.length >= 3 && els.every(e => getComputedStyle(e).display === 'none')), 'top bar must hold only the wordmark and the language switch');
+    assert(await page.locator('#langSeg').isVisible(), 'language switch hidden');
+    assert(await page.locator('.dv-nav .nv-b').count() === 4, 'bottom bar should have 4 buttons');
+    assert(await page.locator('#dvClock').isVisible(), 'clock bar missing on Today');
+    await page.locator('[data-dvnav=more]').click(); await page.waitForSelector('.fl-it[data-dv=tools]');
+    assert(!(await page.locator('#dvClock').isVisible()), 'clock bar still on More');
+    for (const a of ['data', 'fields', 'areamap', 'maplab', 'tools', 'settings']) assert(await page.locator(`.fl-it[data-dv=${a}]`).count() === 1, 'More row missing: ' + a);
+    await page.locator('.fl-it[data-dv=tools]').click(); await page.waitForSelector('#hub[open]'); await page.locator('#hbClose').click();
+    await page.locator('.fl-it[data-dv=settings]').click(); await page.waitForSelector('#setPanel', { state: 'visible' });
+    await page.keyboard.press('Escape');
+    await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.t-moref');
+    const mf = page.locator('details.t-moref');
+    assert(await mf.count() === 1 && !(await mf.evaluate(d => d.open)), 'Today details fold missing or open');
+    for (const s of ['.s-todo, .t-todo', '.s-salt']) assert(await page.locator(s).first().isVisible(), s + ' must stay on Today');
+    for (const s of ['.s-cal', '.t-pest', '.dv-rm']) { const n = page.locator(s); if (await n.count()) assert(!(await n.first().isVisible()), s + ' should sit in the closed details fold'); }
     assert(/‰/.test(await page.locator('.s-word').first().textContent()), 'no small ‰ next to the salt word');
     assert(await page.locator('[data-dvmode], #uiSeg, #uSimple, #uiPick').count() === 0, 'mode switch still there');
   } },
@@ -130,7 +152,7 @@ const CHECKS = [
   } },
   { name: 'english', async run({ page, url }) {
     await toCards(page, url); await page.locator('#lEn').click();
-    for (const n of [1, 2, 3, 4]) {
+    for (const n of [1, 3, 4]) {
       await toStep(page, n);
       const s = await page.evaluate(() => [...document.querySelectorAll('details.fold > summary')].map(x => x.textContent.trim()));
       assert(s.length && s.every(x => x && !/undefined/.test(x)), 'bad fold summary on step ' + n + ': ' + JSON.stringify(s));
@@ -147,8 +169,9 @@ const CHECKS = [
     assert(await page.locator('#needField').count() === 0, 'step 2 gate box still there');
     assert(await page.getAttribute('#fName', 'placeholder') === 'Ruộng Trần Đề', 'placeholder: ' + await page.getAttribute('#fName', 'placeholder'));
     assert(await page.locator('#fTry').isVisible(), 'no Xem thử button');
+    assert(await page.locator('#fieldForm .f-seasons > label.f-seas').count() === 1 && await page.locator('#fieldForm .f-seasons details.fold label.f-seas').count() === 2, 'form: current season first, two others in the fold');
     await page.locator('#fieldForm [type=submit]').click();               // everything empty
-    await page.waitForSelector('#v2.on');
+    await page.waitForSelector('#v3.on');
     let fs = await farm();
     assert(fs.length === 1 && fs[0].name === 'Ruộng Trần Đề' && !fs[0].size, 'empty form saved as ' + JSON.stringify(fs));
     for (const bad of ['0', 'abc', '5000']) {
@@ -163,7 +186,7 @@ const CHECKS = [
     await page.evaluate(id => { const f = JSON.parse(localStorage.getItem('mre-farm')); f.fields.find(x => x.id === id).size = 1.5; localStorage.setItem('mre-farm', JSON.stringify(f)); Farm.st.fields.find(x => x.id === id).size = 1.5; }, fs[0].id);
     await page.evaluate(id => App.openField(id), fs[1].id);
     assert(await page.evaluate(() => Cost.ha()) == null, 'sizeless field borrows another field\'s hectares: ' + await page.evaluate(() => Cost.ha()));
-    await page.evaluate(id => document.querySelector(`[data-edit="${id}"]`).click(), fs[0].id);  // edit the first field
+    await page.evaluate(id => { document.querySelector('#dvBack').click(); Farm.st.sel = id; Dash.render(); }, fs[0].id); await toMore(page, 'fields'); await page.locator('[data-dv=editform]').click();  // edit the first field from More > Fields
     await page.waitForSelector('#fieldForm', { state: 'visible' });
     assert(!(await page.locator('#fTry').isVisible()), 'Xem thử shown when editing');
     await page.locator('#fieldForm [type=submit]').click();
@@ -190,11 +213,8 @@ const CHECKS = [
     await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
     await page.locator('#fTry').click();
-    await page.waitForSelector('#v2.on');
-    assert(await page.locator('#growNow').isVisible(), 'Xem thử should land on "what do you grow"');
-    assert(await page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields.length) === 0, 'Xem thử saved a field');
-    for (let i = 0; i < 4 && !(await page.locator('#v3.on').count()); i++) { await page.locator('#dNext').click({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(300); }
     await page.waitForSelector('#v3.on');
+    assert(await page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields.length) === 0, 'Xem thử saved a field');
     assert(/1 ha/.test(await page.locator('#cards .card:visible .cs-h').first().textContent()), 'cards not per 1 ha');
     const again = async (n) => { await page.locator('#dClose').click(); await page.locator('.sg-pin .sg-pin-btn').nth(n).evaluate(b => b.click());   // the map zooms to the chosen area, so a pin can be off screen await page.waitForSelector('#v1.on');
       await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 }); await page.locator('#fCancel').click(); };
@@ -208,7 +228,7 @@ const CHECKS = [
       assert(txt.includes('< 4‰'), 'no "< 4‰" on ' + where); };
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
     await check('Today');
-    await page.locator('.nv-b', { hasText: 'Số liệu' }).click(); await page.locator('[data-zoomb="salt"]').first().click();
+    await toMore(page, 'data'); await page.locator('[data-zoomb="salt"]').first().click();
     await page.waitForSelector('#dvZoom:not([hidden])'); await check('the salt detail');
   } },
   { name: 'add-existing', async run({ page, url }) {
@@ -218,11 +238,11 @@ const CHECKS = [
       await page.locator('.dv-savefield').click(); await page.waitForSelector('body.dv-on'); };
     await toCards(page, url); await toSave();
     const before = (await farm())[0];
-    await page.locator('.nv-b', { hasText: 'Ruộng' }).click(); await page.locator('[data-dv=add]:visible').first().click();   // Fields tab: Thêm ruộng
+    await toMore(page, 'fields'); await page.locator('[data-dv=add]:visible').first().click();   // More > Fields: Thêm ruộng
     await page.locator('.sg-pin .sg-pin-btn').nth(1).evaluate(b => b.click()); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click();
     await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });   // asks for the new field, not the old one
-    await page.locator('#fieldForm [type=submit]').click(); await page.waitForSelector('#v2.on');
+    await page.locator('#fieldForm [type=submit]').click(); await page.waitForSelector('#v3.on');
     await toSave();
     const fs = await farm();
     assert(fs.length === 2, 'expected 2 fields, got ' + fs.length);
@@ -325,9 +345,10 @@ const CHECKS = [
     await go(1);
     has(await page.locator('#outlook').innerText(), ['Official planting windows', 'Rain outlook'], 'step 1 #outlook');
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.reload(); await page.waitForSelector('.s-ahead');
+    await page.reload(); await page.waitForSelector('.s-ahead', { state: 'attached' });
+    await page.locator('details.t-moref > summary').click(); await page.waitForSelector('.s-ahead', { state: 'visible' });   // the card sits in Today's details fold
     has(await page.locator('.s-ahead').innerText(), ['KTTV forecast', 'Official planting windows', 'Rain outlook'], 'Today card');
-    await page.locator('[data-dvnav=data]').click(); await page.waitForSelector('[data-zoom=ahead]');
+    await toMore(page, 'data'); await page.waitForSelector('[data-zoom=ahead]');
     has(await page.locator('[data-zoom=ahead]').innerText(), ['KTTV forecast', 'Official planting windows', 'Rain outlook'], 'ahead tile');
     const box = k => page.locator(`[data-zoom=${k}]`).boundingBox();
     const a = await box('ahead'), n = await page.locator('[data-zoom=nino]').count() ? await box('nino') : null;   // the nino tile exists only while DATA.outlook.elnino
@@ -338,7 +359,7 @@ const CHECKS = [
     await page.clock.setFixedTime(new Date(ty, tm - 1, td + 15, 9)); await page.reload(); await page.waitForSelector('.nv-b');
     const gone = async (where) => { const t = await page.evaluate(() => document.body.textContent); assert(!/KTTV forecast/.test(t), 'a past salt forecast shows as current on ' + where); };
     await gone('Today');
-    await page.locator('[data-dvnav=data]').click(); await page.waitForSelector('[data-zoom=ahead]'); await gone('the data page');
+    await toMore(page, 'data'); await page.waitForSelector('[data-zoom=ahead]'); await gone('the data page');
     await toStep(page, 1); await gone('step 1');
   } },
   { name: 'folds-no-storage', async run({ page, url, errs }) {
@@ -360,7 +381,6 @@ server.listen(0, async () => {
   const only = process.argv.slice(2);   // node tools/ui_check.js create try: run only those checks
   for (const c of CHECKS.filter(c => !only.length || only.includes(c.name))) {
     const ctx = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' }), errs = [];
-    await ctx.addInitScript(() => { try { localStorage.setItem('mre-onb1', '1'); localStorage.setItem('mre-onb2', '1'); } catch (e) {} });
     // LEAFLET_JS=<path to leaflet.js> (npm pack leaflet, dist/leaflet-src.js): offline mode for a sandbox that cannot reach the CDN, tiles or Open-Meteo
     if (process.env.LEAFLET_JS) {
       await ctx.route('**/leaflet.min.js', r => r.fulfill({ path: process.env.LEAFLET_JS, contentType: 'text/javascript' }));

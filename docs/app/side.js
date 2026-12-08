@@ -179,7 +179,7 @@ const Side = (() => {
     b.setAttribute("aria-label", t); b.title = t; b.setAttribute("aria-pressed", on ? "true" : "false");
   }
   /* full screen: each step splits into two columns, answers on the left, results on the right */
-  const RIGHT = { v1: "#year, #areaFold", v2: "#bestNow", v4: "#s4m, #d5Cost, #ppRev, #planFold" };
+  const RIGHT = { v1: "#year, #areaFold", v4: "#s4m, #d5Cost, #ppRev, #planFold" };
   function split(on) {
     Object.keys(RIGHT).forEach((id) => {
       const v = document.getElementById(id); if (!v) return;
@@ -216,46 +216,8 @@ const Side = (() => {
     const b = $("#dFull"); b && b.focus({ preventScroll: true });
   }, true);
 
-  /* step 2 in two pages: (a) what you grow and your field, only inputs; Next -> (b) the priority sliders and best plan; Next -> step 3 */
-  const W2 = { a: { vi: "Ruộng của bạn trồng gì?", en: "What do you grow?" }, aSub: { vi: "Chọn cho từng vụ, rồi bấm Tiếp", en: "Pick for each season, then tap Next" }, next: { vi: "Tiếp: điều bạn coi trọng", en: "Next: what matters to you" } };
-  let sub = "a", lastView = null, saved = null;
-  const v2 = () => document.getElementById("v2"), v2on = () => { const v = v2(); return !!(v && v.classList.contains("on")) };
-  function paintSub() {
-    const v = v2(); if (!v) return;
-    const on = v2on();
-    v.classList.toggle("sub-a", on && sub === "a"); v.classList.toggle("sub-b", on && sub === "b");
-    const nx = $("#dNext"), sp = nx && (nx.querySelector("[data-t]") || nx.querySelector("span")), ti = $("#dTitle"), su = $("#dSub");
-    if (on && sub === "a") {
-      if (!saved && sp && ti) saved = { n: sp.textContent, t: ti.textContent, s: su ? su.textContent : "" };
-      if (sp) sp.textContent = (window.App && App.hasField && !App.hasField() && App.t) ? App.t("needFieldB") : L(W2.next); if (ti) ti.textContent = L(W2.a); if (su) su.textContent = L(W2.aSub);
-    } else if (saved) {
-      if (on) { if (sp) sp.textContent = saved.n; if (ti) ti.textContent = saved.t; if (su) su.textContent = saved.s }
-      saved = null;
-    }
-  }
-  document.addEventListener("click", (e) => {
-    if (!v2on()) return;
-    /* the field comes first: no field saved on this area -> the field form, not the next page */
-    if (e.target.closest("#dNext") && sub === "a" && window.App && App.hasField && !App.hasField()) { e.preventDefault(); e.stopImmediatePropagation(); App.askField(); return }
-    if (e.target.closest("#dNext") && sub === "a") { e.preventDefault(); e.stopImmediatePropagation(); sub = "b"; paintSub(); const b = $(".d-body"); if (b) b.scrollTop = 0; return }
-    if (e.target.closest("#dPrev") && sub === "b") { e.preventDefault(); e.stopImmediatePropagation(); sub = "a"; paintSub(); const b = $(".d-body"); if (b) b.scrollTop = 0; }
-  }, true);
-  function watchViews() {
-    const views = [...document.querySelectorAll("#drawer section.view")];
-    const mo = new MutationObserver(() => {
-      const cur = views.find((x) => x.classList.contains("on")); const id = cur ? cur.id : null;
-      if (id === lastView) return;
-      if (id === "v2") { sub = lastView === "v3" ? "b" : "a"; saved = null }
-      lastView = id; setTimeout(paintSub, 0);
-    });
-    views.forEach((x) => mo.observe(x, { attributes: true, attributeFilter: ["class"] }));
-    /* app.js rewrites the footer text and title on each go(): put the page-a words back */
-    const t = $("#dTitle"); t && new MutationObserver(() => { if (v2on() && sub === "a" && t.textContent !== L(W2.a)) { saved = null; paintSub() } }).observe(t, { childList: true, characterData: true, subtree: true });
-    lastView = (views.find((x) => x.classList.contains("on")) || {}).id || null; paintSub();
-  }
-
   function start() {
-    ensure(); fullBtn(); render(); try { watchViews() } catch (e) {}
+    ensure(); fullBtn(); render();
     /* drawer closes: drop full screen (and come back to it when the drawer opens again); refresh the panel's "open plan" button */
     let open = B().classList.contains("drawer-open");
     new MutationObserver(() => {
@@ -271,6 +233,5 @@ const Side = (() => {
     mq.addEventListener ? mq.addEventListener("change", onMq) : mq.addListener(onMq);
   }
   if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(start); else start();
-  function toSub(x) { sub = x === "b" ? "b" : "a"; paintSub(); const b = $(".d-body"); if (b) b.scrollTop = 0 }
-  return { render, full: setFull, sub: toSub };
+  return { render, full: setFull };
 })();

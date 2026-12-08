@@ -15,16 +15,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="stylesheet" href="app/leaflet.css">
 <link rel="stylesheet" href="app/style.css">
-<link rel="stylesheet" href="app/map.css">
-<link rel="stylesheet" href="app/content.css">
-<link rel="stylesheet" href="app/lab.css">
-<link rel="stylesheet" href="app/draft5.css">
-<link rel="stylesheet" href="app/side.css">
-<link rel="stylesheet" href="app/onboard.css">
-<link rel="stylesheet" href="app/cost.css">
-<link rel="stylesheet" href="app/mentor.css">
 <link rel="stylesheet" href="app/dash.css">
-<link rel="stylesheet" href="app/today.css">
 <link rel="stylesheet" href="app/vn.css">
 </head>
 <body class="dv-on"><!-- dv-on from the first paint: the dashboard (dash.js) is the start screen -->
@@ -104,7 +95,7 @@
     </div>
     <button type="button" class="icon-btn" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </header>
-  <div class="d-prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="d-prog" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <div class="d-body" tabindex="0" role="region" aria-labelledby="dTitle">
     <section class="view on" id="v1" aria-label="Area">
@@ -124,18 +115,16 @@
       </details>
     </section>
 
-    <section class="view" id="v2" aria-label="Priorities">
-      <div id="growNow" class="sz-wrap" role="group" aria-labelledby="gnL"></div>
-      <div id="sliders" class="sliders"><p class="ph">4 priority sliders</p></div>
-      <div class="wf"></div>
-      <div class="limits">
-        <label class="tog"><input type="checkbox" id="noBrackish"><span data-t="c_brackish">I cannot use brackish water</span></label>
-      </div>
-      <div id="bestNow" class="box" aria-live="polite"><p class="ph">Best right now</p></div>
-    </section>
-
     <section class="view" id="v3" aria-label="Rotations">
       <p id="common" hidden></p>
+      <details class="fold" id="prio" data-fold="prio"><summary data-t="foldPrio">Change what matters to you</summary>
+        <div id="sliders" class="sliders"><p class="ph">4 priority sliders</p></div>
+        <div class="wf"></div>
+        <div class="limits">
+          <label class="tog"><input type="checkbox" id="noBrackish"><span data-t="c_brackish">I cannot use brackish water</span></label>
+        </div>
+        <div id="bestNow" class="box" aria-live="polite"><p class="ph">Best right now</p></div>
+      </details>
       <div id="cards" class="cards"><p class="ph">Rotation cards</p></div>
     </section>
 
