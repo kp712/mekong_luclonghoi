@@ -396,11 +396,10 @@ body.drawer-open #drawer { transform: none; visibility: visible; transition: tra
 #dTitle { margin-top: .15rem; font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15 }
 
 /* step progress: driven by which view is on, no JS needed */
-.d-prog { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: .9rem }
+.d-prog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: .9rem }
 .d-prog i { display: block; height: 2px; background: var(--line-2); transition: background .3s }
 #drawer:has(#v1.on) .d-prog i:nth-child(-n+1),
-#drawer:has(#v2.on) .d-prog i:nth-child(-n+2),
-#drawer:has(#v3.on) .d-prog i:nth-child(-n+3),
+#drawer:has(#v3.on) .d-prog i:nth-child(-n+2),
 #drawer:has(#v4.on) .d-prog i,
 #drawer:has(#vLab.on) .d-prog i { background: var(--gold) }
 

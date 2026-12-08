@@ -67,7 +67,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-flash .dv-i { color:var(--gold-ink); flex:none } .ck-flash.warn .dv-i { color:#fff } .ck-flash em { font-style:normal; opacity:.7 }
 
 /* ---------- bottom bar ---------- */
-.dv-nav { position:fixed; z-index:18; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); align-items:end;
+.dv-nav { position:fixed; z-index:18; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); align-items:end;
   min-height:calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); padding:0 4px env(safe-area-inset-bottom, 0px); background:var(--bar); color:var(--on-bar); font-family:var(--font) }
 .nv-b { position:relative; display:grid; justify-items:center; align-content:center; gap:3px; min-height:var(--nav-h); padding:6px 2px 8px; color:var(--on-bar) }
 .nv-i { display:grid; place-items:center; width:56px; height:30px }
@@ -416,3 +416,9 @@ body.dv-on .a-line .ax { font-size:12px } body.dv-on .a-gauge text { font-size:1
   .nv-b[aria-current="page"]::before { animation:nvTick .18s var(--ease) }
   @keyframes nvTick { from { transform:scaleX(0) } }
 }
+
+/* ---------- top bar: the wordmark and the language switch. Map, tools, theme and settings live in More (their buttons stay in the DOM so the code that wires them still works) ---------- */
+#topbar #hubBtn, #topbar #vnBtn, #topbar #d5Theme, #topbar #gearBtn { display:none }
+/* Today: the details fold holds the cards that do not answer "what now" */
+.t-moref { margin:0 } .t-more { display:grid; gap:14px; margin-top:14px }
+@media (min-width:761px) { .t-cols > .t-moref { display:block; column-span:all } .t-more { grid-template-columns:repeat(2, minmax(0, 1fr)) } }

@@ -136,9 +136,6 @@ body:not(.dv-on) #dvPanel { display:none }
 .dv-welcome { max-width:560px !important; margin-top:6vh !important; text-align:center; padding:32px 24px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--panel-solid) }
 .dv-wi { display:grid; place-items:center; width:76px; height:76px; margin:0 auto 14px; border-radius:var(--r); background:var(--gold-soft); color:var(--gold-ink) }
 .dv-welcome h3 { margin:0 0 8px; font-size:1.5rem; line-height:1.25 } .dv-welcome > p { margin:0 auto; color:var(--ink-2); max-width:44ch }
-.dv-wsteps { list-style:none; padding:0; margin:20px 0; display:grid; gap:8px; text-align:left }
-.dv-wsteps li { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:var(--r); background:var(--bg-2); font-weight:600 }
-.dv-wsteps b { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:var(--r); background:var(--gold); color:#14110A }
 .dv-welcome .dv-addbig { font-size:1.0625rem; min-height:56px }
 .dv-welcome .sd-note { margin-top:14px !important }
 
@@ -650,9 +647,6 @@ body.lang-vi .s-cal .rb .mo, body.lang-vi .z-panel .rb:not(.sm) .mo { font-size:
 @media (min-width:761px) {
   .s-acts { grid-template-columns:repeat(3, 1fr) } .s-acts .btn:last-child:nth-child(odd) { grid-column:auto }
   .dv-s > .s-salt, .dv-s > .dv-delrow { grid-column:1 / -1 }
-}
-@media (max-width:760px) {
-  body.dv-on:not(.dv-nofield) #topbar #langSeg { display:none }          /* language lives in Settings once a field exists */
 }
 
 /* ---------- Advanced view: job first, and the same month / colour / "this month" explanations as Simple ---------- */

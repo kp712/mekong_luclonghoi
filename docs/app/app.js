@@ -276,23 +276,15 @@ $$(sel).forEach(el => { if (el.matches("[data-t]") || el.querySelector("[data-t]
 const setTxt = (el, text) => { if (!el) return; const sp = el.querySelector("span:not([aria-hidden])"); (sp || el).textContent = text };
 const fillT = (scope = document) => scope.querySelectorAll("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v });
 
-/* missing pieces inside an existing view get Draft 3's own markup, so the steps work whatever the shell wrote */
-function ensureSkeleton() {
-/* the step views come complete in index.html; only "Your field" (step 2) is built here */
-if (has("#v2") && !has("#myFields")) $("#v2").insertAdjacentHTML("afterbegin", `<div id="myFields" class="box my-fields"><h3 class="mf-h" id="mfH" data-t="myFieldH"></h3><p class="mf-why" data-t="myFieldWhy"></p>
-<ul class="field-list" id="fieldList" aria-labelledby="mfH"></ul><button type="button" class="add-btn" id="addField" aria-expanded="false"></button></div>`);
-}
-
 /* the pieces Draft 3 built on top of its base markup (parts 8, 11, 12, 15, app fixes, draft 3) */
 function buildExtras() {
 /* step 2: what you grow now, quick goals, default note, sliders with tap buttons, limits */
-if (has("#growNow")) $("#growNow").classList.add("sz-wrap");
 if (has("#sliders") && !has("#howText")) $("#sliders").insertAdjacentHTML("beforebegin", `<p class="how" id="howText"></p>
 <div class="goals15" role="group" aria-labelledby="q15T"><p class="q15-h"><b id="q15T" data-t="q15"></b> <span data-t="q15d"></span></p>
 <div class="q15-row">${Object.keys(GOALS).map(g => `<button type="button" data-goal15="${g}" aria-pressed="false">${ico(GI[g], 18)}<span data-t="g${g[0].toUpperCase() + g.slice(1)}"></span></button>`).join("")}</div>
 <p class="q15-tap" data-t="lvTap"></p></div><p class="def-note" id="wDef"></p>`);
-/* example banner and "pick an area first" box on steps 2-4 */
-["#v2", "#v3", "#v4"].forEach(id => { if (!has(id) || $(id).querySelector(".pick-first")) return;
+/* example banner and "pick an area first" box on steps 3-4 */
+["#v3", "#v4"].forEach(id => { if (!has(id) || $(id).querySelector(".pick-first")) return;
 $(id).insertAdjacentHTML("afterbegin", `<div class="pick-first"><p class="pf-t" data-t="lockedSub"></p><button type="button" class="go-btn" data-pickarea>${ico("pin")}<span data-t="heroCta"></span></button></div>
 <div class="ex3-ban" role="status" hidden><span></span><button type="button" data-ex3back></button></div>`) });
 /* step 3: show-all button (Simple) and the way into the builder */
@@ -309,7 +301,6 @@ if (has("#v4") && !$("#v4").querySelector(".disclaimer")) $("#v4").insertAdjacen
 /* step 1 modes, step 2 add-field button, hero picks */
 if (has("#modeSeg") && !$("#modeSeg").querySelector("[data-mode]")) $("#modeSeg").innerHTML = `<button type="button" data-mode="typical"></button><button type="button" data-mode="latest"></button><button type="button" data-mode="elnino"></button>`;
 label("#modeSeg [data-mode=typical]", "modeTypical"); label("#modeSeg [data-mode=latest]", "modeLatest"); label("#modeSeg [data-mode=elnino]", "modeElnino");
-label("#addField", "addField", "plus");
 if (has("#heroCta") && !has("#ex3Btn") && siteById(EX_ID)) $("#heroCta").insertAdjacentHTML("afterend", `<button type="button" class="ex3-btn" id="ex3Btn">${ico("arrow")}<span></span></button>`);
 [["#heroEyebrow", "heroEyebrow"], ["#heroH", "heroH"], ["#heroP", "heroP"], ["#heroCta", "heroCta"], ["#aboutLink", "aboutLink"]].forEach(([s, k]) => { const el = document.querySelector(s); if (el && !el.matches("[data-t]") && !el.querySelector("[data-t]")) el.dataset.t = k });
 /* live regions, as in Draft 3 */
@@ -375,7 +366,7 @@ $("#areaMore").innerHTML = `<section class="s8"><h4>${t("shFresh")}</h4>
 <ol class="fit8">${top.map(({ c, s }, i) => `<li${c.not_here ? ' class="nothere"' : ""}>${ring(Math.max(0, s), "sm")}
 <span class="f8-t"><b>#${i + 1} ${esc(pick(c.name))}</b><small>${esc(pick(c.calendar))}</small></span>
 <button type="button" class="go-btn" data-sheetplan="${c.id}">${t("shPlan")}</button></li>`).join("")}</ol>
-<button type="button" class="ghost-btn" data-go="2">${t("shChange")}</button></section>
+<button type="button" class="ghost-btn" data-go="prio">${t("shChange")}</button></section>
 <section class="s8 season" id="season"></section>
 <section class="s8 cf"><p class="cf-q">${t("cfTitle")}</p><div class="cf-row"><button type="button" class="ghost-btn" id="cfNo">${t("cfNo")}</button><button type="button" class="go-btn" id="cfYes">${ico("check")}<span>${t("cfYes")}</span></button></div></section>
 <div class="src">${t("yearSrc")}${cite(DATA.salt_src)}${mode === "elnino" ? cite(DATA.elnino_src) : mode === "latest" ? cite(DATA.chart_src) : ""}${o.elnino ? cite(o.src) : ""}</div>`;
@@ -398,7 +389,7 @@ Object.assign(STR.en, {
   wfML: "Machines (tractor, harvester, pump)", wfM: ["None", "Can hire", "Own machines"],
   wfFewMach: "Few people but machines: rice can be done by machine; melon and chilli still need picking by hand.",
   wfPen: (p) => p > 0 ? `Other crops (melon, maize, chilli) need much hand work, so their scores drop by ${p.toFixed(1)} point (team estimate).` : "Enough hands for other crops: no score is taken off.",
-  fSeasons: "What you grow in each season", setT: "Settings", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
+  fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "Other seasons", fNowS: "What are you growing now?", setT: "Settings", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
   s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], savedPlan: "Plan saved as a text file. Send it on Zalo or keep it.", savedPrint: "Plan saved. Open the file: it asks to print or save as PDF."
 });
 Object.assign(STR.vi, {
@@ -412,7 +403,7 @@ Object.assign(STR.vi, {
   wfML: "Máy móc (máy cày, máy gặt, máy bơm)", wfM: ["Không có", "Thuê được", "Có máy"],
   wfFewMach: "Ít người nhưng có máy: lúa làm bằng máy được; dưa, ớt vẫn phải hái tay.",
   wfPen: (p) => p > 0 ? `Cây màu (dưa, bắp, ớt) cần nhiều công tay, nên điểm cây màu bị trừ ${p.toFixed(1).replace(".", ",")} điểm (ước tính của nhóm).` : "Đủ sức làm cây màu: không trừ điểm.",
-  fSeasons: "Trồng gì trong từng vụ", setT: "Cài đặt", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
+  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fOther: "Thêm vụ khác", fNowS: "Đang trồng gì?", setT: "Cài đặt", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
   s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
 });
 const SEAS_OPTS = ["R", "S", "U", "-"];
@@ -478,22 +469,8 @@ function formChecks() {
   box.innerHTML = `<p class="fc-h">${esc(t("fcH"))}</p>` + checksHTML((sc ? [sc] : []).concat(seasonChecks(s, sz)));
   if (box.querySelector(".no")) box.closest("details").open = true;   /* a warning must not hide in a closed fold (this also saves "checks" as open) */
 }
-function renderSeasons() {
-  const g = document.querySelector("#growNow"); if (!g) return;
-  const S = t("seasons"), C = t("sCrop"), k = curFrom(seasons);
-  const one = seasons.filter(x => x === "R").length === 1 && k === "rice2";
-  const MON = [0, 0, -1, 1, 1, 1, 1, 2, 2, 2, 0, 0];   /* month -> season box (T3 is the usual gap) */
-  const yr = MON.map((k, m) => { const c = k < 0 ? "-" : seasons[k]; return `<i class="sz-m sz-${c === "-" ? "rest" : c}" title="${esc(t("monthsLong")[m])}"><span>${m + 1}</span></i>` }).join("");
-  const exs = t("szEx").map(([n, z]) => `<button type="button" class="sz-ex" data-szex="${z.join("")}" aria-pressed="${z.join("") === seasons.join("")}">${esc(n)}</button>`).join("");
-  g.innerHTML = (typeof Dash !== "undefined" && Dash.nowBlock ? Dash.nowBlock() : "") + `<p class="sz-h" id="gnL">${esc(t("seasH"))}</p>
-<ol class="sz-how">${t("szHow").map(x => `<li>${esc(x)}</li>`).join("")}</ol>
-<div class="sz-quick"><span>${esc(t("szQuick"))}</span><div>${exs}</div></div>` + S.map(([nm, mo], i) => `<fieldset class="sz-box"><legend><b><span class="sz-n">${i + 1}</span>${esc(nm)}</b><span>${esc(mo)}</span></legend>
-<div class="sz-opts">${SEAS_OPTS.map(o => `<button type="button" class="sz-o sz-${o === "-" ? "rest" : o}" data-season="${i}" data-sc="${o}" aria-pressed="${seasons[i] === o}" aria-label="${esc(C[o])}" title="${esc(C[o])}"><span class="sz-ic" aria-hidden="true">${ico({ R: "rice", S: "shrimp", U: "upland", "-": "fallow" }[o], 22)}</span><span class="sz-t" aria-hidden="true">${esc(t("sCropS")[o])}</span></button>`).join("")}</div></fieldset>`).join("") +
-  `<div class="sz-year" aria-hidden="true"><span>${esc(t("szYear"))}</span><div class="sz-bar">${yr}</div></div><p class="sz-match" role="status">${esc(one ? t("sMatchOne") : t("sMatch")(curName(k)))}${!curPicked ? ` <span class="sz-guess">${esc(t("sGuess"))}</span>` : ""}</p>` +
-  `<details class="fold sz-why"${Folds.attrs("checks")}><summary>${esc(t("foldChecks"))}</summary><p class="fc-h">${esc(t("fcH"))}</p>${checksHTML(seasonChecks(site, seasons))}</details>`;
-}
 function renderWorkforce() {
-  const wrap = document.querySelector("#v2 .wf"); if (!wrap) return;
+  const wrap = document.querySelector("#prio .wf"); if (!wrap) return;
   const row = (k, lab, opts, v) => `<div class="wf-row" role="group" aria-label="${esc(lab)}"><span class="wf-l">${esc(lab)}</span><div class="wf-opts">${opts.map((o, i) => `<button type="button" data-wf="${k}" data-v="${i}" aria-pressed="${i === v}">${esc(o)}</button>`).join("")}</div></div>`;
   wrap.innerHTML = `<p class="wf-h">${esc(t("wfH"))}</p><p class="wf-sub">${esc(t("wfSub"))}</p>` + row("p", t("wfPL"), t("wfP"), wfP) + row("m", t("wfML"), t("wfM"), wfM) +
     (wfP === 0 && wfM > 0 ? `<p class="wf-note">${esc(t("wfFewMach"))}</p>` : "") + `<p class="wf-pen" aria-live="polite">${esc(t("wfPen")(labourPen()))}</p>`;
@@ -630,7 +607,7 @@ function priTexts() {
 const f = fm === "wet";
 const how = document.querySelector("#howText"); if (how) how.textContent = t(f ? "howTap" : "howSliders");
 KEYS.forEach(k => { const l = Math.round(w[k]), el = document.querySelector("#lv_" + k); if (el) el.textContent = t("levels")[l] });
-renderSeasons(); renderWorkforce();
+renderWorkforce();
 const n = document.querySelector("#wDef"); if (n) { n.hidden = wPicked; n.textContent = t("wDefault") }
 syncTaps();
 }
@@ -696,7 +673,7 @@ const salt = V(site).salt, hurt = m => salt.filter(i => /[RU]/.test((m.months[i 
 const parts = [diff(a.profit, b.profit, "vsProfit"), diff(a.partial ? null : a.cost, b.partial ? null : b.cost, "vsCost")];
 if (salt.length) parts.push(ds ? t(ds > 0 ? "vsSaltLess" : "vsSaltMore")(num(Math.abs(ds))) : t("vsSaltSame"));
 const head = esc(t("vsH")(pick(now.name), !curPicked));
-return `<p class="vs-now">${curPicked ? `<b>${head}</b>` : `<button type="button" class="vs-ask" data-go="2">${head}</button>`} ${esc(parts.join(" · "))} <small>${esc(t("vsSrc"))}</small></p>`;
+return `<p class="vs-now">${curPicked ? `<b>${head}</b>` : `<button type="button" class="vs-ask" data-go="field">${head}</button>`} ${esc(parts.join(" · "))} <small>${esc(t("vsSrc"))}</small></p>`;
 }
 /* part 17: the 12 months as numbered tiles, coloured by crop (both views).
    water (Advanced only): one "wet" / "dry" per month, drawn as a thin bar under that month's tile */
@@ -960,7 +937,7 @@ setTimeout(() => (f || m).focus && (f || m).focus({ preventScroll: true }), 20);
 function closeModal(back = true) {
 const m = modal(); if (!m || !modalOpen()) return;
 m.classList.remove("open", "show"); if (typeof m.close === "function" && m.open) { try { m.close() } catch (e) {} } m.hidden = true;
-document.body.classList.remove("modal-open"); mKind = null; if (has("#addField")) $("#addField").setAttribute("aria-expanded", "false");
+document.body.classList.remove("modal-open"); mKind = null;
 if (back && mFrom && mFrom.focus && document.contains(mFrom)) mFrom.focus({ preventScroll: true });
 }
 /* 3. plan popup: the 12 months and the plan's score, with Keep or Change (part 11) */
@@ -1006,18 +983,19 @@ li.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); li
 li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 2400) }, 60);
 }
 /* field form (add / edit), Draft 3's form in the modal */
+/* the season running now comes first; the other two sit under "Other seasons" (the fields keep their ids fS0..fS2) */
+const seasonsHTML = () => { const S = t("seasons"), k = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 0, 0][new Date().getMonth()];
+const row = i => `<label class="f-seas"><span>${esc(S[i][0])} <small>${esc(S[i][1])}</small></span><select id="fS${i}">${SEAS_OPTS.map(o => `<option value="${o}">${esc(t("sCrop")[o])}</option>`).join("")}</select></label>`;
+return `<fieldset class="f-seasons"><legend>${esc(t("fNowS"))}</legend>${row(k)}<details class="fold"${Folds.attrs("seasons")}><summary>${esc(t("fOther"))}</summary>${[0, 1, 2].filter(i => i !== k).map(row).join("")}</details></fieldset>` };
 function openFieldForm(preset, edit) {
 editId = edit ? edit.id : null; pendingNext = false;
 document.querySelectorAll("#fieldForm [aria-invalid]").forEach(x => x.removeAttribute("aria-invalid")); fErr("");
-if (has("#addField")) $("#addField").setAttribute("aria-expanded", "true");
 if (inShell("#fieldForm")) {
 const fm0 = $("#fieldForm"); if (fm0.reset) fm0.reset();
 const h = fm0.querySelector("h2"); if (h) { h.id = h.id || "fH"; h.removeAttribute("data-t"); h.setAttribute("tabindex", "-1"); h.textContent = t(edit ? "fEdit" : "addField") }
 fm0.querySelectorAll("label > span[data-t]").forEach(x => x.textContent = t(x.dataset.t));
 $("#fArea").innerHTML = DATA.sites.map(s => `<option value="${s.id}">${esc(pick(s.name))}</option>`).join("");
-{ const fn = $("#fNow"), host = fn && fn.closest("label"); if (host) host.outerHTML = `<fieldset class="f-seasons"><legend>${esc(t("fSeasons"))}</legend>${t("seasons").map(([nm, mo], i) => `<label class="f-seas"><span>${esc(nm)} <small>${esc(mo)}</small></span><select id="fS${i}">${SEAS_OPTS.map(o => `<option value="${o}">${esc(t("sCrop")[o])}</option>`).join("")}</select></label>`).join("")}</fieldset>`;
-const fl = fm0.querySelector(".f-seasons legend"); if (fl) fl.textContent = t("fSeasons");
-fm0.querySelectorAll(".f-seas").forEach((lb, i) => { const sp = lb.querySelector("span"); sp.innerHTML = `${esc(t("seasons")[i][0])} <small>${esc(t("seasons")[i][1])}</small>`; lb.querySelector("select").innerHTML = SEAS_OPTS.map(o => `<option value="${o}">${esc(t("sCrop")[o])}</option>`).join("") }) }
+{ const fn = $("#fNow"), host = fm0.querySelector(".f-seasons") || (fn && fn.closest("label")); if (host) host.outerHTML = seasonsHTML() }
 if (!fm0.querySelector(".f-cong")) { const fa = fm0.querySelector(".f-actions"); if (fa) fa.insertAdjacentHTML("beforebegin", `<p class="f-cong"></p>`) }
 const fc = fm0.querySelector(".f-cong"); if (fc) fc.textContent = t("congNote");
 if (!fm0.querySelector("#fChecks")) { const fa = fm0.querySelector(".f-actions"); if (fa) fa.insertAdjacentHTML("beforebegin", fchk()) }
@@ -1033,7 +1011,7 @@ return }
 openModal(`<form class="f-form" id="fieldForm"><h2 id="fH" tabindex="-1">${esc(t(edit ? "fEdit" : "addField"))}</h2>
 <label><span>${t("fName")}</span><input id="fName" maxlength="40" autocomplete="off" autofocus></label>
 <label><span>${t("fArea")}</span><select id="fArea">${DATA.sites.map(s => `<option value="${s.id}">${esc(pick(s.name))}</option>`).join("")}</select></label>
-<fieldset class="f-seasons"><legend>${esc(t("fSeasons"))}</legend>${t("seasons").map(([nm, mo], i) => `<label class="f-seas"><span>${esc(nm)} <small>${esc(mo)}</small></span><select id="fS${i}">${SEAS_OPTS.map(o => `<option value="${o}">${esc(t("sCrop")[o])}</option>`).join("")}</select></label>`).join("")}</fieldset>
+${seasonsHTML()}
 <label><span>${t("fSize")}</span><input id="fSize" type="text" inputmode="decimal" autocomplete="off" placeholder="1,5"></label>
 <p class="f-cong">${esc(t("congNote"))}</p>${fchk()}
 <div class="f-actions"><button type="submit" class="go-btn">${t(edit ? "fUpdate" : "fSave")}</button><button type="button" class="ghost-btn" id="fTry" hidden>${t("fTry")}</button><button type="button" class="ghost-btn" id="fCancel">${t("fCancel")}</button></div>
@@ -1054,7 +1032,7 @@ if (old) { if (old.site !== f.site) delete old.rot; Object.assign(old, f) } else
 try { typeof Dash !== "undefined" && Dash.syncField && Dash.syncField() } catch (e) {}
 const goOn = pendingNext;
 trySite = null; adding = false; saveFields(); closeModal(false); openField(f.id);
-if (goOn) { pendingNext = false; setTimeout(() => { go(2); setTimeout(() => { if (typeof Side !== "undefined" && Side.sub) Side.sub("b") }, 30) }, 80) }
+if (goOn) { pendingNext = false; setTimeout(() => go(3), 80) }
 }
 const saveFields = () => Farm.save();
 
@@ -1062,7 +1040,6 @@ const saveFields = () => Farm.save();
 function renderTicker() {
 const o = DATA.outlook;
 if (has("#tkOutlook")) $("#tkOutlook").innerHTML = `<p class="tk-t${o.elnino ? " risk" : ""}">${esc(pick(o.text))}</p>`;
-renderFields();
 if (has("#tkArea")) {
 if (!site) { $("#tkArea").innerHTML = `<p class="tk-t tk-empty">${esc(t("tbPick"))}</p>`; return }
 const v = V(site), top = ranked().find(x => !x.c.not_here);
@@ -1071,19 +1048,10 @@ ${top ? `<span class="tk-best">${esc(t("tbBest")(pick(top.c.name), num(Math.max(
 <button type="button" class="tk-open" data-go="4">${esc(t("openPlan"))} ${ico("arrow", 14)}</button></div>`;
 }
 }
-function renderFields() {
-if (!has("#fieldList")) return;
-$("#fieldList").innerHTML = fields().length ? fields().map(f => {
-const s = siteById(f.site), [k] = CUR[f.cur] || CUR.rice3, sz = (f.seasons || SEAS_OF[f.cur] || []).map(x => t("sCropS")[x]).join(" → ");
-return `<li class="field${f.id === fieldId ? " on" : ""}"><button type="button" class="f-open" data-field="${f.id}" aria-pressed="${f.id === fieldId}">
-<b>${esc(f.name)}</b><small>${esc(shortName(s))}${f.size ? ` · ${num(f.size)} ha · ${num(Math.round(f.size * 100) / 10)} công` : ""} · ${esc(sz || t(k))}</small>${monthChip(s, f.cur, new Date().getMonth())}</button>
-<span class="f-acts"><button type="button" class="f-edit" data-edit="${f.id}" aria-label="${t("fEdit")}: ${esc(f.name)}">${ico("edit", 16)}<span>${t("fEdit")}</span></button><button type="button" class="f-del" data-del="${f.id}" aria-label="${t("fRemove")}: ${esc(f.name)}">${ico("trash", 16)}<span>${t("fRemove")}</span></button></span></li>` }).join("")
-: `<li class="f-empty">${t("mfEmpty")}</li>`;
-}
 
 /* ---------- drawer and steps ---------- */
-const VIEW = { 1: "v1", 2: "v2", 3: "v3", 4: "v4", lab: "vLab" };
-const NAV = { 1: "navArea", 2: "navPri", 3: "navCards", 4: "navPlan", lab: "navLab" };
+const VIEW = { 1: "v1", 3: "v3", 4: "v4", lab: "vLab" };
+const NAV = { 1: "navArea", 3: "navCards", 4: "navPlan", lab: "navLab" };
 function drawerOpen() { return document.body.classList.contains("drawer-open") }
 function openPanel(s) { go(s == null ? step : s) }
 function closePanel() {
@@ -1096,7 +1064,8 @@ const m = document.querySelector("#map"); if (document.querySelector("#drawer") 
 }
 function go(sv, opts = {}) {
 sv = sv === "lab" ? "lab" : Math.max(1, Math.min(4, parseInt(sv, 10) || 1));
-if ((sv === 3 || sv === 4) && site && !hasField()) { sv = 2; setTimeout(askField, 60) }
+if (sv === 2) sv = 3;   /* the steps are area, rotations, plan */
+if ((sv === 3 || sv === 4) && site && !hasField()) { sv = 1; setTimeout(askField, 60) }
 const wasOpen = drawerOpen(), changed = sv !== step;
 if (sv !== "lab" && gi >= 0) guide(-1);
 step = sv;
@@ -1118,18 +1087,18 @@ if (!opts.noFocus) { const t1 = document.querySelector("#dTitle"); if (t1) setTi
 function renderHead() {
 const sv = step, need = sv !== 1 && sv !== "lab" && !site;
 if (has("#dNum")) $("#dNum").textContent = "";  // draft5: no step numbers
-$("#dTitle").textContent = sv === 1 ? (site ? pick(site.name) : t("step1")) : sv === 2 ? t("step3") : sv === 3 ? t("step4") : sv === 4 ? t("step5") : t("navLab");
+$("#dTitle").textContent = sv === 1 ? (site ? pick(site.name) : t("step1")) : sv === 3 ? t("step4") : sv === 4 ? t("step5") : t("navLab");
 $("#dSub").textContent = need ? t("lockedSub") : sv === 1 ? (site ? t(mode === "elnino" ? "yearEyebrowEl" : "yearEyebrow") : t(coarse.matches ? "step1hintTap" : "step1hint"))
-: sv === 2 ? t(fm === "wet" ? "sub3Tap" : "openSub3") : sv === 3 ? t("openSub4") : sv === 4 ? t("openSub5") : t("lab3");
+: sv === 3 ? t("openSub4") : sv === 4 ? t("openSub5") : t("lab3");
 $$("[data-go]").forEach(b => { if (b.closest("#drawer section.view, #tkArea, #home")) return; const on = String(b.dataset.go) === String(sv); b.classList.toggle("active", on); if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current") });
 /* draft5: the side rail and its step numbers are gone */
-["#v2", "#v3", "#v4"].forEach(id => { if (has(id)) $(id).classList.toggle("locked", !site) });
+["#v3", "#v4"].forEach(id => { if (has(id)) $(id).classList.toggle("locked", !site) });
 /* footer: Back, and the "OK, next" words of part 12 */
 const prev = document.querySelector("#dPrev"), next = document.querySelector("#dNext");
 if (prev) { prev.hidden = sv === 1; setTxt(prev, t("drawerPrev")) }
 if (next) {
 next.hidden = sv === "lab"; next.classList.toggle("wait", sv === 1 && (!site || exOn));
-setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 2 ? (hasField() ? t("nx3") : t("needFieldB")) : sv === 3 ? t("nx4") : t("nx5lab"));
+setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 3 ? t("nx4") : t("nx5lab"));
 }
 const dc = document.querySelector("#dClose"); if (dc) { dc.setAttribute("aria-label", t("drawerClose")); if (!dc.textContent.trim() && !dc.querySelector("svg")) dc.innerHTML = ico("x", 18) }
 }
@@ -1161,9 +1130,8 @@ Farm.st.fields = Farm.st.fields.filter(x => x.id !== id); if (fieldId === id) { 
 if (!quiet) { try { typeof Dash !== "undefined" && Dash.unlink && Dash.unlink() } catch (e) {} }
 }
 function nextStep() {
-if (step === 1) { if (site && !exOn) { if (!hasField()) return askField(); go(2) } else { closePanel(); pulsePins() } return }
+if (step === 1) { if (site && !exOn) { if (!hasField()) return askField(); go(3) } else { closePanel(); pulsePins() } return }
 if (!site) { closePanel(); pulsePins(); return }
-if (step === 2) { if (!hasField()) return askField(); return go(3) }
 if (step === 3) { const a = ranked(), p = (a.find(x => x.c.id === planId) || a[0]); if (p) { planId = p.c.id; renderCards(false); setTimeout(() => go(4), 120) } else go(4); return }
 if (step === 4) return openLab();
 }
@@ -1390,7 +1358,7 @@ if (T === modal()) return closeModal();
 if (c("#ppKeep")) { closeModal(false); go(4); return }
 if (c("#ppChange")) { const pc = ppCard, s = site; closeModal(false); const L = PL(); if (L && L.open && s) L.open(s.id, pc); else go("lab"); return }
 if (c("#fCancel")) { pendingNext = false; return closeModal() }
-if (c("#fTry")) { trySite = site && site.id; pendingNext = false; closeModal(); setTimeout(() => { go(2); setTimeout(() => { if (typeof Side !== "undefined" && Side.sub) Side.sub("a") }, 30) }, 80); return }
+if (c("#fTry")) { trySite = site && site.id; pendingNext = false; closeModal(); setTimeout(() => go(3), 80); return }
 /* settings */
 if (c("#gearBtn")) { toggleSettings(!setOpen()); return }
 if (setOpen() && !c("#setPanel")) toggleSettings(false);
@@ -1404,31 +1372,28 @@ if ((b = c("[data-gd]"))) { guide(b.dataset.gd === "x" ? -1 : +b.dataset.gd); re
 if (c("#lEn")) return Prefs.setLang("en"); if (c("#lVi")) return Prefs.setLang("vi");
 /* hero */
 if (c("#heroCta") || c("[data-pickarea]")) { if (c("[data-pickarea]")) closePanel(); pulsePins(); const m = document.querySelector("#map"); if (m) { if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }) } return }
-if (c("#ex3Btn")) { exGo = true; try { choose(siteById(EX_ID), true) } finally { exGo = false } exOn = true; mv("focus", EX_ID); applyAll(); go(2); return }
+if (c("#ex3Btn")) { exGo = true; try { choose(siteById(EX_ID), true) } finally { exGo = false } exOn = true; mv("focus", EX_ID); applyAll(); go(3); return }
 if (c("[data-ex3back]")) { exOn = false; closePanel(); pulsePins(); applyAll(); return }
 if ((b = c("[data-site]"))) { const s = siteById(b.dataset.site); if (s) choose(s); return }
 /* drawer and steps */
 if (c("#dClose")) return closePanel();
-if (c("#dPrev")) return go(step === "lab" ? 4 : step - 1);
+if (c("#dPrev")) return go(step === "lab" ? 4 : step === 3 ? 1 : step - 1);
 if (c("#dNext")) return nextStep();
 if (c("[data-golab]")) return openLab();
-if ((b = c("[data-go]"))) { const g = b.dataset.go; go(g === "lab" ? "lab" : +g); return }
+if ((b = c("[data-go]"))) { const g = b.dataset.go;
+if (g === "field") { openFieldForm(site && site.id, fieldId && fields().find(f => f.id === fieldId)); return }
+if (g === "prio") { go(3); $("#prio").open = true; return }
+go(g === "lab" ? "lab" : +g); return }
 /* step 1 */
 if ((b = c("#modeSeg [data-mode], #year [data-mode]"))) { mode = b.dataset.mode; renderAll(); return }
 if ((b = c("[data-month]"))) { month = +b.dataset.month; renderSeason(); const f = document.querySelector(`#season [data-month="${month}"]`); f && f.focus(); return }
 if (c("#saveArea")) { openFieldForm(site && site.id); return }
-if (c("#cfYes")) { if (exOn) exOn = false; go(2); return }
+if (c("#cfYes")) { if (exOn) exOn = false; go(3); return }
 if (c("#cfNo")) { closePanel(); pulsePins(); return }
 if ((b = c("[data-sheetplan]"))) { planId = b.dataset.sheetplan; renderCards(false); setTimeout(() => go(4), 120); return }
 /* step 2 */
 if ((b = c("[data-wf]"))) { if (b.dataset.wf === "p") wfP = +b.dataset.v; else wfM = +b.dataset.v; save("mre-wf2", JSON.stringify({ p: wfP, m: wfM }));
 if (typeof RX !== "undefined" && RX.Model && RX.Model.set) RX.Model.set("labour", labourPen() >= 0.3 ? "short" : "enough"); renderAll(); renderWorkforce(); return }
-if ((b = c("#growNow [data-szex]"))) { seasons = b.dataset.szex.split(""); cur = curFrom(seasons); curPicked = true; planId = null;
-if (fieldId) { const f = fields().find(x => x.id === fieldId); if (f) { f.seasons = seasons.slice(); f.cur = cur; saveFields() } }
-renderAll(); renderSeasons(); return }
-if ((b = c("#growNow [data-season]"))) { seasons[+b.dataset.season] = b.dataset.sc; cur = curFrom(seasons); curPicked = true; planId = null;
-if (fieldId) { const f = fields().find(x => x.id === fieldId); if (f) { f.seasons = seasons.slice(); f.cur = cur; saveFields() } }
-renderAll(); return }
 if ((b = c("[data-goal15]"))) { wPicked = true; Object.entries(GOALS[b.dataset.goal15]).forEach(([k, v]) => setW(k, v)); $$("[data-goal15]").forEach(x => x.setAttribute("aria-pressed", x === b)); priTexts(); return }
 if ((b = c("[data-tk]"))) { wPicked = true; const k = b.dataset.tk; setW(k, b.dataset.v != null ? +b.dataset.v : Math.round(w[k]) + +b.dataset.d); $$("[data-goal15]").forEach(x => x.setAttribute("aria-pressed", "false")); priTexts(); return }
 if ((b = c("[data-best]"))) { planId = b.dataset.best; renderCards(false); setTimeout(() => go(4), 120); return }
@@ -1445,10 +1410,6 @@ if (c("#readPlan")) { readPlan(); return }
 if ((b = c("#planView [data-pv]"))) { setPv(b.dataset.pv); return }
 if (c("#ppRev")) { const a = document.querySelector("#cards .card.isplan"); if (a) showPlan(a.dataset.id); return }
 /* step 2: your fields */
-if (c("#addField")) { openFieldForm(site && site.id); return }
-if ((b = c("[data-edit]"))) { openFieldForm(null, fields().find(f => f.id === b.dataset.edit)); return }
-if ((b = c("[data-del]"))) { removeField(b.dataset.del); return }
-if ((b = c("[data-field]"))) { exOn = false; const f = fields().find(x => x.id === b.dataset.field); openField(b.dataset.field); if (f) mv("focus", f.site); return }
 });
 document.addEventListener("change", e => {
 if (e.target.matches && e.target.matches("#noBrackish")) renderAll();
@@ -1476,9 +1437,9 @@ if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() 
 
 /* ---------- start ---------- */
 window.App = { refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, guide, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
-  fields: () => fields(), removeField, planDoc: () => planDocHTML(), openField: id => openField(id), openFieldForm: siteId => openFieldForm(siteId), startAdd: on => { adding = on; if (on) fieldId = null } };
+  fields: () => fields(), removeField, planDoc: () => planDocHTML(), openField: id => openField(id), openFieldForm: (siteId, edit) => openFieldForm(siteId, edit), startAdd: on => { adding = on; if (on) fieldId = null } };
 function start() {
-ensureSkeleton(); buildExtras();
+buildExtras();
 (document.querySelector("#brand") || document.body).appendChild(offChip);
 addEventListener("online", netState); addEventListener("offline", netState);
 const m = modal(); if (m) { m.addEventListener("cancel", e => { e.preventDefault(); closeModal() }); if (!m.open && !m.classList.contains("open")) m.hidden = true }
