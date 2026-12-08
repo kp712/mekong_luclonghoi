@@ -280,7 +280,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     const b = document.createElement("b"); b.textContent = shortName(s); el.appendChild(b);
     if (typeof s.crops === "number") {
       const m = document.createElement("small");
-      m.textContent = "MODIS · " + (lang === "vi" ? String(s.crops).replace(".", ",") : s.crops) + " " + (CROPS_UNIT[lang] || CROPS_UNIT.en);
+      m.textContent = (lang === "vi" ? "Vệ tinh MODIS · " : "MODIS satellite · ") + (lang === "vi" ? String(s.crops).replace(".", ",") : s.crops) + " " + (CROPS_UNIT[lang] || CROPS_UNIT.en);
       el.appendChild(m);
     }
   }

@@ -516,7 +516,7 @@ ${green}${heat}
       const o = p.o, pr = P[o.province];
       let small = "";
       // what the satellites saw there, as on the Sóc Trăng plates: MODIS crops a year on farmland, else CHIRPS rain a year
-      if (o.ndvi && o.ndvi.farmland) small = `MODIS · ${num(o.ndvi.crops_per_year, 1)} ${lang === "vi" ? "vụ/năm" : "crops/yr"}`;
+      if (o.ndvi && o.ndvi.farmland) small = `${lang === "vi" ? "Vệ tinh MODIS" : "MODIS satellite"} · ${num(o.ndvi.crops_per_year, 1)} ${lang === "vi" ? "vụ/năm" : "crops/yr"}`;
       else small = `CHIRPS · ${num(sum(climOf(o).rain_mm))} ${lang === "vi" ? "mm mưa/năm" : "mm rain/yr"}`;
       const name = nm(o.name);
       p.lab.innerHTML = `<i class="sg-dot vn-dot-${esc(pr.region)}" aria-hidden="true"></i><b>${esc(name)}</b>${small ? `<small>${esc(small)}</small>` : ""}`;

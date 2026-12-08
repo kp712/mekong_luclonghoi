@@ -44,7 +44,7 @@ typography:
     lineHeight: 1.5
   label:
     fontFamily: "Bricolage, system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "13px"
+    fontSize: "14px"
     fontWeight: 600
     lineHeight: 1.4
 rounded:
@@ -86,7 +86,7 @@ components:
     backgroundColor: "{colors.silt-ink}"
     textColor: "{colors.rice-ground}"
     height: "68px"
-  clock-leaf:
+  crop-hero:
     backgroundColor: "{colors.straw}"
     textColor: "{colors.silt-ink}"
 ---
@@ -99,7 +99,7 @@ components:
 
 The app looks like a farmer's wall calendar for the weeks before harvest: a pale rice-yellow ground, dark silt for ink, and one cool water-cyan for the things you can press. It is a phone tool for Sóc Trăng and Mekong Delta farmers, read outdoors, in Vietnamese first, on cheap phones. So it is flat, heavy-lined and square-cornered: no blur, no soft shadows, no gradients except in data. It reads as printed paper, not as glass.
 
-Three colours carry the whole interface in a 60-30-10 split: the ground (60), the ink (30), the water-cyan accent (10). One bold straw-yellow block (`straw`) marks the single hero of a screen: today's calendar leaf. Status colours and the salt-map ramp are data. They stay outside the three colours and never appear alone.
+Three colours carry the whole interface in a 60-30-10 split: the ground (60), the ink (30), the water-cyan accent (10). One bold straw-yellow block (`straw`) marks the single hero of a screen: the crop card on Today. Status colours and the salt-map ramp are data. They stay outside the three colours and never appear alone.
 
 The system avoids the usual app look (rounded cards, tinted glass, purple-blue gradients, thin grey type). Condensed heavy headings and 2px ink outlines give it a printed, almanac character that suits farmers and extension officers.
 
@@ -120,11 +120,11 @@ A warm paper palette with a cool accent. The warmth is rice and silt; the only c
 - **Deep Water Cyan** (#1F9DB5): hover and pressed fill of a Water Cyan control.
 
 ### Secondary
-- **Straw** (#F0D25B): the one hero block per screen (the calendar leaf on Today and Season), the current-tab label in the bottom bar. It is a block fill, not a text colour.
+- **Straw** (#F0D25B): the one hero block per screen (the crop card on Today), the current-tab label in the bottom bar. It is a block fill, not a text colour.
 
 ### Neutral
 - **Rice Ground** (#F9EDB8): the page background (the 60). Also the text colour on the dark bottom bar.
-- **Rice Ground Deep** (#F0DD8A): form inputs, selected rows and quiet wells.
+- **Rice Ground Deep** (#F0DD8A): selected rows, the open clock bar and quiet wells. Form inputs are paper, not this.
 - **Paper** (#FFF8DC): card and panel surfaces, a step lighter than the ground.
 - **Silt Ink** (#2B2016): all text, 2px control outlines, the bottom bar, the card frame (the 30). Lines at rest are silt ink at 22% (`--line`) and 55% (`--line-2`).
 - **Silt Ink 2** (#4F3F26) and **Silt Ink 3** (#6B5A2E): secondary and tertiary text.
@@ -138,7 +138,7 @@ A warm paper palette with a cool accent. The warmth is rice and silt; the only c
 
 **The One Hero Rule.** One straw block per screen, never two. If a second thing needs weight, give it a 2px ink outline, not more yellow.
 
-**The Never-Yellow-Red Rule.** Yellow is never paired with red: in Vietnam it reads as a flag. Risk uses `--risk` with an icon or word, never beside a yellow block as a pair.
+**The Never-Yellow-Red Rule.** Yellow is never paired with red: in Vietnam it reads as a flag. Risk uses `--risk` with an icon or word, never beside a yellow block as a pair. Ken, 8 Dec 2026: red text, fills and borders never sit on a straw fill or tint; they sit on paper (a risk surface is paper with a small red mix). The pale ground itself is fine.
 
 **The Never-Colour-Alone Rule.** Every status carries an icon, a word, a height or a stripe in addition to its colour. Ken confirmed this on 7 Dec 2026.
 
@@ -151,11 +151,11 @@ A warm paper palette with a cool accent. The warmth is rice and silt; the only c
 **Character:** a quirky grotesque with a condensed, heavy cut for headings and a normal width for reading. It has Vietnamese diacritics that stay clear at 16px, and the subset includes the ‰ sign that Google's web fonts lack (own subset, SIL OFL). No Google Fonts link: the app works offline.
 
 ### Hierarchy
-- **Display** (800, `font-stretch: 75%`, 44px mobile, line-height ~1.05, -0.015em): page titles ("Ruộng của tôi"), the clock's day number (52px), big numbers (days to harvest, 56px).
+- **Display** (800, `font-stretch: 75%`, 44px mobile, line-height ~1.05, -0.015em): page titles ("Ruộng của tôi"), big numbers (days to harvest, 56px).
 - **Headline** (700, 24px, line-height 1.25): card and section headings.
 - **Title** (600, 17px, 1.2): buttons, rows, step names.
 - **Body** (400, 16px, 1.5): all reading text. Never below 16px for farmer-facing sentences.
-- **Label** (500 to 600, 12 to 14px, no tracking, no uppercase): eyebrows, nav labels, segmented controls, captions. Numbers use `tabular-nums`.
+- **Label** (500 to 600, 14px, no tracking, no uppercase): eyebrows, nav labels, segmented controls, captions. Numbers use `tabular-nums`.
 
 ### Named Rules
 **The One Family Rule.** One family, 3 to 4 sizes in a view, 2 to 3 weights. Hierarchy comes from weight and the condensed cut, not from a second font.
@@ -164,7 +164,7 @@ A warm paper palette with a cool accent. The warmth is rice and silt; the only c
 
 ## Layout
 
-A single column, phone first. A fixed top bar (64px), a yellow clock bar on the screens where time matters (Today, Season), the scrolling page, and a dark bottom bar (68px plus the safe area). Page content is capped at 720px wide and left-aligned; on desktop the page does not grow into columns.
+A single column, phone first. A fixed top bar (64px), a one-line clock bar on the screens where time matters (Today, Season), the scrolling page, and a dark bottom bar (68px plus the safe area). Page content is capped at 720px wide and left-aligned; on desktop the page does not grow into columns.
 
 Spacing follows one scale: 4, 8, 12, 16, 20, 24 px. Cards use 20px padding (16px under 420px wide). Touch targets are at least 44px (`--tap`). One breakpoint matters: 760px (phone sheet versus desktop drawer, 460px wide); a second at 400 to 420px tightens padding. There must be no sideways scroll at 320px.
 
@@ -200,15 +200,15 @@ Near-square. The radius is 4px everywhere (`--r`, `--card-r`, `--in-r`). Circles
 - **Internal Padding:** 20px (16px on small phones). Never nest a card inside a card.
 
 ### Inputs / Fields
-- **Style:** 1px `--line-2` outline, 4px corners, Rice Ground Deep fill, 48px tall, 16px text (field form).
+- **Style:** 2px `--line-2` outline, 4px corners, paper fill, 48px tall, 16px text, ink placeholder at full strength (field form). Focus is an ink outline.
 - **Focus:** the border turns gold-ink, plus the global 2px gold-ink outline with a 2px offset (`:focus-visible`).
 
 ### Navigation
-- **Bottom bar:** silt ink bar, rice-yellow labels (12px, 600). The current tab turns Straw with a 4px Water Cyan bar on top of it. The centre "Plan" is a raised 56px square Water Cyan button with a 4px bar-coloured border.
+- **Bottom bar:** silt ink bar, rice-yellow labels (14px, 600). The current tab turns Straw with a 4px Water Cyan bar on top of it. The centre "Plan" is a raised 56px square Water Cyan button with a 4px bar-coloured border.
 - **Top bar:** wordmark ("mekong", lowercase, condensed 800, 30px), then language, map, tools and settings as 44px icon buttons.
 
 ### Calendar leaf (signature component)
-The clock bar is a straw-yellow calendar leaf: a big day number, the date and time with a live dot, a play button, a 1/2/3-year segmented control and a month scrubber. While previewing a future date a 6px ink strip appears along its top. It re-scopes the light tokens in dark mode so it stays yellow. It shows only where time matters.
+The clock bar is one line on the ground: the date, the weekday and time with a live dot, and a labelled "Xem trước" button (Look ahead). Tapping it opens the bar on Rice Ground Deep: a play button, the 1/2/3-year segmented control and the month scrubber. While previewing a future date it stays open, a 6px ink strip runs along its top and the button gives way to "Về hôm nay". It carries no straw: the crop card is the hero, and it re-scopes the light tokens in dark mode so it stays yellow. The clock shows only where time matters.
 
 ### Status marks
 Salt and water levels use bar height and stripes (never colour alone). The same word and icon repeat in text.

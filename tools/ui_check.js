@@ -75,7 +75,11 @@ const CHECKS = [
   } },
   { name: 'steps', async run({ page, url }) {
     await toCards(page, url); await toStep(page, 1);
-    assert(await page.locator('#modeSeg').isVisible(), '#modeSeg hidden on step 1');
+    // step 1 is the pin and the confirm button: the scenario switch, year chart and outlook wait inside the closed area fold
+    assert(await page.locator('#v1 #areaFold #modeSeg').count() === 1 && await page.locator('#v1 #areaFold #year').count() === 1 && await page.locator('#v1 #areaFold #outlook').count() === 1, 'chart, switch or outlook not in the area fold');
+    assert(!(await page.locator('#year').isVisible()), 'year chart shown before the fold is opened');
+    await page.locator('#v1 #areaFold > summary').click(); await page.waitForTimeout(200);
+    assert(await page.locator('#modeSeg').isVisible() && await page.locator('#year').isVisible(), 'chart hidden in the opened fold');
     assert(await page.locator('#v1 #areaFold .nasa8').count() === 1 && await page.locator('#v1 #areaFold p.scale3[data-t]').count() === 1, '.nasa8 / .scale3 not in the area fold');
     await toStep(page, 3);
     const pr = page.locator('#v3 details#prio');
@@ -207,6 +211,35 @@ const CHECKS = [
     for (const b of await page.locator('#fieldForm .f-actions button:visible').all()) {
       const r = await b.boundingBox(); assert(r && r.x >= 0 && r.x + r.width <= 320, 'off screen at 320 px: ' + (await b.textContent()).trim());
     }
+  } },
+  { name: 'clock-360', async run({ page, url }) {
+    // the Delta-map legend once floated over the clock bar at 320-360 px and hid the arrow and year buttons
+    for (const w of [320, 360]) {
+      await page.setViewportSize({ width: w, height: 740 });
+      await home(page, url); if (await page.locator('.dv-welcome [data-dv=demo]').count()) await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
+      assert(!(await page.locator('.vn-key').isVisible()), 'map legend shown on Today at ' + w);
+      for (const b of await page.locator('#dvClock button:visible').all()) {
+        const r = await b.boundingBox(); const hit = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return !!e && !!e.closest('#dvClock button'); }, [r.x + r.width / 2, r.y + r.height / 2]);
+        assert(hit, 'a clock button is covered at ' + w + ': ' + (await b.textContent()).trim());
+      }
+    }
+    // the bar is one line until "Xem trước" opens it; a preview keeps it open and "Về hôm nay" shuts it
+    assert((await page.locator('#dvClock').boundingBox()).height < 90, 'clock bar is not one line');
+    assert(!(await page.locator('#ckHz').isVisible()) && !(await page.locator('#ckRange').isVisible()), 'clock controls shown while the bar is closed');
+    await page.locator('#ckOpen').click();
+    assert(await page.locator('#ckHz').isVisible() && await page.locator('#ckRange').isVisible() && (await page.getAttribute('#ckOpen', 'aria-expanded')) === 'true', 'bar did not open');
+    await page.locator('#ckNext').click();
+    assert(!(await page.locator('#ckOpen').isVisible()) && await page.locator('#ckReset').isVisible(), 'a preview should hide the open button and show "Về hôm nay"');
+    await page.locator('#ckReset').click();
+    assert(await page.locator('#ckOpen').isVisible(), 'open button missing after "Về hôm nay"');
+  } },
+  { name: 'season-needs-field', async run({ page, url }) {
+    // with no field the Season tab is dimmed but still answers: a toast says why, and Today stays
+    await home(page, url);
+    assert((await page.getAttribute('[data-dvnav=season]', 'aria-disabled')) === 'true', 'Season tab not marked unavailable');
+    await page.locator('[data-dvnav=season]').click({ force: true });   // Playwright treats aria-disabled as not clickable; a thumb can tap it
+    await page.waitForFunction(() => /Tạo ruộng trước/.test(document.body.innerText), null, { timeout: 3000 });
+    assert((await page.getAttribute('[data-dvnav=dash]', 'aria-current')) === 'page', 'left Today without a field');
   } },
   { name: 'try', async run({ page, url }) {
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
@@ -343,7 +376,7 @@ const CHECKS = [
     const m4 = await page.locator('#s4m').textContent();
     has(m4, ['Rice price (B', 'Profit figures are fixed', 'do not move with this price'], 'step 4 money block');
     await go(1);
-    has(await page.locator('#outlook').innerText(), ['Official planting windows', 'Rain outlook'], 'step 1 #outlook');
+    has(await page.locator('#outlook').textContent(), ['Official planting windows', 'Rain outlook'], 'step 1 #outlook');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload(); await page.waitForSelector('.s-ahead', { state: 'attached' });
     await page.locator('details.t-moref > summary').click(); await page.waitForSelector('.s-ahead', { state: 'visible' });   // the card sits in Today's details fold
