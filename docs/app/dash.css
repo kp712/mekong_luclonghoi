@@ -102,7 +102,7 @@ body:not(.dv-on) #dvPanel { display:none }
 /* save-to-dashboard button in the map flow's plan box */
 .dv-savefield { justify-content:center; gap:6px; min-height:48px }
 #drawer .d-foot.has-save .dv-savefield { grid-column:1 / -1; order:-1 }
-#drawer .d-foot.has-save #dNext { font-weight:600; background:transparent; color:var(--gold-ink); border-color:var(--line-2) }   /* the save button is the one cyan primary; "edit in Plan Lab" is a quiet option */
+#drawer .d-foot.has-save #dNext { font-weight:600; background:transparent; color:var(--gold-ink) }   /* the save button is the one cyan primary; "edit in Plan Lab" is a quiet option */
 @media (min-width:761px) { body.drawer-full #drawer .d-foot.has-save { grid-template-columns:minmax(7.5rem, auto) 1fr minmax(260px, auto) } body.drawer-full #drawer .d-foot.has-save .dv-savefield { grid-column:auto; order:0 } }
 /* back to the dashboard from the map flow */
 .dv-backmap { position:fixed; z-index:40; left:20px; top:calc(var(--top-h) + 16px); display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px;
@@ -465,14 +465,14 @@ body.dv-zoomed { overflow:hidden }
 @keyframes dvNameIn { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
 
 /* sowing / harvest reminder: reads like a notification */
-.dv-rm { display:grid; gap:12px; padding:16px; border-radius:var(--r); border:1.5px solid color-mix(in srgb, var(--gold-ink) 45%, var(--line-2)); background:color-mix(in srgb, var(--straw) var(--sel-p), var(--panel-solid)); min-width:0 }
+.dv-rm { display:grid; gap:12px; min-width:0 }   /* no wrapper card: the reminder cards inside sit straight on the page */
 .dv-rm h3 { margin:0; display:flex; align-items:center; gap:8px; font-size:1rem; font-weight:700; color:var(--ink) }
 .dv-rm h3 .dv-i { color:var(--gold-ink) }
 .dv-rm.hot h3 .dv-i { animation:rmRing 2.4s ease-in-out infinite; transform-origin:50% 10% }
 @keyframes rmRing { 0%, 70%, 100% { transform:rotate(0) } 75% { transform:rotate(14deg) } 82% { transform:rotate(-12deg) } 89% { transform:rotate(8deg) } 95% { transform:rotate(-4deg) } }
 .rm-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px }
 .rm-it { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:12px; align-items:start; padding:14px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line-2) }
-.rm-it.now { border:2px solid var(--gold-ink); box-shadow:0 0 0 4px color-mix(in srgb, var(--gold-ink) 18%, transparent) }
+.rm-it.now { border:2px solid var(--gold-ink) }
 .rm-ic { display:grid; place-items:center; width:52px; height:52px; border-radius:var(--r); background:color-mix(in srgb, var(--rice) 18%, transparent); color:var(--rice) }
 .rm-it.k-har .rm-ic { background:color-mix(in srgb, var(--upland) 20%, transparent); color:var(--upland) }
 .rm-tx { display:grid; gap:2px; min-width:0 }
@@ -972,7 +972,7 @@ body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom
 @media (min-width:1000px) { .hx-scene { height:120px } }
 
 /* ---------- bold and big: square-cut cards, thick outlines, large icons (easy to see in the field) ---------- */
-.t-card, .hx, .dv-rm, .ss-card, .fl-it { border-width:2px !important; border-radius:var(--card-r) !important }
+.t-card, .hx, .ss-card, .fl-it { border-width:2px !important; border-radius:var(--card-r) !important }
 .t-card { border-color:var(--frame) }
 .hx { border-color:var(--frame) }
 /* card titles: a plain icon in front of every title, no badge */
@@ -1071,7 +1071,7 @@ body.dv-on .a-line .ax { font-size:12px } body.dv-on .a-gauge text { font-size:1
 .ck-range:focus-visible::-moz-range-thumb { outline:3px solid var(--ink); outline-offset:2px }
 @media (max-width:420px) { body.dv-on .a-line text, body.dv-on .a-line text.ax { font-size:14px } body.dv-on .a-gauge text { font-size:.875rem } }   /* the chart shrinks on narrow phones: larger units keep the rendered text at about 12 px */
 @media (max-width:420px) { body.dv-on .a-line text.alt:not(.on) { display:none } }   /* every other month label on narrow phones, so the larger labels never touch */
-.ss-card, .fl-it, .dv-rm { border-color:var(--frame) }
+.ss-card, .fl-it { border-color:var(--frame) }
 .ss-st.st-now .ss-card { border-color:var(--gold-ink) }
 /* a tap is answered by a 2px press; the nav's cyan tick grows from the middle when a tab turns on */
 @media (prefers-reduced-motion:no-preference) {

@@ -45,13 +45,13 @@ gd: [["Chọn khu vực", "Bấm vào khu vực có ruộng của bạn. Nhãn d
 Object.assign(STR.en, {
 st12: "Start", st12s: "Choose your area on the map", st12w: "3 short steps: your area, what matters to you, your plan",
 nx1: a => `OK, ${a} is my area. Next`, nx1wait: "Tap your area on the map above first",
-nx3: "OK, show my best plans", nx4: "OK, see my 12-month plan", nx5top: "Done. Back to the top", nx5lab: "Change it in the plan lab",
+nx3: "OK, show my best plans", nx4: n => `OK, see the plan: ${n}`, nx5top: "Done. Back to the top", nx5lab: "Edit in Plan Lab",
 nxL1: "OK, next: how to start", nxL2: "OK, next: fill in the months", nxL3: "OK, see my score"
 });
 Object.assign(STR.vi, {
 st12: "Bắt đầu", st12s: "Chọn khu vực của bạn trên bản đồ", st12w: "3 bước ngắn: khu vực, điều bạn quan tâm, kế hoạch",
 nx1: a => `Đồng ý, ${a} là khu vực của tôi. Tiếp`, nx1wait: "Hãy bấm vào khu vực của bạn trên bản đồ trước",
-nx3: "Đồng ý, xem phương án hợp nhất", nx4: "Đồng ý, xem kế hoạch 12 tháng", nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong Tự xếp lịch mùa vụ",
+nx3: "Đồng ý, xem phương án hợp nhất", nx4: n => `Đồng ý, xem kế hoạch: ${n}`, nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong Tự xếp lịch",
 nxL1: "Đồng ý, tiếp: cách bắt đầu", nxL2: "Đồng ý, tiếp: điền các tháng", nxL3: "Đồng ý, xem điểm"
 });
 Object.assign(STR.en, {
@@ -68,20 +68,20 @@ Object.assign(STR.en, { howTap: "Tap how much each one matters. The options belo
 Object.assign(STR.vi, { howTap: "Chạm để chọn mức quan trọng của từng mục. Các phương án bên dưới xếp lại ngay, và phương án hợp nhất hiện ở cuối bước này.", sub3Tap: "Cho biết bạn trồng gì, sức làm và điều bạn coi trọng. Các phương án bên dưới xếp lại ngay." });
 Object.assign(STR.en, { fit4: "Very good", fit3: "Good", fit2: "Fair", fit1: "Poor", ppWA: "Very good fit", ppWB: "Good fit", ppWC: "Fair fit", ppWD: "Risky here" });
 Object.assign(STR.vi, { fit4: "Rất hợp", fit3: "Hợp", fit2: "Tạm được", fit1: "Kém", ppWA: "Rất hợp", ppWB: "Hợp", ppWC: "Tạm được", ppWD: "Rủi ro ở đây" });
-Object.assign(STR.en, { more15: n => `Show all ${n} options`, less15: "Show only the best 3" });
-Object.assign(STR.vi, { more15: n => `Xem cả ${n} phương án`, less15: "Chỉ xem 3 phương án tốt nhất" });
+Object.assign(STR.en, { more15: n => `Show ${n} more option${n > 1 ? "s" : ""}`, less15: "Show fewer options" });
+Object.assign(STR.vi, { more15: n => `Xem thêm ${n} phương án`, less15: "Ẩn bớt phương án" });
 Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", T: "Rice", S: "Shrimp", U: "Upland crop", "-": "Rest" }, ic15salt: "Salt" });
 Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn" });
 Object.assign(STR.en, {
 step1hintTap: "Tap an area on the map to see its typical year and open everything about it.",
-planAuto: "Choose this plan (shown for now)",
+planAuto: "Choose this plan",
 curDefault: "Guessed from satellite. Tap to change",
 wDefault: "Starting point: all five count the same. Tap a goal or change a level to set your own.",
 congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figures divided by 10."
 });
 Object.assign(STR.vi, {
 step1hintTap: "Chạm vào một khu vực trên bản đồ để xem một năm điển hình và mở mọi thông tin của khu vực đó.",
-planAuto: "Chọn phương án này (đang tạm dùng)",
+planAuto: "Chọn phương án này",
 curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
 wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
 congNote: "1 công = 1.000 m² = 1/10 ha. Số cho mỗi công là số mỗi ha chia 10."
@@ -691,6 +691,8 @@ const t0 = performance.now();
 const stepF = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = num((a + (b - a) * e).toFixed(1)); if (k < 1) requestAnimationFrame(stepF) };
 requestAnimationFrame(stepF);
 }
+/* the plan card's name, for the footer button of step 2 */
+function planName() { const r = ranked(), x = r.find(k => k.c.id === planId) || r[0]; return x ? pick(x.c.name) : "" }
 function renderCards(fresh) {
 if (!site) { $("#cards").innerHTML = ""; $("#common").hidden = true; $("#bestNow").innerHTML = ""; return }
 const v = V(site), vw = mode === "latest" ? site : v;
@@ -746,9 +748,9 @@ if (!fresh && !calm()) { const c = $("#cards"); c.classList.remove("shimmer10");
 renderBest(cards);
 renderPlan(plan);
 /* part 15: show-all button and the label of which view is on */
-const n = cards.length, open = document.body.classList.contains("more15"), b = document.querySelector("#more15");
-if (b) { b.hidden = n <= 3; b.textContent = open ? t("less15") : t("more15")(n); b.setAttribute("aria-expanded", open) }
-priTexts();
+const n = cards.filter(({ c }, i) => i >= 3 && c.id !== plan.id && c.id !== cur).length, open = document.body.classList.contains("more15"), b = document.querySelector("#more15");   /* only the cards the button would reveal */
+if (b) { b.hidden = n < 1; b.textContent = open ? t("less15") : t("more15")(n); b.setAttribute("aria-expanded", open) }
+priTexts(); renderHead();   /* the footer button names the plan card */
 }
 /* the best match now, in plain words */
 function renderBest(list) {
@@ -1103,7 +1105,7 @@ const prev = document.querySelector("#dPrev"), next = document.querySelector("#d
 if (prev) { prev.hidden = sv === 1; setTxt(prev, t("drawerPrev")) }
 if (next) {
 next.hidden = sv === "lab"; next.classList.toggle("wait", sv === 1 && (!site || exOn));
-setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 3 ? t("nx4") : t("nx5lab"));
+setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 3 ? t("nx4")(planName()) : t("nx5lab"));
 }
 const dc = document.querySelector("#dClose"); if (dc) { dc.setAttribute("aria-label", t("drawerClose")); if (!dc.textContent.trim() && !dc.querySelector("svg")) dc.innerHTML = ico("x", 18) }
 }
