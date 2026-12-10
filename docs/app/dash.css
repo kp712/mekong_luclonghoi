@@ -1061,7 +1061,7 @@ body.dv-on #mapKey, body.dv-on #d5Month { display:none !important }   /* map leg
 
 /* readable outdoors: no dashboard text under 12 px (charts included; SVG units render about 1:1 on phones) */
 body.dv-on .a-h, body.dv-on .a-src, body.dv-on .a-kpi dd .a-kn, body.dv-on .pg-l, body.dv-on .rb .mo, body.dv-on .t-src, body.dv-on .pb small { font-size:.875rem }
-body.dv-on .a-line .ax { font-size:12px } body.dv-on .a-gauge text { font-size:11px }
+body.dv-on .a-line .ax { font-size:14px } body.dv-on .a-gauge text { font-size:13px }
 @media (max-width:420px) { body.dv-on .pg-l, body.dv-on .pb small { font-size:.875rem } body.dv-on .ps-bars { gap:2px } }
 /* month strip on narrow phones: two rows of six, so each month button is wide enough to tap (WCAG 2.5.8) */
 @media (max-width:400px) { body.dv-on .a-mstrip { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px } body.dv-on .a-mstrip button span { font-size:.875rem } }
