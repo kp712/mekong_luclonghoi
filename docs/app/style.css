@@ -1283,7 +1283,7 @@ body.field-mode .track { display: none }
 /* ---------- step 3: cards ---------- */
 .cards { display: grid; gap: 10px }
 .card { position: relative; display: grid; gap: .55rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r);
-  background: color-mix(in srgb, var(--bg-2) 70%, transparent); transition: transform .45s var(--ease), border-color .2s }
+  background: var(--panel-solid); transition: transform .45s var(--ease), border-color .2s }
 .card.best { border-color: var(--gold-ink) }
 .card.isplan { border-color: var(--gold-ink); box-shadow: inset 2px 0 0 var(--gold-ink) }
 .card.nothere { opacity: .7 }
@@ -1331,8 +1331,9 @@ body.field-mode .track { display: none }
 .dots i.on { background: var(--gold); border-color: var(--gold-ink) }
 .conf { font: 500 .875rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-3) }
 .before8 { margin: .5rem 0; padding: .625rem .75rem; border-left: 3px solid var(--gold-ink); border-radius: var(--r); background: var(--panel-solid) }
+.before8 summary { cursor: pointer; min-height: 44px; display: flex; align-items: center }
 .before8 ul { margin: .25rem 0 0; padding-left: 1.1rem; list-style: disc } .before8 li + li { margin-top: .375rem }
-.vs-now, .vs-price { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--r); background: var(--bg-2); font-size: .875rem; color: var(--ink) }
+.vs-now, .vs-price { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--r); background: var(--bg); font-size: .875rem; color: var(--ink) }
 .vs-now small, .vs-price small { color: var(--ink-2) }
 .vs-ask { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; cursor: pointer }
 .field8 { display: flex; gap: .4rem; font-size: .875rem; color: var(--ink-2) }
@@ -1583,7 +1584,7 @@ details.fold[open] > summary::after { transform: rotate(-135deg) }
 .pl-score { order: 4 } .pl-warn { order: 5 } .pl-sugg { order: 6 } .pl-how { order: 7 }
 
 /* cards */
-.pl-card { position: relative; min-width: 0; padding: 16px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2) }
+.pl-card { position: relative; min-width: 0; padding: 16px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel-solid) }
 .pl-card h3 { display: flex; align-items: center; gap: 13px; margin: 0 0 12px; font: 500 .875rem/1.3 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink) }
 .pl-card h3 .pl-i { width: 16px; height: 16px; color: var(--gold-ink) }
 .pl-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--gold-ink); border-radius:var(--r); color: var(--gold-ink); font: 500 .875rem/1 var(--font); letter-spacing: 0; flex: none }
@@ -1603,7 +1604,7 @@ details.fold[open] > summary::after { transform: rotate(-135deg) }
 .pl-opt .pl-i { color: var(--ink-2) }
 .pl-opt span { font-weight: 600; font-size: .875rem; overflow-wrap: anywhere }
 .pl-chip:hover, .pl-opt:hover { border-color: var(--ink-3) !important }
-.pl-chip[aria-pressed="true"], .pl-opt[aria-pressed="true"] { border-color: var(--gold-ink) !important; background: var(--gold-soft) !important; box-shadow: inset 2px 0 0 var(--gold-ink) }
+.pl-chip[aria-pressed="true"], .pl-opt[aria-pressed="true"] { border-color: var(--gold-ink) !important; background: var(--panel-solid) !important; box-shadow: inset 2px 0 0 var(--gold-ink) }
 .pl-opt[aria-pressed="true"] .pl-i { color: var(--gold-ink) }
 .pl-start > .pl-opt { width: 100% }
 .pl-recs { display: grid; gap: 8px }
@@ -2260,7 +2261,7 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 #hub[open]{display:flex;flex-direction:column}
 #hub::backdrop{background:rgba(0,0,0,.55)}
 .hb-head{display:flex;align-items:center;gap:.5rem;padding:.5rem .6rem .5rem .5rem;border-bottom:1px solid var(--line)}
-#hbTabs{display:flex;gap:.25rem;overflow-x:auto;flex:1;scrollbar-width:none}#hbTabs::-webkit-scrollbar{display:none}
+#hbTabs{display:flex;gap:.25rem;overflow-x:auto;flex:1;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}   /* fade = more tabs to scroll to */#hbTabs::-webkit-scrollbar{display:none}
 #hbTabs button{min-height:44px;padding:0 .8rem;white-space:nowrap;border-radius:var(--r);font:500 .875rem/1 var(--font);color:var(--ink-2)}
 #hbTabs button[aria-selected="true"]{background:var(--gold-soft);color:var(--gold-ink);font-weight:700}
 #hbBody{overflow-y:auto;padding:1rem 1.1rem 1.5rem;display:grid;gap:.75rem;align-content:start}
@@ -2303,3 +2304,5 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 @media (max-width:760px){#hub{width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:var(--r) var(--r) 0 0}.hb-row{grid-template-columns:1fr}}
 /* phones: Tools and Settings are icon buttons so the top bar stays on one line */
 @media (max-width:760px){#topbar .tools{flex-wrap:nowrap}#gearBtn{font-size:0;min-width:44px;padding:0 .6rem;gap:0}#gearBtn svg{width:20px;height:20px}#hubBtn svg{width:20px;height:20px}}
+#hub input, #hub select { min-height: 44px; padding: .5rem .7rem; border: 2px solid var(--line-2); border-radius: var(--r); background: var(--panel-solid); color: var(--ink) }   /* paper, like the field form */
+.card > .listen-btn { justify-self: start; flex: none }

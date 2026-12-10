@@ -51,7 +51,7 @@ nxL1: "OK, next: how to start", nxL2: "OK, next: fill in the months", nxL3: "OK,
 Object.assign(STR.vi, {
 st12: "Bắt đầu", st12s: "Chọn khu vực của bạn trên bản đồ", st12w: "3 bước ngắn: khu vực, điều bạn quan tâm, kế hoạch",
 nx1: a => `Đồng ý, ${a} là khu vực của tôi. Tiếp`, nx1wait: "Hãy bấm vào khu vực của bạn trên bản đồ trước",
-nx3: "Đồng ý, xem phương án hợp nhất", nx4: "Đồng ý, xem kế hoạch 12 tháng", nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong trang tự lập kế hoạch",
+nx3: "Đồng ý, xem phương án hợp nhất", nx4: "Đồng ý, xem kế hoạch 12 tháng", nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong Tự xếp lịch mùa vụ",
 nxL1: "Đồng ý, tiếp: cách bắt đầu", nxL2: "Đồng ý, tiếp: điền các tháng", nxL3: "Đồng ý, xem điểm"
 });
 Object.assign(STR.en, {
@@ -74,14 +74,14 @@ Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", 
 Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn" });
 Object.assign(STR.en, {
 step1hintTap: "Tap an area on the map to see its typical year and open everything about it.",
-planAuto: "Shown in the plan for now. Tap to choose it",
+planAuto: "Choose this plan (shown for now)",
 curDefault: "Guessed from satellite. Tap to change",
 wDefault: "Starting point: all five count the same. Tap a goal or change a level to set your own.",
 congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figures divided by 10."
 });
 Object.assign(STR.vi, {
 step1hintTap: "Chạm vào một khu vực trên bản đồ để xem một năm điển hình và mở mọi thông tin của khu vực đó.",
-planAuto: "Kế hoạch đang tạm theo phương án này. Chạm để chọn",
+planAuto: "Chọn phương án này (đang tạm dùng)",
 curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
 wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
 congNote: "1 công = 1.000 m² = 1/10 ha. Số cho mỗi công là số mỗi ha chia 10."
@@ -452,6 +452,8 @@ function seasonChecks(s, sz) {
   return out;
 }
 const checksHTML = (xs) => xs.length ? `<ul class="sz-checks">${xs.map(x => `<li class="${x.ok === true ? "ok" : x.ok === false ? "no" : "mid"}"><i aria-hidden="true">${x.ok === true ? "✓" : x.ok === false ? "!" : "?"}</i><span>${esc(x.t)}</span></li>`).join("")}</ul>` : "";
+/* a size typed in ha, or with "công" (1 công = 1/10 ha) */
+const parseHa = (v) => { const s = String(v || ""), n = parseFloat(s.replace(",", ".")); return /c[oô]ng/i.test(s) ? n / 10 : n };
 function sizeCheck(ha) {
   const vi = lang === "vi";
   if (!(ha > 0)) return null;
@@ -465,7 +467,7 @@ function formChecks() {
   const fa = document.querySelector("#fArea"), fn = document.querySelector("#fName"); if (fa && fn) fn.placeholder = defaultName(fa.value);
   const box = document.querySelector("#fChecks"); if (!box) return;
   const s = siteById((document.querySelector("#fArea") || {}).value), sz = [0, 1, 2].map(i => (document.querySelector("#fS" + i) || {}).value || "R");
-  const ha = parseFloat(String((document.querySelector("#fSize") || {}).value || "").replace(",", ".")), sc = sizeCheck(ha);
+  const ha = parseHa((document.querySelector("#fSize") || {}).value), sc = sizeCheck(ha);
   box.innerHTML = `<p class="fc-h">${esc(t("fcH"))}</p>` + checksHTML((sc ? [sc] : []).concat(seasonChecks(s, sz)));
   if (box.querySelector(".no")) box.closest("details").open = true;   /* a warning must not hide in a closed fold (this also saves "checks" as open) */
 }
@@ -710,23 +712,23 @@ const before = c.id === plan.id && risks.length;   // the plan card's risks and 
 return `<article data-plan="${c.id}" class="card ${i === 0 && !c.not_here ? "best" : ""} ${c.id === plan.id ? "isplan" : ""} ${c.id === cur ? "isnow" : ""} ${c.not_here ? "nothere" : ""}" data-id="${c.id}">
 <div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon">${t("best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}</span></div>
 <h3>${esc(pick(c.name))}</h3>
+<button type="button" class="listen-btn" data-listen="${c.id}" aria-pressed="${speaking === c.id}">${ico("listen")}<span>${t(speaking === c.id ? "listenStop" : "listen")}</span></button>
 ${vsNow(c, cards)}${priceNote("vs-price", true)}
 ${strip15(c.months, null)}
 ${pickCrop}
 <div class="match">${ring(sc)}<div class="match-txt"><span>${t("match")}</span></div></div>
 <span class="conf">${t("confidence")}: ${t(c.confidence)}</span>
 ${labour && c.upland ? `<span class="tag warn">${t("labourWarn")}</span>` : ""}
-<details class="why8"><summary>${t("why8")}</summary><ul>${whyLines(c).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>
 <details class="fold"${Folds.attrs("card")}><summary>${t("foldCard")}</summary>
+<b>${t("why8")}</b><ul>${whyLines(c).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 <ul class="subs">${KEYS.map(x => `<li><span>${t("scoreNames")[x]}</span>${c.scores[x] == null ? `<span class="dots">${t("noScore")}</span>` : dots(c.scores[x])}</li>`).join("")}</ul>
 ${strip15(c.months, vw.rain.map((r, j) => r >= vw.et0[j] ? "wet" : "dry"))}
 ${fl ? `<p class="field8">${ico("drop", 14)} <span>${esc(fl)}</span></p>` : ""}
 <b>${t("why")}</b><ul>${c.id === cur ? `<li>${t("isNow")}</li>` : ""}${li(c.why)}</ul>
 <b>${t("benefits")}</b><ul>${li(c.benefits)}</ul>${risks.length ? `<b>${t("risks")}</b><ul>${li(risks)}</ul>` : ""}
 <p class="c-src">${t("cardSrc")}${cite(c.src)}</p></details>
-${before ? `<div class="before8"><b>${t("beforeChoose")}</b><ul>${li(risks)}</ul></div>` : ""}
-<div class="c-actions"><button type="button" class="plan-btn" data-plan="${c.id}" aria-pressed="${c.id === plan.id && planId === plan.id}">${t(c.id === plan.id ? (planId === plan.id ? "planOn" : "planAuto") : "planBtn")}</button>
-<button type="button" class="listen-btn" data-listen="${c.id}" aria-pressed="${speaking === c.id}">${ico("listen")}<span>${t(speaking === c.id ? "listenStop" : "listen")}</span></button></div>
+${before ? `<details class="before8"><summary><b>${t("beforeChoose")}</b> (${risks.length})</summary><ul>${li(risks)}</ul></details>` : ""}
+<div class="c-actions"><button type="button" class="plan-btn" data-plan="${c.id}" aria-pressed="${c.id === plan.id && planId === plan.id}">${t(c.id === plan.id ? (planId === plan.id ? "planOn" : "planAuto") : "planBtn")}</button></div>
 </article>`;
 }).join("");
 /* moving cards glide to their new place; numbers tick (At home mode only) */
@@ -998,6 +1000,7 @@ $("#fArea").innerHTML = DATA.sites.map(s => `<option value="${s.id}">${esc(pick(
 { const fn = $("#fNow"), host = fm0.querySelector(".f-seasons") || (fn && fn.closest("label")); if (host) host.outerHTML = seasonsHTML() }
 if (!fm0.querySelector(".f-cong")) { const fa = fm0.querySelector(".f-actions"); if (fa) fa.insertAdjacentHTML("beforebegin", `<p class="f-cong"></p>`) }
 const fc = fm0.querySelector(".f-cong"); if (fc) fc.textContent = t("congNote");
+$("#fSize").placeholder = t("fSizeEg");
 if (!fm0.querySelector("#fChecks")) { const fa = fm0.querySelector(".f-actions"); if (fa) fa.insertAdjacentHTML("beforebegin", fchk()) }
 const sb = fm0.querySelector("[type=submit]"); if (sb) { sb.removeAttribute("data-t"); sb.textContent = t(edit ? "fUpdate" : "fSave") }
 const ft = $("#fTry"); if (ft) { ft.hidden = true; ft.textContent = t("fTry") }   /* askField shows it: only the step 1 path offers "Xem thử" */
@@ -1012,7 +1015,7 @@ openModal(`<form class="f-form" id="fieldForm"><h2 id="fH" tabindex="-1">${esc(t
 <label><span>${t("fName")}</span><input id="fName" maxlength="40" autocomplete="off" autofocus></label>
 <label><span>${t("fArea")}</span><select id="fArea">${DATA.sites.map(s => `<option value="${s.id}">${esc(pick(s.name))}</option>`).join("")}</select></label>
 ${seasonsHTML()}
-<label><span>${t("fSize")}</span><input id="fSize" type="text" inputmode="decimal" autocomplete="off" placeholder="1,5"></label>
+<label><span>${t("fSize")}</span><input id="fSize" type="text" inputmode="decimal" autocomplete="off" placeholder="${esc(t("fSizeEg"))}"></label>
 <p class="f-cong">${esc(t("congNote"))}</p>${fchk()}
 <div class="f-actions"><button type="submit" class="go-btn">${t(edit ? "fUpdate" : "fSave")}</button><button type="button" class="ghost-btn" id="fTry" hidden>${t("fTry")}</button><button type="button" class="ghost-btn" id="fCancel">${t("fCancel")}</button></div>
 <p class="f-note">${t("fNote")}</p></form>`, "field", "fH");
@@ -1021,7 +1024,7 @@ if (edit) { $("#fName").value = edit.name; $("#fArea").value = edit.site; $("#fS
 [0, 1, 2].forEach(i => { const el = document.querySelector("#fS" + i); if (el) el.value = ((edit && (edit.seasons || SEAS_OF[edit.cur])) || seasons)[i] }); formChecks();
 }
 function submitField() {
-const ha = parseFloat(String($("#fSize").value).replace(",", "."));
+const ha = parseHa($("#fSize").value);
 if (String($("#fSize").value).trim() && !(ha > 0)) { fErr(t("needSize")); $("#fSize").setAttribute("aria-invalid", "true"); $("#fSize").focus(); return }
 if (ha >= MAX_HA) { fErr(t("needSizeMax")); $("#fSize").setAttribute("aria-invalid", "true"); $("#fSize").focus(); return }
 $("#fName").removeAttribute("aria-invalid"); $("#fSize").removeAttribute("aria-invalid");
@@ -1076,7 +1079,6 @@ renderHead();
 if (sv === "lab") {
 try { history.replaceState(null, "", "#plan-lab") } catch (e) {}
 const L = PL(); if (L && typeof L.render === "function") { try { L.render(document.querySelector("#planLab")) } catch (e) { console.warn("Lab.render", e) } }
-setTimeout(() => { if (!load("mre-labguide") && gi < 0 && step === "lab") guide(0) }, 400);
 } else if (location.hash === "#plan-lab") { try { history.replaceState(null, "", location.pathname + location.search) } catch (e) {} }
 if (sv !== 1 && sv !== "lab" && !site) mv("home");
 const view = document.querySelector("#" + VIEW[sv]);

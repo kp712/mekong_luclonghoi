@@ -50,7 +50,7 @@ looking: "Looking", chosenArea: "Your chosen area", tipChoose: "Click to choose 
 aboutH: "About this app", aboutLink: "About this app and the NASA data it uses",
 greetM: "Good morning", greetA: "Good afternoon", greetE: "Good evening",
 welcomeH: "Welcome, Mekong Delta farmers", welcomeP: "Add your fields, see what each month brings, compare crops and get a 12-month plan.",
-fieldsH: "My fields", addField: "Add a field", fName: "Field name", fArea: "Area", fNow: "Growing now", fSize: "Size in ha",
+fieldsH: "My fields", addField: "Add a field", fName: "Field name", fArea: "Area", fNow: "Growing now", fSize: "Size (ha or công)", fSizeEg: "e.g. 1.5 ha or 15 công",
 fSave: "Save field", fTry: "Just look, don't save", fCancel: "Cancel", fOpen: "Open", fRemove: "Remove", fDefault: "Field",
 fEmpty: "No fields yet. Add one, or pick an area on the map below.", fNote: "Saved only in this browser, on this device.",
 seasonH0: "This month on your field", seasonPick: "Open a field or pick an area on the map to see its months.",
@@ -114,7 +114,7 @@ looking: "Đang xem", chosenArea: "Khu vực bạn đã chọn", tipChoose: "B�
 aboutH: "Giới thiệu ứng dụng", aboutLink: "Giới thiệu ứng dụng và dữ liệu NASA được dùng",
 greetM: "Chào buổi sáng", greetA: "Chào buổi chiều", greetE: "Chào buổi tối",
 welcomeH: "Chào mừng bà con nông dân miền Tây", welcomeP: "Thêm ruộng của bạn, xem từng tháng ra sao, so sánh cây trồng và nhận kế hoạch 12 tháng.",
-fieldsH: "Ruộng của tôi", addField: "Thêm ruộng", fName: "Tên ruộng", fArea: "Khu vực", fNow: "Đang canh tác", fSize: "Diện tích, ha",
+fieldsH: "Ruộng của tôi", addField: "Thêm ruộng", fName: "Tên ruộng", fArea: "Khu vực", fNow: "Đang canh tác", fSize: "Diện tích (ha hoặc công)", fSizeEg: "vd. 1,5 ha hoặc 15 công",
 fSave: "Lưu ruộng", fTry: "Xem thử, không lưu", fCancel: "Hủy", fOpen: "Mở", fRemove: "Xóa", fDefault: "Ruộng",
 fEmpty: "Chưa có ruộng nào. Hãy thêm ruộng, hoặc chọn khu vực trên bản đồ bên dưới.", fNote: "Chỉ lưu trong trình duyệt này, trên thiết bị này.",
 seasonH0: "Tháng này trên ruộng của bạn", seasonPick: "Mở một ruộng hoặc chọn khu vực trên bản đồ để xem từng tháng.",
@@ -221,7 +221,7 @@ Object.assign(STR.en, {
   mfEmpty: "No field saved yet."
 });
 Object.assign(STR.vi, {
-  navArea: "Khu vực", navPri: "Điều bạn cần", navCards: "Luân canh", navPlan: "Kế hoạch 12 tháng", navLab: "Tự lập kế hoạch",
+  navArea: "Khu vực", navPri: "Điều bạn cần", navCards: "Luân canh", navPlan: "Kế hoạch 12 tháng", navLab: "Tự xếp lịch mùa vụ",
     heroEyebrow: "Ven biển Sóc Trăng · Dữ liệu Trái Đất của NASA",
   heroH: "Lên kế hoạch cho 12 tháng tới.",
   heroP: "Lúa, tôm hay cây màu, xếp hạng theo khu vực và điều bạn cần, dựa trên dữ liệu mưa, nhiệt độ và độ xanh đồng ruộng của NASA.",
