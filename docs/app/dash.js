@@ -62,7 +62,7 @@ const Dash = (() => {
       people: "Người làm trong nhà", machines: "Máy móc", pv: ["Ít", "Vừa", "Nhiều"], mv: ["Không có", "Thuê được", "Có sẵn"], brack: "Ruộng không lấy được nước lợ",
       goal: "Điều quan trọng nhất", goals: { salt: "Tránh mặn", profit: "Lãi nhiều", water: "Ít nước" }, year: "Tính theo", size: "Diện tích (ha)", name: "Tên ruộng",
       better: (n) => `Với câu trả lời mới, cách trồng hợp hơn: ${n}`, del: "Xoá ruộng", delQ: "Xoá ruộng này?", fieldN: (i) => `Ruộng ${i}`,
-      saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào khu vực có ruộng của bạn", mapEdit: "Đang sửa: {n}",
+      saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào khu vực có ruộng của bạn", mapDelta: "Bản đồ độ mặn ĐBSCL: chạm một khu vực", mapEdit: "Đang sửa: {n}",
       tabs: { salt: "Mặn", money: "Tiền", soil: "Đất & nước" }, river: "Sông (trạm đo)", field: "Trong ruộng (ước tính)",
       seen: (n) => `Vệ tinh NASA MODIS thấy khoảng ${n} vụ/năm`, rain: (n) => `Mưa cả năm khoảng ${n} mm (CHIRPS)`, clay: "Đất sét", range: (a, b, c) => `${a}–${c} triệu/công (giữa ${b})`,
       areaSalt: { high: "Mặn cao", medium: "Mặn vừa", low: "Mặn thấp" }, conf: "Độ tin cậy", confL: { high: "cao", medium: "vừa", low: "thấp" },
@@ -116,7 +116,7 @@ const Dash = (() => {
       people: "People at home", machines: "Machines", pv: ["Few", "Some", "Many"], mv: ["None", "Can hire", "Own"], brack: "No brackish water reaches the field",
       goal: "What matters most", goals: { salt: "Avoid salt", profit: "More profit", water: "Less water" }, year: "Based on", size: "Size (ha)", name: "Field name",
       better: (n) => `With your new answers, a better fit: ${n}`, del: "Delete field", delQ: "Delete this field?", fieldN: (i) => `Field ${i}`,
-      saveField: "Use this plan for my field", updField: "Use this plan for my field", savedT: "Saved to My fields", toDash: "My fields", mapHint: "Tap the area where your field is", mapEdit: "Editing: {n}",
+      saveField: "Use this plan for my field", updField: "Use this plan for my field", savedT: "Saved to My fields", toDash: "My fields", mapHint: "Tap the area where your field is", mapDelta: "Delta salinity map: tap an area", mapEdit: "Editing: {n}",
       tabs: { salt: "Salt", money: "Money", soil: "Soil & water" }, river: "River (station)", field: "In the field (estimate)",
       seen: (n) => `NASA MODIS sees about ${n} crops a year`, rain: (n) => `Rain about ${n} mm a year (CHIRPS)`, clay: "Clay", range: (a, b, c) => `${a}–${c} M₫/công (middle ${b})`,
       areaSalt: { high: "High salt", medium: "Medium salt", low: "Low salt" }, conf: "Confidence", confL: { high: "high", medium: "medium", low: "low" },
@@ -141,6 +141,9 @@ const Dash = (() => {
     swap: '<path d="M7 7h12l-3-3M17 17H5l3 3"/>', map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>', chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     expand: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
     seed: '<path d="M12 20c-4 0-7-3-7-8 4 0 7 3 7 8Z"/><path d="M12 20c0-6 3-10 8-11 0 6-3 10-8 11Z"/>', drop: '<path d="M12 3.5c3.5 4.2 6 7.6 6 10.5a6 6 0 0 1-12 0c0-2.9 2.5-6.3 6-10.5Z"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+    doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     edit: '<path d="M4 20l4-1 11-11-3-3L5 16l-1 4Z"/><path d="M14 7l3 3"/>',
     home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
@@ -375,7 +378,7 @@ const Dash = (() => {
       </div>
       ${remindCard(f)}
       <div class="a-duo">${progressCard(f)}${suggestions(f)}</div>
-      ${yearsBlock(f)}
+      <details class="fold a-yrs-fold"${Folds.attrs("years")}><summary>${esc(T("yrsH"))}</summary>${yearsBlock(f)}</details>
       <div class="dv-acts a-acts"><button type="button" class="btn gold" data-dv="choose">${ic("swap", 16)}<span>${esc(T("change"))}</span></button><button type="button" class="btn" data-dv="plan">${ic("cal", 16)}<span>${esc(T("tapPlanS"))}</span></button><button type="button" class="btn" data-dv="paper">${ic("print", 16)}<span>${esc(T("print"))}</span></button>
         <button type="button" class="btn" data-dv="editmap">${ic("map", 16)}<span>${esc(T("editMap"))}</span></button><button type="button" class="btn" data-dv="opts">${ic("edit", 16)}<span>${esc(T("editAns"))}</span></button><button type="button" class="btn" data-open="sources"><span>${esc(T("sources"))}</span></button></div>
       <p class="a-src">${esc(T("ask"))}</p></div>`;
@@ -517,7 +520,7 @@ const Dash = (() => {
   }
   /* ---------------- suggestions, month check-off, feedback after the 12 months ---------------- */
   Object.assign(W.vi, {
-    sgH: "Gợi ý cho bạn", sgJob: (m, j) => `Tháng ${m}: ${j}`,
+    sgH: "Gợi ý cho bạn", sgWarn: "Cần lưu ý", sgJob: (m, j) => `Tháng ${m}: ${j}`,
     sgSaltNow: "Nước đang mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.",
     sgSaltSoon: (m) => `Mặn có thể về từ tháng ${m}: trữ đủ nước ngọt dùng khoảng 15 ngày trong ao, kênh, bồn.`,
     sgSow: "Chỉ gieo sạ khi có nước ngọt ổn định, theo lịch xuống giống của địa phương.",
@@ -543,7 +546,7 @@ const Dash = (() => {
     fbShareT: (n, r, c, sl, note) => `Góp ý kế hoạch 12 tháng (${n}): ${r}/5 sao. Mùa vụ: ${c}. Mặn hại cây: ${sl}.${note ? " " + note : ""}`
   });
   Object.assign(W.en, {
-    sgH: "Suggestions for you", sgJob: (m, j) => `Month ${m}: ${j}`,
+    sgH: "Suggestions for you", sgWarn: "Heads up", sgJob: (m, j) => `Month ${m}: ${j}`,
     sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.",
     sgSaltSoon: (m) => `Salt may come from month ${m}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
     sgSow: "Sow only when fresh water is steady, on your local sowing calendar.",
@@ -683,7 +686,7 @@ const Dash = (() => {
     const n = xs.length, prev = (sgOpen + n - 1) % n, next = (sgOpen + 1) % n;
     /* a deck of tip cards: one tip open as a big card, the rest peek out behind it; icons are tabs, arrows flip */
     return `<section class="dv-sug deck" aria-labelledby="dvSgH" style="--left:${Math.min(2, n - 1)}"><h3 id="dvSgH">${ic("star", 18)}${esc(T("sgH"))}<span class="sg-n">${sgOpen + 1} / ${n}</span></h3>
-      <div class="sg-stack">${xs.map((y, i) => `<div class="sg-p${y.w ? " warn" : ""}" id="dvSgP${i}" role="tabpanel" aria-live="polite" ${i === sgOpen ? "" : "hidden"}><span class="sg-big" aria-hidden="true">${ic(y.i, 30)}</span><p class="sg-t">${esc(y.t)}</p>${y.a ? `<button type="button" class="btn sg-a" data-dv="${y.a}">${esc(y.al)}${ic("chev", 14)}</button>` : ""}<p class="a-src">${esc(T("sgSrc"))}</p></div>`).join("")}</div>
+      <div class="sg-stack">${xs.map((y, i) => `<div class="sg-p${y.w ? " warn" : ""}" id="dvSgP${i}" role="tabpanel" aria-live="polite" ${i === sgOpen ? "" : "hidden"}><span class="sg-big" aria-hidden="true">${ic(y.i, 30)}</span>${y.w ? `<span class="sg-flag">${esc(T("sgWarn"))}</span>` : ""}<p class="sg-t">${esc(y.t)}</p>${y.a ? `<button type="button" class="btn sg-a" data-dv="${y.a}">${esc(y.al)}${ic("chev", 14)}</button>` : ""}<p class="a-src">${esc(T("sgSrc"))}</p></div>`).join("")}</div>
       <div class="sg-nav">${n > 1 ? `<button type="button" class="sg-arr" data-dvsg="${prev}" aria-label="${esc(T("sgPrev"))}">${ic("back", 18)}</button>` : ""}
         <div class="sg-row" role="tablist" aria-labelledby="dvSgH">${xs.map((y, i) => `<button type="button" role="tab" class="sg-c${y.w ? " warn" : ""}${i === sgOpen ? " on" : ""}" data-dvsg="${i}" aria-selected="${i === sgOpen}" aria-controls="dvSgP${i}" aria-label="${esc(y.t)}" title="${esc(y.t)}">${ic(y.i, 18)}</button>`).join("")}</div>
         ${n > 1 ? `<button type="button" class="sg-arr nx" data-dvsg="${next}" aria-label="${esc(T("sgNext"))}">${ic("chev", 18)}</button>` : ""}</div></section>`;
@@ -901,7 +904,6 @@ const Dash = (() => {
         <p class="hx-big"><b>${a.left}</b><span>${esc(T("daysTo")[k])}</span></p>
         <div class="hx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${r.len}" aria-valuenow="${Math.min(a.day, r.len)}" aria-label="${esc(n)}: ${a.left} ${esc(T("daysTo")[k])}"><span class="hx-fill" style="width:${pct(a.frac)}%"></span>${ticks}<span class="hx-dot" style="left:${pct(a.frac)}%"></span></div>
         <p class="hx-ends"><span>${esc(known ? T(k === "S" ? "stockA" : "sowA")(fDs(r.sow)) : T("enteredA")(fDs(r.sow)))}</span><span>${esc(T("harA")(fDs(r.har)))}</span></p>
-        ${nx ? `<p class="hx-row">${ic("cal", 18)}<span><small>${esc(T("nextMark"))}</small><b>${esc(T("mk")[nx.k])} · ${esc(fDs(nx.date))}</b></span></p>` : ""}
         <p class="hx-row">${ic("chev", 18)}<span><b>${esc(then)}</b></span></p>
         ${(heroSay = `${n}. ${a.left} ${T("daysTo")[k]}. ${then}`, sayBtn())}${r.cur ? `<button type="button" class="btn hx-edit" data-dv="nownow">${ic("edit", 16)}<span>${esc(T("nowEdit"))}</span></button>` : ""}
         <p class="hx-src">${esc(T(k === "R" ? "heroSrc" : "heroSrc0"))}</p></section>`;
@@ -918,7 +920,9 @@ const Dash = (() => {
   }
   function todo(f, x) {
     const { c } = x, it = [], nino = x.nino, k0 = c.months[CM][0], k1 = c.months[x.nm][0];
-    it.push({ i: KI[k0 === "-" ? "-" : k0], when: T("todoNow")(CM + 1), t: x.job, on: 1 });
+    const run = Season.at(c, Season.now()).run, mk = run && Season.marks(run).find((m) => +m.date >= +Season.now());   /* the next dated job comes first: one list, not one in the hero and one here */
+    if (mk) it.push({ i: "cal", when: fDs(mk.date), t: T("mk")[mk.k], on: 1 });
+    it.push({ i: KI[k0 === "-" ? "-" : k0], when: T("todoNow")(CM + 1), t: x.job, on: mk ? 0 : 1 });
     it.push({ i: KI[k1 === "-" ? "-" : k1], when: T("todoNext")(x.nm + 1), t: jobAt(c, x.nm) });
     if (x.lv !== "ngot") it.push({ i: "drop", t: T("sgSaltNow"), w: 1 });
     else for (let k = 1; k <= 2; k++) { const m = (CM + k) % 12; if (level(fieldSalt(f.site, m, nino)) !== "ngot") { it.push({ i: "drop", t: T("sgSaltSoon")(m + 1), w: 1 }); break } }
@@ -1037,7 +1041,7 @@ const Dash = (() => {
   function morePage(f) {
     const row = (act, i, k, extra = "") => `<li><button type="button" class="fl-it"${act ? ` data-dv="${act}"` : ""}${extra}>${ic(i, 22)}<span class="fl-tx"><b>${esc(T(k))}</b><small>${esc(T(k + "S"))}</small></span>${ic("chev", 16)}</button></li>`;
     return `<div class="t-page"><header class="ss-hd"><h2 id="dvH" class="ss-h">${esc(T("navMore"))}</h2></header>
-      <ul class="fl-list">${f ? row("data", "chart", "moreData") : ""}${row("fields", "pin", "moreFields")}${row("areamap", "map", "moreMap")}${f ? row("maplab", "edit", "moreLab") : ""}${row("tools", "star", "moreTools")}${row("", "seed", "moreSrc", ' data-open="sources"')}${row("settings", "sun", "moreSet")}</ul></div>`;
+      <ul class="fl-list">${f ? row("data", "chart", "moreData") : ""}${row("fields", "pin", "moreFields")}${row("areamap", "map", "moreMap")}${f ? row("maplab", "edit", "moreLab") : ""}${row("tools", "tool", "moreTools")}${row("", "doc", "moreSrc", ' data-open="sources"')}${row("settings", "gear", "moreSet")}</ul></div>`;
   }
 
   /* ---------- top date bar + bottom bar (made once; only their text and state change) ---------- */
@@ -1311,7 +1315,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   /* ---------------- map flow: add / edit a field, save the chosen plan back ---------------- */
   /* phone: a strip under the top bar that says where you are going back to and what to do on the map */
   const backLabel = () => { const b = $("#dvBack"); if (!b) return; const f = editing && st.fields.find((x) => x.id === editing);
-    const hint = f ? T("mapEdit").replace("{n}", f.name) : T("mapHint");
+    const hint = document.body.classList.contains("vn-country") ? T("mapDelta") : f ? T("mapEdit").replace("{n}", f.name) : T("mapHint");
     b.innerHTML = `<span class="bm-ic">${ic("back", 18)}</span><span class="bm-tx"><span class="bm-t">${esc(T("toDash"))}</span> <span class="bm-h"><i class="bm-dot" aria-hidden="true"></i><span>${esc(hint)}</span></span></span>` };
   function toMap(field, toCards) {
     try { zoomClose() } catch (e) {}
@@ -1451,7 +1455,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "fields": return go("fields");
       case "more": return go("more");
       case "maplab": { const f = fieldSel(); toMap(f); return setTimeout(() => { try { App.go("lab") } catch (e) {} }, 600) }
-      case "areamap": return typeof VnMap !== "undefined" && VnMap.country();
+      case "areamap": { const r = typeof VnMap !== "undefined" && VnMap.country(); backLabel(); return r }
       case "tools": return typeof Hub !== "undefined" && Hub.open();
       case "settings": { const g = $("#gearBtn"); return g && g.click() }
       case "data": return go("data");

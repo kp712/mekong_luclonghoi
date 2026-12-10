@@ -73,8 +73,8 @@ const VnMap = (() => {
     rainM: ["Rain this month", "Mưa trong tháng"], saltMon: ["Salt this month", "Mặn tháng này"], noData: ["No data", "Chưa có"], seeF: ["See each former province", "Xem từng tỉnh cũ"],
     stn: ["{n} station, {k} km", "Trạm {n}, {k} km"], ruleTxt: ["Wet-season rule or fresh bound, not a reading", "Theo quy tắc mùa mưa hoặc ranh ngọt, không phải số đo"], cropsY: ["Crops a year", "Số vụ mỗi năm"], pts: ["{n} points", "{n} điểm"],
     sAvg: ["Average {a} mm · wettest {n} {m} mm", "Trung bình {a} mm · mưa nhiều nhất {n} {m} mm"],
-    sBal: ["{n} of {t} points get more rain than crops need", "{n}/{t} điểm có mưa nhiều hơn cây cần"],
-    sSalt: ["{n} of {t} points with an estimate reach 4‰", "{n}/{t} điểm có ước tính lên 4‰"],
+    sBal: ["{n} of {t} places get more rain than crops need", "{n}/{t} nơi có mưa nhiều hơn cây cần"],
+    sSalt: ["{n} of {t} places are estimated to reach 4‰ (grams of salt per litre)", "{n}/{t} nơi ước tính mặn từ 4‰ (gam muối mỗi lít) trở lên"],
     srcRain: ["Rain: CHIRPS", "Mưa: CHIRPS"], srcBal: ["Rain: CHIRPS · water need: ERA5 (FAO-56)", "Mưa: CHIRPS · nhu cầu nước: ERA5 (FAO-56)"]
   };
   const t = (k, sub) => { let s = (sub ? T[k][sub] : T[k])[lang === "vi" ? 1 : 0]; return s; };
