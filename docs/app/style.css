@@ -1193,10 +1193,10 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 
 /* ---------- step 2: priorities ---------- */
 
-.how { font-size: .875rem; color: var(--ink-2) }
+.how { font-size: .875rem; color: var(--ink-2); margin: .75rem 0 .5rem }
 .goals15 { display: grid; gap: .6rem }
 .q15-h { font-size: .875rem; color: var(--ink-2) }
-.q15-h b { font: 600 .875rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink); margin-right: .3rem }
+.q15-h b { display: block; font: 600 .875rem/1.3 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink); margin-bottom: .2rem }
 .q15-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
 .q15-row button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 64px; padding: .5rem;
   border: 1px solid var(--line-2); border-radius: var(--r); font-size: .875rem; font-weight: 600; text-align: center; line-height: 1.2 }
@@ -1204,7 +1204,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
 .q15-row button[aria-pressed="true"] { border-color: var(--gold-ink); background: var(--gold-soft); color: var(--gold-ink) }
 .q15-tap { font: 500 .875rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-3) }
 body:not(.field-mode) .q15-tap { display: none }
-.def-note { font-size: .875rem; color: var(--ink-3); border-left: 1px solid var(--line-2); padding-left: .6rem }
+.def-note { font-size: .875rem; color: var(--ink-3); margin: .5rem 0 }
 .sliders { display: grid; gap: 1.1rem }
 .sl { display: grid; gap: .4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line) }
 .sl-top { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem }
@@ -1268,6 +1268,7 @@ body.field-mode .track { display: none }
 @keyframes shim { 40% { border-color: var(--gold-ink) } }
 .c-top { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem }
 .ribbon { font: 600 .875rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--on-gold); background: var(--gold); padding: .3rem .45rem; border-radius: 2px}
+.ribbon.low { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 2px var(--ink); padding: .35rem .5rem }   /* best match, but not a success: outline, not a gold fill */
 .c-tags { display: inline-flex; flex-wrap: wrap; gap: .3rem }
 .tag { display: inline-flex; align-items: center; font: 500 .875rem/1.3 var(--font); letter-spacing: 0; text-transform: none; padding: .25rem .45rem; border: 1px solid var(--line-2); border-radius: 2px; color: var(--ink-2) }
 .tag.now { color: var(--water); border-color: color-mix(in srgb, var(--water) 50%, transparent) }
@@ -1307,6 +1308,8 @@ body.field-mode .track { display: none }
 .dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--ink-3) }
 .dots i.on { background: var(--gold); border-color: var(--gold-ink) }
 .conf { font: 500 .875rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-3) }
+.conf.low { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink) }   /* low confidence: icon, word and weight, not a small grey line */
+.conf svg { flex: none }
 .before8 { margin: .5rem 0; padding: .625rem .75rem; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--panel-solid) }
 .before8 summary { cursor: pointer; min-height: 44px; display: flex; align-items: center }
 .before8 ul { margin: .25rem 0 0; padding-left: 1.1rem; list-style: disc } .before8 li + li { margin-top: .375rem } .before8 li::before { content: none }   /* one marker, not the card list's dash as well */
@@ -1828,6 +1831,9 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 .plan-ok { padding: 14px 16px; border-radius: var(--r); border: 2px solid var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); display: grid; gap: 6px }
 .po-eye { margin: 0; display: flex; align-items: center; gap: 6px; font-weight: 700; color: color-mix(in srgb, var(--ok) 70%, var(--ink)) }
 .po-eye svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4 }
+.plan-ok.low { border-color: var(--ink); background: transparent }
+.plan-ok.low .po-eye { color: var(--ink) }
+.po-low { margin: 0; color: var(--ink) }
 .po-name { margin: 0; font-size: 1.375rem; line-height: 1.25; font-weight: 800 }
 .po-fit, .po-why { margin: 0; font-size: .9375rem }
 .po-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px }
@@ -1853,7 +1859,7 @@ body.dv-on #d5Month { display: none !important }
 .s4-path { list-style: none; margin: 0; padding: 0; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel-solid); overflow: hidden }
 .s4-st { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 64px; padding: 10px 12px }
 .s4-st + .s4-st { border-top: 1px solid var(--line) }
-.s4-st.now { outline: 2px solid var(--gold-ink); outline-offset: -2px; background: var(--gold-soft) }
+.s4-st.now { outline: 2px solid var(--gold-ink); outline-offset: -2px }   /* outline only: the red salt pill must not sit on a straw tint */
 .s4-ico { width: 36px; height: 36px; border-radius:var(--r); display: grid; place-items: center; color: var(--ink-2); background: color-mix(in srgb, var(--ink) 6%, transparent) }
 .s4k-R .s4-ico { color: var(--rice); background: color-mix(in srgb, var(--rice) 16%, transparent) }
 .s4k-S .s4-ico { color: var(--water); background: color-mix(in srgb, var(--water) 16%, transparent) }
@@ -1873,10 +1879,11 @@ body.dv-on #d5Month { display: none !important }
 .s4-need summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: .9375rem; font-weight: 600; color: var(--ink) }
 .s4-need ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px }
 .s4-need li { display: grid; gap: 2px; font-size: .875rem; line-height: 1.4; color: var(--ink-2) } .s4-need li b { color: var(--ink) }
-.s4-l1 { display: flex; align-items: center; gap: 8px; min-width: 0 }
-.s4-what, .s4-act { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.s4-l1 { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-width: 0 }
+.s4-what, .s4-act { overflow-wrap: anywhere }   /* the crop name is the point of the row: wrap, never an ellipsis */
+.s4-tmp { flex: none; padding: 1px 7px; border-radius: var(--r); border: 1px dashed var(--ink-2); font-size: .875rem; color: var(--ink-2) }
 .s4-salt { flex: none; padding: 1px 7px; border-radius: var(--r); border: 1px solid currentColor; font-size: .875rem; white-space: nowrap }
-.s4-st { height: 64px; min-height: 0 }
+.s4-st { min-height: 64px }
 .s4-b { align-content: center }
 /* step 1, Simple: the area chart already shows the 12 months; the rotation wheel waits for Advanced and step 4 */
 
