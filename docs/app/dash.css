@@ -648,6 +648,7 @@ body.lang-vi .s-cal .rb .mo, body.lang-vi .z-panel .rb:not(.sm) .mo { font-size:
 .dv-delrow:hover, .dv-delrow:focus-visible { background:color-mix(in srgb, var(--risk) 14%, transparent) }
 .dv-shx { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:var(--r); border:1px solid var(--line-2); background:transparent; color:var(--ink); cursor:pointer }
 .dv-shx:hover, .dv-shx:focus-visible { border-color:var(--gold-ink) }
+.dv-shx-f { position:sticky; top:0; float:right; z-index:2; margin:0 0 4px 8px; background:var(--panel-solid) }
 .dv-sheet .sd-note.dv-askline { margin:10px 0; font-size:1rem; color:var(--ink) }
 .dv-setlang { margin-top:14px }
 @media (min-width:761px) {
@@ -704,9 +705,12 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-nw { white-space:nowrap }
 .ck-live { flex:none; width:8px; height:8px; border-radius:50%; background:var(--ok) }   /* a still dot beside the live clock; the pulse ring was a glow */
 .ck-tag { display:inline-flex; align-items:center; min-height:20px; padding:0 8px; border-radius:var(--r); background:var(--gold); color:#14110A; font-size:.875rem; font-weight:700 }
-.ck-reset { flex:none; display:inline-flex; align-items:center; gap:6px; min-height:var(--tap); padding:0 12px; white-space:nowrap; border-radius:var(--r); border:2px solid var(--ink); background:transparent; font-size:.875rem; font-weight:600; color:var(--ink) }
+.ck-reset { width:100%; justify-content:center; flex:none; display:inline-flex; align-items:center; gap:6px; min-height:var(--tap); padding:0 12px; white-space:nowrap; border-radius:var(--r); border:2px solid var(--ink); background:transparent; font-size:.875rem; font-weight:600; color:var(--ink) }
 .ck-reset .dv-i { color:var(--gold-ink) }
 .ck-row2 { display:flex; align-items:center; gap:8px }
+.dv-clock:not(.open) .ck-reset { display:none }
+.hx-key { margin:6px 0 0; display:flex; align-items:center; gap:8px; font-size:.875rem; color:var(--ink-2) } .hx-key i { flex:none; width:3px; height:16px; background:var(--ink) }
+.hx-sim { flex:none; align-self:flex-start; padding:2px 8px; border:2px solid var(--ink); border-radius:var(--r); font-size:.875rem; font-weight:700; color:var(--ink) }   /* the hero says it is a preview, not today */
 .ck-hz { display:flex; padding:0; gap:0; border-radius:var(--r); border:2px solid var(--ink); background:transparent; overflow:hidden }
 .ck-hz button { min-width:46px; min-height:44px; padding:0 6px; border-radius:0; font-size:.875rem; font-weight:600; color:var(--ink); white-space:nowrap }
 .ck-hz button[aria-pressed="true"] { background:var(--gold); color:#14110A }
@@ -946,6 +950,7 @@ body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom
 /* the paddy scene at the top of the crop card */
 .hx { padding-top:0 }
 .hx-scene { display:block; justify-self:stretch; width:auto; max-width:none; height:104px; margin:0 calc(-1 * var(--hx-p, 20px)) 4px; border-bottom:1px solid var(--line) }
+@media (max-height:700px) { .hx-scene { height:56px } }   /* short phones: the answer (days to harvest) comes before the picture */
 .hx-scene .sc-sky { fill:color-mix(in srgb, var(--water) 22%, var(--panel-solid)) }
 .hx-scene.dry .sc-sky { fill:color-mix(in srgb, var(--gold-ink) 20%, var(--panel-solid)) }
 .hx-scene .sc-sun circle { fill:var(--gold-ink) } .hx-scene .sc-sun path { stroke:var(--gold-ink); stroke-width:2.2; stroke-linecap:round }

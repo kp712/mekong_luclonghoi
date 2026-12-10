@@ -1434,6 +1434,7 @@ body.field-mode .track { display: none }
 .about-item p { font-size: .9375rem; line-height: 1.6 }
 #aboutBody > .nasa8, #aboutBody > .ghost-btn { justify-self: start }
 #sourceList li { font-size: .875rem; line-height: 1.5; padding: .2rem .3rem; border-radius: 2px; overflow-wrap: anywhere }
+.src-find { width: 100%; min-height: 44px; margin: 0 0 .75rem; padding: 0 .75rem; border: 2px solid var(--ink); border-radius: var(--r); background: var(--panel-solid); color: var(--ink); font: inherit }
 #sourceList li a { color: var(--ink); text-decoration-color: var(--gold-ink) }
 #sourceList li.flash { background: var(--gold-soft); outline: 1px solid var(--gold-ink) }
 .unv { color: var(--ink-3); font-size: .875rem }
