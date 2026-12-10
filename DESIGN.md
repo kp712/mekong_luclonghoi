@@ -19,6 +19,19 @@ colors:
   status-ok: "#2F7D3E"
   status-warn: "#8A5A00"
   status-risk: "#B53A22"
+  white: "#FFFFFF"
+  salt-ramp-fresh: "#2F7FD0"
+  salt-ramp-low: "#2FA36B"
+  salt-ramp-mid: "#E2B33A"
+  salt-ramp-high: "#E5793A"
+  salt-ramp-extreme: "#C8372D"
+  print-ink: "#1A1A1A"
+  print-ink-2: "#444444"
+  print-ink-3: "#666666"
+  print-rule: "#999999"
+  print-ok: "#1F8A4C"
+  print-warn: "#B8860B"
+  print-risk: "#C0392B"
 typography:
   display:
     fontFamily: "Bricolage, system-ui, -apple-system, 'Segoe UI', sans-serif"
@@ -47,9 +60,36 @@ typography:
     fontSize: "14px"
     fontWeight: 600
     lineHeight: 1.4
+  note:
+    fontSize: "15px"
+  lead:
+    fontSize: "18px"
+  lead-2:
+    fontSize: "19px"
+  step-20:
+    fontSize: "20px"
+  step-22:
+    fontSize: "22px"
+  step-26:
+    fontSize: "26px"
+  step-28:
+    fontSize: "28px"
+  step-30:
+    fontSize: "30px"
+  numeral:
+    fontSize: "40px"
+  numeral-l:
+    fontSize: "56px"
+  chart-label:
+    fontSize: "12px"
+  map-label:
+    fontSize: "13px"
 rounded:
   base: "4px"
   round: "50%"
+  chip: "3px"
+  hairline: "2px"
+  bar: "1px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -155,6 +195,7 @@ A warm paper palette with a cool accent. The warmth is rice and silt; the only c
 - **Headline** (700, 24px, line-height 1.25): card and section headings.
 - **Title** (600, 17px, 1.2): buttons, rows, step names.
 - **Body** (400, 16px, 1.5): all reading text. Never below 16px for farmer-facing sentences.
+- **The 14px floor.** Every word a farmer reads is at least 14px (`.875rem`), on Today, the add-field form, the plan steps, the Delta-map panel and Plan Lab. Three exceptions: the 12-column month strips and rating numerals (12 to 13px), chart and map labels (`chart-label` 12px, `map-label` 13px), and the printed sheet, which sets its own sizes. The browser default for `<small>` (83% of the parent) is overridden to hold the floor. The sizes between 15px and 56px in the front matter are the ones the code uses; add a step here before using a new one.
 - **Label** (500 to 600, 14px, no tracking, no uppercase): eyebrows, nav labels, segmented controls, captions. Numbers use `tabular-nums`.
 
 ### Named Rules
@@ -168,7 +209,7 @@ A single column, phone first. A fixed top bar (64px), a one-line clock bar on th
 
 Spacing follows one scale: 4, 8, 12, 16, 20, 24 px. Cards use 20px padding (16px under 420px wide). Touch targets are at least 44px (`--tap`). One breakpoint matters: 760px (phone sheet versus desktop drawer, 460px wide); a second at 400 to 420px tightens padding. There must be no sideways scroll at 320px.
 
-The plan wizard is a bottom sheet on phones and a 460px side drawer on desktop, with a segmented progress bar of four steps (area, priorities, rotations, plan) and Back and Next in a fixed footer.
+The plan wizard is a bottom sheet on phones and a 460px side drawer on desktop, with a segmented progress bar of three steps (area, rotations, plan) and Back and Next in a fixed footer.
 
 ## Elevation & Depth
 
@@ -211,7 +252,7 @@ Near-square. The radius is 4px everywhere (`--r`, `--card-r`, `--in-r`). Circles
 The clock bar is one line on the ground: the date, the weekday and time with a live dot, and a labelled "Xem trước" button (Look ahead). Tapping it opens the bar on Rice Ground Deep: a play button, the 1/2/3-year segmented control and the month scrubber. While previewing a future date it stays open, a 6px ink strip runs along its top and the button gives way to "Về hôm nay". It carries no straw: the crop card is the hero, and it re-scopes the light tokens in dark mode so it stays yellow. The clock shows only where time matters.
 
 ### Status marks
-Salt and water levels use bar height and stripes (never colour alone). The same word and icon repeat in text.
+Salt and water levels use bar height and stripes (never colour alone). The same word and icon repeat in text. Text or a glyph on a solid status fill uses `--on-status` (white in light mode, dark silt in dark mode, where the status colours are light), never a literal white; contrast is at least 4.5:1 in both. Pin targets on the Delta map are drawn small but carry a 44px (provinces) or 36px (areas) transparent tap area; segmented buttons are 40px inside a 44px frame.
 
 ## Do's and Don'ts
 

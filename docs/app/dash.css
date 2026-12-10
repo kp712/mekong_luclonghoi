@@ -215,7 +215,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .a-bars { display:grid; gap:9px }
 .a-bars div { display:grid; grid-template-columns:minmax(0, 1fr) 1.1fr 30px; gap:8px; align-items:center; font-size:.875rem; color:var(--ink-2) }
 .a-bars i, .a-rank i { height:6px; border-radius:3px; background:var(--line-2); overflow:hidden } .a-bars b, .a-rank b { display:block; height:100%; border-radius:3px; background:var(--gold) }
-.a-bars em, .a-rank em { font:600 .8125rem var(--font); font-style:normal; text-align:right; color:var(--ink) }
+.a-bars em, .a-rank em { font:600 .875rem var(--font); font-style:normal; text-align:right; color:var(--ink) }
 .a-kpi { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 }
 .a-kpi div { display:grid; gap:2px } .a-kpi dt { font-size:.875rem; color:var(--ink-2); line-height:1.3 } .a-kpi dd { margin:0; font:600 1.375rem/1.1 var(--font) }
 .a-kpi dd small { font-size:.875rem; color:var(--ink-3) } .a-kpi div > small { font-size:.875rem; color:var(--ink-3) }
@@ -362,7 +362,7 @@ body.dv-zoomed { overflow:hidden }
 .dv-delq { display:grid; gap:10px; justify-items:center; text-align:center }
 .dv-delico { display:grid; place-items:center; width:64px; height:64px; border-radius:var(--r); color:var(--risk); background:color-mix(in srgb, var(--risk) 14%, transparent) }
 .dv-delq .dv-acts { width:100%; margin-top:6px }
-.dv-delyes { background:var(--risk) !important; color:#fff !important; border-color:var(--risk) !important }
+.dv-delyes { background:var(--risk) !important; color:var(--on-status) !important; border-color:var(--risk) !important }
 .s-acts { grid-template-columns:1fr 1fr }
 @media (min-width:761px) { .s-acts { grid-template-columns:repeat(5, 1fr) } }
 .paper-frame { display:block; width:100%; height:60dvh; border:0; border-radius:var(--r); background:#fff }
@@ -425,7 +425,7 @@ body.dv-zoomed { overflow:hidden }
 .s-card.s-ok .dv-i { color:var(--ok) }
 
 /* suggestions as icon chips: tap one to read it (text stays in aria-label/title for screen readers) */
-.dv-sug h3 .sg-n { margin-left:auto; min-width:22px; height:22px; padding:0 6px; display:grid; place-items:center; border-radius:var(--r); background:var(--bg-2); font:700 .75rem/1 var(--font); color:var(--ink-2) }
+.dv-sug h3 .sg-n { margin-left:auto; min-width:22px; height:22px; padding:0 6px; display:grid; place-items:center; border-radius:var(--r); background:var(--bg-2); font:700 .875rem/1 var(--font); color:var(--ink-2) }
 .dv-sug .sg-row { display:flex; flex-wrap:wrap; gap:8px }
 .dv-sug .sg-c { position:relative; width:48px; height:48px; display:grid; place-items:center; border-radius:var(--r); border:1.5px solid transparent; background:color-mix(in srgb, var(--gold) 14%, var(--bg-2)); color:var(--gold-ink); cursor:pointer; transition:background-color .15s, border-color .15s, transform .12s }
 .dv-sug .sg-c.warn { background:var(--panel-solid); border-color:var(--risk); color:var(--risk) }   /* paper, not a red-tinted straw */
@@ -499,7 +499,7 @@ body.dv-zoomed { overflow:hidden }
 .pg-segs { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:3px }
 .pg-s { display:grid; grid-template-rows:20px 18px auto; padding:0; background:none; border:0; justify-items:center; gap:4px; min-width:0 }
 .pg-fl { display:flex; gap:1px; align-items:end; height:20px }
-.pg-fl .fl { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; color:#fff }
+.pg-fl .fl { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; color:var(--on-status) }
 .pg-fl .fl.sow { background:var(--rice) } .pg-fl .fl.har { background:var(--upland) }
 .pg-fl .fl .dv-i { width:12px; height:12px }
 .pg-bk { width:100%; height:18px; border-radius:5px; background:var(--c, var(--line-2)); opacity:.4;
@@ -525,7 +525,7 @@ body.dv-zoomed { overflow:hidden }
 @media (prefers-reduced-motion: reduce) { .dv-name.in, .dv-rm.hot h3 .dv-i, .pg-tok::after { animation:none } .pg-walk { transition:none } }
 
 @media (max-width:760px) {
-  #langSeg button { min-width:32px; padding:.3rem .3rem }
+  #langSeg button { min-width:44px; padding:.3rem .3rem }
   #brand b { font-size:1.5rem }
   #topbar .tools { gap:4px } #topbar { column-gap:4px }
 }
@@ -730,8 +730,8 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-flash { position:absolute; left:50%; top:calc(100% + 8px); transform:translate(-50%, -6px); width:max-content; max-width:min(92vw, 560px); display:flex; align-items:center; gap:8px; margin:0;
   padding:10px 16px; border-radius:var(--r); background:var(--ink); color:var(--panel-solid); font-size:.9375rem; font-weight:600; line-height:1.35; box-shadow:none; opacity:0; pointer-events:none; transition:opacity .2s var(--ease), transform .2s var(--ease) }
 .ck-flash.on { opacity:1; transform:translate(-50%, 0) }
-.ck-flash.warn { background:var(--risk); color:#fff }
-.ck-flash .dv-i { color:var(--gold-ink); flex:none } .ck-flash.warn .dv-i { color:#fff } .ck-flash em { font-style:normal; opacity:.7 }
+.ck-flash.warn { background:var(--risk); color:var(--on-status) }
+.ck-flash .dv-i { color:var(--gold-ink); flex:none } .ck-flash.warn .dv-i { color:var(--on-status) } .ck-flash em { font-style:normal; opacity:.7 }
 
 /* ---------- bottom bar ---------- */
 .dv-nav { position:fixed; z-index:18; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); align-items:end;
@@ -825,7 +825,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ss-st { position:relative; display:grid; grid-template-columns:40px minmax(0, 1fr); gap:12px; align-items:start }
 .ss-dot { position:relative; z-index:1; display:grid; place-items:center; width:40px; height:40px; margin-top:8px; border-radius:50%; background:var(--panel-solid); border:2px solid var(--line-2); color:var(--ink-2) }
 .ss-st.ssk-R .ss-dot { color:var(--rice) } .ss-st.ssk-S .ss-dot { color:var(--water) } .ss-st.ssk-U .ss-dot { color:var(--gold-ink) }
-.ss-st.st-done .ss-dot { background:var(--ok); border-color:var(--ok); color:#fff }
+.ss-st.st-done .ss-dot { background:var(--ok); border-color:var(--ok); color:var(--on-status) }
 .ss-st.st-now .ss-dot { background:var(--gold); border-color:var(--gold-ink); color:#14110A; box-shadow:none}
 .ss-card { display:grid; gap:4px; width:100%; padding:14px 16px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); text-align:left; transition:border-color .15s var(--ease), transform .12s var(--ease) }
 .ss-card:active { transform:scale(.99) }
@@ -871,7 +871,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .nw-o[aria-pressed="true"] { border:2px solid var(--gold-ink); padding:13px 15px; background:color-mix(in srgb, var(--straw) var(--sel-p), var(--panel-solid)) }
 .nw-o:disabled { opacity:.6; cursor:default; background:var(--bg-2) }
 .nw-ot { display:flex; align-items:center; gap:10px } .nw-ot b { font-size:1rem; line-height:1.35 }
-.nw-ot em { margin-left:auto; flex:none; font-style:normal; font-size:.875rem; font-weight:700; padding:3px 10px; border-radius:var(--r); background:var(--ok); color:#fff }
+.nw-ot em { margin-left:auto; flex:none; font-style:normal; font-size:.875rem; font-weight:700; padding:3px 10px; border-radius:var(--r); background:var(--ok); color:var(--on-status) }
 .nw-rd { flex:none; width:20px; height:20px; border-radius:50%; border:2px solid var(--line-2); background:var(--panel-solid) }
 .nw-o[aria-pressed="true"] .nw-rd { border:6px solid var(--gold-ink) }
 .nw-os { padding-left:30px; font-size:.875rem; line-height:1.4; color:var(--ink-2) }
@@ -1068,7 +1068,7 @@ body.dv-on .a-line .ax { font-size:12px } body.dv-on .a-gauge text { font-size:1
 /* field chip on very narrow phones: drop the area text rather than cut it to one letter */
 @media (max-width:359px) { .t-field .t-fs { display:none } }
 .ck-range:focus-visible::-moz-range-thumb { outline:3px solid var(--ink); outline-offset:2px }
-@media (max-width:420px) { body.dv-on .a-line text, body.dv-on .a-line text.ax { font-size:14px } body.dv-on .a-gauge text { font-size:13px } }   /* the chart shrinks on narrow phones: larger units keep the rendered text at about 12 px */
+@media (max-width:420px) { body.dv-on .a-line text, body.dv-on .a-line text.ax { font-size:14px } body.dv-on .a-gauge text { font-size:.875rem } }   /* the chart shrinks on narrow phones: larger units keep the rendered text at about 12 px */
 @media (max-width:420px) { body.dv-on .a-line text.alt:not(.on) { display:none } }   /* every other month label on narrow phones, so the larger labels never touch */
 .nv-plan .nv-fab { box-shadow:0 4px 12px rgb(0 0 0 / .28) }   /* a plain lift, not a coloured glow */
 .ss-card, .fl-it, .dv-rm { border-color:var(--frame) }

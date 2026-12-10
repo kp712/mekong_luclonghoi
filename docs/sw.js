@@ -5,8 +5,7 @@
    - Map tiles (the saved Sóc Trăng tiles and the online imagery) are kept as the farmer views them, up to TILE_MAX.
    - Anything else (place search, live weather) goes to the network as before.
    pipeline/test_build.py checks that PRECACHE lists every local file index.html loads, and that each one exists. */
-const CACHE = "mre-app-22", TILES = "mre-tiles-1", TILE_MAX = 1500;
-const LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+const CACHE = "mre-app-23", TILES = "mre-tiles-1", TILE_MAX = 1500;
 const PRECACHE = [
   "./",
   "app/app.js",
@@ -51,7 +50,7 @@ const PRECACHE = [
   "data/sites.json",
   "index.html",
   "manifest.webmanifest",
-  LEAFLET
+  "app/leaflet.min.js"
 ];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting())));
@@ -59,7 +58,7 @@ self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== TILES).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 
 const isTile = (u) => u.pathname.includes("/app/tiles/") || /arcgisonline\.com$/.test(u.hostname);
-const isApp = (u) => u.origin === self.location.origin || u.hostname === "cdnjs.cloudflare.com" || /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+const isApp = (u) => u.origin === self.location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
 
 self.addEventListener("fetch", (e) => {
   const r = e.request, u = new URL(r.url);

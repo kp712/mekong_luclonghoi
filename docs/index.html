@@ -12,23 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="Mekong">
 <meta name="description" content="Crop rotation and salt planning for coastal Sóc Trăng farmers, from NASA data.">
 <link rel="preload" href="data/sites.json" as="fetch" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="stylesheet" href="app/leaflet.css">
 <link rel="stylesheet" href="app/style.css">
 <link rel="stylesheet" href="app/dash.css">
 <link rel="stylesheet" href="app/vn.css">
 </head>
 <body class="dv-on"><!-- dv-on from the first paint: the dashboard (dash.js) is the start screen -->
-      </div>
-      <div class="hm-side">
-        <section class="hm-card" id="hmNow" aria-labelledby="hmNowH"></section>
-        <section class="hm-card hm-card-flat" id="hmData" aria-labelledby="hmDataH"></section>
-      </div>
-    </div>
-    <footer class="hm-foot"><p class="hm-sign" id="hmSign"></p><a class="hm-link" href="#vietnam" id="hmVn">Bản đồ ĐBSCL</a><button type="button" class="hm-link" data-open="sources" id="hmSources">Nguồn dữ liệu NASA</button></footer>
-  </div>
-</section>
-
 <!-- Full-screen satellite map (map.js renders into #map) -->
 <div id="map" role="region" aria-label="Map of the Sóc Trăng coast"></div>
 
@@ -193,7 +182,7 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app/leaflet.min.js"></script>
 <script src="app/prefs.js"></script>
 <script src="app/load.js"></script>
 <script type="text/x-after-data" data-src="app/builder.js"></script>
