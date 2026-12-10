@@ -103,13 +103,13 @@ const Hub = (() => {
       <label>${L(T.variety)}<select id="hbVar">${opt("", L(T.anyVar), sel.variety)}${vars}</select></label>
       <div class="hb-row">
         <label>${L(T.ha)}<input id="hbHa" type="number" inputmode="decimal" min="0" step="0.1" value="${f.ha ?? ""}"></label>
-        <label>${L(T.salt)}<input id="hbSalt" type="number" inputmode="decimal" min="0" step="0.1" value="${f.salt ?? ""}"></label>
+        <label>${L(T.salt)}<input id="hbSalt" type="number" inputmode="decimal" min="0" step="0.1" placeholder="${L({ vi: "ví dụ 3", en: "e.g. 3" })}" value="${f.salt ?? ""}"></label>
       </div>
       <div class="hb-row">
-        <label>${L(T.crew)}<input id="hbCrew" type="number" inputmode="numeric" min="1" step="1" value="${f.crew ?? ""}"></label>
-        <label>${L(T.budget)}<input id="hbBud" type="number" inputmode="decimal" min="0" step="1" value="${f.bud ?? ""}"></label>
+        <label>${L(T.crew)}<input id="hbCrew" type="number" inputmode="numeric" min="1" step="1" placeholder="${L({ vi: "ví dụ 2", en: "e.g. 2" })}" value="${f.crew ?? ""}"></label>
+        <label>${L(T.budget)}<input id="hbBud" type="number" inputmode="decimal" min="0" step="1" placeholder="${L({ vi: "ví dụ 50", en: "e.g. 50" })}" value="${f.bud ?? ""}"></label>
       </div>
-      <label>${L(T.labour)}<input id="hbLab" type="number" inputmode="decimal" min="0" step="1" value="${f.lab ?? ""}"></label>
+      <label>${L(T.labour)}<input id="hbLab" type="number" inputmode="decimal" min="0" step="1" placeholder="${L({ vi: "ví dụ 20", en: "e.g. 20" })}" value="${f.lab ?? ""}"></label>
     </div><div id="hbAns" class="hb-ans"></div>`;
   }
   function paintAnswer() {

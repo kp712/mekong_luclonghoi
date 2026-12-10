@@ -74,14 +74,14 @@ Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", 
 Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn" });
 Object.assign(STR.en, {
 step1hintTap: "Tap an area on the map to see its typical year and open everything about it.",
-planAuto: "Choose this plan", s4Temp: "Estimate", dlgDetails: "Details", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
+planAuto: "Choose this plan", s4Temp: "Estimate", srcFind: "Filter sources (name, year, place)", dlgDetails: "Details", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
 curDefault: "Guessed from satellite. Tap to change",
 wDefault: "Starting point: all five count the same. Tap a goal or change a level to set your own.",
 congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figures divided by 10."
 });
 Object.assign(STR.vi, {
 step1hintTap: "Chạm vào một khu vực trên bản đồ để xem một năm điển hình và mở mọi thông tin của khu vực đó.",
-planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", dlgDetails: "Chi tiết", poLow: "Mức chắc chắn thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng chắc chắn thấp",
+planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", srcFind: "Lọc nguồn (tên, năm, nơi)", dlgDetails: "Chi tiết", poLow: "Mức chắc chắn thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng chắc chắn thấp",
 curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
 wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
 congNote: "1 công = 1.000 m² = 1/10 ha. Số cho mỗi công là số mỗi ha chia 10."
@@ -983,10 +983,11 @@ openModal(`<div class="about"><h2 id="aboutH" tabindex="-1">${esc(t("aboutH"))}<
 <button type="button" class="ghost-btn" data-open="sources">${esc(t("sourcesTitle")(DATA.sources.length))}</button>
 <p class="disclaimer">${esc(t("disclaimer"))}</p><p class="copy4">${esc(t("copy4"))}</p></div>`, "about", "aboutH");
 }
+document.addEventListener("input", e => { if (e.target.id !== "srcFind") return; const q = e.target.value.trim().toLowerCase(); $$("#sourceList li").forEach(li => { li.hidden = !!q && !li.textContent.toLowerCase().includes(q) }) });   /* 100+ sources: a plain text filter */
 function openSources(n) {
-if (inShell("#sourcesBox")) { $("#sourceList").innerHTML = sourceItems(); $("#sourcesH").textContent = t("sourcesTitle")(DATA.sources.length); $("#sourcesH").setAttribute("tabindex", "-1"); openModal("", "sources", "sourcesH", "#sourcesBox"); setTimeout(() => $("#sourcesH").focus({ preventScroll: true }), 30) }
+if (inShell("#sourcesBox")) { $("#sourceList").innerHTML = sourceItems(); { const f = $("#srcFind"); f.placeholder = t("srcFind"); f.setAttribute("aria-label", t("srcFind")); f.value = "" } $("#sourcesH").textContent = t("sourcesTitle")(DATA.sources.length); $("#sourcesH").setAttribute("tabindex", "-1"); openModal("", "sources", "sourcesH", "#sourcesBox"); setTimeout(() => $("#sourcesH").focus({ preventScroll: true }), 30) }
 else openModal(`<div class="sources"><h2 id="sourcesH" tabindex="-1">${esc(t("sourcesTitle")(DATA.sources.length))}</h2>
-<ol id="sourceList">${DATA.sources.map((x, i) => `<li id="src-${i + 1}" tabindex="-1">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)} ${x.verified ? "" : `<span class="unv">${t("unverified")}</span>`}</li>`).join("")}</ol>
+<input type="search" id="srcFind" class="src-find" autocomplete="off" aria-controls="sourceList" placeholder="${esc(t("srcFind"))}" aria-label="${esc(t("srcFind"))}"><ol id="sourceList">${DATA.sources.map((x, i) => `<li id="src-${i + 1}" tabindex="-1">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)} ${x.verified ? "" : `<span class="unv">${t("unverified")}</span>`}</li>`).join("")}</ol>
 <p class="disclaimer">${esc(t("disclaimer"))}</p></div>`, "sources", "sourcesH");
 if (n) setTimeout(() => { const li = document.querySelector("#src-" + n); if (!li) return;
 li.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); li.focus({ preventScroll: true });
