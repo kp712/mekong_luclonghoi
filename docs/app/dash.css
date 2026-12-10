@@ -814,7 +814,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 
 /* ---------- water and crop tiles (NASA data) ---------- */
 .t-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px }
-.t-tile { display:grid; grid-template-rows:auto auto 1fr auto; gap:4px; padding:12px 10px; border-radius:var(--in-r); background:var(--bg-2); min-width:0 }
+.t-tile { display:grid; grid-template-rows:auto auto 1fr auto; gap:4px; padding:12px 10px; border-radius:var(--in-r); background:transparent; min-width:0 }
 .t-th { font-size:.875rem; font-weight:600; line-height:1.3; color:var(--ink-2) }
 .t-tv { font-size:1.5rem; font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums } .t-tv small { margin-left:3px; font-size:.875rem; font-weight:600; color:var(--ink-2) }
 .t-ts { font-size:.875rem; line-height:1.35; color:var(--ink-2) } .t-tile.tc-dry .t-ts { color:var(--ink); font-weight:700 }   /* red never sits on a straw tint (Ken, 8 Dec): the words say it */ .t-tile.tc-wet .t-ts { color:var(--ok); font-weight:600 }
@@ -840,7 +840,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ss-st.st-now .ss-tag { background:var(--gold); color:#14110A } .ss-st.st-done .ss-tag { background:var(--panel-solid) }
 .ss-when { font-size:.9375rem; font-weight:600; color:var(--ink-2); font-variant-numeric:tabular-nums } .ss-det { font-size:.875rem; color:var(--ink-2) }
 .ss-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px } .ss-tags em { display:inline-flex; align-items:center; gap:4px; font-style:normal; font-size:.875rem; font-weight:600; padding:3px 10px; border-radius:var(--r)}
-.ss-tags .late { background:var(--gold-soft); color:var(--gold-ink) } .ss-tags .salt { background:color-mix(in srgb, var(--risk) 12%, transparent); color:var(--risk) }
+.ss-tags .late { background:var(--gold-soft); color:var(--gold-ink) } .ss-tags .salt { background:var(--panel-solid); border:1px solid color-mix(in srgb, var(--risk) 55%, transparent); color:var(--risk) }   /* paper under red, never the straw ground */
 
 /* ---------- Fields ---------- */
 .fl-list { display:grid; gap:10px; margin:0; padding:0; list-style:none }

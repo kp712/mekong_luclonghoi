@@ -39,7 +39,7 @@ const Dash = (() => {
       clash: (xs) => `Chú ý: lúa gặp nước mặn ở ${xs.join(", ")}. Đo độ mặn trước khi sạ, nước còn mặn thì chờ mưa.`, noClash: "Tốt: lịch này tránh được tháng nước mặn",
       ninoNote: "Năm nay nhiều khả năng là năm hạn mặn (El Niño, theo dự báo của NOAA). Mặn có thể đến sớm hơn và mặn hơn.", thisYr: "Năm nay", years: { typical: "Năm thường", elnino: "Năm El Niño" },
       moneyYr: "Năm nay, có thể hạn mặn.", moneyTyp: (a) => `Năm bình thường: ${a} triệu/công.`, moneySrcS: "Lấy số giữa của các số liệu lợi nhuận đã công bố · 1 công = 1.000 m²",
-      rbKey: "Số = tháng · Thanh màu = nước trong kênh", rbNow: "Tháng này", rbKeyA: "T1–T12 = tháng 1–12 · Thanh màu = nước trong kênh", usedT: (n) => `Đã đổi sang: ${n}`, editField: "Sửa ruộng",  editForm: "Sửa tên, diện tích", langH: "Ngôn ngữ · Language",
+      rbKey: "Số = tháng · Thanh màu = nước trong kênh", rbNow: "Tháng này", rbKeyA: "T1–T12 = tháng 1–12 · Thanh màu = nước trong kênh", usedT: (n) => `Đã đổi sang: ${n}`, editField: "Dời ruộng trên bản đồ",  editForm: "Sửa tên, diện tích", langH: "Ngôn ngữ · Language",
       moneyH: "Tiền lời ước tính", money: (a, b) => `Năm nay khoảng <b>${b}</b> triệu/công. Năm bình thường: ${a} triệu/công.`, money1: (a) => `Khoảng <b>${a}</b> triệu/công mỗi năm.`,
       tot: (h, v) => `Cả ruộng ${h} ha: khoảng ${v} triệu.`, noMoney: "Chưa đủ số liệu lợi nhuận cho cách trồng này", moneySrc: "Trung vị lợi nhuận đã công bố · 1 công = 1.000 m²",
       whyH: "Vì sao chọn cách này", riskH: "Cần lưu ý", scoreH: "Điểm của cách trồng (1–5)", sc: { salt: "An toàn mặn", water: "Tiết kiệm nước", soil: "Tốt cho đất", income: "Thu nhập", pests: "Ít sâu bệnh" },
@@ -50,7 +50,7 @@ const Dash = (() => {
       sowWait: (n) => `Đo độ mặn trước khi sạ ${n}. Nước còn mặn thì chờ mưa rửa mặn.`,
       tMonth: "Tháng", tJob: "Việc chính", tSalt: "Nước", seed: "Giống", fert: "Phân bón", steps: "Các bước chính", tapMonth: "Chạm vào một tháng để xem giống, phân bón và các bước.",
       preview: "Bản in", save: "Lưu file", doPrint: "In", printHint: "Bản in khổ A4. Lưu file rồi mở để in hoặc lưu PDF.", saved: "Đã lưu",
-      ask: "Hỏi cán bộ khuyến nông trước khi đổi cách canh tác.", chooseH: "Đổi cách trồng", chooseP: "Các cách trồng xếp theo độ hợp với ruộng của bạn:", bestFor: (n) => `Hợp nhất với ruộng bạn: ${n}`,
+      ask: "Hỏi cán bộ khuyến nông trước khi đổi cách canh tác.", chooseH: "Đổi cách trồng", chooseP: "Các cách trồng xếp theo độ hợp với ruộng của bạn:", bestFor: (n) => `Hợp với ruộng bạn nhất: ${n}`,
       use: "Dùng cách này", current: "Đang dùng", fit: "Hợp", optsH: "Câu trả lời về ruộng", editAns: "Sửa câu trả lời", sizeErr: "Hãy nhập diện tích lớn hơn 0 và dưới 1.000 ha (1 ha = 10 công).", notHere: "Không làm được ở ruộng này", planNo: "Ruộng bạn không lấy được nước lợ, nên cách trồng này không làm được ở đây. Hãy chọn cách trồng khác.",
       yrsH: "Kế hoạch nhiều năm", yrsN: (n) => `${n} năm`, yrsP: "Mỗi năm chọn một cách trồng và năm thường hay năm El Niño. Năm 1 theo dự báo NOAA; các năm sau là giả định để so sánh.",
       yrN: (i) => `Năm ${i}`, yrPick: (i) => `Cách trồng năm ${i}`, yrType: (i) => `Loại năm ${i}`, yrProfit: "Lời", yrCost: "Vốn", yrNoFig: "chưa có số liệu",
@@ -93,7 +93,7 @@ const Dash = (() => {
       clash: (xs) => `Careful: crops meet salty water in ${xs.join(", ")}. Measure salt before sowing; wait for rain if it is still salty.`, noClash: "Good: this plan avoids the salty months",
       ninoNote: "This is likely a drought-and-salt year (El Niño, per NOAA's forecast). Salt may come earlier and stronger.", thisYr: "This year", years: { typical: "Typical year", elnino: "El Niño year" },
       moneyYr: "This year, a possible drought-and-salt year.", moneyTyp: (a) => `Typical year: ${a} M₫/công.`, moneySrcS: "Middle value of the published profit figures · 1 công = 1,000 m²",
-      rbKey: "Coloured bar = canal water", rbNow: "This month", rbKeyA: "Coloured bar = canal water", usedT: (n) => `Changed to: ${n}`, editField: "Edit field", editForm: "Edit name and size", langH: "Language · Ngôn ngữ",
+      rbKey: "Coloured bar = canal water", rbNow: "This month", rbKeyA: "Coloured bar = canal water", usedT: (n) => `Changed to: ${n}`, editField: "Move on the map", editForm: "Edit name and size", langH: "Language · Ngôn ngữ",
       moneyH: "Estimated profit", money: (a, b) => `This year about <b>${b}</b> M₫/công. Typical year: ${a} M₫/công.`, money1: (a) => `About <b>${a}</b> M₫/công a year.`,
       tot: (h, v) => `Whole field ${h} ha: about ${v} M₫.`, noMoney: "Not enough profit data for this plan yet", moneySrc: "Median of published profit figures · 1 công = 1,000 m²",
       whyH: "Why this plan", riskH: "Watch out for", scoreH: "Plan scores (1–5)", sc: { salt: "Salt safety", water: "Saves water", soil: "Better soil", income: "Income", pests: "Fewer pests" },
@@ -249,7 +249,7 @@ const Dash = (() => {
   }
   /* the page title is the chosen field's own name, big, so a farmer sees at once which field this is */
   function pageHead() {
-    const f = fieldSel(), eb = f ? T("brand") : T("eyebrow");
+    const f = fieldSel(), eb = f ? T("moreData") : T("eyebrow");   /* the Data page is not "My fields" (that is the Fields page) */
     const nm = f ? `<span class="dv-nm">${esc(f.name)}</span><small class="dv-area">${ic("pin", 16)}${esc(short(siteOf(f.site)))}</small>` : esc(T("brand"));
     return `<header class="dv-top${f ? " has-f" : ""}"><div class="dv-tt"><p class="sd-eyebrow">${esc(eb)}</p><h2 id="dvH" class="dv-name" data-k="${f ? esc(f.id) : ""}">${nm}</h2></div>
       ${f ? `<div class="dv-tr"><button type="button" class="btn dv-addtop" data-dv="add">${ic("plus", 18)}<span>${esc(T("addShort"))}</span></button></div>` : ""}</header>`;
@@ -716,7 +716,7 @@ const Dash = (() => {
     pestH: "Sâu bệnh tháng này", pestLv: { lo: "Thấp", mid: "Vừa", hi: "Cao" }, pestWord: (l) => `Áp lực sâu bệnh: ${l}`,
     pestWho: { R: "Rầy nâu trên lúa", S: "Bệnh tôm khi trời nóng", U: "Sâu hại cây màu", "-": "Ruộng nghỉ" },
     pestWhy: { R: (t) => `Nhiệt độ trung bình ${t} °C. Rầy nâu phát triển đủ ở 25–30 °C, không lớn được ở 20 °C và 35 °C.`, S: (h) => `${h} ngày từ 35 °C trở lên trong tháng. Không có ngày nào thì vẫn tính mức nền (ước tính của nhóm).`, U: "Chưa có số liệu sâu cây màu theo nhiệt độ, nên tính ở mức cao.", "-": "Không có lúa trong ruộng: vòng đời rầy nâu bị cắt." },
-    pestYr: "12 tháng tới", pestThr: "Vạch đứt: từ vạch trở lên là Cao", pestScore: (x) => `Điểm ít sâu bệnh của kế hoạch: ${x}/5`, pestBreak: (n) => `${n} tháng nghỉ hoặc cây khác cắt vòng đời rầy.`,
+    pestYr: "12 tháng tới", pestThr: "Vạch đứt: từ vạch trở lên là Cao", pestScore: (x) => `Cả năm, kế hoạch này được ${x}/5 về sâu bệnh (5 = ít sâu bệnh nhất)`, pestBreak: (n) => `${n} tháng nghỉ hoặc cây khác cắt vòng đời rầy.`,
     pestSrc: "Ước tính từ nhiệt độ (số liệu ERA5), trung bình nhiều năm, không phải dự báo.", pestSrcN: "Ước tính từ nhiệt độ (số liệu ERA5) của một năm hạn mặn (El Niño).",
     tilesH: "Nước và cây tháng này", tRain: "Mưa", tNeed: "Cây cần", tEt: "nước bay hơi, tính từ thời tiết", tFrom: "Nguồn: ", tSrcR: "CHIRPS (vệ tinh)", tSrcE: "ERA5 (thời tiết)", tSrcG: "vệ tinh NASA (HLS)", tGreen: "Độ xanh", tShort: (n) => `thiếu ${n} mm`, tOk: "mưa đủ", tNd: "0 đến 1, cao là xanh",
     tAvg: (y) => `Trung bình nhiều năm${y ? " · năm El Niño" : ""}. Không phải dự báo.`,
@@ -728,7 +728,7 @@ const Dash = (() => {
     early: { R: "Gặt sớm", S: "Thu tôm sớm", U: "Thu sớm" },
     earlyS: { R: "Sớm khoảng 2 tuần: hạt có thể chưa chắc, hao một ít (ước tính của nhóm)", S: "Thu trong tuần tới: tôm nhỏ hơn, bán giá thấp hơn", U: "Sớm khoảng 2 tuần: trái nhỏ hơn (ước tính của nhóm)" },
     earlyNo: (n) => `Chỉ gặt sớm được khi còn ${n} tuần trở xuống: lúa cần chín 85–90%.`,
-    hitsL: (n) => (n ? `Cây gặp nước mặn ${n} tháng trong 12 tháng (ước tính)` : "Không tháng nào cây gặp nước mặn (ước tính)"), hDate: (d) => `Thu ≈ ${d}`, waterAt: (w) => `nước lúc đó: ${w}`, rec: "Nên chọn",
+    hitsL: (n) => (n ? `Cây gặp nước mặn ${n} tháng trong 12 tháng (ước tính)` : "Không tháng nào nước mặn từ 4‰ trở lên (ước tính)"), hDate: (d) => `Thu ≈ ${d}`, waterAt: (w) => `nước lúc đó: ${w}`, rec: "Nên chọn",
     nextOk: (n, mo) => `Vụ sau: ${n}, ${mo}`, nextLate: (n, mo) => `Vụ sau: ${n} sạ muộn ${mo}`, nextWait: (mo, n) => `Vụ sau: chờ đến ${mo} (${n})`, nextNone: "Vụ sau: cho ruộng nghỉ",
     nowSrc: "Lúa thường 90–100 ngày (hướng dẫn kỹ thuật). Ngày thu là ước tính.", nowSrc2: "Ngày thu là ước tính từ số tuần bạn nhập.", nowFree: "Kế hoạch bắt đầu ngay tháng này.",
     nowSave: "Lưu", nowLater: "Để sau", nowSaved: "Đã lưu. Kế hoạch bắt đầu từ hôm nay.", nowEdit: "Sửa vụ đang trồng", acTable: "Bảng tháng", acPrint: "In / lưu", sayL: "Nghe", sayStop: "Dừng nghe", sayNo: "Thiết bị này chưa cài giọng đọc tiếng Việt. Hãy cài giọng đọc trong cài đặt điện thoại.",
@@ -756,7 +756,7 @@ const Dash = (() => {
     pestH: "Pests this month", pestLv: { lo: "Low", mid: "Medium", hi: "High" }, pestWord: (l) => `Pest pressure: ${l}`,
     pestWho: { R: "Brown planthopper on rice", S: "Shrimp disease in hot spells", U: "Upland crop pests", "-": "Field resting" },
     pestWhy: { R: (t) => `Mean temperature ${t} °C. Brown planthoppers develop fully at 25–30 °C and fail to grow at 20 °C and 35 °C.`, S: (h) => `${h} days at or above 35 °C this month. With none, a base level still counts (team estimate).`, U: "No temperature data for upland pests yet, so it counts as high.", "-": "No rice in the field: the brown planthopper cycle is broken." },
-    pestYr: "Next 12 months", pestThr: "Dashed line: High starts at the line", pestScore: (x) => `Plan's fewer-pests score: ${x}/5`, pestBreak: (n) => `${n} rest or other-crop months break the planthopper cycle.`,
+    pestYr: "Next 12 months", pestThr: "Dashed line: High starts at the line", pestScore: (x) => `Over the year this plan scores ${x}/5 for pests (5 = fewest pests)`, pestBreak: (n) => `${n} rest or other-crop months break the planthopper cycle.`,
     pestSrc: "Estimated from temperature (ERA5 data), a long-term average, not a forecast.", pestSrcN: "Estimated from temperature (ERA5 data) in a dry, salty (El Niño) year.",
     tilesH: "Water and crops this month", tRain: "Rain", tNeed: "Crops need", tEt: "water lost to the air, from weather", tFrom: "Source: ", tSrcR: "CHIRPS (satellite)", tSrcE: "ERA5 (weather)", tSrcG: "NASA satellite (HLS)", tGreen: "Greenness", tShort: (n) => `${n} mm short`, tOk: "rain is enough", tNd: "0 to 1, high is green",
     tAvg: (y) => `Long-term average${y ? " · El Niño year" : ""}. Not a forecast.`,
@@ -768,7 +768,7 @@ const Dash = (() => {
     early: { R: "Harvest early", S: "Harvest shrimp early", U: "Harvest early" },
     earlyS: { R: "About 2 weeks early: some grains not full, a small loss (team estimate)", S: "Within a week: smaller shrimp, lower price", U: "About 2 weeks early: smaller fruit (team estimate)" },
     earlyNo: (n) => `Early harvest only when ${n} weeks or less are left: rice must be 85–90% ripe.`,
-    hitsL: (n) => (n ? `Crops in salty water ${n} month${n > 1 ? "s" : ""} of 12 (estimate)` : "No crop month in salty water (estimate)"), hDate: (d) => `Harvest ≈ ${d}`, waterAt: (w) => `water then: ${w}`, rec: "Best choice",
+    hitsL: (n) => (n ? `Crops in salty water ${n} month${n > 1 ? "s" : ""} of 12 (estimate)` : "No month with salt at 4‰ or more (estimate)"), hDate: (d) => `Harvest ≈ ${d}`, waterAt: (w) => `water then: ${w}`, rec: "Best choice",
     nextOk: (n, mo) => `Next: ${n}, ${mo}`, nextLate: (n, mo) => `Next: ${n} sown late, ${mo}`, nextWait: (mo, n) => `Next: wait until ${mo} (${n})`, nextNone: "Next: the field rests",
     nowSrc: "Rice usually takes 90–100 days (technical guide). Harvest dates are estimates.", nowSrc2: "Harvest date is an estimate from the weeks you entered.", nowFree: "The plan starts this month.",
     nowSave: "Save", nowLater: "Later", nowSaved: "Saved. The plan now starts today.", nowEdit: "Edit the crop in the field", acTable: "Month table", acPrint: "Print / save", sayL: "Listen", sayStop: "Stop", sayNo: "This device has no voice for this language. Add one in the phone settings.",
@@ -976,7 +976,7 @@ const Dash = (() => {
       <div class="t-chips"><button type="button" class="t-field" data-dv="fields"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
         <span class="t-stat lv-${x.lv}"><i aria-hidden="true"></i>${esc(T("waterW")(T("lv")[x.lv]))}</span></div>
       <p class="t-plan"><span>${esc(T("planL"))}:</span> <b>${esc(L(c.name))}</b></p>
-      ${planNo(f)}${ask}<div class="t-cols">${hero(f, c)}${todo(f, x)}
+      ${planNo(f)}${ask}<div class="t-cols">${ask ? "" : hero(f, c)}${todo(f, x)}
       <div class="s-card s-salt lv-${x.lv}"><span class="s-k">${ic("drop", 18)}${esc(T("waterNow"))}</span>
         <div class="s-row"><span class="s-drop" aria-hidden="true">${ic("drop", 46)}</span><div><b class="s-word">${esc(T("lv")[x.lv])} <small>${ppt(x.g)}</small></b>
         <span class="s-light" aria-hidden="true"><i class="ngot"></i><i class="lo"></i><i class="man"></i></span></div></div>
@@ -1014,9 +1014,10 @@ const Dash = (() => {
   /* ---------- Fields: the list, actions and settings ---------- */
   function fieldsPage() {
     const f0 = fieldSel();
+    /* one line per field for an officer with several: days to the next harvest or sowing, and the water now */
+    const next = (f) => { const p = planOf(f), a = Season.at(p, Season.now()); return a.run ? `${a.left} ${T("daysTo")[a.run.k]}` : a.next ? `${a.wait} ${T("daysSow")(a.next.k, cropName(p, a.next.code))}` : "" };
     const list = st.fields.map((f) => { const sel = !!(f0 && f.id === f0.id), c = cardOf(f), lv = areaLv(f.site);
-      return `<li><button type="button" class="fl-it${sel ? " on" : ""}" data-dvf="${f.id}" aria-pressed="${sel}"><i class="sd-dot lv-${lv}" aria-hidden="true"></i><span class="fl-tx"><b>${esc(f.name)}</b><small>${esc(short(siteOf(f.site)))}${f.size ? " · " + esc(haS(f.size)) + " ha" : ""}</small><small>${esc(L(c.name))}</small></span>${sel ? ic("check", 18) : ic("chev", 16)}</button></li>` }).join("");
-    const lang2 = `<div class="dv-setlang"><p class="dv-ml">${esc(T("langH2"))}</p><div class="seg" role="group" aria-label="${esc(T("langH2"))}"><button type="button" data-dvlang="vi" lang="vi" aria-pressed="${lang() === "vi"}">Tiếng Việt</button><button type="button" data-dvlang="en" lang="en" aria-pressed="${lang() === "en"}">English</button></div></div>`;
+      return `<li><button type="button" class="fl-it${sel ? " on" : ""}" data-dvf="${f.id}" aria-pressed="${sel}"><i class="sd-dot lv-${lv}" aria-hidden="true"></i><span class="fl-tx"><b>${esc(f.name)}</b><small>${esc(short(siteOf(f.site)))}${f.size ? " · " + esc(haS(f.size)) + " ha" : ""}</small><small>${esc(L(c.name))}</small><small>${esc(next(f))}${next(f) ? " · " : ""}${esc(T("waterW")(T("lv")[facts(f).lv]))}</small></span>${sel ? ic("check", 18) : ic("chev", 16)}</button></li>` }).join("");
     return `<div class="t-page">
       <header class="ss-hd"><h2 id="dvH" class="ss-h">${esc(T("fieldsH"))}</h2></header>
       ${st.fields.length ? `<ul class="fl-list">${list}</ul>` : ""}
@@ -1028,8 +1029,7 @@ const Dash = (() => {
           <button type="button" class="btn" data-dv="editmap">${ic("map", 18)}<span>${esc(T("editField"))}</span></button>
           <button type="button" class="btn" data-dv="paper">${ic("print", 18)}<span>${esc(T("print"))}</span></button></div>
         <button type="button" class="btn dv-delrow" data-dv="delask">${ic("trash", 18)}<span>${esc(T("delThis"))}</span></button></section>` : ""}
-      <section class="t-card t-set" aria-labelledby="flSH"><h3 class="t-k" id="flSH">${ic("star", 18)}<span>${esc(T("setH"))}</span></h3>${lang2}
-        <p class="sd-note"><button type="button" class="dv-link" data-open="sources">${esc(T("srcL"))}</button></p></section></div>`;
+</div>`;
   }
 
   /* ---------- More: everything that is not Today, Season or Plan, one tap away ---------- */
@@ -1132,7 +1132,7 @@ const Dash = (() => {
   Season.on((d) => { CM = d.getMonth(); selM = null; if (on) render(); paintClock() });
   document.addEventListener("click", (e) => {
     if (!e.target.closest) return;
-    const nb = e.target.closest("[data-dvnav]"); if (nb) { const v = nb.dataset.dvnav; if (nb.getAttribute("aria-disabled") === "true") { try { App.toast(T("navNeed")) } catch (x) {} return } Sim.stop(); if (v === "plan+") return toMap(fieldSel()); return go(v) }
+    const nb = e.target.closest("[data-dvnav]"); if (nb) { const v = nb.dataset.dvnav; if (nb.getAttribute("aria-disabled") === "true") { try { App.toast(T("navNeed")) } catch (x) {} return } Sim.stop(); if (v === "plan+") return toMap(fieldSel(), true); return go(v) }
     if (e.target.closest("#ckOpen")) { ckOpen = !ckOpen; if (!ckOpen) Sim.stop(); return paintClock() }
     if (e.target.closest("#ckPlay")) return Sim.playing() ? Sim.stop() : Sim.play();
     const fl = e.target.closest("#ckPrev, #ckNext"); if (fl) { Sim.stop(); Sim.to(Sim.week() + (fl.id === "ckNext" ? 1 : -1), false); return }
@@ -1312,7 +1312,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   const backLabel = () => { const b = $("#dvBack"); if (!b) return; const f = editing && st.fields.find((x) => x.id === editing);
     const hint = f ? T("mapEdit").replace("{n}", f.name) : T("mapHint");
     b.innerHTML = `<span class="bm-ic">${ic("back", 18)}</span><span class="bm-tx"><span class="bm-t">${esc(T("toDash"))}</span> <span class="bm-h"><i class="bm-dot" aria-hidden="true"></i><span>${esc(hint)}</span></span></span>` };
-  function toMap(field) {
+  function toMap(field, toCards) {
     try { zoomClose() } catch (e) {}
     Sim.reset(); editing = field ? field.id : null; on = false;
     try { window.App && App.startAdd && App.startAdd(!field) } catch (e) {}
@@ -1320,7 +1320,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     closeSheet(); document.body.classList.remove("dv-on"); document.body.classList.add("dv-off"); lastSite = null;
     $("#dvBack").hidden = false; backLabel();
     try { if (typeof MapView !== "undefined" && MapView.resize) setTimeout(() => MapView.resize(), 60) } catch (e) {}
-    if (field) { const i = sites().findIndex((s) => s.id === field.site), p = $$("path.sg-area")[i]; if (p) setTimeout(() => p.dispatchEvent(new MouseEvent("click", { bubbles: true })), 200) }
+    if (field) { const i = sites().findIndex((s) => s.id === field.site), p = $$("path.sg-area")[i]; if (p) setTimeout(() => { p.dispatchEvent(new MouseEvent("click", { bubbles: true })); if (toCards) setTimeout(() => { try { App.go(3) } catch (e) {} }, 150) }, 200) }   /* the "Kế hoạch +" tab skips "is this your area?" for a field the farmer already has */
     else { try { MapView.select(null); MapView.home() } catch (e) {} }
   }
   function backToDash() {

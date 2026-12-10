@@ -147,10 +147,8 @@ const D5 = (() => {
     sync(); paintTheme(); if ($("#d5Range")) paintSlider();
     typeof Side !== "undefined" && Side.render && Side.render();   /* left info panel on the map page (side.js) */
     const s = App.site(), el = host("d5W1", $("#areaFold > summary"));
-    if (!s) { if (el) el.hidden = true; delete wheels.d5W1; return; }
-    const best = App.ranked().find((r) => !r.c.not_here) || App.ranked()[0];
-    el.hidden = false; wheels.d5W1 = best ? best.c.id : null;
-    if (wheels.d5W1) el.innerHTML = wheelHTML("d5W1", wheels.d5W1);
+    /* step 1 is about rain and salt: no rotation score wheel before the farmer has a field */
+    if (el) el.hidden = true; delete wheels.d5W1;
   }
   let planCard = null;
   function plan(c) {

@@ -2,7 +2,7 @@ const STR = {
 en: {
 title: "Mekong Rotation Explorer", tagline: "Plan your next 12 months of rice, shrimp or upland crops with NASA data.",
 
-step1: "Pick your area", step1ask: "Is this your area?", stepWord: "Step", step1hint: "Hover over the map to see each area's typical year. Click to choose it.",
+step1: "Pick your area", step1ask: "Is this your area?", redKey: "On the map, red is salty water (an estimate); green is fresh.", stepWord: "Step", step1hint: "Hover over the map to see each area's typical year. Click to choose it.",
 hoverHint: "Hover an area, click to choose", tapHint: "Tap an area to choose it", legendT: "Usual salt months", lg3: "3 months", lg4: "4 months", lg5: "5 months",
 yearEyebrow: "Your area's typical year (average since Dec 2000)", yearEyebrowEl: "Your area in an El Niño year (a dry year: salt comes earlier and further inland)",
 rainy: "Rainy", dryS: "Dry", wet: "Rain above crop water use", dry: "Drier than crops need", salt: "Usual salt months (estimate)",
@@ -61,12 +61,12 @@ srcWord: "Sources", saveArea: "Save this area as my field", best: "Best match fo
 printPlan: "Print or save as PDF", sharePlan: "Share plan", copied: "Plan copied. Paste it into Zalo, a text message or a note.", shareTitle: "My 12-month plan",
 sourcesTitle: n => `Sources (${n})`, unverified: "(not yet checked against the source)",
 disclaimer: "For reference only. The numbers describe your whole area, not your own field. Before you change how you farm, ask your local agricultural extension officer.",
-months: ["J","F","M","A","M","J","J","A","S","O","N","D"], monthsLong: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+months: ["1","2","3","4","5","6","7","8","9","10","11","12"], monthsLong: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 },
 vi: {
 title: "Khám phá luân canh Mê Kông", tagline: "Lập kế hoạch 12 tháng tới cho lúa, tôm hoặc cây màu với dữ liệu NASA.",
 
-step1: "Chọn khu vực của bạn", step1ask: "Đây có phải khu vực của bạn không?", stepWord: "Bước", step1hint: "Rê chuột trên bản đồ để xem một năm điển hình của từng khu vực. Bấm để chọn.",
+step1: "Chọn khu vực của bạn", step1ask: "Đây có phải khu vực của bạn không?", redKey: "Trên bản đồ, màu đỏ là nước mặn (ước tính), màu xanh là nước ngọt.", stepWord: "Bước", step1hint: "Rê chuột trên bản đồ để xem một năm điển hình của từng khu vực. Bấm để chọn.",
 hoverHint: "Rê chuột lên khu vực, bấm để chọn", tapHint: "Chạm vào một khu vực để chọn", legendT: "Số tháng thường bị mặn", lg3: "3 tháng", lg4: "4 tháng", lg5: "5 tháng",
 yearEyebrow: "Một năm thường của khu vực (trung bình từ tháng 12/2000)", yearEyebrowEl: "Khu vực của bạn trong năm El Niño (năm nắng hạn, mặn vào sớm và sâu hơn)",
 rainy: "Mùa mưa", dryS: "Mùa khô", wet: "Mưa nhiều hơn nhu cầu nước", dry: "Khô hơn nhu cầu của cây", salt: "Tháng thường bị mặn (ước tính)",
@@ -80,7 +80,7 @@ current: "Bạn đang trồng:", rice3: "3 vụ lúa", rice2: "2 vụ lúa", ric
 w_water: "Tiết kiệm nước", w_income: "Tăng thu nhập", w_soil: "Đất tốt hơn", w_salt: "Giảm rủi ro thời tiết & mặn", w_pests: "Ít sâu bệnh",
 levels: ["Không quan trọng", "Hơi quan trọng", "Quan trọng", "Rất quan trọng"],
 c_brackish: "Tôi không dùng được nước lợ", c_labour: "Tôi ít người làm",
-step4: "So sánh các cách luân canh", openSub4: "Hợp nhất với bạn đứng đầu. Chọn một.",
+step4: "So sánh các cách luân canh", openSub4: "Chọn cách trồng. Cách hợp với bạn nhất đứng đầu.",
 allOptions: "Với mọi phương án ở đây:",
 yourNow: "Cách bạn đang làm", vsH: (n, guess) => guess ? `Nếu bạn đang trồng ${n}:` : `So với ${n} (bạn đang trồng):`, vsProfit: d => `lời khoảng ${d}/năm`, vsProfitSame: "lời gần như bằng", vsProfitNone: "lời: chưa có số liệu", vsCost: d => `vốn khoảng ${d}/năm`, vsCostSame: "vốn gần như bằng", vsCostNone: "vốn: chưa đủ số liệu", vsSaltLess: n => `ít hơn ${n} tháng cây bị mặn`, vsSaltMore: n => `nhiều hơn ${n} tháng cây bị mặn`, vsSaltSame: "số tháng cây bị mặn như nhau", vsSrc: "(ước tính từ số liệu đã công bố)", notHere: "Cần nước lợ", match: "Mức hợp với ưu tiên của bạn", of5: "/ 5",
 scoreNames: { water: "Nước", income: "Thu nhập", soil: "Đất", salt: "Thời tiết & mặn", pests: "Sâu bệnh" }, noScore: "chưa có số liệu",
@@ -107,7 +107,7 @@ howSliders: "Kéo từng thanh để cho biết điều đó quan trọng với 
 why_water: "Dùng ít nước kênh hơn, để an toàn hơn khi thiếu nước ngọt.", why_income: "Có thu nhập cao hơn từ ruộng mỗi năm (theo số liệu lợi nhuận đã công bố).",
 why_soil: "Giữ đất khỏe cho những năm tới, nhờ cây họ đậu như đậu xanh và cây che phủ không bắt buộc.", why_salt: "Ít thiệt hại hơn vì nước mặn và ngày nắng nóng gay gắt trong mùa khô.",
 why_pests: "Ít thiệt hại hơn vì sâu bệnh như rầy nâu, nhờ có tháng nghỉ và cây trồng khác xen giữa các vụ lúa.",
-bestNow: "Hợp nhất với bạn lúc này", and: "và", bestWhy: x => `Lựa chọn này có điểm tốt ở những điều bạn coi trọng nhất: ${x}.`,
+bestNow: "Hợp với bạn nhất lúc này", and: "và", bestWhy: x => `Lựa chọn này có điểm tốt ở những điều bạn coi trọng nhất: ${x}.`,
 recSalt: n => `Khu vực của bạn thường bị mặn khoảng ${n} tháng mỗi năm (ước tính, không phải từ vệ tinh). Nếu mặn từng làm hại cây trồng của bạn, hãy kéo "Giảm rủi ro thời tiết & mặn" lên cao hơn.`,
 recTalk: "Lựa chọn này khác với cách bạn đang làm. Hãy trao đổi với cán bộ khuyến nông địa phương trước khi thay đổi.", seeAll: "Xem tất cả lựa chọn",
 looking: "Đang xem", chosenArea: "Khu vực bạn đã chọn", tipChoose: "Bấm để chọn khu vực này", closeBig: "Đóng",
@@ -121,7 +121,7 @@ seasonH0: "Tháng này trên ruộng của bạn", seasonPick: "Mở một ruộ
 seasonH: n => `Từng tháng: ${n}`, monthPick: "Chọn tháng", sRainy: "Mưa nhiều", sDry: "Khô", sSalt: "Có thể mặn (ước tính)",
 sRain: (r, e) => `Mưa ${r} mm (CHIRPS); cây trồng dùng khoảng ${e} mm (ERA5).`, sGreen: g => `Độ xanh của ruộng ${g} (NASA HLS-VI NDVI, 30 m).`,
 sSaltNote: "Mặn thường vào khu vực này trong tháng này. Đây là ước tính từ báo cáo công khai, không phải đo bằng vệ tinh.",
-srcWord: "Nguồn", saveArea: "Lưu khu vực này thành ruộng của tôi", best: "Hợp nhất với bạn",
+srcWord: "Nguồn", saveArea: "Lưu khu vực này thành ruộng của tôi", best: "Hợp với bạn nhất",
 printPlan: "In hoặc lưu PDF", sharePlan: "Chia sẻ kế hoạch", copied: "Đã chép kế hoạch. Dán vào Zalo, tin nhắn hoặc ghi chú.", shareTitle: "Kế hoạch 12 tháng của tôi",
 sourcesTitle: n => `Nguồn tài liệu (${n}) · tên giữ tiếng gốc`, unverified: "(chưa đối chiếu với nguồn)",
 disclaimer: "Thông tin chỉ để bà con tham khảo. Số liệu nói về cả khu vực, không phải riêng ruộng nhà mình. Trước khi đổi cách làm ruộng, bà con nên hỏi cán bộ khuyến nông ở địa phương.",
@@ -184,7 +184,7 @@ n_plan: "Tốt lắm, đây là kế hoạch 12 tháng tới của bạn. Hãy g
 hoverHint: "Rê chuột để tô sáng khu vực, bấm để mở", step1hint: "Rê chuột lên khu vực để tô sáng. Bấm vào để mở mọi thông tin về khu vực đó.",
 sun: "Nắng", sunD: "Tăng độ tương phản khi trời nắng gắt.",
 tbTitle: "Mục tiêu nhanh", gSalt: "An toàn mặn", gProfit: "Lời nhiều nhất", gWater: "Tiết kiệm nước ngọt",
-tbPick: "Hãy chọn khu vực trên bản đồ trước.", tbBest: (n, s) => `Hợp nhất lúc này: ${n} (${s} trên 5)`,
+tbPick: "Hãy chọn khu vực trên bản đồ trước.", tbBest: (n, s) => `Hợp với bạn nhất: ${n} (${s} trên 5)`,
 why8: "Vì sao kế hoạch này phù hợp",
 wSalt: m => `Mặn thường vào khu vực này trong ${m} (ước tính từ báo cáo trạm đo, không phải vệ tinh).`,
 wS: m => `Trong ${m} ruộng nuôi tôm, loài được nuôi trong nước lợ.`,

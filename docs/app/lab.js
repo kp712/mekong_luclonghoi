@@ -252,7 +252,7 @@ st.undo.push({ months: st.months, crop: st.crop }); if (st.undo.length > 50) st.
 st.months = months; st.crop = crop; st.flash = flash || []; renderLive();
 }
 function skeleton() {
-root.innerHTML = `<div class="pl-head"><span class="pl-eye">${ic("tools")}${esc(t("plEyebrow"))}</span><h2 id="plH">${esc(t("plH"))}</h2><p>${esc(t("plIntro"))}</p>${typeof A().guide === "function" ? `<button type="button" class="pl-guide-btn" id="plGuideBtn">${ic("guide")}<span>${esc(t("plGuideBtn"))}</span></button>` : ""}</div>
+root.innerHTML = `<div class="pl-head"><h2 id="plH">${esc(t("plH"))}</h2><p>${esc(t("plIntro"))}</p>${typeof A().guide === "function" ? `<button type="button" class="pl-guide-btn" id="plGuideBtn">${ic("guide")}<span>${esc(t("plGuideBtn"))}</span></button>` : ""}</div>
 <div class="pl-grid"><div class="pl-main">
 <div class="pl-card" id="plCard1"><h3><span class="pl-n">1</span>${esc(t("plStep1"))}</h3><div class="pl-chips" id="plSites" role="group" aria-label="${esc(t("plStep1"))}"></div><p class="pl-view" id="plViewNote"></p></div>
 <div class="pl-card" id="plCard2"><h3><span class="pl-n">2</span>${esc(t("plStep2"))}</h3><div class="pl-start" id="plStart"></div></div>

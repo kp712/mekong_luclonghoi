@@ -1,8 +1,8 @@
 /* app.js: Mekong Explorer Draft 4 "Sigma". Draft 3 app logic (drafts/sigma/ref/draft3.html) ported into the dark map shell.
    Same scoring, wording (via t()) and numbers as Draft 3; only DOM targets, markup and class names changed. Illustrated scene code dropped. */
 /* field first: the plan steps (3 and 4) need the farmer's own field */
-Object.assign(STR.en, { needSizeMax: "That is too big for one field. Enter less than 1,000 ha (1 ha = 10 công).", needFieldB: "Enter my field", needSize: "Please write the size of your field in ha (for example 1,5)", fieldReady: f => `Your field: ${f}` });
-Object.assign(STR.vi, { needSizeMax: "Số này quá lớn cho một ruộng. Hãy nhập dưới 1.000 ha (1 ha = 10 công).", needFieldB: "Nhập ruộng của tôi", needSize: "Hãy nhập diện tích ruộng, tính bằng ha (ví dụ 1,5)", fieldReady: f => `Ruộng của bạn: ${f}` });
+Object.assign(STR.en, { needSizeMax: "That is too big for one field. Enter less than 1,000 ha (1 ha = 10 công).", needFieldB: "Enter my field", needSize: "Please write the size, for example 1,5 ha or 15 công", fieldReady: f => `Your field: ${f}` });
+Object.assign(STR.vi, { needSizeMax: "Số này quá lớn cho một ruộng. Hãy nhập dưới 1.000 ha (1 ha = 10 công).", needFieldB: "Nhập ruộng của tôi", needSize: "Hãy nhập diện tích, ví dụ 1,5 ha hoặc 15 công", fieldReady: f => `Ruộng của bạn: ${f}` });
 /* ---- Draft 3 text from later parts, copied verbatim (part 10, 11, 12, 15, 17, app fixes, draft 3, copy note) ---- */
 Object.assign(STR.en, {
 bn_home: "At home mode is on. Everything moves smoothly again.", bn_wet: "In the field mode is on. Big buttons, just tap.", bn_one: "One hand mode is on. Your controls are at the bottom."
@@ -346,7 +346,7 @@ $("#year").innerHTML = ""; $("#outlook").innerHTML = ""; $("#areaMore").innerHTM
 const v = V(site);
 $("#areaFold").hidden = false; $("#modeSeg").hidden = false;
 $$("#modeSeg [data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
-$("#areaHead").innerHTML = `<span class="rg-badge">${t("chosenArea")}</span>`; $("#areaNasa").innerHTML = nasaBadges();   /* the area name is the drawer title */
+$("#areaHead").innerHTML = `<span class="rg-badge">${t("chosenArea")}</span><p class="sd-note">${esc(t("redKey"))}</p>`; $("#areaNasa").innerHTML = nasaBadges();   /* the area name is the drawer title */
 renderYear(site);
 $("#outlook").innerHTML = (mode === "elnino" ? `<div class="mode-note">${t("modeNote")}</div>` : mode === "latest" ? `<div class="mode-note">${t("modeNoteLt")}</div>` : "")
 + (o.elnino ? `<div class="outlook"><b>${t("forecast")}:</b> ${esc(pick(o.text))}</div>` : "")
@@ -430,7 +430,7 @@ const SZ_MONTHS = [[11, 12, 1, 2], [4, 5, 6, 7], [8, 9, 10]];
 function seasonChecks(s, sz) {
   if (!s) return [];
   const vi = lang === "vi", S = t("seasons"), salt = (V(s).salt || s.salt || []), out = [], area = shortName(s);
-  const mm = (a) => a.map(m => (vi ? "T" : "") + (vi ? m : t("months")[m - 1])).join(", ");
+  const mm = (a) => a.map(m => (vi ? "T" + m : t("monthsLong")[m - 1])).join(", ");
   const sluice = s.level === "low";
   sz.forEach((c, i) => {
     const hit = SZ_MONTHS[i].filter(m => salt.includes(m)), nm = S[i][0];
@@ -446,8 +446,8 @@ function seasonChecks(s, sz) {
   const n = sz.filter(c => c === "R" || c === "U").length, seen = s.crops;
   if (typeof seen === "number") {
     const r = Math.round(seen), sv = num(seen.toFixed(1));
-    if (n === r) out.push({ ok: true, t: vi ? `Khớp với vệ tinh NASA MODIS: khu vực này thấy khoảng ${sv} vụ/năm.` : `Matches NASA MODIS: about ${sv} crops a year are seen in this area.` });
-    else out.push({ ok: null, t: vi ? `Vệ tinh NASA MODIS thấy khoảng ${sv} vụ/năm ở cả khu vực; bạn chọn ${n} vụ cây trồng. Ruộng của bạn có thể khác, nhưng hãy xem lại nếu bấm nhầm.` : `NASA MODIS sees about ${sv} crops a year across the area; you chose ${n}. Your field can differ, but check if you tapped by mistake.` });
+    if (n === r) out.push({ ok: true, t: vi ? `Khớp với ảnh vệ tinh: khu vực này thấy khoảng ${sv} vụ/năm.` : `Matches satellite images: about ${sv} crops a year are seen in this area.` });
+    else out.push({ ok: null, t: vi ? `Ảnh vệ tinh thấy khoảng ${sv} vụ/năm ở cả khu vực; bạn chọn ${n} vụ cây trồng. Ruộng của bạn có thể khác, nhưng hãy xem lại nếu bấm nhầm.` : `Satellite images show about ${sv} crops a year across the area; you chose ${n}. Your field can differ, but check if you tapped by mistake.` });
   }
   return out;
 }
@@ -463,13 +463,13 @@ function sizeCheck(ha) {
   return { ok: true, t: vi ? `${num(ha)} ha = ${cong} công. Ứng dụng dùng số này để tính nước và lợi nhuận cho ruộng của bạn.` : `${num(ha)} ha = ${cong} công. The app uses it for your field's water and profit.` };
 }
 const fchk = () => `<details class="fold"${Folds.attrs("checks")}><summary>${esc(t("foldField"))}</summary><div id="fChecks" class="f-checks" aria-live="polite"></div></details>`;
-function formChecks() {
+function formChecks(first) {
   const fa = document.querySelector("#fArea"), fn = document.querySelector("#fName"); if (fa && fn) fn.placeholder = defaultName(fa.value);
   const box = document.querySelector("#fChecks"); if (!box) return;
   const s = siteById((document.querySelector("#fArea") || {}).value), sz = [0, 1, 2].map(i => (document.querySelector("#fS" + i) || {}).value || "R");
   const ha = parseHa((document.querySelector("#fSize") || {}).value), sc = sizeCheck(ha);
-  box.innerHTML = `<p class="fc-h">${esc(t("fcH"))}</p>` + checksHTML((sc ? [sc] : []).concat(seasonChecks(s, sz)));
-  if (box.querySelector(".no")) box.closest("details").open = true;   /* a warning must not hide in a closed fold (this also saves "checks" as open) */
+  box.innerHTML = checksHTML((sc ? [sc] : []).concat(seasonChecks(s, sz)));
+  if (!first && box.querySelector(".no")) box.closest("details").open = true;   /* a warning must not hide in a closed fold once the farmer has typed (this also saves "checks" as open); the first draw of an untouched form stays shut */
 }
 function renderWorkforce() {
   const wrap = document.querySelector("#prio .wf"); if (!wrap) return;
@@ -713,7 +713,7 @@ return `<article data-plan="${c.id}" class="card ${i === 0 && !c.not_here ? "bes
 <div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon">${t("best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}</span></div>
 <h3>${esc(pick(c.name))}</h3>
 <button type="button" class="listen-btn" data-listen="${c.id}" aria-pressed="${speaking === c.id}">${ico("listen")}<span>${t(speaking === c.id ? "listenStop" : "listen")}</span></button>
-${vsNow(c, cards)}${priceNote("vs-price", true)}
+${vsNow(c, cards)}${i === 0 ? priceNote("vs-price", true) : ""}
 ${strip15(c.months, null)}
 ${pickCrop}
 <div class="match">${ring(sc)}<div class="match-txt"><span>${t("match")}</span></div></div>
@@ -727,7 +727,7 @@ ${fl ? `<p class="field8">${ico("drop", 14)} <span>${esc(fl)}</span></p>` : ""}
 <b>${t("why")}</b><ul>${c.id === cur ? `<li>${t("isNow")}</li>` : ""}${li(c.why)}</ul>
 <b>${t("benefits")}</b><ul>${li(c.benefits)}</ul>${risks.length ? `<b>${t("risks")}</b><ul>${li(risks)}</ul>` : ""}
 <p class="c-src">${t("cardSrc")}${cite(c.src)}</p></details>
-${before ? `<details class="before8"><summary><b>${t("beforeChoose")}</b> (${risks.length})</summary><ul>${li(risks)}</ul></details>` : ""}
+${before ? `<details class="before8"${c.confidence === "low" ? " open" : ""}><summary><b>${t("beforeChoose")}</b> (${risks.length})</summary><ul>${li(risks)}</ul></details>` : ""}
 <div class="c-actions"><button type="button" class="plan-btn" data-plan="${c.id}" aria-pressed="${c.id === plan.id && planId === plan.id}">${t(c.id === plan.id ? (planId === plan.id ? "planOn" : "planAuto") : "planBtn")}</button></div>
 </article>`;
 }).join("");
@@ -1008,7 +1008,7 @@ const fn = fm0.querySelector(".f-note"); if (fn) fn.textContent = t("fNote");
 openModal("", "field", h ? h.id : null, "#fieldForm");
 if (preset) $("#fArea").value = preset;
 if (edit) { $("#fName").value = edit.name; $("#fArea").value = edit.site; $("#fSize").value = edit.size || "" }
-[0, 1, 2].forEach(i => { const el = document.querySelector("#fS" + i); if (el) el.value = ((edit && (edit.seasons || SEAS_OF[edit.cur])) || seasons)[i] }); formChecks();
+[0, 1, 2].forEach(i => { const el = document.querySelector("#fS" + i); if (el) el.value = ((edit && (edit.seasons || SEAS_OF[edit.cur])) || seasons)[i] }); formChecks(true);
 setTimeout(() => $("#fName").focus({ preventScroll: true }), 40);
 return }
 openModal(`<form class="f-form" id="fieldForm"><h2 id="fH" tabindex="-1">${esc(t(edit ? "fEdit" : "addField"))}</h2>
@@ -1021,7 +1021,7 @@ ${seasonsHTML()}
 <p class="f-note">${t("fNote")}</p></form>`, "field", "fH");
 if (preset) $("#fArea").value = preset;
 if (edit) { $("#fName").value = edit.name; $("#fArea").value = edit.site; $("#fSize").value = edit.size || "" }
-[0, 1, 2].forEach(i => { const el = document.querySelector("#fS" + i); if (el) el.value = ((edit && (edit.seasons || SEAS_OF[edit.cur])) || seasons)[i] }); formChecks();
+[0, 1, 2].forEach(i => { const el = document.querySelector("#fS" + i); if (el) el.value = ((edit && (edit.seasons || SEAS_OF[edit.cur])) || seasons)[i] }); formChecks(true);
 }
 function submitField() {
 const ha = parseHa($("#fSize").value);
@@ -1157,7 +1157,7 @@ if (!has("#setBody")) return;
 const seg = (attr, items, pressed) => `<div class="seg" role="group">${items.map(([v, txt, id]) => `<button type="button" ${id ? `id="${id}" ` : ""}data-${attr}="${v}" aria-pressed="${pressed(v)}">${txt}</button>`).join("")}</div>`;
 const size = root.classList.contains("big") ? "big" : root.classList.contains("small") ? "small" : "n", lite = document.body.classList.contains("calm");
 const pe = document.querySelector("#setPanel > .eyebrow"); if (pe) pe.textContent = tt("settings");
-$("#setBody").innerHTML = `<p class="set-note">${esc(t("setNote"))}</p>
+$("#setBody").innerHTML = `<button type="button" class="btn" id="setClose">${esc(t("drawerClose"))}</button><p class="set-note">${esc(t("setNote"))}</p>
 <div class="set-row"><span class="set-cap">${esc(tt("text"))}</span><div class="seg textsize" role="group" aria-label="${esc(tt("size"))}">${[["big", "A+"], ["n", "A"], ["small", "A−"]].map(([v, x]) => `<button type="button" data-size="${v}" aria-label="${x}" aria-pressed="${v === size}">${x}</button>`).join("")}</div><small class="set-hint">${esc(t("h_text"))}</small></div>
 <div class="set-row"><span class="set-cap">${esc(tt("theme"))}</span>${seg("thm", [["light", esc(tt("thLight"))], ["dark", esc(tt("thDark"))], ["auto", esc(tt("thAuto"))]], v => v === (root.dataset.theme || "auto"))}<small class="set-hint">${esc(t("h_theme"))}</small></div>
 <div class="set-row"><span class="set-cap">${esc(tt("motion"))}</span>${seg("motion", [["anim", esc(tt("anim"))], ["lite", esc(tt("lite"))]], v => (v === "lite") === lite)}<small class="set-hint">${esc(t("h_motion"))}</small></div>
@@ -1364,6 +1364,7 @@ if (c("#fCancel")) { pendingNext = false; return closeModal() }
 if (c("#fTry")) { trySite = site && site.id; pendingNext = false; closeModal(); setTimeout(() => go(3), 80); return }
 /* settings */
 if (c("#gearBtn")) { toggleSettings(!setOpen()); return }
+if (c("#setClose")) { toggleSettings(false); const g = document.querySelector("#gearBtn"); g && g.focus(); return }
 if (setOpen() && !c("#setPanel")) toggleSettings(false);
 if ((b = c("[data-fm]"))) { setFm(b.dataset.fm, true); return }
 if ((b = c("[data-size]"))) { setSize(b.dataset.size); return }
