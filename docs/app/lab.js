@@ -38,7 +38,7 @@ plApply: n => `Apply suggested improvement (+${n} points)`,
 plSugFallow: (c, r) => `Rest the field in ${r} instead of ${c}`, plSugShrimp: (c, r) => `Raise shrimp in ${r} instead of ${c}`,
 plSugShift: (s, d) => `Start ${s} one month ${d < 0 ? "earlier" : "later"}`, plSugTol: s => `Use salt-tolerant rice for ${s}`,
 plSugCrop: (a, b) => `Grow ${b} instead of ${a}`, plSugShrimpSeason: r => `Raise one shrimp season in ${r}, over the salt months`,
-plPrio: "Scored with your priorities from Explorer:", plK: { water: "Water", income: "Income", soil: "Soil", salt: "Weather & salt", pests: "Pests" },
+plPrio: "Scored with the priorities you set under “Change what matters to you” when choosing a rotation:", plK: { water: "Water", income: "Income", soil: "Soil", salt: "Weather & salt", pests: "Pests" },
 plView: { typical: "Typical year", elnino: "El Niño year" }, plLevel: { low: "Salt: low", medium: "Salt: medium", high: "Salt: high" },
 plHowH: "How this score works",
 plHow: [
@@ -80,7 +80,7 @@ plApply: n => `Áp dụng gợi ý cải thiện (+${n} điểm)`,
 plSugFallow: (c, r) => `Cho ruộng nghỉ vào ${r} thay vì ${c}`, plSugShrimp: (c, r) => `Nuôi tôm vào ${r} thay vì ${c}`,
 plSugShift: (s, d) => `Xuống giống ${s} ${d < 0 ? "sớm" : "muộn"} hơn một tháng`, plSugTol: s => `Dùng lúa chịu mặn cho ${s}`,
 plSugCrop: (a, b) => `Trồng ${b} thay vì ${a}`, plSugShrimpSeason: r => `Nuôi một vụ tôm vào ${r}, trùm qua các tháng mặn`,
-plPrio: "Chấm điểm theo ưu tiên của bạn ở phần Khám phá:", plK: { water: "Nước", income: "Thu nhập", soil: "Đất", salt: "Thời tiết & mặn", pests: "Sâu bệnh" },
+plPrio: "Chấm điểm theo ưu tiên bạn đặt ở mục “Đổi điều bạn coi trọng” khi chọn cách trồng:", plK: { water: "Nước", income: "Thu nhập", soil: "Đất", salt: "Thời tiết & mặn", pests: "Sâu bệnh" },
 plView: { typical: "Năm bình thường", elnino: "Năm El Niño" }, plLevel: { low: "Mặn: thấp", medium: "Mặn: trung bình", high: "Mặn: cao" },
 plHowH: "Cách tính điểm này",
 plHow: [
@@ -372,7 +372,8 @@ renderVariant(); renderTiles(ev); renderSeasons(ev); renderScore(ev, p, best, bp
 $$("#plBrushes [data-brush]").forEach(b => b.setAttribute("aria-checked", b.dataset.brush === st.brush));
 $("#plUndo").disabled = !st.undo.length;
 const d = p - bp;
-$("#plMini").hidden = st.months.every(m => m === "-");   /* no score for an empty calendar */
+const empty = st.months.every(m => m === "-");   /* no score for an empty calendar */
+$("#plScore").hidden = empty; $("#plMini").hidden = empty;
 $("#plMini").innerHTML = `<span class="pl-ml">${esc(t("plMiniL"))}</span><b class="pl-mn">${p}</b><span class="pl-grade-s g-${grade(p)}">${grade(p)}</span><span class="pl-md ${d >= 0 ? "up" : "down"}">${esc(T("plDelta", d))}</span>`;
 }
 /* ---- events (delegated on the root; bound once per root element) ---- */

@@ -5,7 +5,6 @@ body.dv-on #drawer,
 body.dv-on #hero,
 body.dv-on #hoverCard,
 body.dv-on #steps,
-body.dv-on #ob,
 body.dv-on #home,
 body.dv-on #areaDock,
 body.dv-on #sheetPlan,
@@ -687,7 +686,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-open .dv-i { color:var(--gold-ink); transition:transform .2s var(--ease) }
 .dv-clock:not(.open) .ck-open .dv-i { transform:rotate(90deg) } .dv-clock.open .ck-open .dv-i { transform:rotate(-90deg) }
 @media (prefers-reduced-motion:reduce) { .ck-open .dv-i { transition:none } }
-.ck-play { flex:none; display:grid; place-items:center; width:var(--tap); height:var(--tap); border-radius:var(--r); border:2px solid var(--ink); background:var(--gold); color:#14110A; box-shadow:0 2px 8px color-mix(in srgb, var(--gold-ink) 35%, transparent); transition:transform .12s var(--ease) }
+.ck-play { flex:none; display:grid; place-items:center; width:var(--tap); height:var(--tap); border-radius:var(--r); border:2px solid var(--ink); background:var(--gold); color:#14110A; transition:transform .12s var(--ease) }
 .ck-play:active { transform:scale(.94) }
 .ck-play.on { background:var(--ink); color:var(--panel-solid); box-shadow:none }
 .ck-d { flex:1; min-width:0; display:flex; align-items:center; gap:10px }
@@ -700,8 +699,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-d b { font-size:1.0625rem; font-weight:700; line-height:1.25; font-variant-numeric:tabular-nums }
 .ck-sub { display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; font-size:.875rem; line-height:1.3; color:var(--ink-2); font-variant-numeric:tabular-nums }
 .ck-nw { white-space:nowrap }
-.ck-live { flex:none; width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); animation:ckPulse 2.4s infinite }
-@keyframes ckPulse { 0% { box-shadow:0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent) } 70%, 100% { box-shadow:0 0 0 7px transparent } }
+.ck-live { flex:none; width:8px; height:8px; border-radius:50%; background:var(--ok) }   /* a still dot beside the live clock; the pulse ring was a glow */
 .ck-tag { display:inline-flex; align-items:center; min-height:20px; padding:0 8px; border-radius:var(--r); background:var(--gold); color:#14110A; font-size:.875rem; font-weight:700 }
 .ck-reset { flex:none; display:inline-flex; align-items:center; gap:6px; min-height:var(--tap); padding:0 12px; white-space:nowrap; border-radius:var(--r); border:2px solid var(--ink); background:transparent; font-size:.875rem; font-weight:600; color:var(--ink) }
 .ck-reset .dv-i { color:var(--gold-ink) }

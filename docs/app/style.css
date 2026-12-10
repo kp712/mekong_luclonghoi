@@ -252,9 +252,9 @@ body.has-site .fx-shade { opacity: .35 }
 }
 #gearBtn[aria-expanded="true"] + #setPanel { display: block; animation: popIn .22s var(--ease) }
 #setPanel > .eyebrow { margin-bottom: .75rem; color: var(--gold-ink) }
-#setBody { display: grid; gap: .75rem }
+#setBody { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem }   /* minmax(0,…): a wide child must not stretch the panel past the screen at 320 px */
 #setBody .seg { width: 100% }
-#setBody .seg button { flex: 1; min-height: 44px }
+#setBody .seg button { flex: 1; min-width: 0; min-height: 44px }
 #modeSeg button { min-height: 44px }   /* a 2px frame plus 38px came to 43px */
 .set-note { font-size: .875rem; color: var(--ink-3) }
 @keyframes popIn { from { opacity: 0; transform: translateY(-6px) } }
@@ -1308,7 +1308,7 @@ body.field-mode .track { display: none }
 .conf { font: 500 .875rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-3) }
 .before8 { margin: .5rem 0; padding: .625rem .75rem; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--panel-solid) }
 .before8 summary { cursor: pointer; min-height: 44px; display: flex; align-items: center }
-.before8 ul { margin: .25rem 0 0; padding-left: 1.1rem; list-style: disc } .before8 li + li { margin-top: .375rem }
+.before8 ul { margin: .25rem 0 0; padding-left: 1.1rem; list-style: disc } .before8 li + li { margin-top: .375rem } .before8 li::before { content: none }   /* one marker, not the card list's dash as well */
 .vs-now, .vs-price { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--r); border: 1px solid var(--line); font-size: .875rem; color: var(--ink) }   /* outline, not a straw tint on the card */
 .vs-now small, .vs-price small { color: var(--ink-2) }
 .vs-ask { min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; cursor: pointer }
@@ -1687,7 +1687,7 @@ i.lg { display: inline-block; flex: none; width: 22px; height: 8px; border: 1px 
 .pl-prio { font: 500 .875rem/1.6 var(--font); letter-spacing: 0; margin: 0; color: var(--ink-2) }
 
 /* warnings and suggestions */
-.pl-warn { border-left: 2px solid var(--risk) }
+.pl-warn { border-color: var(--risk) }
 .pl-warn h3 .pl-i { color: var(--risk) }
 .pl-warn ul { margin: 0; padding-left: 1.1em; display: grid; gap: 13px; font-size: .875rem }
 .pl-warn li::marker { color: var(--risk) }
@@ -1825,7 +1825,7 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 .wf-note { margin: 0; padding: 8px 10px; border: 1px solid var(--gold-ink); border-radius: var(--r); background: var(--gold-soft); font-size: .9rem }
 /* step 4: "Your plan is" confirmation */
 .plan-ok { padding: 14px 16px; border-radius: var(--r); border: 2px solid var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); display: grid; gap: 6px }
-.po-eye { margin: 0; display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ok) }
+.po-eye { margin: 0; display: flex; align-items: center; gap: 6px; font-weight: 700; color: color-mix(in srgb, var(--ok) 70%, var(--ink)) }
 .po-eye svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4 }
 .po-name { margin: 0; font-size: 1.375rem; line-height: 1.25; font-weight: 800 }
 .po-fit, .po-why { margin: 0; font-size: .9375rem }
@@ -1874,7 +1874,7 @@ body.dv-on #d5Month { display: none !important }
 .s4-need li { display: grid; gap: 2px; font-size: .875rem; line-height: 1.4; color: var(--ink-2) } .s4-need li b { color: var(--ink) }
 .s4-l1 { display: flex; align-items: center; gap: 8px; min-width: 0 }
 .s4-what, .s4-act { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.s4-salt { flex: none; padding: 1px 7px; border-radius: var(--r); background: color-mix(in srgb, var(--risk) 14%, transparent); font-size: .875rem; white-space: nowrap }
+.s4-salt { flex: none; padding: 1px 7px; border-radius: var(--r); border: 1px solid currentColor; font-size: .875rem; white-space: nowrap }
 .s4-st { height: 64px; min-height: 0 }
 .s4-b { align-content: center }
 /* step 1, Simple: the area chart already shows the 12 months; the rotation wheel waits for Advanced and step 4 */
@@ -2255,7 +2255,7 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .hb-card ul,.hb-gap{list-style:disc;padding-left:1.2rem;display:grid;gap:.35rem;font-size:.875rem}
 .hb-src li small{display:block;color:var(--ink-3)}.hb-src q{display:block;margin-top:.15rem;color:var(--ink-2);font-size:.875rem;quotes:"“" "”"}
 .hb-b{display:inline-block;padding:.05rem .45rem;border-radius: var(--r);font-size:.875rem;font-weight:600}
-.hb-b.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.hb-b.no{background:color-mix(in srgb,var(--risk) 14%,transparent);color:var(--risk)}
+.hb-b.ok{border:1px solid currentColor;color:color-mix(in srgb,var(--ok) 70%,var(--ink))}.hb-b.no{border:1px solid currentColor;color:var(--risk)}   /* outline, not a tint: 4.5:1 on paper */
 .hb-leg{list-style:none!important;padding:0!important;display:grid;gap:.5rem}
 .hb-leg li{display:flex;gap:.8rem;align-items:center;min-height:44px}
 .hb-leg i{width:28px;height:28px;border-radius:var(--r);flex:none;border:1px solid var(--line-2)}
@@ -2274,3 +2274,5 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 @media (max-width:760px){#topbar .tools{flex-wrap:nowrap}#gearBtn{font-size:0;min-width:44px;padding:0 .6rem;gap:0}#gearBtn svg{width:20px;height:20px}#hubBtn svg{width:20px;height:20px}}
 #hub input, #hub select { min-height: 44px; padding: .5rem .7rem; border: 2px solid var(--line-2); border-radius: var(--r); background: var(--panel-solid); color: var(--ink) }   /* paper, like the field form */
 .card > .listen-btn { justify-self: start; flex: none }
+
+#vLab .pl-head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }   /* the sheet header already names the page; keep the heading for screen readers */
