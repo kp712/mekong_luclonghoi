@@ -546,12 +546,10 @@ body.dv-zoomed { overflow:hidden }
 /* suggestions as a tip deck: one tip open as a big card that fills the box, the others stacked behind it */
 .dv-sug.deck { display:flex; flex-direction:column; gap:12px }
 .dv-sug.deck h3 .sg-n { font-variant-numeric:tabular-nums; padding:0 8px }
-.sg-stack { position:relative; flex:1; display:grid; margin-bottom:calc(var(--left, 0) * 6px) }
-.sg-stack::before, .sg-stack::after { content:""; position:absolute; left:12px; right:12px; bottom:-6px; height:20px; border-radius:0 0 var(--r) var(--r); background:var(--bg-2); border:1px solid var(--line-2); border-top:0; opacity:.8; z-index:0 }
-.sg-stack::after { left:24px; right:24px; bottom:-12px; opacity:.5 }
-.dv-sug.deck[style*="--left:0"] .sg-stack::before, .dv-sug.deck[style*="--left:0"] .sg-stack::after, .dv-sug.deck[style*="--left:1"] .sg-stack::after { display:none }
+.sg-stack { position:relative; flex:1; display:grid }
 .dv-sug.deck .sg-p { position:relative; z-index:1; display:flex; flex-direction:column; gap:10px; padding:18px; border-radius:var(--r); border:1px solid var(--line-2); border-left:1px solid var(--line-2); background:color-mix(in srgb, var(--gold) 8%, var(--bg-2)); min-height:150px }
-.dv-sug.deck .sg-p.warn { background:color-mix(in srgb, var(--risk) 10%, var(--panel-solid)); border-color:color-mix(in srgb, var(--risk) 45%, var(--line-2)) }
+.dv-sug.deck .sg-p.warn { background:var(--panel-solid); border-color:var(--risk) }   /* paper with a risk outline, not a peach tint */
+.dv-sug .sg-flag { font-size:.875rem; font-weight:700; color:var(--risk) }
 .dv-sug.deck .sg-big { display:grid; place-items:center; width:52px; height:52px; border-radius:var(--r); background:color-mix(in srgb, var(--gold) 18%, transparent); color:var(--gold-ink) }
 .dv-sug.deck .sg-p.warn .sg-big { background:color-mix(in srgb, var(--risk) 18%, transparent); color:var(--risk) }
 .dv-sug.deck .sg-t { margin:0; font-size:1.125rem; font-weight:600; line-height:1.4; color:var(--ink) }
@@ -587,7 +585,7 @@ body.dv-zoomed { overflow:hidden }
 .y-kpi { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 }
 .y-kpi div { min-width:0 } .y-kpi dt { font-size:.875rem; color:var(--ink-2) }
 .y-kpi dd { margin:0; font-size:1.125rem; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
-.y-kpi dd.p { color:var(--ok) } .y-kpi dd.c { color:var(--risk) }
+.y-kpi dd.p, .y-kpi dd.c { color:var(--ink) }   /* the Lời / Vốn labels say which is which; red is for risk */
 .y-kpi dd small { font-size:.875rem; font-weight:500; color:var(--ink-2) }
 .y-kpi.big dd { font-size:1.5rem }
 .y-salt, .y-sw, .y-mach { display:flex; align-items:flex-start; gap:6px; margin:0; font-size:.875rem; line-height:1.4; color:var(--ink-2) }
@@ -785,7 +783,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .hx.hk-S { --kc:var(--water) } .hx.hk-U { --kc:var(--gold) } .hx.hk-rest { --kc:var(--ink-3) }
 .hx-hd { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 10px }
 .hx-hd h3 { display:flex; align-items:center; gap:10px; min-width:0; margin:0; font-size:1.125rem; font-weight:700; line-height:1.3 }
-.hx-ic { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:50%; background:color-mix(in srgb, var(--kc) 22%, transparent); color:var(--kc) }
+.hx-ic { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:50%; background:color-mix(in srgb, currentColor 14%, transparent); color:inherit }   /* ink on the straw hero: the crop colour was ~1.5:1 in dark mode */
 .hx-pill { flex:none; display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); font-size:.875rem; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap }
 .hx-big { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 }
 .hx-big b { font-size:3rem; font-weight:700; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
@@ -831,7 +829,11 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ss-st.st-now .ss-dot { background:var(--gold); border-color:var(--gold-ink); color:#14110A; box-shadow:none}
 .ss-card { display:grid; gap:4px; width:100%; padding:14px 16px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); text-align:left; transition:border-color .15s var(--ease), transform .12s var(--ease) }
 .ss-card:active { transform:scale(.99) }
-.ss-st.st-now .ss-card { border:2px solid var(--gold-ink); padding:13px 15px; background:color-mix(in srgb, var(--straw) var(--sel-p), var(--panel-solid)) }
+@media (max-width:760px) {
+.ss-card { position:relative; padding-right:36px } .ss-st.st-now .ss-card { padding-right:35px }
+.ss-card::after { content:""; position:absolute; right:16px; top:50%; width:8px; height:8px; border-right:2px solid var(--ink-2); border-top:2px solid var(--ink-2); transform:translateY(-50%) rotate(45deg) }   /* the card opens: show it */
+}
+.ss-st.st-now .ss-card { border:2px solid var(--gold-ink); padding:13px 15px }   /* paper with the strong outline: the season card is not a second straw hero */
 .ss-st.st-done .ss-card { background:var(--bg-2) }
 .ss-l1 { display:flex; align-items:center; justify-content:space-between; gap:10px } .ss-l1 b { font-size:1.0625rem; line-height:1.35 }
 .ss-tag { flex:none; font-size:.875rem; font-weight:700; padding:3px 10px; border-radius:var(--r); background:var(--bg-2); color:var(--ink-2) }
@@ -1084,3 +1086,5 @@ body.dv-on .a-line .ax { font-size:12px } body.dv-on .a-gauge text { font-size:1
 /* Today: the details fold holds the cards that do not answer "what now" */
 .t-moref { margin:0 } .t-more { display:grid; gap:14px; margin-top:14px }
 @media (min-width:761px) { .t-cols > .t-moref { display:block; column-span:all } .t-more { grid-template-columns:repeat(2, minmax(0, 1fr)) } }
+
+.a-yrs-fold > .a-yrs { margin-top: 8px } .a-yrs-fold .y-top h3 { display: none }   /* the fold summary is the title */
