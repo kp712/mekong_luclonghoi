@@ -1015,7 +1015,7 @@ body:not(.more15) #cards > .card:nth-child(n+4):not(.isplan):not(.isnow) { displ
 }
 .go-btn { background: var(--gold); border: 1px solid var(--gold-ink); color: var(--on-gold) }
 .go-btn:hover { background: var(--ink); border-color: var(--ink) }
-.ghost-btn { border: 1px solid var(--line-2); color: var(--ink); background: transparent }
+.ghost-btn { border: 2px solid var(--ink); color: var(--ink); background: transparent }
 .ghost-btn:hover { border-color: var(--gold-ink); background: var(--gold-soft) }
 body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-size: 1rem }
 
@@ -1441,7 +1441,7 @@ body.field-mode .track { display: none }
 .set-row .seg { display: flex }
 .set-row .seg button { flex: 1 }
 .set-hint { font-size: .875rem; color: var(--ink-3); line-height: 1.45 }
-.set-guide { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 52px; padding: .55rem .7rem; text-align: left; border: 1px solid var(--line-2); border-radius: var(--r) }
+.set-guide { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 52px; padding: .55rem .7rem; text-align: left; border: 2px solid var(--ink); border-radius: var(--r) }
 .set-guide:hover { border-color: var(--gold-ink) }
 .set-guide .ico { color: var(--gold-ink) }
 .set-guide span { display: grid }
@@ -1552,7 +1552,7 @@ details.fold[open] > summary::after { transform: rotate(-135deg) }
 .pl-head h2 { font-size: clamp(24px, 6.4vw, 32px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin: 12px 0 13px; text-wrap: balance }
 .pl-head h2::after { content: ""; display: block; width: 44px; height: 1px; background: var(--gold); margin-top: 12px }
 .pl-head p { color: var(--ink-2); max-width: 60ch }
-.pl-guide-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 14px; border: 1px solid var(--line-2) !important; border-radius: var(--r); font: 500 .875rem/1 var(--font) !important; letter-spacing: 0; text-transform: none; color: var(--ink-2) !important; transition: border-color .2s, color .2s }
+.pl-guide-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 14px; border: 2px solid var(--ink) !important; border-radius: var(--r); font: 500 .875rem/1 var(--font) !important; letter-spacing: 0; text-transform: none; color: var(--ink-2) !important; transition: border-color .2s, color .2s }
 .pl-guide-btn:hover { border-color: var(--gold-ink) !important; color: var(--gold-ink) !important }
 
 /* layout: one column in the drawer (460px) and on phones */
@@ -1633,7 +1633,7 @@ i.lg { display: inline-block; flex: none; width: 22px; height: 8px; border: 1px 
 
 /* tools */
 .pl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px }
-.pl-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2) !important; border-radius: var(--r); background: transparent !important; font: 500 .875rem/1 var(--font) !important; letter-spacing: 0; text-transform: none; color: var(--ink) !important; transition: border-color .2s, color .2s, background .2s }
+.pl-btn { min-height: 44px; padding: 0 16px; border: 2px solid var(--ink) !important; border-radius: var(--r); background: transparent !important; font: 500 .875rem/1 var(--font) !important; letter-spacing: 0; text-transform: none; color: var(--ink) !important; transition: border-color .2s, color .2s, background .2s }
 .pl-btn:hover:not(:disabled) { border-color: var(--gold-ink) !important; color: var(--gold-ink) !important }
 .pl-btn:disabled { opacity: .35; cursor: default }
 .pl-btn.ghost { color: var(--ink-2) !important }
@@ -2280,3 +2280,4 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 #vLab .pl-head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }   /* the sheet header already names the page; keep the heading for screen readers */
 
 #dSub { text-wrap: balance }   /* no one-word second line in the step subtitle */
+.sl-top label, #hbBody a, #sourceList li a { display: inline-flex; align-items: center; min-height: 44px }   /* 44px tap height for the slider labels and the links in Tools and Sources */
