@@ -80,7 +80,7 @@ current: "Bạn đang trồng:", rice3: "3 vụ lúa", rice2: "2 vụ lúa", ric
 w_water: "Tiết kiệm nước", w_income: "Tăng thu nhập", w_soil: "Đất tốt hơn", w_salt: "Giảm rủi ro thời tiết & mặn", w_pests: "Ít sâu bệnh",
 levels: ["Không quan trọng", "Hơi quan trọng", "Quan trọng", "Rất quan trọng"],
 c_brackish: "Tôi không dùng được nước lợ", c_labour: "Tôi ít người làm",
-step4: "So sánh các cách luân canh", openSub4: "Chọn cách trồng. Cách hợp với bạn nhất đứng đầu.",
+step4: "So sánh các cách luân canh", openSub4: "Chọn một. Hợp nhất ở trên cùng.",
 allOptions: "Với mọi phương án ở đây:",
 yourNow: "Cách bạn đang làm", vsH: (n, guess) => guess ? `Nếu bạn đang trồng ${n}:` : `So với ${n} (bạn đang trồng):`, vsProfit: d => `lời khoảng ${d}/năm`, vsProfitSame: "lời gần như bằng", vsProfitNone: "lời: chưa có số liệu", vsCost: d => `vốn khoảng ${d}/năm`, vsCostSame: "vốn gần như bằng", vsCostNone: "vốn: chưa đủ số liệu", vsSaltLess: n => `ít hơn ${n} tháng cây bị mặn`, vsSaltMore: n => `nhiều hơn ${n} tháng cây bị mặn`, vsSaltSame: "số tháng cây bị mặn như nhau", vsSrc: "(ước tính từ số liệu đã công bố)", notHere: "Cần nước lợ", match: "Mức hợp với ưu tiên của bạn", of5: "/ 5",
 scoreNames: { water: "Nước", income: "Thu nhập", soil: "Đất", salt: "Thời tiết & mặn", pests: "Sâu bệnh" }, noScore: "chưa có số liệu",

@@ -1133,7 +1133,7 @@ const Dash = (() => {
   Season.on((d) => { CM = d.getMonth(); selM = null; if (on) render(); paintClock() });
   document.addEventListener("click", (e) => {
     if (!e.target.closest) return;
-    const nb = e.target.closest("[data-dvnav]"); if (nb) { const v = nb.dataset.dvnav; if (nb.getAttribute("aria-disabled") === "true") { try { App.toast(T("navNeed")) } catch (x) {} return } Sim.stop(); if (v === "plan+") return toMap(fieldSel(), true); return go(v) }
+    const nb = e.target.closest("[data-dvnav]"); if (nb) { const v = nb.dataset.dvnav; if (nb.getAttribute("aria-disabled") === "true") { try { App.toast(T("navNeed")) } catch (x) {} return } Sim.stop(); if (v === "plan+") { const f = fieldSel(); return toMap(f && f.demo ? null : f, true) }   /* the planner knows only saved fields, not the sample */ return go(v) }
     if (e.target.closest("#ckOpen")) { ckOpen = !ckOpen; if (!ckOpen) Sim.stop(); return paintClock() }
     if (e.target.closest("#ckPlay")) return Sim.playing() ? Sim.stop() : Sim.play();
     const fl = e.target.closest("#ckPrev, #ckNext"); if (fl) { Sim.stop(); Sim.to(Sim.week() + (fl.id === "ckNext" ? 1 : -1), false); return }

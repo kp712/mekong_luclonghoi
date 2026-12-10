@@ -221,6 +221,19 @@ const CHECKS = [
     await toCards(page, url); await home(page, url); await page.waitForSelector('[data-dvnav="plan+"]:visible');   // the saved field shows Today after a reload
     await page.locator('[data-dvnav="plan+"]').click(); await page.waitForSelector('#v3.on', { timeout: 5000 });
   } },
+  { name: 'tour', async run({ page, url }) {
+    // the tour overlay was hidden on every dashboard screen, so "How to use the app" did nothing
+    await home(page, url); await page.locator('.dv-welcome [data-tour]').click();
+    await page.waitForSelector('#ob .ob-card', { state: 'visible', timeout: 3000 });
+    assert((await page.locator('#ob .ob-card h2').textContent()).trim().length > 0, 'tour card is empty');
+    await page.locator('#ob [data-ob=skip]').click(); assert(await page.locator('#ob').isHidden(), 'tour did not close');
+  } },
+  { name: 'plan-demo', async run({ page, url }) {
+    // the sample field is not a saved field: "Kế hoạch +" starts the planner from the map, not an empty form over a sample
+    await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('[data-dvnav="plan+"]:visible');
+    await page.locator('[data-dvnav="plan+"]').click(); await page.waitForSelector('body.dv-off', { timeout: 5000 });
+    assert(await page.locator('#fieldForm').isHidden(), 'add-field form opened straight from the sample field');
+  } },
   { name: 'clock-360', async run({ page, url }) {
     // the Delta-map legend once floated over the clock bar at 320-360 px and hid the arrow and year buttons
     for (const w of [320, 360]) {
