@@ -69,19 +69,19 @@ Object.assign(STR.vi, { howTap: "Chạm để chọn mức quan trọng của t�
 Object.assign(STR.en, { fit4: "Very good", fit3: "Good", fit2: "Fair", fit1: "Poor", ppWA: "Very good fit", ppWB: "Good fit", ppWC: "Fair fit", ppWD: "Risky here" });
 Object.assign(STR.vi, { fit4: "Rất hợp", fit3: "Hợp", fit2: "Tạm được", fit1: "Kém", ppWA: "Rất hợp", ppWB: "Hợp", ppWC: "Tạm được", ppWD: "Rủi ro ở đây" });
 Object.assign(STR.en, { more15: n => `Show ${n} more option${n > 1 ? "s" : ""}`, less15: "Show fewer options" });
-Object.assign(STR.vi, { more15: n => `Xem thêm ${n} phương án`, less15: "Ẩn bớt phương án" });
+Object.assign(STR.vi, { more15: n => `Xem thêm ${n} cách trồng`, less15: "Ẩn bớt cách trồng" });
 Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", T: "Rice", S: "Shrimp", U: "Upland crop", "-": "Rest" }, ic15salt: "Salt" });
 Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn" });
 Object.assign(STR.en, {
 step1hintTap: "Tap an area on the map to see its typical year and open everything about it.",
-planAuto: "Choose this plan",
+planAuto: "Choose this plan", s4Temp: "Estimate", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
 curDefault: "Guessed from satellite. Tap to change",
 wDefault: "Starting point: all five count the same. Tap a goal or change a level to set your own.",
 congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figures divided by 10."
 });
 Object.assign(STR.vi, {
 step1hintTap: "Chạm vào một khu vực trên bản đồ để xem một năm điển hình và mở mọi thông tin của khu vực đó.",
-planAuto: "Chọn phương án này",
+planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", poLow: "Mức chắc chắn thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng chắc chắn thấp",
 curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
 wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
 congNote: "1 công = 1.000 m² = 1/10 ha. Số cho mỗi công là số mỗi ha chia 10."
@@ -128,6 +128,7 @@ const PL = () => (typeof Lab !== "undefined" ? Lab : null) || window.PlanLab || 
 
 /* ---------- state (same names and defaults as Draft 3) ---------- */
 let lang = Prefs.lang, mode = "typical", site = null, cur = "rice3", planId = null, upCrop = null;
+let viewId = null;   /* the card in view on step 2: the footer button commits to it */
 const KEYS = ["water", "income", "soil", "salt", "pests"];
 const w = { water: 2, income: 2, soil: 2, salt: 2, pests: 2 };
 let step = 1, exOn = false, exGo = false, curPicked = false, wPicked = false;
@@ -171,7 +172,7 @@ drop: '<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>', sun: '<cir
 sat: '<path d="M4 10l3-3 4 4-3 3zM13 19l3-3-4-4-3 3zM10 10l4 4M15 5a4 4 0 0 1 4 4M14 2a7 7 0 0 1 8 8"/>',
 star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
 guide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.6a2.6 2.6 0 0 1 5 .6c0 1.6-2.5 2.1-2.5 3.7"/><path d="M12 17.2v.1"/>',
-salt: '<path d="M12 3l3 3-3 3-3-3zM6 10l3 3-3 3-3-3zM18 10l3 3-3 3-3-3z"/>', pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'
+alert: '<path d="M12 4 3 20h18z"/><path d="M12 10v5M12 18v.01"/>', salt: '<path d="M12 3l3 3-3 3-3-3zM6 10l3 3-3 3-3-3zM18 10l3 3-3 3-3-3z"/>', pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'
 };
 const ico = (n, s = 16) => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[n] || ""}</svg>`;
 const ICON_SUN = ico("sun", 11), ICON_DROP = ico("drop", 11);
@@ -389,7 +390,7 @@ Object.assign(STR.en, {
   wfML: "Machines (tractor, harvester, pump)", wfM: ["None", "Can hire", "Own machines"],
   wfFewMach: "Few people but machines: rice can be done by machine; melon and chilli still need picking by hand.",
   wfPen: (p) => p > 0 ? `Other crops (melon, maize, chilli) need much hand work, so their scores drop by ${p.toFixed(1)} point (team estimate).` : "Enough hands for other crops: no score is taken off.",
-  fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "Other seasons", fNowS: "What are you growing now?", setT: "Settings", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
+  fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "The other two seasons (optional)", fNowS: "What are you growing now?", setT: "Settings", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
   s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], savedPlan: "Plan saved as a text file. Send it on Zalo or keep it.", savedPrint: "Plan saved. Open the file: it asks to print or save as PDF."
 });
 Object.assign(STR.vi, {
@@ -403,7 +404,7 @@ Object.assign(STR.vi, {
   wfML: "Máy móc (máy cày, máy gặt, máy bơm)", wfM: ["Không có", "Thuê được", "Có máy"],
   wfFewMach: "Ít người nhưng có máy: lúa làm bằng máy được; dưa, ớt vẫn phải hái tay.",
   wfPen: (p) => p > 0 ? `Cây màu (dưa, bắp, ớt) cần nhiều công tay, nên điểm cây màu bị trừ ${p.toFixed(1).replace(".", ",")} điểm (ước tính của nhóm).` : "Đủ sức làm cây màu: không trừ điểm.",
-  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fOther: "Thêm vụ khác", fNowS: "Đang trồng gì?", setT: "Cài đặt", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
+  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fOther: "Hai vụ còn lại (không bắt buộc)", fNowS: "Đang trồng gì?", setT: "Cài đặt", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
   s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
 });
 const SEAS_OPTS = ["R", "S", "U", "-"];
@@ -691,8 +692,9 @@ const t0 = performance.now();
 const stepF = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = num((a + (b - a) * e).toFixed(1)); if (k < 1) requestAnimationFrame(stepF) };
 requestAnimationFrame(stepF);
 }
-/* the plan card's name, for the footer button of step 2 */
-function planName() { const r = ranked(), x = r.find(k => k.c.id === planId) || r[0]; return x ? pick(x.c.name) : "" }
+/* the card in view (else the plan card): the footer button of step 2 commits to it and says so */
+function footCard() { const r = ranked(); return r.find(k => k.c.id === (viewId || planId)) || r[0] }
+function planName() { const x = footCard(); return x ? pick(x.c.name) : "" }
 function renderCards(fresh) {
 if (!site) { $("#cards").innerHTML = ""; $("#common").hidden = true; $("#bestNow").innerHTML = ""; return }
 const v = V(site), vw = mode === "latest" ? site : v;
@@ -710,16 +712,16 @@ $("#cards").innerHTML = cards.map(({ c, s }, i) => {
 const pickCrop = c.choices && c.choices.length > 1 ? `<div class="crop-pick" role="group" aria-label="${t("cropPick")}"><span>${t("cropPick")}</span>${c.choices.map(x => `<button type="button" data-crop="${x}" aria-pressed="${x === c.crop}">${esc(pick(DATA.resources[x].name))}</button>`).join("")}</div>` : "";
 const risks = c.risks.concat(c.gaps).filter(x => !common.includes(pick(x)));
 const fl = fieldLine(c), sc = Math.max(0, s);
-const before = c.id === plan.id && risks.length;   // the plan card's risks and gaps show on its face, before its plan button
+const face = c.risks.filter(x => !common.includes(pick(x))).slice(0, 3), before = c.id === plan.id && face.length;   // the plan card shows up to 3 plain risks on its face; gaps and the rest stay in the fold
 return `<article data-plan="${c.id}" class="card ${i === 0 && !c.not_here ? "best" : ""} ${c.id === plan.id ? "isplan" : ""} ${c.id === cur ? "isnow" : ""} ${c.not_here ? "nothere" : ""}" data-id="${c.id}">
-<div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon">${t("best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}</span></div>
+<div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon${c.confidence === "low" ? " low" : ""}">${t(c.confidence === "low" ? "bestLow" : "best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}</span></div>
 <h3>${esc(pick(c.name))}</h3>
 <button type="button" class="listen-btn" data-listen="${c.id}" aria-pressed="${speaking === c.id}">${ico("listen")}<span>${t(speaking === c.id ? "listenStop" : "listen")}</span></button>
 ${curPicked ? "" : vsNow(c, cards)}
 ${strip15(c.months, null)}
 ${pickCrop}
 <div class="match">${ring(sc)}<div class="match-txt"><span>${t("match")}</span></div></div>
-<span class="conf">${t("confidence")}: ${t(c.confidence)}</span>
+<span class="conf ${c.confidence}">${c.confidence === "low" ? ico("alert", 16) : ""}${t("confidence")}: ${t(c.confidence)}</span>
 ${labour && c.upland ? `<span class="tag warn">${t("labourWarn")}</span>` : ""}
 <details class="fold"${Folds.attrs("card")}><summary>${t("foldCard")}</summary>
 ${curPicked ? vsNow(c, cards) : ""}${i === 0 ? priceNote("vs-price", true) : ""}
@@ -730,7 +732,7 @@ ${fl ? `<p class="field8">${ico("drop", 14)} <span>${esc(fl)}</span></p>` : ""}
 <b>${t("why")}</b><ul>${c.id === cur ? `<li>${t("isNow")}</li>` : ""}${li(c.why)}</ul>
 <b>${t("benefits")}</b><ul>${li(c.benefits)}</ul>${risks.length ? `<b>${t("risks")}</b><ul>${li(risks)}</ul>` : ""}
 <p class="c-src">${t("cardSrc")}${cite(c.src)}</p></details>
-${before ? `<details class="before8"${c.confidence === "low" ? " open" : ""}><summary><b>${t("beforeChoose")}</b> (${risks.length})</summary><ul>${li(risks)}</ul></details>` : ""}
+${before ? `<details class="before8"${c.confidence === "low" ? " open" : ""}><summary><b>${t("beforeChoose")}</b> (${face.length})</summary><ul>${li(face)}</ul></details>` : ""}
 <div class="c-actions"><button type="button" class="plan-btn" data-plan="${c.id}" aria-pressed="${c.id === plan.id && planId === plan.id}">${t(c.id === plan.id ? (planId === plan.id ? "planOn" : "planAuto") : "planBtn")}</button></div>
 </article>`;
 }).join("");
@@ -783,8 +785,9 @@ $("#planFor").textContent = `${t("planFor")}: ${pick(c.name)} · ${pick(site.nam
 { let n = document.querySelector("#planNowNote"); if (!n) { $("#planFor").insertAdjacentHTML("afterend", `<p id="planNowNote" class="sd-note" hidden></p>`); n = document.querySelector("#planNowNote") } const msg = typeof Dash !== "undefined" && Dash.formNote ? Dash.formNote() : ""; n.textContent = msg; n.hidden = !msg }   /* a rice field the farmer just named: the plan has no harvest date yet */
 { let ok = document.querySelector("#planOk"); if (!ok) { $("#planFor").insertAdjacentHTML("beforebegin", `<div id="planOk" class="plan-ok" role="status"></div>`); ok = document.querySelector("#planOk") }
 const sc = (ranked().find(x => x.c.id === c.id) || {}).s, why = (c.why || [])[0];
-ok.innerHTML = `<p class="po-eye">${ico("check", 16)}<span>${esc(t("poEye"))}</span></p><h3 class="po-name">${esc(pick(c.name))}</h3>
-${sc != null ? `<p class="po-fit">${esc(t("poFit"))} <b>${esc(fitWord(sc))}</b> (${num(Math.max(0, sc).toFixed(1))}/5)</p>` : ""}${why ? `<p class="po-why"><b>${esc(t("poWhy"))}</b> ${esc(pick(why))}</p>` : ""}
+const low = c.confidence === "low"; ok.classList.toggle("low", low);
+ok.innerHTML = `<p class="po-eye">${ico(low ? "alert" : "check", 16)}<span>${esc(t("poEye"))}</span></p><h3 class="po-name">${esc(pick(c.name))}</h3>
+${sc != null ? `<p class="po-fit">${esc(t("poFit"))} <b>${esc(fitWord(sc))}</b> (${num(Math.max(0, sc).toFixed(1))}/5)</p>` : ""}${why ? `<p class="po-why"><b>${esc(t("poWhy"))}</b> ${esc(pick(why))}</p>` : ""}${low ? `<p class="po-low"><b>${esc(t("poLow"))}</b></p>` : ""}
 <div class="po-act"><button type="button" class="ghost-btn" data-go="3">${esc(t("poOther"))}</button></div>` }
 $("#planWarn").hidden = !DATA.outlook.elnino; $("#planWarn").innerHTML = DATA.outlook.elnino ? esc(t("planElnino")) : "";
 $("#planSrc").hidden = !DATA.outlook.elnino; $("#planSrc").innerHTML = DATA.outlook.elnino ? t("srcWord") + cite(DATA.outlook.src) : "";
@@ -850,9 +853,9 @@ const rows = runs.map((r, n) => {
     act = [started ? (ends ? "" : t("planCont")) : `${t(k === "S" ? "planStock" : "planSow")} ${mo(r.from)}${isLate && isLate(r) ? ` (${t("s4Late")})` : ""}`, ends ? `${t("planHarvest")} ${mo(r.to)}` : ""].filter(Boolean).join(" · ");
     act = act[0].toUpperCase() + act.slice(1) }
   const salt = sm.length ? `<span class="s4-salt" title="${esc(t("s4Salt"))}">${ico("drop", 12)}${esc(t("s4SaltS"))} ${sm.map(([a, b]) => rg(a, b)).join(", ")}</span>` : "";
-  const y0 = yr(r.from), y1 = yr(r.to);
+  const y0 = yr(r.from), y1 = yr(r.to), temp = !n && typeof Dash !== "undefined" && Dash.formNote && Dash.formNote() ? `<span class="s4-tmp">${esc(t("s4Temp"))}</span>` : "";   /* a rice field with no weeks yet: row 1 is a guess */
   return `<li class="s4-st s4k-${k}${n ? "" : " now"}"><span class="s4-ico" aria-hidden="true">${ico(kind, 18)}</span>
-    <span class="s4-b"><span class="s4-l1"><b class="s4-what">${esc(what)}</b>${salt}</span>${act ? `<span class="s4-act">${esc(act)}</span>` : ""}</span>
+    <span class="s4-b"><span class="s4-l1"><b class="s4-what">${esc(what)}</b>${temp}${salt}</span>${act ? `<span class="s4-act">${esc(act)}</span>` : ""}</span>
     <span class="s4-when"><b>${rg(r.from, r.to)}</b><small>${n ? (y0 === y1 ? y0 : `${y0}–${y1}`) : esc(t("calNow"))}</small></span></li>`;
 }).join("");
 const keys = [...new Set(runs.filter(r => r.code !== "-").flatMap(r => c.plan[r.code].res || []))].filter(x => SHORT[x]);
@@ -1075,7 +1078,7 @@ if (sv === 2) sv = 3;   /* the steps are area, rotations, plan */
 if ((sv === 3 || sv === 4) && site && !hasField()) { sv = 1; setTimeout(askField, 60) }
 const wasOpen = drawerOpen(), changed = sv !== step;
 if (sv !== "lab" && gi >= 0) guide(-1);
-step = sv;
+step = sv; viewId = null;
 $$("section.view").forEach(v => { const on = v.id === VIEW[sv]; v.classList.toggle("on", on); v.toggleAttribute("inert", !on) });
 const d = document.querySelector("#drawer"); if (d) { d.inert = false; d.hidden = false }
 document.body.classList.add("drawer-open");
@@ -1096,7 +1099,7 @@ if (has("#dNum")) $("#dNum").textContent = "";  // draft5: no step numbers
 $("#dTitle").textContent = sv === 1 ? (site ? pick(site.name) : t("step1")) : sv === 3 ? t("step4") : sv === 4 ? t("step5") : t("navLab");
 const sub = need ? t("lockedSub") : sv === 1 ? (site ? t("step1ask") : t(coarse.matches ? "step1hintTap" : "step1hint"))
 : sv === 3 ? t("openSub4") : sv === 4 ? t("openSub5") : t("lab3"), sn = { 1: 1, 3: 2, 4: 3 }[sv];   /* the three progress bars are steps 1 to 3 */
-$("#dSub").textContent = sn && !need ? `${t("stepWord")} ${sn}/3 · ${sub}` : sub;
+$("#dSub").textContent = sn && !need ? `${t("stepWord")} ${sn}/3${sv !== 1 && matchMedia("(max-width: 760px)").matches ? "" : " · " + sub}` : sub;   /* phone: the step alone keeps the caption to one line */
 $$("[data-go]").forEach(b => { if (b.closest("#drawer section.view, #tkArea, #home")) return; const on = String(b.dataset.go) === String(sv); b.classList.toggle("active", on); if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current") });
 /* draft5: the side rail and its step numbers are gone */
 ["#v3", "#v4"].forEach(id => { if (has(id)) $(id).classList.toggle("locked", !site) });
@@ -1109,6 +1112,11 @@ setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait"
 }
 const dc = document.querySelector("#dClose"); if (dc) { dc.setAttribute("aria-label", t("drawerClose")); if (!dc.textContent.trim() && !dc.querySelector("svg")) dc.innerHTML = ico("x", 18) }
 }
+/* step 2: the footer button follows the card in view */
+{ const b = document.querySelector("#drawer .d-body"); let raf = 0;
+if (b) b.addEventListener("scroll", () => { if (step !== 3 || raf) return; raf = requestAnimationFrame(() => { raf = 0;
+const y = b.getBoundingClientRect().top + b.clientHeight * .4, el = $$("#cards .card").find(e => { const r = e.getBoundingClientRect(); return r.height && r.top <= y && r.bottom > y });
+if (el && el.dataset.id !== viewId) { viewId = el.dataset.id; renderHead() } }) }, { passive: true }) }
 /* a saved field on the chosen area (the example area needs none) */
 function hasField() {
 if (!site || exOn || trySite === site.id) return true;
@@ -1128,6 +1136,7 @@ const fm = document.querySelector("#fieldForm"); if (!fm) return;
 let p = fm.querySelector(".f-err");
 if (!p) { p = document.createElement("p"); p.className = "f-err"; p.setAttribute("role", "alert"); const fa = fm.querySelector(".f-actions"); fa ? fa.parentNode.insertBefore(p, fa) : fm.appendChild(p) }
 p.textContent = msg || ""; p.hidden = !msg;
+if (msg) p.scrollIntoView({ block: "center" });   /* the sticky Save row must not cover it */
 }
 function askField() { openFieldForm(site && site.id); pendingNext = true; const ft = document.querySelector("#fTry"); if (ft) ft.hidden = false }
 /* delete a field from the planner list; quiet = the dashboard asked, so don't call it back */
@@ -1139,7 +1148,7 @@ if (!quiet) { try { typeof Dash !== "undefined" && Dash.unlink && Dash.unlink() 
 function nextStep() {
 if (step === 1) { if (site && !exOn) { if (!hasField()) return askField(); go(3) } else { closePanel(); pulsePins() } return }
 if (!site) { closePanel(); pulsePins(); return }
-if (step === 3) { const a = ranked(), p = (a.find(x => x.c.id === planId) || a[0]); if (p) { planId = p.c.id; renderCards(false); setTimeout(() => go(4), 120) } else go(4); return }
+if (step === 3) { const p = footCard(); if (p) { planId = p.c.id; renderCards(false); setTimeout(() => go(4), 120) } else go(4); return }
 if (step === 4) return openLab();
 }
 function openLab() {

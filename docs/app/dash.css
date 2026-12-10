@@ -102,6 +102,11 @@ body:not(.dv-on) #dvPanel { display:none }
 /* save-to-dashboard button in the map flow's plan box */
 .dv-savefield { justify-content:center; gap:6px; min-height:48px }
 #drawer .d-foot.has-save .dv-savefield { grid-column:1 / -1; order:-1 }
+@media (max-width:760px) {   /* phone: Back is an arrow, so the main button keeps the row (its label stays for screen readers) */
+  #drawer .d-foot:has(#dPrev:not([hidden])) { grid-template-columns:auto 1fr }
+  #drawer #dPrev { padding-inline:.9rem }
+  #drawer #dPrev span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+}
 #drawer .d-foot.has-save #dNext { font-weight:600; background:transparent; color:var(--gold-ink) }   /* the save button is the one cyan primary; "edit in Plan Lab" is a quiet option */
 @media (min-width:761px) { body.drawer-full #drawer .d-foot.has-save { grid-template-columns:minmax(7.5rem, auto) 1fr minmax(260px, auto) } body.drawer-full #drawer .d-foot.has-save .dv-savefield { grid-column:auto; order:0 } }
 /* back to the dashboard from the map flow */

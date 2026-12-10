@@ -16,7 +16,7 @@ const Onboard = (() => {
     full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'
   };
   const P1 = [
-    { t: { vi: "Chào bà con!", en: "Welcome!" }, d: { vi: "Chỉ 3 bước: chọn khu vực, cho biết về ruộng, rồi xem lịch 12 tháng. Hướng dẫn này mất chưa đến 1 phút.", en: "Just 3 steps: pick your area, tell us about your field, then read your 12-month calendar. This guide takes under a minute." }, i: "hi" },
+    { t: { vi: "Chào bà con!", en: "Welcome!" }, d: { vi: "Chỉ 3 bước: chọn khu vực, so sánh các cách trồng, rồi xem kế hoạch 12 tháng. Hướng dẫn này mất chưa đến 1 phút.", en: "Just 3 steps: pick your area, compare rotations, then read your 12-month plan. This guide takes under a minute." }, i: "hi" },
     { sel: ["#dvNav"], t: { vi: "Bốn nút phía dưới", en: "The four buttons below" }, d: { vi: "Hôm nay: việc cần làm. Mùa vụ: lịch 12 tháng. Kế hoạch: chọn khu vực, thêm ruộng hoặc đổi cách trồng. Thêm: số liệu, bản đồ, cài đặt.", en: "Today: what to do. Season: your 12-month calendar. Plan: pick an area, add a field or change your rotation. More: data, the map, settings." }, i: "pin" },
     { sel: ["#dvClock"], t: { vi: "Xem trước các tuần tới", en: "Look weeks ahead" }, d: { vi: "Kéo thanh này để xem thử ngày gặt và độ mặn trong 1 đến 3 năm tới. Không lưu gì cả.", en: "Drag this bar to preview harvest days and salt for 1 to 3 years ahead. Nothing is saved." }, i: "cal" }
   ];
