@@ -713,13 +713,14 @@ return `<article data-plan="${c.id}" class="card ${i === 0 && !c.not_here ? "bes
 <div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon">${t("best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}</span></div>
 <h3>${esc(pick(c.name))}</h3>
 <button type="button" class="listen-btn" data-listen="${c.id}" aria-pressed="${speaking === c.id}">${ico("listen")}<span>${t(speaking === c.id ? "listenStop" : "listen")}</span></button>
+${curPicked ? "" : vsNow(c, cards)}
 ${strip15(c.months, null)}
 ${pickCrop}
 <div class="match">${ring(sc)}<div class="match-txt"><span>${t("match")}</span></div></div>
 <span class="conf">${t("confidence")}: ${t(c.confidence)}</span>
 ${labour && c.upland ? `<span class="tag warn">${t("labourWarn")}</span>` : ""}
 <details class="fold"${Folds.attrs("card")}><summary>${t("foldCard")}</summary>
-${vsNow(c, cards)}${i === 0 ? priceNote("vs-price", true) : ""}
+${curPicked ? vsNow(c, cards) : ""}${i === 0 ? priceNote("vs-price", true) : ""}
 <b>${t("why8")}</b><ul>${whyLines(c).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 <ul class="subs">${KEYS.map(x => `<li><span>${t("scoreNames")[x]}</span>${c.scores[x] == null ? `<span class="dots">${t("noScore")}</span>` : dots(c.scores[x])}</li>`).join("")}</ul>
 ${strip15(c.months, vw.rain.map((r, j) => r >= vw.et0[j] ? "wet" : "dry"))}
