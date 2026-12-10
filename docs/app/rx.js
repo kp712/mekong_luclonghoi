@@ -244,25 +244,25 @@ const Model = (() => {
 .pz{display:grid;gap:10px}.pz-h{font-weight:700;font-size:1rem;margin:0}
 .pz-note{margin:0;color:var(--ink2);font-size:.9375rem}
 .pz-no{margin:0;font-weight:700;color:var(--salt)}
-.pz-crop{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.pz-crop{display:grid;gap:6px;padding:10px 12px;border-radius:var(--r,4px);background:var(--bg)}
 .pz-crop p{margin:0;font-size:.9375rem}
 .pz-bar{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:10px;font-size:.875rem;color:var(--ink2)}
-.pz-bar i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.pz-bar b{display:block;height:100%;border-radius:5px;background:var(--salt)}
+.pz-bar i{display:block;height:10px;border-radius:2px;background:var(--line);overflow:hidden}
+.pz-bar b{display:block;height:100%;border-radius:2px;background:var(--salt)}
 .pz-bar.typ b{opacity:.5}.pz-bar em{font-style:normal;font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 .pz-checks{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.9375rem}
 .pz-checks li{padding-left:24px;position:relative}.pz-checks li::before{position:absolute;left:0;font-weight:700}
 .pz-checks .ok::before{content:"✓";color:var(--ok,var(--upland,#3c8a3c))}.pz-checks .no::before{content:"✗";color:var(--salt)}
-.pz-conf{margin:0;font-size:.9375rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.pz-conf{margin:0;font-size:.9375rem;padding:10px 12px;border-radius:var(--r,4px);border:1px solid var(--line)}
 .pz-conf.lo b{color:var(--salt)}.pz-conf.md b{color:var(--warn,var(--gold,var(--ink)))}.pz-conf.hi b{color:var(--ok,var(--upland,var(--ink)))}
 .pz-cal{margin:0;font-size:.875rem;color:var(--ink2);padding:8px 12px;border:1px solid var(--line);background:var(--bg);border-radius:var(--r,4px)}
-.pz-how{margin:0;font-size:.8125rem;color:var(--ink3,var(--ink2))}
-.pz-copy{min-height:48px;border-radius:12px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.pz-how{margin:0;font-size:.875rem;color:var(--ink3,var(--ink2))}
+.pz-copy{min-height:48px;border-radius:var(--r,4px);border:2px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .pz-fallback{position:fixed;left:16px;right:16px;bottom:16px;height:140px;z-index:99;font:inherit}
 .pz-ask{display:grid;gap:10px}.pz-q{display:grid;gap:6px;font-size:.9375rem;font-weight:600}
-.pz-seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
-.pz-seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;font:inherit;font-weight:600;font-size:.9375rem;color:var(--ink2);cursor:pointer}
-.pz-seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}`;
+.pz-seg{display:flex;gap:4px;padding:4px;border-radius:var(--r,4px);background:var(--bg)}
+.pz-seg button{flex:1;min-height:44px;border:0;border-radius:var(--r,4px);background:none;font:inherit;font-weight:600;font-size:.9375rem;color:var(--ink2);cursor:pointer}
+.pz-seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);outline:2px solid var(--ink);outline-offset:-2px}`;
   document.head.appendChild(st);
   /* Map: estimated salt in the field water (‰) for one area and month (0-11). River station peak shaped by the
      usual salt months, times the MODIS-calibrated field/river ratio k. Ngã Năm's stated "low" override = fresh. */

@@ -234,6 +234,12 @@ const CHECKS = [
     await page.locator('[data-dvnav="plan+"]').click(); await page.waitForSelector('body.dv-off', { timeout: 5000 });
     assert(await page.locator('#fieldForm').isHidden(), 'add-field form opened straight from the sample field');
   } },
+  { name: 'delta-strip', async run({ page, url }) {
+    // Khác > Bản đồ ĐBSCL: the back strip names the Delta map, not the planner's "tap your field's area"
+    await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('[data-dvnav=more]:visible');
+    await page.locator('[data-dvnav=more]').click(); await page.locator('[data-dv=areamap]:visible').first().click(); await page.waitForSelector('body.dv-off', { timeout: 8000 });
+    await page.waitForFunction(() => /ĐBSCL/.test((document.querySelector('#dvBack .bm-h') || {}).textContent || ''), null, { timeout: 8000 });
+  } },
   { name: 'clock-360', async run({ page, url }) {
     // the Delta-map legend once floated over the clock bar at 320-360 px and hid the arrow and year buttons
     for (const w of [320, 360]) {

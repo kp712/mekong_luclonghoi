@@ -128,10 +128,10 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 .vn-lay-h { margin: 0; font-size: .875rem; font-weight: 700; color: var(--ink-2) }
 .vn-three, .vn-two { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r); border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel-solid) 60%, transparent) }
 .vn-two { grid-template-columns: 1fr 1fr }
-.vn-three button, .vn-two button { min-height: 40px; padding: 4px 6px; border-radius: var(--r); font: 600 .875rem/1.2 var(--font); color: var(--ink-2); text-wrap: balance }
+.vn-three button, .vn-two button { min-height: 44px; padding: 4px 6px; border-radius: var(--r); font: 600 .875rem/1.2 var(--font); color: var(--ink-2); text-wrap: balance }
 .vn-three button:hover, .vn-two button:hover { color: var(--ink); background: var(--gold-soft) }
 .vn-three button[aria-pressed="true"], .vn-two button[aria-pressed="true"] { background: var(--gold); color: #1d1a12 }
-.vn-yrs button { min-height: 34px }
+.vn-yrs button { min-height: 44px }
 .vn-lay .vn-note { margin: 0; font-size: .875rem; color: var(--ink-3) }
 .vn-lay button:focus-visible, .vn-find input:focus-visible, .vn-loc:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
 
@@ -144,7 +144,7 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 .vn-find input::placeholder { color: var(--ink-3) }
 .vn-find input:focus { border-color: var(--gold-ink) }
 .vn-find input::-webkit-search-cancel-button { display: none }
-.vn-loc { position: absolute; right: 4px; width: 38px; height: 38px; border-radius: var(--r); display: grid; place-items: center; color: var(--ink-2) }
+.vn-loc { position: absolute; right: 0; width: 44px; height: 44px; border-radius: var(--r); display: grid; place-items: center; color: var(--ink-2) }
 .vn-loc:hover { background: var(--gold-soft); color: var(--ink) }
 .vn-loc svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
 .vn-find-list { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; max-height: min(360px, 55vh); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px; list-style: none; border-radius: var(--r); background: var(--panel-solid); box-shadow: none}
