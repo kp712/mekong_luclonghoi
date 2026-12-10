@@ -2167,7 +2167,7 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .cs-ha input:focus-visible { outline: 3px solid var(--water); outline-offset: 1px }
 .cs-ha small { grid-column: 1 / -1; font-size: .875rem; color: var(--ink-2) }
 .cs-from { margin: 0; padding: 10px 14px; border-radius: var(--r); background: var(--bg-2); font-size: .875rem; font-weight: 600; color: var(--ink) }
-.cs-box { margin: 12px 0 4px; padding: 12px 14px; border-radius: var(--r); border: 1px solid var(--line); display: grid; gap: 6px }
+.cs-box { margin: 12px 0 4px; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px }   /* a rule, not a card inside the card */
 .cs-h { margin: 0 0 2px; font-size: .875rem; font-weight: 700; color: var(--ink) }
 .cs-h span { font-weight: 500; color: var(--ink-2) }
 .cs-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 10px }
@@ -2276,3 +2276,5 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .card > .listen-btn { justify-self: start; flex: none }
 
 #vLab .pl-head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }   /* the sheet header already names the page; keep the heading for screen readers */
+
+#dSub { text-wrap: balance }   /* no one-word second line in the step subtitle */
