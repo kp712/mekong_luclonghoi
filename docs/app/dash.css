@@ -193,7 +193,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .a-grid:not(:has(.a-g10)) .a-g9 { grid-column:span 8 }
 .a-g10.hot { border-color:color-mix(in srgb, var(--risk) 40%, transparent); background:linear-gradient(160deg, color-mix(in srgb, var(--risk) 14%, var(--panel-solid)), var(--panel-solid)) }
 .a-g10 .a-num { color:var(--risk) }
-.a-gauge { width:100%; max-width:220px; margin:0 auto; display:block; overflow:visible }
+.a-gauge { width:calc(100% - 36px); max-width:220px; margin:0 auto; display:block; overflow:visible }
 .a-gauge .z { fill:none; stroke-width:10 } .a-gauge .z.ngot { stroke:var(--ok) } .a-gauge .z.lo { stroke:var(--gold-ink) } .a-gauge .z.man { stroke:var(--risk) }
 .a-gauge .ndl { stroke:var(--ink); stroke-width:2.5; stroke-linecap:round } .a-gauge .hub { fill:var(--ink) }
 .a-gauge text { font:500 7px var(--font); fill:var(--ink-3) }
@@ -761,7 +761,9 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .t-acts { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px }
 .t-acts .btn, .t-wide { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; text-align:center }
 .t-acts.g2 { grid-template-columns:repeat(2, minmax(0, 1fr)) }
-@media (max-width:420px) { .t-card { padding:16px } .t-acts:not(.g2) { grid-template-columns:minmax(0, 1fr) } }
+@media (max-width:420px) { .t-card { padding:16px } .t-acts:not(.g2):not(.g3) { grid-template-columns:minmax(0, 1fr) } }
+.t-acts.g3 { grid-template-columns:repeat(3, minmax(0, 1fr)) }   /* Season: table, change plan, print in one row */
+.t-acts.g3 .btn { flex-direction:column; gap:4px; padding:8px 4px; min-height:64px; font-size:.875rem; line-height:1.2 }
 
 /* field chip + water status */
 .t-chips { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px }
