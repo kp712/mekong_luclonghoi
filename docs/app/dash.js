@@ -302,7 +302,7 @@ const Dash = (() => {
   const tile = (key, cls, head, body, src) => `<section class="a-t ${cls}" data-zoom="${key}">
     <h3 class="a-h">${head}<button type="button" class="a-exp" data-zoomb="${key}" aria-label="${esc(T("open"))}: ${esc(head.replace(/<[^>]+>/g, ""))}">${ic("expand", 14)}</button></h3>${body}${src ? `<p class="a-src">${esc(src)}</p>` : ""}</section>`;
   function gauge(g, big) {
-    const max = 4, v = Math.min(g, max), ang = (a) => Math.PI * (1 - a / max), pt = (a, r) => `${(60 + r * Math.cos(ang(a))).toFixed(2)} ${(60 - r * Math.sin(ang(a))).toFixed(2)}`;
+    const max = 4, v = Math.min(Math.max(g, .5), max),   /* never the 0 end: the label says < 4‰, not 0 */ ang = (a) => Math.PI * (1 - a / max), pt = (a, r) => `${(60 + r * Math.cos(ang(a))).toFixed(2)} ${(60 - r * Math.sin(ang(a))).toFixed(2)}`;
     const arc = (a, b, cls) => `<path class="${cls}" d="M${pt(a, 48)} A48 48 0 0 1 ${pt(b, 48)}"/>`;
     return `<svg class="a-gauge${big ? " big" : ""}" viewBox="0 -4 120 76" role="img" aria-label="${ppt(g)}">${arc(0, 1, "z ngot")}${arc(1, 2, "z lo")}${arc(2, 4, "z man")}
       <line class="ndl" x1="60" y1="60" x2="${(60 + 40 * Math.cos(ang(v))).toFixed(2)}" y2="${(60 - 40 * Math.sin(ang(v))).toFixed(2)}"/><circle class="hub" cx="60" cy="60" r="4"/>
@@ -793,7 +793,7 @@ const Dash = (() => {
   const runName = (c, code) => cap(cropName(c, code));
 
   /* ---------- the crop in the field now: one form for the dashboard sheet and the create-plan flow ---------- */
-  let flowNow = null, shNow = null;
+  let flowNow = null, shNow = null, deltaMap = false;   /* the Delta map was opened from Khác: its back strip says so before the map has zoomed out */
   const WK = { R: [2, 4, 6, 8, 10, 12], U: [2, 4, 6, 8, 10, 12], S: [2, 4, 8, 12, 16, 20] }, WMAX = { R: 15, U: 16, S: 26 };
   function nowForm(nw, ctx, flow) {
     const d = nw || {}, k = d.k, P = flow ? "nf" : "ns", H = flow ? "h3" : "h2";
@@ -1315,11 +1315,11 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   /* ---------------- map flow: add / edit a field, save the chosen plan back ---------------- */
   /* phone: a strip under the top bar that says where you are going back to and what to do on the map */
   const backLabel = () => { const b = $("#dvBack"); if (!b) return; const f = editing && st.fields.find((x) => x.id === editing);
-    const hint = document.body.classList.contains("vn-country") ? T("mapDelta") : f ? T("mapEdit").replace("{n}", f.name) : T("mapHint");
+    const hint = deltaMap || document.body.classList.contains("vn-country") ? T("mapDelta") : f ? T("mapEdit").replace("{n}", f.name) : T("mapHint");
     b.innerHTML = `<span class="bm-ic">${ic("back", 18)}</span><span class="bm-tx"><span class="bm-t">${esc(T("toDash"))}</span> <span class="bm-h"><i class="bm-dot" aria-hidden="true"></i><span>${esc(hint)}</span></span></span>` };
   function toMap(field, toCards) {
     try { zoomClose() } catch (e) {}
-    Sim.reset(); editing = field ? field.id : null; on = false;
+    Sim.reset(); editing = field ? field.id : null; on = false; deltaMap = false;
     try { window.App && App.startAdd && App.startAdd(!field) } catch (e) {}
     flowNow = field && Season.valid(field.now) ? { ...field.now, weeks: Season.growing(field.now) ? Season.weeksLeft(field.now) : 0, at: Date.now() } : null;
     closeSheet(); document.body.classList.remove("dv-on"); document.body.classList.add("dv-off"); lastSite = null;
@@ -1329,7 +1329,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     else { try { MapView.select(null); MapView.home() } catch (e) {} }
   }
   function backToDash() {
-    on = true; editing = null; lastSite = null; try { window.App && App.startAdd && App.startAdd(false) } catch (e) {} $("#dvBack").hidden = true; document.body.classList.add("dv-on"); document.body.classList.remove("dv-off");
+    on = true; editing = null; lastSite = null; deltaMap = false; try { window.App && App.startAdd && App.startAdd(false) } catch (e) {} $("#dvBack").hidden = true; document.body.classList.add("dv-on"); document.body.classList.remove("dv-off");
     try { if (window.App && App.closePanel) App.closePanel() } catch (e) {} view = "dash"; mapKey = "";
     if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search) } catch (e) {} }
     render();
@@ -1555,7 +1555,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   new MutationObserver(syncInert).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   syncInert();
   /* step out of the dashboard to the map, like "add" (the Việt Nam button, vnbtn.js / vn.js) */
-  function showMap() { if (on) toMap(null); }
+  function showMap() { if (on) { toMap(null); deltaMap = true; backLabel() } }   /* only VnMap.country() calls this: the strip names the Delta map */
   return { init, render, unlink, syncField, nowBlock, showMap, flowNow: () => flowNow, formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
 })();
 if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(() => setTimeout(Dash.init, 0)); else setTimeout(Dash.init, 0);

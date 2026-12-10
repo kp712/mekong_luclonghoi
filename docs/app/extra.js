@@ -104,7 +104,7 @@ const D5 = (() => {
         <path d="${arc(68, 100, a0, a1)}" fill="${COL[m[0]] || COL["-"]}"/>
         <path d="${arc(104, 116, a0, a1)}" fill="${salty ? "var(--risk)" : "var(--line-2)"}" opacity="${salty ? (s.level === "high" ? 1 : s.level === "medium" ? .7 : .45) : 1}"/>
         <path d="${arc(122, 122 + len, ang(i) + .12, ang(i + 1) - .12)}" fill="var(--water)" opacity=".8"/>
-        <text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="${on ? 700 : 500}" fill="${on ? "var(--ink)" : "var(--ink-3)"}">${C.months()[i].replace(/^Th/, "")}</text></g>`;
+        <text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="${on ? 700 : 500}" fill="${on ? "var(--ink)" : "var(--ink-3)"}">${C.months()[i].replace(/^Th/, "")}</text></g>`;
     }
     g += `<path d="${arc(64, 154, ang(mon), ang(mon + 1))}" fill="none" stroke="var(--ink)" stroke-width="1.6" pointer-events="none"/>`;
     const m = c.months[mon], salty = s.salt.includes(mon + 1);

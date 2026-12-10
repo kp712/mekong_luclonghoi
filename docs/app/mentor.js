@@ -257,7 +257,7 @@ const Hub = (() => {
   /* ----- dialog ----- */
   const TABS = [["field", fieldHTML, wireField], ["var", varietyHTML], ["src", sourcesHTML], ["col", colourHTML], ["fb", feedbackHTML, wireFeedback], ["live", liveHTML, wireLive]];
   let cur = "field";
-  function show(tab) {
+  function show(tab) { { const d = $("#hub"); if (d) d.setAttribute("aria-label", L({ en: "Tools", vi: "Công cụ" })) }
     cur = tab || cur; const dlg = $("#hub"); if (!dlg) return;
     $("#hbTabs").innerHTML = TABS.map(([k]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === cur}">${L(T.tabs[k])}</button>`).join("");
     const t = TABS.find((x) => x[0] === cur);

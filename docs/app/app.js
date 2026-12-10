@@ -74,14 +74,14 @@ Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", 
 Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn" });
 Object.assign(STR.en, {
 step1hintTap: "Tap an area on the map to see its typical year and open everything about it.",
-planAuto: "Choose this plan", s4Temp: "Estimate", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
+planAuto: "Choose this plan", s4Temp: "Estimate", dlgDetails: "Details", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
 curDefault: "Guessed from satellite. Tap to change",
 wDefault: "Starting point: all five count the same. Tap a goal or change a level to set your own.",
 congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figures divided by 10."
 });
 Object.assign(STR.vi, {
 step1hintTap: "Chạm vào một khu vực trên bản đồ để xem một năm điển hình và mở mọi thông tin của khu vực đó.",
-planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", poLow: "Mức chắc chắn thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng chắc chắn thấp",
+planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", dlgDetails: "Chi tiết", poLow: "Mức chắc chắn thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng chắc chắn thấp",
 curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
 wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
 congNote: "1 công = 1.000 m² = 1/10 ha. Số cho mỗi công là số mỗi ha chia 10."
@@ -159,7 +159,7 @@ const IC = {
 rice: '<path d="M12 21V8"/><path d="M12 8c-2.4-.6-3.6-2.4-3.6-5 2.4.6 3.6 2.4 3.6 5Z"/><path d="M12 8c2.4-.6 3.6-2.4 3.6-5-2.4.6-3.6 2.4-3.6 5Z"/><path d="M12 14c-2.4-.6-3.6-2.4-3.6-5"/><path d="M12 14c2.4-.6 3.6-2.4 3.6-5"/>',
 shrimp: '<path d="M4 16c.8-6 5.6-10 11.5-9.2 3.2.4 4 3.4 2 5.2-1.8 1.7-4.6 1-5.8 3.2L9 20"/><path d="M4 16l3 1"/><circle cx="16" cy="9.5" r=".6"/>',
 upland: '<path d="M12 21v-8"/><path d="M12 13c-4.2 0-6.2-3-6.2-7 4.2 0 6.2 3 6.2 7Z"/><path d="M12 15c0-4 2-6 6-6 0 4-2 6-6 6Z"/>',
-fallow: '<path d="M4 12h3"/><path d="M10.5 12h3"/><path d="M17 12h3"/>',
+fallow: '<path d="M3 18h18"/><path d="M5.5 14h13"/><path d="M8 10h8"/>',
 trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
 print: '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/>',
 share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
@@ -275,7 +275,8 @@ function label(sel, key, icon) {
 $$(sel).forEach(el => { if (el.matches("[data-t]") || el.querySelector("[data-t]")) return; el.innerHTML = (icon ? ico(icon) : "") + `<span data-t="${key}"></span>` });
 }
 const setTxt = (el, text) => { if (!el) return; const sp = el.querySelector("span:not([aria-hidden])"); (sp || el).textContent = text };
-const fillT = (scope = document) => scope.querySelectorAll("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v });
+const fillT = (scope = document) => { scope.querySelectorAll("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v });
+scope.querySelectorAll("[data-al]").forEach(el => { const v = t(el.dataset.al); if (typeof v === "string") el.setAttribute("aria-label", v) }) };   /* dialog names follow the page language */
 
 /* the pieces Draft 3 built on top of its base markup (parts 8, 11, 12, 15, app fixes, draft 3) */
 function buildExtras() {
