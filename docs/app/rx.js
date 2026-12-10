@@ -255,7 +255,7 @@ const Model = (() => {
 .pz-checks .ok::before{content:"✓";color:var(--ok,var(--upland,#3c8a3c))}.pz-checks .no::before{content:"✗";color:var(--salt)}
 .pz-conf{margin:0;font-size:.9375rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
 .pz-conf.lo b{color:var(--salt)}.pz-conf.md b{color:var(--warn,var(--gold,var(--ink)))}.pz-conf.hi b{color:var(--ok,var(--upland,var(--ink)))}
-.pz-cal{margin:0;font-size:.875rem;color:var(--ink2);padding:8px 12px;border-left:3px solid var(--accent,var(--gold,var(--ink2)));background:var(--bg);border-radius:0 10px 10px 0}
+.pz-cal{margin:0;font-size:.875rem;color:var(--ink2);padding:8px 12px;border:1px solid var(--line);background:var(--bg);border-radius:var(--r,4px)}
 .pz-how{margin:0;font-size:.8125rem;color:var(--ink3,var(--ink2))}
 .pz-copy{min-height:48px;border-radius:12px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .pz-fallback{position:fixed;left:16px;right:16px;bottom:16px;height:140px;z-index:99;font:inherit}

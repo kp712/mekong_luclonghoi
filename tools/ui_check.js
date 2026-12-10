@@ -67,9 +67,10 @@ const CHECKS = [
     assert(await fold.locator('.cs-mach, .cs-src').count() >= 1, 'cost extras not in the fold');
     assert(await cards.first().locator('.rw15').isVisible(), 'fit word not on the face');
     assert(await cards.first().locator('.cs-cell:visible').count() === 2, 'face needs cost and profit only');
-    assert(await cards.first().locator('.vs-now').isVisible(), 'vs-now line missing');
     assert(await cards.first().locator('.dots:visible').count() === 0, 'score dots on the card face');
+    assert(await cards.first().locator('.vs-now').isHidden(), 'vs-now line on the card face');
     await fold.locator('summary').click(); await page.waitForTimeout(200);
+    assert(await cards.first().locator('.vs-now').isVisible(), 'vs-now line missing');
     await page.evaluate(() => App.refresh()); await page.waitForTimeout(300);
     assert(await page.locator('#cards .card:visible details.fold[data-fold="card"][open]').count() === 4, 'open state not shared by all cards');
   } },
@@ -399,6 +400,7 @@ const CHECKS = [
     const has = (t, ws, what) => ws.forEach(w => assert(t.includes(w), what + ' lacks "' + w + '": ' + t));
     await home(page, url); await page.locator('#lEn').click();
     await toCards(page, url);
+    await page.locator('#cards .card:visible details.fold[data-fold="card"] summary').first().click();
     const price = () => page.locator('#cards .card:visible .vs-price').first();
     const pr = await price().innerText();
     assert(/milled, wholesale/.test(pr) && /₫\/kg/.test(pr), 'short price line on a card: ' + pr);

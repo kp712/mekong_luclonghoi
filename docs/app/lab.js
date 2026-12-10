@@ -372,6 +372,7 @@ renderVariant(); renderTiles(ev); renderSeasons(ev); renderScore(ev, p, best, bp
 $$("#plBrushes [data-brush]").forEach(b => b.setAttribute("aria-checked", b.dataset.brush === st.brush));
 $("#plUndo").disabled = !st.undo.length;
 const d = p - bp;
+$("#plMini").hidden = st.months.every(m => m === "-");   /* no score for an empty calendar */
 $("#plMini").innerHTML = `<span class="pl-ml">${esc(t("plMiniL"))}</span><b class="pl-mn">${p}</b><span class="pl-grade-s g-${grade(p)}">${grade(p)}</span><span class="pl-md ${d >= 0 ? "up" : "down"}">${esc(T("plDelta", d))}</span>`;
 }
 /* ---- events (delegated on the root; bound once per root element) ---- */

@@ -86,7 +86,7 @@ const Onboard = (() => {
   /* Settings > Guided tour replays the tutorial */
   function watch() {
     addEventListener("click", (e) => {
-      if (!e.target.closest || !e.target.closest("#tourBtn")) return;
+      if (!e.target.closest || !e.target.closest("#tourBtn, [data-tour]")) return;
       e.preventDefault(); e.stopPropagation();
       const g = $("#gearBtn"); if (g && g.getAttribute("aria-expanded") === "true") g.click();
       setTimeout(() => start(document.body.classList.contains("drawer-open") ? P2 : P1), 150);

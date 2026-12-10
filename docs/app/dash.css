@@ -44,7 +44,7 @@ body:not(.dv-on) #dvPanel { display:none }
 .rb li.U { color:var(--gold-ink); background:color-mix(in srgb, var(--gold) 14%, var(--bg)) }
 .rb li.now { outline:2px solid var(--gold-ink); outline-offset:1px }
 .rb .mo { font-size:.875rem; font-weight:700; color:var(--ink-2) }
-.rb .sb { display:block; width:100%; height:6px; border-radius:0 0 8px 8px}
+.rb .sb { display:block; width:100%; height:6px; border-radius:0 0 4px 4px}
 .sb.ngot { background:var(--ok) } .sb.lo { background:var(--gold) } .sb.man { background:var(--risk) }
 .rb-key { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; font-size:.875rem; color:var(--ink-2) }
 .rb-key span { display:inline-flex; align-items:center; gap:4px }
@@ -64,7 +64,7 @@ body:not(.dv-on) #dvPanel { display:none }
 .dv-table th, .dv-table td { padding:9px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }
 .dv-table thead th { font-size:.875rem; font-weight:600; color:var(--ink-3); border-bottom:1px solid var(--line-2) }
 .dv-table tbody tr { cursor:pointer } .dv-table tbody tr:hover { background:var(--gold-soft) }
-.dv-table tr.now { background:color-mix(in srgb, var(--gold) 12%, transparent) } .dv-table tr.now th { box-shadow:inset 3px 0 0 var(--gold-ink) }
+.dv-table tr.now { background:color-mix(in srgb, var(--gold) 12%, transparent) } .dv-table tr.now th::after { content:" •"; color:var(--gold-ink) }
 .dv-table tbody th { white-space:nowrap; font-weight:600 }
 .dv-tc { display:flex; align-items:center; gap:6px; font-weight:600; color:var(--ink); margin-bottom:2px }
 .dv-tc .dv-i { color:var(--gold-ink) }
@@ -137,7 +137,7 @@ body:not(.dv-on) #dvPanel { display:none }
 /* welcome (no field yet) */
 .dv-welcome { max-width:560px !important; margin-top:6vh !important; text-align:center; padding:32px 24px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--panel-solid) }
 .dv-wi { display:grid; place-items:center; width:76px; height:76px; margin:0 auto 14px; border-radius:var(--r); background:var(--gold-soft); color:var(--gold-ink) }
-.dv-welcome h3 { margin:0 0 8px; font-size:1.5rem; line-height:1.25 } .dv-welcome > p { margin:0 auto; color:var(--ink-2); max-width:44ch }
+.dv-welcome h3 { margin:0 0 8px; font-size:1.5rem; line-height:1.25; text-wrap:balance } .dv-welcome > p { margin:0 auto; color:var(--ink-2); max-width:44ch }
 .dv-welcome .dv-addbig { font-size:1.0625rem; min-height:56px }
 .dv-welcome .sd-note { margin-top:14px !important }
 
@@ -191,7 +191,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .a-num.big { font-size:2.5rem } .a-num small { font-size:.875rem; color:var(--ink-2); font-weight:500 }
 .a-g1, .a-g3, .a-g4, .a-g5, .a-g6, .a-g7, .a-g10 { grid-column:span 3 } .a-g2 { grid-column:span 6 } .a-g8 { grid-column:span 4 } .a-g9 { grid-column:span 5 }
 .a-grid:not(:has(.a-g10)) .a-g9 { grid-column:span 8 }
-.a-g10.hot { border-color:color-mix(in srgb, var(--risk) 40%, transparent); background:linear-gradient(160deg, color-mix(in srgb, var(--risk) 14%, var(--panel-solid)), var(--panel-solid)) }
+.a-g10.hot { border-color:color-mix(in srgb, var(--risk) 40%, transparent); background:color-mix(in srgb, var(--risk) 8%, var(--panel-solid)) }
 .a-g10 .a-num { color:var(--risk) }
 .a-gauge { width:calc(100% - 36px); max-width:220px; margin:0 auto; display:block; overflow:visible }
 .a-gauge .z { fill:none; stroke-width:10 } .a-gauge .z.ngot { stroke:var(--ok) } .a-gauge .z.lo { stroke:var(--gold-ink) } .a-gauge .z.man { stroke:var(--risk) }
@@ -223,7 +223,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .a-rank li { display:grid; grid-template-columns:minmax(0, 1.4fr) 1fr 30px; gap:8px; align-items:center; font-size:.875rem }
 .a-rank li span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } .a-rank li.cur span { color:var(--gold-ink); font-weight:700 } .a-rank li.no { opacity:.45 }
 .a-rib { display:block; width:100%; text-align:left; color:inherit; cursor:pointer }
-.rb.sm li { padding-top:6px; border-radius:6px} .rb.sm .dv-i { width:14px; height:14px }
+.rb.sm li { padding-top:6px; border-radius:4px} .rb.sm .dv-i { width:14px; height:14px }
 .a-acts { grid-template-columns:repeat(3, 1fr) }
 .a-acts .btn { min-height:42px; font-size:.875rem }
 @media (max-width:1100px) {
@@ -299,7 +299,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .z-tw { overflow-x:auto } .z-t { width:100%; border-collapse:collapse; font-size:.875rem; font-variant-numeric:tabular-nums }
 .z-t th, .z-t td { padding:8px 6px; text-align:left; border-bottom:1px solid var(--line) } .z-t thead th { font-size:.875rem; color:var(--ink-3); text-transform:none; letter-spacing:0 }
 .z-t tbody tr { cursor:pointer } .z-t tbody tr:hover { background:color-mix(in srgb, var(--ink) 5%, transparent) }
-.z-t tr.on { background:color-mix(in srgb, var(--gold) 14%, transparent) } .z-t tr.on th { box-shadow:inset 3px 0 0 var(--gold-ink) } .z-t tr.now th::after { content:" •"; color:var(--gold-ink) }
+.z-t tr.on { background:color-mix(in srgb, var(--gold) 14%, transparent) } .z-t tr.now th::after { content:" •"; color:var(--gold-ink) }
 .z-lv { display:inline-block; padding:2px 8px; border-radius:var(--r); font-size:.875rem; font-weight:700 }
 .z-lv.lv-ngot { color:var(--ok); background:color-mix(in srgb, var(--ok) 14%, transparent) } .z-lv.lv-lo { color:var(--gold-ink); background:var(--gold-soft) } .z-lv.lv-man { color:var(--risk); background:color-mix(in srgb, var(--risk) 14%, transparent) }
 .z-crop { display:inline-flex; align-items:center; gap:4px } .z-crop .dv-i { color:var(--gold-ink) }
@@ -309,7 +309,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .z-cal li.ok em { color:var(--ok) } .z-cal li.bad { background:color-mix(in srgb, var(--risk) 14%, var(--panel-solid)) } .z-cal li.bad em { color:var(--risk) } .z-cal li.rest em { color:var(--ink-3) } .z-cal li.on { border-color:var(--gold-ink) }
 .z-bars { list-style:none; margin:0; padding:0; display:grid; gap:10px }
 .z-bars li { display:grid; grid-template-columns:minmax(0, 1.2fr) 2fr 40px; gap:10px; align-items:center; font-size:.875rem } .z-bars li.cur span { color:var(--gold-ink); font-weight:700 }
-.z-bars i { position:relative; height:10px; border-radius:5px; background:var(--line) } .z-bars i b { position:absolute; top:0; height:100%; border-radius:5px; background:color-mix(in srgb, var(--gold) 45%, transparent) }
+.z-bars i { position:relative; height:10px; border-radius:4px; background:var(--line) } .z-bars i b { position:absolute; top:0; height:100%; border-radius:4px; background:color-mix(in srgb, var(--gold) 45%, transparent) }
 .z-bars i u { position:absolute; top:-3px; width:3px; height:16px; margin-left:-1px; background:var(--ink); border-radius:2px} .z-bars em { font-style:normal; font-weight:700; text-align:right }
 .z-big { display:grid; place-items:center; width:84px; height:84px; border-radius:var(--r); background:var(--gold-soft); color:var(--gold-ink) }
 .z-hero:has(.z-big) { grid-template-columns:auto 1fr }
@@ -435,7 +435,7 @@ body.dv-zoomed { overflow:hidden }
 .dv-sug .sg-c.warn.on { border-color:var(--risk); background:var(--panel-solid); box-shadow:0 0 0 3px var(--risk) }
 .dv-sug .sg-c:active { transform:scale(.94) }
 .dv-sug .sg-c:focus-visible { outline:3px solid var(--water); outline-offset:2px }
-.dv-sug .sg-p { display:grid; gap:8px; padding:12px; border-radius:var(--r); background:var(--bg-2); border-left:3px solid var(--gold-ink) }
+.dv-sug .sg-p { display:grid; gap:8px; padding:12px; border-radius:var(--r); background:var(--bg-2); border:1px solid var(--line-2) }
 .dv-sug .sg-p[hidden] { display:none }
 .dv-sug .sg-p.warn { border-left-color:var(--risk); background:color-mix(in srgb, var(--risk) 10%, var(--panel-solid)) }
 .dv-sug .sg-p p { margin:0; font-size:.9375rem; line-height:1.45; color:var(--ink) }
@@ -503,7 +503,7 @@ body.dv-zoomed { overflow:hidden }
 .pg-fl .fl { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; color:var(--on-status) }
 .pg-fl .fl.sow { background:var(--rice) } .pg-fl .fl.har { background:var(--upland) }
 .pg-fl .fl .dv-i { width:12px; height:12px }
-.pg-bk { width:100%; height:18px; border-radius:5px; background:var(--c, var(--line-2)); opacity:.4;
+.pg-bk { width:100%; height:18px; border-radius:4px; background:var(--c, var(--line-2)); opacity:.4;
   background-image:repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--panel-solid) 35%, transparent) 5px 8px) }
 .pg-s:first-child .pg-bk { border-radius:var(--r)} .pg-s:last-child .pg-bk { border-radius:var(--r)}
 .pg-s.done .pg-bk { opacity:1; background-image:none }
@@ -744,7 +744,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .nv-b[aria-current="page"] { color:var(--straw) } .nv-b[aria-current="page"]::before { content:""; position:absolute; top:0; left:18%; right:18%; height:4px; background:var(--gold) }
 .nv-b[aria-disabled="true"] { opacity:.6 }
 .nv-b:active .nv-i { opacity:.6 }
-.nv-plan .nv-fab { display:grid; place-items:center; width:56px; height:56px; margin-top:-24px; border-radius:var(--r); background:var(--gold); color:var(--on-gold); border:4px solid var(--bar); transition:transform .12s var(--ease) }
+.nv-plan .nv-fab { display:grid; place-items:center; width:56px; height:56px; margin-top:-8px; border-radius:var(--r); background:var(--gold); color:var(--on-gold); border:4px solid var(--bar); transition:transform .12s var(--ease) }
 .nv-plan:active .nv-fab { transform:scale(.94) }
 .nv-plan .nv-l { color:var(--on-bar) }
 @media (min-width:760px) {
@@ -793,7 +793,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .hx-big b { font-size:3rem; font-weight:700; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
 .hx-big span { font-size:1.0625rem; color:var(--ink-2) }
 .hx-big.sm span { font-size:1.125rem; color:var(--ink); font-weight:600 }
-.hx-bar { position:relative; height:14px; border-radius:7px; background:color-mix(in srgb, var(--kc) 16%, var(--bg-2)); margin:6px 0 2px }
+.hx-bar { position:relative; height:14px; border-radius:4px; background:color-mix(in srgb, var(--kc) 16%, var(--bg-2)); margin:6px 0 2px }
 .hx-fill { position:absolute; left:0; top:0; bottom:0; border-radius:7px; background:linear-gradient(90deg, color-mix(in srgb, var(--kc) 55%, var(--panel-solid)), var(--kc)); transition:width .45s var(--ease) }
 .hx-tk { position:absolute; top:3px; width:2px; height:8px; margin-left:-1px; border-radius:1px; background:var(--ink-3) } .hx-tk.past { background:var(--panel-solid) }
 .hx-dot { position:absolute; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:var(--panel-solid); border:4px solid var(--kc); box-shadow:none; transition:left .45s var(--ease) }
@@ -808,7 +808,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .t-list li { display:grid; grid-template-columns:40px minmax(0, 1fr); gap:12px; align-items:start; padding:12px 0; border-top:1px solid var(--line) }
 .t-list li:first-child { border-top:0; padding-top:0 } .t-list li:last-child { padding-bottom:0 }
 .t-ti { display:grid; place-items:center; width:40px; height:40px; border-radius:var(--in-r); background:var(--bg-2); color:var(--ink-2) }
-.t-list li.on .t-ti { background:var(--gold-soft); color:var(--gold-ink) } .t-list li.w .t-ti { background:color-mix(in srgb, var(--risk) 14%, transparent); color:var(--risk) }
+.t-list li.on .t-ti { background:var(--panel-solid); border:2px solid var(--gold-ink); color:var(--gold-ink) } .t-list li.w .t-ti { background:var(--panel-solid); border:2px solid var(--risk); color:var(--risk) }   /* paper under both: never a straw tile beside a red one */
 .t-tx { display:grid; gap:2px; align-content:center; min-height:40px } .t-tx small { font-size:.875rem; color:var(--ink-2) } .t-tx b { font-size:1rem; line-height:1.4; font-weight:600 }
 .t-tx .dv-link { justify-self:start; display:inline-flex; align-items:center; gap:4px; min-height:var(--tap) }
 
@@ -847,8 +847,6 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .fl-it { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; gap:12px; align-items:center; width:100%; min-height:64px; padding:12px 16px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); text-align:left }
 .fl-it.on { border:2px solid var(--gold-ink); padding:11px 15px; background:color-mix(in srgb, var(--straw) var(--sel-p), var(--panel-solid)) }
 .fl-it .sd-dot { width:12px; height:12px } .fl-tx { display:grid; gap:2px } .fl-tx b { font-size:1.0625rem } .fl-tx small { font-size:.875rem; color:var(--ink-2) } .fl-it > .dv-i { color:var(--gold-ink) }
-.t-set .dv-setlang { display:grid; gap:8px } .t-set .dv-ml { margin:0; font-weight:600 } .t-set .seg { display:grid; grid-template-columns:1fr 1fr } .t-set .seg button { min-height:var(--tap) }
-.t-set .dv-link { display:inline-flex; align-items:center; min-height:var(--tap) }
 
 /* ---------- what is in the field now (sheet and create-plan step 2) ---------- */
 .nw { display:grid; gap:12px }
@@ -933,7 +931,6 @@ body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom
 .dv-wbtns { display:grid; gap:10px; margin-top:20px }
 .dv-wbtns .btn { width:100%; min-height:52px; justify-content:center; gap:8px }
 .dv-welcome .dv-demop { margin-top:10px !important }
-@media (min-width:560px) { .dv-wbtns { grid-template-columns:1fr 1fr } }
 
 /* ---------- nature touches: a drawn paddy, leaf-shaped badges, meters ---------- */
 /* icon holders: square-cut, like everything else */
