@@ -713,13 +713,13 @@ return `<article data-plan="${c.id}" class="card ${i === 0 && !c.not_here ? "bes
 <div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon">${t("best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}</span></div>
 <h3>${esc(pick(c.name))}</h3>
 <button type="button" class="listen-btn" data-listen="${c.id}" aria-pressed="${speaking === c.id}">${ico("listen")}<span>${t(speaking === c.id ? "listenStop" : "listen")}</span></button>
-${vsNow(c, cards)}${i === 0 ? priceNote("vs-price", true) : ""}
 ${strip15(c.months, null)}
 ${pickCrop}
 <div class="match">${ring(sc)}<div class="match-txt"><span>${t("match")}</span></div></div>
 <span class="conf">${t("confidence")}: ${t(c.confidence)}</span>
 ${labour && c.upland ? `<span class="tag warn">${t("labourWarn")}</span>` : ""}
 <details class="fold"${Folds.attrs("card")}><summary>${t("foldCard")}</summary>
+${vsNow(c, cards)}${i === 0 ? priceNote("vs-price", true) : ""}
 <b>${t("why8")}</b><ul>${whyLines(c).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 <ul class="subs">${KEYS.map(x => `<li><span>${t("scoreNames")[x]}</span>${c.scores[x] == null ? `<span class="dots">${t("noScore")}</span>` : dots(c.scores[x])}</li>`).join("")}</ul>
 ${strip15(c.months, vw.rain.map((r, j) => r >= vw.et0[j] ? "wet" : "dry"))}
@@ -777,6 +777,7 @@ const lab = i => { const d = new Date(now.getFullYear(), m0 + i); return lang ==
 const span = (a, b) => a === b ? lab(a) : `${lab(a)} – ${lab(b)}`;
 const code = i => c.cells ? (i < 0 ? c.before : i > 11 ? c.after : c.cells[i].code) : c.months[((m0 + i) % 12 + 12) % 12], salt = V(site).salt, isSalt = i => salt.includes((m0 + i) % 12 + 1);
 $("#planFor").textContent = `${t("planFor")}: ${pick(c.name)} · ${pick(site.name)}`;
+{ let n = document.querySelector("#planNowNote"); if (!n) { $("#planFor").insertAdjacentHTML("afterend", `<p id="planNowNote" class="sd-note" hidden></p>`); n = document.querySelector("#planNowNote") } const msg = typeof Dash !== "undefined" && Dash.formNote ? Dash.formNote() : ""; n.textContent = msg; n.hidden = !msg }   /* a rice field the farmer just named: the plan has no harvest date yet */
 { let ok = document.querySelector("#planOk"); if (!ok) { $("#planFor").insertAdjacentHTML("beforebegin", `<div id="planOk" class="plan-ok" role="status"></div>`); ok = document.querySelector("#planOk") }
 const sc = (ranked().find(x => x.c.id === c.id) || {}).s, why = (c.why || [])[0];
 ok.innerHTML = `<p class="po-eye">${ico("check", 16)}<span>${esc(t("poEye"))}</span></p><h3 class="po-name">${esc(pick(c.name))}</h3>

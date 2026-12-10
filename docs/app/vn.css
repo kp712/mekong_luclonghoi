@@ -28,7 +28,7 @@
 .vn-key-top { display: flex; align-items: center; justify-content: space-between; }
 .vn-key-h { font-size: 14px; font-weight: 600; line-height: 1.3; }
 .vn-key select { min-height: 40px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--panel-solid); padding: 0 10px; font-weight: 500; }
-.vn-ramp { display: block; height: 10px; border-radius: 5px; opacity: .9; }
+.vn-ramp { display: block; height: 10px; border-radius: 4px; opacity: .9; }
 .vn-ramp-s { width: 34px; height: 8px; }
 .vn-ends { display: flex; justify-content: space-between; font-size: .875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .vn-note { font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
