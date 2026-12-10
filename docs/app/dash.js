@@ -731,7 +731,7 @@ const Dash = (() => {
     hitsL: (n) => (n ? `Cây gặp nước mặn ${n} tháng trong 12 tháng (ước tính)` : "Không tháng nào cây gặp nước mặn (ước tính)"), hDate: (d) => `Thu ≈ ${d}`, waterAt: (w) => `nước lúc đó: ${w}`, rec: "Nên chọn",
     nextOk: (n, mo) => `Vụ sau: ${n}, ${mo}`, nextLate: (n, mo) => `Vụ sau: ${n} sạ muộn ${mo}`, nextWait: (mo, n) => `Vụ sau: chờ đến ${mo} (${n})`, nextNone: "Vụ sau: cho ruộng nghỉ",
     nowSrc: "Lúa thường 90–100 ngày (hướng dẫn kỹ thuật). Ngày thu là ước tính.", nowSrc2: "Ngày thu là ước tính từ số tuần bạn nhập.", nowFree: "Kế hoạch bắt đầu ngay tháng này.",
-    nowSave: "Lưu", nowLater: "Để sau", nowSaved: "Đã lưu. Kế hoạch bắt đầu từ hôm nay.", nowEdit: "Sửa vụ đang trồng", sayL: "Nghe", sayStop: "Dừng nghe", sayNo: "Thiết bị này chưa cài giọng đọc tiếng Việt. Hãy cài giọng đọc trong cài đặt điện thoại.",
+    nowSave: "Lưu", nowLater: "Để sau", nowSaved: "Đã lưu. Kế hoạch bắt đầu từ hôm nay.", nowEdit: "Sửa vụ đang trồng", acTable: "Bảng tháng", acPrint: "In / lưu", sayL: "Nghe", sayStop: "Dừng nghe", sayNo: "Thiết bị này chưa cài giọng đọc tiếng Việt. Hãy cài giọng đọc trong cài đặt điện thoại.",
     nowAskH: "Ruộng đang có gì?", nowAskP: "Trả lời 2 câu để kế hoạch bắt đầu đúng từ hôm nay: đang trồng gì, còn bao lâu nữa thu hoạch.", nowAskB: "Trả lời", nowAskH2: "Còn bao lâu nữa thu hoạch?", nowAskP2: (n) => `Bạn đã nhập ruộng đang có ${n}. Cho biết còn mấy tuần; trước đó thẻ bên dưới chỉ theo lịch chung.`,
     nowFlow: "Chưa trả lời thì kế hoạch giả định ruộng đang theo đúng lịch vụ.",
     waitJob: "Chờ vụ sau: không kịp sạ vụ này", lateSow: (n) => `Sạ muộn ${n}: dùng giống ngắn ngày (90–100 ngày)`,
@@ -771,7 +771,7 @@ const Dash = (() => {
     hitsL: (n) => (n ? `Crops in salty water ${n} month${n > 1 ? "s" : ""} of 12 (estimate)` : "No crop month in salty water (estimate)"), hDate: (d) => `Harvest ≈ ${d}`, waterAt: (w) => `water then: ${w}`, rec: "Best choice",
     nextOk: (n, mo) => `Next: ${n}, ${mo}`, nextLate: (n, mo) => `Next: ${n} sown late, ${mo}`, nextWait: (mo, n) => `Next: wait until ${mo} (${n})`, nextNone: "Next: the field rests",
     nowSrc: "Rice usually takes 90–100 days (technical guide). Harvest dates are estimates.", nowSrc2: "Harvest date is an estimate from the weeks you entered.", nowFree: "The plan starts this month.",
-    nowSave: "Save", nowLater: "Later", nowSaved: "Saved. The plan now starts today.", nowEdit: "Edit the crop in the field", sayL: "Listen", sayStop: "Stop", sayNo: "This device has no voice for this language. Add one in the phone settings.",
+    nowSave: "Save", nowLater: "Later", nowSaved: "Saved. The plan now starts today.", nowEdit: "Edit the crop in the field", acTable: "Month table", acPrint: "Print / save", sayL: "Listen", sayStop: "Stop", sayNo: "This device has no voice for this language. Add one in the phone settings.",
     nowAskH: "What is in your field?", nowAskP: "Answer 2 questions so the plan starts from today: what grows now, and how long until harvest.", nowAskB: "Answer", nowAskH2: "How long until harvest?", nowAskP2: (n) => `You entered ${n} in the field now. Tell us the weeks left; until then the card below follows the general calendar.`,
     nowFlow: "If you skip this, the plan assumes the field follows the usual crop calendar.",
     waitJob: "Wait for the next season: too late to sow this one", lateSow: (n) => `Sow ${n} late: use a short variety (90–100 days)`,
@@ -883,6 +883,7 @@ const Dash = (() => {
   }
   const sceneFor = (f, c, k, frac) => { const s = siteOf(f.site), nino = isNino(f), m = CM, ra = (nino && s.el && s.el.rain) || s.rain || [], ea = (nino && s.el && s.el.et0) || s.et0 || [];
     return scene(k, frac, ra[m] != null && ea[m] != null ? ra[m] >= ea[m] : true, level(fieldSalt(f.site, m, nino)) === "man") };
+  let ttsApi = null; if (window.claude && claude.use) { try { claude.use("tts").then((x) => { ttsApi = x }).catch(() => {}) } catch (e) {} }
   let heroSay = "";   /* what the hero card reads aloud (the "Nghe" button) */
   const sayBtn = () => `<button type="button" class="btn hx-edit" data-dv="listen">${ic("speaker", 16)}<span>${esc(T("sayL"))}</span></button>`;
   function hero(f, c) {
@@ -1004,9 +1005,9 @@ const Dash = (() => {
       <p class="sd-note">${esc(T("seasTap"))}</p>
       <ol class="ss-tl">${rows}</ol>
       ${Season.valid(f.now) ? "" : `<button type="button" class="btn gold t-wide" data-dv="nownow">${ic("rice", 18)}<span>${esc(formKind(f) ? T("nowAskH2") : T("nowAskH"))}</span></button>`}
-      <div class="t-acts"><button type="button" class="btn" data-dv="plan">${ic("cal", 18)}<span>${esc(T("tableB"))}</span></button>
+      <div class="t-acts g3"><button type="button" class="btn" data-dv="plan">${ic("cal", 18)}<span>${esc(T("acTable"))}</span></button>
         <button type="button" class="btn" data-dv="choose">${ic("swap", 18)}<span>${esc(T("change"))}</span></button>
-        <button type="button" class="btn" data-dv="paper">${ic("print", 18)}<span>${esc(T("print"))}</span></button></div>
+        <button type="button" class="btn" data-dv="paper">${ic("print", 18)}<span>${esc(T("acPrint"))}</span></button></div>
       <p class="sd-src">${esc(T("est"))}</p></div>`;
   }
 
@@ -1454,9 +1455,11 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "settings": { const g = $("#gearBtn"); return g && g.click() }
       case "data": return go("data");
       case "nownow": return nowSheet(true);
-      case "listen": { const ss = window.speechSynthesis, toast = (m) => { try { App.toast(m) } catch (e) {} };   /* shortcut: browser voices only, no cloud voice fallback like the planner's cards; add one if farmers lack a Vietnamese voice */
-        if (!ss) return toast(T("sayNo")); if (ss.speaking) return ss.cancel();
-        const v = ss.getVoices().find((x) => x.lang.toLowerCase().startsWith(lang())); if (!v && lang() === "vi") return toast(T("sayNo"));
+      case "listen": { const ss = window.speechSynthesis, toast = (m) => { try { App.toast(m) } catch (e) {} };
+        if (ss && ss.speaking) return ss.cancel();
+        const v = ss && ss.getVoices().find((x) => x.lang.toLowerCase().startsWith(lang()));
+        if ((!ss || !v) && lang() === "vi" && ttsApi) { try { ttsApi.stop() } catch (e) {} return void ttsApi.speak(heroSay.slice(0, 2000), { language: "vi" }).catch(() => toast(T("sayNo"))) }   /* the cloud voice the planner's cards use, when the phone has no Vietnamese voice */
+        if (!ss || (!v && lang() === "vi")) return toast(T("sayNo"));
         const u = new SpeechSynthesisUtterance(heroSay); u.lang = lang() === "vi" ? "vi-VN" : "en-US"; if (v) u.voice = v; u.rate = .95; return ss.speak(u) }
       case "demo": { if (!st.fields.some((x) => x.demo)) st.fields.push({ id: "fdemo", demo: true, name: T("demoN"), site: "my_xuyen", size: 1.5, seasons: ["R", "R", "R"], rot: "rice3", now: { k: "R", weeks: 6, choice: "keep", at: Date.now() }, startAt: Date.now(), savedAt: Date.now() });
         st.sel = (st.fields.find((x) => x.demo) || st.fields[0]).id; save(); mapKey = ""; go("dash"); return }
