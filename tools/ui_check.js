@@ -25,8 +25,8 @@ async function toCards(page, url) {
     if (await page.inputValue('#fName') === 'Ruộng thử' && await page.inputValue('#fSize') === '1,5') break;
   }
   await page.locator('#fieldForm [type=submit]').click();
-  for (let i = 0; i < 4 && !(await page.locator('#v3.on').count()); i++) { await page.locator('#dNext').click({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(300); } // #dNext hides once step 3 is on: a short timeout, not 30 s
-  await page.waitForSelector('#v3.on');
+  // The app goes to step 3 itself ~80 ms after the save. Never click #dNext here: under load the click landed after step 3 had opened and ran on to step 4 and the Plan Lab.
+  await page.waitForSelector('#v3.on', { timeout: 20000 });
 }
 // More tab -> one of its rows (data, fields, areamap, tools, settings)
 const toMore = async (page, row) => { await page.locator('[data-dvnav=more]').click(); await page.locator(`[data-dv=${row}]:visible`).first().click(); };
