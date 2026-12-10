@@ -1423,6 +1423,36 @@ def test_offline_precache():
     assert all((docs / i["src"]).is_file() and i["src"] in pre for i in man["icons"])
 
 
+def test_index_html_well_formed():
+    """index.html has no unmatched or unclosed tags and no repeated ids (a cut once left four stray end tags and
+    two invisible links first in the Tab order)."""
+    from html.parser import HTMLParser
+    void = {"meta", "link", "br", "img", "input", "hr", "source", "path", "circle", "rect", "line", "use", "polyline", "polygon", "ellipse", "stop"}
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.open, self.bad, self.ids = [], [], []
+
+        def handle_starttag(self, t, a):
+            self.ids += [v for k, v in a if k == "id"]
+            if t not in void:
+                self.open.append(t)
+
+        def handle_endtag(self, t):
+            if t in void:
+                return
+            if self.open and self.open[-1] == t:
+                self.open.pop()
+            else:
+                self.bad.append((self.getpos()[0], t))
+
+    p = P()
+    p.feed((pathlib.Path(__file__).resolve().parent.parent / "docs" / "index.html").read_text(encoding="utf-8"))
+    assert not p.bad and not p.open, (p.bad, p.open)
+    assert len(p.ids) == len(set(p.ids)), sorted({i for i in p.ids if p.ids.count(i) > 1})
+
+
 def test_kttv_never_shrinks():
     lost = fetch_salinity_vietnam.lost_dates
     assert lost({"2025-04-10": {}, "2025-05-10": {}}, {"2025-05-10": {}, "2026-03-10": {}}) == ["2025-04-10"]

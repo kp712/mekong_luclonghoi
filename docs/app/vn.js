@@ -683,6 +683,7 @@ ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${
   /* ---------- language follows the app; the planner's drawer and this panel never show together ---------- */
   function applyLang() { if (D) { if (findEl) { findEl.innerHTML = findHTML(); wireFind(); } labels(); drawKey(); render(); slider(); } }
   function sync() {
+    start();  // the map has come on screen (the dashboard stepped aside): load the data now if it has not been
     const l = Prefs.lang; if (l !== lang) { lang = l; applyLang(); }
     if (sel && document.body.classList.contains("drawer-open")) choose(null);
   }
@@ -691,25 +692,28 @@ ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${
 
   /* the whole area on this map; from the dashboard, step out to the map first */
   function showCountry() {
-    if (!map || !D) { want = true; return; }  // before the data: once it is drawn
+    if (!map || !D) { want = true; start(); return; }  // before the data: once it is drawn
     try { if (typeof Dash !== "undefined" && Dash.showMap) Dash.showMap(); } catch (e) {}
     try { if (window.App && App.closePanel) App.closePanel(); } catch (e) {}
     // measured after the dashboard has stepped aside, so the whole area sits clear of the bars and the month box
     setTimeout(() => { const f = freePad(); map.fitBounds([[MAIN.s, MAIN.w], [MAIN.n, MAIN.e]], { paddingTopLeft: [f.left + 20, f.top + 10], paddingBottomRight: [20, (f.bottom || 18) + 12], animate: !reduced() }); }, 80);
   }
-  let want = location.hash === "#vietnam";
+  let want = location.hash === "#vietnam", geoAsked = false, dataAsked = false;
 
   /* ---------- start, once the planner map exists ---------- */
   function start() {
     map = typeof MapView !== "undefined" && MapView.leaflet;
     if (!map || D) return;
+    if (!want && document.body.classList.contains("dv-on")) return;  // Today and the welcome screen never show this map: its ~400 KB of data waits for the first visit
     if (!G) {  // vn_geo.js (~90 KB gzipped) loads after the planner is up
+      if (geoAsked) return; geoAsked = true;
       const s = document.createElement("script");
       s.src = "app/vn_geo.js";
       s.onload = () => { G = typeof VN_GEO !== "undefined" ? VN_GEO : null; if (G) start(); };
       document.head.appendChild(s);
       return;
     }
+    if (dataAsked) return; dataAsked = true;
     fetch("data/provinces.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
       D = d;
       d.provinces.forEach((p) => { P[p.id] = p; });

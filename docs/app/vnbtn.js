@@ -1,9 +1,8 @@
 /* vnbtn.js: the "ĐBSCL" button in the top bar. It zooms the planner's own map out to the whole area (VnMap,
-   vn.js), so there is one map: Sóc Trăng areas and the Mekong Delta + Tây Ninh provinces together. The home page link (#hmVn) and the
-   address index.html#vietnam do the same. Globals used: App, AppReady, RX (language), Home, VnMap. */
+   vn.js), so there is one map: Sóc Trăng areas and the Mekong Delta + Tây Ninh provinces together. The address index.html#vietnam does the same. Globals used: App, AppReady, RX (language), Home, VnMap. */
 (() => {
   const $ = (s) => document.querySelector(s);
-  const T = { btn: { vi: "ĐBSCL", en: "Mekong Delta" }, link: { vi: "Bản đồ ĐBSCL", en: "Mekong Delta map" },
+  const T = { btn: { vi: "ĐBSCL", en: "Mekong Delta" },
     title: { vi: "Xem Đồng bằng sông Cửu Long và Tây Ninh trên cùng bản đồ", en: "See the Mekong Delta and Tây Ninh on the same map" } };
   const lang = () => Prefs.lang;
   const L = (o) => o[lang()] || o.vi;
@@ -15,7 +14,6 @@
     const b = $("#vnBtn"); if (!b) return;
     b.querySelector("span").textContent = L(T.btn);
     b.setAttribute("aria-label", L(T.title)); b.title = L(T.title);
-    const h = $("#hmVn"); if (h) h.textContent = L(T.link);
   }
   function init() {
     if ($("#vnBtn")) return;
@@ -24,7 +22,6 @@
     if (sw) sw.insertAdjacentHTML("beforebegin", html); else if (tools) tools.insertAdjacentHTML("beforeend", html);
     const b = $("#vnBtn"); if (b) b.addEventListener("click", go);
     document.addEventListener("click", (e) => {
-      if (e.target.closest && e.target.closest("#hmVn")) { e.preventDefault(); go(); return; }
       if (e.target.closest && e.target.closest("#lEn, #lVi")) setTimeout(labels, 0);
     });
     Prefs.onLang(() => setTimeout(labels, 0));

@@ -1,6 +1,8 @@
 /* vn.css: the whole-country layer on the planner's map (vn.js, vnbtn.js). Uses style.css tokens and map.css's pin, plate and outline look. */
 /* pins: the province's own point full size, former provinces smaller, the Sóc Trăng areas smallest */
 .vn-pin-former .sg-pin-btn { width: 32px; height: 32px; }
+/* the drawn pins stay small; the button grows a transparent tap area (44px for provinces, 36px for the closer-set areas) */
+.vn-pin-former .sg-pin-btn::before, .vn-pin-area .sg-pin-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50% }
 .vn-pin-former .sg-p-core { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
 .vn-pin-former .sg-p-ring, .vn-pin-former .sg-p-pulse { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
 .vn-pin-former .sg-p-pulse, .vn-pin-area .sg-p-pulse { display: none; }
@@ -28,8 +30,8 @@
 .vn-key select { min-height: 40px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--panel-solid); padding: 0 10px; font-weight: 500; }
 .vn-ramp { display: block; height: 10px; border-radius: 5px; opacity: .9; }
 .vn-ramp-s { width: 34px; height: 8px; }
-.vn-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.vn-note { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.vn-ends { display: flex; justify-content: space-between; font-size: .875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.vn-note { font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
 .vn-pill { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: var(--r); background: var(--panel-solid); box-shadow: none; font-weight: 600; font-size: 14px; }
 .vn-pill em { font-style: normal; font-weight: 500; color: var(--ink-2); }
 .vn-x { width: 40px; height: 40px; border-radius: var(--r); color: var(--ink-2); font-size: 16px; }
@@ -49,53 +51,53 @@
 }
 .vn-panel h2 { font-size: 26px; line-height: 1.15; font-weight: 700; padding-right: 44px; margin-top: 2px; }
 .vn-panel h3 { font-size: 16px; font-weight: 700; margin: 22px 0 8px; }
-.vn-panel h4 { font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: var(--ink-2); }
+.vn-panel h4 { font-size: .875rem; font-weight: 600; margin: 10px 0 4px; color: var(--ink-2); }
 .vn-ph { position: relative; }
 .vn-ph .vn-x { position: absolute; top: -4px; right: -8px; }
-.vn-eye { font-size: 13px; font-weight: 600; color: var(--gold-ink); }
+.vn-eye { font-size: .875rem; font-weight: 600; color: var(--gold-ink); }
 .vn-sub { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
 .vn-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
 .vn-tabs button { min-height: 38px; padding: 0 12px; border-radius: var(--r); border: 1px solid var(--line-2); font-weight: 500; font-size: 14px; }
-.vn-tabs button small { color: var(--ink-3); font-size: 12px; }
+.vn-tabs button small { color: var(--ink-3); font-size: .875rem; }
 .vn-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--panel-solid); border-color: var(--ink); }
 .vn-tabs button[aria-pressed="true"] small { color: inherit; opacity: .75; }
 .vn-tabs button:focus-visible, .vn-panel summary:focus-visible, .vn-golink:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
 .vn-yr { margin-bottom: 8px; }
 .vn-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .vn-tile { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r); background: var(--panel-solid); box-shadow: 0 0 0 1px var(--line); }
-.vn-tile span { font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+.vn-tile span { font-size: .875rem; color: var(--ink-2); line-height: 1.3; }
 .vn-tile b { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.vn-tile small { font-size: 12px; color: var(--ink-3); line-height: 1.35; }
+.vn-tile small { font-size: .875rem; color: var(--ink-3); line-height: 1.35; }
 .vn-chart { margin: 16px 0 0; }
 .vn-chart figcaption { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
 .vn-chart svg { width: 100%; height: auto; display: block; }
-.vn-chart text { font-size: 11px; fill: var(--ink-3); font-family: var(--font); }
+.vn-chart text { font-size: 12px; fill: var(--ink-3); font-family: var(--font); }
 .vn-bar { fill: var(--water); opacity: .75; }
 .vn-et0 { fill: none; stroke: var(--gold-ink); stroke-width: 2; stroke-linejoin: round; }
-.vn-lg { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); }
+.vn-lg { display: flex; gap: 16px; font-size: .875rem; color: var(--ink-2); }
 .vn-lg i { display: inline-block; width: 12px; height: 8px; margin-right: 6px; border-radius: 2px; vertical-align: middle; }
 .vn-sw-rain { background: var(--water); opacity: .75; } .vn-sw-et0 { background: var(--gold); height: 2px !important; }
 .vn-salt { margin-top: 14px; padding: 10px 12px; border-radius: var(--r); background: var(--gold-soft); font-size: 14px; line-height: 1.45; }
 .vn-lines { display: grid; gap: 8px; font-size: 14px; line-height: 1.5; }
 .vn-lines li { padding-left: 14px; position: relative; }
 .vn-lines li::before { content: ""; position: absolute; left: 0; top: .65em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
-.vn-cite { display: inline-block; margin-left: 2px; font-size: 11px; font-weight: 600; vertical-align: super; line-height: 0; text-decoration: none; color: var(--gold-ink); }
+.vn-cite { display: inline-block; margin-left: 2px; font-size: 12px; font-weight: 600; vertical-align: super; line-height: 0; text-decoration: none; color: var(--gold-ink); }
 .vn-cite + .vn-cite::before { content: ","; color: var(--ink-3); }
 .vn-notscored { margin-top: 18px; padding: 10px 12px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .vn-cards { display: grid; gap: 10px; }
 .vn-card { padding: 12px; border-radius: var(--r); background: var(--panel-solid); box-shadow: 0 0 0 1px var(--line); }
 .vn-card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .vn-card-h b { font-size: 15px; }
-.vn-conf { font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.vn-conf { font-size: .875rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
 .vn-conf-medium { color: var(--gold-ink); } .vn-conf-high { color: var(--ok); }
 .vn-scores { display: grid; gap: 4px; margin: 8px 0 4px; }
-.vn-scores li { display: grid; grid-template-columns: 9.5em 1fr 2.4em; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.vn-scores li { display: grid; grid-template-columns: 9.5em 1fr 2.4em; align-items: center; gap: 8px; font-size: .875rem; color: var(--ink-2); }
 .vn-scores i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--gold) calc(var(--v) * 100%), var(--bg-2) 0); }
 .vn-scores b { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
-.vn-card summary { min-height: 36px; display: flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--gold-ink); cursor: pointer; }
-.vn-card details ul { display: grid; gap: 6px; font-size: 13px; line-height: 1.45; padding-left: 16px; list-style: disc; }
+.vn-card summary { min-height: 36px; display: flex; align-items: center; font-size: .875rem; font-weight: 600; color: var(--gold-ink); cursor: pointer; }
+.vn-card details ul { display: grid; gap: 6px; font-size: .875rem; line-height: 1.45; padding-left: 16px; list-style: disc; }
 .vn-golink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 0 16px; border-radius: var(--r); background: var(--gold); color: #1B1406; font-weight: 600; text-decoration: none; }
-.vn-src { display: grid; gap: 6px; padding-left: 20px; list-style: decimal; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.vn-src { display: grid; gap: 6px; padding-left: 20px; list-style: decimal; font-size: .875rem; line-height: 1.4; color: var(--ink-2); }
 .vn-src a { color: var(--ink-2); }
 .vn-src a:hover { color: var(--gold-ink); }
 
@@ -106,7 +108,7 @@
 @media (max-width: 760px) { .vn-app.vn-panel { top: auto; left: 0; right: 0; bottom: 0; background: var(--panel-solid); } }  /* solid: the month box must not show through the sheet */
 .sg-map path.vn-prov { fill: #fff; fill-opacity: 0; stroke: #fff; stroke-opacity: .7; stroke-width: 1.5px; stroke-dasharray: 6 4; cursor: pointer; transition: fill-opacity .2s, stroke-opacity .2s; }
 .sg-map path.vn-prov.is-hover { fill-opacity: .08; stroke-opacity: 1; stroke-dasharray: none; }
-.sg-map path.vn-prov.is-sel { fill-opacity: .05; stroke: var(--gold-ink, #E3B866); stroke-opacity: 1; stroke-width: 3px; stroke-dasharray: none; }
+.sg-map path.vn-prov.is-sel { fill-opacity: .05; stroke: var(--gold-ink); stroke-opacity: 1; stroke-width: 3px; stroke-dasharray: none; }
 body.vn-country #mapKey { display: none; }  /* zoomed out: the country key replaces the salt key */
 
 .vn-golink { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
@@ -123,19 +125,19 @@ body.vn-country #mapKey { display: none; }  /* zoomed out: the country key repla
 @media (min-width: 761px) { #vnKey { display: none !important } }
 body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does not apply */
 .vn-lay { display: grid; gap: 10px }
-.vn-lay-h { margin: 0; font-size: .8125rem; font-weight: 700; color: var(--ink-2) }
+.vn-lay-h { margin: 0; font-size: .875rem; font-weight: 700; color: var(--ink-2) }
 .vn-three, .vn-two { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r); border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel-solid) 60%, transparent) }
 .vn-two { grid-template-columns: 1fr 1fr }
-.vn-three button, .vn-two button { min-height: 40px; padding: 4px 6px; border-radius: var(--r); font: 600 .8125rem/1.2 var(--font); color: var(--ink-2); text-wrap: balance }
+.vn-three button, .vn-two button { min-height: 40px; padding: 4px 6px; border-radius: var(--r); font: 600 .875rem/1.2 var(--font); color: var(--ink-2); text-wrap: balance }
 .vn-three button:hover, .vn-two button:hover { color: var(--ink); background: var(--gold-soft) }
 .vn-three button[aria-pressed="true"], .vn-two button[aria-pressed="true"] { background: var(--gold); color: #1d1a12 }
 .vn-yrs button { min-height: 34px }
-.vn-lay .vn-note { margin: 0; font-size: .75rem; color: var(--ink-3) }
+.vn-lay .vn-note { margin: 0; font-size: .875rem; color: var(--ink-3) }
 .vn-lay button:focus-visible, .vn-find input:focus-visible, .vn-loc:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
 
 /* find your area */
 .vn-find { position: relative; display: grid; gap: 6px }
-.vn-find-l { font-size: .8125rem; font-weight: 700; color: var(--ink-2) }
+.vn-find-l { font-size: .875rem; font-weight: 700; color: var(--ink-2) }
 .vn-find-in { position: relative; display: flex; align-items: center }
 .vn-find-in > svg { position: absolute; left: 12px; width: 18px; height: 18px; fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; pointer-events: none }
 .vn-find input { width: 100%; min-height: 46px; padding: 0 48px 0 40px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--panel-solid); color: var(--ink); font: 500 .9375rem var(--font) }
@@ -147,17 +149,17 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 .vn-loc svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
 .vn-find-list { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; max-height: min(360px, 55vh); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px; list-style: none; border-radius: var(--r); background: var(--panel-solid); box-shadow: none}
 .vn-find:has(.vn-find-msg:not(:empty)) .vn-find-list { top: calc(100% - 18px) }
-.vn-fh { padding: 10px 8px 4px; font-size: .6875rem; font-weight: 700; letter-spacing:0; text-transform:none; color: var(--ink-3) }
+.vn-fh { padding: 10px 8px 4px; font-size: .875rem; font-weight: 700; letter-spacing:0; text-transform:none; color: var(--ink-3) }
 .vn-fo { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border-radius: var(--r); cursor: pointer }
 .vn-fo:hover, .vn-fo[aria-selected="true"] { background: var(--gold-soft) }
 .vn-fo .sg-dot { flex: none; width: 9px; height: 9px; border-radius: 50%}
 .vn-fo span { flex: 1; min-width: 0; display: grid }
 .vn-fo b { font-size: .875rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.vn-fo small { font-size: .75rem; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.vn-fo em { flex: none; font-style: normal; font-size: .75rem; color: var(--water); font-variant-numeric: tabular-nums }
+.vn-fo small { font-size: .875rem; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.vn-fo em { flex: none; font-style: normal; font-size: .875rem; color: var(--water); font-variant-numeric: tabular-nums }
 .vn-fo-geo svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--gold-ink); stroke-width: 2 }
 .vn-fo-geo b { color: var(--gold-ink) }
-.vn-find-msg { margin: 0; font-size: .8125rem; line-height: 1.4; color: var(--ink-2) }
+.vn-find-msg { margin: 0; font-size: .875rem; line-height: 1.4; color: var(--ink-2) }
 .vn-find-msg:empty { display: none }
 
 /* the selected-province card (same look as the area card) */
@@ -183,8 +185,8 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 #hoverCard.vn-hc { width: 288px }
 #hoverCard.vn-hc .hc-ey { display: flex; align-items: center; gap: 6px }
 #hoverCard.vn-hc .hc-ey .sg-dot { width: 8px; height: 8px; border-radius: 50%; flex: none }
-#hoverCard.vn-hc .hc-name small { display: block; font-size: .75rem; font-weight: 500; color: var(--ink-3) }
-.vn-hc-sub { margin: 2px 0 0; font-size: .75rem; color: var(--ink-3) }
+#hoverCard.vn-hc .hc-name small { display: block; font-size: .875rem; font-weight: 500; color: var(--ink-3) }
+.vn-hc-sub { margin: 2px 0 0; font-size: .875rem; color: var(--ink-3) }
 #hoverCard .vn-hc-bars { height: 72px; gap: 3px; margin-top: .6rem }
 #hoverCard .vn-hc-bars .hb .w { left: 45%; right: 45%; background: color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 1px}
 #hoverCard .vn-hc-bars .hb .r { left: 12%; right: 12%; border-radius: 2px 2px 0 0; transform-origin: bottom; animation: vnGrow .45s var(--ease) both }
@@ -193,7 +195,7 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 @keyframes vnGrow { from { transform: scaleY(0) } to { transform: none } }
 #hoverCard.vn-hc .hc-m .on { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
 #hoverCard .vn-heat i { background: #E5793A }
-.vn-hc-now { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: .55rem 0 0; padding: 7px 9px; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: .75rem; color: var(--ink-2) }
+.vn-hc-now { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: .55rem 0 0; padding: 7px 9px; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 6%, transparent); font-size: .875rem; color: var(--ink-2) }
 .vn-hc-now b { flex-basis: 100%; font-weight: 600; color: var(--ink) }
 .vn-hc-now .up { color: var(--water); font-weight: 600 } .vn-hc-now .down { color: #E5793A; font-weight: 600 } .vn-hc-now .hot { color: var(--risk) }
 #hoverCard .vn-k-none { background: none; outline: 1px dashed var(--line-2) }

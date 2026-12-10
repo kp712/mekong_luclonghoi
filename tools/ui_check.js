@@ -211,6 +211,8 @@ const CHECKS = [
     for (const b of await page.locator('#fieldForm .f-actions button:visible').all()) {
       const r = await b.boundingBox(); assert(r && r.x >= 0 && r.x + r.width <= 320, 'off screen at 320 px: ' + (await b.textContent()).trim());
     }
+    const box = await page.locator('#fieldForm').boundingBox();   // the inputs stay inside the dialog (a wide grid column once cut off their right edge)
+    for (const i of await page.locator('#fieldForm input:visible, #fieldForm select:visible').all()) { const r = await i.boundingBox(); assert(r.x + r.width <= box.x + box.width + 1, 'input wider than the form at 320 px: ' + await i.getAttribute('id')); }
   } },
   { name: 'clock-360', async run({ page, url }) {
     // the Delta-map legend once floated over the clock bar at 320-360 px and hid the arrow and year buttons
