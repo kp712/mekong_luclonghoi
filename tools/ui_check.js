@@ -243,6 +243,15 @@ const CHECKS = [
     await page.waitForFunction(() => /Tạo ruộng trước/.test(document.body.innerText), null, { timeout: 3000 });
     assert((await page.getAttribute('[data-dvnav=dash]', 'aria-current')) === 'page', 'left Today without a field');
   } },
+  { name: 'clock-away-320', async run({ page, url }) {
+    // on a short phone the clock bar scrolls away with the page and comes back at the top
+    await page.setViewportSize({ width: 320, height: 640 });
+    await home(page, url); if (await page.locator('.dv-welcome [data-dv=demo]').count()) await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
+    await page.evaluate(() => { const p = document.querySelector('#dvPanel'); p.scrollTop = 400; p.dispatchEvent(new Event('scroll')); });
+    await page.waitForFunction(() => !document.querySelector('#dvClock').offsetHeight, null, { timeout: 2000 });
+    await page.evaluate(() => { const p = document.querySelector('#dvPanel'); p.scrollTop = 0; p.dispatchEvent(new Event('scroll')); });
+    await page.waitForFunction(() => document.querySelector('#dvClock').offsetHeight > 0, null, { timeout: 2000 });
+  } },
   { name: 'ask-crop', async run({ page, url }) {
     // a field whose form said "rice now" but has no weeks-left answer: Today asks only for the weeks and names the crop
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');

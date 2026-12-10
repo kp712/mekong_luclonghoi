@@ -16,7 +16,7 @@
   --gold:#29B6CF; --gold-2:#1F9DB5; --gold-soft:rgba(240,210,91,.5);
   --gold-ink:#2B2016; --on-gold:#2B2016; --frame:#2B2016; --bar:#2B2016; --sel-p:40%; --on-bar:#F9EDB8;   /* gold = accent fill; gold-ink = accent text, lines and icons */
   --water:#1B6E8C; --rice:#3F7A28; --risk:#B53A22; --on-status:#fff;   /* text on a status fill: white in light, dark in dark (the dark status colours are light) */
-  --tile-filter:saturate(.85) brightness(1.03);
+  --tile-filter:saturate(.4) brightness(1.1) contrast(.85);
   /* aliases used by the shared prediction module */
   --ink2:var(--ink-2); --ink3:var(--ink-3); --card:var(--panel-solid); --salt:var(--risk); --upland:var(--rice); --ok:#2F7D3E; --warn:#8A5A00; --accent:var(--gold);
   --font:"Bricolage",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -507,7 +507,7 @@ body.drawer-open #ticker { right: var(--drawer-w) }
 #toast {
   position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tk-h) + 20px);
   max-width: min(460px, calc(100vw - 32px)); padding: .75rem 1rem .75rem 1.1rem;
-  border: 1px solid var(--line-2); border-left: 2px solid var(--gold-ink); border-radius: var(--r);
+  border: 2px solid var(--gold-ink); border-radius: var(--r);
   background: var(--panel-solid); color: var(--ink); font-size: .875rem;
   box-shadow: none;
   opacity: 0; visibility: hidden; transform: translate(-50%, 10px); pointer-events: none;
@@ -794,7 +794,7 @@ body.dv-on { overscroll-behavior:none }
 .sg-t-w { margin-left: -21px; } .sg-t-e { margin-left: 14px; }
 .sg-pin-btn.is-sel .sg-p-tick { opacity: 1; }
 .sg-pin-btn.is-sel .sg-p-ring { opacity: 1; border-width: 1.5px; transform: scale(1.15); }
-.sg-pin-btn.is-sel .sg-p-core { background: #FFD98A; transform: scale(1.2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg) 80%, transparent), 0 0 18px rgba(255, 217, 138, .9); }
+.sg-pin-btn.is-sel .sg-p-core { background: #FFD98A; transform: scale(1.2); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }   /* a hard ring, not a glow */
 .sg-pin-btn.is-sel .sg-p-pulse { animation: none; opacity: 0; }
 
 /* ---- Leaflet controls, dark ---- */
@@ -1554,7 +1554,7 @@ body.calm .card { transition: none }
 
 /* folds: native <details>, remembered per type by Folds (load.js). Sources show only inside them. */
 details.fold { margin: .8rem 0 }
-details.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 48px; padding: 0 .9rem; border: 1px solid var(--line-2); border-radius: var(--r); font-weight: 600; cursor: pointer; list-style: none }
+details.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 48px; padding: 0 .15rem; border: 0; border-bottom: 2px solid var(--line-2); border-radius: 0; font-weight: 600; cursor: pointer; list-style: none }   /* a row with a rule, not a box: a boxed summary reads as a select */
 details.fold > summary::-webkit-details-marker { display: none }
 details.fold > summary::after { content: ""; flex: none; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s }
 details.fold[open] > summary::after { transform: rotate(-135deg) }

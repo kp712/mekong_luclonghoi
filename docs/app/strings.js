@@ -123,7 +123,7 @@ sRain: (r, e) => `Mưa ${r} mm (CHIRPS); cây trồng dùng khoảng ${e} mm (ER
 sSaltNote: "Mặn thường vào khu vực này trong tháng này. Đây là ước tính từ báo cáo công khai, không phải đo bằng vệ tinh.",
 srcWord: "Nguồn", saveArea: "Lưu khu vực này thành ruộng của tôi", best: "Hợp nhất với bạn",
 printPlan: "In hoặc lưu PDF", sharePlan: "Chia sẻ kế hoạch", copied: "Đã chép kế hoạch. Dán vào Zalo, tin nhắn hoặc ghi chú.", shareTitle: "Kế hoạch 12 tháng của tôi",
-sourcesTitle: n => `Nguồn tài liệu (${n})`, unverified: "(chưa đối chiếu với nguồn)",
+sourcesTitle: n => `Nguồn tài liệu (${n}) · tên giữ tiếng gốc`, unverified: "(chưa đối chiếu với nguồn)",
 disclaimer: "Thông tin chỉ để bà con tham khảo. Số liệu nói về cả khu vực, không phải riêng ruộng nhà mình. Trước khi đổi cách làm ruộng, bà con nên hỏi cán bộ khuyến nông ở địa phương.",
 months: ["1","2","3","4","5","6","7","8","9","10","11","12"], monthsLong: ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12"]
 }
@@ -209,7 +209,7 @@ h_text: "Phóng to (A+) hoặc thu nhỏ (A−) chữ và các khung.", h_theme:
 /* ---------- Draft 4 shell text ---------- */
 Object.assign(STR.en, {
   navArea: "Area", navPri: "Priorities", navCards: "Rotations", navPlan: "12-month plan", navLab: "Plan Lab",
-    heroEyebrow: "Sóc Trăng coast · NASA Earth data",
+    heroEyebrow: "Sóc Trăng coast · rain, salt and satellite data",
   heroH: "Plan your next 12 months.",
   heroP: "Rice, shrimp or upland crops, ranked for your area and your priorities, with NASA rain, heat and field-greenness data.",
   heroCta: "Choose your area on the map",
@@ -222,7 +222,7 @@ Object.assign(STR.en, {
 });
 Object.assign(STR.vi, {
   navArea: "Khu vực", navPri: "Điều bạn cần", navCards: "Luân canh", navPlan: "Kế hoạch 12 tháng", navLab: "Tự xếp lịch mùa vụ",
-    heroEyebrow: "Ven biển Sóc Trăng · Dữ liệu Trái Đất của NASA",
+    heroEyebrow: "Ven biển Sóc Trăng · số liệu mưa, mặn và vệ tinh",
   heroH: "Lên kế hoạch cho 12 tháng tới.",
   heroP: "Lúa, tôm hay cây màu, xếp hạng theo khu vực và điều bạn cần, dựa trên dữ liệu mưa, nhiệt độ và độ xanh đồng ruộng của NASA.",
   heroCta: "Chọn khu vực của bạn trên bản đồ",
