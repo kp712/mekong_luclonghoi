@@ -284,6 +284,7 @@ const CHECKS = [
     await page.waitForSelector('#v3.on');
     assert(await page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields.length) === 0, 'Xem thử saved a field');
     assert(/1 ha/.test(await page.locator('#cards .card:visible .cs-h').first().textContent()), 'cards not per 1 ha');
+    assert(await page.locator('#cards .card:visible > .vs-now .vs-ask').count() >= 1, 'no "which crop do you grow" prompt on the card face when no crop is picked');
     const again = async (n) => { await page.locator('#dClose').click(); await page.locator('.sg-pin .sg-pin-btn').nth(n).evaluate(b => b.click());   // the map zooms to the chosen area, so a pin can be off screen await page.waitForSelector('#v1.on');
       await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 }); await page.locator('#fCancel').click(); };
     await again(2);   // another area asks again
