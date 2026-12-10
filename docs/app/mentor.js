@@ -18,7 +18,7 @@ const Hub = (() => {
   const store = (k, v) => (v === undefined ? Prefs.getJson(k, null) : (Prefs.setJson(k, v), null));
   const T = {
     btn: { vi: "Công cụ", en: "Tools" }, close: { vi: "Đóng", en: "Close" },
-    tabs: { field: { vi: "Ruộng của tôi", en: "My field" }, var: { vi: "Giống lúa", en: "Rice varieties" }, src: { vi: "Kiểm tra nguồn", en: "Check sources" },
+    tabs: { field: { vi: "Tính thử thiệt hại", en: "Quick estimate" }, var: { vi: "Giống lúa", en: "Rice varieties" }, src: { vi: "Kiểm tra nguồn", en: "Check sources" },
             col: { vi: "Ý nghĩa màu", en: "Colours" }, fb: { vi: "Phản hồi", en: "Feedback" }, live: { vi: "Dữ liệu mới", en: "Live data" } },
     area: { vi: "Khu vực", en: "Area" }, rot: { vi: "Luân canh bạn đang làm hoặc muốn làm", en: "Rotation you do or want" },
     variety: { vi: "Giống lúa", en: "Rice variety" }, anyVar: { vi: "Chưa chọn", en: "Not chosen" },

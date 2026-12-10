@@ -50,7 +50,7 @@ plHow: [
 });
 Object.assign(STR.vi, {
 plTabsL: "Chế độ xem", plTabExplore: "Khám phá", plTabLab: "Tự thiết kế & chấm điểm lịch mùa vụ",
-plEyebrow: "Thử kế hoạch", plH: "Tự vẽ lịch mùa vụ 12 tháng của bạn",
+plEyebrow: "Tự xếp lịch mùa vụ", plH: "Tự vẽ lịch mùa vụ 12 tháng của bạn",
 plIntro: "Chọn khu vực, tô cây trồng cho từng tháng, rồi xem điểm theo đúng quy tắc chấm thẻ của ứng dụng.",
 plStep1: "Khu vực của bạn", plStep2: "Bắt đầu từ", plBlank: "Lịch trống", plFromRec: "Hoặc bắt đầu từ một kế hoạch gợi ý",
 plStep3: "Tô lịch mùa vụ", plPaintHint: "Chọn cọ, rồi chạm vào một tháng. Trên máy tính, bạn cũng có thể kéo qua nhiều tháng.",

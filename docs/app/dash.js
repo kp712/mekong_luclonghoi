@@ -28,7 +28,7 @@ const Dash = (() => {
       addShort: "Thêm ruộng", welcome: "Chào mừng! Hãy tạo ruộng đầu tiên", welcomeP: "Bạn chưa có ruộng nào. Tạo ruộng để xem lịch làm, nước mặn và tiền lời của ruộng mình.",  create: "Tạo ruộng",
       waterNow: "Nước trong ruộng tháng này", perCong: "triệu đồng mỗi công mỗi năm", perCongS: "tr/công", tapPlanS: "Kế hoạch 12 tháng", ninoShort: "Năm nay có thể hạn mặn (El Niño). Mặn có thể đến sớm hơn.",
       saltNowA: "Độ mặn trong ruộng, tháng này", chartH: "Mặn và mưa trong 12 tháng", chartL: "Biểu đồ độ mặn và lượng mưa theo tháng", rainM: "Mưa", safeH: "Tháng có cây trồng an toàn mặn", safeL: "tháng",
-      nums: "Số liệu khu vực", cropsY: "Vụ/năm thấy từ vệ tinh", rainY: "Mưa cả năm", needY: "Cây cần nước cả năm", kL: "hệ số sông → ruộng", rankH: "Cách trồng hợp nhất", rankSrc: "Điểm 1–5 theo câu trả lời của bạn", ninoH: "El Niño năm nay", aheadH: "Mùa tới",
+      nums: "Số liệu khu vực", cropsY: "Vụ/năm thấy từ vệ tinh", rainY: "Mưa cả năm", needY: "Cây cần nước cả năm", kL: "hệ số sông → ruộng", rankH: "Cách trồng hợp nhất", rankSrc: "Điểm 1–5 theo câu trả lời của bạn", ninoH: "El Niño năm nay", aheadH: "Mùa tới", aheadHow: "Cách tính, nguồn và lưu ý",
       eyebrow: "Bờ biển Sóc Trăng · dữ liệu NASA", brand: "Ruộng của tôi", lead: "Các ruộng bạn đã lập kế hoạch. Chạm vào một ruộng để xem lại kế hoạch đã chọn.",
       add: "Thêm ruộng trên bản đồ", emptyP: "Chọn khu vực trên bản đồ, trả lời vài câu, rồi chọn cách luân canh. Kế hoạch sẽ được lưu ở đây.",
       monthOn: (m) => `Tháng ${m} trên ruộng của bạn`, nextM: (m) => `Tháng ${m}`,
@@ -82,7 +82,7 @@ const Dash = (() => {
       addShort: "Add field", welcome: "Welcome! Please create your first field", welcomeP: "You have no fields yet. Create one to see your jobs, salty water and profit for your field.",  create: "Create a field",
       waterNow: "Water in your field this month", perCong: "million ₫ per công per year", perCongS: "M₫/công", tapPlanS: "12-month plan", ninoShort: "This may be a drought-and-salt year (El Niño). Salt may come earlier.",
       saltNowA: "Salt in the field, this month", chartH: "Salt and rain over 12 months", chartL: "Chart of salt and rain by month", rainM: "Rain", safeH: "Crop months safe from salt", safeL: "months",
-      nums: "Area numbers", cropsY: "Crops/year seen by satellite", rainY: "Rain in a year", needY: "Crop water need in a year", kL: "river → field factor", rankH: "Best-fitting plans", rankSrc: "Scores 1–5 from your answers", ninoH: "El Niño this year", aheadH: "The season ahead",
+      nums: "Area numbers", cropsY: "Crops/year seen by satellite", rainY: "Rain in a year", needY: "Crop water need in a year", kL: "river → field factor", rankH: "Best-fitting plans", rankSrc: "Scores 1–5 from your answers", ninoH: "El Niño this year", aheadH: "The season ahead", aheadHow: "Method, source and notes",
       eyebrow: "Sóc Trăng coast · NASA data", brand: "My fields", lead: "Fields you have planned. Tap one to see the plan you chose.",
       add: "Add a field on the map", emptyP: "Pick your area on the map, answer a few questions, then choose a rotation. The plan is saved here.",
       monthOn: (m) => `Month ${m} on your field`, nextM: (m) => `Month ${m}`,
@@ -131,7 +131,7 @@ const Dash = (() => {
     rice: '<path d="M12 21V8"/><path d="M12 8c-2.4-.6-3.6-2.4-3.6-5 2.4.6 3.6 2.4 3.6 5Z"/><path d="M12 8c2.4-.6 3.6-2.4 3.6-5-2.4.6-3.6 2.4-3.6 5Z"/><path d="M12 14c-2.4-.6-3.6-2.4-3.6-5"/><path d="M12 14c2.4-.6 3.6-2.4 3.6-5"/>',
     shrimp: '<path d="M4 16c.8-6 5.6-10 11.5-9.2 3.2.4 4 3.4 2 5.2-1.8 1.7-4.6 1-5.8 3.2L9 20"/><path d="M4 16l3 1"/><circle cx="16" cy="9.5" r=".6"/>',
     upland: '<path d="M12 21v-8"/><path d="M12 13c-4.2 0-6.2-3-6.2-7 4.2 0 6.2 3 6.2 7Z"/><path d="M12 15c0-4 2-6 6-6 0 4-2 6-6 6Z"/>',
-    fallow: '<path d="M4 12h3"/><path d="M10.5 12h3"/><path d="M17 12h3"/>',
+    fallow: '<path d="M3 18h18"/><path d="M5.5 14h13"/><path d="M8 10h8"/>',
     warn: '<path d="M12 3.5 21.5 20h-19L12 3.5Z"/><path d="M12 10v4.5"/><path d="M12 17.4v.1"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', basket: '<path d="M3.5 10h17l-2 9.5h-13L3.5 10Z"/><path d="M8 10l3-6M16 10l-3-6M9 14v2.5M12 14v2.5M15 14v2.5"/>',
     coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M14.6 9.2c-.4-.9-1.3-1.4-2.6-1.4-1.6 0-2.6.7-2.6 1.8 0 2.6 5.2 1.2 5.2 3.8 0 1.1-1.1 1.8-2.6 1.8-1.3 0-2.2-.6-2.6-1.5"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
@@ -285,7 +285,11 @@ const Dash = (() => {
   const MLONG = (m) => (lang() === "vi" ? "Tháng " + (m + 1) : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m]);
   /* the season ahead: the KTTV salt forecast now; the planting window and the rain outlook join it (Ahead, ahead.js). Hidden when nothing is current. */
   const aheadParts = (f) => ({ sf: Ahead.salt(f.site), ro: Ahead.outlook(f.site), pw: Ahead.planting(siteOf(f.site).region) });
-  const aheadText = (f) => { const { sf, ro, pw } = aheadParts(f); return (sf ? `<p class="a-mut">${esc(L(sf))}</p>${sf.risk ? `<p class="a-mut">${esc(L(sf.risk))}</p>` : ""}` : "") + (ro ? `<p class="a-mut">${esc(L(ro))}</p>` : "") + (pw ? `<p class="a-mut">${esc(L(pw))}</p>` : "") };
+  /* one sentence per line, the rest (method, thresholds, notes) under a fold */
+  const aheadText = (f) => { const { sf, ro, pw } = aheadParts(f), one = (x) => { const t = L(x), i = t.search(/\.\s/); return i < 0 ? t : t.slice(0, i + 1) };
+    const parts = [sf, sf && sf.risk, ro, pw].filter(Boolean); if (!parts.length) return "";
+    const rest = [ro, pw].filter((x) => x && L(x) !== one(x));
+    return parts.map((x) => `<p class="a-mut">${esc(one(x))}</p>`).join("") + (rest.length ? `<details class="fold"${Folds.attrs("ahead")}><summary>${esc(T("aheadHow"))}</summary>${rest.map((x) => `<p class="a-mut">${esc(L(x))}</p>`).join("")}</details>` : "") };
   const aheadSrc = (f) => { const { sf, ro, pw } = aheadParts(f); return [sf && "KTTV", ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean).join(" · ") };
   const priceNote = () => { const p = Ahead.price(); return p ? `<p class="a-mut">${esc(L(p))}</p>` : "" };  // beside the profit figures; they do not move with it
   const aheadTile = (f) => { const b = aheadText(f); return b ? tile("ahead", "a-g10", esc(T("aheadH")), b, aheadSrc(f)) : "" };
@@ -456,7 +460,7 @@ const Dash = (() => {
         <p class="a-key"><span><i class="k rn"></i>${esc(T("rainM"))} (CHIRPS)</span><span><i class="k lf"></i>${esc(T("needH"))} (ERA5)</span></p>
         ${nd.length ? `<h5 class="z-h">${esc(T("ndviH"))}</h5><div class="z-nd">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%" title="${MS()[i]}: ${v == null ? "–" : nf(v, 2)}"></i>`).join("")}</div><p class="a-mut">${esc(T("seen")(nf(s.crops, 1)))}</p>` : ""}`; }
       case "rank": return `<div class="dv-opts-list">${d.r.map(({ c: y, s: sc, no }) => `<div class="dv-optc${y.id === f.rot ? " cur" : ""}${no ? " no" : ""}"><div class="dv-optt"><b>${esc(L(y.name))}</b>${no ? `<small class="a-no">${esc(T("notHere"))}</small>` : ""}<small>${esc(L(y.calendar))}</small><span class="sd-chip">${esc(T("fit"))} ${nf(sc, 1)}/5</span>${whyFit(y, f)}</div>
-        ${y.id === f.rot ? `<span class="sd-chip lv-low">${esc(T("current"))}</span>` : `<button type="button" class="btn gold" data-use="${y.id}">${esc(T("use"))}</button>`}</div>`).join("")}</div><p class="a-src">${esc(T("rankSrc"))}</p>`;
+        ${y.id === f.rot ? `<span class="sd-chip lv-low">${esc(T("current"))}</span>` : `<button type="button" class="btn${y.id === (d.r.find((x) => !x.no) || {c: {}}).c.id ? " gold" : ""}" data-use="${y.id}">${esc(T("use"))}</button>`}</div>`).join("")}</div><p class="a-src">${esc(T("rankSrc"))}</p>`;
       case "rib": return `${ribbon(f, c)}<p class="sd-note">${esc(T("tapMonth"))}</p>${planTable(f, c)}<p class="a-src">${esc(T("est"))}</p>`;
       case "nino": { const ty = d.t, tr = s.rain || [], er = (s.el && s.el.rain) || [], mr = Math.max(1, ...tr, ...er);
         return `${ninoPct()}<p class="a-mut">${esc(L(DATA.outlook && DATA.outlook.text))}</p>
@@ -697,23 +701,23 @@ const Dash = (() => {
      The simulation only changes the date on show; it never saves, ticks months or writes files (Season.real() is used for those). */
   Object.assign(W.vi, {
     demoB: "Xem thử với ruộng mẫu", demoP: "Ruộng mẫu ở khu vực Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
-    navLabel: "Các trang", waterW: (w) => `Nước ${w.toLowerCase()}`, navToday: "Hôm nay", navSeason: "Mùa vụ", navPlan: "Kế hoạch", navData: "Số liệu", navFields: "Ruộng", navMore: "Thêm", moreDet: "Chi tiết: mưa, sâu bệnh, tiền lời, nhắc việc",
-    moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ ĐBSCL", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Giống, nguồn, màu, góp ý", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt", moreSetS: "Cỡ chữ, nền sáng hoặc tối, hướng dẫn",
+    navLabel: "Các trang", waterW: (w) => `Nước ${w.toLowerCase()}`, navToday: "Hôm nay", navSeason: "Mùa vụ", navPlan: "Kế hoạch", navData: "Số liệu", navFields: "Ruộng", navMore: "Khác", moreDet: "Chi tiết: mưa, sâu bệnh, tiền lời, nhắc việc",
+    moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ ĐBSCL", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt", moreSetS: "Cỡ chữ, nền sáng hoặc tối, hướng dẫn",
     clkToday: "Bây giờ", clkNow: "Bây giờ", clkSim: (y) => `Xem thử năm ${y}`, clkPlay: (y) => `Chạy thử ${y} năm tới`, clkPause: "Tạm dừng", clkReset: "Về hôm nay", navNeed: "Tạo ruộng trước, rồi lịch mùa vụ sẽ hiện ở đây.", clkOpen: "Xem trước", clkShut: "Thu gọn", clkPrev: "Lùi một tuần", clkNext: "Lật sang tuần sau", clkSlider: (y) => `Kéo để xem thử một ngày trong ${y} năm tới`,
     hzH: "Xem thử bao xa", hzL: (y) => `${y} năm`,
     clkNote: (y2) => `Đang xem thử: không lưu gì. Mưa, nước và độ mặn là trung bình nhiều năm, không phải dự báo.${y2 ? " Năm 2–3 dùng năm điển hình (dự báo El Niño chỉ cho mùa này)." : ""}`,
     heroRest: "Ruộng đang nghỉ", dayOf: (a, b) => `ngày ${a}/${b}`, daysTo: { R: "ngày nữa gặt", S: "ngày nữa thu tôm", U: "ngày nữa thu hoạch" }, daysSow: (k, n) => `ngày nữa ${k === "S" ? "thả" : "sạ"} ${n}`,
     enteredA: (d) => `nhập ngày ${d}`, sowA: (d) => `sạ ≈ ${d}`, stockA: (d) => `thả ≈ ${d}`, harA: (d) => `thu ≈ ${d}`, restEnd: "Nghỉ đến hết 12 tháng", nextMark: "Việc sắp tới",
     afterL: (n, d) => `Sau đó: ${n}, bắt đầu ≈ ${d}`, afterRest: (r) => `nghỉ ${r}`, afterNone: "Sau đó: cho ruộng nghỉ", restFrom: (d) => `nghỉ từ ${d}`,
-    heroSrc: "Ngày là ước tính từ lịch vụ và số tuần bạn nhập. Lúa 90–100 ngày; bón thúc 7–10, 18–22, 38–42 ngày sau sạ; rút nước 7–15 ngày trước gặt (hướng dẫn kỹ thuật).",
+    heroSrc0: "Ngày là ước tính từ lịch vụ và số tuần bạn nhập.", heroSrc: "Ngày là ước tính từ lịch vụ và số tuần bạn nhập. Lúa 90–100 ngày; bón thúc 7–10, 18–22, 38–42 ngày sau sạ; rút nước 7–15 ngày trước gặt (hướng dẫn kỹ thuật).",
     mk: { top1: "Bón thúc lần 1", top2: "Bón thúc lần 2", top3: "Bón thúc lần 3", drain: "Rút nước trước khi gặt" },
     todoH: "Việc cần làm", todoNow: (m) => `Tháng ${m}`, todoNext: (m) => `Tháng ${m}`, planL: "Cách trồng",
     pestH: "Sâu bệnh tháng này", pestLv: { lo: "Thấp", mid: "Vừa", hi: "Cao" }, pestWord: (l) => `Áp lực sâu bệnh: ${l}`,
     pestWho: { R: "Rầy nâu trên lúa", S: "Bệnh tôm khi trời nóng", U: "Sâu hại cây màu", "-": "Ruộng nghỉ" },
     pestWhy: { R: (t) => `Nhiệt độ trung bình ${t} °C. Rầy nâu phát triển đủ ở 25–30 °C, không lớn được ở 20 °C và 35 °C.`, S: (h) => `${h} ngày từ 35 °C trở lên trong tháng. Không có ngày nào thì vẫn tính mức nền (ước tính của nhóm).`, U: "Chưa có số liệu sâu cây màu theo nhiệt độ, nên tính ở mức cao.", "-": "Không có lúa trong ruộng: vòng đời rầy nâu bị cắt." },
-    pestYr: "12 tháng tới", pestScore: (x) => `Điểm ít sâu bệnh của kế hoạch: ${x}/5`, pestBreak: (n) => `${n} tháng nghỉ hoặc cây khác cắt vòng đời rầy.`,
+    pestYr: "12 tháng tới", pestThr: "Vạch đứt: từ vạch trở lên là Cao", pestScore: (x) => `Điểm ít sâu bệnh của kế hoạch: ${x}/5`, pestBreak: (n) => `${n} tháng nghỉ hoặc cây khác cắt vòng đời rầy.`,
     pestSrc: "Ước tính từ nhiệt độ (số liệu ERA5), trung bình nhiều năm, không phải dự báo.", pestSrcN: "Ước tính từ nhiệt độ (số liệu ERA5) của một năm hạn mặn (El Niño).",
-    tilesH: "Nước và cây tháng này", tRain: "Mưa", tNeed: "Cây cần", tGreen: "Độ xanh", tShort: (n) => `thiếu ${n} mm`, tOk: "mưa đủ", tNd: "0 đến 1, cao là xanh",
+    tilesH: "Nước và cây tháng này", tRain: "Mưa", tNeed: "Cây cần", tEt: "nước bay hơi, tính từ thời tiết", tFrom: "Nguồn: ", tSrcR: "CHIRPS (vệ tinh)", tSrcE: "ERA5 (thời tiết)", tSrcG: "vệ tinh NASA (HLS)", tGreen: "Độ xanh", tShort: (n) => `thiếu ${n} mm`, tOk: "mưa đủ", tNd: "0 đến 1, cao là xanh",
     tAvg: (y) => `Trung bình nhiều năm${y ? " · năm El Niño" : ""}. Không phải dự báo.`,
     nowQ: "Ruộng đang có gì bây giờ?", nowWhy: "Kế hoạch 12 tháng bắt đầu từ hôm nay và từ vụ đang có trên ruộng.",
     nowK: { R: "Lúa", S: "Tôm", U: "Cây màu", "-": "Đang trống" }, nowLeft: "Còn bao lâu nữa thì thu hoạch?",
@@ -727,7 +731,7 @@ const Dash = (() => {
     nextOk: (n, mo) => `Vụ sau: ${n}, ${mo}`, nextLate: (n, mo) => `Vụ sau: ${n} sạ muộn ${mo}`, nextWait: (mo, n) => `Vụ sau: chờ đến ${mo} (${n})`, nextNone: "Vụ sau: cho ruộng nghỉ",
     nowSrc: "Lúa thường 90–100 ngày (hướng dẫn kỹ thuật). Ngày thu là ước tính.", nowSrc2: "Ngày thu là ước tính từ số tuần bạn nhập.", nowFree: "Kế hoạch bắt đầu ngay tháng này.",
     nowSave: "Lưu", nowLater: "Để sau", nowSaved: "Đã lưu. Kế hoạch bắt đầu từ hôm nay.", nowEdit: "Sửa vụ đang trồng",
-    nowAskH: "Ruộng đang có gì?", nowAskP: "Trả lời 2 câu để kế hoạch bắt đầu đúng từ hôm nay: đang trồng gì, còn bao lâu nữa thu hoạch.", nowAskB: "Trả lời",
+    nowAskH: "Ruộng đang có gì?", nowAskP: "Trả lời 2 câu để kế hoạch bắt đầu đúng từ hôm nay: đang trồng gì, còn bao lâu nữa thu hoạch.", nowAskB: "Trả lời", nowAskH2: "Còn bao lâu nữa thu hoạch?", nowAskP2: (n) => `Bạn đã nhập ruộng đang có ${n}. Cho biết còn mấy tuần; trước đó thẻ bên dưới chỉ theo lịch chung.`,
     nowFlow: "Chưa trả lời thì kế hoạch giả định ruộng đang theo đúng lịch vụ.",
     waitJob: "Chờ vụ sau: không kịp sạ vụ này", lateSow: (n) => `Sạ muộn ${n}: dùng giống ngắn ngày (90–100 ngày)`,
     seasH: "Mùa vụ 12 tháng", stDone: "Xong", stNow: "Đang ở đây", stNext: "Sắp tới", stRest: "Cho ruộng nghỉ", stWait: "Chờ vụ sau",
@@ -738,22 +742,22 @@ const Dash = (() => {
   Object.assign(W.en, {
     demoB: "Try a sample field", demoP: "A sample field in the Mỹ Xuyên area, with rice 6 weeks from harvest. You can delete it any time.", demoN: "Sample field",
     navLabel: "Pages", waterW: (w) => `${w} water`, navToday: "Today", navSeason: "Season", navPlan: "Plan", navData: "Data", navFields: "Fields", navMore: "More", moreDet: "Details: rain, pests, profit, reminders",
-    moreData: "Field data", moreDataS: "Rain, salt, crop and profit by month", moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreLab: "Plan Lab", moreLabS: "Paint your own 12-month calendar and see its score", moreTools: "Tools", moreToolsS: "Varieties, sources, colours, feedback", moreSrc: "Data sources", moreSrcS: "Where the numbers come from", moreSet: "Settings", moreSetS: "Text size, light or dark, the guided tour",
+    moreData: "Field data", moreDataS: "Rain, salt, crop and profit by month", moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreLab: "Plan Lab", moreLabS: "Paint your own 12-month calendar and see its score", moreTools: "Tools", moreToolsS: "Quick estimate, varieties, sources, colours, feedback", moreSrc: "Data sources", moreSrcS: "Where the numbers come from", moreSet: "Settings", moreSetS: "Text size, light or dark, the guided tour",
     clkToday: "Now", clkNow: "Now", clkSim: (y) => `Preview · year ${y}`, clkPlay: (y) => `Play the next ${y} year${y > 1 ? "s" : ""}`, clkPause: "Pause", clkReset: "Back to today", navNeed: "Create a field first. Then your season plan shows here.", clkOpen: "Look ahead", clkShut: "Close", clkPrev: "Back one week", clkNext: "Flip to next week", clkSlider: (y) => `Drag to preview a day in the next ${y} year${y > 1 ? "s" : ""}`,
     hzH: "How far to preview", hzL: (y) => `${y} yr`,
     clkNote: (y2) => `Preview only: nothing is saved. Rain, water and salt are long-term averages, not a forecast.${y2 ? " Years 2–3 use the typical year (the El Niño outlook covers this season only)." : ""}`,
     heroRest: "Field is resting", dayOf: (a, b) => `day ${a}/${b}`, daysTo: { R: "days to harvest", S: "days to shrimp harvest", U: "days to harvest" }, daysSow: (k, n) => `days to ${k === "S" ? "stock" : "sow"} ${n}`,
     enteredA: (d) => `entered ${d}`, sowA: (d) => `sow ≈ ${d}`, stockA: (d) => `stock ≈ ${d}`, harA: (d) => `harvest ≈ ${d}`, restEnd: "Rests to the end of the 12 months", nextMark: "Next step",
     afterL: (n, d) => `Then: ${n}, starting ≈ ${d}`, afterRest: (r) => `rest ${r}`, afterNone: "Then: the field rests", restFrom: (d) => `rest from ${d}`,
-    heroSrc: "Dates are estimates from the crop calendar and the weeks you entered. Rice takes 90–100 days; top-dress at 7–10, 18–22 and 38–42 days after sowing; drain 7–15 days before harvest (technical guide).",
+    heroSrc0: "Dates are estimates from the crop calendar and the weeks you entered.", heroSrc: "Dates are estimates from the crop calendar and the weeks you entered. Rice takes 90–100 days; top-dress at 7–10, 18–22 and 38–42 days after sowing; drain 7–15 days before harvest (technical guide).",
     mk: { top1: "First top-dressing", top2: "Second top-dressing", top3: "Third top-dressing", drain: "Drain before harvest" },
     todoH: "What to do", todoNow: (m) => MLONG(m - 1), todoNext: (m) => MLONG(m - 1), planL: "Rotation",
     pestH: "Pests this month", pestLv: { lo: "Low", mid: "Medium", hi: "High" }, pestWord: (l) => `Pest pressure: ${l}`,
     pestWho: { R: "Brown planthopper on rice", S: "Shrimp disease in hot spells", U: "Upland crop pests", "-": "Field resting" },
     pestWhy: { R: (t) => `Mean temperature ${t} °C. Brown planthoppers develop fully at 25–30 °C and fail to grow at 20 °C and 35 °C.`, S: (h) => `${h} days at or above 35 °C this month. With none, a base level still counts (team estimate).`, U: "No temperature data for upland pests yet, so it counts as high.", "-": "No rice in the field: the brown planthopper cycle is broken." },
-    pestYr: "Next 12 months", pestScore: (x) => `Plan's fewer-pests score: ${x}/5`, pestBreak: (n) => `${n} rest or other-crop months break the planthopper cycle.`,
+    pestYr: "Next 12 months", pestThr: "Dashed line: High starts at the line", pestScore: (x) => `Plan's fewer-pests score: ${x}/5`, pestBreak: (n) => `${n} rest or other-crop months break the planthopper cycle.`,
     pestSrc: "Estimated from temperature (ERA5 data), a long-term average, not a forecast.", pestSrcN: "Estimated from temperature (ERA5 data) in a dry, salty (El Niño) year.",
-    tilesH: "Water and crops this month", tRain: "Rain", tNeed: "Crops need", tGreen: "Greenness", tShort: (n) => `${n} mm short`, tOk: "rain is enough", tNd: "0 to 1, high is green",
+    tilesH: "Water and crops this month", tRain: "Rain", tNeed: "Crops need", tEt: "water lost to the air, from weather", tFrom: "Source: ", tSrcR: "CHIRPS (satellite)", tSrcE: "ERA5 (weather)", tSrcG: "NASA satellite (HLS)", tGreen: "Greenness", tShort: (n) => `${n} mm short`, tOk: "rain is enough", tNd: "0 to 1, high is green",
     tAvg: (y) => `Long-term average${y ? " · El Niño year" : ""}. Not a forecast.`,
     nowQ: "What is in the field now?", nowWhy: "The 12-month plan starts today, from the crop in your field now.",
     nowK: { R: "Rice", S: "Shrimp", U: "Upland crop", "-": "Empty" }, nowLeft: "How long until harvest?",
@@ -767,7 +771,7 @@ const Dash = (() => {
     nextOk: (n, mo) => `Next: ${n}, ${mo}`, nextLate: (n, mo) => `Next: ${n} sown late, ${mo}`, nextWait: (mo, n) => `Next: wait until ${mo} (${n})`, nextNone: "Next: the field rests",
     nowSrc: "Rice usually takes 90–100 days (technical guide). Harvest dates are estimates.", nowSrc2: "Harvest date is an estimate from the weeks you entered.", nowFree: "The plan starts this month.",
     nowSave: "Save", nowLater: "Later", nowSaved: "Saved. The plan now starts today.", nowEdit: "Edit the crop in the field",
-    nowAskH: "What is in your field?", nowAskP: "Answer 2 questions so the plan starts from today: what grows now, and how long until harvest.", nowAskB: "Answer",
+    nowAskH: "What is in your field?", nowAskP: "Answer 2 questions so the plan starts from today: what grows now, and how long until harvest.", nowAskB: "Answer", nowAskH2: "How long until harvest?", nowAskP2: (n) => `You entered ${n} in the field now. Tell us the weeks left; until then the card below follows the general calendar.`,
     nowFlow: "If you skip this, the plan assumes the field follows the usual crop calendar.",
     waitJob: "Wait for the next season: too late to sow this one", lateSow: (n) => `Sow ${n} late: use a short variety (90–100 days)`,
     seasH: "Your 12 months", stDone: "Done", stNow: "You are here", stNext: "Coming", stRest: "Rest the field", stWait: "Wait for the next season",
@@ -827,9 +831,11 @@ const Dash = (() => {
     return d;
   }
   const flowCtx = () => { const A = window.App, s = A && A.site && A.site(); return { site: s ? s.id : null, nino: !!(A && A.mode && A.mode() === "elnino"), card: null } };
+  /* what the add-field form said grows in the season running now (null when it said nothing usable) */
+  const formKind = (f) => { const k = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 0, 0][Season.real().getMonth()], v = f.seasons && f.seasons[k]; return v && v !== "-" && T("nowK")[v] ? v : null };
   function nowSheet(open) {
     const f = fieldSel(); if (!f) return;
-    if (open) shNow = Season.valid(f.now) ? { ...f.now, weeks: Season.growing(f.now) ? Season.weeksLeft(f.now) : 0 } : null;
+    if (open) shNow = Season.valid(f.now) ? { ...f.now, weeks: Season.growing(f.now) ? Season.weeksLeft(f.now) : 0 } : formKind(f) ? nwApply({}, { dataset: { nw: "k", v: formKind(f) } }) : null;
     sheet(`<div class="nw nw-sheet">${nowForm(shNow, { site: f.site, nino: isNino(f), card: cardOf(f) }, false)}
       <div class="dv-acts"><button type="button" class="btn gold" id="nsSave" data-dv="nwsave"${shNow && shNow.k ? "" : " disabled"}>${ic("check", 16)}<span>${esc(T("nowSave"))}</span></button><button type="button" class="btn" data-dv="close"><span>${esc(T("nowLater"))}</span></button></div></div>`);
   }
@@ -893,7 +899,7 @@ const Dash = (() => {
         ${nx ? `<p class="hx-row">${ic("cal", 18)}<span><small>${esc(T("nextMark"))}</small><b>${esc(T("mk")[nx.k])} · ${esc(fDs(nx.date))}</b></span></p>` : ""}
         <p class="hx-row">${ic("chev", 18)}<span><b>${esc(then)}</b></span></p>
         ${r.cur ? `<button type="button" class="btn hx-edit" data-dv="nownow">${ic("edit", 16)}<span>${esc(T("nowEdit"))}</span></button>` : ""}
-        <p class="hx-src">${esc(T("heroSrc"))}</p></section>`;
+        <p class="hx-src">${esc(T(k === "R" ? "heroSrc" : "heroSrc0"))}</p></section>`;
     }
     const nx = a.next, prev = [...c.runs].reverse().find((x) => +x.har < +d), from = prev ? prev.har : Season.mStart(c.a0), to = nx ? nx.sow : Season.mEnd(c.a0 + 11);
     const frac = Math.min(1, Math.max(0, (d - from) / (to - from || 1))), pct = (frac * 100).toFixed(1);
@@ -903,7 +909,7 @@ const Dash = (() => {
       <div class="hx-bar" aria-hidden="true"><span class="hx-fill" style="width:${pct}%"></span><span class="hx-dot" style="left:${pct}%"></span></div>
       <p class="hx-ends"><span>${esc(T("restFrom")(fDs(from)))}</span><span>${nx ? esc(T(nx.k === "S" ? "stockA" : "sowA")(fDs(nx.sow))) : ""}</span></p>
       ${nx && nx.late ? `<p class="hx-row">${ic("seed", 18)}<span><b>${esc(T("lateSow")(runName(c, nx.code)))}</b></span></p>` : ""}
-      <p class="hx-src">${esc(T("heroSrc"))}</p></section>`;
+      <p class="hx-src">${esc(T("heroSrc0"))}</p></section>`;
   }
   function todo(f, x) {
     const { c } = x, it = [], nino = x.nino, k0 = c.months[CM][0], k1 = c.months[x.nm][0];
@@ -921,9 +927,9 @@ const Dash = (() => {
     const meter = (p, cls) => `<span class="t-meter ${cls}" aria-hidden="true"><i style="width:${Math.round(Math.min(1, Math.max(0, p)) * 100)}%"></i></span>`;
     const tl = (ico, h, v, u, sub, src, cls, mt) => `<div class="t-tile ${cls || ""}"><span class="t-th"><span class="t-tic" aria-hidden="true">${ic(ico, 14)}</span>${esc(h)}</span><b class="t-tv">${v}<small>${esc(u)}</small></b>${mt || ""}<span class="t-ts">${esc(sub)}</span><span class="t-src">${esc(src)}</span></div>`;
     return `<section class="t-card t-tiles" aria-labelledby="tTlH"><h3 class="t-k" id="tTlH">${ic("drop", 18)}<span>${esc(T("tilesH"))} · ${esc(MLONG(m))}</span></h3>
-      <div class="t-grid">${r != null ? tl("drop", T("tRain"), big(r), "mm", short > 0 ? T("tShort")(short) : T("tOk"), "CHIRPS", short > 0 ? "tc-dry" : "tc-wet", meter(e ? r / e : 1, "m-rain")) : ""}
-        ${e != null ? tl("sun", T("tNeed"), big(e), "mm", "ET₀", "ERA5", "tc-need", meter(1, "m-sun")) : ""}
-        ${g != null ? tl("rice", T("tGreen"), nf(g, 2), "", T("tNd"), "NASA HLS-VI NDVI", "tc-green", meter(g, "m-green")) : ""}</div>
+      <div class="t-grid">${r != null ? tl("drop", T("tRain"), big(r), "mm", short > 0 ? T("tShort")(short) : T("tOk"), T("tFrom") + T("tSrcR"), short > 0 ? "tc-dry" : "tc-wet", meter(e ? r / e : 1, "m-rain")) : ""}
+        ${e != null ? tl("sun", T("tNeed"), big(e), "mm", T("tEt"), T("tFrom") + T("tSrcE"), "tc-need", meter(1, "m-sun")) : ""}
+        ${g != null ? tl("rice", T("tGreen"), nf(g, 2), "", T("tNd"), T("tFrom") + T("tSrcG"), "tc-green", meter(g, "m-green")) : ""}</div>
       <p class="t-note">${esc(T("tAvg")(nino))}</p></section>`;
   }
   /* pests: Score.monthPest (score.js, checked against build.py), on the plan window, plus the numbers its text names */
@@ -947,7 +953,7 @@ const Dash = (() => {
       <div class="ps-now"><span class="ps-ic" aria-hidden="true">${ic(KI[now.k] || "bug", 30)}</span><div><b class="ps-lv">${esc(T("pestLv")[lv])}</b><span class="ps-who">${esc(T("pestWho")[now.k])}</span></div>
         <span class="ps-gauge" role="img" aria-label="${esc(T("pestWord")(T("pestLv")[lv]))}"><i class="g-lo"></i><i class="g-mid"></i><i class="g-hi"></i></span></div>
       <p class="ps-why">${esc(whyT)}</p>
-      <div class="ps-yr"><span class="ps-yh">${esc(T("pestYr"))}</span><div class="ps-bars" aria-hidden="true">${bars}</div></div>
+      <div class="ps-yr"><span class="ps-yh">${esc(T("pestYr"))}</span><div class="ps-bars" aria-hidden="true">${bars}</div><small class="a-mut">${esc(T("pestThr"))}</small></div>
       ${sc != null || brk ? `<p class="ps-sc">${sc != null ? `<b>${esc(T("pestScore")(nf(sc, 1)))}</b>` : ""}${brk ? `<span>${esc(T("pestBreak")(brk))}</span>` : ""}</p>` : ""}
       <p class="t-note">${esc(T(isNino(f) ? "pestSrcN" : "pestSrc"))}</p></section>`;
   }
@@ -960,7 +966,7 @@ const Dash = (() => {
   }
   function todayPage(f) {
     const x = facts(f), { c } = x;
-    const ask = Season.valid(f.now) ? "" : `<section class="t-card t-ask" aria-labelledby="tAkH"><span class="t-aki" aria-hidden="true">${ic("rice", 28)}</span><div><h3 id="tAkH">${esc(T("nowAskH"))}</h3><p>${esc(T("nowAskP"))}</p></div>
+    const fk = formKind(f), ask = Season.valid(f.now) ? "" : `<section class="t-card t-ask" aria-labelledby="tAkH"><span class="t-aki" aria-hidden="true">${ic("rice", 28)}</span><div><h3 id="tAkH">${esc(fk ? T("nowAskH2") : T("nowAskH"))}</h3><p>${esc(fk ? T("nowAskP2")(T("nowK")[fk].toLowerCase()) : T("nowAskP"))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>`;
     return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navToday"))}</h2>
       <div class="t-chips"><button type="button" class="t-field" data-dv="fields"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
@@ -994,7 +1000,7 @@ const Dash = (() => {
       <header class="ss-hd"><p class="sd-eyebrow">${esc(f.name)} · ${esc(short(siteOf(f.site)))}</p><h2 id="dvH" class="ss-h">${esc(T("seasH"))}</h2><p class="ss-sub"><b>${esc(L(c.name))}</b> · ${esc(fRg(c.a0, c.a0 + 11))}</p></header>
       <p class="sd-note">${esc(T("seasTap"))}</p>
       <ol class="ss-tl">${rows}</ol>
-      ${Season.valid(f.now) ? "" : `<button type="button" class="btn gold t-wide" data-dv="nownow">${ic("rice", 18)}<span>${esc(T("nowAskH"))}</span></button>`}
+      ${Season.valid(f.now) ? "" : `<button type="button" class="btn gold t-wide" data-dv="nownow">${ic("rice", 18)}<span>${esc(formKind(f) ? T("nowAskH2") : T("nowAskH"))}</span></button>`}
       <div class="t-acts"><button type="button" class="btn" data-dv="plan">${ic("cal", 18)}<span>${esc(T("tableB"))}</span></button>
         <button type="button" class="btn" data-dv="choose">${ic("swap", 18)}<span>${esc(T("change"))}</span></button>
         <button type="button" class="btn" data-dv="paper">${ic("print", 18)}<span>${esc(T("print"))}</span></button></div>
@@ -1265,7 +1271,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     const f = fieldSel(), r = rank(f), best = r.find((x) => !x.no), cur = r.find((x) => x.c.id === f.rot);
     sheet(`<div class="dv-sheethead"><h2>${esc(T("chooseH"))}</h2><button type="button" class="dv-shx" data-dv="close" aria-label="${esc(T("close"))}">${ic("x", 22)}</button></div><p class="sd-note dv-askline">${esc(T("ask"))}</p>${best && best.c.id !== f.rot && (!cur || nf(best.s, 1) !== nf(cur.s, 1)) ? `<p class="dv-best">${esc(T("bestFor")(L(best.c.name)))}</p>` : ""}<p class="sd-note">${esc(T("chooseP"))}</p>
       <div class="dv-opts-list">${r.map(({ c, s, no }) => `<div class="dv-optc${c.id === f.rot ? " cur" : ""}${no ? " no" : ""}"><div class="dv-optt"><b>${esc(L(c.name))}</b>${no ? `<small class="a-no">${esc(T("notHere"))}</small>` : ""}<small>${esc(L(c.calendar))}</small><span class="sd-chip">${esc(T("fit"))} ${nf(s, 1)}/5</span>${whyFit(c, f)}</div>
-        ${c.id === f.rot ? `<span class="sd-chip lv-low">${esc(T("current"))}</span>` : `<button type="button" class="btn gold" data-use="${c.id}">${esc(T("use"))}</button>`}</div>`).join("")}</div>`);
+        ${c.id === f.rot ? `<span class="sd-chip lv-low">${esc(T("current"))}</span>` : `<button type="button" class="btn${best && c.id === best.c.id ? " gold" : ""}" data-use="${c.id}">${esc(T("use"))}</button>`}</div>`).join("")}</div>`);
   }
   function optsSheet() {
     const f = fieldSel(); if (!f) return;

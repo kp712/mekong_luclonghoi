@@ -243,6 +243,23 @@ const CHECKS = [
     await page.waitForFunction(() => /Tạo ruộng trước/.test(document.body.innerText), null, { timeout: 3000 });
     assert((await page.getAttribute('[data-dvnav=dash]', 'aria-current')) === 'page', 'left Today without a field');
   } },
+  { name: 'ask-crop', async run({ page, url }) {
+    // a field whose form said "rice now" but has no weeks-left answer: Today asks only for the weeks and names the crop
+    await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
+    await page.evaluate(() => { const f = Farm.st.fields[0]; f.now = null; f.seasons = ['R', 'R', 'R']; Farm.save(); });
+    await page.reload(); await page.waitForSelector('.t-ask');
+    assert(/lúa/i.test(await page.innerText('.t-ask')) && /Còn bao lâu/.test(await page.innerText('.t-ask')), 'ask card does not name the crop');
+    await page.locator('.t-ask [data-dv=nownow]').click(); await page.waitForSelector('.nw-sheet [aria-pressed=true]');
+    assert(/Lúa/.test(await page.innerText('.nw-sheet .nk-R[aria-pressed=true]')), 'sheet did not preselect rice');
+  } },
+  { name: 'size-cong', async run({ page, url }) {
+    // "15 công" is 1.5 ha
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
+    await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
+    await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+    await page.fill('#fName', 'Ruộng công'); await page.fill('#fSize', '15 công'); await page.locator('#fieldForm [type=submit]').click();
+    await page.waitForFunction(() => Farm.st.fields.some((f) => f.name === 'Ruộng công' && f.size === 1.5), null, { timeout: 3000 });
+  } },
   { name: 'try', async run({ page, url }) {
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
     await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');

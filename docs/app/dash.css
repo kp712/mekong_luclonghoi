@@ -180,7 +180,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .a-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
 .a-bar > div { display:grid } .a-bar b { font-size:1.125rem }
 .a-pill { padding:5px 12px; border-radius:var(--r); border:1px solid var(--line-2); font-size:.875rem; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink-2) }
-.a-pill.hot { color:var(--risk); border-color:color-mix(in srgb, var(--risk) 55%, transparent); background:color-mix(in srgb, var(--risk) 12%, transparent) }
+.a-pill.hot { color:var(--risk); border-color:color-mix(in srgb, var(--risk) 55%, transparent); background:var(--panel-solid) }
 .a-grid { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:12px }
 .a-t { min-width:0; display:flex; flex-direction:column; gap:8px; padding:16px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line) }
 .a-h { display:flex; align-items:center; gap:6px; margin:0; font-size:.875rem; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink-3) }
@@ -240,6 +240,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
   .a-acts { grid-template-columns:1fr 1fr }
   .s-card { padding:16px } .s-big b { font-size:1.3125rem } .s-word { font-size:1.75rem }
 }
+@media (max-width:480px) { .a-grid { grid-template-columns:minmax(0, 1fr) } .a-grid > * { grid-column:span 1 !important } }   /* two 165px columns made 25-line text towers */
 
 /* numbers: the app font with even-width digits, bold and large, units smaller beside them */
 .a-num, .a-kpi dd, .a-dv b, .a-bars em, .a-rank em, .s-num { font-family:var(--font); font-variant-numeric:tabular-nums lining-nums; font-weight:700; letter-spacing:0 }
@@ -740,7 +741,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .nv-i { display:grid; place-items:center; width:56px; height:30px }
 .nv-l { font-size:.875rem; font-weight:600; line-height:1.2; text-align:center }
 .nv-b[aria-current="page"] { color:var(--straw) } .nv-b[aria-current="page"]::before { content:""; position:absolute; top:0; left:18%; right:18%; height:4px; background:var(--gold) }
-.nv-b[aria-disabled="true"] { opacity:.4 }
+.nv-b[aria-disabled="true"] { opacity:.6 }
 .nv-b:active .nv-i { opacity:.6 }
 .nv-plan .nv-fab { display:grid; place-items:center; width:56px; height:56px; margin-top:-24px; border-radius:var(--r); background:var(--gold); color:var(--on-gold); border:4px solid var(--bar); transition:transform .12s var(--ease) }
 .nv-plan:active .nv-fab { transform:scale(.94) }
@@ -762,7 +763,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 @media (max-width:420px) { .t-card { padding:16px } .t-acts:not(.g2) { grid-template-columns:minmax(0, 1fr) } }
 
 /* field chip + water status */
-.t-chips { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.t-chips { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px }
 .t-field { display:inline-flex; align-items:center; gap:8px; min-width:0; min-height:var(--tap); padding:0 14px 0 6px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink) }
 .t-fi { display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; background:var(--gold-soft); color:var(--gold-ink) }
 .t-field b { font-size:1rem; overflow-wrap:anywhere } .t-fs { font-size:.875rem; color:var(--ink-2); white-space:nowrap } .t-field > .dv-i:last-child { color:var(--ink-3); flex:none }
@@ -1005,8 +1006,8 @@ body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom
 .nv-i .dv-i { width:24px; height:24px; stroke-width:1.9 }
 .nv-l { font-size:.875rem }
 @media (max-width:420px) { .t-tv { font-size:1.5rem } .t-tic { width:34px !important; height:34px !important } .t-tile { padding:12px 8px } .hx-big b { font-size:3rem } }
-.t-field b { flex:0 1 auto; min-width:0; max-width:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.t-field .t-fs { flex:0 1000 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.t-field b { flex:0 1 auto; min-width:0; max-width:none; white-space:normal; overflow-wrap:anywhere }   /* the name wraps, never cut */
+.t-field .t-fs { flex:none; white-space:nowrap }
 /* the older summary cards (water now, profit, season ribbon) take the same square cut and plain title icon on the dashboard */
 body.dv-on .s-card { border-width:2px; border-radius:var(--card-r); border-color:var(--ink) }
 body.dv-on .s-k { gap:12px; font-size:1.125rem; font-weight:700; color:var(--ink) }
@@ -1048,7 +1049,8 @@ body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, 
 .ps-yr { display:grid; gap:8px; padding-top:12px; border-top:1px solid var(--line) }
 .ps-yh { font-size:.875rem; font-weight:600; color:var(--ink-2) }
 .ps-bars { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:4px; align-items:end }
-.pb { display:grid; grid-template-rows:56px auto; gap:4px; justify-items:center; min-width:0 }
+.pb { position:relative; display:grid; grid-template-rows:56px auto; gap:4px; justify-items:center; min-width:0 }
+.pb::after { content:""; position:absolute; left:-2px; right:-2px; top:18.5px; border-top:1px dashed var(--ink) }   /* where "High" starts (67%, pestLv) */
 .pb i { align-self:end; width:100%; border-radius:6px 2px 6px 2px; background:var(--ok) }
 .pb.pl-mid i { background:var(--gold) } .pb.pl-hi i { background:var(--risk) } .pb.pl-rest i { background:color-mix(in srgb, var(--ink) 18%, transparent) }
 .pb small { font-size:.875rem; line-height:1; color:var(--ink-3); white-space:nowrap }
@@ -1063,10 +1065,11 @@ body.dv-on .a-line .ax { font-size:12px } body.dv-on .a-gauge text { font-size:1
 @media (max-width:420px) { body.dv-on .pg-l, body.dv-on .pb small { font-size:.875rem } body.dv-on .ps-bars { gap:2px } }
 /* month strip on narrow phones: two rows of six, so each month button is wide enough to tap (WCAG 2.5.8) */
 @media (max-width:400px) { body.dv-on .a-mstrip { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px } body.dv-on .a-mstrip button span { font-size:.875rem } }
+@media (max-width:359px) { body.dv-on .a-mstrip { grid-template-columns:repeat(4, minmax(0, 1fr)) } }   /* 6 columns made 40px buttons at 320 */
 /* header controls meet the 44 px tap floor */
 #lEn, #lVi { min-height:44px }
 /* field chip on very narrow phones: drop the area text rather than cut it to one letter */
-@media (max-width:359px) { .t-field .t-fs { display:none } }
+
 .ck-range:focus-visible::-moz-range-thumb { outline:3px solid var(--ink); outline-offset:2px }
 @media (max-width:420px) { body.dv-on .a-line text, body.dv-on .a-line text.ax { font-size:14px } body.dv-on .a-gauge text { font-size:.875rem } }   /* the chart shrinks on narrow phones: larger units keep the rendered text at about 12 px */
 @media (max-width:420px) { body.dv-on .a-line text.alt:not(.on) { display:none } }   /* every other month label on narrow phones, so the larger labels never touch */
