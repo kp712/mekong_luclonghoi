@@ -205,7 +205,7 @@ A warm paper palette with a cool accent. The warmth is rice and silt; the only c
 
 ## Layout
 
-A single column, phone first. A fixed top bar (64px), a one-line clock bar on the screens where time matters (Today, Season), the scrolling page, and a dark bottom bar (68px plus the safe area). Page content is capped at 720px wide and left-aligned; on desktop the page does not grow into columns.
+A single column, phone first. A fixed top bar (64px), a one-line clock bar on the screens where time matters (Today, Season), the scrolling page, and a dark bottom bar (68px plus the safe area). On a phone page content is one column, capped at 720px; from 1000px wide the page fills the width, with the Today cards in two columns (three from 1500px), Season cards and field cards in a grid, and the bottom bar floating at 560px (Ken, 10 Dec 2026). The page keeps nav-height plus 48px of bottom padding so the bar never covers the last card.
 
 Spacing follows one scale: 4, 8, 12, 16, 20, 24 px. Cards use 20px padding (16px under 420px wide). Touch targets are at least 44px (`--tap`). One breakpoint matters: 760px (phone sheet versus desktop drawer, 460px wide); a second at 400 to 420px tightens padding. There must be no sideways scroll at 320px.
 

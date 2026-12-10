@@ -264,7 +264,10 @@ const Hub = (() => {
     $("#hbBody").innerHTML = t[1](); if (t[2]) t[2]();
     $("#hbClose").textContent = L(T.close); $("#hubBtn span").textContent = L(T.btn); $("#hubBtn").setAttribute("aria-label", L(T.btn));
   }
-  function open(tab) { const dlg = $("#hub"); show(tab); if (!dlg.open) dlg.showModal(); }
+  /* the quick estimate starts from the field the farmer is on (area, rotation, size), so it agrees with Today */
+  function fromField() { const fs = typeof Farm !== "undefined" && Farm.st && Farm.st.fields, f = fs && (fs.find((x) => x.id === Farm.st.sel) || fs[0]); if (!f) return;
+    sel.area = f.site; sel.rot = f.rot || null; store("mre-sel", sel); if (f.size) store("mre-household", Object.assign({}, store("mre-household") || {}, { ha: f.size })); }
+  function open(tab) { const dlg = $("#hub"); fromField(); show(tab); if (!dlg.open) dlg.showModal(); }
   function init() {
     if ($("#hub")) return;
     /* the Tools button sits in the top bar, next to Settings, so it never covers the page */
