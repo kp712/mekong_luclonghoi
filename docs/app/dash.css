@@ -1100,4 +1100,4 @@ body.dv-on .a-line .ax { font-size:14px } body.dv-on .a-gauge text { font-size:1
 .t-moref { margin:0 } .t-more { display:grid; gap:14px; margin-top:14px }
 @media (min-width:761px) { .t-cols > .t-moref { display:block; column-span:all } .t-more { grid-template-columns:repeat(2, minmax(0, 1fr)) } }
 
-.a-yrs-fold > .a-yrs { margin-top: 8px } .a-yrs-fold .y-top h3 { display: none }   /* the fold summary is the title */
+.a-yrs-fold > .a-yrs, .a-yrs-fold > .a-duo { margin-top: 8px } .a-yrs-fold .y-top h3 { display: none }   /* the fold summary is the title */
