@@ -58,7 +58,7 @@
     "vi": "Cây che phủ được trồng trong thời gian đất nghỉ để giữ cho đất không bị trống, không phải để bán. Theo FAO, cây che phủ bảo vệ đất trống, bổ sung chất hữu cơ giúp cải thiện cấu trúc đất, giúp hạn chế cỏ dại và sâu bệnh, và giữ lại dinh dưỡng cho vụ sau."
    },
    "src": [
-    85
+    84
    ]
   },
   {
@@ -74,8 +74,8 @@
     "vi": "Trồng lúa ngập nước nhiều năm có thể làm đất bị nén chặt bên dưới tầng cày. Trong một thí nghiệm 10 năm ở Đồng bằng sông Cửu Long, luân canh lúa với bắp hoặc đậu xanh làm đất tơi xốp hơn ở độ sâu 10–30 cm và rễ lúa ăn sâu hơn. Một thí nghiệm sau đó, cũng ở Đồng bằng sông Cửu Long (2017–2020, đậu nành và mè) không thấy năng suất lúa tăng chỉ nhờ luân canh."
    },
    "src": [
-    86,
-    87
+    85,
+    86
    ]
   },
   {
@@ -92,7 +92,7 @@
    },
    "src": [
     3,
-    88
+    87
    ]
   },
   {
@@ -204,11 +204,11 @@
     }
    ],
    "src": [
+    88,
     89,
     90,
     91,
-    92,
-    93
+    92
    ]
   },
   "rice_st": {
@@ -241,9 +241,9 @@
     }
    ],
    "src": [
+    93,
     94,
-    95,
-    96
+    95
    ]
   },
   "mungbean": {
@@ -284,9 +284,9 @@
     "vi": "Hướng dẫn chung cả nước, không riêng cho Đồng bằng sông Cửu Long: hãy hỏi cán bộ khuyến nông."
    },
    "src": [
+    96,
     97,
-    98,
-    99
+    98
    ]
   },
   "watermelon": {
@@ -320,7 +320,7 @@
     }
    ],
    "src": [
-    100,
+    99,
     70
    ]
   },
@@ -362,9 +362,9 @@
     "vi": "Hướng dẫn chung cả nước, không riêng cho Đồng bằng sông Cửu Long: hãy hỏi cán bộ khuyến nông."
    },
    "src": [
-    97,
-    101,
-    102
+    96,
+    100,
+    101
    ]
   },
   "shrimp": {
@@ -400,10 +400,10 @@
     }
    ],
    "src": [
+    93,
+    102,
     94,
-    103,
-    95,
-    96
+    95
    ]
   }
  },
@@ -883,13 +883,8 @@
    "verified": true
   },
   {
-   "title": "Sở Nông nghiệp và Môi trường Cà Mau (21 Jul 2025), Thông báo 23/TB-SNNMT: hướng dẫn lịch thời vụ xuống giống và cơ cấu giống lúa cho sản xuất lúa tôm 2025-2026",
-   "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/lich-thoi-vu-lua-tom.pdf",
-   "verified": true
-  },
-  {
-   "title": "Sở Nông nghiệp và Môi trường Cà Mau (21 Jul 2025), Thông báo 23/TB-SNNMT: lịch thời vụ lúa tôm 2025-2026",
-   "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/lich-thoi-vu-lua-tom.pdf",
+   "title": "Báo Pháp luật Việt Nam (23 Jan 2024), Nông dân Bạc Liêu được mùa bắp",
+   "url": "https://baophapluat.vn/nong-dan-bac-lieu-duoc-mua-bap-post502593.html",
    "verified": true
   },
   {
@@ -18074,117 +18069,117 @@
    }
   },
   {
-   "id": "gia_rai",
-   "lat": 9.25,
-   "lon": 105.47,
+   "id": "vinh_loi",
+   "lat": 9.36,
+   "lon": 105.73,
    "former": "bac_lieu",
    "name": {
-    "en": "Former Giá Rai area",
-    "vi": "Khu vực Giá Rai cũ"
+    "en": "Former Vĩnh Lợi area",
+    "vi": "Khu vực Vĩnh Lợi cũ"
    },
    "former_name": {
     "en": "Bạc Liêu",
     "vi": "Bạc Liêu"
    },
    "salt_forecast": {
-    "station": "Gành Hào",
-    "km": 24.9,
-    "ppt": 25.2
+    "station": "Thạnh Phú",
+    "km": 20.7,
+    "ppt": 0.2
    },
    "outlook3": [
     {
      "month": "2026-12",
-     "anom_pct": -44.1,
+     "anom_pct": -48.6,
      "label": "drier"
     },
     {
      "month": "2027-01",
-     "anom_pct": -81.4,
+     "anom_pct": -85.3,
      "label": "drier"
     },
     {
      "month": "2027-02",
-     "anom_pct": -80.4,
+     "anom_pct": -83.7,
      "label": "drier"
     }
    ],
    "climate": {
     "rain_mm": [
+     18,
+     9,
      23,
-     11,
-     30,
-     84,
-     232,
-     286,
-     320,
-     311,
-     361,
-     302,
-     196,
-     71
+     80,
+     231,
+     274,
+     349,
+     275,
+     332,
+     296,
+     187,
+     61
     ],
     "rain_min_mm": [
      0,
      0,
-     1,
-     21,
-     110,
-     154,
-     184,
-     184,
-     257,
+     0,
+     19,
+     113,
+     151,
      165,
-     49,
-     0
+     162,
+     221,
+     178,
+     30,
+     1
     ],
     "rain_max_mm": [
-     71,
-     66,
-     116,
-     191,
-     361,
-     407,
-     564,
-     427,
-     564,
-     621,
-     349,
-     189
+     61,
+     44,
+     114,
+     195,
+     323,
+     380,
+     605,
+     356,
+     494,
+     559,
+     325,
+     180
     ],
     "et0_mm": [
-     122,
-     131,
-     153,
-     141,
-     122,
-     110,
-     110,
-     115,
-     103,
-     104,
-     102,
-     106
+     123,
+     129,
+     149,
+     142,
+     126,
+     114,
+     113,
+     118,
+     106,
+     108,
+     106,
+     109
     ],
     "tmax_c": [
-     28.9,
-     29.7,
-     30.9,
-     31.7,
-     31.6,
-     31.0,
-     30.4,
-     30.5,
-     30.1,
-     30.1,
-     29.7,
-     28.8
+     27.6,
+     28.0,
+     29.1,
+     30.2,
+     30.3,
+     29.9,
+     29.3,
+     29.4,
+     29.1,
+     29.1,
+     28.7,
+     27.9
     ],
     "hot_days": [
      0.0,
      0.0,
      0.0,
-     0.1,
-     0.1,
+     0.3,
+     0.6,
      0.0,
      0.0,
      0.0,
@@ -18194,85 +18189,87 @@
      0.0
     ],
     "tmean_c": [
+     25.9,
      26.4,
-     27.0,
-     28.2,
-     29.1,
-     29.0,
-     28.5,
+     27.4,
+     28.4,
+     28.6,
      28.1,
-     28.1,
-     27.8,
+     27.7,
      27.7,
      27.5,
-     26.6
+     27.3,
+     27.2,
+     26.3
     ]
    },
    "ndvi": {
     "monthly_min": [
-     0.342,
-     0.556,
-     0.318,
-     0.245,
-     0.149,
-     0.566,
-     0.616,
-     0.287,
-     0.245,
-     0.055,
-     0.101,
-     0.178
+     0.655,
+     0.328,
+     0.302,
+     0.243,
+     0.38,
+     0.734,
+     0.331,
+     0.482,
+     0.4,
+     0.108,
+     0.348,
+     0.648
     ],
     "monthly_max": [
-     0.728,
-     0.783,
-     0.755,
-     0.682,
-     0.629,
-     0.788,
-     0.834,
-     0.786,
-     0.698,
-     0.829,
-     0.842,
-     0.728
+     0.846,
+     0.821,
+     0.378,
+     0.438,
+     0.456,
+     0.876,
+     0.81,
+     0.88,
+     0.469,
+     0.797,
+     0.482,
+     0.886
     ],
     "monthly": [
-     0.534,
-     0.675,
-     0.489,
-     0.418,
-     0.315,
-     0.722,
-     0.796,
-     0.686,
-     0.395,
-     0.487,
-     0.573,
-     0.342
+     0.811,
+     0.566,
+     0.334,
+     0.323,
+     0.405,
+     0.791,
+     0.707,
+     0.624,
+     0.44,
+     0.264,
+     0.384,
+     0.797
     ],
     "hlsvi_dates": [
-     8,
-     8,
      12,
+     11,
      12,
-     7,
+     10,
      4,
-     8,
-     8,
-     4,
+     11,
      5,
-     7,
-     8
-    ],
-    "bare_months": [
+     9,
+     5,
+     6,
      5,
      9
     ],
-    "crops_per_year": 2.7,
+    "bare_months": [
+     4,
+     5,
+     9,
+     10
+    ],
+    "crops_per_year": 2.0,
     "bare_kind": {
-     "5": "dry",
-     "9": "flooded"
+     "4": "dry",
+     "10": "flooded"
     },
     "hls_bare_months": []
    },
@@ -18283,28 +18280,25 @@
      5
     ],
     "note": {
-     "en": "Nearest KTTV salinity station: Gành Hào, 25 km away (station position approximate). Highest reading of each typical dry season there: 29.9‰ on average (2025, 2026). Dry season 2026: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
-     "vi": "Trạm đo mặn KTTV gần nhất: Gành Hào, cách 25 km (vị trí trạm gần đúng). Độ mặn cao nhất mỗi mùa khô năm thường tại trạm: trung bình 29,9‰ (2025, 2026). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+     "en": "Nearest KTTV salinity station: Thạnh Phú, 21 km away (station position approximate). Highest reading of each typical dry season there: 8.5‰ on average (1999, 2000, 2001, 2002, 2004, 2006, 2008, 2009, 2011, 2012, 2014, 2017, 2018, 2020, 2021, 2022, 2023, 2025). Salt months: months that reached 4‰ there in at least 2 dry seasons.",
+     "vi": "Trạm đo mặn KTTV gần nhất: Thạnh Phú, cách 21 km (vị trí trạm gần đúng). Độ mặn cao nhất mỗi mùa khô năm thường tại trạm: trung bình 8,5‰ (1999, 2000, 2001, 2002, 2004, 2006, 2008, 2009, 2011, 2012, 2014, 2017, 2018, 2020, 2021, 2022, 2023, 2025). Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
     },
-    "station_ppt": 29.9,
+    "station_ppt": 8.5,
     "estimate": true,
-    "seasons": 3,
-    "last_year": 2026,
-    "level": "high",
-    "max_ppt": 29.9,
-    "station": "Gành Hào",
-    "km": 24.9,
-    "partial": true,
-    "caveat": {
-     "en": " Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
-     "vi": " Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
-    },
+    "seasons": 25,
+    "last_year": 2025,
+    "level": "medium",
+    "max_ppt": 8.5,
+    "station": "Thạnh Phú",
+    "km": 20.7,
+    "partial": false,
+    "caveat": null,
     "monthly": [
-     26.4,
-     27.2,
-     29.0,
-     29.4,
-     28.1,
+     0.7,
+     0.6,
+     1.6,
+     3.0,
+     4.2,
      null,
      null,
      null,
@@ -18315,8 +18309,8 @@
     ]
    },
    "soil": {
-    "clay_pct": 45.9,
-    "soc_g_kg": 29.5
+    "clay_pct": 40.5,
+    "soc_g_kg": 27.3
    },
    "cards": [
     {
@@ -18368,22 +18362,6 @@
        "vi": "Thu nhập của lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2026).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-       "src": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ]
-      },
-      {
        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ."
       }
@@ -18399,7 +18377,7 @@
       }
      ],
      "crops_per_year": 3,
-     "water_mm": 1689,
+     "water_mm": 1780,
      "water_saved": 0.0,
      "profit_range": {
       "lo": 79.9,
@@ -18409,15 +18387,15 @@
      },
      "scores": {
       "water": 1.0,
-      "salt": 2.6,
+      "salt": 3.3,
       "soil": 1.3,
       "pests": 1.8,
       "income": 3.0
      },
      "why": [
       {
-       "en": "Water 1.0: ≈ 1689 mm of canal water a year, the most of all options here; the others are compared with it (ERA5 + CHIRPS, FAO method).",
-       "vi": "Nước 1,0: ≈ 1689 mm nước tưới từ kênh mỗi năm, nhiều nhất trong các phương án; các phương án khác được so với mức này (ERA5 + CHIRPS, phương pháp FAO).",
+       "en": "Water 1.0: ≈ 1780 mm of canal water a year, the most of all options here; the others are compared with it (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 1,0: ≈ 1780 mm nước tưới từ kênh mỗi năm, nhiều nhất trong các phương án; các phương án khác được so với mức này (ERA5 + CHIRPS, phương pháp FAO).",
        "src": [
         0,
         1,
@@ -18426,8 +18404,8 @@
        ]
       },
       {
-       "en": "Weather & salt 2.6: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 29.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.2 days at or above 35 °C while crops grow (ERA5); 628 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 2,6: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 29,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 628 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 3.3: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 8.5‰; estimate from station reports); 0.9 days at or above 35 °C while crops grow (ERA5); 641 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 3,3: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 8,5‰; ước tính từ báo cáo trạm); 0,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 641 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         4,
         5,
@@ -18561,22 +18539,6 @@
        "vi": "Thu nhập cả năm thấp hơn 3 vụ: ít hơn một vụ, trong khi lợi nhuận mỗi vụ gần như bằng nhau (khảo sát 60 hộ, Hậu Giang, 2024)."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2026).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-       "src": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ]
-      },
-      {
        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ."
       }
@@ -18588,8 +18550,8 @@
       }
      ],
      "crops_per_year": 2,
-     "water_mm": 1568,
-     "water_saved": 0.072,
+     "water_mm": 1620,
+     "water_saved": 0.09,
      "profit_range": {
       "lo": 52,
       "mid": 65.4,
@@ -18597,16 +18559,16 @@
       "n": 7
      },
      "scores": {
-      "water": 1.3,
-      "salt": 2.6,
+      "water": 1.4,
+      "salt": 3.3,
       "soil": 2.0,
       "pests": 3.0,
       "income": 1.9
      },
      "why": [
       {
-       "en": "Water 1.3: ≈ 1568 mm of canal water a year, 7% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
-       "vi": "Nước 1,3: ≈ 1568 mm nước tưới từ kênh mỗi năm, ít hơn 7% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+       "en": "Water 1.4: ≈ 1620 mm of canal water a year, 9% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 1,4: ≈ 1620 mm nước tưới từ kênh mỗi năm, ít hơn 9% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
        "src": [
         0,
         1,
@@ -18615,8 +18577,8 @@
        ]
       },
       {
-       "en": "Weather & salt 2.6: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 29.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.2 days at or above 35 °C while crops grow (ERA5); 628 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 2,6: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 29,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 628 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 3.3: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 8.5‰; estimate from station reports); 0.9 days at or above 35 °C while crops grow (ERA5); 641 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 3,3: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 8,5‰; ước tính từ báo cáo trạm); 0,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 641 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         4,
         5,
@@ -18661,7 +18623,7 @@
       }
      ],
      "crop": null,
-     "confidence": "low",
+     "confidence": "medium",
      "not_here": false,
      "plan": {
       "R1": {
@@ -18702,8 +18664,8 @@
       "vi": "Lúa – tôm"
      },
      "calendar": {
-      "en": "Shrimp in brackish water Jan–Jun, rest and salt flushing Jul–Aug, rice Sep–Dec (Cà Mau notice: sow 20 Aug–30 Sep, harvest late Dec–early Feb)",
-      "vi": "Nuôi tôm nước lợ T1–T6, nghỉ và rửa mặn T7–T8, trồng lúa T9–T12 (thông báo của Sở Cà Mau: xuống giống 20/8–30/9, thu hoạch cuối T12–đầu T2)"
+      "en": "Shrimp in brackish water Jan–Jun, rice in the rainy season Aug–Nov",
+      "vi": "Nuôi tôm nước lợ T1–T6, trồng lúa mùa mưa T8–T11"
      },
      "months": [
       "S",
@@ -18713,11 +18675,11 @@
       "S",
       "S",
       "-",
-      "-",
       "R1",
       "R1",
       "R1",
-      "R1"
+      "R1",
+      "-"
      ],
      "benefits": [
       {
@@ -18756,22 +18718,6 @@
        "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2026).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-       "src": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ]
-      },
-      {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
       }
@@ -18783,8 +18729,8 @@
       }
      ],
      "crops_per_year": null,
-     "water_mm": 378,
-     "water_saved": 0.776,
+     "water_mm": 277,
+     "water_saved": 0.844,
      "profit_range": {
       "lo": 56.5,
       "mid": 76.2,
@@ -18792,7 +18738,7 @@
       "n": 7
      },
      "scores": {
-      "water": 4.1,
+      "water": 4.4,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
@@ -18804,15 +18750,8 @@
        "vi": "Biến nước mặn mùa khô thành nguồn lợi thay vì mối đe dọa."
       },
       {
-       "en": "Cà Mau's official rice–shrimp calendar (Giá Rai communes are listed) sows rice 20 Aug–30 Sep and harvests late Dec–early Feb, about a month later than the Sóc Trăng calendar. It gives rice dates only, so the shrimp months keep the Sóc Trăng timing.",
-       "vi": "Lịch thời vụ lúa–tôm chính thức của Cà Mau (có các xã Giá Rai) cho xuống giống lúa 20/8–30/9 và thu hoạch cuối T12–đầu T2, muộn hơn lịch Sóc Trăng khoảng một tháng. Thông báo chỉ nêu ngày làm lúa, nên các tháng nuôi tôm giữ theo lịch Sóc Trăng.",
-       "src": [
-        82
-       ]
-      },
-      {
-       "en": "Water 4.1: ≈ 378 mm of canal water a year, 78% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
-       "vi": "Nước 4,1: ≈ 378 mm nước tưới từ kênh mỗi năm, ít hơn 78% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+       "en": "Water 4.4: ≈ 277 mm of canal water a year, 84% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 4,4: ≈ 277 mm nước tưới từ kênh mỗi năm, ít hơn 84% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
        "src": [
         0,
         1,
@@ -18821,8 +18760,8 @@
        ]
       },
       {
-       "en": "Weather & salt 5.0: crops in the field in 0 of 3 salt months (Gành Hào station 25 km away, typical highest reading 29.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 29,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 5.0: crops in the field in 0 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 8.5‰; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 8,5‰; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         4,
         5,
@@ -18849,22 +18788,6 @@
        "src": [
         0,
         19
-       ]
-      },
-      {
-       "en": "High salinity estimate here: this option is designed for salty dry seasons.",
-       "vi": "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn.",
-       "src": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
        ]
       },
       {
@@ -18982,30 +18905,14 @@
          "vi": "Thu nhập của dưa hấu và lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2026).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-         "src": [
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13
-         ]
-        },
-        {
          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
          "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu."
         }
        ],
        "gaps": [
         {
-         "en": "Topsoil here is ≈ 45.9% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
-         "vi": "Tầng đất mặt ở đây có ≈ 45,9% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+         "en": "Topsoil here is ≈ 40.5% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+         "vi": "Tầng đất mặt ở đây có ≈ 40,5% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
          "src": [
           15
          ]
@@ -19015,16 +18922,16 @@
          "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
         },
         {
-         "en": "We found no report of upland crops on rice land in the former Giá Rai area; Cà Mau's 2025 rice–shrimp calendar lists its communes as rice–shrimp land. Check with your extension office.",
-         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Giá Rai cũ; lịch thời vụ lúa–tôm 2025 của Cà Mau xếp các xã ở đây vào vùng lúa–tôm. Hãy hỏi cán bộ khuyến nông.",
+         "en": "We found no report of upland crops on rice land in the former Vĩnh Lợi area. In neighbouring Phước Long district, farmers grow maize on low, acid rice land (2024). Check with your extension office.",
+         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Vĩnh Lợi cũ. Ở huyện Phước Long bên cạnh, nông dân trồng bắp trên đất lúa trũng, nhiễm phèn (2024). Hãy hỏi cán bộ khuyến nông.",
          "src": [
-          83
+          82
          ]
         }
        ],
        "crops_per_year": null,
-       "water_mm": 1023,
-       "water_saved": 0.394,
+       "water_mm": 1100,
+       "water_saved": 0.382,
        "profit_range": {
         "lo": 119.9,
         "mid": 155.4,
@@ -19032,8 +18939,8 @@
         "n": 12
        },
        "scores": {
-        "water": 2.6,
-        "salt": 2.6,
+        "water": 2.5,
+        "salt": 3.3,
         "soil": 2.1,
         "pests": 2.8,
         "income": 4.4
@@ -19044,8 +18951,8 @@
          "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
         },
         {
-         "en": "Water 2.6: ≈ 1023 mm of canal water a year, 39% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
-         "vi": "Nước 2,6: ≈ 1023 mm nước tưới từ kênh mỗi năm, ít hơn 39% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+         "en": "Water 2.5: ≈ 1100 mm of canal water a year, 38% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+         "vi": "Nước 2,5: ≈ 1100 mm nước tưới từ kênh mỗi năm, ít hơn 38% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
          "src": [
           0,
           1,
@@ -19054,8 +18961,8 @@
          ]
         },
         {
-         "en": "Weather & salt 2.6: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 29.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.2 days at or above 35 °C while crops grow (ERA5); 628 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 2,6: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 29,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 628 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt 3.3: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 8.5‰; estimate from station reports); 0.9 days at or above 35 °C while crops grow (ERA5); 641 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 3,3: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 8,5‰; ước tính từ báo cáo trạm); 0,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 641 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
          "src": [
           4,
           5,
@@ -19103,8 +19010,8 @@
          ]
         },
         {
-         "en": "NASA MODIS NDVI: fields are usually bare in May (dry), Sep (flooded), a window that fits this option.",
-         "vi": "NASA MODIS NDVI: ruộng thường để trống vào T5 (khô), T9 (ngập nước), phù hợp với phương án này.",
+         "en": "NASA MODIS NDVI: fields are usually bare in Apr (dry), Oct (flooded), May, Sep, a window that fits this option.",
+         "vi": "NASA MODIS NDVI: ruộng thường để trống vào T4 (khô), T10 (ngập nước), T5, T9, phù hợp với phương án này.",
          "src": [
           63,
           14,
@@ -19113,7 +19020,7 @@
         }
        ],
        "crop": "watermelon",
-       "confidence": "low",
+       "confidence": "medium",
        "not_here": false,
        "plan": {
         "U": {
@@ -19210,30 +19117,14 @@
          "vi": "Thu nhập của bắp và lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2026).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-         "src": [
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13
-         ]
-        },
-        {
          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
          "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu."
         }
        ],
        "gaps": [
         {
-         "en": "Topsoil here is ≈ 45.9% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
-         "vi": "Tầng đất mặt ở đây có ≈ 45,9% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+         "en": "Topsoil here is ≈ 40.5% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+         "vi": "Tầng đất mặt ở đây có ≈ 40,5% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
          "src": [
           15
          ]
@@ -19243,16 +19134,16 @@
          "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
         },
         {
-         "en": "We found no report of upland crops on rice land in the former Giá Rai area; Cà Mau's 2025 rice–shrimp calendar lists its communes as rice–shrimp land. Check with your extension office.",
-         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Giá Rai cũ; lịch thời vụ lúa–tôm 2025 của Cà Mau xếp các xã ở đây vào vùng lúa–tôm. Hãy hỏi cán bộ khuyến nông.",
+         "en": "We found no report of upland crops on rice land in the former Vĩnh Lợi area. In neighbouring Phước Long district, farmers grow maize on low, acid rice land (2024). Check with your extension office.",
+         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Vĩnh Lợi cũ. Ở huyện Phước Long bên cạnh, nông dân trồng bắp trên đất lúa trũng, nhiễm phèn (2024). Hãy hỏi cán bộ khuyến nông.",
          "src": [
-          83
+          82
          ]
         }
        ],
        "crops_per_year": null,
-       "water_mm": 1002,
-       "water_saved": 0.407,
+       "water_mm": 1078,
+       "water_saved": 0.394,
        "profit_range": {
         "lo": 144.9,
         "mid": 155.4,
@@ -19261,7 +19152,7 @@
        },
        "scores": {
         "water": 2.6,
-        "salt": 2.6,
+        "salt": 3.3,
         "soil": 2.1,
         "pests": 2.8,
         "income": 4.4
@@ -19272,8 +19163,8 @@
          "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
         },
         {
-         "en": "Water 2.6: ≈ 1002 mm of canal water a year, 41% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
-         "vi": "Nước 2,6: ≈ 1002 mm nước tưới từ kênh mỗi năm, ít hơn 41% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+         "en": "Water 2.6: ≈ 1078 mm of canal water a year, 39% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+         "vi": "Nước 2,6: ≈ 1078 mm nước tưới từ kênh mỗi năm, ít hơn 39% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
          "src": [
           0,
           1,
@@ -19282,8 +19173,8 @@
          ]
         },
         {
-         "en": "Weather & salt 2.6: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 29.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.2 days at or above 35 °C while crops grow (ERA5); 628 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 2,6: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 29,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 628 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt 3.3: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 8.5‰; estimate from station reports); 0.9 days at or above 35 °C while crops grow (ERA5); 641 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 3,3: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 8,5‰; ước tính từ báo cáo trạm); 0,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 641 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
          "src": [
           4,
           5,
@@ -19327,8 +19218,8 @@
          ]
         },
         {
-         "en": "NASA MODIS NDVI: fields are usually bare in May (dry), Sep (flooded), a window that fits this option.",
-         "vi": "NASA MODIS NDVI: ruộng thường để trống vào T5 (khô), T9 (ngập nước), phù hợp với phương án này.",
+         "en": "NASA MODIS NDVI: fields are usually bare in Apr (dry), Oct (flooded), May, Sep, a window that fits this option.",
+         "vi": "NASA MODIS NDVI: ruộng thường để trống vào T4 (khô), T10 (ngập nước), T5, T9, phù hợp với phương án này.",
          "src": [
           63,
           14,
@@ -19337,7 +19228,7 @@
         }
        ],
        "crop": "maize",
-       "confidence": "low",
+       "confidence": "medium",
        "not_here": false,
        "plan": {
         "U": {
@@ -19442,48 +19333,32 @@
          "vi": "Thu nhập của lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
         },
         {
-         "en": "The salinity station has few recent readings (last: 2026).",
-         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-         "src": [
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13
-         ]
-        },
-        {
          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
          "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu."
         }
        ],
        "gaps": [
         {
-         "en": "Topsoil here is ≈ 45.9% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
-         "vi": "Tầng đất mặt ở đây có ≈ 45,9% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+         "en": "Topsoil here is ≈ 40.5% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+         "vi": "Tầng đất mặt ở đây có ≈ 40,5% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
          "src": [
           15
          ]
         },
         {
-         "en": "We found no report of upland crops on rice land in the former Giá Rai area; Cà Mau's 2025 rice–shrimp calendar lists its communes as rice–shrimp land. Check with your extension office.",
-         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Giá Rai cũ; lịch thời vụ lúa–tôm 2025 của Cà Mau xếp các xã ở đây vào vùng lúa–tôm. Hãy hỏi cán bộ khuyến nông.",
+         "en": "We found no report of upland crops on rice land in the former Vĩnh Lợi area. In neighbouring Phước Long district, farmers grow maize on low, acid rice land (2024). Check with your extension office.",
+         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Vĩnh Lợi cũ. Ở huyện Phước Long bên cạnh, nông dân trồng bắp trên đất lúa trũng, nhiễm phèn (2024). Hãy hỏi cán bộ khuyến nông.",
          "src": [
-          83
+          82
          ]
         }
        ],
        "crops_per_year": null,
-       "water_mm": 993,
-       "water_saved": 0.412,
+       "water_mm": 1070,
+       "water_saved": 0.399,
        "scores": {
         "water": 2.6,
-        "salt": 2.6,
+        "salt": 3.3,
         "soil": 3.9,
         "pests": 2.8,
         "income": null
@@ -19494,8 +19369,8 @@
          "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
         },
         {
-         "en": "Water 2.6: ≈ 993 mm of canal water a year, 41% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
-         "vi": "Nước 2,6: ≈ 993 mm nước tưới từ kênh mỗi năm, ít hơn 41% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+         "en": "Water 2.6: ≈ 1070 mm of canal water a year, 40% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+         "vi": "Nước 2,6: ≈ 1070 mm nước tưới từ kênh mỗi năm, ít hơn 40% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
          "src": [
           0,
           1,
@@ -19504,8 +19379,8 @@
          ]
         },
         {
-         "en": "Weather & salt 2.6: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 29.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.2 days at or above 35 °C while crops grow (ERA5); 628 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-         "vi": "Thời tiết & mặn 2,6: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 29,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 628 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "en": "Weather & salt 3.3: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 8.5‰; estimate from station reports); 0.9 days at or above 35 °C while crops grow (ERA5); 641 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 3,3: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 8,5‰; ước tính từ báo cáo trạm); 0,9 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 641 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
          "src": [
           4,
           5,
@@ -19535,8 +19410,8 @@
          ]
         },
         {
-         "en": "NASA MODIS NDVI: fields are usually bare in May (dry), Sep (flooded), a window that fits this option.",
-         "vi": "NASA MODIS NDVI: ruộng thường để trống vào T5 (khô), T9 (ngập nước), phù hợp với phương án này.",
+         "en": "NASA MODIS NDVI: fields are usually bare in Apr (dry), Oct (flooded), May, Sep, a window that fits this option.",
+         "vi": "NASA MODIS NDVI: ruộng thường để trống vào T4 (khô), T10 (ngập nước), T5, T9, phù hợp với phương án này.",
          "src": [
           63,
           14,
@@ -19545,7 +19420,7 @@
         }
        ],
        "crop": "mungbean",
-       "confidence": "low",
+       "confidence": "medium",
        "not_here": false,
        "plan": {
         "U": {
@@ -19637,22 +19512,6 @@
        "vi": "Ít hơn một vụ so với 3 vụ lúa; thu nhập phụ thuộc giá bán của giống."
       },
       {
-       "en": "The salinity station has few recent readings (last: 2026).",
-       "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-       "src": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ]
-      },
-      {
        "en": "Uses team estimates: salt-tolerant rice counted as half a rice month in salt months; soil score weights and dry-break months; break credit for pests.",
        "vi": "Dùng ước tính của nhóm: lúa chịu mặn được tính bằng nửa tháng lúa trong các tháng mặn; trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ."
       }
@@ -19664,8 +19523,8 @@
       }
      ],
      "crops_per_year": null,
-     "water_mm": 1082,
-     "water_saved": 0.359,
+     "water_mm": 1135,
+     "water_saved": 0.362,
      "profit_range": {
       "lo": 89,
       "mid": 94.5,
@@ -19674,7 +19533,7 @@
      },
      "scores": {
       "water": 2.4,
-      "salt": 4.2,
+      "salt": 4.3,
       "soil": 2.8,
       "pests": 3.0,
       "income": 3.0
@@ -19685,8 +19544,8 @@
        "vi": "Vẫn trồng lúa, nhưng giảm rủi ro mặn và cho đất nghỉ."
       },
       {
-       "en": "Water 2.4: ≈ 1082 mm of canal water a year, 36% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
-       "vi": "Nước 2,4: ≈ 1082 mm nước tưới từ kênh mỗi năm, ít hơn 36% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+       "en": "Water 2.4: ≈ 1135 mm of canal water a year, 36% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 2,4: ≈ 1135 mm nước tưới từ kênh mỗi năm, ít hơn 36% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
        "src": [
         0,
         1,
@@ -19695,8 +19554,8 @@
        ]
       },
       {
-       "en": "Weather & salt 4.2: crops in the field in 1 of 3 salt months (Gành Hào station 25 km away, typical highest reading 29.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.1 days at or above 35 °C while crops grow (ERA5); 350 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 4,2: có cây trồng trên ruộng trong 1/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 29,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 350 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 4.3: crops in the field in 1 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 8.5‰; estimate from station reports); 0.6 days at or above 35 °C while crops grow (ERA5); 357 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 4,3: có cây trồng trên ruộng trong 1/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 8,5‰; ước tính từ báo cáo trạm); 0,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 357 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         4,
         5,
@@ -19737,8 +19596,8 @@
        ]
       },
       {
-       "en": "NASA MODIS NDVI: fields are usually bare in May (dry), Sep (flooded), a window that fits this option.",
-       "vi": "NASA MODIS NDVI: ruộng thường để trống vào T5 (khô), T9 (ngập nước), phù hợp với phương án này.",
+       "en": "NASA MODIS NDVI: fields are usually bare in Apr (dry), Oct (flooded), May, Sep, a window that fits this option.",
+       "vi": "NASA MODIS NDVI: ruộng thường để trống vào T4 (khô), T10 (ngập nước), T5, T9, phù hợp với phương án này.",
        "src": [
         63,
         14,
@@ -19747,7 +19606,7 @@
       }
      ],
      "crop": null,
-     "confidence": "low",
+     "confidence": "high",
      "not_here": false,
      "plan": {
       "R1": {
@@ -19783,8 +19642,8 @@
    ],
    "summary": [
     {
-     "en": "Winter–spring rice (Nov–Feb) needs ≈ 892 mm of canal water, field losses included (ERA5 + CHIRPS; FAO method).",
-     "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 892 mm nước tưới từ kênh, kể cả thất thoát trên ruộng (ERA5 + CHIRPS; phương pháp FAO).",
+     "en": "Winter–spring rice (Nov–Feb) needs ≈ 916 mm of canal water, field losses included (ERA5 + CHIRPS; FAO method).",
+     "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 916 mm nước tưới từ kênh, kể cả thất thoát trên ruộng (ERA5 + CHIRPS; phương pháp FAO).",
      "src": [
       0,
       1,
@@ -19792,13 +19651,13 @@
       3
      ],
      "plain": {
-      "en": "Winter–spring rice (Nov–Feb) needs ≈ 892 mm of canal water, field losses included.",
-      "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 892 mm nước tưới từ kênh, kể cả thất thoát trên ruộng."
+      "en": "Winter–spring rice (Nov–Feb) needs ≈ 916 mm of canal water, field losses included.",
+      "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 916 mm nước tưới từ kênh, kể cả thất thoát trên ruộng."
      }
     },
     {
-     "en": "Salt usually Mar–May: high at Gành Hào station, 25 km away (estimate from public reports, not satellite). Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
-     "vi": "Mặn thường vào T3–T5, mức cao tại trạm Gành Hào, cách 25 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
+     "en": "Salt usually Mar–May: medium at Thạnh Phú station, 21 km away (estimate from public reports, not satellite).",
+     "vi": "Mặn thường vào T3–T5, mức trung bình tại trạm Thạnh Phú, cách 21 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh).",
      "src": [
       4,
       5,
@@ -19813,21 +19672,21 @@
      ],
      "salt": true,
      "plain": {
-      "en": "Salt usually Mar–May: high at Gành Hào station, 25 km away (estimate from public reports, not satellite). Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn thường vào T3–T5, mức cao tại trạm Gành Hào, cách 25 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+      "en": "Salt usually Mar–May: medium at Thạnh Phú station, 21 km away (estimate from public reports, not satellite).",
+      "vi": "Mặn thường vào T3–T5, mức trung bình tại trạm Thạnh Phú, cách 21 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh)."
      }
     },
     {
-     "en": "Satellite sees ≈ 2.7 crops a year and bare fields in May (dry), Sep (flooded) (NASA MODIS; dry or flooded from NASA HLS-VI 30 m).",
-     "vi": "Vệ tinh ghi nhận ≈ 2,7 vụ/năm và ruộng trống vào T5 (khô), T9 (ngập nước) (NASA MODIS; khô hay ngập nước theo NASA HLS-VI 30 m).",
+     "en": "Satellite sees ≈ 2.0 crops a year and bare fields in Apr (dry), Oct (flooded), May, Sep (NASA MODIS; dry or flooded from NASA HLS-VI 30 m).",
+     "vi": "Vệ tinh ghi nhận ≈ 2,0 vụ/năm và ruộng trống vào T4 (khô), T10 (ngập nước), T5, T9 (NASA MODIS; khô hay ngập nước theo NASA HLS-VI 30 m).",
      "src": [
       63,
       14,
       64
      ],
      "plain": {
-      "en": "Satellite sees ≈ 2.7 crops a year and bare fields in May (dry), Sep (flooded).",
-      "vi": "Vệ tinh ghi nhận ≈ 2,7 vụ/năm và ruộng trống vào T5 (khô), T9 (ngập nước)."
+      "en": "Satellite sees ≈ 2.0 crops a year and bare fields in Apr (dry), Oct (flooded), May, Sep.",
+      "vi": "Vệ tinh ghi nhận ≈ 2,0 vụ/năm và ruộng trống vào T4 (khô), T10 (ngập nước), T5, T9."
      }
     }
    ],
@@ -19836,7 +19695,7 @@
      "sow_from": 6,
      "sow_by": 11,
      "harvest_by": 2,
-     "water_mm": 892,
+     "water_mm": 916,
      "hot_days": 0.0,
      "ok": true
     },
@@ -19846,126 +19705,128 @@
    },
    "rain_check": null,
    "hls_check": {
-    "bare_months": [
-     5
-    ],
+    "bare_months": [],
     "unknown_months": [
-     9
+     5,
+     9,
+     10
     ],
     "modis_bare_months": [
+     4,
      5,
-     9
+     9,
+     10
     ],
     "clear_dates_per_month": [
-     1.5,
-     1.4,
      1.8,
-     2.1,
-     1.0,
-     0.6,
-     1.0,
-     1.1,
+     1.7,
+     1.4,
+     1.5,
      0.5,
-     0.7,
-     0.9,
-     1.1
+     1.2,
+     0.8,
+     1.2,
+     0.6,
+     0.8,
+     0.8,
+     1.3
     ],
     "years_covered_per_month": [
-     6,
-     7,
-     9,
-     9,
-     7,
-     5,
      8,
-     7,
+     9,
+     8,
+     10,
      4,
+     5,
      6,
-     7,
+     8,
+     4,
+     4,
+     5,
      6
     ],
-    "peak": 0.85,
-    "low": 0.174,
+    "peak": 0.878,
+    "low": 0.23,
     "rice_like": true
    },
    "elnino": {
     "climate": {
      "rain_mm": [
-      17,
-      3,
-      8,
-      25,
-      210,
-      312,
-      321,
-      326,
-      382,
-      404,
-      214,
-      41
+      15,
+      1,
+      4,
+      22,
+      218,
+      313,
+      363,
+      279,
+      357,
+      393,
+      198,
+      40
      ],
      "rain_min_mm": [
       0,
       0,
+      0,
       1,
-      2,
-      115,
+      67,
+      262,
       223,
-      231,
-      228,
-      282,
-      196,
-      115,
+      188,
+      262,
+      186,
+      116,
       10
      ],
      "rain_max_mm": [
-      65,
-      15,
-      34,
-      86,
-      315,
-      417,
-      476,
-      510,
-      542,
-      547,
-      333,
+      61,
+      4,
+      24,
+      78,
+      360,
+      386,
+      545,
+      415,
+      452,
+      570,
+      272,
       83
      ],
      "et0_mm": [
       131,
-      138,
-      162,
-      162,
-      132,
+      134,
+      159,
+      161,
+      135,
+      115,
       112,
-      109,
-      116,
-      104,
-      99,
-      104,
-      119
+      119,
+      107,
+      102,
+      107,
+      123
      ],
      "tmax_c": [
-      29.1,
-      30.1,
-      31.1,
-      32.6,
-      32.4,
-      31.4,
-      30.5,
-      30.7,
-      30.4,
-      30.0,
-      29.9,
-      29.5
+      27.8,
+      28.3,
+      29.4,
+      30.8,
+      30.9,
+      30.2,
+      29.4,
+      29.5,
+      29.3,
+      28.9,
+      28.8,
+      28.5
      ],
      "hot_days": [
       0.0,
       0.0,
       0.0,
-      1.4,
-      2.0,
+      3.8,
+      3.8,
       0.0,
       0.0,
       0.0,
@@ -19975,76 +19836,76 @@
       0.0
      ],
      "tmean_c": [
+      26.2,
       26.7,
-      27.3,
-      28.4,
-      29.8,
-      29.7,
-      28.8,
-      28.1,
-      28.3,
-      28.0,
       27.7,
+      29.1,
+      29.1,
+      28.4,
+      27.8,
+      27.8,
       27.6,
-      27.2
+      27.3,
+      27.2,
+      27.0
      ]
     },
     "ndvi": {
      "monthly_min": [
-      0.301,
-      0.483,
-      0.802,
-      0.218,
-      0.154,
+      0.797,
+      0.442,
+      null,
+      0.318,
       null,
       null,
-      0.221,
+      0.649,
+      0.816,
       null,
       null,
-      null,
-      0.842
+      0.765,
+      0.818
      ],
      "monthly_max": [
-      0.388,
-      0.61,
-      0.817,
-      0.718,
-      0.515,
+      0.857,
+      0.651,
+      null,
+      0.327,
       null,
       null,
-      0.818,
+      0.898,
+      0.895,
       null,
       null,
-      null,
-      0.85
+      0.892,
+      0.861
      ],
      "monthly": [
-      0.338,
-      0.552,
-      0.809,
-      0.578,
-      0.394,
+      0.837,
+      0.512,
+      null,
+      0.322,
       null,
       null,
-      0.619,
+      0.788,
+      0.869,
       null,
       null,
-      null,
-      0.848
+      0.807,
+      0.84
      ],
      "hlsvi_dates": [
-      7,
       6,
       6,
-      9,
+      2,
+      5,
+      1,
+      1,
       3,
-      2,
-      2,
       3,
       1,
       2,
-      2,
-      3
+      3,
+      4
      ]
     },
     "salinity": {
@@ -20054,28 +19915,25 @@
       5
      ],
      "note": {
-      "en": "Nearest KTTV salinity station: Gành Hào, 25 km away (station position approximate). Highest reading of the one El Niño dry season in the bulletins: 32.5‰ (2024); one season only, so a rough guide. Dry season 2024: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
-      "vi": "Trạm đo mặn KTTV gần nhất: Gành Hào, cách 25 km (vị trí trạm gần đúng). Độ mặn cao nhất của mùa khô năm El Niño duy nhất có trong bản tin: 32,5‰ (2024); chỉ một mùa nên chỉ để tham khảo. Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+      "en": "Nearest KTTV salinity station: Thạnh Phú, 21 km away (station position approximate). Highest reading of each El Niño dry season there: 12.5‰ on average (2003, 2005, 2007, 2010, 2016, 2019, 2024). Salt months: months that reached 4‰ there in at least 2 dry seasons.",
+      "vi": "Trạm đo mặn KTTV gần nhất: Thạnh Phú, cách 21 km (vị trí trạm gần đúng). Độ mặn cao nhất mỗi mùa khô năm El Niño tại trạm: trung bình 12,5‰ (2003, 2005, 2007, 2010, 2016, 2019, 2024). Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
      },
-     "station_ppt": 32.5,
+     "station_ppt": 12.5,
      "estimate": true,
-     "seasons": 3,
-     "last_year": 2026,
-     "level": "high",
-     "max_ppt": 32.5,
-     "station": "Gành Hào",
-     "km": 24.9,
-     "partial": true,
-     "caveat": {
-      "en": " Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-      "vi": " Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
-     },
+     "seasons": 25,
+     "last_year": 2025,
+     "level": "medium",
+     "max_ppt": 12.5,
+     "station": "Thạnh Phú",
+     "km": 20.7,
+     "partial": false,
+     "caveat": null,
      "monthly": [
       null,
       null,
-      27.9,
-      31.7,
-      32.5,
+      1.1,
+      5.2,
+      8.0,
       null,
       null,
       null,
@@ -20135,22 +19993,6 @@
         "vi": "Thu nhập của lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2026).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-        "src": [
-         4,
-         5,
-         6,
-         7,
-         8,
-         9,
-         10,
-         11,
-         12,
-         13
-        ]
-       },
-       {
         "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; El Niño crop-loss share.",
         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; tỷ lệ thiệt hại mùa vụ năm El Niño."
        }
@@ -20166,7 +20008,7 @@
        }
       ],
       "crops_per_year": 3,
-      "water_mm": 1796,
+      "water_mm": 1859,
       "water_saved": 0.0,
       "profit_range": {
        "lo": 78.2,
@@ -20176,15 +20018,15 @@
       },
       "scores": {
        "water": 1.0,
-       "salt": 2.5,
+       "salt": 2.7,
        "soil": 1.3,
        "pests": 1.8,
        "income": 3.0
       },
       "why": [
        {
-        "en": "Water 1.0: ≈ 1796 mm of canal water a year, the most of all options here; the others are compared with it (ERA5 + CHIRPS, El Niño average, FAO method).",
-        "vi": "Nước 1,0: ≈ 1796 mm nước tưới từ kênh mỗi năm, nhiều nhất trong các phương án; các phương án khác được so với mức này (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "en": "Water 1.0: ≈ 1859 mm of canal water a year, the most of all options here; the others are compared with it (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 1,0: ≈ 1859 mm nước tưới từ kênh mỗi năm, nhiều nhất trong các phương án; các phương án khác được so với mức này (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
         "src": [
          0,
          1,
@@ -20193,8 +20035,8 @@
         ]
        },
        {
-        "en": "Weather & salt 2.5: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 32.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 3.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 724 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 2,5: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 32,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 3,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 724 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 2.7: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 12.5‰; estimate from station reports); 7.6 days at or above 35 °C while crops grow (ERA5, El Niño average); 723 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 2,7: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 12,5‰; ước tính từ báo cáo trạm); 7,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 723 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          4,
          5,
@@ -20328,22 +20170,6 @@
         "vi": "Thu nhập cả năm thấp hơn 3 vụ: ít hơn một vụ, trong khi lợi nhuận mỗi vụ gần như bằng nhau (khảo sát 60 hộ, Hậu Giang, 2024)."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2026).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-        "src": [
-         4,
-         5,
-         6,
-         7,
-         8,
-         9,
-         10,
-         11,
-         12,
-         13
-        ]
-       },
-       {
         "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; El Niño crop-loss share.",
         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; tỷ lệ thiệt hại mùa vụ năm El Niño."
        }
@@ -20355,8 +20181,8 @@
        }
       ],
       "crops_per_year": 2,
-      "water_mm": 1686,
-      "water_saved": 0.061,
+      "water_mm": 1708,
+      "water_saved": 0.081,
       "profit_range": {
        "lo": 50.3,
        "mid": 62.9,
@@ -20364,16 +20190,16 @@
        "n": 7
       },
       "scores": {
-       "water": 1.2,
-       "salt": 2.5,
+       "water": 1.3,
+       "salt": 2.7,
        "soil": 2.0,
        "pests": 3.0,
        "income": 1.9
       },
       "why": [
        {
-        "en": "Water 1.2: ≈ 1686 mm of canal water a year, 6% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
-        "vi": "Nước 1,2: ≈ 1686 mm nước tưới từ kênh mỗi năm, ít hơn 6% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "en": "Water 1.3: ≈ 1708 mm of canal water a year, 8% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 1,3: ≈ 1708 mm nước tưới từ kênh mỗi năm, ít hơn 8% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
         "src": [
          0,
          1,
@@ -20382,8 +20208,8 @@
         ]
        },
        {
-        "en": "Weather & salt 2.5: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 32.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 3.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 724 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 2,5: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 32,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 3,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 724 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 2.7: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 12.5‰; estimate from station reports); 7.6 days at or above 35 °C while crops grow (ERA5, El Niño average); 723 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 2,7: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 12,5‰; ước tính từ báo cáo trạm); 7,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 723 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          4,
          5,
@@ -20428,7 +20254,7 @@
        }
       ],
       "crop": null,
-      "confidence": "low",
+      "confidence": "medium",
       "not_here": false,
       "plan": {
        "R1": {
@@ -20469,8 +20295,8 @@
        "vi": "Lúa – tôm"
       },
       "calendar": {
-       "en": "Shrimp in brackish water Jan–Jun, rest and salt flushing Jul–Aug, rice Sep–Dec (Cà Mau notice: sow 20 Aug–30 Sep, harvest late Dec–early Feb)",
-       "vi": "Nuôi tôm nước lợ T1–T6, nghỉ và rửa mặn T7–T8, trồng lúa T9–T12 (thông báo của Sở Cà Mau: xuống giống 20/8–30/9, thu hoạch cuối T12–đầu T2)"
+       "en": "Shrimp in brackish water Jan–Jun, rice in the rainy season Aug–Nov",
+       "vi": "Nuôi tôm nước lợ T1–T6, trồng lúa mùa mưa T8–T11"
       },
       "months": [
        "S",
@@ -20480,11 +20306,11 @@
        "S",
        "S",
        "-",
-       "-",
        "R1",
        "R1",
        "R1",
-       "R1"
+       "R1",
+       "-"
       ],
       "benefits": [
        {
@@ -20523,22 +20349,6 @@
         "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2026).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-        "src": [
-         4,
-         5,
-         6,
-         7,
-         8,
-         9,
-         10,
-         11,
-         12,
-         13
-        ]
-       },
-       {
         "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
        }
@@ -20550,8 +20360,8 @@
        }
       ],
       "crops_per_year": null,
-      "water_mm": 347,
-      "water_saved": 0.807,
+      "water_mm": 218,
+      "water_saved": 0.883,
       "profit_range": {
        "lo": 56.5,
        "mid": 76.2,
@@ -20559,7 +20369,7 @@
        "n": 7
       },
       "scores": {
-       "water": 4.2,
+       "water": 4.5,
        "salt": 5.0,
        "soil": 1.4,
        "pests": 3.3,
@@ -20571,15 +20381,8 @@
         "vi": "Biến nước mặn mùa khô thành nguồn lợi thay vì mối đe dọa."
        },
        {
-        "en": "Cà Mau's official rice–shrimp calendar (Giá Rai communes are listed) sows rice 20 Aug–30 Sep and harvests late Dec–early Feb, about a month later than the Sóc Trăng calendar. It gives rice dates only, so the shrimp months keep the Sóc Trăng timing.",
-        "vi": "Lịch thời vụ lúa–tôm chính thức của Cà Mau (có các xã Giá Rai) cho xuống giống lúa 20/8–30/9 và thu hoạch cuối T12–đầu T2, muộn hơn lịch Sóc Trăng khoảng một tháng. Thông báo chỉ nêu ngày làm lúa, nên các tháng nuôi tôm giữ theo lịch Sóc Trăng.",
-        "src": [
-         82
-        ]
-       },
-       {
-        "en": "Water 4.2: ≈ 347 mm of canal water a year, 81% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
-        "vi": "Nước 4,2: ≈ 347 mm nước tưới từ kênh mỗi năm, ít hơn 81% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "en": "Water 4.5: ≈ 218 mm of canal water a year, 88% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 4,5: ≈ 218 mm nước tưới từ kênh mỗi năm, ít hơn 88% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
         "src": [
          0,
          1,
@@ -20588,8 +20391,8 @@
         ]
        },
        {
-        "en": "Weather & salt 5.0: crops in the field in 0 of 3 salt months (Gành Hào station 25 km away, typical highest reading 32.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 32,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 5.0: crops in the field in 0 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 12.5‰; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 12,5‰; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          4,
          5,
@@ -20616,22 +20419,6 @@
         "src": [
          0,
          19
-        ]
-       },
-       {
-        "en": "High salinity estimate here: this option is designed for salty dry seasons.",
-        "vi": "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn.",
-        "src": [
-         4,
-         5,
-         6,
-         7,
-         8,
-         9,
-         10,
-         11,
-         12,
-         13
         ]
        },
        {
@@ -20749,30 +20536,14 @@
           "vi": "Thu nhập của dưa hấu và lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2026).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-          "src": [
-           4,
-           5,
-           6,
-           7,
-           8,
-           9,
-           10,
-           11,
-           12,
-           13
-          ]
-         },
-         {
           "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops; El Niño crop-loss share.",
           "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu; tỷ lệ thiệt hại mùa vụ năm El Niño."
          }
         ],
         "gaps": [
          {
-          "en": "Topsoil here is ≈ 45.9% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
-          "vi": "Tầng đất mặt ở đây có ≈ 45,9% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+          "en": "Topsoil here is ≈ 40.5% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+          "vi": "Tầng đất mặt ở đây có ≈ 40,5% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
           "src": [
            15
           ]
@@ -20782,16 +20553,16 @@
           "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
          },
          {
-          "en": "We found no report of upland crops on rice land in the former Giá Rai area; Cà Mau's 2025 rice–shrimp calendar lists its communes as rice–shrimp land. Check with your extension office.",
-          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Giá Rai cũ; lịch thời vụ lúa–tôm 2025 của Cà Mau xếp các xã ở đây vào vùng lúa–tôm. Hãy hỏi cán bộ khuyến nông.",
+          "en": "We found no report of upland crops on rice land in the former Vĩnh Lợi area. In neighbouring Phước Long district, farmers grow maize on low, acid rice land (2024). Check with your extension office.",
+          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Vĩnh Lợi cũ. Ở huyện Phước Long bên cạnh, nông dân trồng bắp trên đất lúa trũng, nhiễm phèn (2024). Hãy hỏi cán bộ khuyến nông.",
           "src": [
-           83
+           82
           ]
          }
         ],
         "crops_per_year": null,
-        "water_mm": 1132,
-        "water_saved": 0.37,
+        "water_mm": 1173,
+        "water_saved": 0.369,
         "profit_range": {
          "lo": 118.2,
          "mid": 152.9,
@@ -20800,7 +20571,7 @@
         },
         "scores": {
          "water": 2.5,
-         "salt": 2.5,
+         "salt": 2.7,
          "soil": 2.1,
          "pests": 2.8,
          "income": 4.4
@@ -20811,8 +20582,8 @@
           "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
          },
          {
-          "en": "Water 2.5: ≈ 1132 mm of canal water a year, 37% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
-          "vi": "Nước 2,5: ≈ 1132 mm nước tưới từ kênh mỗi năm, ít hơn 37% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+          "en": "Water 2.5: ≈ 1173 mm of canal water a year, 37% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+          "vi": "Nước 2,5: ≈ 1173 mm nước tưới từ kênh mỗi năm, ít hơn 37% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
           "src": [
            0,
            1,
@@ -20821,8 +20592,8 @@
           ]
          },
          {
-          "en": "Weather & salt 2.5: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 32.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 3.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 724 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 2,5: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 32,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 3,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 724 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt 2.7: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 12.5‰; estimate from station reports); 7.6 days at or above 35 °C while crops grow (ERA5, El Niño average); 723 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 2,7: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 12,5‰; ước tính từ báo cáo trạm); 7,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 723 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
           "src": [
            4,
            5,
@@ -20870,8 +20641,8 @@
           ]
          },
          {
-          "en": "NASA MODIS NDVI: fields are usually bare in May (dry), Sep (flooded), a window that fits this option.",
-          "vi": "NASA MODIS NDVI: ruộng thường để trống vào T5 (khô), T9 (ngập nước), phù hợp với phương án này.",
+          "en": "NASA MODIS NDVI: fields are usually bare in Apr (dry), Oct (flooded), May, Sep, a window that fits this option.",
+          "vi": "NASA MODIS NDVI: ruộng thường để trống vào T4 (khô), T10 (ngập nước), T5, T9, phù hợp với phương án này.",
           "src": [
            63,
            14,
@@ -20880,7 +20651,7 @@
          }
         ],
         "crop": "watermelon",
-        "confidence": "low",
+        "confidence": "medium",
         "not_here": false,
         "plan": {
          "U": {
@@ -20977,30 +20748,14 @@
           "vi": "Thu nhập của bắp và lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2026).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-          "src": [
-           4,
-           5,
-           6,
-           7,
-           8,
-           9,
-           10,
-           11,
-           12,
-           13
-          ]
-         },
-         {
           "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops; El Niño crop-loss share.",
           "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu; tỷ lệ thiệt hại mùa vụ năm El Niño."
          }
         ],
         "gaps": [
          {
-          "en": "Topsoil here is ≈ 45.9% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
-          "vi": "Tầng đất mặt ở đây có ≈ 45,9% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+          "en": "Topsoil here is ≈ 40.5% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+          "vi": "Tầng đất mặt ở đây có ≈ 40,5% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
           "src": [
            15
           ]
@@ -21010,16 +20765,16 @@
           "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
          },
          {
-          "en": "We found no report of upland crops on rice land in the former Giá Rai area; Cà Mau's 2025 rice–shrimp calendar lists its communes as rice–shrimp land. Check with your extension office.",
-          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Giá Rai cũ; lịch thời vụ lúa–tôm 2025 của Cà Mau xếp các xã ở đây vào vùng lúa–tôm. Hãy hỏi cán bộ khuyến nông.",
+          "en": "We found no report of upland crops on rice land in the former Vĩnh Lợi area. In neighbouring Phước Long district, farmers grow maize on low, acid rice land (2024). Check with your extension office.",
+          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Vĩnh Lợi cũ. Ở huyện Phước Long bên cạnh, nông dân trồng bắp trên đất lúa trũng, nhiễm phèn (2024). Hãy hỏi cán bộ khuyến nông.",
           "src": [
-           83
+           82
           ]
          }
         ],
         "crops_per_year": null,
-        "water_mm": 1108,
-        "water_saved": 0.383,
+        "water_mm": 1151,
+        "water_saved": 0.381,
         "profit_range": {
          "lo": 143.2,
          "mid": 152.9,
@@ -21028,7 +20783,7 @@
         },
         "scores": {
          "water": 2.5,
-         "salt": 2.5,
+         "salt": 2.7,
          "soil": 2.1,
          "pests": 2.8,
          "income": 4.4
@@ -21039,8 +20794,8 @@
           "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
          },
          {
-          "en": "Water 2.5: ≈ 1108 mm of canal water a year, 38% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
-          "vi": "Nước 2,5: ≈ 1108 mm nước tưới từ kênh mỗi năm, ít hơn 38% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+          "en": "Water 2.5: ≈ 1151 mm of canal water a year, 38% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+          "vi": "Nước 2,5: ≈ 1151 mm nước tưới từ kênh mỗi năm, ít hơn 38% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
           "src": [
            0,
            1,
@@ -21049,8 +20804,8 @@
           ]
          },
          {
-          "en": "Weather & salt 2.5: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 32.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 3.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 724 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 2,5: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 32,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 3,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 724 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt 2.7: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 12.5‰; estimate from station reports); 7.6 days at or above 35 °C while crops grow (ERA5, El Niño average); 723 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 2,7: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 12,5‰; ước tính từ báo cáo trạm); 7,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 723 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
           "src": [
            4,
            5,
@@ -21094,8 +20849,8 @@
           ]
          },
          {
-          "en": "NASA MODIS NDVI: fields are usually bare in May (dry), Sep (flooded), a window that fits this option.",
-          "vi": "NASA MODIS NDVI: ruộng thường để trống vào T5 (khô), T9 (ngập nước), phù hợp với phương án này.",
+          "en": "NASA MODIS NDVI: fields are usually bare in Apr (dry), Oct (flooded), May, Sep, a window that fits this option.",
+          "vi": "NASA MODIS NDVI: ruộng thường để trống vào T4 (khô), T10 (ngập nước), T5, T9, phù hợp với phương án này.",
           "src": [
            63,
            14,
@@ -21104,7 +20859,7 @@
          }
         ],
         "crop": "maize",
-        "confidence": "low",
+        "confidence": "medium",
         "not_here": false,
         "plan": {
          "U": {
@@ -21209,48 +20964,32 @@
           "vi": "Thu nhập của lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
          },
          {
-          "en": "The salinity station has few recent readings (last: 2026).",
-          "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-          "src": [
-           4,
-           5,
-           6,
-           7,
-           8,
-           9,
-           10,
-           11,
-           12,
-           13
-          ]
-         },
-         {
           "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops; El Niño crop-loss share.",
           "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu; tỷ lệ thiệt hại mùa vụ năm El Niño."
          }
         ],
         "gaps": [
          {
-          "en": "Topsoil here is ≈ 45.9% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
-          "vi": "Tầng đất mặt ở đây có ≈ 45,9% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+          "en": "Topsoil here is ≈ 40.5% clay (SoilGrids model, not your field): clay soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+          "vi": "Tầng đất mặt ở đây có ≈ 40,5% sét (mô hình SoilGrids, không phải ruộng của bạn): đất sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
           "src": [
            15
           ]
          },
          {
-          "en": "We found no report of upland crops on rice land in the former Giá Rai area; Cà Mau's 2025 rice–shrimp calendar lists its communes as rice–shrimp land. Check with your extension office.",
-          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Giá Rai cũ; lịch thời vụ lúa–tôm 2025 của Cà Mau xếp các xã ở đây vào vùng lúa–tôm. Hãy hỏi cán bộ khuyến nông.",
+          "en": "We found no report of upland crops on rice land in the former Vĩnh Lợi area. In neighbouring Phước Long district, farmers grow maize on low, acid rice land (2024). Check with your extension office.",
+          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Vĩnh Lợi cũ. Ở huyện Phước Long bên cạnh, nông dân trồng bắp trên đất lúa trũng, nhiễm phèn (2024). Hãy hỏi cán bộ khuyến nông.",
           "src": [
-           83
+           82
           ]
          }
         ],
         "crops_per_year": null,
-        "water_mm": 1100,
-        "water_saved": 0.388,
+        "water_mm": 1144,
+        "water_saved": 0.385,
         "scores": {
-         "water": 2.6,
-         "salt": 2.5,
+         "water": 2.5,
+         "salt": 2.7,
          "soil": 3.9,
          "pests": 2.8,
          "income": null
@@ -21261,8 +21000,8 @@
           "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
          },
          {
-          "en": "Water 2.6: ≈ 1100 mm of canal water a year, 39% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
-          "vi": "Nước 2,6: ≈ 1100 mm nước tưới từ kênh mỗi năm, ít hơn 39% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+          "en": "Water 2.5: ≈ 1144 mm of canal water a year, 38% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+          "vi": "Nước 2,5: ≈ 1144 mm nước tưới từ kênh mỗi năm, ít hơn 38% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
           "src": [
            0,
            1,
@@ -21271,8 +21010,8 @@
           ]
          },
          {
-          "en": "Weather & salt 2.5: crops in the field in 2 of 3 salt months (Gành Hào station 25 km away, typical highest reading 32.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 3.4 days at or above 35 °C while crops grow (ERA5, El Niño average); 724 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-          "vi": "Thời tiết & mặn 2,5: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 32,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 3,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 724 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "en": "Weather & salt 2.7: crops in the field in 2 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 12.5‰; estimate from station reports); 7.6 days at or above 35 °C while crops grow (ERA5, El Niño average); 723 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 2,7: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 12,5‰; ước tính từ báo cáo trạm); 7,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 723 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
           "src": [
            4,
            5,
@@ -21302,8 +21041,8 @@
           ]
          },
          {
-          "en": "NASA MODIS NDVI: fields are usually bare in May (dry), Sep (flooded), a window that fits this option.",
-          "vi": "NASA MODIS NDVI: ruộng thường để trống vào T5 (khô), T9 (ngập nước), phù hợp với phương án này.",
+          "en": "NASA MODIS NDVI: fields are usually bare in Apr (dry), Oct (flooded), May, Sep, a window that fits this option.",
+          "vi": "NASA MODIS NDVI: ruộng thường để trống vào T4 (khô), T10 (ngập nước), T5, T9, phù hợp với phương án này.",
           "src": [
            63,
            14,
@@ -21312,7 +21051,7 @@
          }
         ],
         "crop": "mungbean",
-        "confidence": "low",
+        "confidence": "medium",
         "not_here": false,
         "plan": {
          "U": {
@@ -21404,22 +21143,6 @@
         "vi": "Ít hơn một vụ so với 3 vụ lúa; thu nhập phụ thuộc giá bán của giống."
        },
        {
-        "en": "The salinity station has few recent readings (last: 2026).",
-        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2026).",
-        "src": [
-         4,
-         5,
-         6,
-         7,
-         8,
-         9,
-         10,
-         11,
-         12,
-         13
-        ]
-       },
-       {
         "en": "Uses team estimates: salt-tolerant rice counted as half a rice month in salt months; soil score weights and dry-break months; break credit for pests; El Niño crop-loss share.",
         "vi": "Dùng ước tính của nhóm: lúa chịu mặn được tính bằng nửa tháng lúa trong các tháng mặn; trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; tỷ lệ thiệt hại mùa vụ năm El Niño."
        }
@@ -21431,8 +21154,8 @@
        }
       ],
       "crops_per_year": null,
-      "water_mm": 1071,
-      "water_saved": 0.404,
+      "water_mm": 1098,
+      "water_saved": 0.409,
       "profit_range": {
        "lo": 86.5,
        "mid": 92.0,
@@ -21452,8 +21175,8 @@
         "vi": "Vẫn trồng lúa, nhưng giảm rủi ro mặn và cho đất nghỉ."
        },
        {
-        "en": "Water 2.6: ≈ 1071 mm of canal water a year, 40% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
-        "vi": "Nước 2,6: ≈ 1071 mm nước tưới từ kênh mỗi năm, ít hơn 40% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "en": "Water 2.6: ≈ 1098 mm of canal water a year, 41% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 2,6: ≈ 1098 mm nước tưới từ kênh mỗi năm, ít hơn 41% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
         "src": [
          0,
          1,
@@ -21462,8 +21185,8 @@
         ]
        },
        {
-        "en": "Weather & salt 4.1: crops in the field in 1 of 3 salt months (Gành Hào station 25 km away, typical highest reading 32.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 2 days at or above 35 °C while crops grow (ERA5, El Niño average); 415 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 4,1: có cây trồng trên ruộng trong 1/3 tháng mặn (trạm Gành Hào cách 25 km, độ mặn cao nhất thường gặp 32,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 415 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 4.1: crops in the field in 1 of 3 salt months (Thạnh Phú station 21 km away, typical highest reading 12.5‰; estimate from station reports); 3.8 days at or above 35 °C while crops grow (ERA5, El Niño average); 413 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 4,1: có cây trồng trên ruộng trong 1/3 tháng mặn (trạm Thạnh Phú cách 21 km, độ mặn cao nhất thường gặp 12,5‰; ước tính từ báo cáo trạm); 3,8 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 413 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          4,
          5,
@@ -21504,8 +21227,8 @@
         ]
        },
        {
-        "en": "NASA MODIS NDVI: fields are usually bare in May (dry), Sep (flooded), a window that fits this option.",
-        "vi": "NASA MODIS NDVI: ruộng thường để trống vào T5 (khô), T9 (ngập nước), phù hợp với phương án này.",
+        "en": "NASA MODIS NDVI: fields are usually bare in Apr (dry), Oct (flooded), May, Sep, a window that fits this option.",
+        "vi": "NASA MODIS NDVI: ruộng thường để trống vào T4 (khô), T10 (ngập nước), T5, T9, phù hợp với phương án này.",
         "src": [
          63,
          14,
@@ -21514,7 +21237,7 @@
        }
       ],
       "crop": null,
-      "confidence": "low",
+      "confidence": "high",
       "not_here": false,
       "plan": {
        "R1": {
@@ -21550,8 +21273,8 @@
     ],
     "summary": [
      {
-      "en": "Winter–spring rice (Nov–Feb) needs ≈ 932 mm of canal water, field losses included (ERA5 + CHIRPS, El Niño average; FAO method).",
-      "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 932 mm nước tưới từ kênh, kể cả thất thoát trên ruộng (ERA5 + CHIRPS, trung bình El Niño; phương pháp FAO).",
+      "en": "Winter–spring rice (Nov–Feb) needs ≈ 952 mm of canal water, field losses included (ERA5 + CHIRPS, El Niño average; FAO method).",
+      "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 952 mm nước tưới từ kênh, kể cả thất thoát trên ruộng (ERA5 + CHIRPS, trung bình El Niño; phương pháp FAO).",
       "src": [
        0,
        1,
@@ -21559,13 +21282,13 @@
        3
       ],
       "plain": {
-       "en": "Winter–spring rice (Nov–Feb) needs ≈ 932 mm of canal water, field losses included.",
-       "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 932 mm nước tưới từ kênh, kể cả thất thoát trên ruộng."
+       "en": "Winter–spring rice (Nov–Feb) needs ≈ 952 mm of canal water, field losses included.",
+       "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 952 mm nước tưới từ kênh, kể cả thất thoát trên ruộng."
       }
      },
      {
-      "en": "Salt usually Mar–May: high at Gành Hào station, 25 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-      "vi": "Mặn thường vào T3–T5, mức cao tại trạm Gành Hào, cách 25 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
+      "en": "Salt usually Mar–May: medium at Thạnh Phú station, 21 km away (estimate from public reports, not satellite).",
+      "vi": "Mặn thường vào T3–T5, mức trung bình tại trạm Thạnh Phú, cách 21 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh).",
       "src": [
        4,
        5,
@@ -21580,21 +21303,21 @@
       ],
       "salt": true,
       "plain": {
-       "en": "Salt usually Mar–May: high at Gành Hào station, 25 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
-       "vi": "Mặn thường vào T3–T5, mức cao tại trạm Gành Hào, cách 25 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+       "en": "Salt usually Mar–May: medium at Thạnh Phú station, 21 km away (estimate from public reports, not satellite).",
+       "vi": "Mặn thường vào T3–T5, mức trung bình tại trạm Thạnh Phú, cách 21 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh)."
       }
      },
      {
-      "en": "Satellite sees ≈ 2.7 crops a year and bare fields in May (dry), Sep (flooded) (NASA MODIS; dry or flooded from NASA HLS-VI 30 m).",
-      "vi": "Vệ tinh ghi nhận ≈ 2,7 vụ/năm và ruộng trống vào T5 (khô), T9 (ngập nước) (NASA MODIS; khô hay ngập nước theo NASA HLS-VI 30 m).",
+      "en": "Satellite sees ≈ 2.0 crops a year and bare fields in Apr (dry), Oct (flooded), May, Sep (NASA MODIS; dry or flooded from NASA HLS-VI 30 m).",
+      "vi": "Vệ tinh ghi nhận ≈ 2,0 vụ/năm và ruộng trống vào T4 (khô), T10 (ngập nước), T5, T9 (NASA MODIS; khô hay ngập nước theo NASA HLS-VI 30 m).",
       "src": [
        63,
        14,
        64
       ],
       "plain": {
-       "en": "Satellite sees ≈ 2.7 crops a year and bare fields in May (dry), Sep (flooded).",
-       "vi": "Vệ tinh ghi nhận ≈ 2,7 vụ/năm và ruộng trống vào T5 (khô), T9 (ngập nước)."
+       "en": "Satellite sees ≈ 2.0 crops a year and bare fields in Apr (dry), Oct (flooded), May, Sep.",
+       "vi": "Vệ tinh ghi nhận ≈ 2,0 vụ/năm và ruộng trống vào T4 (khô), T10 (ngập nước), T5, T9."
       }
      }
     ],
@@ -21603,7 +21326,7 @@
       "sow_from": 6,
       "sow_by": 11,
       "harvest_by": 2,
-      "water_mm": 932,
+      "water_mm": 952,
       "hot_days": 0.0,
       "ok": true
      },
@@ -22467,7 +22190,7 @@
          "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
          "src": [
-          84
+          83
          ]
         }
        ],
@@ -22677,7 +22400,7 @@
          "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
          "src": [
-          84
+          83
          ]
         }
        ],
@@ -22887,7 +22610,7 @@
          "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
          "src": [
-          84
+          83
          ]
         }
        ],
@@ -24084,7 +23807,7 @@
           "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
           "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
           "src": [
-           84
+           83
           ]
          }
         ],
@@ -24294,7 +24017,7 @@
           "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
           "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
           "src": [
-           84
+           83
           ]
          }
         ],
@@ -24504,7 +24227,7 @@
           "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
           "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
           "src": [
-           84
+           83
           ]
          }
         ],

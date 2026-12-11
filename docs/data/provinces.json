@@ -12268,7 +12268,7 @@
     }
    ],
    "areas": [
-    "gia_rai"
+    "vinh_loi"
    ],
    "points": {
     "weather": [
@@ -55661,25 +55661,25 @@
    "crops": 2.1
   },
   {
-   "id": "gia_rai",
+   "id": "vinh_loi",
    "name": {
-    "en": "Former Giá Rai area",
-    "vi": "Khu vực Giá Rai cũ"
+    "en": "Former Vĩnh Lợi area",
+    "vi": "Khu vực Vĩnh Lợi cũ"
    },
-   "lat": 9.25,
-   "lon": 105.47,
+   "lat": 9.36,
+   "lon": 105.73,
    "salt": {
-    "level": "high",
+    "level": "medium",
     "months": [
      3,
      4,
      5
     ],
-    "max_ppt": 29.9,
-    "elnino_max_ppt": 32.5,
+    "max_ppt": 8.5,
+    "elnino_max_ppt": 12.5,
     "estimate": true
    },
-   "crops": 2.7
+   "crops": 2.0
   },
   {
    "id": "cau_ke",

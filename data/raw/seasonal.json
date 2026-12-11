@@ -88,20 +88,20 @@
     "label": "drier"
    }
   ],
-  "gia_rai": [
+  "vinh_loi": [
    {
     "month": "2026-12",
-    "anom_pct": -44.1,
+    "anom_pct": -48.6,
     "label": "drier"
    },
    {
     "month": "2027-01",
-    "anom_pct": -81.4,
+    "anom_pct": -85.3,
     "label": "drier"
    },
    {
     "month": "2027-02",
-    "anom_pct": -80.4,
+    "anom_pct": -83.7,
     "label": "drier"
    }
   ],
