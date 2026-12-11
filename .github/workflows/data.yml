@@ -28,7 +28,7 @@ jobs:
         run: |
           touch failed.txt
           run() { echo "::group::$1"; python3 "pipeline/$1.py" || echo "$1" >> failed.txt; echo "::endgroup::"; }
-          for f in fetch_chirps fetch_era5 fetch_enso fetch_salinity_vietnam fetch_seasonal fetch_prices; do run "$f"; done
+          for f in fetch_chirps fetch_era5 fetch_enso fetch_salinity_vietnam fetch_seasonal fetch_prices fetch_fx; do run "$f"; done
           if [ -n "$EARTHDATA_USERNAME" ]; then run fetch_hlsvi; run fetch_gpm; else echo "no Earthdata secrets: HLS-VI and IMERG skipped" >> failed.txt; fi
       - run: python3 pipeline/build.py
       - run: python3 pipeline/test_build.py

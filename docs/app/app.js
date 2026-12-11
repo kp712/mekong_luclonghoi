@@ -1312,9 +1312,11 @@ if (txt.indexOf("/ha") < 0 || /\/công|mỗi công|per công/.test(txt)) return 
 const vi = lang === "vi";
 txt = txt.replace(reList, (all, list) => all + ` (${vi ? "mỗi công" : "per công"}: ${list.replace(new RegExp("\\b(N|P2O5|K2O|P|K)(\\s+)(" + NUMRE + ")", "g"), (m, lab, sp, v) => { const tail = /[.,]$/.test(v) ? v.slice(-1) : ""; return lab + sp + per(tail ? v.slice(0, -1) : v).map(F).join("–") + tail })} kg/công)`);
 txt = txt.replace(reKg, (all, a) => all + (vi ? `, khoảng ${kgTxt(per(a))}/công` : ` (≈ ${kgTxt(per(a))}/công)`));
-txt = txt.replace(reMoney, (all, a, vs, b) => {
-const u = vi ? "triệu" : "M ₫";
-return all + (vs ? ` (${vi ? "mỗi công khoảng" : "per công ≈"} ${per(a).map(F).join("–")} ${vs} ${per(b).map(F).join("–")} ${u})` : (vi ? `, khoảng ${per(a).map(F).join("–")} ${u}/công` : ` (≈ ${per(a).map(F).join("–")} ${u}/công)`));
+txt = txt.replace(reMoney, (all, a, vs, b, unit, yr) => {
+if (vi) { const u = "triệu đồng"; return all + (vs ? ` (mỗi công khoảng ${per(a).map(F).join("–")} ${vs} ${per(b).map(F).join("–")} ${u})` : `, khoảng ${per(a).map(F).join("–")} ${u}/công`) }
+/* English: the pipeline text is in million ₫; show dollars (money.js), per ha and per công */
+const usd = (r, k) => r.split(/\s*[–-]\s*/).map(N).map(x => Money.n(x / k, 1, false)).join("–");
+return `${usd(a, 1)}${vs ? ` ${vs} ${usd(b, 1)}` : ""}/ha${yr || ""} (${vs ? "per công ≈" : "≈"} ${usd(a, 10)}${vs ? ` ${vs} ${usd(b, 10)}` : " per công"})`;
 });
 return txt;
 }

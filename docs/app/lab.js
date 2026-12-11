@@ -43,7 +43,7 @@ plView: { typical: "Typical year", elnino: "El Niño year" }, plLevel: { low: "S
 plHowH: "How this score works",
 plHow: [
 "The five scores are the app's published card rules (the same formulas as the rotation cards), applied to the calendar you paint. Your plan score is their average, weighted by your priorities, turned into 0–100 as (score − 1) ÷ 4 × 100. Grades: A from 80, B from 65, C from 50, D below 50.",
-"Data: rain from CHIRPS; crop water demand (ET₀), hot days (ERA5-Land) and mean temperature (ERA5); salt months and salinity are estimates from public station reports, not satellite; profit is the median of published figures (2020–2026, million ₫ per ha).",
+"Data: rain from CHIRPS; crop water demand (ET₀), hot days (ERA5-Land) and mean temperature (ERA5); salt months and salinity are estimates from public station reports, not satellite; profit is the median of published figures (2020–2026, shown in US dollars per ha at the rate in the Data tab).",
 "Each run of the same crop is one season. A season shorter than its crop needs earns no harvest: rice 3 months (90–100 days), upland crops 3 months and shrimp 6 months (the shortest seasons in the app's own calendars). Painted rice is matched to winter–spring, summer–autumn or autumn–winter rice by the month it starts.",
 "This is a planning aid, not advice for your exact field. Talk it over with your local extension officer before you change your calendar."
 ]
@@ -192,8 +192,9 @@ const cNOT = "(?!(?:\\/năm| a year)?\\s*\\((?:≈|,? ?khoảng|\\d|mỗi công|
 const cMoney = new RegExp("(" + cNUM + ")\\s*(M ₫|triệu đồng|triệu đ|triệu)\\/ha((?:\\/năm)|(?: a year))?" + cNOT, "g");
 const cong = txt => {
 if (txt.indexOf("/ha") < 0 || /\/công|mỗi công|per công/.test(txt)) return txt;
-const vi = L() === "vi", u = vi ? "triệu" : "M ₫";
-return txt.replace(cMoney, (all, a) => all + (vi ? `, khoảng ${cPer(a).map(cF).join("–")} ${u}/công` : ` (≈ ${cPer(a).map(cF).join("–")} ${u}/công)`));
+const vi = L() === "vi";
+return txt.replace(cMoney, (all, a, unit, yr) => vi ? all + `, khoảng ${cPer(a).map(cF).join("–")} triệu đồng/công`
+  : `${a.split(/\s*[–-]\s*/).map(x => Money.n(cN(x), 1, false)).join("–")}/ha${yr || ""} (≈ ${a.split(/\s*[–-]\s*/).map(x => Money.n(cN(x) / 10, 1, false)).join("–")} per công)`);
 };
 /* app state, read from window.App when it offers it, otherwise from the shell's own controls (Draft 3 ids) */
 const KEYS = ["water", "income", "soil", "salt", "pests"];

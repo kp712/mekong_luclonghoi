@@ -1241,7 +1241,7 @@ def node_eval(js, *args):
 def test_forecast_stale():
     """Ahead.salt (docs/app/ahead.js) shows the forecast until 14 days after its period ends, then hides it; a missing one is hidden too."""
     js = r"""
-    const ctx = load(["ahead.js"], { SITES_JSON: sites() });
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
     const at = (id, y, m, d) => ctx.Ahead.salt(id, new Date(y, m - 1, d));
     const r = { on: at("tran_de", 2026, 6, 24), off: at("tran_de", 2026, 6, 25), now: at("tran_de", 2026, 11, 24), before: at("tran_de", 2026, 6, 1), none: at("nga_nam", 2026, 6, 5) };
     console.log(JSON.stringify(r));
@@ -1255,7 +1255,7 @@ def test_forecast_stale():
 def test_planting_window_stale():
     """Ahead.planting shows the official planting windows until finish_by (10 Jan 2027) and hides them the day after."""
     js = r"""
-    const ctx = load(["ahead.js"], { SITES_JSON: sites() });
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
     const at = (y, m, d, reg) => ctx.Ahead.planting(reg, new Date(y, m - 1, d));
     const w0 = ctx.SITES_JSON.planting[0];  // a second Delta entry, finishing later: it takes over once the first has expired
     ctx.SITES_JSON.planting.push({ ...w0, id: "next", finish_by: "2027-06-30", season_en: "next" });
@@ -1297,7 +1297,7 @@ def test_seasonal_outlook():
     sea = json.loads((build.RAW / "seasonal.json").read_text(encoding="utf-8"))
     assert d["seasonal"] == {"issued": sea["issued"], "model": sea["model"]} and all(s["outlook3"] == sea["points"][s["id"]] for s in d["sites"])
     js = r"""
-    const ctx = load(["ahead.js"], { SITES_JSON: sites() });
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
     const S = ctx.SITES_JSON; S.seasonal = { issued: "2026-11-01", model: "x" };
     S.sites.find((x) => x.id === "tran_de").outlook3 = [{ month: "2026-11", label: "normal" }, { month: "2026-12", label: "drier" }, { month: "2027-01", label: "wetter" }, { month: "2027-02", label: null }];  // unlabelled month is skipped
     const at = (y, m, d, id = "tran_de") => ctx.Ahead.outlook(id, new Date(y, m - 1, d));
@@ -1337,22 +1337,23 @@ def test_rice_price():
     d = json.loads(build.OUT.read_text(encoding="utf-8"))
     assert d["rice_price"] and d["rice_price"]["n"] >= 60 and d["rice_price"]["month"] >= "2026-10", d["rice_price"]
     js = r"""
-    const ctx = load(["ahead.js"], { SITES_JSON: sites() });
-    const S = ctx.SITES_JSON; S.rice_price = { month: "2026-11", vnd_kg: 12000, median: 10550, pct: 13.7, n: 83, uuid: "u" };
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
+    const S = ctx.SITES_JSON; S.fx = { usd_vnd: 25000, date: new Date().toISOString().slice(0, 10) };
+    S.rice_price = { month: "2026-11", vnd_kg: 12000, median: 10550, pct: 13.7, n: 83, uuid: "u" };
     const at = (y, m, d) => ctx.Ahead.price(new Date(y, m - 1, d));
     const sh = ctx.Ahead.price(new Date(2026, 10, 24), true), on = at(2026, 11, 24), feb = at(2027, 2, 28), mar = at(2027, 3, 1);
     S.rice_price.pct = -4.26; S.rice_price.vnd_kg = 9234.5; const dn = at(2026, 12, 1);
-    S.rice_price = null;
-    console.log(JSON.stringify({ sh, on, feb, mar, dn, none: at(2026, 11, 24) }));
+    S.fx = null; const nofx = at(2026, 12, 1); S.rice_price = null;
+    console.log(JSON.stringify({ sh, on, feb, mar, dn, nofx, none: at(2026, 11, 24) }));
     """
     o = node_eval(js)
     assert o["on"] and o["feb"] and not o["mar"] and not o["none"], o  # month 2026-11 is 3 months old on 28 Feb 2027, 4 on 1 Mar
-    assert o["on"]["en"] == ("Rice price (B\u1ea1c Li\u00eau wholesale, FAO/VFA, Nov 2026): 12,000 \u20ab/kg (milled, 5% broken), 13.7% above its 2020\u201326 median (83 months). "
+    assert o["on"]["en"] == ("Rice price (B\u1ea1c Li\u00eau wholesale, FAO/VFA, Nov 2026): $0.48/kg (milled, 5% broken), 13.7% above its 2020\u201326 median (83 months). "
                              "Profit figures are fixed published medians; they do not move with this price."), o["on"]["en"]
-    assert o["sh"]["en"] == "Rice price (milled, wholesale, FAO/VFA, Nov 2026): 12,000 \u20ab/kg, +13.7% vs 2020\u201326 median", o["sh"]
-    assert o["sh"]["vi"] == "Gi\u00e1 g\u1ea1o (g\u1ea1o xay x\u00e1t, b\u00e1n bu\u00f4n, FAO/VFA, th\u00e1ng 11/2026): 12.000 \u20ab/kg, +13,7% so v\u1edbi trung v\u1ecb 2020\u201326", o["sh"]
-    assert o["on"]["vi"].startswith("Gi\u00e1 g\u1ea1o (b\u00e1n bu\u00f4n B\u1ea1c Li\u00eau, FAO/VFA, th\u00e1ng 11/2026): 12.000 \u20ab/kg (g\u1ea1o 5% t\u1ea5m), 13,7% cao h\u01a1n trung v\u1ecb 2020\u201326 (83 th\u00e1ng).")
-    assert "9,235 \u20ab/kg" in o["dn"]["en"] and "4.3% below" in o["dn"]["en"] and "9.235" in o["dn"]["vi"] and "4,3% th\u1ea5p h\u01a1n" in o["dn"]["vi"], o["dn"]
+    assert o["sh"]["en"] == "Rice price (milled, wholesale, FAO/VFA, Nov 2026): $0.48/kg, +13.7% vs 2020\u201326 median", o["sh"]
+    assert o["sh"]["vi"] == "Gi\u00e1 g\u1ea1o (g\u1ea1o xay x\u00e1t, b\u00e1n bu\u00f4n, FAO/VFA, th\u00e1ng 11/2026): 12.000 \u0111\u1ed3ng/kg, +13,7% so v\u1edbi trung v\u1ecb 2020\u201326", o["sh"]
+    assert o["on"]["vi"].startswith("Gi\u00e1 g\u1ea1o (b\u00e1n bu\u00f4n B\u1ea1c Li\u00eau, FAO/VFA, th\u00e1ng 11/2026): 12.000 \u0111\u1ed3ng/kg (g\u1ea1o 5% t\u1ea5m), 13,7% cao h\u01a1n trung v\u1ecb 2020\u201326 (83 th\u00e1ng).")
+    assert "$0.37/kg" in o["dn"]["en"] and "9,235 \u20ab/kg" in o["nofx"]["en"] and "4.3% below" in o["dn"]["en"] and "9.235 \u0111\u1ed3ng/kg" in o["dn"]["vi"] and "4,3% th\u1ea5p h\u01a1n" in o["dn"]["vi"], o["dn"]
 
 
 def test_score_parity():
@@ -1695,14 +1696,42 @@ def test_season_js():
     assert r["clock"] == [False, True, True, False, 2], r["clock"]
 
 
+def test_fx_and_money_js():
+    """fetch_fx.parse keeps a plausible dated rate and refuses the rest; Money (docs/app/money.js) writes dong in Vietnamese and whole dollars in
+    English (cents only per kg), and falls back to dong when the rate is missing or older than 90 days."""
+    import fetch_fx
+    got = fetch_fx.parse({"date": "2026-12-10", "usd": {"vnd": 26091.88}}, date(2026, 12, 11))
+    assert got["usd_vnd"] == 26092 and got["date"] == "2026-12-10", got
+    for bad in ({"usd": {"vnd": 26000}}, {"date": "2026-12-10", "usd": {"vnd": 3}}, {"date": "2027-01-01", "usd": {"vnd": 26000}}, {"date": "x", "usd": {"vnd": 26000}}):
+        try:
+            fetch_fx.parse(bad, date(2026, 12, 11))
+        except ValueError:
+            continue
+        raise AssertionError(bad)
+    fx = json.loads(build.OUT.read_text(encoding="utf-8"))["fx"]
+    assert fx and 10000 < fx["usd_vnd"] < 100000 and fx["date"], fx
+    js = r"""
+    const today = new Date().toISOString().slice(0, 10), old = new Date(Date.now() - 100 * 864e5).toISOString().slice(0, 10);
+    const ctx = load(["money.js"], { Prefs: { lang: "en" }, SITES_JSON: { fx: { usd_vnd: 25000, date: today } } }), M = ctx.Money;
+    const r = { en: [M.n(95.4, 1, false), M.n(0.04, 1, false), M.kg(7200, false), M.note(false)], vi: [M.n(95.4, 1, true), M.n(143000, 0, true), M.kg(7200, true), M.note(true)], dflt: M.n(95.4, 1) };
+    ctx.Prefs.lang = "vi"; r.viDefault = M.n(95.4, 1);
+    ctx.SITES_JSON.fx.date = old; r.stale = [M.n(95.4, 1, false), M.kg(7200, false), M.note(false), M.rate()];
+    console.log(JSON.stringify(r));
+    """
+    r = node_eval(js)
+    assert r["en"][:3] == ["$3,816", "$2", "$0.29/kg"] and r["en"][3].startswith("$1 = \u20ab25,000 ("), r
+    assert r["vi"] == ["95,4", "143.000", "7.200 \u0111\u1ed3ng/kg", ""] and r["dflt"] == "$3,816" and r["viDefault"] == "95,4", r
+    assert r["stale"] == ["95.4 M\u20ab", "7,200 \u20ab/kg", "", 0], r
+
+
 def test_cost_js():
     """Cost.calc (docs/app/cost.js) adds up the middle of each crop's published cost figures (lowest and highest as the range; a figure marked
     use:false is left out), marks the total partial when a crop has none, and finds the first month of a block that wraps over December."""
     js = r"""
-    const g = { Prefs: { lang: "en", get: () => null }, document: { readyState: "loading", addEventListener() {} }, AppReady: { on() {} }, COSTS: { figures: [
+    const g = { SITES_JSON: { fx: { usd_vnd: 25000, date: new Date().toISOString().slice(0, 10) } }, Prefs: { lang: "en", get: () => null }, document: { readyState: "loading", addEventListener() {} }, AppReady: { on() {} }, COSTS: { figures: [
       { key: "rice", cost: 10 }, { key: "rice", cost: 20, range: [15, 30] }, { key: "rice", cost: 40, use: false }, { key: "shrimp", cost: "n/a" }] },
       BUILDER: { rot_profit: { r1: { months: [], profit: { R1: "rice", R2: "rice", S: "shrimp" } } } } };
-    const C = load(["cost.js"], g).Cost, out = {};  // document and AppReady are stubs so the card drawing never starts
+    const C = load(["money.js", "cost.js"], g).Cost, out = {};  // document and AppReady are stubs so the card drawing never starts
     const card = { id: "r1", months: ["R1", "R1", "-", "S", "-", "-", "R2", "R2", "-", "-", "-", "R1"], profit_range: { mid: 50, lo: 30, hi: 90 } };
     const x = C.calc(card);
     out.calc = [x.crops.map((c) => [c.code, c.key, c.start]), x.cost, x.lo, x.hi, x.partial, x.profit, x.plo, x.phi];
@@ -1715,7 +1744,7 @@ def test_cost_js():
     # rice: figures 10 and 20 (range 15-30) -> middle 15, lowest 10, highest 30, for each of 2 crops; the shrimp figure is not a number, so shrimp has none
     assert r["calc"] == [[["R1", "rice", 11], ["S", "shrimp", 3], ["R2", "rice", 6]], 30, 20, 60, True, 50, 30, 90], r["calc"]
     assert r["nofig"] is False and r["noprofit"] is None, r
-    assert r["en"] == ["₫12.3 million", "₫150 million", "–"] and r["vi"] == "12,3 triệu ₫", r
+    assert r["en"] == ["$494", "$6,016", "–"] and r["vi"] == "12,3\u00a0triệu\u00a0đồng", r  # 12.34 million ₫ at 25,000 ₫ per dollar
 
 
 def test_salt_cells():
