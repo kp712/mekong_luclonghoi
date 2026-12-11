@@ -611,14 +611,24 @@ def area_bounds(rings):
             "s": math.floor((min(ys) - 0.1) * 10) / 10, "n": math.ceil((max(ys) + 0.1) * 10) / 10}
 
 
+def with_local_calendar(rot, site):
+    """rot with this pin's own months and calendar (rotations.json "local"[site]) and its sourced line, else rot itself."""
+    here = rot.get("local", {}).get(site)
+    if not here or "months" not in here:
+        return rot
+    return dict(rot, months=here["months"], calendar=here["calendar"],
+                why=rot["why"] + [sourced(line(here["line"]["en"], here["line"]["vi"]), here["sources"])])
+
+
 def card(rot, clim, nd, sal, elnino=False, soil=None, site=None):
     """One card; the upland rotation gets one variant per upland crop (variants), the shown one being the best-earning crop
     that farmers grow in this area (rotations.json "local"; every crop where no local report was found)."""
+    rot = with_local_calendar(rot, site)
     if not rot.get("upland_crops"):
         return card_one(rot, clim, nd, sal, elnino, soil)
     here = rot.get("local", {}).get(site)  # what reports say about upland crops on rice land in this area
     local = (here or {}).get("crops") or rot["upland_crops"]
-    if here:
+    if here and "months" not in here:  # a calendar entry already added its line
         l = sourced(line(here["line"]["en"], here["line"]["vi"]), here["sources"])
         rot = dict(rot, **({"gaps": rot["gaps"] + [l]} if here.get("gap") else {"why": rot["why"] + [l]}))
     only = lambda xs, k: [{a: b for a, b in x.items() if a != "crops"} for x in xs if k in x.get("crops", [k])]  # lines tagged with the crops they fit
@@ -1011,7 +1021,7 @@ def write_builder(rot_file, sites, chirps):
         w = {}
         for r in rots:
             for u, kc in ([(u, KC_U[u]) for u in r["upland_crops"]] if r["id"] == "rice_upland" else [(None, r.get("kc_u"))]):
-                need = sum(water_need(r["months"], s["climate"], kc))
+                need = sum(water_need(with_local_calendar(r, s["id"])["months"], s["climate"], kc))
                 w[f"{r['id']}:{u}" if u else r["id"]] = [round(need), round(1 - need / base, 3) if base else 0]
         water[s["id"]] = w
         last = sorted(chirps[s["id"]])[-12:]

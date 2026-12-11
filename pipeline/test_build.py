@@ -329,6 +329,24 @@ def test_rotation_calendars():
     cal = {r["id"]: "".join(r["months"]) for r in rots}
     assert cal["rice3"].count("R") > cal["rice2"].count("R") and "S" in cal["rice_shrimp"] and "U" in cal["rice_upland"]
     assert [len(idx) for code, idx in build.crops(build.BASE)] == [1, 4, 3, 4]  # 3 rice: rest Mar, Apr-Jul, Aug-Oct, Nov-Feb
+    for r in rots:  # a pin's own calendar (rotations.json "local"): 12 valid months, both languages, a source, never the water baseline
+        for pin, e in r.get("local", {}).items():
+            if "months" in e:
+                assert r["id"] != "rice3" and len(e["months"]) == 12 and set(e["months"]) <= {"R1", "R2", "R3", "U", "S", "-"}, (r["id"], pin)
+                assert e["sources"] and all(x["url"] for x in e["sources"]), (r["id"], pin)
+                assert all(e[k]["en"] and e[k]["vi"] for k in ("calendar", "line")), (r["id"], pin)
+
+
+def test_local_calendar():
+    rice2 = next(r for r in json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))["rotations"] if r["id"] == "rice2")
+    months = ["R1", "R1", "-", "R2", "R2", "R2", "R2", "-", "-", "-", "-", "-"]
+    src = [{"title": "t", "url": "https://example.org", "note": "n", "verified": True}]
+    rot = dict(rice2, local={"zz": {"months": months, "calendar": {"en": "c", "vi": "c"}, "line": {"en": "Local timing.", "vi": "Lịch địa phương."}, "sources": src}})
+    clim = {"rain_mm": [0] * 12, "et0_mm": [100] * 12, "hot_days": [0] * 12, "tmean_c": [27.0] * 12}
+    sal = {"level": "low", "months": [], "station_ppt": None, "max_ppt": None, "seasons": 9, "last_year": 2024}
+    here, away = build.card(rot, clim, None, sal, site="zz"), build.card(rot, clim, None, sal, site="yy")
+    assert here["months"] == months and away["months"] == rice2["months"] and here["water_mm"] != away["water_mm"]
+    assert any(w["en"] == "Local timing." for w in here["why"]) and not any(w["en"] == "Local timing." for w in away["why"])
 
 
 def test_clay_note():
