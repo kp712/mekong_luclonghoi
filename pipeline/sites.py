@@ -12,16 +12,20 @@ build.py averages a province's points; `points()` is the list the fetch scripts 
 """
 
 SITES = [
-    {"id": "vinh_chau", "lat": 9.435, "lon": 105.98,
+    {"id": "vinh_chau", "lat": 9.435, "lon": 105.98, "former": "soc_trang",
      "name": {"en": "Former Vĩnh Châu area (rice, inland)", "vi": "Khu vực Vĩnh Châu cũ (lúa, nội đồng)"}},
-    {"id": "tran_de", "lat": 9.50, "lon": 106.10,
+    {"id": "tran_de", "lat": 9.50, "lon": 106.10, "former": "soc_trang",
      "name": {"en": "Former Trần Đề area (river mouth)", "vi": "Khu vực Trần Đề cũ (cửa sông)"}},
-    {"id": "my_xuyen", "lat": 9.5, "lon": 105.9,
+    {"id": "my_xuyen", "lat": 9.5, "lon": 105.9, "former": "soc_trang",
      "name": {"en": "Former Mỹ Xuyên area", "vi": "Khu vực Mỹ Xuyên cũ"}},
-    {"id": "long_phu", "lat": 9.61, "lon": 106.10,
+    {"id": "long_phu", "lat": 9.61, "lon": 106.10, "former": "soc_trang",
      "name": {"en": "Former Long Phú area (Hậu River)", "vi": "Khu vực Long Phú cũ (sông Hậu)"}},
-    {"id": "nga_nam", "lat": 9.548, "lon": 105.6,
+    {"id": "nga_nam", "lat": 9.548, "lon": 105.6, "former": "soc_trang",
      "name": {"en": "Former Ngã Năm area (inland)", "vi": "Khu vực Ngã Năm cũ (nội đồng)"}},
+    {"id": "gia_rai", "lat": 9.25, "lon": 105.47, "former": "bac_lieu",
+     "name": {"en": "Former Giá Rai area", "vi": "Khu vực Giá Rai cũ"}},
+    {"id": "cau_ke", "lat": 9.79, "lon": 106.1, "former": "tra_vinh",
+     "name": {"en": "Former Cầu Kè area", "vi": "Khu vực Cầu Kè cũ"}},
 ]
 
 # The socio-economic regions of Resolution 306/NQ-CP (5 Oct 2025) that the app covers
@@ -52,7 +56,7 @@ PROVINCES = [
     {"id": "vinh_long", "region": "mekong_delta", "former": [
         _p("vinh_long", "Vĩnh Long", "Vĩnh Long", 10.2537, 105.9722), _p("ben_tre", "Bến Tre", "Bến Tre", 10.2434, 106.3756),
         _p("tra_vinh", "Trà Vinh", "Trà Vinh", 9.9347, 106.3453)]},
-    {"id": "can_tho", "region": "mekong_delta", "areas": [s["id"] for s in SITES], "former": [
+    {"id": "can_tho", "region": "mekong_delta", "former": [
         _p("can_tho", "Cần Thơ", "Cần Thơ", 10.0452, 105.7469), _p("soc_trang", "Sóc Trăng", "Sóc Trăng", 9.6025, 105.9739),
         _p("hau_giang", "Hậu Giang", "Hậu Giang", 9.7845, 105.4701)]},
     {"id": "ca_mau", "region": "mekong_delta", "former": [
@@ -64,7 +68,8 @@ PROVINCE_NAMES = {
 }
 for _pr in PROVINCES:
     _own = next(f for f in _pr["former"] if f["id"] == _pr["id"])
-    _pr.update(name={"en": PROVINCE_NAMES[_pr["id"]], "vi": PROVINCE_NAMES[_pr["id"]]}, lat=_own["lat"], lon=_own["lon"])
+    _pr.update(name={"en": PROVINCE_NAMES[_pr["id"]], "vi": PROVINCE_NAMES[_pr["id"]]}, lat=_own["lat"], lon=_own["lon"],
+               areas=[s["id"] for s in SITES if s["former"] in {f["id"] for f in _pr["former"]}])  # the pins of its former provinces
 
 # Rotation cards are scored only where the rotations and profit figures come from (all published in the Mekong Delta).
 SCORED_REGIONS = ("mekong_delta",)

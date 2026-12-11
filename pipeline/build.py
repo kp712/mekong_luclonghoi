@@ -26,6 +26,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "docs" / "data" / "sites.json"
+FORMER_NAME = {f["id"]: f["name"] for pr in PROVINCES for f in pr["former"]}  # a pin's "former" id -> the name farmers know
 BUILDER_OUT = ROOT / "docs" / "app" / "builder.js"  # the Plan Lab's constants (write_builder)
 PROV_OUT = ROOT / "docs" / "data" / "provinces.json"  # the 6 provinces and their 14 province points (the map)
 MODEL_OUT = ROOT / "docs" / "data" / "salt_model.json"  # the salt map's model fill (pipeline/salt_model.py), read by vn.js
@@ -1092,7 +1093,7 @@ def build():
         sal, sal_e = salinity.at(s)
         cards = [card(r, clim, nd, sal, soil=soil, site=s['id']) for r in rotations]
         cards_e = [card(r, clim_e, nd, sal_e, elnino=True, soil=soil, site=s['id']) for r in rotations]
-        sites.append(dict(s, salt_forecast=salinity.forecast_at(s), outlook3=(seasonal or {}).get("points", {}).get(s["id"]), climate=clim, ndvi=nd, salinity=sal, soil=soil, cards=cards, summary=summary(clim, nd, sal),
+        sites.append(dict(s, former_name=FORMER_NAME[s["former"]], salt_forecast=salinity.forecast_at(s), outlook3=(seasonal or {}).get("points", {}).get(s["id"]), climate=clim, ndvi=nd, salinity=sal, soil=soil, cards=cards, summary=summary(clim, nd, sal),
                           seed_check=seed_check(clim, sal),
                           rain_check=rain_check(rain, imerg[s["id"]]) if s["id"] in imerg else None,
                           hls_check=hls_result,
@@ -1117,7 +1118,7 @@ def build():
             "elnino_src": cite(RONI_SRC), "ndvi_src": cite(MODIS_SRC), "outline_src": cite(OUTLINE_SRC)}
     provinces = [province(pr, rotations, chirps, imerg) for pr in PROVINCES]
     places = [place(f, pr, rotations, chirps, imerg) for pr in PROVINCES for f in pr["former"]]
-    # the 5 Sóc Trăng areas, drawn inside the Vietnam map like the main map: salt peak at the nearest station (estimate from
+    # the Sóc Trăng areas, drawn inside the Vietnam map like the main map: salt peak at the nearest station (estimate from
     # public reports, never satellite) and MODIS crops a year; the full planner lives in sites.json
     head["salt_src"] = cite(salinity.SOURCES)
     pins = [dict({k: s[k] for k in ("id", "name", "lat", "lon")},

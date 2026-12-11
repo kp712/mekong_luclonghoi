@@ -720,7 +720,7 @@ ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${
       d.places.forEach((x) => { PL[x.id] = x; });
       fetch("data/salt_cells.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => { if (x && x.states) { C = x; paint(); drawKey(); render(); slider(); } });
       fetch("data/salt_model.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => { if (x && x.mask) { M = prepModel(x); paint(); drawKey(); } });
-      map.attributionControl.addAttribution('<a href="https://data.humdata.org/dataset/cod-ab-vnm" target="_blank" rel="noopener">Provinces: OCHA COD-AB v02, CC BY-IGO</a> · <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">Sóc Trăng districts: geoBoundaries, CC BY 3.0 IGO</a>');
+      map.attributionControl.addAttribution('<a href="https://data.humdata.org/dataset/cod-ab-vnm" target="_blank" rel="noopener">Provinces: OCHA COD-AB v02, CC BY-IGO</a> · <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">Districts: geoBoundaries, CC BY 3.0 IGO</a>');
       drawMap();
       paint();
       drawKey();

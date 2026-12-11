@@ -1,6 +1,6 @@
 {
  "issued": "2026-12-01",
- "fetched": "2026-12-08",
+ "fetched": "2026-12-11",
  "model": "ECMWF SEAS5 via Open-Meteo (not bias-corrected)",
  "points": {
   "vinh_chau": [
@@ -85,6 +85,40 @@
    {
     "month": "2027-02",
     "anom_pct": -85.3,
+    "label": "drier"
+   }
+  ],
+  "gia_rai": [
+   {
+    "month": "2026-12",
+    "anom_pct": -44.1,
+    "label": "drier"
+   },
+   {
+    "month": "2027-01",
+    "anom_pct": -81.4,
+    "label": "drier"
+   },
+   {
+    "month": "2027-02",
+    "anom_pct": -80.4,
+    "label": "drier"
+   }
+  ],
+  "cau_ke": [
+   {
+    "month": "2026-12",
+    "anom_pct": -33.0,
+    "label": "drier"
+   },
+   {
+    "month": "2027-01",
+    "anom_pct": -85.1,
+    "label": "drier"
+   },
+   {
+    "month": "2027-02",
+    "anom_pct": -87.7,
     "label": "drier"
    }
   ]

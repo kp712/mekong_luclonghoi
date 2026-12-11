@@ -209,7 +209,7 @@ h_text: "Phóng to (A+) hoặc thu nhỏ (A−) chữ và các khung.", h_theme:
 /* ---------- Draft 4 shell text ---------- */
 Object.assign(STR.en, {
   navArea: "Area", navPri: "Priorities", navCards: "Rotations", navPlan: "12-month plan", navLab: "Plan Lab",
-    heroEyebrow: "Sóc Trăng coast · rain, salt and satellite data",
+    heroEyebrow: "Mekong Delta coast · rain, salt and satellite data",
   heroH: "Plan your next 12 months.",
   heroP: "Rice, shrimp or upland crops, ranked for your area and your priorities, with NASA rain, heat and field-greenness data.",
   heroCta: "Choose your area on the map",
@@ -222,7 +222,7 @@ Object.assign(STR.en, {
 });
 Object.assign(STR.vi, {
   navArea: "Khu vực", navPri: "Điều bạn cần", navCards: "Luân canh", navPlan: "Kế hoạch 12 tháng", navLab: "Tự xếp lịch mùa vụ",
-    heroEyebrow: "Ven biển Sóc Trăng · số liệu mưa, mặn và vệ tinh",
+    heroEyebrow: "Ven biển Đồng bằng sông Cửu Long · số liệu mưa, mặn và vệ tinh",
   heroH: "Lên kế hoạch cho 12 tháng tới.",
   heroP: "Lúa, tôm hay cây màu, xếp hạng theo khu vực và điều bạn cần, dựa trên dữ liệu mưa, nhiệt độ và độ xanh đồng ruộng của NASA.",
   heroCta: "Chọn khu vực của bạn trên bản đồ",
