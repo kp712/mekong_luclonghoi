@@ -1,4 +1,4 @@
-"""3-month rain outlook at the 5 Sóc Trăng pins -> data/raw/seasonal.json. ECMWF SEAS5 via the Open-Meteo Seasonal API (free, no login, CC BY 4.0).
+"""3-month rain outlook at the pins -> data/raw/seasonal.json. ECMWF SEAS5 via the Open-Meteo Seasonal API (free, no login, CC BY 4.0).
 Run: python pipeline/fetch_seasonal.py   (exits 1 and writes nothing if any pin fails)
 
 The API gives the ensemble-mean monthly rain (precipitation_mean) and its anomaly against the model's own hindcast climatology

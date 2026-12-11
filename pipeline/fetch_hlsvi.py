@@ -1,4 +1,4 @@
-"""NASA HLS-VI v2.0 (HLSS30_VI + HLSL30_VI, 30 m greenness and water indices) at the 5 Sóc Trăng pins -> data/raw/hlsvi_<pin>.json.
+"""NASA HLS-VI v2.0 (HLSS30_VI + HLSL30_VI, 30 m greenness and water indices) at the pins -> data/raw/hlsvi_<pin>.json.
 {"source": {...}, "dates": {"YYYY-MM-DD": {"ndvi", "ndmi", "evi", "ndwi", "sensor": "S30"|"L30"}}}: CLEAR dates only.
 A date is clear when all 9 pixels of the 3x3 window at the pin have Fmask bits 1-3 clear (cloud, cloud edge, shadow); the
 values are the 3x3 medians. One MGRS tile per date and sensor; when S30 and L30 are both clear on a day, S30 counts once.

@@ -796,7 +796,9 @@ def test_provinces_table():
         assert len(own) == 1 and (own[0]["lat"], own[0]["lon"]) == (p["lat"], p["lon"]), p["id"]  # the pin is its own former point
         assert p["name"]["en"] and p["name"]["vi"] and all(f["name"]["en"] and f["name"]["vi"] for f in p["former"])
         assert 8 < p["lat"] < 24 and 102 < p["lon"] < 110 and all(8 < f["lat"] < 24 and 102 < f["lon"] < 110 for f in p["former"]), p["id"]
-    assert next(p for p in sites.PROVINCES if p["id"] == "can_tho")["areas"] == [s["id"] for s in sites.SITES]  # former Sóc Trăng
+    for p in sites.PROVINCES:  # a pin belongs to the province that holds its former province
+        assert p["areas"] == [s["id"] for s in sites.SITES if s["former"] in {f["id"] for f in p["former"]}], p["id"]
+    assert next(p for p in sites.PROVINCES if p["id"] == "can_tho")["areas"] == ["vinh_chau", "tran_de", "my_xuyen", "long_phu", "nga_nam"]  # former Sóc Trăng
     pts = [x["id"] for x in sites.points()]
     assert len(pts) == len(set(pts)) == len(sites.SITES) + len(former) and set(former) <= set(pts)
 
@@ -957,11 +959,37 @@ def test_outlines():
     for p in sites.PROVINCES:
         for f in p["former"]:
             assert mo.inside(f["lon"], f["lat"], rings(g["province"][p["id"]])), (p["id"], f["id"])
-    for s in sites.SITES:
-        assert mo.inside(s["lon"], s["lat"], rings(g["province"]["can_tho"])), s["id"]
+    for p in sites.PROVINCES:
+        for sid in p["areas"]:
+            s = next(x for x in sites.SITES if x["id"] == sid)
+            assert mo.inside(s["lon"], s["lat"], rings(g["province"][p["id"]])), sid
     prov = json.loads((build.OUT.parent / "provinces.json").read_text(encoding="utf-8"))
     assert prov["salt_km"] == salinity.SALT_KM == 25  # vn.js clips the salt colour with it; its key text says "25 km"
     assert mo.dp([(0, 0), (1, 0.0001), (2, 0)], 0.01) == [(0, 0), (2, 0)] and len(mo.dp([(0, 0), (1, 1), (2, 0)], 0.01)) == 3
+
+
+def test_pin_districts():
+    """Every pin has its pre-2025 district outline in docs/app/districts.js (the planner map draws it) and sits inside it."""
+    import add_district
+    import sites
+    body = (build.ROOT / "docs" / "app" / "districts.js").read_text(encoding="utf-8").split("const DISTRICTS = ", 1)[1]
+    d = json.loads(body.rstrip().rstrip(";"))
+    for s in sites.SITES:
+        assert s["id"] in d and (s["former"] == "soc_trang" or make_outlines.inside(s["lon"], s["lat"], [d[s["id"]]])), s["id"]  # a Sóc Trăng pin was moved onto rice and may sit just outside its outline
+    sq = {"type": "Polygon", "coordinates": [[[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]]}  # two districts share a name: the one holding the pin wins
+    feats = [{"properties": {"shapeName": "X"}, "geometry": {"type": "Polygon", "coordinates": [[[5, 5], [6, 5], [6, 6], [5, 6], [5, 5]]]}},
+             {"properties": {"shapeName": "X"}, "geometry": sq}]
+    assert add_district.outline({"id": "p", "lon": 1, "lat": 1}, "X", feats)[0] == [0, 0]
+
+
+def test_new_pins():
+    """The Bạc Liêu and Trà Vinh pins sit on rice, within 25 km of a KTTV station, under their former province."""
+    d = json.loads((build.OUT).read_text(encoding="utf-8"))["sites"]
+    assert [s["id"] for s in d][-2:] == ["gia_rai", "cau_ke"] and all(s["former"] and s["former_name"]["vi"] for s in d)
+    assert {s["former"] for s in d[:5]} == {"soc_trang"} and [s["former"] for s in d[5:]] == ["bac_lieu", "tra_vinh"]
+    for s in d[5:]:
+        assert s["salinity"].get("far_km") is None and s["salinity"]["level"] != "unknown", s["id"]  # a station within 25 km, else every card is capped Low
+        assert s["hls_check"]["rice_like"] and s["ndvi"] and all(c.get("confidence") or c.get("variants") for c in s["cards"]), s["id"]
 
 
 def test_kttv_bulletins_by_station():

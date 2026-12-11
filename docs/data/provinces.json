@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-11",
  "regions": {
   "southeast": {
    "en": "Southeast",
@@ -6526,7 +6526,9 @@
      "lon": 106.3453
     }
    ],
-   "areas": [],
+   "areas": [
+    "cau_ke"
+   ],
    "points": {
     "weather": [
      "vinh_long",
@@ -12265,7 +12267,9 @@
      "lon": 105.7278
     }
    ],
-   "areas": [],
+   "areas": [
+    "gia_rai"
+   ],
    "points": {
     "weather": [
      "ca_mau",
@@ -55655,6 +55659,48 @@
     "estimate": true
    },
    "crops": 2.1
+  },
+  {
+   "id": "gia_rai",
+   "name": {
+    "en": "Former Giá Rai area",
+    "vi": "Khu vực Giá Rai cũ"
+   },
+   "lat": 9.25,
+   "lon": 105.47,
+   "salt": {
+    "level": "high",
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "max_ppt": 29.9,
+    "elnino_max_ppt": 32.5,
+    "estimate": true
+   },
+   "crops": 2.7
+  },
+  {
+   "id": "cau_ke",
+   "name": {
+    "en": "Former Cầu Kè area",
+    "vi": "Khu vực Cầu Kè cũ"
+   },
+   "lat": 9.79,
+   "lon": 106.1,
+   "salt": {
+    "level": "medium",
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "max_ppt": 8.8,
+    "elnino_max_ppt": 10.9,
+    "estimate": true
+   },
+   "crops": 2.9
   }
  ],
  "stations": [
