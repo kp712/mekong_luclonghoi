@@ -11,7 +11,7 @@ Ken asked what would do the most good for the app now, and chose "cover more of 
 - Stage 2 (Cà Mau, Bến Tre) is the same recipe, started only after stage 1 is merged and looks right.
 
 ## Non-goals
-- No new rotations, crops or scoring rules. No per-area calendars in stage 1 (see decision 3 below).
+- No new rotations, crops or scoring rules. Calendars may differ per area, but only where a cited local source says so (decision 3).
 - The upper delta (Đồng Tháp, An Giang), Kiên Giang and Tây Ninh are untouched.
 - The 14 existing place cards on the Delta map stay as they are.
 - No analytics, sharing or feedback features (a different thread of work).
@@ -39,7 +39,8 @@ Ken's: coast next door first; real pins; two first, then the other two.
 My calls (marked so Ken can reject them):
 1. **Which two.** Bạc Liêu and Trà Vinh, because they have the longest salt records (25 and 21 seasons). Bạc Liêu is now part of Cà Mau province and Trà Vinh part of Vĩnh Long, so the pins sit under those two provinces.
 2. **Where.** Inland rice, close to a station, not the shrimp or salt-pan belt. Candidates to search first: Bạc Liêu, Phước Long and Hồng Dân (stations 5 to 6 km away; Giá Rai is the rice-shrimp alternative); Trà Vinh, Trà Cú (Trà Kha station 8 km) and Duyên Hải (Long Toàn 2 km). The builder picks by `find-hls`, not by this list. Names follow the existing pattern ("Former Phước Long area").
-3. **Calendars.** Keep the five rotations' Sóc Trăng timing in stage 1. Cà Mau's official rice-shrimp notice (23/TB-SNNMT, 21 Jul 2025) sows rice 20 Aug to 15 Sep and harvests late Dec to Jan, close to the app's Aug to Nov rice then shrimp. Where an official local planting window differs, add it to `planting_windows.json` per province; do not fork `rotations.json`.
+3. **Calendars (Ken chose per-area calendars, 11 Dec).** A pin may carry its own months for a rotation, but only with a cited local source (the same rule as `calendar_sources` today); without one it inherits the Sóc Trăng timing and the card says so. Shape (my call): an optional `local` block on a rotation in `rotations.json`, keyed by pin id, holding `months`, the bilingual `calendar` text and the source. `build.py` resolves one `months_for(rot, site)` and every scoring step, the water baseline (`BASE`) and the Plan Lab export (`rot_profit`, written by `write_builder`) use it. First known case: Cà Mau's official rice-shrimp notice (23/TB-SNNMT, 21 Jul 2025) sows rice 20 Aug to 15 Sep and harvests late Dec to Jan, against the app's Aug to Nov rice then shrimp. Official planting windows by province still go in `planting_windows.json`.
+   Order (my call): plumbing first, as its own PR, with the guard that every Sóc Trăng number, card and order stays byte-identical in `sites.json`; then the pins and their sourced overrides.
 4. **Picker.** Same planner map, zoomed to fit all pins; the area list is grouped under the province names once there are more than five pins.
 5. **Wording.** The tagline "Ven biển Sóc Trăng" becomes "Ven biển Đồng bằng sông Cửu Long"; README and the area-count text follow.
 
@@ -48,16 +49,19 @@ My calls (marked so Ken can reject them):
 - Data per pin: `fetch_era5`, `fetch_soil`, `fetch_chirps`, MODIS (`appeears.py`), `fetch_hlsvi`, `fetch_seasonal` (it exits 1 if any pin fails). Salt needs no fetch (`salinity.at`).
 - `docs/app/districts.js`: the pre-2025 district outline for each new pin (geoBoundaries ADM2; the file has no generator yet). `docs/app/map.js` has a hard-coded `BBOX` fallback and reads outlines by pin id: check it fits.
 - `build.py` line 1110 draws "the 5 Sóc Trăng areas" inside the Delta map; confirm the new pins appear there. Text that says five or Sóc Trăng only: `strings.js`, README, `test_build.py` (counts of pins).
+- Per-area calendars: `pipeline/rotations.json` (schema and a `_readme` line), `build.py` (about ten reads of `rot["months"]` in `card()` and its scorers, `BASE`, `write_builder`), `docs/app/builder.js` (regenerated; Plan Lab reads `rot_profit` per rotation, so it needs the pin's months), `score.js` parity (`test_score_parity`), `cost.js` and `lab.js`. Add a `test_*` that a pin with a `local` block scores on its own months and one without is unchanged.
 - `docs/app/app.js`: area list, dock and add-field select are built from `DATA.sites`; group by province.
 - Rebuild (`build.py`), then `test_build.py`, pyflakes, `ui_check` at 320 and 360 wide with 7 pins and in English, plus screenshots; bump the `sw.js` cache.
 
 ## Done means
 - `test_build.py` green, including the rice test for both new pins; pyflakes clean; `ui_check` green; no sideways scroll at 320.
 - Both new pins: salt station within 25 km, no `far_km`, at least some cards Medium or better; Sóc Trăng cards identical to before the change (diff `sites.json` for the five old pins).
-- One PR for stage 1, merged by the standing rule.
+- Two PRs for stage 1 (plumbing, then pins), each merged by the standing rule. Plumbing PR: `sites.json` for the five Sóc Trăng pins identical before and after.
+- Every override has a source line, EN and VI, shown on the card like other sources; none without one.
 
 ## Risks
 - The rice test may fail for every candidate near a station; then widen the grid or relax the station limit, and tell Ken instead of shipping a capped pin.
-- Trà Vinh's official calendar is behind `travinh.gov.vn`; reading it may need Ken's PC browser.
+- Trà Vinh's official calendar is behind `travinh.gov.vn`; reading it may need Ken's PC browser. Without a source, Trà Vinh cards inherit the Sóc Trăng timing and say so; per-area calendars are only as good as what we can cite.
+- Per-area months touch scoring, the water baseline and the Plan Lab export, so this is the riskiest part; `ui_check` and `test_score_parity` guard it, and `rx.js`, `lab.js` have no Node tests.
 - `app.js` has no browser-rule tests, so the area list change is guarded only by `ui_check`.
 - The AppEEARS search and the greenness fetch can be slow or time out; they resume.
