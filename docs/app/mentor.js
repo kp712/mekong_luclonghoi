@@ -14,6 +14,11 @@ const Hub = (() => {
   const VAR = () => R().varieties || { areas: [], varieties: [], gaps: [] };
   const LIVE = () => R().live || { feeds: [], snapshot: {}, bulletins: [], gaps: [] };
   const D = () => (typeof RX !== "undefined" ? RX.DATA : null);
+  /* money: kept in million ₫; Vietnamese reads "triệu đồng", English reads dollars (the budget is typed in dollars while there is a rate) */
+  const usd = () => lang() !== "vi" && Money.rate() > 0;
+  const mon = (m) => (lang() === "vi" ? `${nf(m, 1)} triệu đồng` : Money.n(m, 1));
+  const budShow = (v) => (v === "" || v == null ? "" : usd() ? Math.round(v * 1e6 / Money.rate()) : v);
+  const budKeep = (x) => (x === "" || !usd() ? x : +(x * Money.rate() / 1e6).toFixed(3));
   const nf = (n, d = 0) => (n == null || isNaN(n) ? "–" : (+n).toLocaleString(lang() === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: d }));
   const store = (k, v) => (v === undefined ? Prefs.getJson(k, null) : (Prefs.setJson(k, v), null));
   const T = {
@@ -23,7 +28,7 @@ const Hub = (() => {
     area: { vi: "Khu vực", en: "Area" }, rot: { vi: "Luân canh bạn đang làm hoặc muốn làm", en: "Rotation you do or want" },
     variety: { vi: "Giống lúa", en: "Rice variety" }, anyVar: { vi: "Chưa chọn", en: "Not chosen" },
     ha: { vi: "Diện tích (ha)", en: "Field size (ha)" }, salt: { vi: "Độ mặn nước bạn đo được (‰, nếu có)", en: "Salt you measured in your water (‰, if any)" },
-    crew: { vi: "Số người làm", en: "People working" }, budget: { vi: "Vốn có (triệu ₫)", en: "Money you have (million ₫)" },
+    crew: { vi: "Số người làm", en: "People working" }, budget: { vi: "Vốn có (triệu đồng)", en: "Money you have (million ₫)" }, budgetUsd: "Money you have ($)",
     labour: { vi: "Công làm cho 1 ha mỗi vụ (hỏi hợp tác xã)", en: "Work-days for 1 ha per crop (ask your cooperative)" },
     ansH: { vi: "Kết quả cho ruộng bạn", en: "Result for your field" },
     loss: { vi: "Thiệt hại do mặn có thể xảy ra", en: "Possible salt loss" },
@@ -35,7 +40,6 @@ const Hub = (() => {
     money: { vi: "Tiền vốn cần (công bố)", en: "Money needed (published)" },
     cover: { vi: (h) => `Vốn của bạn đủ cho khoảng ${h} ha`, en: (h) => `Your money covers about ${h} ha` },
     short: { vi: (h) => `Vốn chưa đủ cho ${h} ha, thiếu khoảng`, en: (h) => `Not enough money for ${h} ha, short by about` },
-    mil: { vi: "triệu ₫", en: "million ₫" },
     days: { vi: (d, p) => `Cần khoảng ${d} công, ${p} người làm trong khoảng ${Math.ceil(d / Math.max(1, p))} ngày`, en: (d, p) => `About ${d} work-days: ${p} people need about ${Math.ceil(d / Math.max(1, p))} days` },
     labNote: { vi: "Công lao động do bạn nhập, ứng dụng không có số công bố.", en: "Work-days come from you; the app has no published figure." },
     noPlan: { vi: "Chọn khu vực trước.", en: "Choose an area first." },
@@ -107,7 +111,7 @@ const Hub = (() => {
       </div>
       <div class="hb-row">
         <label>${L(T.crew)}<input id="hbCrew" type="number" inputmode="numeric" min="1" step="1" placeholder="${L({ vi: "ví dụ 2", en: "e.g. 2" })}" value="${f.crew ?? ""}"></label>
-        <label>${L(T.budget)}<input id="hbBud" type="number" inputmode="decimal" min="0" step="1" placeholder="${L({ vi: "ví dụ 50", en: "e.g. 50" })}" value="${f.bud ?? ""}"></label>
+        <label>${usd() ? T.budgetUsd : L(T.budget)}<input id="hbBud" type="number" inputmode="decimal" min="0" step="1" placeholder="${L({ vi: "ví dụ 50", en: usd() ? "e.g. 2000" : "e.g. 50" })}" value="${budShow(f.bud)}"></label>
       </div>
       <label>${L(T.labour)}<input id="hbLab" type="number" inputmode="decimal" min="0" step="1" placeholder="${L({ vi: "ví dụ 20", en: "e.g. 20" })}" value="${f.lab ?? ""}"></label>
     </div><div id="hbAns" class="hb-ans"></div>`;
@@ -129,9 +133,9 @@ const Hub = (() => {
     if (typeof Cost !== "undefined") {
       const k = Cost.calc(c), ha = +f.ha || 0;
       if (k && k.cost) {
-        out += `<div class="hb-line"><span>${L(T.money)}</span><b>${nf(k.cost, 1)} ${L(T.mil)} / ha</b></div>`;
-        if (ha) out += `<div class="hb-line"><span>× ${nf(ha, 1)} ha</span><b>${nf(k.cost * ha, 1)} ${L(T.mil)}</b></div>`;
-        if (f.bud) { const cov = f.bud / k.cost; out += cov >= ha && ha ? `<p class="hb-ok">${L(T.cover)(nf(cov, 1))}</p>` : ha ? `<p class="hb-bad">${L(T.short)(nf(ha, 1))} ${nf(k.cost * ha - f.bud, 1)} ${L(T.mil)}</p>` : `<p class="hb-ok">${L(T.cover)(nf(cov, 1))}</p>`; }
+        out += `<div class="hb-line"><span>${L(T.money)}</span><b>${mon(k.cost)} / ha</b></div>`;
+        if (ha) out += `<div class="hb-line"><span>× ${nf(ha, 1)} ha</span><b>${mon(k.cost * ha)}</b></div>`;
+        if (f.bud) { const cov = f.bud / k.cost; out += cov >= ha && ha ? `<p class="hb-ok">${L(T.cover)(nf(cov, 1))}</p>` : ha ? `<p class="hb-bad">${L(T.short)(nf(ha, 1))} ${mon(k.cost * ha - f.bud)}</p>` : `<p class="hb-ok">${L(T.cover)(nf(cov, 1))}</p>`; }
       }
     }
     if (f.lab && f.ha) { const d = Math.round(f.lab * f.ha); out += `<p class="hb-sub">${L(T.days)(d, +f.crew || 1)}<br><small>${L(T.labNote)}</small></p>`; }
@@ -141,7 +145,7 @@ const Hub = (() => {
   function wireField() {
     const upd = () => {
       sel.area = $("#hbArea").value; sel.rot = $("#hbRot").value; sel.variety = $("#hbVar").value; store("mre-sel", sel);
-      store("mre-household", { ha: $("#hbHa").value, salt: $("#hbSalt").value, crew: $("#hbCrew").value, bud: $("#hbBud").value, lab: $("#hbLab").value });
+      store("mre-household", { ha: $("#hbHa").value, salt: $("#hbSalt").value, crew: $("#hbCrew").value, bud: budKeep($("#hbBud").value), lab: $("#hbLab").value });
       paintAnswer();
     };
     $$("#hbBody input, #hbBody select").forEach((e) => e.addEventListener("input", upd));

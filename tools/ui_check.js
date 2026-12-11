@@ -163,6 +163,9 @@ const CHECKS = [
       assert(s.length && s.every(x => x && !/undefined/.test(x)), 'bad fold summary on step ' + n + ': ' + JSON.stringify(s));
     }
     assert(!/undefined/.test(await page.evaluate(() => document.body.innerText)), 'undefined in the page text');
+    const txt = await page.evaluate(() => document.body.innerText);   // English money is dollars, never dong or "triệu" (money.js)
+    assert(!/M ?₫|triệu/.test(txt), 'dong in English step 4: ' + (txt.match(/.{20}(M ?₫|triệu).{10}/) || [''])[0]);
+    assert(/\$\d/.test(txt) || !/per công|\/ha/.test(txt), 'no dollar amount in English step 4');
   } },
   { name: 'create', async run({ page, url }) {
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
@@ -423,7 +426,7 @@ const CHECKS = [
     await page.locator('#cards .card:visible details.fold[data-fold="card"] summary').first().click();
     const price = () => page.locator('#cards .card:visible .vs-price').first();
     const pr = await price().innerText();
-    assert(/milled, wholesale/.test(pr) && /₫\/kg/.test(pr), 'short price line on a card: ' + pr);
+    assert(/milled, wholesale/.test(pr) && /\$0\.\d\d\/kg/.test(pr), 'short price line on a card (dollars): ' + pr);
     await page.setViewportSize({ width: 320, height: 640 }); await page.waitForTimeout(300);
     const pb = await price().boundingBox();
     assert(pb && pb.x >= 0 && pb.x + pb.width <= 320, 'short price line off screen at 320 px: ' + JSON.stringify(pb));

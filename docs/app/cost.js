@@ -13,8 +13,11 @@ const Cost = (() => {
   const money = (m) => { /* m in million ₫ */
     if (m == null || isNaN(m)) return "–";
     const r = m >= 100 ? Math.round(m) : Math.round(m * 10) / 10;
-    return lang() === "vi" ? `${num(r, 1)}\u00a0triệu\u00a0₫` : `₫${num(r, 1)}\u00a0million`;
+    return lang() === "vi" ? `${num(r, 1)}\u00a0triệu\u00a0đồng` : Money.n(m, 1);
   };
+  /* a published figure stays in the dong it was written in (Sources lists are not converted) */
+  const dong = (m) => (lang() === "vi" ? `${num(m, 1)}\u00a0triệu\u00a0đồng` : `${num(m, 1)}\u00a0million\u00a0₫`);
+  const note = () => L(T.note) + (Money.note() ? ` ${Money.note()}.` : "");
   const T = {
     h: { vi: "Tiền vốn và tiền lời", en: "Costs and profit" },
     forHa: { vi: (ha) => `cho ${ha} ha, mỗi năm`, en: (ha) => `for ${ha} ha, per year` },
@@ -138,13 +141,13 @@ const Cost = (() => {
     return `<div class="cs-extra">
       <p class="cs-h">${esc(L(T.h))} <span>· ${esc(headOf(ha))}</span></p>
       <div class="cs-grid">${cells.join("")}</div>
-      ${machBlock(r.crops)}<p class="cs-note">${esc(L(T.note))}</p>${srcList(r.crops)}
+      ${machBlock(r.crops)}<p class="cs-note">${esc(note())}</p>${srcList(r.crops)}
     </div>`;
   }
   function srcList(crops) {
     const fs = []; crops.forEach((x) => x.cost && x.cost.figs.forEach((f) => { if (!fs.includes(f)) fs.push(f) }));
     if (!fs.length) return "";
-    return `<p class="cs-src-h">${esc(L(T.src))}</p><ol class="cs-src">${fs.map((f) => `<li>${esc(words(f.key))}: ${esc(money(f.cost))}/ha${f.unit === "year" ? "/" + esc(L(T.perYear)) : ""} · ${esc(f.place || "")} ${f.year || ""} · ${esc(L(T.machL))}: ${esc(L(T.mach[f.machines || "not_stated"]))}, ${esc(L(T.labL))}: ${esc(L(T.lab[f.labour || "not_stated"]))}. <a href="${esc(f.source.url)}" target="_blank" rel="noopener">${esc(f.source.title)}</a>${f.source.quote ? ` <q lang="vi">${esc(f.source.quote)}</q>` : ""}</li>`).join("")}</ol>`;
+    return `<p class="cs-src-h">${esc(L(T.src))}</p><ol class="cs-src">${fs.map((f) => `<li>${esc(words(f.key))}: ${esc(dong(f.cost))}/ha${f.unit === "year" ? "/" + esc(L(T.perYear)) : ""} · ${esc(f.place || "")} ${f.year || ""} · ${esc(L(T.machL))}: ${esc(L(T.mach[f.machines || "not_stated"]))}, ${esc(L(T.labL))}: ${esc(L(T.lab[f.labour || "not_stated"]))}. <a href="${esc(f.source.url)}" target="_blank" rel="noopener">${esc(f.source.title)}</a>${f.source.quote ? ` <q lang="vi">${esc(f.source.quote)}</q>` : ""}</li>`).join("")}</ol>`;
   }
   function cards() {
     const host = $("#cards"); if (!host || typeof App === "undefined" || !App.ranked) return;
@@ -174,7 +177,7 @@ const Cost = (() => {
       ${haInput()}<p class="cs-note">${esc(L(T.planD))}</p><ol class="cs-plan">${rows}</ol>
       <div class="cs-row c"><span>${esc(L(T.total))}</span><b>${esc(money(r.cost * k))}</b></div>
       ${r.profit != null ? `<div class="cs-row p"><span>${esc(L(T.profit))}</span><b>${esc(money(r.profit * k))}</b></div>` : ""}
-      ${r.partial ? `<p class="cs-warn">${esc(L(T.partial))}</p>` : ""}<p class="cs-note">${esc(L(T.note))}</p>
+      ${r.partial ? `<p class="cs-warn">${esc(L(T.partial))}</p>` : ""}<p class="cs-note">${esc(note())}</p>
       <p class="cs-note">${esc(L(T.machS))}</p>`;
   }
 

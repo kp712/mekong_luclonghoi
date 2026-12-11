@@ -1050,6 +1050,7 @@ def build():
     sites = []
     seasonal = json.loads((RAW / "seasonal.json").read_text(encoding="utf-8")) if (RAW / "seasonal.json").exists() else None
     price = rice_price(json.loads((RAW / "rice_price.json").read_text(encoding="utf-8"))) if (RAW / "rice_price.json").exists() else None
+    fx = json.loads((RAW / "fx.json").read_text(encoding="utf-8")) if (RAW / "fx.json").exists() else None
     for s in SITES:
         rain = point_rain(chirps, s["id"])
         weather = read_weather(s["id"])
@@ -1090,7 +1091,8 @@ def build():
     soil_help = [dict({k: v for k, v in h.items() if k != "sources"}, src=cite(h["sources"])) for h in rot_file["soil_help"]]
     resources = {k: dict({a: b for a, b in r.items() if a != "sources"}, src=cite(r["sources"])) for k, r in RESOURCES.items()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    write_dated(OUT, {"rice_price": price,  # Ahead.price (docs/app/ahead.js) shows it beside the profit figures, which it does not move
+    write_dated(OUT, {"fx": {k: fx[k] for k in ("usd_vnd", "date", "source")} if fx else None,  # Money (docs/app/money.js): English shows dollars at this dated rate, dong without it
+                      "rice_price": price,  # Ahead.price (docs/app/ahead.js) shows it beside the profit figures, which it does not move
                       "seasonal": {k: seasonal[k] for k in ("issued", "model")} if seasonal else None,  # per-pin 3-month rain outlook is in each site's outlook3 (pipeline/fetch_seasonal.py)
                       "bounds": area_bounds(salinity.DATA["area"]), "soil_help": soil_help,
                       "salt_forecast": {k: v for k, v in (salinity.DATA["forecast"] or {}).items() if k != "stations"} or None,  # per-point values are in each site's salt_forecast
