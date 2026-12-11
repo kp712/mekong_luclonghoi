@@ -439,6 +439,9 @@ const CHECKS = [
     has(await page.locator('.s-ahead').innerText(), ['KTTV forecast', 'Official planting windows', 'Rain outlook'], 'Today card');
     await toMore(page, 'data'); await page.waitForSelector('[data-zoom=ahead]');
     has(await page.locator('[data-zoom=ahead]').innerText(), ['KTTV forecast', 'Official planting windows', 'Rain outlook'], 'ahead tile');
+    const ex = page.locator('details[data-fold=extras]');   // reminders, progress and tips share one closed fold at the bottom of Data
+    assert(await ex.count() === 1 && !(await ex.evaluate(d => d.open)) && !(await page.locator('.dv-rm').first().isVisible()), 'Data extras fold missing or open');
+    await ex.locator('summary').click(); assert(await page.locator('.dv-rm, .dv-prog, .dv-sug').evaluateAll(n => n.length === 3 && n.every(e => e.offsetParent)), 'extras fold lacks reminders, progress or tips');
     const box = k => page.locator(`[data-zoom=${k}]`).boundingBox();
     const a = await box('ahead'), n = await page.locator('[data-zoom=nino]').count() ? await box('nino') : null;   // the nino tile exists only while DATA.outlook.elnino
     assert(a && (!n || a.x + a.width <= n.x + 1 || n.x + n.width <= a.x + 1 || a.y + a.height <= n.y + 1 || n.y + n.height <= a.y + 1), 'ahead and nino tiles overlap: ' + JSON.stringify([a, n]));
