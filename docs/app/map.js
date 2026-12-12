@@ -7,6 +7,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   const LAND = [[105.40,9.91],[105.84,9.91],[105.93,9.81],[106.05,9.72],[106.17,9.64],[106.27,9.56],[106.33,9.50],[106.30,9.45],[106.22,9.41],[106.12,9.36],[106.03,9.31],[105.93,9.27],[105.82,9.23],[105.70,9.20],[105.58,9.18],[105.40,9.17]];
   const RIVER = [[105.86,9.95],[105.955,9.84],[106.06,9.755],[106.175,9.672],[106.28,9.595],[106.40,9.53]];
 
+  const HOME_MIN_Z = 9.5;  // vn.js (COUNTRY_Z 9.25) takes the map over below this: the first view must stay above it
   const BBOX = { w: 105.40, e: 106.40, s: 9.12, n: 9.91 };
   const LAYER_ZOOM = { sat: [9, 12] };
 
@@ -477,7 +478,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
     /* a view must exist before layers and markers are added */
-    map.fitBounds(allBounds(), { paddingTopLeft: homePad().tl, paddingBottomRight: homePad().br, animate: false });
+    home(false);
     tileLayer = makeLayer("sat").addTo(map);
     setAttribution("sat");
     drawCells();
@@ -523,11 +524,14 @@ const MapView = typeof L === "undefined" ? {} : (() => {
 
 
 
-  function home() {
+  function home(animate = !reduced()) {
     if (!map) return;
     const p = homePad();
     const b = isPhone() ? L.latLngBounds(sites.map((s) => [s.lat, s.lon])) : allBounds();  // phones: fit the pins, not the circles, for a closer view
-    map.fitBounds(b, { paddingTopLeft: p.tl, paddingBottomRight: p.br, animate: !reduced() });   /* one GPU zoom step, not a frame-by-frame fly: no stutter */
+    if (map.getBoundsZoom(b, false, L.point(p.tl).add(L.point(p.br))) < HOME_MIN_Z) {  // too many areas to fit: start on the middle one, not in the Delta view
+      const mid = sites.map((x) => [x.lat, x.lon]).sort((m, n) => m[1] - n[1])[sites.length >> 1];
+      map.setView(mid, HOME_MIN_Z, { animate });
+    } else map.fitBounds(b, { paddingTopLeft: p.tl, paddingBottomRight: p.br, animate });   /* one GPU zoom step, not a frame-by-frame fly: no stutter */
   }
 
   function focus(id) {

@@ -155,6 +155,23 @@
     "anom_pct": -86.7,
     "label": "drier"
    }
+  ],
+  "tran_van_thoi": [
+   {
+    "month": "2026-12",
+    "anom_pct": -38.3,
+    "label": "drier"
+   },
+   {
+    "month": "2027-01",
+    "anom_pct": -77.4,
+    "label": "drier"
+   },
+   {
+    "month": "2027-02",
+    "anom_pct": -82.2,
+    "label": "drier"
+   }
   ]
  }
 }
