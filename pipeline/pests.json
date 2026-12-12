@@ -15,15 +15,15 @@
     "sources": [
       {
         "title": "Nông nghiệp Việt Nam: Beware of white spot syndrome in shrimp when La Niña returns",
-        "url": "https://vietnamagriculture.nongnghiep.vn/beware-of-white-spot-syndrome-in-shrimp-when-la-nina-returns-d408103.html",
-        "note": "La Niña cool nights are linked to white spot outbreaks in shrimp. Not yet checked: quote the sentence and the temperatures it names.",
-        "verified": false
+        "url": "https://van.nongnghiepmoitruong.vn/beware-of-white-spot-syndrome-in-shrimp-when-la-nina-returns-d408103.html",
+        "note": "Checked 12 Dec 2026 (VAN, 8 Nov 2024). Quotes: \"The temperature being too low will create conditions for viruses that cause diseases in shrimp to develop, including the virus that causes white spot syndrome\" (Dr Ho Quoc Luc, Sao Ta JSC); \"white spot syndrome is the disease that brings the most damage to farmed shrimp this year. As of early October, more than 1,400 ha of shrimp farms have been affected\" (Department of Animal Health). It names no temperature, so it supports the direction of the disease rule and no number.",
+        "verified": true
       },
       {
         "title": "Nông nghiệp Việt Nam: Hot weather causes disease outbreaks on farmed shrimp",
-        "url": "https://vietnamagriculture.nongnghiep.vn/hot-weather-causes-disease-outbreaks-on-farmed-shrimp-d350105.html",
-        "note": "Rice-shrimp losses in Kiên Giang in heat above 35°C. Not yet checked: quote the sentence and the loss figure.",
-        "verified": false
+        "url": "https://van.nongnghiepmoitruong.vn/hot-weather-causes-disease-outbreaks-on-farmed-shrimp-d350105.html",
+        "note": "Checked 12 Dec 2026 (VAN, 4 May 2023). Quotes: \"The mid-April heat wave, with the highest temperature exceeding 35°C, heated the water in farming areas and caused various disease outbreaks on shrimp\"; Kiên Giang damaged shrimp area \"348 hectares since the beginning of 2023. White spot was the most commonly reported disease, accounting for 298 hectares\". Kiên Giang shrimp-rice and improved extensive farms; no loss share per month, so it supports the 35 °C heat rule and not the 0.5 floor.",
+        "verified": true
       }
     ]
   },
