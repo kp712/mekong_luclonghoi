@@ -35,7 +35,7 @@ def salt_elnino(y):
 
 
 def open_series():
-    """Older seasons of KTTV stations from open sources: the Mendeley and GFZ series, and the four stations read off a paper's
+    """Older seasons of KTTV stations from open sources: the Mendeley and GFZ series, and the six stations read off a paper's
     charts (salinity_digitised.json). A station is in one file only."""
     a = json.loads((RAW / "salinity_open_series.json").read_text(encoding="utf-8"))["stations"]
     b = json.loads((RAW / "salinity_digitised.json").read_text(encoding="utf-8"))["stations"]

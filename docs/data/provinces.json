@@ -56674,7 +56674,7 @@
    "lon": 106.3998739,
    "typical": {
     "level": "medium",
-    "max_ppt": 9.4,
+    "max_ppt": 9.1,
     "months": [
      3,
      4,
@@ -56697,7 +56697,7 @@
    },
    "elnino": {
     "level": "medium",
-    "max_ppt": 10.7,
+    "max_ppt": 12.0,
     "months": [
      3,
      4,
@@ -58454,7 +58454,7 @@
    "lon": 106.5855899,
    "typical": {
     "level": "medium",
-    "max_ppt": 13.5,
+    "max_ppt": 14.7,
     "months": [
      3,
      4,
@@ -58477,7 +58477,7 @@
    },
    "elnino": {
     "level": "high",
-    "max_ppt": 18.6,
+    "max_ppt": 18.4,
     "months": [
      3,
      4,
