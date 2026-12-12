@@ -985,8 +985,8 @@ def test_pin_districts():
 def test_new_pins():
     """The Bạc Liêu and Trà Vinh pins sit on rice, within 25 km of a KTTV station with a long record, under their former province."""
     d = json.loads((build.OUT).read_text(encoding="utf-8"))["sites"]
-    assert [s["id"] for s in d][-2:] == ["vinh_loi", "cau_ke"] and all(s["former"] and s["former_name"]["vi"] for s in d)
-    assert {s["former"] for s in d[:5]} == {"soc_trang"} and [s["former"] for s in d[5:]] == ["bac_lieu", "tra_vinh"]
+    assert [s["id"] for s in d][-3:] == ["vinh_loi", "gia_rai", "cau_ke"] and all(s["former"] and s["former_name"]["vi"] for s in d)
+    assert {s["former"] for s in d[:5]} == {"soc_trang"} and [s["former"] for s in d[5:]] == ["bac_lieu", "bac_lieu", "tra_vinh"]
     for s in d[5:]:
         assert s["salinity"].get("far_km") is None and s["salinity"]["level"] != "unknown", s["id"]  # a station within 25 km, else every card is capped Low
         assert s["salinity"]["seasons"] >= 5 and s["salinity"]["last_year"] > 2022, s["id"]  # a short-record station (Gành Hào, 3 seasons) caps every card at Low
@@ -1039,6 +1039,18 @@ def test_salt_window():
     assert salinity.station_salt(salinity.DATA, "tran_de", True) == (27.0, 2003, 2024, 8)
     s = {x["id"]: x for x in json.loads((build.ROOT / "docs/data/sites.json").read_text(encoding="utf-8"))["sites"]}
     assert s["nga_nam"]["salinity"]["level"] == "low" and s["nga_nam"]["elnino"]["salinity"]["level"] == "low"
+
+
+def test_digitised_series():
+    """Four stations read off a paper's charts: KTTV stations, 1999-2018, no month, in the merged open series."""
+    d = json.loads((build.RAW / "salinity_digitised.json").read_text(encoding="utf-8"))["stations"]
+    names = {s["name"] for s in salinity.stations()}
+    assert set(d) == {"Gành Hào", "Sông Đốc", "Hòa Bình", "Vàm Kênh"} and set(d) <= names
+    assert all(len(s) >= 14 and all("1999" <= y <= "2018" and 0 < v["ppt"] < 45 and v["month"] is None for y, v in s.items()) for s in d.values())
+    assert not set(d) & set(json.loads((build.RAW / "salinity_open_series.json").read_text(encoding="utf-8"))["stations"])
+    rec = salinity.station_record(salinity.DATA, "Gành Hào")
+    assert len(rec) >= 20 and min(rec) == 1999 and max(rec) >= 2024  # with the 2024-26 bulletins, enough seasons to lift the Low cap
+    assert salinity.salt_months(dict(salinity.DATA, bulletins={}), "Gành Hào") == []  # a no-month season never makes a salt month
 
 
 def test_open_series():

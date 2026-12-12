@@ -167,13 +167,13 @@ const CHECKS = [
     assert(!/M ?₫|triệu/.test(txt), 'dong in English step 4: ' + (txt.match(/.{20}(M ?₫|triệu).{10}/) || [''])[0]);
     assert(/\$\d/.test(txt) || !/per công|\/ha/.test(txt), 'no dollar amount in English step 4');
   } },
-  { name: 'areas', async run({ page, url }) {   // 7 areas under their former provinces, VI and EN, at 320 and 360
+  { name: 'areas', async run({ page, url }) {   // 8 areas under their former provinces, VI and EN, at 320 and 360
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await page.waitForSelector('#areaHead .area-list', { state: 'attached' });   // shown only without a map; the list is still built
     for (const [lang, want] of [['#lVi', ['Sóc Trăng', 'Bạc Liêu', 'Trà Vinh']], ['#lEn', ['Sóc Trăng', 'Bạc Liêu', 'Trà Vinh']]]) {
       await page.evaluate(l => document.querySelector(l).click(), lang);
       for (const w of [320, 360]) {
         await page.setViewportSize({ width: w, height: 740 }); await page.waitForTimeout(150);
-        assert(await page.locator('#areaHead .area-list button').count() === 7, '7 area buttons at ' + w);
+        assert(await page.locator('#areaHead .area-list button').count() === 8, '8 area buttons at ' + w);
         const g = await page.locator('#areaHead .area-group').allTextContents();
         assert(JSON.stringify(g.map(x => x.trim())) === JSON.stringify(want), 'groups: ' + JSON.stringify(g));
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at ' + w + ' ' + lang);
@@ -181,7 +181,7 @@ const CHECKS = [
       }
       await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' });
       const og = await page.locator('#fArea optgroup').evaluateAll(g => g.map(x => x.label + ':' + x.children.length));
-      assert(og.join() === (want.map((w, i) => w + ':' + [5, 1, 1][i])).join(), 'field form groups ' + og.join());
+      assert(og.join() === (want.map((w, i) => w + ':' + [5, 2, 1][i])).join(), 'field form groups ' + og.join());
     }
   } },
   { name: 'create', async run({ page, url }) {

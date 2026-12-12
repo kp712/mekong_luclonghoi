@@ -1,0 +1,384 @@
+{
+ "_readme": "Yearly highest salinity (‰, dry seasons ending 1999-2018) of four KTTV stations, read off the charts of Tran et al. (2025), VNUHCM J. Earth & Environment 8(2):988-1002, DOI 10.32508/stdjsee.v8i2.771, CC BY 4.0 (data from the Southern Regional Hydro-Meteorological Centre, 1996-2018). The paper prints no table of these values: they are DIGITISED from figures 3, 7 and 8 by research/scripts/digitise_salinity_paper.py, accurate to about 0.2‰ (a marker hidden behind another is left out; checked against the exact Trần Đề and Đại Ngãi series). Same shape as salinity_open_series.json (no month, so a season counts toward the level, never toward salt months). Hand-kept: no fetcher rewrites it.",
+ "source": {
+  "doi": "10.32508/stdjsee.v8i2.771",
+  "licence": "CC BY 4.0",
+  "url": "https://ees.vnuhcmjournal.com.vn/index.php/ees/article/download/771/1079",
+  "figures": "3, 7, 8"
+ },
+ "stations": {
+  "Vàm Kênh": {
+   "2004": {
+    "ppt": 26.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2005": {
+    "ppt": 29.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2006": {
+    "ppt": 26.0,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2007": {
+    "ppt": 27.8,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2008": {
+    "ppt": 23.0,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2009": {
+    "ppt": 26.9,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2010": {
+    "ppt": 27.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2011": {
+    "ppt": 24.8,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2012": {
+    "ppt": 23.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2013": {
+    "ppt": 25.0,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2014": {
+    "ppt": 23.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2015": {
+    "ppt": 26.9,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2016": {
+    "ppt": 25.8,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2017": {
+    "ppt": 23.0,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2018": {
+    "ppt": 23.4,
+    "month": null,
+    "src": "stdjsee2025"
+   }
+  },
+  "Hòa Bình": {
+   "1999": {
+    "ppt": 25.5,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2000": {
+    "ppt": 22.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2001": {
+    "ppt": 25.8,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2002": {
+    "ppt": 25.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2003": {
+    "ppt": 27.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2004": {
+    "ppt": 16.1,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2005": {
+    "ppt": 17.2,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2006": {
+    "ppt": 11.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2007": {
+    "ppt": 14.2,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2008": {
+    "ppt": 9.1,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2009": {
+    "ppt": 12.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2010": {
+    "ppt": 14.9,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2011": {
+    "ppt": 12.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2012": {
+    "ppt": 10.1,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2013": {
+    "ppt": 12.8,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2014": {
+    "ppt": 11.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2015": {
+    "ppt": 13.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2016": {
+    "ppt": 13.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2017": {
+    "ppt": 9.2,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2018": {
+    "ppt": 7.7,
+    "month": null,
+    "src": "stdjsee2025"
+   }
+  },
+  "Gành Hào": {
+   "1999": {
+    "ppt": 31.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2000": {
+    "ppt": 31.5,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2001": {
+    "ppt": 30.7,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2002": {
+    "ppt": 30.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2003": {
+    "ppt": 33.7,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2004": {
+    "ppt": 32.5,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2005": {
+    "ppt": 33.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2006": {
+    "ppt": 32.5,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2007": {
+    "ppt": 32.1,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2008": {
+    "ppt": 31.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2009": {
+    "ppt": 32.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2010": {
+    "ppt": 33.1,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2011": {
+    "ppt": 30.9,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2012": {
+    "ppt": 31.7,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2013": {
+    "ppt": 31.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2015": {
+    "ppt": 37.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2016": {
+    "ppt": 33.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2017": {
+    "ppt": 32.8,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2018": {
+    "ppt": 29.6,
+    "month": null,
+    "src": "stdjsee2025"
+   }
+  },
+  "Sông Đốc": {
+   "2000": {
+    "ppt": 31.8,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2001": {
+    "ppt": 31.7,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2002": {
+    "ppt": 34.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2003": {
+    "ppt": 39.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2004": {
+    "ppt": 34.9,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2005": {
+    "ppt": 35.1,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2006": {
+    "ppt": 31.5,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2007": {
+    "ppt": 32.9,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2008": {
+    "ppt": 31.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2009": {
+    "ppt": 30.1,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2010": {
+    "ppt": 38.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2011": {
+    "ppt": 30.9,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2012": {
+    "ppt": 31.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2013": {
+    "ppt": 31.7,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2014": {
+    "ppt": 31.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2015": {
+    "ppt": 35.8,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2016": {
+    "ppt": 40.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2017": {
+    "ppt": 31.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2018": {
+    "ppt": 31.8,
+    "month": null,
+    "src": "stdjsee2025"
+   }
+  }
+ }
+}
