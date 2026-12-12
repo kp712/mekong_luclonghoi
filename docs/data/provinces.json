@@ -12244,7 +12244,8 @@
    ],
    "areas": [
     "vinh_loi",
-    "gia_rai"
+    "gia_rai",
+    "tran_van_thoi"
    ],
    "points": {
     "weather": [
@@ -55642,6 +55643,27 @@
     "estimate": true
    },
    "crops": 2.6
+  },
+  {
+   "id": "tran_van_thoi",
+   "name": {
+    "en": "Former Trần Văn Thời area",
+    "vi": "Khu vực Trần Văn Thời cũ"
+   },
+   "lat": 9.08,
+   "lon": 104.95,
+   "salt": {
+    "level": "high",
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "max_ppt": 32.1,
+    "elnino_max_ppt": 37.3,
+    "estimate": true
+   },
+   "crops": 2.1
   }
  ],
  "stations": [

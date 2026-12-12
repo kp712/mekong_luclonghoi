@@ -30,6 +30,8 @@ SITES = [
      "name": {"en": "Former Cầu Kè area", "vi": "Khu vực Cầu Kè cũ"}},
     {"id": "ba_tri", "lat": 10.06, "lon": 106.57, "former": "ben_tre",
      "name": {"en": "Former Ba Tri area", "vi": "Khu vực Ba Tri cũ"}},
+    {"id": "tran_van_thoi", "lat": 9.08, "lon": 104.95, "former": "ca_mau",
+     "name": {"en": "Former Trần Văn Thời area", "vi": "Khu vực Trần Văn Thời cũ"}},
 ]
 
 # The socio-economic regions of Resolution 306/NQ-CP (5 Oct 2025) that the app covers
