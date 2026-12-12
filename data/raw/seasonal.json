@@ -105,6 +105,23 @@
     "label": "drier"
    }
   ],
+  "gia_rai": [
+   {
+    "month": "2026-12",
+    "anom_pct": -44.1,
+    "label": "drier"
+   },
+   {
+    "month": "2027-01",
+    "anom_pct": -81.4,
+    "label": "drier"
+   },
+   {
+    "month": "2027-02",
+    "anom_pct": -80.4,
+    "label": "drier"
+   }
+  ],
   "cau_ke": [
    {
     "month": "2026-12",

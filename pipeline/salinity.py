@@ -19,7 +19,7 @@ from text import km_text, line, vi_num
 
 RAW = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw"
 SALT_HIGH, SALT_MED = 15, 4  # ‰ cut-offs of the salinity level rule (see salinity.json _readme)
-# Salinity has its own window: dry seasons by the year they end, 1999-2026: the Sóc Trăng table starts in 1999, two open series (Mendeley, GFZ) give 1999-2016 for 3 KTTV stations, and the KTTV bulletins (2024-2026) end it.
+# Salinity has its own window: dry seasons by the year they end, 1999-2026: the Sóc Trăng table starts in 1999, two open series (Mendeley, GFZ) give 1999-2016 for 3 KTTV stations, one paper's charts (digitised) give 1999-2018 for 4 more, and the KTTV bulletins (2024-2026) end it.
 SALT_SEASONS = (1999, 2026)
 SALT_KM = 25  # a province point takes its nearest KTTV station's salinity only this close (km, team rule); else no estimate
 SALT_EST_KM = 50  # from SALT_KM to here a point takes its nearest station's salinity as a Low-confidence estimate (far_km), 6 Dec 2026 (Ken)
@@ -32,6 +32,15 @@ SALT_ELNINO = {int(r[1]) for r in (ln.split() for ln in (RAW / "roni.txt").read_
 def salt_elnino(y):
     """True if the dry season ending in year y is an El Niño one: NOAA's Dec-Feb RONI of year y is 0.5 or more (any year in roni.txt)."""
     return y in SALT_ELNINO
+
+
+def open_series():
+    """Older seasons of KTTV stations from open sources: the Mendeley and GFZ series, and the four stations read off a paper's
+    charts (salinity_digitised.json). A station is in one file only."""
+    a = json.loads((RAW / "salinity_open_series.json").read_text(encoding="utf-8"))["stations"]
+    b = json.loads((RAW / "salinity_digitised.json").read_text(encoding="utf-8"))["stations"]
+    assert not set(a) & set(b), set(a) & set(b)
+    return {**a, **b}
 
 
 def load():
@@ -55,7 +64,7 @@ def load():
             "stations": json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"],
             "siwrr": {m: [(st_[n]["lat"], st_[n]["lon"], round(sum(max(v) for v in yrs.values()) / len(yrs), 1)) for n, yrs in sts.items()]
                       for m, sts in siwrr.items()},
-            "open": json.loads((RAW / "salinity_open_series.json").read_text(encoding="utf-8"))["stations"],
+            "open": open_series(),
             "table": json.loads((RAW / "salinity_stations.json").read_text(encoding="utf-8"))["stations"],
             "pins": json.loads((pathlib.Path(__file__).resolve().parent / "salinity.json").read_text(encoding="utf-8")),
             # the Sóc Trăng table (salinity_stations.json ids) and the KTTV bulletins name the same 5 stations differently
@@ -145,7 +154,7 @@ def kttv_seasons(db, name):
 
 def station_record(db, name):
     """{dry season: (max_ppt, month, partial)} of a KTTV station: the Sóc Trăng table's rows first (whole seasons, partial
-    False), then the bulletin seasons the table lacks, then the open series' seasons (db["open"], 1999-2016) neither has. At a
+    False), then the bulletin seasons the table lacks, then the open series' seasons (db["open"], 1999-2018) neither has. At a
     table station a partial bulletin season is left out: its peak may be missing, and it would pull a whole-season record down.
     An open season with no month (Mendeley) has month None: it counts toward the level, never toward salt months."""
     sid = next((k for k, v in db["links"].items() if v == name), None)
