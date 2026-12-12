@@ -28,6 +28,10 @@ SITES = [
      "name": {"en": "Former Giá Rai area", "vi": "Khu vực Giá Rai cũ"}},
     {"id": "cau_ke", "lat": 9.79, "lon": 106.1, "former": "tra_vinh",
      "name": {"en": "Former Cầu Kè area", "vi": "Khu vực Cầu Kè cũ"}},
+    {"id": "ba_tri", "lat": 10.04, "lon": 106.6, "former": "ben_tre",
+     "name": {"en": "Former Ba Tri area", "vi": "Khu vực Ba Tri cũ"}},
+    {"id": "thanh_phu_bt", "lat": 9.95, "lon": 106.54, "former": "ben_tre",
+     "name": {"en": "Former Thạnh Phú (Bến Tre) area", "vi": "Khu vực Thạnh Phú (Bến Tre) cũ"}},
 ]
 
 # The socio-economic regions of Resolution 306/NQ-CP (5 Oct 2025) that the app covers
