@@ -1678,10 +1678,6 @@
        ]
       },
       {
-       "en": "Income rests on few or widely spread published figures for shrimp.",
-       "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-      },
-      {
        "en": "The salinity station has few recent readings (last: 2022).",
        "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2022).",
        "src": [
@@ -1714,16 +1710,16 @@
      "water_saved": 0.822,
      "profit_range": {
       "lo": 56.5,
-      "mid": 76.2,
-      "hi": 125.8,
-      "n": 7
+      "mid": 73.2,
+      "hi": 95.8,
+      "n": 6
      },
      "scores": {
       "water": 4.3,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
-      "income": 2.4
+      "income": 2.2
      },
      "why": [
       {
@@ -1790,8 +1786,8 @@
        ]
       },
       {
-       "en": "Income 2.4: estimated profit ≈ 76.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-       "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+       "en": "Income 2.2: estimated profit ≈ 73.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+       "vi": "Thu nhập 2,2: lợi nhuận ước tính ≈ 73,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
        "src": [
         42,
         43,
@@ -3520,10 +3516,6 @@
         ]
        },
        {
-        "en": "Income rests on few or widely spread published figures for shrimp.",
-        "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-       },
-       {
         "en": "The salinity station has few recent readings (last: 2022).",
         "vi": "Trạm đo mặn có ít số liệu gần đây (gần nhất: năm 2022).",
         "src": [
@@ -3556,16 +3548,16 @@
       "water_saved": 0.864,
       "profit_range": {
        "lo": 56.5,
-       "mid": 76.2,
-       "hi": 125.8,
-       "n": 7
+       "mid": 73.2,
+       "hi": 95.8,
+       "n": 6
       },
       "scores": {
        "water": 4.5,
        "salt": 5.0,
        "soil": 1.4,
        "pests": 3.3,
-       "income": 2.6
+       "income": 2.4
       },
       "why": [
        {
@@ -3615,8 +3607,8 @@
         ]
        },
        {
-        "en": "Income 2.6: estimated profit ≈ 76.2 vs 88.9 M ₫/ha a year for 3 rice crops (0.9×; medians of 7 published figures, 2020–2026).",
-        "vi": "Thu nhập 2,6: lợi nhuận ước tính ≈ 76,2 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,9×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "en": "Income 2.4: estimated profit ≈ 73.2 vs 88.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+        "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 73,2 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
         "src": [
          42,
          43,
@@ -5310,10 +5302,6 @@
        ]
       },
       {
-       "en": "Income rests on few or widely spread published figures for shrimp.",
-       "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-      },
-      {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
       }
@@ -5329,16 +5317,16 @@
      "water_saved": 0.815,
      "profit_range": {
       "lo": 56.5,
-      "mid": 76.2,
-      "hi": 125.8,
-      "n": 7
+      "mid": 73.2,
+      "hi": 95.8,
+      "n": 6
      },
      "scores": {
       "water": 4.3,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
-      "income": 2.4
+      "income": 2.2
      },
      "why": [
       {
@@ -5405,8 +5393,8 @@
        ]
       },
       {
-       "en": "Income 2.4: estimated profit ≈ 76.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-       "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+       "en": "Income 2.2: estimated profit ≈ 73.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+       "vi": "Thu nhập 2,2: lợi nhuận ước tính ≈ 73,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
        "src": [
         42,
         43,
@@ -5428,7 +5416,7 @@
       }
      ],
      "crop": null,
-     "confidence": "low",
+     "confidence": "medium",
      "not_here": false,
      "plan": {
       "S": {
@@ -7005,10 +6993,6 @@
         ]
        },
        {
-        "en": "Income rests on few or widely spread published figures for shrimp.",
-        "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-       },
-       {
         "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
        }
@@ -7024,16 +7008,16 @@
       "water_saved": 0.853,
       "profit_range": {
        "lo": 56.5,
-       "mid": 76.2,
-       "hi": 125.8,
-       "n": 7
+       "mid": 73.2,
+       "hi": 95.8,
+       "n": 6
       },
       "scores": {
        "water": 4.4,
        "salt": 5.0,
        "soil": 1.4,
        "pests": 3.3,
-       "income": 2.6
+       "income": 2.4
       },
       "why": [
        {
@@ -7100,8 +7084,8 @@
         ]
        },
        {
-        "en": "Income 2.6: estimated profit ≈ 76.2 vs 88.9 M ₫/ha a year for 3 rice crops (0.9×; medians of 7 published figures, 2020–2026).",
-        "vi": "Thu nhập 2,6: lợi nhuận ước tính ≈ 76,2 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,9×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "en": "Income 2.4: estimated profit ≈ 73.2 vs 88.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+        "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 73,2 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
         "src": [
          42,
          43,
@@ -7123,7 +7107,7 @@
        }
       ],
       "crop": null,
-      "confidence": "low",
+      "confidence": "medium",
       "not_here": false,
       "plan": {
        "S": {
@@ -8701,10 +8685,6 @@
        ]
       },
       {
-       "en": "Income rests on few or widely spread published figures for shrimp.",
-       "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-      },
-      {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
       }
@@ -8720,16 +8700,16 @@
      "water_saved": 0.823,
      "profit_range": {
       "lo": 56.5,
-      "mid": 76.2,
-      "hi": 125.8,
-      "n": 7
+      "mid": 73.2,
+      "hi": 95.8,
+      "n": 6
      },
      "scores": {
       "water": 4.3,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
-      "income": 2.4
+      "income": 2.2
      },
      "why": [
       {
@@ -8779,8 +8759,8 @@
        ]
       },
       {
-       "en": "Income 2.4: estimated profit ≈ 76.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-       "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+       "en": "Income 2.2: estimated profit ≈ 73.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+       "vi": "Thu nhập 2,2: lợi nhuận ước tính ≈ 73,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
        "src": [
         42,
         43,
@@ -8802,7 +8782,7 @@
       }
      ],
      "crop": null,
-     "confidence": "low",
+     "confidence": "medium",
      "not_here": false,
      "plan": {
       "S": {
@@ -10408,10 +10388,6 @@
         ]
        },
        {
-        "en": "Income rests on few or widely spread published figures for shrimp.",
-        "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-       },
-       {
         "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
        }
@@ -10427,16 +10403,16 @@
       "water_saved": 0.872,
       "profit_range": {
        "lo": 56.5,
-       "mid": 76.2,
-       "hi": 125.8,
-       "n": 7
+       "mid": 73.2,
+       "hi": 95.8,
+       "n": 6
       },
       "scores": {
        "water": 4.5,
        "salt": 5.0,
        "soil": 1.4,
        "pests": 3.3,
-       "income": 2.6
+       "income": 2.4
       },
       "why": [
        {
@@ -10486,8 +10462,8 @@
         ]
        },
        {
-        "en": "Income 2.6: estimated profit ≈ 76.2 vs 88.9 M ₫/ha a year for 3 rice crops (0.9×; medians of 7 published figures, 2020–2026).",
-        "vi": "Thu nhập 2,6: lợi nhuận ước tính ≈ 76,2 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,9×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "en": "Income 2.4: estimated profit ≈ 73.2 vs 88.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+        "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 73,2 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
         "src": [
          42,
          43,
@@ -10509,7 +10485,7 @@
        }
       ],
       "crop": null,
-      "confidence": "low",
+      "confidence": "medium",
       "not_here": false,
       "plan": {
        "S": {
@@ -12109,10 +12085,6 @@
        ]
       },
       {
-       "en": "Income rests on few or widely spread published figures for shrimp.",
-       "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-      },
-      {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
       }
@@ -12128,16 +12100,16 @@
      "water_saved": 0.818,
      "profit_range": {
       "lo": 56.5,
-      "mid": 76.2,
-      "hi": 125.8,
-      "n": 7
+      "mid": 73.2,
+      "hi": 95.8,
+      "n": 6
      },
      "scores": {
       "water": 4.3,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
-      "income": 2.4
+      "income": 2.2
      },
      "why": [
       {
@@ -12204,8 +12176,8 @@
        ]
       },
       {
-       "en": "Income 2.4: estimated profit ≈ 76.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-       "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+       "en": "Income 2.2: estimated profit ≈ 73.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+       "vi": "Thu nhập 2,2: lợi nhuận ước tính ≈ 73,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
        "src": [
         42,
         43,
@@ -12227,7 +12199,7 @@
       }
      ],
      "crop": null,
-     "confidence": "low",
+     "confidence": "medium",
      "not_here": false,
      "plan": {
       "S": {
@@ -13825,10 +13797,6 @@
         ]
        },
        {
-        "en": "Income rests on few or widely spread published figures for shrimp.",
-        "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-       },
-       {
         "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
        }
@@ -13844,16 +13812,16 @@
       "water_saved": 0.854,
       "profit_range": {
        "lo": 56.5,
-       "mid": 76.2,
-       "hi": 125.8,
-       "n": 7
+       "mid": 73.2,
+       "hi": 95.8,
+       "n": 6
       },
       "scores": {
        "water": 4.4,
        "salt": 5.0,
        "soil": 1.4,
        "pests": 3.3,
-       "income": 2.6
+       "income": 2.4
       },
       "why": [
        {
@@ -13920,8 +13888,8 @@
         ]
        },
        {
-        "en": "Income 2.6: estimated profit ≈ 76.2 vs 88.9 M ₫/ha a year for 3 rice crops (0.9×; medians of 7 published figures, 2020–2026).",
-        "vi": "Thu nhập 2,6: lợi nhuận ước tính ≈ 76,2 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,9×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "en": "Income 2.4: estimated profit ≈ 73.2 vs 88.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+        "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 73,2 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
         "src": [
          42,
          43,
@@ -13943,7 +13911,7 @@
        }
       ],
       "crop": null,
-      "confidence": "low",
+      "confidence": "medium",
       "not_here": false,
       "plan": {
        "S": {
@@ -18856,10 +18824,6 @@
        ]
       },
       {
-       "en": "Income rests on few or widely spread published figures for shrimp.",
-       "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-      },
-      {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
       }
@@ -18875,16 +18839,16 @@
      "water_saved": 0.844,
      "profit_range": {
       "lo": 56.5,
-      "mid": 76.2,
-      "hi": 125.8,
-      "n": 7
+      "mid": 73.2,
+      "hi": 95.8,
+      "n": 6
      },
      "scores": {
       "water": 4.4,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
-      "income": 2.4
+      "income": 2.2
      },
      "why": [
       {
@@ -18934,8 +18898,8 @@
        ]
       },
       {
-       "en": "Income 2.4: estimated profit ≈ 76.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-       "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+       "en": "Income 2.2: estimated profit ≈ 73.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+       "vi": "Thu nhập 2,2: lợi nhuận ước tính ≈ 73,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
        "src": [
         42,
         43,
@@ -18957,7 +18921,7 @@
       }
      ],
      "crop": null,
-     "confidence": "low",
+     "confidence": "medium",
      "not_here": false,
      "plan": {
       "S": {
@@ -20495,10 +20459,6 @@
         ]
        },
        {
-        "en": "Income rests on few or widely spread published figures for shrimp.",
-        "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-       },
-       {
         "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
        }
@@ -20514,16 +20474,16 @@
       "water_saved": 0.883,
       "profit_range": {
        "lo": 56.5,
-       "mid": 76.2,
-       "hi": 125.8,
-       "n": 7
+       "mid": 73.2,
+       "hi": 95.8,
+       "n": 6
       },
       "scores": {
        "water": 4.5,
        "salt": 5.0,
        "soil": 1.4,
        "pests": 3.3,
-       "income": 2.4
+       "income": 2.3
       },
       "why": [
        {
@@ -20573,8 +20533,8 @@
         ]
        },
        {
-        "en": "Income 2.4: estimated profit ≈ 76.2 vs 92.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-        "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "en": "Income 2.3: estimated profit ≈ 73.2 vs 92.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+        "vi": "Thu nhập 2,3: lợi nhuận ước tính ≈ 73,2 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
         "src": [
          42,
          43,
@@ -20596,7 +20556,7 @@
        }
       ],
       "crop": null,
-      "confidence": "low",
+      "confidence": "medium",
       "not_here": false,
       "plan": {
        "S": {
@@ -22141,10 +22101,6 @@
        ]
       },
       {
-       "en": "Income rests on few or widely spread published figures for shrimp.",
-       "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-      },
-      {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
       }
@@ -22160,16 +22116,16 @@
      "water_saved": 0.776,
      "profit_range": {
       "lo": 56.5,
-      "mid": 76.2,
-      "hi": 125.8,
-      "n": 7
+      "mid": 73.2,
+      "hi": 95.8,
+      "n": 6
      },
      "scores": {
       "water": 4.1,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
-      "income": 2.4
+      "income": 2.2
      },
      "why": [
       {
@@ -22243,8 +22199,8 @@
        ]
       },
       {
-       "en": "Income 2.4: estimated profit ≈ 76.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-       "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+       "en": "Income 2.2: estimated profit ≈ 73.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+       "vi": "Thu nhập 2,2: lợi nhuận ước tính ≈ 73,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
        "src": [
         42,
         43,
@@ -22266,7 +22222,7 @@
       }
      ],
      "crop": null,
-     "confidence": "low",
+     "confidence": "medium",
      "not_here": false,
      "plan": {
       "S": {
@@ -23805,10 +23761,6 @@
         ]
        },
        {
-        "en": "Income rests on few or widely spread published figures for shrimp.",
-        "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-       },
-       {
         "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
        }
@@ -23824,16 +23776,16 @@
       "water_saved": 0.807,
       "profit_range": {
        "lo": 56.5,
-       "mid": 76.2,
-       "hi": 125.8,
-       "n": 7
+       "mid": 73.2,
+       "hi": 95.8,
+       "n": 6
       },
       "scores": {
        "water": 4.2,
        "salt": 5.0,
        "soil": 1.4,
        "pests": 3.3,
-       "income": 2.4
+       "income": 2.3
       },
       "why": [
        {
@@ -23907,8 +23859,8 @@
         ]
        },
        {
-        "en": "Income 2.4: estimated profit ≈ 76.2 vs 92.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-        "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "en": "Income 2.3: estimated profit ≈ 73.2 vs 92.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+        "vi": "Thu nhập 2,3: lợi nhuận ước tính ≈ 73,2 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
         "src": [
          42,
          43,
@@ -23930,7 +23882,7 @@
        }
       ],
       "crop": null,
-      "confidence": "low",
+      "confidence": "medium",
       "not_here": false,
       "plan": {
        "S": {
@@ -25471,10 +25423,6 @@
        ]
       },
       {
-       "en": "Income rests on few or widely spread published figures for shrimp.",
-       "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-      },
-      {
        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
       }
@@ -25490,16 +25438,16 @@
      "water_saved": 0.806,
      "profit_range": {
       "lo": 56.5,
-      "mid": 76.2,
-      "hi": 125.8,
-      "n": 7
+      "mid": 73.2,
+      "hi": 95.8,
+      "n": 6
      },
      "scores": {
       "water": 4.2,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
-      "income": 2.4
+      "income": 2.2
      },
      "why": [
       {
@@ -25549,8 +25497,8 @@
        ]
       },
       {
-       "en": "Income 2.4: estimated profit ≈ 76.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-       "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+       "en": "Income 2.2: estimated profit ≈ 73.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+       "vi": "Thu nhập 2,2: lợi nhuận ước tính ≈ 73,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
        "src": [
         42,
         43,
@@ -25572,7 +25520,7 @@
       }
      ],
      "crop": null,
-     "confidence": "low",
+     "confidence": "medium",
      "not_here": false,
      "plan": {
       "S": {
@@ -27096,10 +27044,6 @@
         ]
        },
        {
-        "en": "Income rests on few or widely spread published figures for shrimp.",
-        "vi": "Thu nhập của tôm dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
-       },
-       {
         "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
        }
@@ -27115,16 +27059,16 @@
       "water_saved": 0.859,
       "profit_range": {
        "lo": 56.5,
-       "mid": 76.2,
-       "hi": 125.8,
-       "n": 7
+       "mid": 73.2,
+       "hi": 95.8,
+       "n": 6
       },
       "scores": {
        "water": 4.4,
        "salt": 5.0,
        "soil": 1.4,
        "pests": 3.3,
-       "income": 2.4
+       "income": 2.3
       },
       "why": [
        {
@@ -27174,8 +27118,8 @@
         ]
        },
        {
-        "en": "Income 2.4: estimated profit ≈ 76.2 vs 92.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 7 published figures, 2020–2026).",
-        "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 76,2 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "en": "Income 2.3: estimated profit ≈ 73.2 vs 92.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+        "vi": "Thu nhập 2,3: lợi nhuận ước tính ≈ 73,2 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
         "src": [
          42,
          43,
@@ -27197,7 +27141,7 @@
        }
       ],
       "crop": null,
-      "confidence": "low",
+      "confidence": "medium",
       "not_here": false,
       "plan": {
        "S": {
