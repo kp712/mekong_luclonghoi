@@ -6517,7 +6517,8 @@
     }
    ],
    "areas": [
-    "cau_ke"
+    "cau_ke",
+    "ba_tri"
    ],
    "points": {
     "weather": [
@@ -55619,6 +55620,28 @@
     "estimate": true
    },
    "crops": 2.9
+  },
+  {
+   "id": "ba_tri",
+   "name": {
+    "en": "Former Ba Tri area",
+    "vi": "Khu vực Ba Tri cũ"
+   },
+   "lat": 10.06,
+   "lon": 106.57,
+   "salt": {
+    "level": "medium",
+    "months": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "max_ppt": 12.4,
+    "elnino_max_ppt": 18.5,
+    "estimate": true
+   },
+   "crops": 2.6
   }
  ],
  "stations": [

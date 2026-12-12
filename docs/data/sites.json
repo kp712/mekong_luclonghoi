@@ -58,7 +58,7 @@
     "vi": "Cây che phủ được trồng trong thời gian đất nghỉ để giữ cho đất không bị trống, không phải để bán. Theo FAO, cây che phủ bảo vệ đất trống, bổ sung chất hữu cơ giúp cải thiện cấu trúc đất, giúp hạn chế cỏ dại và sâu bệnh, và giữ lại dinh dưỡng cho vụ sau."
    },
    "src": [
-    87
+    88
    ]
   },
   {
@@ -74,8 +74,8 @@
     "vi": "Trồng lúa ngập nước nhiều năm có thể làm đất bị nén chặt bên dưới tầng cày. Trong một thí nghiệm 10 năm ở Đồng bằng sông Cửu Long, luân canh lúa với bắp hoặc đậu xanh làm đất tơi xốp hơn ở độ sâu 10–30 cm và rễ lúa ăn sâu hơn. Một thí nghiệm sau đó, cũng ở Đồng bằng sông Cửu Long (2017–2020, đậu nành và mè) không thấy năng suất lúa tăng chỉ nhờ luân canh."
    },
    "src": [
-    88,
-    89
+    89,
+    90
    ]
   },
   {
@@ -92,7 +92,7 @@
    },
    "src": [
     3,
-    90
+    91
    ]
   },
   {
@@ -204,11 +204,11 @@
     }
    ],
    "src": [
-    91,
     92,
     93,
     94,
-    95
+    95,
+    96
    ]
   },
   "rice_st": {
@@ -241,9 +241,9 @@
     }
    ],
    "src": [
-    96,
     97,
-    98
+    98,
+    99
    ]
   },
   "mungbean": {
@@ -284,9 +284,9 @@
     "vi": "Hướng dẫn chung cả nước, không riêng cho Đồng bằng sông Cửu Long: hãy hỏi cán bộ khuyến nông."
    },
    "src": [
-    99,
     100,
-    101
+    101,
+    102
    ]
   },
   "watermelon": {
@@ -320,7 +320,7 @@
     }
    ],
    "src": [
-    102,
+    103,
     71
    ]
   },
@@ -362,9 +362,9 @@
     "vi": "Hướng dẫn chung cả nước, không riêng cho Đồng bằng sông Cửu Long: hãy hỏi cán bộ khuyến nông."
    },
    "src": [
-    99,
-    103,
-    104
+    100,
+    104,
+    105
    ]
   },
   "shrimp": {
@@ -400,10 +400,10 @@
     }
    ],
    "src": [
-    96,
-    105,
     97,
-    98
+    106,
+    98,
+    99
    ]
   }
  },
@@ -907,6 +907,11 @@
   {
    "title": "VnBusiness / Hợp tác xã (25 Jun 2020), Gia tăng thu nhập, làm giàu bền vững từ chuyển đổi cây trồng (Cầu Kè, Trà Vinh)",
    "url": "https://vnbusiness.vn/gia-tang-thu-nhap-lam-giau-ben-vung-tu-chuyen-doi-cay-trong.html",
+   "verified": true
+  },
+  {
+   "title": "Tuổi Trẻ (2 May 2018), Chuyển đổi đất lúa sang trồng cỏ nuôi bò",
+   "url": "https://tuoitre.vn/chuyen-doi-dat-lua-sang-trong-co-nuoi-bo-2018050209110027.htm",
    "verified": true
   },
   {
@@ -28018,6 +28023,3304 @@
       "sow_by": 11,
       "harvest_by": 2,
       "water_mm": 969,
+      "hot_days": 0.0,
+      "ok": true
+     },
+     "watermelon": null,
+     "maize": null,
+     "mungbean": null
+    }
+   }
+  },
+  {
+   "id": "ba_tri",
+   "lat": 10.06,
+   "lon": 106.57,
+   "former": "ben_tre",
+   "name": {
+    "en": "Former Ba Tri area",
+    "vi": "Khu vực Ba Tri cũ"
+   },
+   "former_name": {
+    "en": "Bến Tre",
+    "vi": "Bến Tre"
+   },
+   "salt_forecast": {
+    "station": "Sơn Đốc",
+    "km": 10.9,
+    "ppt": 5.9
+   },
+   "outlook3": [
+    {
+     "month": "2026-12",
+     "anom_pct": -55.5,
+     "label": "drier"
+    },
+    {
+     "month": "2027-01",
+     "anom_pct": -90.1,
+     "label": "drier"
+    },
+    {
+     "month": "2027-02",
+     "anom_pct": -86.7,
+     "label": "drier"
+    }
+   ],
+   "climate": {
+    "rain_mm": [
+     15,
+     8,
+     19,
+     60,
+     173,
+     221,
+     234,
+     190,
+     246,
+     296,
+     121,
+     47
+    ],
+    "rain_min_mm": [
+     0,
+     0,
+     0,
+     0,
+     78,
+     112,
+     135,
+     118,
+     133,
+     203,
+     20,
+     0
+    ],
+    "rain_max_mm": [
+     64,
+     37,
+     68,
+     163,
+     259,
+     365,
+     395,
+     272,
+     370,
+     454,
+     222,
+     146
+    ],
+    "et0_mm": [
+     123,
+     132,
+     157,
+     151,
+     132,
+     117,
+     118,
+     123,
+     110,
+     112,
+     109,
+     108
+    ],
+    "tmax_c": [
+     28.6,
+     29.2,
+     30.6,
+     32.0,
+     32.1,
+     31.5,
+     30.9,
+     31.0,
+     30.7,
+     30.5,
+     30.0,
+     28.9
+    ],
+    "hot_days": [
+     0.0,
+     0.0,
+     0.0,
+     0.1,
+     0.2,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tmean_c": [
+     26.3,
+     26.8,
+     28.1,
+     29.4,
+     29.4,
+     28.8,
+     28.3,
+     28.3,
+     28.1,
+     28.0,
+     27.8,
+     26.7
+    ]
+   },
+   "ndvi": {
+    "monthly_min": [
+     0.398,
+     0.378,
+     0.283,
+     0.31,
+     0.302,
+     0.302,
+     0.706,
+     0.607,
+     0.505,
+     0.473,
+     0.408,
+     0.428
+    ],
+    "monthly_max": [
+     0.849,
+     0.854,
+     0.84,
+     0.468,
+     0.607,
+     0.767,
+     0.863,
+     0.865,
+     0.86,
+     0.805,
+     0.84,
+     0.834
+    ],
+    "monthly": [
+     0.676,
+     0.588,
+     0.416,
+     0.362,
+     0.396,
+     0.46,
+     0.773,
+     0.788,
+     0.67,
+     0.724,
+     0.547,
+     0.755
+    ],
+    "hlsvi_dates": [
+     28,
+     31,
+     24,
+     14,
+     11,
+     14,
+     13,
+     12,
+     9,
+     12,
+     14,
+     20
+    ],
+    "bare_months": [],
+    "crops_per_year": 2.6,
+    "bare_kind": {},
+    "hls_bare_months": []
+   },
+   "salinity": {
+    "months": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "note": {
+     "en": "Nearest KTTV salinity station: Sơn Đốc, 11 km away (station position approximate). Highest reading of each typical dry season there: 12.4‰ on average (1999, 2000, 2001, 2002, 2004, 2006, 2008, 2009, 2011, 2012, 2013, 2014, 2025, 2026). Dry season 2026: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
+     "vi": "Trạm đo mặn KTTV gần nhất: Sơn Đốc, cách 11 km (vị trí trạm gần đúng). Độ mặn cao nhất mỗi mùa khô năm thường tại trạm: trung bình 12,4‰ (1999, 2000, 2001, 2002, 2004, 2006, 2008, 2009, 2011, 2012, 2013, 2014, 2025, 2026). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+    },
+    "station_ppt": 12.4,
+    "estimate": true,
+    "seasons": 21,
+    "last_year": 2026,
+    "level": "medium",
+    "max_ppt": 12.4,
+    "station": "Sơn Đốc",
+    "km": 10.9,
+    "partial": true,
+    "caveat": {
+     "en": " Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
+     "vi": " Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+    },
+    "monthly": [
+     12.4,
+     16.4,
+     14.1,
+     14.0,
+     9.7,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "soil": {
+    "clay_pct": 36.7,
+    "soc_g_kg": 46.5
+   },
+   "cards": [
+    {
+     "id": "rice3",
+     "kind": "current",
+     "name": {
+      "en": "3 rice crops a year",
+      "vi": "3 vụ lúa/năm"
+     },
+     "calendar": {
+      "en": "Winter–spring rice Nov–Feb, summer–autumn Apr–Jul, autumn–winter Aug–Oct",
+      "vi": "Lúa Đông Xuân T11–T2, Hè Thu T4–T7, Thu Đông T8–T10"
+     },
+     "months": [
+      "R1",
+      "R1",
+      "-",
+      "R2",
+      "R2",
+      "R2",
+      "R2",
+      "R3",
+      "R3",
+      "R3",
+      "R1",
+      "R1"
+     ],
+     "benefits": [
+      {
+       "en": "Familiar crop, known buyers, existing equipment.",
+       "vi": "Cây trồng quen thuộc, có sẵn đầu ra và máy móc."
+      }
+     ],
+     "risks": [
+      {
+       "en": "No rest period: farms often need more fertiliser as the years go on.",
+       "vi": "Không có thời gian nghỉ: qua nhiều năm, ruộng thường cần bón nhiều phân hơn."
+      },
+      {
+       "en": "Rice all year keeps pests such as brown planthopper alive between crops.",
+       "vi": "Trồng lúa quanh năm khiến sâu bệnh như rầy nâu tồn tại liên tục giữa các vụ."
+      },
+      {
+       "en": "The dry-season crop can be hit by saltwater intrusion.",
+       "vi": "Vụ lúa mùa khô có thể bị ảnh hưởng bởi xâm nhập mặn."
+      },
+      {
+       "en": "Income rests on few or widely spread published figures for autumn–winter rice.",
+       "vi": "Thu nhập của lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
+      },
+      {
+       "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
+       "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ."
+      }
+     ],
+     "gaps": [
+      {
+       "en": "We do not know your yields, costs or fertiliser use.",
+       "vi": "Chúng tôi không biết năng suất, chi phí hay lượng phân bón của bạn."
+      },
+      {
+       "en": "Studies disagree on whether 3 rice crops a year lowers yields over time.",
+       "vi": "Các nghiên cứu chưa thống nhất việc làm 3 vụ lúa/năm có làm giảm năng suất về lâu dài hay không."
+      }
+     ],
+     "crops_per_year": 3,
+     "water_mm": 2168,
+     "water_saved": 0.0,
+     "profit_range": {
+      "lo": 79.9,
+      "mid": 95.4,
+      "hi": 120,
+      "n": 11
+     },
+     "scores": {
+      "water": 1.0,
+      "salt": 2.7,
+      "soil": 1.3,
+      "pests": 1.8,
+      "income": 3.0
+     },
+     "why": [
+      {
+       "en": "Water 1.0: ≈ 2168 mm of canal water a year, the most of all options here; the others are compared with it (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 1,0: ≈ 2168 mm nước tưới từ kênh mỗi năm, nhiều nhất trong các phương án; các phương án khác được so với mức này (ERA5 + CHIRPS, phương pháp FAO).",
+       "src": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "en": "Weather & salt 2.7: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 12.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5); 933 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 2,7: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 12,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 933 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "src": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        0,
+        19,
+        1
+       ]
+      },
+      {
+       "en": "Soil 1.3: 0 legume months; 1 month when the flooded soil dries out; rice in 11 of 12 months.",
+       "vi": "Đất 1,3: 0 tháng cây họ đậu; 1 tháng đất ruộng được khô; có lúa 11/12 tháng."
+      },
+      {
+       "en": "Pests 1.8: rice in 11 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 1 rest month(s).",
+       "vi": "Sâu bệnh 1,8: có lúa trong 11 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 1 tháng nghỉ.",
+       "src": [
+        0,
+        20
+       ]
+      },
+      {
+       "en": "Income 3.0: estimated profit ≈ 95.4 vs 95.4 M ₫/ha a year for 3 rice crops (1.0×; medians of 11 published figures, 2020–2026).",
+       "vi": "Thu nhập 3,0: lợi nhuận ước tính ≈ 95,4 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (1,0×; trung vị của 11 số liệu đã công bố, 2020–2026).",
+       "src": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+       ]
+      }
+     ],
+     "crop": null,
+     "confidence": "low",
+     "not_here": false,
+     "plan": {
+      "R1": {
+       "name": {
+        "en": "winter–spring rice",
+        "vi": "lúa Đông Xuân"
+       },
+       "res": [
+        "rice"
+       ]
+      },
+      "R2": {
+       "name": {
+        "en": "summer–autumn rice",
+        "vi": "lúa Hè Thu"
+       },
+       "res": [
+        "rice"
+       ]
+      },
+      "R3": {
+       "name": {
+        "en": "autumn–winter rice",
+        "vi": "lúa Thu Đông"
+       },
+       "res": [
+        "rice"
+       ]
+      }
+     },
+     "upland": false,
+     "needs_brackish": false,
+     "cal_src": [
+      33,
+      34,
+      35
+     ],
+     "src": [
+      36,
+      37,
+      38
+     ]
+    },
+    {
+     "id": "rice2",
+     "kind": "current",
+     "name": {
+      "en": "2 rice crops a year",
+      "vi": "2 vụ lúa/năm"
+     },
+     "calendar": {
+      "en": "Winter–spring rice Nov–Feb and summer–autumn rice Apr–Jul; field rests Aug–Oct",
+      "vi": "Lúa Đông Xuân T11–T2 và Hè Thu T4–T7; ruộng nghỉ T8–T10"
+     },
+     "months": [
+      "R1",
+      "R1",
+      "-",
+      "R2",
+      "R2",
+      "R2",
+      "R2",
+      "-",
+      "-",
+      "-",
+      "R1",
+      "R1"
+     ],
+     "benefits": [
+      {
+       "en": "Familiar crop with one rest period a year.",
+       "vi": "Cây trồng quen thuộc, có một thời gian nghỉ mỗi năm."
+      }
+     ],
+     "risks": [
+      {
+       "en": "The winter–spring crop can be hit by saltwater at the end of the dry season.",
+       "vi": "Vụ Đông Xuân có thể bị mặn vào cuối mùa khô."
+      },
+      {
+       "en": "Less income a year than 3 crops: one crop fewer, at about the same profit per crop (survey of 60 farms, Hậu Giang, 2024).",
+       "vi": "Thu nhập cả năm thấp hơn 3 vụ: ít hơn một vụ, trong khi lợi nhuận mỗi vụ gần như bằng nhau (khảo sát 60 hộ, Hậu Giang, 2024)."
+      },
+      {
+       "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
+       "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ."
+      }
+     ],
+     "gaps": [
+      {
+       "en": "We do not know your yields, costs or fertiliser use.",
+       "vi": "Chúng tôi không biết năng suất, chi phí hay lượng phân bón của bạn."
+      }
+     ],
+     "crops_per_year": 2,
+     "water_mm": 1862,
+     "water_saved": 0.141,
+     "profit_range": {
+      "lo": 52,
+      "mid": 65.4,
+      "hi": 80,
+      "n": 7
+     },
+     "scores": {
+      "water": 1.6,
+      "salt": 2.7,
+      "soil": 2.0,
+      "pests": 3.0,
+      "income": 1.9
+     },
+     "why": [
+      {
+       "en": "Water 1.6: ≈ 1862 mm of canal water a year, 14% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 1,6: ≈ 1862 mm nước tưới từ kênh mỗi năm, ít hơn 14% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+       "src": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "en": "Weather & salt 2.7: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 12.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5); 933 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 2,7: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 12,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 933 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "src": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        0,
+        19,
+        1
+       ]
+      },
+      {
+       "en": "Soil 2.0: 0 legume months; 4 months when the flooded soil dries out; rice in 8 of 12 months.",
+       "vi": "Đất 2,0: 0 tháng cây họ đậu; 4 tháng đất ruộng được khô; có lúa 8/12 tháng."
+      },
+      {
+       "en": "Pests 3.0: rice in 8 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 4 rest month(s).",
+       "vi": "Sâu bệnh 3,0: có lúa trong 8 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 4 tháng nghỉ.",
+       "src": [
+        0,
+        20
+       ]
+      },
+      {
+       "en": "Income 1.9: estimated profit ≈ 65.4 vs 95.4 M ₫/ha a year for 3 rice crops (0.7×; medians of 7 published figures, 2020–2026).",
+       "vi": "Thu nhập 1,9: lợi nhuận ước tính ≈ 65,4 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,7×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+       "src": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+       ]
+      }
+     ],
+     "crop": null,
+     "confidence": "medium",
+     "not_here": false,
+     "plan": {
+      "R1": {
+       "name": {
+        "en": "winter–spring rice",
+        "vi": "lúa Đông Xuân"
+       },
+       "res": [
+        "rice"
+       ]
+      },
+      "R2": {
+       "name": {
+        "en": "summer–autumn rice",
+        "vi": "lúa Hè Thu"
+       },
+       "res": [
+        "rice"
+       ]
+      }
+     },
+     "upland": false,
+     "needs_brackish": false,
+     "cal_src": [
+      33,
+      34
+     ],
+     "src": [
+      36,
+      39
+     ]
+    },
+    {
+     "id": "rice_shrimp",
+     "kind": "alt",
+     "name": {
+      "en": "Rice–shrimp",
+      "vi": "Lúa – tôm"
+     },
+     "calendar": {
+      "en": "Shrimp in brackish water Jan–Jun, rice in the rainy season Aug–Nov",
+      "vi": "Nuôi tôm nước lợ T1–T6, trồng lúa mùa mưa T8–T11"
+     },
+     "months": [
+      "S",
+      "S",
+      "S",
+      "S",
+      "S",
+      "S",
+      "-",
+      "R1",
+      "R1",
+      "R1",
+      "R1",
+      "-"
+     ],
+     "benefits": [
+      {
+       "en": "Uses little freshwater in the dry season.",
+       "vi": "Dùng ít nước ngọt trong mùa khô."
+      },
+      {
+       "en": "Shrimp can earn much more than a rice crop in a good year.",
+       "vi": "Tôm có thể cho thu nhập cao hơn nhiều so với lúa trong năm thuận lợi."
+      }
+     ],
+     "risks": [
+      {
+       "en": "Shrimp disease can wipe out a season; needs capital and skills.",
+       "vi": "Dịch bệnh tôm có thể làm mất trắng cả vụ; cần vốn và kỹ thuật."
+      },
+      {
+       "en": "If rainy-season rain is too low to wash out salt, the rice crop can fail.",
+       "vi": "Nếu mưa không đủ rửa mặn, vụ lúa có thể thất bại."
+      },
+      {
+       "en": "Letting salt water in may harm neighbours' freshwater fields; check local zoning.",
+       "vi": "Lấy nước mặn vào có thể ảnh hưởng ruộng nước ngọt bên cạnh; cần kiểm tra quy hoạch địa phương."
+      },
+      {
+       "en": "Shrimp months count as at least half the pest risk of a rice month (white spot disease recurs), and more with days at or above 35 °C (ERA5-Land).",
+       "vi": "Các tháng nuôi tôm được tính ít nhất bằng một nửa rủi ro sâu bệnh của tháng lúa (bệnh đốm trắng hay tái phát), và cao hơn khi có ngày từ 35 °C trở lên (ERA5-Land).",
+       "src": [
+        0,
+        40,
+        41
+       ]
+      },
+      {
+       "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
+       "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
+      }
+     ],
+     "gaps": [
+      {
+       "en": "We have no data on shrimp prices, pond conditions or disease in your area.",
+       "vi": "Chưa có dữ liệu về giá tôm, điều kiện ao hay dịch bệnh tại địa phương bạn."
+      }
+     ],
+     "crops_per_year": null,
+     "water_mm": 521,
+     "water_saved": 0.76,
+     "profit_range": {
+      "lo": 56.5,
+      "mid": 73.2,
+      "hi": 95.8,
+      "n": 6
+     },
+     "scores": {
+      "water": 4.0,
+      "salt": 5.0,
+      "soil": 1.4,
+      "pests": 3.3,
+      "income": 2.2
+     },
+     "why": [
+      {
+       "en": "Turns dry-season salt water into a resource instead of a threat.",
+       "vi": "Biến nước mặn mùa khô thành nguồn lợi thay vì mối đe dọa."
+      },
+      {
+       "en": "Water 4.0: ≈ 521 mm of canal water a year, 76% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 4,0: ≈ 521 mm nước tưới từ kênh mỗi năm, ít hơn 76% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+       "src": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "en": "Weather & salt 5.0: crops in the field in 0 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 12.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5); 0 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 12,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "src": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        0,
+        19,
+        1
+       ]
+      },
+      {
+       "en": "Soil 1.4: 0 legume months; 2 months when the flooded soil dries out; rice in 4 of 12 months; brackish months leave salt in the soil.",
+       "vi": "Đất 1,4: 0 tháng cây họ đậu; 2 tháng đất ruộng được khô; có lúa 4/12 tháng; các tháng nước lợ để lại muối trong đất."
+      },
+      {
+       "en": "Pests 3.3: rice in 4 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 2 rest month(s).",
+       "vi": "Sâu bệnh 3,3: có lúa trong 4 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 2 tháng nghỉ.",
+       "src": [
+        0,
+        20
+       ]
+      },
+      {
+       "en": "Income 2.2: estimated profit ≈ 73.2 vs 95.4 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+       "vi": "Thu nhập 2,2: lợi nhuận ước tính ≈ 73,2 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
+       "src": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+       ]
+      }
+     ],
+     "crop": null,
+     "confidence": "medium",
+     "not_here": false,
+     "plan": {
+      "S": {
+       "name": {
+        "en": "shrimp",
+        "vi": "tôm"
+       },
+       "res": [
+        "shrimp"
+       ]
+      },
+      "R1": {
+       "name": {
+        "en": "rice in the rice–shrimp field",
+        "vi": "lúa trong ruộng lúa–tôm"
+       },
+       "res": [
+        "rice_st"
+       ]
+      }
+     },
+     "upland": false,
+     "needs_brackish": true,
+     "cal_src": [
+      58,
+      59
+     ],
+     "src": [
+      60,
+      36,
+      61
+     ]
+    },
+    {
+     "id": "rice_upland",
+     "kind": "alt",
+     "crop_default": "watermelon",
+     "variants": {
+      "watermelon": {
+       "id": "rice_upland",
+       "kind": "alt",
+       "name": {
+        "en": "2 rice + dry-season upland crop",
+        "vi": "2 vụ lúa + 1 vụ màu mùa khô"
+       },
+       "calendar": {
+        "en": "Upland crop (watermelon, maize or mung bean) Dec–Feb instead of winter–spring rice; summer–autumn rice Apr–Jul, autumn–winter rice Aug–Oct",
+        "vi": "Trồng màu (dưa hấu, bắp hoặc đậu xanh) T12–T2 thay cho vụ lúa Đông Xuân; lúa Hè Thu T4–T7, Thu Đông T8–T10"
+       },
+       "months": [
+        "U",
+        "U",
+        "-",
+        "R1",
+        "R1",
+        "R1",
+        "R1",
+        "R2",
+        "R2",
+        "R2",
+        "-",
+        "U"
+       ],
+       "benefits": [
+        {
+         "en": "A non-rice crop breaks the life cycle of rice pests such as brown planthopper.",
+         "vi": "Luân canh cây màu thay cho lúa giúp cắt đứt vòng đời sâu hại lúa như rầy nâu."
+        }
+       ],
+       "risks": [
+        {
+         "en": "Canal water here in Feb is usually far saltier than upland crops tolerate (FAO: maize loses yield above about 0.7‰; watermelon and mung bean are no hardier): grow them only with stored fresh water.",
+         "vi": "Nước kênh ở đây vào T2 thường mặn hơn nhiều so với mức cây màu chịu được (FAO: bắp giảm năng suất khi nước mặn trên khoảng 0,7‰; dưa hấu và đậu xanh không chịu mặn hơn): chỉ nên trồng khi có nước ngọt trữ sẵn.",
+         "src": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          67,
+          68
+         ]
+        },
+        {
+         "en": "Needs different tools and more labour; market prices swing.",
+         "vi": "Cần dụng cụ khác với trồng lúa và nhiều công lao động hơn; giá cả thị trường biến động."
+        },
+        {
+         "en": "Watermelon here faces melon thrips in every month it is in the field: no Mekong Delta source gives its timing, so each of those months counts fully in the Pests score.",
+         "vi": "Dưa hấu ở đây bị bọ trĩ gây hại trong mọi tháng cây đang trên ruộng: chưa có nguồn nào ở Đồng bằng sông Cửu Long cho biết thời điểm, nên mỗi tháng đó được tính đầy đủ trong điểm Sâu bệnh.",
+         "src": [
+          63
+         ]
+        },
+        {
+         "en": "Income rests on few or widely spread published figures for watermelon and autumn–winter rice.",
+         "vi": "Thu nhập của dưa hấu và lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
+        },
+        {
+         "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
+         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu."
+        }
+       ],
+       "gaps": [
+        {
+         "en": "Topsoil here is ≈ 36.7% clay (SoilGrids model, not your field): clay-rich soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+         "vi": "Tầng đất mặt ở đây có ≈ 36,7% sét (mô hình SoilGrids, không phải ruộng của bạn): đất nhiều sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+         "src": [
+          16
+         ]
+        },
+        {
+         "en": "Profit figures for this crop come partly from fresher provinces nearer big markets (Tiền Giang, Long An) and from a few Sóc Trăng farmers; a salty coastal field or a bad price year can earn far less.",
+         "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
+        },
+        {
+         "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
+         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
+         "src": [
+          87
+         ]
+        }
+       ],
+       "crops_per_year": null,
+       "water_mm": 1433,
+       "water_saved": 0.339,
+       "profit_range": {
+        "lo": 119.9,
+        "mid": 155.4,
+        "hi": 200,
+        "n": 12
+       },
+       "scores": {
+        "water": 2.4,
+        "salt": 2.8,
+        "soil": 2.1,
+        "pests": 2.8,
+        "income": 4.4
+       },
+       "why": [
+        {
+         "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
+         "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+        },
+        {
+         "en": "Water 2.4: ≈ 1433 mm of canal water a year, 34% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+         "vi": "Nước 2,4: ≈ 1433 mm nước tưới từ kênh mỗi năm, ít hơn 34% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+         "src": [
+          0,
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "en": "Weather & salt 2.8: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 12.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5); 820 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 2,8: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 12,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 820 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "src": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          0,
+          19,
+          1
+         ]
+        },
+        {
+         "en": "Soil 2.1: 0 legume months; 5 months when the flooded soil dries out; rice in 7 of 12 months.",
+         "vi": "Đất 2,1: 0 tháng cây họ đậu; 5 tháng đất ruộng được khô; có lúa 7/12 tháng."
+        },
+        {
+         "en": "Pests 2.8: rice in 7 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 2 rest month(s).",
+         "vi": "Sâu bệnh 2,8: có lúa trong 7 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 2 tháng nghỉ.",
+         "src": [
+          0,
+          20
+         ]
+        },
+        {
+         "en": "Income 4.4: estimated profit ≈ 155.4 vs 95.4 M ₫/ha a year for 3 rice crops (1.6×; medians of 12 published figures, 2020–2026).",
+         "vi": "Thu nhập 4,4: lợi nhuận ước tính ≈ 155,4 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (1,6×; trung vị của 12 số liệu đã công bố, 2020–2026).",
+         "src": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          69,
+          70,
+          71,
+          72,
+          73
+         ]
+        }
+       ],
+       "crop": "watermelon",
+       "confidence": "low",
+       "not_here": false,
+       "plan": {
+        "U": {
+         "name": {
+          "en": "dry-season watermelon",
+          "vi": "dưa hấu mùa khô"
+         },
+         "res": [
+          "watermelon"
+         ]
+        },
+        "R1": {
+         "name": {
+          "en": "summer–autumn rice",
+          "vi": "lúa Hè Thu"
+         },
+         "res": [
+          "rice"
+         ]
+        },
+        "R2": {
+         "name": {
+          "en": "autumn–winter rice",
+          "vi": "lúa Thu Đông"
+         },
+         "res": [
+          "rice"
+         ]
+        }
+       },
+       "upland": true,
+       "needs_brackish": false,
+       "cal_src": [
+        62,
+        34
+       ],
+       "src": [
+        2,
+        3,
+        74,
+        38
+       ],
+       "offered": true
+      },
+      "maize": {
+       "id": "rice_upland",
+       "kind": "alt",
+       "name": {
+        "en": "2 rice + dry-season upland crop",
+        "vi": "2 vụ lúa + 1 vụ màu mùa khô"
+       },
+       "calendar": {
+        "en": "Upland crop (watermelon, maize or mung bean) Dec–Feb instead of winter–spring rice; summer–autumn rice Apr–Jul, autumn–winter rice Aug–Oct",
+        "vi": "Trồng màu (dưa hấu, bắp hoặc đậu xanh) T12–T2 thay cho vụ lúa Đông Xuân; lúa Hè Thu T4–T7, Thu Đông T8–T10"
+       },
+       "months": [
+        "U",
+        "U",
+        "-",
+        "R1",
+        "R1",
+        "R1",
+        "R1",
+        "R2",
+        "R2",
+        "R2",
+        "-",
+        "U"
+       ],
+       "benefits": [
+        {
+         "en": "A non-rice crop breaks the life cycle of rice pests such as brown planthopper.",
+         "vi": "Luân canh cây màu thay cho lúa giúp cắt đứt vòng đời sâu hại lúa như rầy nâu."
+        }
+       ],
+       "risks": [
+        {
+         "en": "Canal water here in Feb is usually far saltier than upland crops tolerate (FAO: maize loses yield above about 0.7‰; watermelon and mung bean are no hardier): grow them only with stored fresh water.",
+         "vi": "Nước kênh ở đây vào T2 thường mặn hơn nhiều so với mức cây màu chịu được (FAO: bắp giảm năng suất khi nước mặn trên khoảng 0,7‰; dưa hấu và đậu xanh không chịu mặn hơn): chỉ nên trồng khi có nước ngọt trữ sẵn.",
+         "src": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          67,
+          68
+         ]
+        },
+        {
+         "en": "Needs different tools and more labour; market prices swing.",
+         "vi": "Cần dụng cụ khác với trồng lúa và nhiều công lao động hơn; giá cả thị trường biến động."
+        },
+        {
+         "en": "Maize here faces fall armyworm in every month it is in the field: no Mekong Delta source gives its timing, so each of those months counts fully in the Pests score.",
+         "vi": "Bắp ở đây bị sâu keo mùa thu gây hại trong mọi tháng cây đang trên ruộng: chưa có nguồn nào ở Đồng bằng sông Cửu Long cho biết thời điểm, nên mỗi tháng đó được tính đầy đủ trong điểm Sâu bệnh.",
+         "src": [
+          75
+         ]
+        },
+        {
+         "en": "Income rests on few or widely spread published figures for maize and autumn–winter rice.",
+         "vi": "Thu nhập của bắp và lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
+        },
+        {
+         "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
+         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu."
+        }
+       ],
+       "gaps": [
+        {
+         "en": "Topsoil here is ≈ 36.7% clay (SoilGrids model, not your field): clay-rich soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+         "vi": "Tầng đất mặt ở đây có ≈ 36,7% sét (mô hình SoilGrids, không phải ruộng của bạn): đất nhiều sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+         "src": [
+          16
+         ]
+        },
+        {
+         "en": "Profit figures for this crop come partly from fresher provinces nearer big markets (Tiền Giang, Long An) and from a few Sóc Trăng farmers; a salty coastal field or a bad price year can earn far less.",
+         "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
+        },
+        {
+         "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
+         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
+         "src": [
+          87
+         ]
+        }
+       ],
+       "crops_per_year": null,
+       "water_mm": 1411,
+       "water_saved": 0.349,
+       "profit_range": {
+        "lo": 144.9,
+        "mid": 155.4,
+        "hi": 170,
+        "n": 8
+       },
+       "scores": {
+        "water": 2.4,
+        "salt": 2.8,
+        "soil": 2.1,
+        "pests": 2.8,
+        "income": 4.4
+       },
+       "why": [
+        {
+         "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
+         "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+        },
+        {
+         "en": "Water 2.4: ≈ 1411 mm of canal water a year, 35% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+         "vi": "Nước 2,4: ≈ 1411 mm nước tưới từ kênh mỗi năm, ít hơn 35% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+         "src": [
+          0,
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "en": "Weather & salt 2.8: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 12.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5); 784 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 2,8: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 12,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 784 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "src": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          0,
+          19,
+          1
+         ]
+        },
+        {
+         "en": "Soil 2.1: 0 legume months; 5 months when the flooded soil dries out; rice in 7 of 12 months.",
+         "vi": "Đất 2,1: 0 tháng cây họ đậu; 5 tháng đất ruộng được khô; có lúa 7/12 tháng."
+        },
+        {
+         "en": "Pests 2.8: rice in 7 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 2 rest month(s).",
+         "vi": "Sâu bệnh 2,8: có lúa trong 7 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 2 tháng nghỉ.",
+         "src": [
+          0,
+          20
+         ]
+        },
+        {
+         "en": "Income 4.4: estimated profit ≈ 155.4 vs 95.4 M ₫/ha a year for 3 rice crops (1.6×; medians of 8 published figures, 2020–2026).",
+         "vi": "Thu nhập 4,4: lợi nhuận ước tính ≈ 155,4 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (1,6×; trung vị của 8 số liệu đã công bố, 2020–2026).",
+         "src": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          69
+         ]
+        }
+       ],
+       "crop": "maize",
+       "confidence": "low",
+       "not_here": false,
+       "plan": {
+        "U": {
+         "name": {
+          "en": "dry-season maize",
+          "vi": "bắp mùa khô"
+         },
+         "res": [
+          "maize"
+         ]
+        },
+        "R1": {
+         "name": {
+          "en": "summer–autumn rice",
+          "vi": "lúa Hè Thu"
+         },
+         "res": [
+          "rice"
+         ]
+        },
+        "R2": {
+         "name": {
+          "en": "autumn–winter rice",
+          "vi": "lúa Thu Đông"
+         },
+         "res": [
+          "rice"
+         ]
+        }
+       },
+       "upland": true,
+       "needs_brackish": false,
+       "cal_src": [
+        62,
+        34
+       ],
+       "src": [
+        2,
+        3,
+        74,
+        38
+       ],
+       "offered": true
+      },
+      "mungbean": {
+       "id": "rice_upland",
+       "kind": "alt",
+       "name": {
+        "en": "2 rice + dry-season upland crop",
+        "vi": "2 vụ lúa + 1 vụ màu mùa khô"
+       },
+       "calendar": {
+        "en": "Upland crop (watermelon, maize or mung bean) Dec–Feb instead of winter–spring rice; summer–autumn rice Apr–Jul, autumn–winter rice Aug–Oct",
+        "vi": "Trồng màu (dưa hấu, bắp hoặc đậu xanh) T12–T2 thay cho vụ lúa Đông Xuân; lúa Hè Thu T4–T7, Thu Đông T8–T10"
+       },
+       "months": [
+        "U",
+        "U",
+        "-",
+        "R1",
+        "R1",
+        "R1",
+        "R1",
+        "R2",
+        "R2",
+        "R2",
+        "-",
+        "U"
+       ],
+       "benefits": [
+        {
+         "en": "Mung bean is a legume: it adds nitrogen to the soil, which can cut fertiliser for the next rice crop.",
+         "vi": "Đậu xanh là cây họ đậu giúp bổ sung đạm cho đất, nhờ đó vụ lúa kế tiếp có thể giảm lượng phân bón."
+        },
+        {
+         "en": "A non-rice crop breaks the life cycle of rice pests such as brown planthopper.",
+         "vi": "Luân canh cây màu thay cho lúa giúp cắt đứt vòng đời sâu hại lúa như rầy nâu."
+        }
+       ],
+       "risks": [
+        {
+         "en": "Canal water here in Feb is usually far saltier than upland crops tolerate (FAO: maize loses yield above about 0.7‰; watermelon and mung bean are no hardier): grow them only with stored fresh water.",
+         "vi": "Nước kênh ở đây vào T2 thường mặn hơn nhiều so với mức cây màu chịu được (FAO: bắp giảm năng suất khi nước mặn trên khoảng 0,7‰; dưa hấu và đậu xanh không chịu mặn hơn): chỉ nên trồng khi có nước ngọt trữ sẵn.",
+         "src": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          67,
+          68
+         ]
+        },
+        {
+         "en": "Needs different tools and more labour; market prices swing.",
+         "vi": "Cần dụng cụ khác với trồng lúa và nhiều công lao động hơn; giá cả thị trường biến động."
+        },
+        {
+         "en": "Mung bean here faces whitefly and pod borer in every month it is in the field: no Mekong Delta source gives its timing, so each of those months counts fully in the Pests score.",
+         "vi": "Đậu xanh ở đây bị bọ phấn trắng và sâu đục quả gây hại trong mọi tháng cây đang trên ruộng: chưa có nguồn nào ở Đồng bằng sông Cửu Long cho biết thời điểm, nên mỗi tháng đó được tính đầy đủ trong điểm Sâu bệnh.",
+         "src": [
+          76
+         ]
+        },
+        {
+         "en": "No checked profit figure for mung bean yet, so income is not scored.",
+         "vi": "Chưa có số liệu lợi nhuận đã kiểm chứng cho đậu xanh, nên chưa chấm điểm thu nhập."
+        },
+        {
+         "en": "Income rests on few or widely spread published figures for autumn–winter rice.",
+         "vi": "Thu nhập của lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
+        },
+        {
+         "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops.",
+         "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu."
+        }
+       ],
+       "gaps": [
+        {
+         "en": "Topsoil here is ≈ 36.7% clay (SoilGrids model, not your field): clay-rich soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+         "vi": "Tầng đất mặt ở đây có ≈ 36,7% sét (mô hình SoilGrids, không phải ruộng của bạn): đất nhiều sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+         "src": [
+          16
+         ]
+        },
+        {
+         "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
+         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
+         "src": [
+          87
+         ]
+        }
+       ],
+       "crops_per_year": null,
+       "water_mm": 1403,
+       "water_saved": 0.353,
+       "scores": {
+        "water": 2.4,
+        "salt": 2.8,
+        "soil": 3.9,
+        "pests": 2.8,
+        "income": null
+       },
+       "why": [
+        {
+         "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
+         "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+        },
+        {
+         "en": "Water 2.4: ≈ 1403 mm of canal water a year, 35% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+         "vi": "Nước 2,4: ≈ 1403 mm nước tưới từ kênh mỗi năm, ít hơn 35% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+         "src": [
+          0,
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "en": "Weather & salt 2.8: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 12.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.3 days at or above 35 °C while crops grow (ERA5); 784 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+         "vi": "Thời tiết & mặn 2,8: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 12,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 784 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+         "src": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          0,
+          19,
+          1
+         ]
+        },
+        {
+         "en": "Soil 3.9: 3 legume months; 5 months when the flooded soil dries out; rice in 7 of 12 months.",
+         "vi": "Đất 3,9: 3 tháng cây họ đậu; 5 tháng đất ruộng được khô; có lúa 7/12 tháng."
+        },
+        {
+         "en": "Pests 2.8: rice in 7 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 2 rest month(s).",
+         "vi": "Sâu bệnh 2,8: có lúa trong 7 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 2 tháng nghỉ.",
+         "src": [
+          0,
+          20
+         ]
+        }
+       ],
+       "crop": "mungbean",
+       "confidence": "low",
+       "not_here": false,
+       "plan": {
+        "U": {
+         "name": {
+          "en": "dry-season mung bean",
+          "vi": "đậu xanh mùa khô"
+         },
+         "res": [
+          "mungbean"
+         ]
+        },
+        "R1": {
+         "name": {
+          "en": "summer–autumn rice",
+          "vi": "lúa Hè Thu"
+         },
+         "res": [
+          "rice"
+         ]
+        },
+        "R2": {
+         "name": {
+          "en": "autumn–winter rice",
+          "vi": "lúa Thu Đông"
+         },
+         "res": [
+          "rice"
+         ]
+        }
+       },
+       "upland": true,
+       "needs_brackish": false,
+       "cal_src": [
+        62,
+        34
+       ],
+       "src": [
+        2,
+        3,
+        74,
+        38
+       ],
+       "offered": true
+      }
+     }
+    },
+    {
+     "id": "salt_tolerant",
+     "kind": "alt",
+     "name": {
+      "en": "2 salt-tolerant rice crops + rest",
+      "vi": "2 vụ lúa chịu mặn + cho đất nghỉ"
+     },
+     "calendar": {
+      "en": "Salt-tolerant rice sown early, Oct–Jan, to finish before peak salt; rest Feb–Apr (fallow or cover crop); rice again May–Aug",
+      "vi": "Lúa chịu mặn xuống giống sớm T10–T1 để thu hoạch trước đỉnh mặn; nghỉ T2–T4 (bỏ hóa hoặc cây che phủ); trồng lúa lại T5–T8"
+     },
+     "months": [
+      "R1",
+      "-",
+      "-",
+      "-",
+      "R2",
+      "R2",
+      "R2",
+      "R2",
+      "-",
+      "R1",
+      "R1",
+      "R1"
+     ],
+     "benefits": [
+      {
+       "en": "Local ST varieties were bred in this province for salt-affected fields.",
+       "vi": "Các giống lúa ST được lai tạo ngay tại tỉnh cho vùng đất nhiễm mặn."
+      },
+      {
+       "en": "A rest period breaks the life cycle of pests such as brown planthopper and gives the soil a break.",
+       "vi": "Thời gian nghỉ giúp cắt vòng đời sâu hại như rầy nâu và cho đất được nghỉ."
+      }
+     ],
+     "risks": [
+      {
+       "en": "Salt-tolerant does not mean salt-proof: very salty years still cause losses.",
+       "vi": "Chịu mặn không có nghĩa là không bị mặn: năm mặn nặng vẫn có thể thiệt hại."
+      },
+      {
+       "en": "One crop fewer than 3-rice; income depends on the price premium of the variety.",
+       "vi": "Ít hơn một vụ so với 3 vụ lúa; thu nhập phụ thuộc giá bán của giống."
+      },
+      {
+       "en": "Uses team estimates: salt-tolerant rice counted as half a rice month in salt months; soil score weights and dry-break months; break credit for pests.",
+       "vi": "Dùng ước tính của nhóm: lúa chịu mặn được tính bằng nửa tháng lúa trong các tháng mặn; trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ."
+      }
+     ],
+     "gaps": [
+      {
+       "en": "Certified seed availability and price premium in your area are unknown.",
+       "vi": "Chưa rõ nguồn giống xác nhận và giá bán tại địa phương bạn."
+      }
+     ],
+     "crops_per_year": null,
+     "water_mm": 1512,
+     "water_saved": 0.303,
+     "profit_range": {
+      "lo": 89,
+      "mid": 94.5,
+      "hi": 110,
+      "n": 5
+     },
+     "scores": {
+      "water": 2.2,
+      "salt": 4.4,
+      "soil": 2.8,
+      "pests": 3.0,
+      "income": 3.0
+     },
+     "why": [
+      {
+       "en": "Keeps rice, but lowers salt risk and gives the soil a rest.",
+       "vi": "Vẫn trồng lúa, nhưng giảm rủi ro mặn và cho đất nghỉ."
+      },
+      {
+       "en": "Water 2.2: ≈ 1512 mm of canal water a year, 30% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 2,2: ≈ 1512 mm nước tưới từ kênh mỗi năm, ít hơn 30% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+       "src": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "en": "Weather & salt 4.4: crops in the field in 1 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 12.4‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.2 days at or above 35 °C while crops grow (ERA5); 423 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 4,4: có cây trồng trên ruộng trong 1/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 12,4‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 423 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "src": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        0,
+        19,
+        1
+       ]
+      },
+      {
+       "en": "Soil 2.8: 0 legume months; 4 months when the flooded soil dries out; rice in 8 of 12 months; cover crop optional: more if you sow one.",
+       "vi": "Đất 2,8: 0 tháng cây họ đậu; 4 tháng đất ruộng được khô; có lúa 8/12 tháng; cây che phủ không bắt buộc: điểm cao hơn nếu bạn gieo."
+      },
+      {
+       "en": "Pests 3.0: rice in 8 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 4 rest month(s).",
+       "vi": "Sâu bệnh 3,0: có lúa trong 8 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 4 tháng nghỉ.",
+       "src": [
+        0,
+        20
+       ]
+      },
+      {
+       "en": "Income 3.0: estimated profit ≈ 94.5 vs 95.4 M ₫/ha a year for 3 rice crops (1.0×; medians of 5 published figures, 2020–2026).",
+       "vi": "Thu nhập 3,0: lợi nhuận ước tính ≈ 94,5 so với 95,4 triệu đồng/ha/năm của 3 vụ lúa (1,0×; trung vị của 5 số liệu đã công bố, 2020–2026).",
+       "src": [
+        21,
+        77,
+        22,
+        23,
+        78
+       ]
+      }
+     ],
+     "crop": null,
+     "confidence": "medium",
+     "not_here": false,
+     "plan": {
+      "R1": {
+       "name": {
+        "en": "salt-tolerant winter–spring rice",
+        "vi": "lúa chịu mặn Đông Xuân"
+       },
+       "res": [
+        "rice_st"
+       ]
+      },
+      "R2": {
+       "name": {
+        "en": "salt-tolerant summer–autumn rice",
+        "vi": "lúa chịu mặn Hè Thu"
+       },
+       "res": [
+        "rice_st"
+       ]
+      }
+     },
+     "upland": false,
+     "needs_brackish": false,
+     "cal_src": [
+      33,
+      34
+     ],
+     "src": [
+      79,
+      38
+     ]
+    }
+   ],
+   "summary": [
+    {
+     "en": "Winter–spring rice (Nov–Feb) needs ≈ 982 mm of canal water, field losses included (ERA5 + CHIRPS; FAO method).",
+     "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 982 mm nước tưới từ kênh, kể cả thất thoát trên ruộng (ERA5 + CHIRPS; phương pháp FAO).",
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "plain": {
+      "en": "Winter–spring rice (Nov–Feb) needs ≈ 982 mm of canal water, field losses included.",
+      "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 982 mm nước tưới từ kênh, kể cả thất thoát trên ruộng."
+     }
+    },
+    {
+     "en": "Salt usually Feb–May: medium at Sơn Đốc station, 11 km away (estimate from public reports, not satellite). Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
+     "vi": "Mặn thường vào T2–T5, mức trung bình tại trạm Sơn Đốc, cách 11 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
+     "src": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "salt": true,
+     "plain": {
+      "en": "Salt usually Feb–May: medium at Sơn Đốc station, 11 km away (estimate from public reports, not satellite). Dry season 2026: highest in the bulletins found; may miss an earlier peak.",
+      "vi": "Mặn thường vào T2–T5, mức trung bình tại trạm Sơn Đốc, cách 11 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2026: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+     }
+    },
+    {
+     "en": "Satellite sees ≈ 2.6 crops a year (NASA MODIS).",
+     "vi": "Vệ tinh ghi nhận ≈ 2,6 vụ/năm (NASA MODIS).",
+     "src": [
+      64
+     ],
+     "plain": {
+      "en": "Satellite sees ≈ 2.6 crops a year.",
+      "vi": "Vệ tinh ghi nhận ≈ 2,6 vụ/năm."
+     }
+    }
+   ],
+   "seed_check": {
+    "rice": {
+     "sow_from": 6,
+     "sow_by": 10,
+     "harvest_by": 1,
+     "water_mm": 788,
+     "hot_days": 0.0,
+     "ok": true
+    },
+    "watermelon": null,
+    "maize": null,
+    "mungbean": null
+   },
+   "rain_check": null,
+   "hls_check": {
+    "bare_months": [],
+    "unknown_months": [],
+    "modis_bare_months": [],
+    "clear_dates_per_month": [
+     4.5,
+     4.1,
+     3.3,
+     2.1,
+     1.2,
+     1.8,
+     1.9,
+     2.0,
+     1.2,
+     1.6,
+     2.0,
+     3.2
+    ],
+    "years_covered_per_month": [
+     10,
+     10,
+     9,
+     9,
+     6,
+     8,
+     7,
+     10,
+     8,
+     9,
+     8,
+     8
+    ],
+    "peak": 0.859,
+    "low": 0.292,
+    "rice_like": true
+   },
+   "elnino": {
+    "climate": {
+     "rain_mm": [
+      12,
+      0,
+      3,
+      11,
+      162,
+      204,
+      277,
+      199,
+      242,
+      351,
+      115,
+      36
+     ],
+     "rain_min_mm": [
+      0,
+      0,
+      0,
+      0,
+      38,
+      149,
+      207,
+      133,
+      180,
+      110,
+      40,
+      0
+     ],
+     "rain_max_mm": [
+      30,
+      3,
+      21,
+      59,
+      299,
+      273,
+      411,
+      319,
+      325,
+      594,
+      216,
+      88
+     ],
+     "et0_mm": [
+      132,
+      137,
+      163,
+      166,
+      139,
+      121,
+      116,
+      124,
+      112,
+      108,
+      111,
+      123
+     ],
+     "tmax_c": [
+      28.6,
+      29.3,
+      30.6,
+      32.5,
+      32.8,
+      31.9,
+      31.0,
+      31.2,
+      31.0,
+      30.5,
+      30.1,
+      29.5
+     ],
+     "hot_days": [
+      0.0,
+      0.0,
+      0.0,
+      0.4,
+      0.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tmean_c": [
+      26.4,
+      26.9,
+      28.2,
+      29.9,
+      30.0,
+      29.1,
+      28.4,
+      28.5,
+      28.3,
+      28.1,
+      27.8,
+      27.3
+     ]
+    },
+    "ndvi": {
+     "monthly_min": [
+      0.447,
+      0.641,
+      0.297,
+      0.29,
+      null,
+      0.395,
+      0.703,
+      0.721,
+      0.276,
+      0.712,
+      0.726,
+      0.633
+     ],
+     "monthly_max": [
+      0.856,
+      0.77,
+      0.803,
+      0.76,
+      null,
+      0.47,
+      0.836,
+      0.82,
+      0.276,
+      0.726,
+      0.868,
+      0.823
+     ],
+     "monthly": [
+      0.712,
+      0.736,
+      0.435,
+      0.382,
+      null,
+      0.432,
+      0.792,
+      0.778,
+      0.276,
+      0.716,
+      0.843,
+      0.75
+     ],
+     "hlsvi_dates": [
+      17,
+      10,
+      9,
+      7,
+      1,
+      4,
+      6,
+      8,
+      3,
+      4,
+      6,
+      12
+     ]
+    },
+    "salinity": {
+     "months": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "note": {
+      "en": "Nearest KTTV salinity station: Sơn Đốc, 11 km away (station position approximate). Highest reading of each El Niño dry season there: 18.5‰ on average (2003, 2005, 2007, 2010, 2015, 2016, 2024). Dry season 2024: highest in the bulletins found; may miss an earlier peak. Salt months: months that reached 4‰ there in at least 2 dry seasons.",
+      "vi": "Trạm đo mặn KTTV gần nhất: Sơn Đốc, cách 11 km (vị trí trạm gần đúng). Độ mặn cao nhất mỗi mùa khô năm El Niño tại trạm: trung bình 18,5‰ (2003, 2005, 2007, 2010, 2015, 2016, 2024). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn. Tháng mặn: các tháng độ mặn tại trạm đạt 4‰ trong ít nhất 2 mùa khô."
+     },
+     "station_ppt": 18.5,
+     "estimate": true,
+     "seasons": 21,
+     "last_year": 2026,
+     "level": "high",
+     "max_ppt": 18.5,
+     "station": "Sơn Đốc",
+     "km": 10.9,
+     "partial": true,
+     "caveat": {
+      "en": " Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
+      "vi": " Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+     },
+     "monthly": [
+      null,
+      null,
+      19.6,
+      17.8,
+      13.9,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "cards": [
+     {
+      "id": "rice3",
+      "kind": "current",
+      "name": {
+       "en": "3 rice crops a year",
+       "vi": "3 vụ lúa/năm"
+      },
+      "calendar": {
+       "en": "Winter–spring rice Nov–Feb, summer–autumn Apr–Jul, autumn–winter Aug–Oct",
+       "vi": "Lúa Đông Xuân T11–T2, Hè Thu T4–T7, Thu Đông T8–T10"
+      },
+      "months": [
+       "R1",
+       "R1",
+       "-",
+       "R2",
+       "R2",
+       "R2",
+       "R2",
+       "R3",
+       "R3",
+       "R3",
+       "R1",
+       "R1"
+      ],
+      "benefits": [
+       {
+        "en": "Familiar crop, known buyers, existing equipment.",
+        "vi": "Cây trồng quen thuộc, có sẵn đầu ra và máy móc."
+       }
+      ],
+      "risks": [
+       {
+        "en": "No rest period: farms often need more fertiliser as the years go on.",
+        "vi": "Không có thời gian nghỉ: qua nhiều năm, ruộng thường cần bón nhiều phân hơn."
+       },
+       {
+        "en": "Rice all year keeps pests such as brown planthopper alive between crops.",
+        "vi": "Trồng lúa quanh năm khiến sâu bệnh như rầy nâu tồn tại liên tục giữa các vụ."
+       },
+       {
+        "en": "The dry-season crop can be hit by saltwater intrusion.",
+        "vi": "Vụ lúa mùa khô có thể bị ảnh hưởng bởi xâm nhập mặn."
+       },
+       {
+        "en": "Income rests on few or widely spread published figures for autumn–winter rice.",
+        "vi": "Thu nhập của lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
+       },
+       {
+        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; El Niño crop-loss share.",
+        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; tỷ lệ thiệt hại mùa vụ năm El Niño."
+       }
+      ],
+      "gaps": [
+       {
+        "en": "We do not know your yields, costs or fertiliser use.",
+        "vi": "Chúng tôi không biết năng suất, chi phí hay lượng phân bón của bạn."
+       },
+       {
+        "en": "Studies disagree on whether 3 rice crops a year lowers yields over time.",
+        "vi": "Các nghiên cứu chưa thống nhất việc làm 3 vụ lúa/năm có làm giảm năng suất về lâu dài hay không."
+       }
+      ],
+      "crops_per_year": 3,
+      "water_mm": 2255,
+      "water_saved": 0.0,
+      "profit_range": {
+       "lo": 74.7,
+       "mid": 88.9,
+       "hi": 112.0,
+       "n": 11
+      },
+      "scores": {
+       "water": 1.0,
+       "salt": 2.4,
+       "soil": 1.3,
+       "pests": 1.8,
+       "income": 3.0
+      },
+      "why": [
+       {
+        "en": "Water 1.0: ≈ 2255 mm of canal water a year, the most of all options here; the others are compared with it (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 1,0: ≈ 2255 mm nước tưới từ kênh mỗi năm, nhiều nhất trong các phương án; các phương án khác được so với mức này (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "src": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "en": "Weather & salt 2.4: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 18.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.5 days at or above 35 °C while crops grow (ERA5, El Niño average); 996 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 2,4: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 18,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,5 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 996 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "src": [
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         0,
+         19,
+         1
+        ]
+       },
+       {
+        "en": "Soil 1.3: 0 legume months; 1 month when the flooded soil dries out; rice in 11 of 12 months.",
+        "vi": "Đất 1,3: 0 tháng cây họ đậu; 1 tháng đất ruộng được khô; có lúa 11/12 tháng."
+       },
+       {
+        "en": "Pests 1.8: rice in 11 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 1 rest month(s).",
+        "vi": "Sâu bệnh 1,8: có lúa trong 11 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 1 tháng nghỉ.",
+        "src": [
+         0,
+         20
+        ]
+       },
+       {
+        "en": "Income 3.0: estimated profit ≈ 88.9 vs 88.9 M ₫/ha a year for 3 rice crops (1.0×; medians of 11 published figures, 2020–2026).",
+        "vi": "Thu nhập 3,0: lợi nhuận ước tính ≈ 88,9 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (1,0×; trung vị của 11 số liệu đã công bố, 2020–2026).",
+        "src": [
+         21,
+         22,
+         23,
+         24,
+         25,
+         26,
+         27,
+         28,
+         29,
+         30,
+         31,
+         32
+        ]
+       }
+      ],
+      "crop": null,
+      "confidence": "low",
+      "not_here": false,
+      "plan": {
+       "R1": {
+        "name": {
+         "en": "winter–spring rice",
+         "vi": "lúa Đông Xuân"
+        },
+        "res": [
+         "rice"
+        ]
+       },
+       "R2": {
+        "name": {
+         "en": "summer–autumn rice",
+         "vi": "lúa Hè Thu"
+        },
+        "res": [
+         "rice"
+        ]
+       },
+       "R3": {
+        "name": {
+         "en": "autumn–winter rice",
+         "vi": "lúa Thu Đông"
+        },
+        "res": [
+         "rice"
+        ]
+       }
+      },
+      "upland": false,
+      "needs_brackish": false,
+      "cal_src": [
+       33,
+       34,
+       35
+      ],
+      "src": [
+       36,
+       37,
+       38
+      ]
+     },
+     {
+      "id": "rice2",
+      "kind": "current",
+      "name": {
+       "en": "2 rice crops a year",
+       "vi": "2 vụ lúa/năm"
+      },
+      "calendar": {
+       "en": "Winter–spring rice Nov–Feb and summer–autumn rice Apr–Jul; field rests Aug–Oct",
+       "vi": "Lúa Đông Xuân T11–T2 và Hè Thu T4–T7; ruộng nghỉ T8–T10"
+      },
+      "months": [
+       "R1",
+       "R1",
+       "-",
+       "R2",
+       "R2",
+       "R2",
+       "R2",
+       "-",
+       "-",
+       "-",
+       "R1",
+       "R1"
+      ],
+      "benefits": [
+       {
+        "en": "Familiar crop with one rest period a year.",
+        "vi": "Cây trồng quen thuộc, có một thời gian nghỉ mỗi năm."
+       }
+      ],
+      "risks": [
+       {
+        "en": "The winter–spring crop can be hit by saltwater at the end of the dry season.",
+        "vi": "Vụ Đông Xuân có thể bị mặn vào cuối mùa khô."
+       },
+       {
+        "en": "Less income a year than 3 crops: one crop fewer, at about the same profit per crop (survey of 60 farms, Hậu Giang, 2024).",
+        "vi": "Thu nhập cả năm thấp hơn 3 vụ: ít hơn một vụ, trong khi lợi nhuận mỗi vụ gần như bằng nhau (khảo sát 60 hộ, Hậu Giang, 2024)."
+       },
+       {
+        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; El Niño crop-loss share.",
+        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; tỷ lệ thiệt hại mùa vụ năm El Niño."
+       }
+      ],
+      "gaps": [
+       {
+        "en": "We do not know your yields, costs or fertiliser use.",
+        "vi": "Chúng tôi không biết năng suất, chi phí hay lượng phân bón của bạn."
+       }
+      ],
+      "crops_per_year": 2,
+      "water_mm": 1949,
+      "water_saved": 0.136,
+      "profit_range": {
+       "lo": 46.8,
+       "mid": 58.9,
+       "hi": 72.0,
+       "n": 7
+      },
+      "scores": {
+       "water": 1.5,
+       "salt": 2.4,
+       "soil": 2.0,
+       "pests": 3.0,
+       "income": 1.8
+      },
+      "why": [
+       {
+        "en": "Water 1.5: ≈ 1949 mm of canal water a year, 14% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 1,5: ≈ 1949 mm nước tưới từ kênh mỗi năm, ít hơn 14% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "src": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "en": "Weather & salt 2.4: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 18.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.5 days at or above 35 °C while crops grow (ERA5, El Niño average); 996 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 2,4: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 18,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,5 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 996 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "src": [
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         0,
+         19,
+         1
+        ]
+       },
+       {
+        "en": "Soil 2.0: 0 legume months; 4 months when the flooded soil dries out; rice in 8 of 12 months.",
+        "vi": "Đất 2,0: 0 tháng cây họ đậu; 4 tháng đất ruộng được khô; có lúa 8/12 tháng."
+       },
+       {
+        "en": "Pests 3.0: rice in 8 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 4 rest month(s).",
+        "vi": "Sâu bệnh 3,0: có lúa trong 8 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 4 tháng nghỉ.",
+        "src": [
+         0,
+         20
+        ]
+       },
+       {
+        "en": "Income 1.8: estimated profit ≈ 58.9 vs 88.9 M ₫/ha a year for 3 rice crops (0.7×; medians of 7 published figures, 2020–2026).",
+        "vi": "Thu nhập 1,8: lợi nhuận ước tính ≈ 58,9 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,7×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "src": [
+         21,
+         22,
+         23,
+         24,
+         25,
+         26,
+         27,
+         28
+        ]
+       }
+      ],
+      "crop": null,
+      "confidence": "medium",
+      "not_here": false,
+      "plan": {
+       "R1": {
+        "name": {
+         "en": "winter–spring rice",
+         "vi": "lúa Đông Xuân"
+        },
+        "res": [
+         "rice"
+        ]
+       },
+       "R2": {
+        "name": {
+         "en": "summer–autumn rice",
+         "vi": "lúa Hè Thu"
+        },
+        "res": [
+         "rice"
+        ]
+       }
+      },
+      "upland": false,
+      "needs_brackish": false,
+      "cal_src": [
+       33,
+       34
+      ],
+      "src": [
+       36,
+       39
+      ]
+     },
+     {
+      "id": "rice_shrimp",
+      "kind": "alt",
+      "name": {
+       "en": "Rice–shrimp",
+       "vi": "Lúa – tôm"
+      },
+      "calendar": {
+       "en": "Shrimp in brackish water Jan–Jun, rice in the rainy season Aug–Nov",
+       "vi": "Nuôi tôm nước lợ T1–T6, trồng lúa mùa mưa T8–T11"
+      },
+      "months": [
+       "S",
+       "S",
+       "S",
+       "S",
+       "S",
+       "S",
+       "-",
+       "R1",
+       "R1",
+       "R1",
+       "R1",
+       "-"
+      ],
+      "benefits": [
+       {
+        "en": "Uses little freshwater in the dry season.",
+        "vi": "Dùng ít nước ngọt trong mùa khô."
+       },
+       {
+        "en": "Shrimp can earn much more than a rice crop in a good year.",
+        "vi": "Tôm có thể cho thu nhập cao hơn nhiều so với lúa trong năm thuận lợi."
+       }
+      ],
+      "risks": [
+       {
+        "en": "Shrimp disease can wipe out a season; needs capital and skills.",
+        "vi": "Dịch bệnh tôm có thể làm mất trắng cả vụ; cần vốn và kỹ thuật."
+       },
+       {
+        "en": "If rainy-season rain is too low to wash out salt, the rice crop can fail.",
+        "vi": "Nếu mưa không đủ rửa mặn, vụ lúa có thể thất bại."
+       },
+       {
+        "en": "Letting salt water in may harm neighbours' freshwater fields; check local zoning.",
+        "vi": "Lấy nước mặn vào có thể ảnh hưởng ruộng nước ngọt bên cạnh; cần kiểm tra quy hoạch địa phương."
+       },
+       {
+        "en": "Shrimp months count as at least half the pest risk of a rice month (white spot disease recurs), and more with days at or above 35 °C (ERA5-Land).",
+        "vi": "Các tháng nuôi tôm được tính ít nhất bằng một nửa rủi ro sâu bệnh của tháng lúa (bệnh đốm trắng hay tái phát), và cao hơn khi có ngày từ 35 °C trở lên (ERA5-Land).",
+        "src": [
+         0,
+         40,
+         41
+        ]
+       },
+       {
+        "en": "Uses team estimates: soil score weights and dry-break months; salt left by the shrimp phase; break credit for pests; shrimp disease floor.",
+        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; muối còn lại sau vụ tôm; mức giảm sâu bệnh nhờ cắt vụ; mức rủi ro bệnh tôm tối thiểu."
+       }
+      ],
+      "gaps": [
+       {
+        "en": "We have no data on shrimp prices, pond conditions or disease in your area.",
+        "vi": "Chưa có dữ liệu về giá tôm, điều kiện ao hay dịch bệnh tại địa phương bạn."
+       }
+      ],
+      "crops_per_year": null,
+      "water_mm": 445,
+      "water_saved": 0.803,
+      "profit_range": {
+       "lo": 56.5,
+       "mid": 73.2,
+       "hi": 95.8,
+       "n": 6
+      },
+      "scores": {
+       "water": 4.2,
+       "salt": 5.0,
+       "soil": 1.4,
+       "pests": 3.3,
+       "income": 2.4
+      },
+      "why": [
+       {
+        "en": "Turns dry-season salt water into a resource instead of a threat.",
+        "vi": "Biến nước mặn mùa khô thành nguồn lợi thay vì mối đe dọa."
+       },
+       {
+        "en": "Water 4.2: ≈ 445 mm of canal water a year, 80% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 4,2: ≈ 445 mm nước tưới từ kênh mỗi năm, ít hơn 80% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "src": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "en": "Weather & salt 5.0: crops in the field in 0 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 18.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0 days at or above 35 °C while crops grow (ERA5, El Niño average); 0 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 5,0: có cây trồng trên ruộng trong 0/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 18,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 0 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "src": [
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         0,
+         19,
+         1
+        ]
+       },
+       {
+        "en": "Soil 1.4: 0 legume months; 2 months when the flooded soil dries out; rice in 4 of 12 months; brackish months leave salt in the soil.",
+        "vi": "Đất 1,4: 0 tháng cây họ đậu; 2 tháng đất ruộng được khô; có lúa 4/12 tháng; các tháng nước lợ để lại muối trong đất."
+       },
+       {
+        "en": "Pests 3.3: rice in 4 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 2 rest month(s).",
+        "vi": "Sâu bệnh 3,3: có lúa trong 4 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 2 tháng nghỉ.",
+        "src": [
+         0,
+         20
+        ]
+       },
+       {
+        "en": "High salinity estimate here: this option is designed for salty dry seasons.",
+        "vi": "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn.",
+        "src": [
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14
+        ]
+       },
+       {
+        "en": "Income 2.4: estimated profit ≈ 73.2 vs 88.9 M ₫/ha a year for 3 rice crops (0.8×; medians of 6 published figures, 2020–2026).",
+        "vi": "Thu nhập 2,4: lợi nhuận ước tính ≈ 73,2 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (0,8×; trung vị của 6 số liệu đã công bố, 2020–2026).",
+        "src": [
+         42,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48,
+         49,
+         50,
+         51,
+         52,
+         53,
+         54,
+         55,
+         56,
+         57
+        ]
+       }
+      ],
+      "crop": null,
+      "confidence": "medium",
+      "not_here": false,
+      "plan": {
+       "S": {
+        "name": {
+         "en": "shrimp",
+         "vi": "tôm"
+        },
+        "res": [
+         "shrimp"
+        ]
+       },
+       "R1": {
+        "name": {
+         "en": "rice in the rice–shrimp field",
+         "vi": "lúa trong ruộng lúa–tôm"
+        },
+        "res": [
+         "rice_st"
+        ]
+       }
+      },
+      "upland": false,
+      "needs_brackish": true,
+      "cal_src": [
+       58,
+       59
+      ],
+      "src": [
+       60,
+       36,
+       61
+      ]
+     },
+     {
+      "id": "rice_upland",
+      "kind": "alt",
+      "crop_default": "watermelon",
+      "variants": {
+       "watermelon": {
+        "id": "rice_upland",
+        "kind": "alt",
+        "name": {
+         "en": "2 rice + dry-season upland crop",
+         "vi": "2 vụ lúa + 1 vụ màu mùa khô"
+        },
+        "calendar": {
+         "en": "Upland crop (watermelon, maize or mung bean) Dec–Feb instead of winter–spring rice; summer–autumn rice Apr–Jul, autumn–winter rice Aug–Oct",
+         "vi": "Trồng màu (dưa hấu, bắp hoặc đậu xanh) T12–T2 thay cho vụ lúa Đông Xuân; lúa Hè Thu T4–T7, Thu Đông T8–T10"
+        },
+        "months": [
+         "U",
+         "U",
+         "-",
+         "R1",
+         "R1",
+         "R1",
+         "R1",
+         "R2",
+         "R2",
+         "R2",
+         "-",
+         "U"
+        ],
+        "benefits": [
+         {
+          "en": "A non-rice crop breaks the life cycle of rice pests such as brown planthopper.",
+          "vi": "Luân canh cây màu thay cho lúa giúp cắt đứt vòng đời sâu hại lúa như rầy nâu."
+         }
+        ],
+        "risks": [
+         {
+          "en": "Canal water here in Feb is usually far saltier than upland crops tolerate (FAO: maize loses yield above about 0.7‰; watermelon and mung bean are no hardier): grow them only with stored fresh water.",
+          "vi": "Nước kênh ở đây vào T2 thường mặn hơn nhiều so với mức cây màu chịu được (FAO: bắp giảm năng suất khi nước mặn trên khoảng 0,7‰; dưa hấu và đậu xanh không chịu mặn hơn): chỉ nên trồng khi có nước ngọt trữ sẵn.",
+          "src": [
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           67,
+           68
+          ]
+         },
+         {
+          "en": "Needs different tools and more labour; market prices swing.",
+          "vi": "Cần dụng cụ khác với trồng lúa và nhiều công lao động hơn; giá cả thị trường biến động."
+         },
+         {
+          "en": "Watermelon here faces melon thrips in every month it is in the field: no Mekong Delta source gives its timing, so each of those months counts fully in the Pests score.",
+          "vi": "Dưa hấu ở đây bị bọ trĩ gây hại trong mọi tháng cây đang trên ruộng: chưa có nguồn nào ở Đồng bằng sông Cửu Long cho biết thời điểm, nên mỗi tháng đó được tính đầy đủ trong điểm Sâu bệnh.",
+          "src": [
+           63
+          ]
+         },
+         {
+          "en": "Income rests on few or widely spread published figures for watermelon and autumn–winter rice.",
+          "vi": "Thu nhập của dưa hấu và lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
+         },
+         {
+          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops; El Niño crop-loss share.",
+          "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu; tỷ lệ thiệt hại mùa vụ năm El Niño."
+         }
+        ],
+        "gaps": [
+         {
+          "en": "Topsoil here is ≈ 36.7% clay (SoilGrids model, not your field): clay-rich soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+          "vi": "Tầng đất mặt ở đây có ≈ 36,7% sét (mô hình SoilGrids, không phải ruộng của bạn): đất nhiều sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+          "src": [
+           16
+          ]
+         },
+         {
+          "en": "Profit figures for this crop come partly from fresher provinces nearer big markets (Tiền Giang, Long An) and from a few Sóc Trăng farmers; a salty coastal field or a bad price year can earn far less.",
+          "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
+         },
+         {
+          "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
+          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
+          "src": [
+           87
+          ]
+         }
+        ],
+        "crops_per_year": null,
+        "water_mm": 1500,
+        "water_saved": 0.335,
+        "profit_range": {
+         "lo": 110.7,
+         "mid": 142.9,
+         "hi": 184.0,
+         "n": 12
+        },
+        "scores": {
+         "water": 2.3,
+         "salt": 2.5,
+         "soil": 2.1,
+         "pests": 2.8,
+         "income": 4.4
+        },
+        "why": [
+         {
+          "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
+          "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+         },
+         {
+          "en": "Water 2.3: ≈ 1500 mm of canal water a year, 33% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+          "vi": "Nước 2,3: ≈ 1500 mm nước tưới từ kênh mỗi năm, ít hơn 33% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+          "src": [
+           0,
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "en": "Weather & salt 2.5: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 18.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.5 days at or above 35 °C while crops grow (ERA5, El Niño average); 883 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 2,5: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 18,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,5 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 883 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "src": [
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           0,
+           19,
+           1
+          ]
+         },
+         {
+          "en": "Soil 2.1: 0 legume months; 5 months when the flooded soil dries out; rice in 7 of 12 months.",
+          "vi": "Đất 2,1: 0 tháng cây họ đậu; 5 tháng đất ruộng được khô; có lúa 7/12 tháng."
+         },
+         {
+          "en": "Pests 2.8: rice in 7 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 2 rest month(s).",
+          "vi": "Sâu bệnh 2,8: có lúa trong 7 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 2 tháng nghỉ.",
+          "src": [
+           0,
+           20
+          ]
+         },
+         {
+          "en": "Income 4.4: estimated profit ≈ 142.9 vs 88.9 M ₫/ha a year for 3 rice crops (1.6×; medians of 12 published figures, 2020–2026).",
+          "vi": "Thu nhập 4,4: lợi nhuận ước tính ≈ 142,9 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (1,6×; trung vị của 12 số liệu đã công bố, 2020–2026).",
+          "src": [
+           26,
+           27,
+           28,
+           29,
+           30,
+           31,
+           32,
+           69,
+           70,
+           71,
+           72,
+           73
+          ]
+         }
+        ],
+        "crop": "watermelon",
+        "confidence": "low",
+        "not_here": false,
+        "plan": {
+         "U": {
+          "name": {
+           "en": "dry-season watermelon",
+           "vi": "dưa hấu mùa khô"
+          },
+          "res": [
+           "watermelon"
+          ]
+         },
+         "R1": {
+          "name": {
+           "en": "summer–autumn rice",
+           "vi": "lúa Hè Thu"
+          },
+          "res": [
+           "rice"
+          ]
+         },
+         "R2": {
+          "name": {
+           "en": "autumn–winter rice",
+           "vi": "lúa Thu Đông"
+          },
+          "res": [
+           "rice"
+          ]
+         }
+        },
+        "upland": true,
+        "needs_brackish": false,
+        "cal_src": [
+         62,
+         34
+        ],
+        "src": [
+         2,
+         3,
+         74,
+         38
+        ],
+        "offered": true
+       },
+       "maize": {
+        "id": "rice_upland",
+        "kind": "alt",
+        "name": {
+         "en": "2 rice + dry-season upland crop",
+         "vi": "2 vụ lúa + 1 vụ màu mùa khô"
+        },
+        "calendar": {
+         "en": "Upland crop (watermelon, maize or mung bean) Dec–Feb instead of winter–spring rice; summer–autumn rice Apr–Jul, autumn–winter rice Aug–Oct",
+         "vi": "Trồng màu (dưa hấu, bắp hoặc đậu xanh) T12–T2 thay cho vụ lúa Đông Xuân; lúa Hè Thu T4–T7, Thu Đông T8–T10"
+        },
+        "months": [
+         "U",
+         "U",
+         "-",
+         "R1",
+         "R1",
+         "R1",
+         "R1",
+         "R2",
+         "R2",
+         "R2",
+         "-",
+         "U"
+        ],
+        "benefits": [
+         {
+          "en": "A non-rice crop breaks the life cycle of rice pests such as brown planthopper.",
+          "vi": "Luân canh cây màu thay cho lúa giúp cắt đứt vòng đời sâu hại lúa như rầy nâu."
+         }
+        ],
+        "risks": [
+         {
+          "en": "Canal water here in Feb is usually far saltier than upland crops tolerate (FAO: maize loses yield above about 0.7‰; watermelon and mung bean are no hardier): grow them only with stored fresh water.",
+          "vi": "Nước kênh ở đây vào T2 thường mặn hơn nhiều so với mức cây màu chịu được (FAO: bắp giảm năng suất khi nước mặn trên khoảng 0,7‰; dưa hấu và đậu xanh không chịu mặn hơn): chỉ nên trồng khi có nước ngọt trữ sẵn.",
+          "src": [
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           67,
+           68
+          ]
+         },
+         {
+          "en": "Needs different tools and more labour; market prices swing.",
+          "vi": "Cần dụng cụ khác với trồng lúa và nhiều công lao động hơn; giá cả thị trường biến động."
+         },
+         {
+          "en": "Maize here faces fall armyworm in every month it is in the field: no Mekong Delta source gives its timing, so each of those months counts fully in the Pests score.",
+          "vi": "Bắp ở đây bị sâu keo mùa thu gây hại trong mọi tháng cây đang trên ruộng: chưa có nguồn nào ở Đồng bằng sông Cửu Long cho biết thời điểm, nên mỗi tháng đó được tính đầy đủ trong điểm Sâu bệnh.",
+          "src": [
+           75
+          ]
+         },
+         {
+          "en": "Income rests on few or widely spread published figures for maize and autumn–winter rice.",
+          "vi": "Thu nhập của bắp và lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
+         },
+         {
+          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops; El Niño crop-loss share.",
+          "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu; tỷ lệ thiệt hại mùa vụ năm El Niño."
+         }
+        ],
+        "gaps": [
+         {
+          "en": "Topsoil here is ≈ 36.7% clay (SoilGrids model, not your field): clay-rich soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+          "vi": "Tầng đất mặt ở đây có ≈ 36,7% sét (mô hình SoilGrids, không phải ruộng của bạn): đất nhiều sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+          "src": [
+           16
+          ]
+         },
+         {
+          "en": "Profit figures for this crop come partly from fresher provinces nearer big markets (Tiền Giang, Long An) and from a few Sóc Trăng farmers; a salty coastal field or a bad price year can earn far less.",
+          "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
+         },
+         {
+          "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
+          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
+          "src": [
+           87
+          ]
+         }
+        ],
+        "crops_per_year": null,
+        "water_mm": 1475,
+        "water_saved": 0.346,
+        "profit_range": {
+         "lo": 133.2,
+         "mid": 142.9,
+         "hi": 157.0,
+         "n": 8
+        },
+        "scores": {
+         "water": 2.4,
+         "salt": 2.5,
+         "soil": 2.1,
+         "pests": 2.8,
+         "income": 4.4
+        },
+        "why": [
+         {
+          "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
+          "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+         },
+         {
+          "en": "Water 2.4: ≈ 1475 mm of canal water a year, 35% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+          "vi": "Nước 2,4: ≈ 1475 mm nước tưới từ kênh mỗi năm, ít hơn 35% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+          "src": [
+           0,
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "en": "Weather & salt 2.5: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 18.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.5 days at or above 35 °C while crops grow (ERA5, El Niño average); 845 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 2,5: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 18,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,5 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 845 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "src": [
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           0,
+           19,
+           1
+          ]
+         },
+         {
+          "en": "Soil 2.1: 0 legume months; 5 months when the flooded soil dries out; rice in 7 of 12 months.",
+          "vi": "Đất 2,1: 0 tháng cây họ đậu; 5 tháng đất ruộng được khô; có lúa 7/12 tháng."
+         },
+         {
+          "en": "Pests 2.8: rice in 7 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 2 rest month(s).",
+          "vi": "Sâu bệnh 2,8: có lúa trong 7 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 2 tháng nghỉ.",
+          "src": [
+           0,
+           20
+          ]
+         },
+         {
+          "en": "Income 4.4: estimated profit ≈ 142.9 vs 88.9 M ₫/ha a year for 3 rice crops (1.6×; medians of 8 published figures, 2020–2026).",
+          "vi": "Thu nhập 4,4: lợi nhuận ước tính ≈ 142,9 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (1,6×; trung vị của 8 số liệu đã công bố, 2020–2026).",
+          "src": [
+           26,
+           27,
+           28,
+           29,
+           30,
+           31,
+           32,
+           69
+          ]
+         }
+        ],
+        "crop": "maize",
+        "confidence": "low",
+        "not_here": false,
+        "plan": {
+         "U": {
+          "name": {
+           "en": "dry-season maize",
+           "vi": "bắp mùa khô"
+          },
+          "res": [
+           "maize"
+          ]
+         },
+         "R1": {
+          "name": {
+           "en": "summer–autumn rice",
+           "vi": "lúa Hè Thu"
+          },
+          "res": [
+           "rice"
+          ]
+         },
+         "R2": {
+          "name": {
+           "en": "autumn–winter rice",
+           "vi": "lúa Thu Đông"
+          },
+          "res": [
+           "rice"
+          ]
+         }
+        },
+        "upland": true,
+        "needs_brackish": false,
+        "cal_src": [
+         62,
+         34
+        ],
+        "src": [
+         2,
+         3,
+         74,
+         38
+        ],
+        "offered": true
+       },
+       "mungbean": {
+        "id": "rice_upland",
+        "kind": "alt",
+        "name": {
+         "en": "2 rice + dry-season upland crop",
+         "vi": "2 vụ lúa + 1 vụ màu mùa khô"
+        },
+        "calendar": {
+         "en": "Upland crop (watermelon, maize or mung bean) Dec–Feb instead of winter–spring rice; summer–autumn rice Apr–Jul, autumn–winter rice Aug–Oct",
+         "vi": "Trồng màu (dưa hấu, bắp hoặc đậu xanh) T12–T2 thay cho vụ lúa Đông Xuân; lúa Hè Thu T4–T7, Thu Đông T8–T10"
+        },
+        "months": [
+         "U",
+         "U",
+         "-",
+         "R1",
+         "R1",
+         "R1",
+         "R1",
+         "R2",
+         "R2",
+         "R2",
+         "-",
+         "U"
+        ],
+        "benefits": [
+         {
+          "en": "Mung bean is a legume: it adds nitrogen to the soil, which can cut fertiliser for the next rice crop.",
+          "vi": "Đậu xanh là cây họ đậu giúp bổ sung đạm cho đất, nhờ đó vụ lúa kế tiếp có thể giảm lượng phân bón."
+         },
+         {
+          "en": "A non-rice crop breaks the life cycle of rice pests such as brown planthopper.",
+          "vi": "Luân canh cây màu thay cho lúa giúp cắt đứt vòng đời sâu hại lúa như rầy nâu."
+         }
+        ],
+        "risks": [
+         {
+          "en": "Canal water here in Feb is usually far saltier than upland crops tolerate (FAO: maize loses yield above about 0.7‰; watermelon and mung bean are no hardier): grow them only with stored fresh water.",
+          "vi": "Nước kênh ở đây vào T2 thường mặn hơn nhiều so với mức cây màu chịu được (FAO: bắp giảm năng suất khi nước mặn trên khoảng 0,7‰; dưa hấu và đậu xanh không chịu mặn hơn): chỉ nên trồng khi có nước ngọt trữ sẵn.",
+          "src": [
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           67,
+           68
+          ]
+         },
+         {
+          "en": "Needs different tools and more labour; market prices swing.",
+          "vi": "Cần dụng cụ khác với trồng lúa và nhiều công lao động hơn; giá cả thị trường biến động."
+         },
+         {
+          "en": "Mung bean here faces whitefly and pod borer in every month it is in the field: no Mekong Delta source gives its timing, so each of those months counts fully in the Pests score.",
+          "vi": "Đậu xanh ở đây bị bọ phấn trắng và sâu đục quả gây hại trong mọi tháng cây đang trên ruộng: chưa có nguồn nào ở Đồng bằng sông Cửu Long cho biết thời điểm, nên mỗi tháng đó được tính đầy đủ trong điểm Sâu bệnh.",
+          "src": [
+           76
+          ]
+         },
+         {
+          "en": "No checked profit figure for mung bean yet, so income is not scored.",
+          "vi": "Chưa có số liệu lợi nhuận đã kiểm chứng cho đậu xanh, nên chưa chấm điểm thu nhập."
+         },
+         {
+          "en": "Income rests on few or widely spread published figures for autumn–winter rice.",
+          "vi": "Thu nhập của lúa Thu Đông dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."
+         },
+         {
+          "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; pest timing for upland crops; El Niño crop-loss share.",
+          "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; thời điểm sâu hại cây màu; tỷ lệ thiệt hại mùa vụ năm El Niño."
+         }
+        ],
+        "gaps": [
+         {
+          "en": "Topsoil here is ≈ 36.7% clay (SoilGrids model, not your field): clay-rich soil drains slowly, so upland crops usually need raised beds and drains. Check how your own field drains.",
+          "vi": "Tầng đất mặt ở đây có ≈ 36,7% sét (mô hình SoilGrids, không phải ruộng của bạn): đất nhiều sét thoát nước chậm, nên cây màu thường cần lên liếp và đào rãnh thoát nước. Hãy kiểm tra ruộng của bạn thoát nước thế nào.",
+          "src": [
+           16
+          ]
+         },
+         {
+          "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
+          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
+          "src": [
+           87
+          ]
+         }
+        ],
+        "crops_per_year": null,
+        "water_mm": 1469,
+        "water_saved": 0.349,
+        "scores": {
+         "water": 2.4,
+         "salt": 2.5,
+         "soil": 3.9,
+         "pests": 2.8,
+         "income": null
+        },
+        "why": [
+         {
+          "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
+          "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+         },
+         {
+          "en": "Water 2.4: ≈ 1469 mm of canal water a year, 35% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+          "vi": "Nước 2,4: ≈ 1469 mm nước tưới từ kênh mỗi năm, ít hơn 35% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+          "src": [
+           0,
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "en": "Weather & salt 2.5: crops in the field in 3 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 18.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.5 days at or above 35 °C while crops grow (ERA5, El Niño average); 845 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+          "vi": "Thời tiết & mặn 2,5: có cây trồng trên ruộng trong 3/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 18,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,5 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 845 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+          "src": [
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           0,
+           19,
+           1
+          ]
+         },
+         {
+          "en": "Soil 3.9: 3 legume months; 5 months when the flooded soil dries out; rice in 7 of 12 months.",
+          "vi": "Đất 3,9: 3 tháng cây họ đậu; 5 tháng đất ruộng được khô; có lúa 7/12 tháng."
+         },
+         {
+          "en": "Pests 2.8: rice in 7 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 2 rest month(s).",
+          "vi": "Sâu bệnh 2,8: có lúa trong 7 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 2 tháng nghỉ.",
+          "src": [
+           0,
+           20
+          ]
+         }
+        ],
+        "crop": "mungbean",
+        "confidence": "low",
+        "not_here": false,
+        "plan": {
+         "U": {
+          "name": {
+           "en": "dry-season mung bean",
+           "vi": "đậu xanh mùa khô"
+          },
+          "res": [
+           "mungbean"
+          ]
+         },
+         "R1": {
+          "name": {
+           "en": "summer–autumn rice",
+           "vi": "lúa Hè Thu"
+          },
+          "res": [
+           "rice"
+          ]
+         },
+         "R2": {
+          "name": {
+           "en": "autumn–winter rice",
+           "vi": "lúa Thu Đông"
+          },
+          "res": [
+           "rice"
+          ]
+         }
+        },
+        "upland": true,
+        "needs_brackish": false,
+        "cal_src": [
+         62,
+         34
+        ],
+        "src": [
+         2,
+         3,
+         74,
+         38
+        ],
+        "offered": true
+       }
+      }
+     },
+     {
+      "id": "salt_tolerant",
+      "kind": "alt",
+      "name": {
+       "en": "2 salt-tolerant rice crops + rest",
+       "vi": "2 vụ lúa chịu mặn + cho đất nghỉ"
+      },
+      "calendar": {
+       "en": "Salt-tolerant rice sown early, Oct–Jan, to finish before peak salt; rest Feb–Apr (fallow or cover crop); rice again May–Aug",
+       "vi": "Lúa chịu mặn xuống giống sớm T10–T1 để thu hoạch trước đỉnh mặn; nghỉ T2–T4 (bỏ hóa hoặc cây che phủ); trồng lúa lại T5–T8"
+      },
+      "months": [
+       "R1",
+       "-",
+       "-",
+       "-",
+       "R2",
+       "R2",
+       "R2",
+       "R2",
+       "-",
+       "R1",
+       "R1",
+       "R1"
+      ],
+      "benefits": [
+       {
+        "en": "Local ST varieties were bred in this province for salt-affected fields.",
+        "vi": "Các giống lúa ST được lai tạo ngay tại tỉnh cho vùng đất nhiễm mặn."
+       },
+       {
+        "en": "A rest period breaks the life cycle of pests such as brown planthopper and gives the soil a break.",
+        "vi": "Thời gian nghỉ giúp cắt vòng đời sâu hại như rầy nâu và cho đất được nghỉ."
+       }
+      ],
+      "risks": [
+       {
+        "en": "Salt-tolerant does not mean salt-proof: very salty years still cause losses.",
+        "vi": "Chịu mặn không có nghĩa là không bị mặn: năm mặn nặng vẫn có thể thiệt hại."
+       },
+       {
+        "en": "One crop fewer than 3-rice; income depends on the price premium of the variety.",
+        "vi": "Ít hơn một vụ so với 3 vụ lúa; thu nhập phụ thuộc giá bán của giống."
+       },
+       {
+        "en": "Uses team estimates: salt-tolerant rice counted as half a rice month in salt months; soil score weights and dry-break months; break credit for pests; El Niño crop-loss share.",
+        "vi": "Dùng ước tính của nhóm: lúa chịu mặn được tính bằng nửa tháng lúa trong các tháng mặn; trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; tỷ lệ thiệt hại mùa vụ năm El Niño."
+       }
+      ],
+      "gaps": [
+       {
+        "en": "Certified seed availability and price premium in your area are unknown.",
+        "vi": "Chưa rõ nguồn giống xác nhận và giá bán tại địa phương bạn."
+       }
+      ],
+      "crops_per_year": null,
+      "water_mm": 1524,
+      "water_saved": 0.324,
+      "profit_range": {
+       "lo": 86.5,
+       "mid": 92.0,
+       "hi": 107.5,
+       "n": 5
+      },
+      "scores": {
+       "water": 2.3,
+       "salt": 4.3,
+       "soil": 2.8,
+       "pests": 3.0,
+       "income": 3.1
+      },
+      "why": [
+       {
+        "en": "Keeps rice, but lowers salt risk and gives the soil a rest.",
+        "vi": "Vẫn trồng lúa, nhưng giảm rủi ro mặn và cho đất nghỉ."
+       },
+       {
+        "en": "Water 2.3: ≈ 1524 mm of canal water a year, 32% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 2,3: ≈ 1524 mm nước tưới từ kênh mỗi năm, ít hơn 32% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "src": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "en": "Weather & salt 4.3: crops in the field in 1 of 4 salt months (Sơn Đốc station 11 km away, typical highest reading 18.5‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.1 days at or above 35 °C while crops grow (ERA5, El Niño average); 465 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 4,3: có cây trồng trên ruộng trong 1/4 tháng mặn (trạm Sơn Đốc cách 11 km, độ mặn cao nhất thường gặp 18,5‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 465 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "src": [
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         0,
+         19,
+         1
+        ]
+       },
+       {
+        "en": "Soil 2.8: 0 legume months; 4 months when the flooded soil dries out; rice in 8 of 12 months; cover crop optional: more if you sow one.",
+        "vi": "Đất 2,8: 0 tháng cây họ đậu; 4 tháng đất ruộng được khô; có lúa 8/12 tháng; cây che phủ không bắt buộc: điểm cao hơn nếu bạn gieo."
+       },
+       {
+        "en": "Pests 3.0: rice in 8 months; ERA5 temperatures here suit the brown planthopper all year (Horgan et al. 2020), so rest months that break its cycle matter most; 4 rest month(s).",
+        "vi": "Sâu bệnh 3,0: có lúa trong 8 tháng; nhiệt độ ERA5 ở đây thuận lợi cho rầy nâu quanh năm (Horgan và cộng sự 2020), nên các tháng nghỉ cắt vòng đời rầy là quan trọng nhất; 4 tháng nghỉ.",
+        "src": [
+         0,
+         20
+        ]
+       },
+       {
+        "en": "Income 3.1: estimated profit ≈ 92.0 vs 88.9 M ₫/ha a year for 3 rice crops (1.0×; medians of 5 published figures, 2020–2026).",
+        "vi": "Thu nhập 3,1: lợi nhuận ước tính ≈ 92,0 so với 88,9 triệu đồng/ha/năm của 3 vụ lúa (1,0×; trung vị của 5 số liệu đã công bố, 2020–2026).",
+        "src": [
+         21,
+         77,
+         22,
+         23,
+         78
+        ]
+       }
+      ],
+      "crop": null,
+      "confidence": "medium",
+      "not_here": false,
+      "plan": {
+       "R1": {
+        "name": {
+         "en": "salt-tolerant winter–spring rice",
+         "vi": "lúa chịu mặn Đông Xuân"
+        },
+        "res": [
+         "rice_st"
+        ]
+       },
+       "R2": {
+        "name": {
+         "en": "salt-tolerant summer–autumn rice",
+         "vi": "lúa chịu mặn Hè Thu"
+        },
+        "res": [
+         "rice_st"
+        ]
+       }
+      },
+      "upland": false,
+      "needs_brackish": false,
+      "cal_src": [
+       33,
+       34
+      ],
+      "src": [
+       79,
+       38
+      ]
+     }
+    ],
+    "summary": [
+     {
+      "en": "Winter–spring rice (Nov–Feb) needs ≈ 1028 mm of canal water, field losses included (ERA5 + CHIRPS, El Niño average; FAO method).",
+      "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 1028 mm nước tưới từ kênh, kể cả thất thoát trên ruộng (ERA5 + CHIRPS, trung bình El Niño; phương pháp FAO).",
+      "src": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "plain": {
+       "en": "Winter–spring rice (Nov–Feb) needs ≈ 1028 mm of canal water, field losses included.",
+       "vi": "Lúa Đông Xuân (T11–T2) cần ≈ 1028 mm nước tưới từ kênh, kể cả thất thoát trên ruộng."
+      }
+     },
+     {
+      "en": "Salt usually Feb–May: high at Sơn Đốc station, 11 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
+      "vi": "Mặn thường vào T2–T5, mức cao tại trạm Sơn Đốc, cách 11 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.",
+      "src": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "salt": true,
+      "plain": {
+       "en": "Salt usually Feb–May: high at Sơn Đốc station, 11 km away (estimate from public reports, not satellite). Dry season 2024: highest in the bulletins found; may miss an earlier peak.",
+       "vi": "Mặn thường vào T2–T5, mức cao tại trạm Sơn Đốc, cách 11 km (ước tính từ báo cáo công khai, không đo bằng vệ tinh). Mùa khô 2024: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn."
+      }
+     },
+     {
+      "en": "Satellite sees ≈ 2.6 crops a year (NASA MODIS).",
+      "vi": "Vệ tinh ghi nhận ≈ 2,6 vụ/năm (NASA MODIS).",
+      "src": [
+       64
+      ],
+      "plain": {
+       "en": "Satellite sees ≈ 2.6 crops a year.",
+       "vi": "Vệ tinh ghi nhận ≈ 2,6 vụ/năm."
+      }
+     }
+    ],
+    "seed_check": {
+     "rice": {
+      "sow_from": 6,
+      "sow_by": 10,
+      "harvest_by": 1,
+      "water_mm": 782,
       "hot_days": 0.0,
       "ok": true
      },
