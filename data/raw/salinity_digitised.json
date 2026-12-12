@@ -379,6 +379,233 @@
     "month": null,
     "src": "stdjsee2025"
    }
+  },
+  "Hương Mỹ": {
+   "1999": {
+    "ppt": 10.6,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2000": {
+    "ppt": 6.8,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2001": {
+    "ppt": 10.3,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2002": {
+    "ppt": 9.4,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2003": {
+    "ppt": 6.7,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2004": {
+    "ppt": 12.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2005": {
+    "ppt": 11.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2006": {
+    "ppt": 6.4,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2007": {
+    "ppt": 9.0,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2008": {
+    "ppt": 7.1,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2009": {
+    "ppt": 10.0,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2010": {
+    "ppt": 8.0,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2011": {
+    "ppt": 9.6,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2012": {
+    "ppt": 8.3,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2013": {
+    "ppt": 10.7,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2014": {
+    "ppt": 5.1,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2015": {
+    "ppt": 18.9,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2016": {
+    "ppt": 19.5,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2017": {
+    "ppt": 10.9,
+    "month": null,
+    "src": "stdjsee2025"
+   },
+   "2018": {
+    "ppt": 9.2,
+    "month": null,
+    "src": "stdjsee2025"
+   }
+  },
+  "Lộc Thuận": {
+   "1999": {
+    "ppt": 10.7,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2000": {
+    "ppt": 10.7,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2001": {
+    "ppt": 13.2,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2002": {
+    "ppt": 16.4,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2003": {
+    "ppt": 15.2,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2004": {
+    "ppt": 17.4,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2005": {
+    "ppt": 21.2,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2006": {
+    "ppt": 18.1,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2007": {
+    "ppt": 19.3,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2008": {
+    "ppt": 21.9,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2009": {
+    "ppt": 14.0,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2010": {
+    "ppt": 18.3,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2011": {
+    "ppt": 16.2,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2012": {
+    "ppt": 14.1,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2013": {
+    "ppt": 15.5,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2014": {
+    "ppt": 14.6,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2015": {
+    "ppt": 19.0,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2016": {
+    "ppt": 17.5,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2017": {
+    "ppt": 14.0,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   },
+   "2018": {
+    "ppt": 10.8,
+    "month": null,
+    "src": "stdjsee2025",
+    "read": "eye"
+   }
   }
  }
 }

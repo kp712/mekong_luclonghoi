@@ -1042,15 +1042,18 @@ def test_salt_window():
 
 
 def test_digitised_series():
-    """Four stations read off a paper's charts: KTTV stations, 1999-2018, no month, in the merged open series."""
+    """Six stations read off a paper's charts: KTTV stations, 1999-2018, no month, in the merged open series."""
     d = json.loads((build.RAW / "salinity_digitised.json").read_text(encoding="utf-8"))["stations"]
     names = {s["name"] for s in salinity.stations()}
-    assert set(d) == {"Gành Hào", "Sông Đốc", "Hòa Bình", "Vàm Kênh"} and set(d) <= names
+    assert set(d) == {"Gành Hào", "Sông Đốc", "Hòa Bình", "Vàm Kênh", "Hương Mỹ", "Lộc Thuận"} and set(d) <= names
     assert all(len(s) >= 14 and all("1999" <= y <= "2018" and 0 < v["ppt"] < 45 and v["month"] is None for y, v in s.items()) for s in d.values())
     assert not set(d) & set(json.loads((build.RAW / "salinity_open_series.json").read_text(encoding="utf-8"))["stations"])
     rec = salinity.station_record(salinity.DATA, "Gành Hào")
     assert len(rec) >= 20 and min(rec) == 1999 and max(rec) >= 2024  # with the 2024-26 bulletins, enough seasons to lift the Low cap
     assert salinity.salt_months(dict(salinity.DATA, bulletins={}), "Gành Hào") == []  # a no-month season never makes a salt month
+    for n in ("Hương Mỹ", "Lộc Thuận"):  # the two Bến Tre stations: enough seasons to lift the Low cap
+        rec = salinity.station_record(salinity.DATA, n)
+        assert len(rec) >= 20 and min(rec) == 1999 and max(rec) >= 2024, n
 
 
 def test_open_series():
