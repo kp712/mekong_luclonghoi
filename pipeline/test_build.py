@@ -1042,16 +1042,16 @@ def test_salt_window():
 
 
 def test_digitised_series():
-    """Six stations read off a paper's charts: KTTV stations, 1999-2018, no month, in the merged open series."""
+    """Nine stations read off a paper's charts: KTTV stations, 1999-2018, no month, in the merged open series."""
     d = json.loads((build.RAW / "salinity_digitised.json").read_text(encoding="utf-8"))["stations"]
     names = {s["name"] for s in salinity.stations()}
-    assert set(d) == {"Gành Hào", "Sông Đốc", "Hòa Bình", "Vàm Kênh", "Hương Mỹ", "Lộc Thuận"} and set(d) <= names
+    assert set(d) == {"Gành Hào", "Sông Đốc", "Hòa Bình", "Vàm Kênh", "Hương Mỹ", "Lộc Thuận", "Bình Đại", "Bến Trại", "An Thuận"} and set(d) <= names
     assert all(len(s) >= 14 and all("1999" <= y <= "2018" and 0 < v["ppt"] < 45 and v["month"] is None for y, v in s.items()) for s in d.values())
     assert not set(d) & set(json.loads((build.RAW / "salinity_open_series.json").read_text(encoding="utf-8"))["stations"])
     rec = salinity.station_record(salinity.DATA, "Gành Hào")
     assert len(rec) >= 20 and min(rec) == 1999 and max(rec) >= 2024  # with the 2024-26 bulletins, enough seasons to lift the Low cap
     assert salinity.salt_months(dict(salinity.DATA, bulletins={}), "Gành Hào") == []  # a no-month season never makes a salt month
-    for n in ("Hương Mỹ", "Lộc Thuận"):  # the two Bến Tre stations: enough seasons to lift the Low cap
+    for n in ("Hương Mỹ", "Lộc Thuận", "Bình Đại", "Bến Trại", "An Thuận"):  # the five Bến Tre stations: enough seasons to lift the Low cap
         rec = salinity.station_record(salinity.DATA, n)
         assert len(rec) >= 20 and min(rec) == 1999 and max(rec) >= 2024, n
 
@@ -1084,7 +1084,7 @@ def test_station_record_merge():
     months26 = {int(d[5:7]) for d, b in kttv_raw().items() if d[:4] == "2026" and "Trần Đề" in b["readings"]}
     if not {2, 3} <= months26:  # 2026 partial at Trần Đề: never merged into a full record
         assert 2026 not in rec
-    bd = salinity.station_record(salinity.DATA, "Bình Đại")  # not a table station: bulletins only
+    bd = {y: r for y, r in salinity.station_record(salinity.DATA, "Bình Đại").items() if y >= 2024}  # not a table station: bulletins from 2024 (1999-2018 come from the paper's chart)
     assert set(bd) == {2024, 2025, 2026} and bd[2024] == (25.3, 3, True) and bd[2025] == (23.9, 2, False) and bd[2026][2] is True
 
 
@@ -1116,15 +1116,15 @@ def test_kttv_salt_months():
 
 
 def test_kttv_partial_label():
-    t, e = point_salinity(*station_at("Bình Đại"))
+    t, e = point_salinity(*station_at("An Ninh"))
     assert t["partial"] and e["partial"]  # 2026 (typical) and 2024 (El Niño) have no February bulletin
     for s in (t, e):
-        assert "may miss an earlier peak" in s["note"]["en"] and "Bình Đại" in s["note"]["en"] and "‰" in s["note"]["vi"]
+        assert "may miss an earlier peak" in s["note"]["en"] and "An Ninh" in s["note"]["en"] and "‰" in s["note"]["vi"]
     assert "one" in e["note"]["en"] and "duy nhất" in e["note"]["vi"]  # the El Niño view rests on 2024 alone
-    assert e["station_ppt"] == 25.3 and t["station_ppt"] == round((23.9 + 24.1) / 2, 1)
+    assert e["station_ppt"] == 19.8 and t["station_ppt"] == round((16.5 + 17.7) / 2, 1)
     assert not point_salinity(*station_at("Trần Đề"))[0]["partial"]
     sm = build.summary({"rain_mm": [100] * 12, "et0_mm": [120] * 12}, None, t)[1]
-    assert "Bình Đại" in sm["en"] and f"{build.km_text(t['km'])} km" in sm["en"] and "may miss an earlier peak" in sm["en"] and "Bình Đại" in sm["vi"]
+    assert "An Ninh" in sm["en"] and f"{build.km_text(t['km'])} km" in sm["en"] and "may miss an earlier peak" in sm["en"] and "An Ninh" in sm["vi"]
 
 
 def test_province_average_salt():
