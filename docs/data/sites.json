@@ -905,8 +905,8 @@
    "verified": true
   },
   {
-   "title": "VietnamPlus / VNA (22 Oct 2020), Tra Vinh to grow high-value crops on low-yield rice fields",
-   "url": "https://en.vietnamplus.vn/tra-vinh-to-grow-high-value-crops-on-low-yield-rice-fields-post189064.vnp",
+   "title": "VnBusiness / Hợp tác xã (25 Jun 2020), Gia tăng thu nhập, làm giàu bền vững từ chuyển đổi cây trồng (Cầu Kè, Trà Vinh)",
+   "url": "https://vnbusiness.vn/gia-tang-thu-nhap-lam-giau-ben-vung-tu-chuyen-doi-cay-trong.html",
    "verified": true
   },
   {
@@ -25626,13 +25626,6 @@
         {
          "en": "Profit figures for this crop come partly from fresher provinces nearer big markets (Tiền Giang, Long An) and from a few Sóc Trăng farmers; a salty coastal field or a bad price year can earn far less.",
          "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
-        },
-        {
-         "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
-         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
-         "src": [
-          86
-         ]
         }
        ],
        "crops_per_year": null,
@@ -25655,6 +25648,13 @@
         {
          "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
          "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+        },
+        {
+         "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
+         "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
+         "src": [
+          86
+         ]
         },
         {
          "en": "Water 2.4: ≈ 1226 mm of canal water a year, 36% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
@@ -25837,13 +25837,6 @@
         {
          "en": "Profit figures for this crop come partly from fresher provinces nearer big markets (Tiền Giang, Long An) and from a few Sóc Trăng farmers; a salty coastal field or a bad price year can earn far less.",
          "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
-        },
-        {
-         "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
-         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
-         "src": [
-          86
-         ]
         }
        ],
        "crops_per_year": null,
@@ -25866,6 +25859,13 @@
         {
          "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
          "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+        },
+        {
+         "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
+         "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
+         "src": [
+          86
+         ]
         },
         {
          "en": "Water 2.5: ≈ 1204 mm of canal water a year, 37% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
@@ -26048,13 +26048,6 @@
          "src": [
           16
          ]
-        },
-        {
-         "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
-         "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
-         "src": [
-          86
-         ]
         }
        ],
        "crops_per_year": null,
@@ -26071,6 +26064,13 @@
         {
          "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
          "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+        },
+        {
+         "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
+         "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
+         "src": [
+          86
+         ]
         },
         {
          "en": "Water 2.5: ≈ 1196 mm of canal water a year, 38% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
@@ -27247,13 +27247,6 @@
          {
           "en": "Profit figures for this crop come partly from fresher provinces nearer big markets (Tiền Giang, Long An) and from a few Sóc Trăng farmers; a salty coastal field or a bad price year can earn far less.",
           "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
-         },
-         {
-          "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
-          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
-          "src": [
-           86
-          ]
          }
         ],
         "crops_per_year": null,
@@ -27276,6 +27269,13 @@
          {
           "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
           "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+         },
+         {
+          "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
+          "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
+          "src": [
+           86
+          ]
          },
          {
           "en": "Water 2.4: ≈ 1285 mm of canal water a year, 36% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
@@ -27458,13 +27458,6 @@
          {
           "en": "Profit figures for this crop come partly from fresher provinces nearer big markets (Tiền Giang, Long An) and from a few Sóc Trăng farmers; a salty coastal field or a bad price year can earn far less.",
           "vi": "Số liệu lợi nhuận của cây này một phần đến từ các tỉnh ít mặn hơn, gần chợ lớn (Tiền Giang, Long An) và từ một vài nông dân Sóc Trăng; ruộng ven biển nhiễm mặn hoặc năm giá thấp có thể lời ít hơn nhiều."
-         },
-         {
-          "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
-          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
-          "src": [
-           86
-          ]
          }
         ],
         "crops_per_year": null,
@@ -27487,6 +27480,13 @@
          {
           "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
           "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+         },
+         {
+          "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
+          "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
+          "src": [
+           86
+          ]
          },
          {
           "en": "Water 2.5: ≈ 1261 mm of canal water a year, 37% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
@@ -27669,13 +27669,6 @@
           "src": [
            16
           ]
-         },
-         {
-          "en": "We found no report of upland crops on rice land in the former Cầu Kè area (Trà Vinh's own pages are blocked from our servers). A 2020 report says Trà Vinh is moving low-yield rice land to short-term crops and names a gac farm in Cầu Kè district. Check with your extension office.",
-          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Cầu Kè cũ (các trang của tỉnh Trà Vinh không truy cập được từ máy chủ của chúng tôi). Một báo cáo năm 2020 cho biết Trà Vinh đang chuyển đất lúa năng suất thấp sang cây ngắn ngày và nêu một mô hình trồng gấc ở huyện Cầu Kè. Hãy hỏi cán bộ khuyến nông.",
-          "src": [
-           86
-          ]
          }
         ],
         "crops_per_year": null,
@@ -27692,6 +27685,13 @@
          {
           "en": "Upland crops such as mung bean or watermelon need much less water than flooded rice in the driest months.",
           "vi": "Cây màu như đậu xanh hay dưa hấu cần ít nước tưới hơn nhiều so với ruộng lúa ngập nước trong những tháng khô hạn nhất."
+         },
+         {
+          "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
+          "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
+          "src": [
+           86
+          ]
          },
          {
           "en": "Water 2.5: ≈ 1254 mm of canal water a year, 37% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
