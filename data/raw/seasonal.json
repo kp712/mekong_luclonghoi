@@ -138,6 +138,23 @@
     "anom_pct": -87.7,
     "label": "drier"
    }
+  ],
+  "ba_tri": [
+   {
+    "month": "2026-12",
+    "anom_pct": -55.5,
+    "label": "drier"
+   },
+   {
+    "month": "2027-01",
+    "anom_pct": -90.1,
+    "label": "drier"
+   },
+   {
+    "month": "2027-02",
+    "anom_pct": -86.7,
+    "label": "drier"
+   }
   ]
  }
 }
