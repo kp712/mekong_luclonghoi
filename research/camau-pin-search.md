@@ -14,3 +14,10 @@ Not tried: Thới Bình, U Minh and Cà Mau city, all more than 25 km from eithe
 Pin `tran_van_thoi` at 9.08 N 104.95 E. Result: rice2 and rice_shrimp Medium, rice3 Low.
 Sources: upland, Nhân Dân 17 Mar 2025 (pumpkin, 70 days, over 400 M₫ on 5 ha, over 700 ha of upland crops in Trần Hợi, Khánh Bình Đông, Khánh Hưng). Rice calendar, Cà Mau notice 94/TB-SNNMT of 6 Oct 2025: wave 2 (15 Nov-24 Dec) covers Trần Văn Thời, Khánh Hưng, Khánh Lâm, Khánh An 100%. No summer-autumn dates, so no `local` months. Also seen: Cà Mau notice lists Vĩnh Lợi in waves 1-3 (partial), too mixed to use for the Vĩnh Lợi pin.
 Open-Meteo's daily limit blocked fetch_seasonal in the cloud; the point was read in Ken's Chrome.
+
+## Calendars (12 Dec 2026)
+Cà Mau Department of Agriculture and Environment notices (storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/): 23/TB-SNNMT rice-shrimp (`lich-thoi-vu-lua-tom.pdf`), 94/TB-SNNMT winter-spring 2025-26 (`signed-signed-thong-bao-lich-thoi-vu-lua-dong-xuan-6.10.pdf`), 186/TB-SNNMT summer-autumn 2026 (`thong-bao-huong-dan-lich-thoi-vu-lua-he-thu-13.4.signed.pdf`), 353/TB-SNNMT autumn-winter 2026 (`thong-bao-huong-dan-lich-thoi-vu-thu-dong-17.7.2025-.signed.pdf`, file name misleading).
+- Trần Văn Thời: winter-spring sown 15 Nov-24 Dec (100%), summer-autumn 15 May-25 Jun (100%), no autumn-winter wave; rice-shrimp wave 1 (20 Aug-15 Sep). Used as `local.tran_van_thoi` on rice2 and rice_shrimp.
+- Vĩnh Lợi: winter-spring in all three waves (part each: 1 Oct-1 Nov, 15 Nov-24 Dec, 25 Dec-25 Jan), summer-autumn wave 2 (before 20 Jun), no autumn-winter. Shares unknown, so no calendar.
+- Trà Vinh: tracu/snnptnt/congbao.travinh.gov.vn PDFs (2023 calendars exist) fail from the cloud and from Ken's Chrome (error page). Vĩnh Long's 2026 autumn-winter plan (mae.gov.vn) has four province-wide waves (5-25 Jul, 5-25 Aug, 5-25 Sep, 1-15 Oct) and no area detail. Bến Tre: nothing found for 2025-26.
+- Effect on the card: rice2 salt score 2.6 to 3.8, water 1.3 to 1.8, confidence unchanged (Medium).
