@@ -58,7 +58,7 @@
     "vi": "Cây che phủ được trồng trong thời gian đất nghỉ để giữ cho đất không bị trống, không phải để bán. Theo FAO, cây che phủ bảo vệ đất trống, bổ sung chất hữu cơ giúp cải thiện cấu trúc đất, giúp hạn chế cỏ dại và sâu bệnh, và giữ lại dinh dưỡng cho vụ sau."
    },
    "src": [
-    89
+    91
    ]
   },
   {
@@ -74,8 +74,8 @@
     "vi": "Trồng lúa ngập nước nhiều năm có thể làm đất bị nén chặt bên dưới tầng cày. Trong một thí nghiệm 10 năm ở Đồng bằng sông Cửu Long, luân canh lúa với bắp hoặc đậu xanh làm đất tơi xốp hơn ở độ sâu 10–30 cm và rễ lúa ăn sâu hơn. Một thí nghiệm sau đó, cũng ở Đồng bằng sông Cửu Long (2017–2020, đậu nành và mè) không thấy năng suất lúa tăng chỉ nhờ luân canh."
    },
    "src": [
-    90,
-    91
+    92,
+    93
    ]
   },
   {
@@ -92,7 +92,7 @@
    },
    "src": [
     3,
-    92
+    94
    ]
   },
   {
@@ -204,11 +204,11 @@
     }
    ],
    "src": [
-    93,
-    94,
     95,
     96,
-    97
+    97,
+    98,
+    99
    ]
   },
   "rice_st": {
@@ -241,9 +241,9 @@
     }
    ],
    "src": [
-    98,
-    99,
-    100
+    100,
+    101,
+    102
    ]
   },
   "mungbean": {
@@ -284,9 +284,9 @@
     "vi": "Hướng dẫn chung cả nước, không riêng cho Đồng bằng sông Cửu Long: hãy hỏi cán bộ khuyến nông."
    },
    "src": [
-    101,
-    102,
-    103
+    103,
+    104,
+    105
    ]
   },
   "watermelon": {
@@ -320,7 +320,7 @@
     }
    ],
    "src": [
-    104,
+    106,
     71
    ]
   },
@@ -362,9 +362,9 @@
     "vi": "Hướng dẫn chung cả nước, không riêng cho Đồng bằng sông Cửu Long: hãy hỏi cán bộ khuyến nông."
    },
    "src": [
-    101,
-    105,
-    106
+    103,
+    107,
+    108
    ]
   },
   "shrimp": {
@@ -400,10 +400,10 @@
     }
    ],
    "src": [
-    98,
-    107,
-    99,
-    100
+    100,
+    109,
+    101,
+    102
    ]
   }
  },
@@ -912,6 +912,16 @@
   {
    "title": "Tuổi Trẻ (2 May 2018), Chuyển đổi đất lúa sang trồng cỏ nuôi bò",
    "url": "https://tuoitre.vn/chuyen-doi-dat-lua-sang-trong-co-nuoi-bo-2018050209110027.htm",
+   "verified": true
+  },
+  {
+   "title": "Sở Nông nghiệp và Môi trường Cà Mau (6 Oct 2025), Thông báo 94/TB-SNNMT: lịch thời vụ lúa Đông Xuân 2025-2026",
+   "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/signed-signed-thong-bao-lich-thoi-vu-lua-dong-xuan-6.10.pdf",
+   "verified": true
+  },
+  {
+   "title": "Sở Nông nghiệp và Môi trường Cà Mau (13 Apr 2026), Thông báo 186/TB-SNNMT: lịch thời vụ lúa Hè Thu 2026",
+   "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/thong-bao-huong-dan-lich-thoi-vu-lua-he-thu-13.4.signed.pdf",
    "verified": true
   },
   {
@@ -31780,21 +31790,21 @@
       "vi": "2 vụ lúa/năm"
      },
      "calendar": {
-      "en": "Winter–spring rice Nov–Feb and summer–autumn rice Apr–Jul; field rests Aug–Oct",
-      "vi": "Lúa Đông Xuân T11–T2 và Hè Thu T4–T7; ruộng nghỉ T8–T10"
+      "en": "Winter–spring rice Dec–Mar (sown 15 Nov–24 Dec) and summer–autumn rice Jun–Sep (sown 15 May–25 Jun); field rests Apr–May and Oct–Nov",
+      "vi": "Lúa Đông Xuân T12–T3 (xuống giống 15/11–24/12) và Hè Thu T6–T9 (xuống giống 15/5–25/6); ruộng nghỉ T4–T5 và T10–T11"
      },
      "months": [
       "R1",
       "R1",
-      "-",
-      "R2",
-      "R2",
-      "R2",
-      "R2",
-      "-",
-      "-",
-      "-",
       "R1",
+      "-",
+      "-",
+      "R2",
+      "R2",
+      "R2",
+      "R2",
+      "-",
+      "-",
       "R1"
      ],
      "benefits": [
@@ -31824,8 +31834,8 @@
       }
      ],
      "crops_per_year": 2,
-     "water_mm": 1455,
-     "water_saved": 0.073,
+     "water_mm": 1258,
+     "water_saved": 0.198,
      "profit_range": {
       "lo": 52,
       "mid": 65.4,
@@ -31833,16 +31843,24 @@
       "n": 7
      },
      "scores": {
-      "water": 1.3,
-      "salt": 2.6,
+      "water": 1.8,
+      "salt": 3.8,
       "soil": 2.0,
       "pests": 3.0,
       "income": 1.9
      },
      "why": [
       {
-       "en": "Water 1.3: ≈ 1455 mm of canal water a year, 7% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
-       "vi": "Nước 1,3: ≈ 1455 mm nước tưới từ kênh mỗi năm, ít hơn 7% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+       "en": "Cà Mau's official rice calendars sow Trần Văn Thời about a month later than the Sóc Trăng calendar: winter–spring 15 Nov–24 Dec and summer–autumn 15 May–25 Jun. Harvest months are worked out from a 90–100 day crop.",
+       "vi": "Lịch thời vụ lúa chính thức của Cà Mau cho Trần Văn Thời xuống giống muộn hơn lịch Sóc Trăng khoảng một tháng: Đông Xuân 15/11–24/12 và Hè Thu 15/5–25/6. Tháng thu hoạch tính từ giống lúa 90–100 ngày.",
+       "src": [
+        88,
+        89
+       ]
+      },
+      {
+       "en": "Water 1.8: ≈ 1258 mm of canal water a year, 20% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 1,8: ≈ 1258 mm nước tưới từ kênh mỗi năm, ít hơn 20% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
        "src": [
         0,
         1,
@@ -31851,8 +31869,8 @@
        ]
       },
       {
-       "en": "Weather & salt 2.6: crops in the field in 2 of 3 salt months (Sông Đốc station 14 km away, typical highest reading 32.1‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1.4 days at or above 35 °C while crops grow (ERA5); 564 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 2,6: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Sông Đốc cách 14 km, độ mặn cao nhất thường gặp 32,1‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1,4 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 564 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 3.8: crops in the field in 1 of 3 salt months (Sông Đốc station 14 km away, typical highest reading 32.1‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.6 days at or above 35 °C while crops grow (ERA5); 236 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 3,8: có cây trồng trên ruộng trong 1/3 tháng mặn (trạm Sông Đốc cách 14 km, độ mặn cao nhất thường gặp 32,1‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 236 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         4,
         5,
@@ -31939,8 +31957,8 @@
       "vi": "Lúa – tôm"
      },
      "calendar": {
-      "en": "Shrimp in brackish water Jan–Jun, rice in the rainy season Aug–Nov",
-      "vi": "Nuôi tôm nước lợ T1–T6, trồng lúa mùa mưa T8–T11"
+      "en": "Shrimp in brackish water Jan–Jun, rest and salt flushing Jul–Aug, rice Sep–Dec (Cà Mau notice: sow 20 Aug–15 Sep, harvest late Dec–Jan)",
+      "vi": "Nuôi tôm nước lợ T1–T6, nghỉ và rửa mặn T7–T8, trồng lúa T9–T12 (thông báo của Sở Cà Mau: xuống giống 20/8–15/9, thu hoạch cuối T12–T1)"
      },
      "months": [
       "S",
@@ -31950,11 +31968,11 @@
       "S",
       "S",
       "-",
+      "-",
       "R1",
       "R1",
       "R1",
-      "R1",
-      "-"
+      "R1"
      ],
      "benefits": [
       {
@@ -32000,8 +32018,8 @@
       }
      ],
      "crops_per_year": null,
-     "water_mm": 164,
-     "water_saved": 0.895,
+     "water_mm": 285,
+     "water_saved": 0.818,
      "profit_range": {
       "lo": 56.5,
       "mid": 73.2,
@@ -32009,7 +32027,7 @@
       "n": 6
      },
      "scores": {
-      "water": 4.6,
+      "water": 4.3,
       "salt": 5.0,
       "soil": 1.4,
       "pests": 3.3,
@@ -32021,8 +32039,15 @@
        "vi": "Biến nước mặn mùa khô thành nguồn lợi thay vì mối đe dọa."
       },
       {
-       "en": "Water 4.6: ≈ 164 mm of canal water a year, 90% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
-       "vi": "Nước 4,6: ≈ 164 mm nước tưới từ kênh mỗi năm, ít hơn 90% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+       "en": "Cà Mau's official rice–shrimp calendar lists Trần Văn Thời commune in the first sowing wave: rice sown 20 Aug–15 Sep and harvested late Dec–Jan, about a month later than the Sóc Trăng calendar. It gives rice dates only, so the shrimp months keep the Sóc Trăng timing.",
+       "vi": "Lịch thời vụ lúa–tôm chính thức của Cà Mau xếp xã Trần Văn Thời vào đợt xuống giống đầu: xuống giống lúa 20/8–15/9, thu hoạch cuối T12–T1, muộn hơn lịch Sóc Trăng khoảng một tháng. Thông báo chỉ nêu ngày làm lúa, nên các tháng nuôi tôm giữ theo lịch Sóc Trăng.",
+       "src": [
+        84
+       ]
+      },
+      {
+       "en": "Water 4.3: ≈ 285 mm of canal water a year, 82% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 4,3: ≈ 285 mm nước tưới từ kênh mỗi năm, ít hơn 82% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
        "src": [
         0,
         1,
@@ -32236,7 +32261,7 @@
          "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
          "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
          "src": [
-          88
+          90
          ]
         },
         {
@@ -32456,7 +32481,7 @@
          "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
          "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
          "src": [
-          88
+          90
          ]
         },
         {
@@ -32670,7 +32695,7 @@
          "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
          "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
          "src": [
-          88
+          90
          ]
         },
         {
@@ -33464,21 +33489,21 @@
        "vi": "2 vụ lúa/năm"
       },
       "calendar": {
-       "en": "Winter–spring rice Nov–Feb and summer–autumn rice Apr–Jul; field rests Aug–Oct",
-       "vi": "Lúa Đông Xuân T11–T2 và Hè Thu T4–T7; ruộng nghỉ T8–T10"
+       "en": "Winter–spring rice Dec–Mar (sown 15 Nov–24 Dec) and summer–autumn rice Jun–Sep (sown 15 May–25 Jun); field rests Apr–May and Oct–Nov",
+       "vi": "Lúa Đông Xuân T12–T3 (xuống giống 15/11–24/12) và Hè Thu T6–T9 (xuống giống 15/5–25/6); ruộng nghỉ T4–T5 và T10–T11"
       },
       "months": [
        "R1",
        "R1",
-       "-",
-       "R2",
-       "R2",
-       "R2",
-       "R2",
-       "-",
-       "-",
-       "-",
        "R1",
+       "-",
+       "-",
+       "R2",
+       "R2",
+       "R2",
+       "R2",
+       "-",
+       "-",
        "R1"
       ],
       "benefits": [
@@ -33497,8 +33522,8 @@
         "vi": "Thu nhập cả năm thấp hơn 3 vụ: ít hơn một vụ, trong khi lợi nhuận mỗi vụ gần như bằng nhau (khảo sát 60 hộ, Hậu Giang, 2024)."
        },
        {
-        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests; El Niño crop-loss share.",
-        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ; tỷ lệ thiệt hại mùa vụ năm El Niño."
+        "en": "Uses team estimates: soil score weights and dry-break months; break credit for pests.",
+        "vi": "Dùng ước tính của nhóm: trọng số điểm đất và số tháng ruộng khô; mức giảm sâu bệnh nhờ cắt vụ."
        }
       ],
       "gaps": [
@@ -33508,25 +33533,33 @@
        }
       ],
       "crops_per_year": 2,
-      "water_mm": 1596,
-      "water_saved": 0.05,
+      "water_mm": 1279,
+      "water_saved": 0.239,
       "profit_range": {
-       "lo": 50.3,
-       "mid": 62.9,
-       "hi": 77.0,
+       "lo": 48.5,
+       "mid": 61.4,
+       "hi": 75.0,
        "n": 7
       },
       "scores": {
-       "water": 1.2,
-       "salt": 2.3,
+       "water": 2.0,
+       "salt": 3.8,
        "soil": 2.0,
        "pests": 3.0,
-       "income": 1.9
+       "income": 1.8
       },
       "why": [
        {
-        "en": "Water 1.2: ≈ 1596 mm of canal water a year, 5% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
-        "vi": "Nước 1,2: ≈ 1596 mm nước tưới từ kênh mỗi năm, ít hơn 5% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "en": "Cà Mau's official rice calendars sow Trần Văn Thời about a month later than the Sóc Trăng calendar: winter–spring 15 Nov–24 Dec and summer–autumn 15 May–25 Jun. Harvest months are worked out from a 90–100 day crop.",
+        "vi": "Lịch thời vụ lúa chính thức của Cà Mau cho Trần Văn Thời xuống giống muộn hơn lịch Sóc Trăng khoảng một tháng: Đông Xuân 15/11–24/12 và Hè Thu 15/5–25/6. Tháng thu hoạch tính từ giống lúa 90–100 ngày.",
+        "src": [
+         88,
+         89
+        ]
+       },
+       {
+        "en": "Water 2.0: ≈ 1279 mm of canal water a year, 24% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 2,0: ≈ 1279 mm nước tưới từ kênh mỗi năm, ít hơn 24% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
         "src": [
          0,
          1,
@@ -33535,8 +33568,8 @@
         ]
        },
        {
-        "en": "Weather & salt 2.3: crops in the field in 2 of 3 salt months (Sông Đốc station 14 km away, typical highest reading 37.3‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 11 days at or above 35 °C while crops grow (ERA5, El Niño average); 681 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 2,3: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Sông Đốc cách 14 km, độ mặn cao nhất thường gặp 37,3‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 11 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 681 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 3.8: crops in the field in 1 of 3 salt months (Sông Đốc station 14 km away, typical highest reading 37.3‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 2 days at or above 35 °C while crops grow (ERA5, El Niño average); 281 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 3,8: có cây trồng trên ruộng trong 1/3 tháng mặn (trạm Sông Đốc cách 14 km, độ mặn cao nhất thường gặp 37,3‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 2 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 281 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          4,
          5,
@@ -33567,8 +33600,8 @@
         ]
        },
        {
-        "en": "Income 1.9: estimated profit ≈ 62.9 vs 92.9 M ₫/ha a year for 3 rice crops (0.7×; medians of 7 published figures, 2020–2026).",
-        "vi": "Thu nhập 1,9: lợi nhuận ước tính ≈ 62,9 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,7×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "en": "Income 1.8: estimated profit ≈ 61.4 vs 92.9 M ₫/ha a year for 3 rice crops (0.7×; medians of 7 published figures, 2020–2026).",
+        "vi": "Thu nhập 1,8: lợi nhuận ước tính ≈ 61,4 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,7×; trung vị của 7 số liệu đã công bố, 2020–2026).",
         "src": [
          21,
          22,
@@ -33623,8 +33656,8 @@
        "vi": "Lúa – tôm"
       },
       "calendar": {
-       "en": "Shrimp in brackish water Jan–Jun, rice in the rainy season Aug–Nov",
-       "vi": "Nuôi tôm nước lợ T1–T6, trồng lúa mùa mưa T8–T11"
+       "en": "Shrimp in brackish water Jan–Jun, rest and salt flushing Jul–Aug, rice Sep–Dec (Cà Mau notice: sow 20 Aug–15 Sep, harvest late Dec–Jan)",
+       "vi": "Nuôi tôm nước lợ T1–T6, nghỉ và rửa mặn T7–T8, trồng lúa T9–T12 (thông báo của Sở Cà Mau: xuống giống 20/8–15/9, thu hoạch cuối T12–T1)"
       },
       "months": [
        "S",
@@ -33634,11 +33667,11 @@
        "S",
        "S",
        "-",
+       "-",
        "R1",
        "R1",
        "R1",
-       "R1",
-       "-"
+       "R1"
       ],
       "benefits": [
        {
@@ -33684,8 +33717,8 @@
        }
       ],
       "crops_per_year": null,
-      "water_mm": 114,
-      "water_saved": 0.932,
+      "water_mm": 294,
+      "water_saved": 0.825,
       "profit_range": {
        "lo": 56.5,
        "mid": 73.2,
@@ -33693,7 +33726,7 @@
        "n": 6
       },
       "scores": {
-       "water": 4.7,
+       "water": 4.3,
        "salt": 5.0,
        "soil": 1.4,
        "pests": 3.3,
@@ -33705,8 +33738,15 @@
         "vi": "Biến nước mặn mùa khô thành nguồn lợi thay vì mối đe dọa."
        },
        {
-        "en": "Water 4.7: ≈ 114 mm of canal water a year, 93% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
-        "vi": "Nước 4,7: ≈ 114 mm nước tưới từ kênh mỗi năm, ít hơn 93% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "en": "Cà Mau's official rice–shrimp calendar lists Trần Văn Thời commune in the first sowing wave: rice sown 20 Aug–15 Sep and harvested late Dec–Jan, about a month later than the Sóc Trăng calendar. It gives rice dates only, so the shrimp months keep the Sóc Trăng timing.",
+        "vi": "Lịch thời vụ lúa–tôm chính thức của Cà Mau xếp xã Trần Văn Thời vào đợt xuống giống đầu: xuống giống lúa 20/8–15/9, thu hoạch cuối T12–T1, muộn hơn lịch Sóc Trăng khoảng một tháng. Thông báo chỉ nêu ngày làm lúa, nên các tháng nuôi tôm giữ theo lịch Sóc Trăng.",
+        "src": [
+         84
+        ]
+       },
+       {
+        "en": "Water 4.3: ≈ 294 mm of canal water a year, 82% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 4,3: ≈ 294 mm nước tưới từ kênh mỗi năm, ít hơn 82% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
         "src": [
          0,
          1,
@@ -33920,7 +33960,7 @@
           "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
           "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
           "src": [
-           88
+           90
           ]
          },
          {
@@ -34140,7 +34180,7 @@
           "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
           "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
           "src": [
-           88
+           90
           ]
          },
          {
@@ -34354,7 +34394,7 @@
           "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
           "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
           "src": [
-           88
+           90
           ]
          },
          {
