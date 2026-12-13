@@ -1349,7 +1349,7 @@ $$(".ex3-ban").forEach(x => { x.hidden = !exOn; x.querySelector("span").textCont
 { let dock = document.querySelector("#areaDock");  // phones: one-tap area buttons above the bottom strip (map pins are small there)
   if (!dock) { dock = document.createElement("nav"); dock.id = "areaDock"; document.body.appendChild(dock) }
   dock.setAttribute("aria-label", t("step1"));
-  dock.innerHTML = `<span class="ad-l">${esc(t("navArea"))}</span>` + DATA.sites.map(s => `<button type="button" data-site="${s.id}" aria-pressed="${!!site && site.id === s.id}">${esc(shortName(s))}</button>`).join("") }
+  dock.innerHTML = document.body.classList.contains("no-map") ? areaButtons() : [...new Set(DATA.sites.map(s => s.former))].map(f => `<button type="button" data-former="${f}">${esc(pick(DATA.sites.find(s => s.former === f).former_name))}</button>`).join("") }
 if (has("#heroAreas")) $("#heroAreas").outerHTML = areaButtons("hero-areas").replace('class="area-list hero-areas"', 'class="area-list hero-areas" id="heroAreas"');
 if (!site) $("#readL").textContent = t("readPlan"); else if (!(ss && ss.speaking) && !ttsOn) $("#readL").textContent = t("readPlan");
 mv("labels", lang);
@@ -1397,6 +1397,7 @@ if (c("#lEn")) return Prefs.setLang("en"); if (c("#lVi")) return Prefs.setLang("
 if (c("#heroCta") || c("[data-pickarea]")) { if (c("[data-pickarea]")) closePanel(); pulsePins(); const m = document.querySelector("#map"); if (m) { if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }) } return }
 if (c("#ex3Btn")) { exGo = true; try { choose(siteById(EX_ID), true) } finally { exGo = false } exOn = true; mv("focus", EX_ID); applyAll(); go(3); return }
 if (c("[data-ex3back]")) { exOn = false; closePanel(); pulsePins(); applyAll(); return }
+if ((b = c("[data-former]"))) { MV().group(b.dataset.former); return }
 if ((b = c("[data-site]"))) { const s = siteById(b.dataset.site); if (s) choose(s); return }
 /* drawer and steps */
 if (c("#dClose")) return closePanel();

@@ -7,12 +7,12 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   const LAND = [[105.40,9.91],[105.84,9.91],[105.93,9.81],[106.05,9.72],[106.17,9.64],[106.27,9.56],[106.33,9.50],[106.30,9.45],[106.22,9.41],[106.12,9.36],[106.03,9.31],[105.93,9.27],[105.82,9.23],[105.70,9.20],[105.58,9.18],[105.40,9.17]];
   const RIVER = [[105.86,9.95],[105.955,9.84],[106.06,9.755],[106.175,9.672],[106.28,9.595],[106.40,9.53]];
 
-  const HOME_MIN_Z = 9.5;  // vn.js (COUNTRY_Z 9.25) takes the map over below this: the first view must stay above it
+  const HOME_MIN_Z = 9.25;  // = vn.js COUNTRY_Z: it takes the map over only below this, so the first view may sit exactly on it (a desktop view then holds all 11 pins)
   const BBOX = { w: 105.40, e: 106.40, s: 9.12, n: 9.91 };
   const LAYER_ZOOM = { sat: [9, 12] };
 
   let map, el, coordsEl, cb = {};
-  let sites = [], lang = "en", tileLayer = null;
+  let sites = [], lang = "en", tileLayer = null, credBtn = null;
   let cells = {};            // id -> { ring: [[lon,lat]...], poly, bounds }
   let pins = {};             // id -> { btn, label, marker, labelMarker }
   let selId = null, cellOver = null, pinOver = null, lastEmit = null;
@@ -476,6 +476,12 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     el.setAttribute("tabindex", "-1");
     map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
     L.control.zoom({ position: "bottomright" }).addTo(map);
+    /* phones: the credits sit behind an info button (the 14px text would cover the south of the map) */
+    credBtn = L.DomUtil.create("button", "sg-cred");
+    credBtn.type = "button"; credBtn.textContent = "ⓘ"; credBtn.setAttribute("aria-expanded", "false");
+    credBtn.onclick = (e) => { e.stopPropagation(); credBtn.setAttribute("aria-expanded", el.classList.toggle("credits-open")); };
+    new (L.Control.extend({ onAdd: () => credBtn }))({ position: "topright" }).addTo(map);
+    map.on("click", () => { el.classList.remove("credits-open"); credBtn.setAttribute("aria-expanded", "false"); });
 
     /* a view must exist before layers and markers are added */
     home(false);
@@ -530,8 +536,17 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     const b = isPhone() ? L.latLngBounds(sites.map((s) => [s.lat, s.lon])) : allBounds();  // phones: fit the pins, not the circles, for a closer view
     if (map.getBoundsZoom(b, false, L.point(p.tl).add(L.point(p.br))) < HOME_MIN_Z) {  // too many areas to fit: start on the middle one, not in the Delta view
       const mid = sites.map((x) => [x.lat, x.lon]).sort((m, n) => m[1] - n[1])[sites.length >> 1];
-      map.setView(mid, HOME_MIN_Z, { animate });
+      const off = L.point((p.tl[0] - p.br[0]) / 2, (p.tl[1] - p.br[1]) / 2);  // centre the pin in the free space, not under the panels
+      map.setView(map.unproject(map.project(mid, HOME_MIN_Z).subtract(off), HOME_MIN_Z), HOME_MIN_Z, { animate });
     } else map.fitBounds(b, { paddingTopLeft: p.tl, paddingBottomRight: p.br, animate });   /* one GPU zoom step, not a frame-by-frame fly: no stutter */
+  }
+
+  /* Show every area of one former province (the phone area chips): the first view cannot hold all pins. */
+  function group(former) {
+    const g = sites.filter((s) => s.former === former);
+    if (!map || !g.length) return;
+    const p = homePad();
+    map.fitBounds(L.latLngBounds(g.map((s) => [s.lat, s.lon])), { paddingTopLeft: p.tl, paddingBottomRight: p.br, maxZoom: 10.5, animate: !reduced() });
   }
 
   function focus(id) {
@@ -551,6 +566,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
 
   function labels(l) {
     if (l) lang = l;
+    if (credBtn) credBtn.setAttribute("aria-label", lang === "vi" ? "Nguồn bản đồ" : "Map credits");
     sites.forEach((s) => {
       const p = pins[s.id];
       if (!p) return;
@@ -561,6 +577,6 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     if (map) updateLabelVisibility();
   }
 
-  return { init, select, home, focus, resize, labels, month, hover, setMonth, setMode, setNitrogen, get mode() { return mode; },
+  return { init, select, home, group, focus, resize, labels, month, hover, setMonth, setMode, setNitrogen, get mode() { return mode; },
     get leaflet() { return map; }, drawerPad };
 })();
