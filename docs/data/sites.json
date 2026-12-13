@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "fx": {
   "usd_vnd": 26092,
   "date": "2026-12-10",
@@ -58,7 +58,7 @@
     "vi": "Cây che phủ được trồng trong thời gian đất nghỉ để giữ cho đất không bị trống, không phải để bán. Theo FAO, cây che phủ bảo vệ đất trống, bổ sung chất hữu cơ giúp cải thiện cấu trúc đất, giúp hạn chế cỏ dại và sâu bệnh, và giữ lại dinh dưỡng cho vụ sau."
    },
    "src": [
-    91
+    93
    ]
   },
   {
@@ -74,8 +74,8 @@
     "vi": "Trồng lúa ngập nước nhiều năm có thể làm đất bị nén chặt bên dưới tầng cày. Trong một thí nghiệm 10 năm ở Đồng bằng sông Cửu Long, luân canh lúa với bắp hoặc đậu xanh làm đất tơi xốp hơn ở độ sâu 10–30 cm và rễ lúa ăn sâu hơn. Một thí nghiệm sau đó, cũng ở Đồng bằng sông Cửu Long (2017–2020, đậu nành và mè) không thấy năng suất lúa tăng chỉ nhờ luân canh."
    },
    "src": [
-    92,
-    93
+    94,
+    95
    ]
   },
   {
@@ -92,7 +92,7 @@
    },
    "src": [
     3,
-    94
+    96
    ]
   },
   {
@@ -204,11 +204,11 @@
     }
    ],
    "src": [
-    95,
-    96,
     97,
     98,
-    99
+    99,
+    100,
+    101
    ]
   },
   "rice_st": {
@@ -241,9 +241,9 @@
     }
    ],
    "src": [
-    100,
-    101,
-    102
+    102,
+    103,
+    104
    ]
   },
   "mungbean": {
@@ -284,9 +284,9 @@
     "vi": "Hướng dẫn chung cả nước, không riêng cho Đồng bằng sông Cửu Long: hãy hỏi cán bộ khuyến nông."
    },
    "src": [
-    103,
-    104,
-    105
+    105,
+    106,
+    107
    ]
   },
   "watermelon": {
@@ -320,7 +320,7 @@
     }
    ],
    "src": [
-    106,
+    108,
     71
    ]
   },
@@ -362,9 +362,9 @@
     "vi": "Hướng dẫn chung cả nước, không riêng cho Đồng bằng sông Cửu Long: hãy hỏi cán bộ khuyến nông."
    },
    "src": [
-    103,
-    107,
-    108
+    105,
+    109,
+    110
    ]
   },
   "shrimp": {
@@ -400,10 +400,10 @@
     }
    ],
    "src": [
-    100,
-    109,
-    101,
-    102
+    102,
+    111,
+    103,
+    104
    ]
   }
  },
@@ -902,6 +902,16 @@
   {
    "title": "Sở Nông nghiệp và Môi trường Cà Mau (21 Jul 2025), Thông báo 23/TB-SNNMT: lịch thời vụ lúa tôm 2025-2026",
    "url": "https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/lich-thoi-vu-lua-tom.pdf",
+   "verified": true
+  },
+  {
+   "title": "Báo Vĩnh Long (15 Oct 2025), Toàn tỉnh sẽ xuống giống hơn 105.000ha lúa Đông Xuân",
+   "url": "https://baovinhlong.com.vn/kinh-te/nong-nghiep/202510/toan-tinh-se-xuong-giong-hon-105000ha-lua-dong-xuan-fea0583/",
+   "verified": true
+  },
+  {
+   "title": "Báo Vĩnh Long (24 Feb 2026), Khuyến cáo 4 đợt xuống giống hơn 107 ngàn hecta lúa Hè Thu",
+   "url": "https://baovinhlong.com.vn/kinh-te/nong-nghiep/202602/khuyen-cao-4-dot-xuong-giong-hon-107-ngan-hecta-lua-he-thu-e5d0543/",
    "verified": true
   },
   {
@@ -25234,21 +25244,21 @@
       "vi": "2 vụ lúa/năm"
      },
      "calendar": {
-      "en": "Winter–spring rice Nov–Feb and summer–autumn rice Apr–Jul; field rests Aug–Oct",
-      "vi": "Lúa Đông Xuân T11–T2 và Hè Thu T4–T7; ruộng nghỉ T8–T10"
+      "en": "Winter–spring rice Dec–Mar (sown 14 Nov–10 Jan) and summer–autumn rice May–Aug (sown 21 Apr–10 Jun); field rests Apr and Sep–Nov",
+      "vi": "Lúa Đông Xuân T12–T3 (xuống giống 14/11–10/1) và Hè Thu T5–T8 (xuống giống 21/4–10/6); ruộng nghỉ T4 và T9–T11"
      },
      "months": [
       "R1",
       "R1",
-      "-",
-      "R2",
-      "R2",
-      "R2",
-      "R2",
-      "-",
-      "-",
-      "-",
       "R1",
+      "-",
+      "R2",
+      "R2",
+      "R2",
+      "R2",
+      "-",
+      "-",
+      "-",
       "R1"
      ],
      "benefits": [
@@ -25278,8 +25288,8 @@
       }
      ],
      "crops_per_year": 2,
-     "water_mm": 1710,
-     "water_saved": 0.108,
+     "water_mm": 1751,
+     "water_saved": 0.086,
      "profit_range": {
       "lo": 52,
       "mid": 65.4,
@@ -25287,16 +25297,24 @@
       "n": 7
      },
      "scores": {
-      "water": 1.4,
-      "salt": 3.2,
+      "water": 1.3,
+      "salt": 3.3,
       "soil": 2.0,
       "pests": 3.0,
       "income": 1.9
      },
      "why": [
       {
-       "en": "Water 1.4: ≈ 1710 mm of canal water a year, 11% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
-       "vi": "Nước 1,4: ≈ 1710 mm nước tưới từ kênh mỗi năm, ít hơn 11% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
+       "en": "Vĩnh Long province's official sowing calendars put the former Trà Vinh area in the two main winter–spring waves (14 Nov–16 Dec, then 24 Dec–10 Jan, so the last fields harvest into April) and most summer–autumn rice in the waves of 21 Apr–10 Jun. The summer–autumn frame covers the whole province, not Cầu Kè alone. Harvest months are worked out from a 90–100 day crop.",
+       "vi": "Lịch xuống giống chính thức của tỉnh Vĩnh Long xếp vùng Trà Vinh cũ vào hai đợt Đông Xuân chính (14/11–16/12, rồi 24/12–10/1, nên ruộng xuống giống cuối thu hoạch sang tháng 4) và phần lớn lúa Hè Thu vào các đợt 21/4–10/6. Khung lịch Hè Thu áp dụng cho cả tỉnh, không riêng Cầu Kè. Tháng thu hoạch tính từ giống lúa 90–100 ngày.",
+       "src": [
+        86,
+        87
+       ]
+      },
+      {
+       "en": "Water 1.3: ≈ 1751 mm of canal water a year, 9% less than 3 rice crops (ERA5 + CHIRPS, FAO method).",
+       "vi": "Nước 1,3: ≈ 1751 mm nước tưới từ kênh mỗi năm, ít hơn 9% so với 3 vụ lúa (ERA5 + CHIRPS, phương pháp FAO).",
        "src": [
         0,
         1,
@@ -25305,8 +25323,8 @@
        ]
       },
       {
-       "en": "Weather & salt 3.2: crops in the field in 2 of 3 salt months (Cầu Quan station 3.9 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 1 days at or above 35 °C while crops grow (ERA5); 658 mm of canal water needed in salty months (ERA5 + CHIRPS).",
-       "vi": "Thời tiết & mặn 3,2: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Cầu Quan cách 3,9 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 1 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 658 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
+       "en": "Weather & salt 3.3: crops in the field in 2 of 3 salt months (Cầu Quan station 3.9 km away, typical highest reading 8.8‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 0.6 days at or above 35 °C while crops grow (ERA5); 609 mm of canal water needed in salty months (ERA5 + CHIRPS).",
+       "vi": "Thời tiết & mặn 3,3: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Cầu Quan cách 3,9 km, độ mặn cao nhất thường gặp 8,8‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 0,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5); cần 609 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS).",
        "src": [
         4,
         5,
@@ -25673,7 +25691,7 @@
          "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
          "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
          "src": [
-          86
+          88
          ]
         },
         {
@@ -25884,7 +25902,7 @@
          "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
          "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
          "src": [
-          86
+          88
          ]
         },
         {
@@ -26089,7 +26107,7 @@
          "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
          "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
          "src": [
-          86
+          88
          ]
         },
         {
@@ -26855,21 +26873,21 @@
        "vi": "2 vụ lúa/năm"
       },
       "calendar": {
-       "en": "Winter–spring rice Nov–Feb and summer–autumn rice Apr–Jul; field rests Aug–Oct",
-       "vi": "Lúa Đông Xuân T11–T2 và Hè Thu T4–T7; ruộng nghỉ T8–T10"
+       "en": "Winter–spring rice Dec–Mar (sown 14 Nov–10 Jan) and summer–autumn rice May–Aug (sown 21 Apr–10 Jun); field rests Apr and Sep–Nov",
+       "vi": "Lúa Đông Xuân T12–T3 (xuống giống 14/11–10/1) và Hè Thu T5–T8 (xuống giống 21/4–10/6); ruộng nghỉ T4 và T9–T11"
       },
       "months": [
        "R1",
        "R1",
-       "-",
-       "R2",
-       "R2",
-       "R2",
-       "R2",
-       "-",
-       "-",
-       "-",
        "R1",
+       "-",
+       "R2",
+       "R2",
+       "R2",
+       "R2",
+       "-",
+       "-",
+       "-",
        "R1"
       ],
       "benefits": [
@@ -26899,25 +26917,33 @@
        }
       ],
       "crops_per_year": 2,
-      "water_mm": 1809,
-      "water_saved": 0.092,
+      "water_mm": 1823,
+      "water_saved": 0.085,
       "profit_range": {
-       "lo": 50.3,
-       "mid": 62.9,
-       "hi": 77.0,
+       "lo": 46.8,
+       "mid": 58.9,
+       "hi": 72.0,
        "n": 7
       },
       "scores": {
-       "water": 1.4,
-       "salt": 2.9,
+       "water": 1.3,
+       "salt": 3.0,
        "soil": 2.0,
        "pests": 3.0,
-       "income": 1.9
+       "income": 1.7
       },
       "why": [
        {
-        "en": "Water 1.4: ≈ 1809 mm of canal water a year, 9% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
-        "vi": "Nước 1,4: ≈ 1809 mm nước tưới từ kênh mỗi năm, ít hơn 9% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
+        "en": "Vĩnh Long province's official sowing calendars put the former Trà Vinh area in the two main winter–spring waves (14 Nov–16 Dec, then 24 Dec–10 Jan, so the last fields harvest into April) and most summer–autumn rice in the waves of 21 Apr–10 Jun. The summer–autumn frame covers the whole province, not Cầu Kè alone. Harvest months are worked out from a 90–100 day crop.",
+        "vi": "Lịch xuống giống chính thức của tỉnh Vĩnh Long xếp vùng Trà Vinh cũ vào hai đợt Đông Xuân chính (14/11–16/12, rồi 24/12–10/1, nên ruộng xuống giống cuối thu hoạch sang tháng 4) và phần lớn lúa Hè Thu vào các đợt 21/4–10/6. Khung lịch Hè Thu áp dụng cho cả tỉnh, không riêng Cầu Kè. Tháng thu hoạch tính từ giống lúa 90–100 ngày.",
+        "src": [
+         86,
+         87
+        ]
+       },
+       {
+        "en": "Water 1.3: ≈ 1823 mm of canal water a year, 9% less than 3 rice crops (ERA5 + CHIRPS, El Niño average, FAO method).",
+        "vi": "Nước 1,3: ≈ 1823 mm nước tưới từ kênh mỗi năm, ít hơn 9% so với 3 vụ lúa (ERA5 + CHIRPS, trung bình El Niño, phương pháp FAO).",
         "src": [
          0,
          1,
@@ -26926,8 +26952,8 @@
         ]
        },
        {
-        "en": "Weather & salt 2.9: crops in the field in 2 of 3 salt months (Cầu Quan station 3.9 km away, typical highest reading 10.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 5.6 days at or above 35 °C while crops grow (ERA5, El Niño average); 744 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
-        "vi": "Thời tiết & mặn 2,9: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Cầu Quan cách 3,9 km, độ mặn cao nhất thường gặp 10,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 5,6 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 744 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
+        "en": "Weather & salt 3.0: crops in the field in 2 of 3 salt months (Cầu Quan station 3.9 km away, typical highest reading 10.9‰; highest in the bulletins found; may miss an earlier peak; estimate from station reports); 3 days at or above 35 °C while crops grow (ERA5, El Niño average); 679 mm of canal water needed in salty months (ERA5 + CHIRPS, El Niño average).",
+        "vi": "Thời tiết & mặn 3,0: có cây trồng trên ruộng trong 2/3 tháng mặn (trạm Cầu Quan cách 3,9 km, độ mặn cao nhất thường gặp 10,9‰; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn; ước tính từ báo cáo trạm); 3 ngày từ 35 °C trở lên khi cây đang sinh trưởng (ERA5, trung bình El Niño); cần 679 mm nước tưới từ kênh trong các tháng mặn (ERA5 + CHIRPS, trung bình El Niño).",
         "src": [
          4,
          5,
@@ -26958,8 +26984,8 @@
         ]
        },
        {
-        "en": "Income 1.9: estimated profit ≈ 62.9 vs 92.9 M ₫/ha a year for 3 rice crops (0.7×; medians of 7 published figures, 2020–2026).",
-        "vi": "Thu nhập 1,9: lợi nhuận ước tính ≈ 62,9 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,7×; trung vị của 7 số liệu đã công bố, 2020–2026).",
+        "en": "Income 1.7: estimated profit ≈ 58.9 vs 92.9 M ₫/ha a year for 3 rice crops (0.6×; medians of 7 published figures, 2020–2026).",
+        "vi": "Thu nhập 1,7: lợi nhuận ước tính ≈ 58,9 so với 92,9 triệu đồng/ha/năm của 3 vụ lúa (0,6×; trung vị của 7 số liệu đã công bố, 2020–2026).",
         "src": [
          21,
          22,
@@ -27294,7 +27320,7 @@
           "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
           "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
           "src": [
-           86
+           88
           ]
          },
          {
@@ -27505,7 +27531,7 @@
           "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
           "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
           "src": [
-           86
+           88
           ]
          },
          {
@@ -27710,7 +27736,7 @@
           "en": "Farmers in Cầu Kè district have moved some rice land to maize, cucumber and other vegetables. A 2020 Thông Hòa grower's maize crop takes about 70 days, and the district office reports vegetables and other upland crops on rice land earning about 113 M ₫/ha profit.",
           "vi": "Nông dân huyện Cầu Kè đã chuyển một phần đất lúa sang trồng bắp, dưa leo và rau màu. Theo một nông dân xã Thông Hòa (2020), một vụ bắp khoảng 70 ngày; Phòng NN&PTNT huyện cho biết rau màu và cây ngắn ngày trên đất lúa lãi khoảng 113 triệu đồng/ha.",
           "src": [
-           86
+           88
           ]
          },
          {
@@ -28914,7 +28940,7 @@
          "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
          "src": [
-          87
+          89
          ]
         }
        ],
@@ -29133,7 +29159,7 @@
          "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
          "src": [
-          87
+          89
          ]
         }
        ],
@@ -29352,7 +29378,7 @@
          "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
          "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
          "src": [
-          87
+          89
          ]
         }
        ],
@@ -30568,7 +30594,7 @@
           "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
           "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
           "src": [
-           87
+           89
           ]
          }
         ],
@@ -30787,7 +30813,7 @@
           "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
           "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
           "src": [
-           87
+           89
           ]
          }
         ],
@@ -31006,7 +31032,7 @@
           "en": "We found no report of upland crops on rice land in the former Ba Tri area. Since 2015 Bến Tre has moved rice land in Ba Tri and nearby districts mostly to coconut, vegetables and fodder grass, or to aquaculture (2018). Check with your extension office.",
           "vi": "Chúng tôi chưa tìm thấy báo cáo về trồng màu trên đất lúa ở khu vực Ba Tri cũ. Từ năm 2015, Bến Tre chuyển đất lúa ở Ba Tri và các huyện lân cận chủ yếu sang dừa, rau màu, cỏ nuôi bò hoặc nuôi trồng thủy sản (2018). Hãy hỏi cán bộ khuyến nông.",
           "src": [
-           87
+           89
           ]
          }
         ],
@@ -31854,8 +31880,8 @@
        "en": "Cà Mau's official rice calendars sow Trần Văn Thời about a month later than the Sóc Trăng calendar: winter–spring 15 Nov–24 Dec and summer–autumn 15 May–25 Jun. Harvest months are worked out from a 90–100 day crop.",
        "vi": "Lịch thời vụ lúa chính thức của Cà Mau cho Trần Văn Thời xuống giống muộn hơn lịch Sóc Trăng khoảng một tháng: Đông Xuân 15/11–24/12 và Hè Thu 15/5–25/6. Tháng thu hoạch tính từ giống lúa 90–100 ngày.",
        "src": [
-        88,
-        89
+        90,
+        91
        ]
       },
       {
@@ -32261,7 +32287,7 @@
          "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
          "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
          "src": [
-          90
+          92
          ]
         },
         {
@@ -32481,7 +32507,7 @@
          "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
          "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
          "src": [
-          90
+          92
          ]
         },
         {
@@ -32695,7 +32721,7 @@
          "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
          "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
          "src": [
-          90
+          92
          ]
         },
         {
@@ -33553,8 +33579,8 @@
         "en": "Cà Mau's official rice calendars sow Trần Văn Thời about a month later than the Sóc Trăng calendar: winter–spring 15 Nov–24 Dec and summer–autumn 15 May–25 Jun. Harvest months are worked out from a 90–100 day crop.",
         "vi": "Lịch thời vụ lúa chính thức của Cà Mau cho Trần Văn Thời xuống giống muộn hơn lịch Sóc Trăng khoảng một tháng: Đông Xuân 15/11–24/12 và Hè Thu 15/5–25/6. Tháng thu hoạch tính từ giống lúa 90–100 ngày.",
         "src": [
-         88,
-         89
+         90,
+         91
         ]
        },
        {
@@ -33960,7 +33986,7 @@
           "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
           "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
           "src": [
-           90
+           92
           ]
          },
          {
@@ -34180,7 +34206,7 @@
           "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
           "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
           "src": [
-           90
+           92
           ]
          },
          {
@@ -34394,7 +34420,7 @@
           "en": "In the freshwater area of Trần Văn Thời district, the province advises against a third rice crop and farmers grow pumpkin, cucumber and other short vegetables on rice land in the dry season (over 700 ha in 2025, mostly in Trần Hợi, Khánh Bình Đông and Khánh Hưng). One 5 ha pumpkin crop took 70 days and its grower reported over 400 M ₫ profit, about three times two rice crops.",
           "vi": "Ở vùng ngọt huyện Trần Văn Thời, tỉnh khuyến cáo không trồng lúa vụ 3, nông dân trồng bí đỏ, dưa leo và rau màu ngắn ngày trên đất lúa vào mùa khô (hơn 700 ha năm 2025, tập trung ở Trần Hợi, Khánh Bình Đông, Khánh Hưng). Một ruộng bí đỏ 5 ha mất 70 ngày, chủ ruộng báo lãi hơn 400 triệu đồng, gấp khoảng ba lần hai vụ lúa.",
           "src": [
-           90
+           92
           ]
          },
          {
