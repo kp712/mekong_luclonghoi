@@ -28,3 +28,9 @@ Districts: Rạch Giá is Rạch Giá city. Gò Quao is Gò Quao district. An Ni
 ## Outcome (Nov 2026)
 - Khánh Hòa 2026: the 14‰ reading is stored as `lower_bound` in `data/raw/salinity_stations.json` (PR #17). It lowers Vĩnh Châu's typical value 15.8→15.4‰ but does not lift confidence.
 - Kiên Giang (Rạch Giá point): still no estimate. Rạch Giá has only 2024; An Ninh is 17.6 km away but on a different river (Cái Bé), and the soil maps did not help (see soil-salinity-maps.md).
+
+## Second search for Khánh Hòa 2023-2025 (13 Dec 2026): still nothing
+- Báo Cần Thơ 2025-26 articles (a183584, a184266, a197466, a199606, a199364, a203277, a202241, a203682, a218733) name Khánh Hòa only with 2026 forecasts and the 14‰ reading of 16 Apr 2026. No 2023, 2024 or 2025 reading. The 2025 articles report the Mỹ Thanh at Dù Tho ("13 đợt xâm nhập mặn năm 2025 ... sông Mỹ Thanh tại Dù Tho").
+- The 28 Apr 2026 article says salt on the Hậu was falling slowly and forecasts Khánh Hòa 10.5-12.5‰ for 28-30 Apr (the 16 Apr article had forecast a 15-17‰ peak on 19 Apr). So the 2026 peak is probably near 15-17‰, but no measured value after 16 Apr was found, so 2026 stays `lower_bound`.
+- Searches of Sóc Trăng news (Tin tức, VietnamPlus, Nhân Dân, Thiên nhiên và Môi trường) give no Khánh Hòa numbers. The Nam Bộ map transcription (`salinity_namb_maps.json`) has no Mỹ Thanh point. Trà Vinh/Sóc Trăng government pages give 502 from the cloud.
+- Only routes left: Đài KTTV Cần Thơ itself (daily maxima, 2023-2025), or treating Dù Tho (2025 peak 15.8‰, 9 Mar) as a second Mỹ Thanh station, which would be a modelling choice (see du-tho.md).
