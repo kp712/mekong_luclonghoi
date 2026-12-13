@@ -635,15 +635,14 @@ body.calm #modal::backdrop { -webkit-backdrop-filter: none; backdrop-filter: non
   #heroCta { width: auto; flex: 1 1 auto; min-height: 44px }
   #areaDock { display: flex; position: fixed; z-index: 30; left: 0; right: 0;
     bottom: calc(var(--tk-h, 76px) + env(safe-area-inset-bottom, 0px) + 8px);
-    gap: 8px; align-items: center; overflow-x: auto; scrollbar-width: none;
+    gap: 8px; align-items: center; flex-wrap: wrap;
     padding: 4px max(16px, env(safe-area-inset-right, 0px)) 4px max(16px, env(safe-area-inset-left, 0px)) }
-  #areaDock::-webkit-scrollbar { display: none }
-  #areaDock .ad-l { flex: none; font: 500 .875rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink) }
-  #areaDock button { flex: none; scroll-snap-align: start; min-height: 44px; padding: 0 14px; border-radius: var(--r);
-    border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel-solid) 88%, transparent); color: var(--ink); font: 600 .9375rem/1 var(--font); cursor: pointer }
-  #areaDock button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--on-gold); background: var(--gold) }
-  #areaDock button:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
-  body.drawer-open #areaDock, body.field-mode.drawer-open #areaDock { display: none }
+  #areaDock > button { flex: 1 1 auto; scroll-snap-align: start; min-height: 44px; padding: 0 8px; border-radius: var(--r);
+    border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel-solid) 88%, transparent); color: var(--ink); font: 600 .9375rem/1 var(--font); cursor: pointer; white-space: nowrap }
+  #areaDock > button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--on-gold); background: var(--gold) }
+  #areaDock > button:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
+  body.drawer-open #areaDock, body.field-mode.drawer-open #areaDock, body.has-site #areaDock { display: none }
+  body.no-map #areaDock { display: block; top: calc(var(--top-h, 56px) + 72px); bottom: 12px; overflow-y: auto }   /* no map: the grouped list of all 11 areas is the picker */
 }
 #hoverCard { pointer-events: none }
 @media (max-width: 760px), (hover: none) { #hoverCard { display: none !important } }  /* phones: a tap opens the drawer with the same chart */
@@ -805,7 +804,17 @@ body.drawer-open .sg-map .leaflet-bottom.leaflet-right { right: 460px; }
 }
 .sg-map .leaflet-control-attribution a { color: var(--ink-2, #A39E94); text-decoration: none; }
 .sg-map .leaflet-control-attribution a:hover { color: var(--gold-ink); }
-@media (max-width: 760px) { .sg-map .leaflet-control-attribution { font-size: 11px; line-height: 13px; } }  /* the credits must show, but not cover the map */
+.sg-cred { display: none; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--panel-solid); color: var(--ink); font: 700 1.25rem/1 var(--font); cursor: pointer }
+.sg-cred:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
+@media (max-width: 760px) {   /* the credits stay one tap away: an info button opens them as a 14px panel */
+  .sg-cred { display: block }
+  .sg-map .leaflet-top.leaflet-right { top: calc(var(--top-h, 56px) + 72px) }
+  body.vn-country .sg-map .leaflet-top.leaflet-right { top: calc(var(--top-h, 56px) + 128px) }   /* under the Delta map's key pill */
+  .sg-map .leaflet-control-attribution { display: none }
+  .sg-map.credits-open .leaflet-control-attribution { display: block; position: fixed; left: 12px; right: 12px; top: calc(var(--top-h, 56px) + 124px); margin: 0; padding: 10px 12px; z-index: 1000;
+    font-size: .875rem; line-height: 1.45; border: 2px solid var(--ink); border-radius: var(--r) }
+  .sg-map.credits-open .leaflet-control-attribution a { color: var(--gold-ink); text-decoration: underline; display: inline-block; padding: 8px 2px }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .sg-p-pulse { animation: none; opacity: 0; }
@@ -955,6 +964,7 @@ body.drawer-open .leaflet-bottom.leaflet-left .sg-key { max-width: calc(100vw - 
 @media (max-width: 760px) {
   .mk { left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); max-width: none }
   body.has-site .mk { bottom: calc(84px + env(safe-area-inset-bottom)) }
+  body:not(.has-site):not(.drawer-open):not(.dv-on) .mk { bottom: calc(124px + env(safe-area-inset-bottom)) }   /* above the two-row area chips */
   .mk-pop { width: 100% }
   body.drawer-open .mk { display: none }
 }
@@ -1812,6 +1822,10 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
   #d5Month, body.has-site #d5Month { left: 16px; right: 16px; width: auto; bottom: calc(var(--tk-h) + 64px + env(safe-area-inset-bottom, 0px)); background: var(--panel-solid) }  /* above the phone area row (#areaDock) */
   body.drawer-open #d5Month { opacity: 0; visibility: hidden; pointer-events: none }
   body:not(.has-site):not(.vn-country) #d5Month { display: none }
+  /* Delta map: no area row under the box, so it sits low and tight; the map keeps the room (critique 6 F19) */
+  body.vn-country #d5Month { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 8px 12px 6px }
+  body.vn-country #d5Range { margin: 0 }
+  body.vn-country #d5Month .note { margin: 2px 0 0 }
 }
 
 /* ---- workforce slider: people and machines together ---- */
@@ -2102,8 +2116,7 @@ body.drawer-full #steps, body.drawer-full .d-prog, body.drawer-full #dNum { disp
 @media (max-width: 760px) { body.drawer-open #dvBack { display: none !important } }
 
 /* ---------- phone and map clean-up ---------- */
-/* the area name row at the bottom of the phone screen is gone: the map pins and the area HUD do that job */
-#areaDock { display: none !important }
+/* the phone area row now holds one chip per former province (the first view cannot show all 11 pins); it hides with the drawer and the dashboard */
 @media (max-width: 760px) {
   #d5Month, body.has-site #d5Month { bottom: calc(12px + env(safe-area-inset-bottom, 0px)) }
 }

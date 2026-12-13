@@ -184,6 +184,18 @@ const CHECKS = [
       assert(og.join() === (want.map((w, i) => w + ':' + [5, 2, 1, 1, 2][i])).join(), 'field form groups ' + og.join());
     }
   } },
+  { name: 'area-chips', async run({ page, url }) {   // phone picker: a chip per former province, and tapping one puts its pins on screen (critique 6 F1)
+    for (const w of [320, 390]) {
+      await page.setViewportSize({ width: w, height: 740 }); await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
+      await page.waitForSelector('#areaDock [data-former]', { state: 'visible' });
+      assert(await page.locator('#areaDock [data-former]').count() === 5, '5 province chips at ' + w);
+      for (const [f, want] of [['ca_mau', /Trần Văn Thời|U Minh/], ['ben_tre', /Ba Tri/]]) {
+        const chip = page.locator(`#areaDock [data-former]`).filter({ hasText: f === 'ca_mau' ? 'Cà Mau' : 'Bến Tre' }); await chip.click(); await page.waitForTimeout(1200);
+        const n = await page.evaluate(([re, w]) => [...document.querySelectorAll('.sg-pin-btn')].filter(e => new RegExp(re).test(e.getAttribute('aria-label')) && e.getBoundingClientRect().x > 0 && e.getBoundingClientRect().right < w).length, [want.source, w]);
+        assert(n >= 1, `${f}: pins on screen after the chip at ${w} ` + JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.sg-pin-btn')].filter(e => /Văn Thời|U Minh|Ba Tri/.test(e.getAttribute('aria-label'))).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), innerWidth, innerHeight] }))));
+      }
+    }
+  } },
   { name: 'create', async run({ page, url }) {
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
     const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); };

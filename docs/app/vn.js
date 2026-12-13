@@ -462,11 +462,17 @@ ${green}${heat}
 <small class="hc-tip">${esc(ht("tip"))}</small>`;
   }
   let hcOn = false;
+  let hcTimer = 0;
   function card2(p, o, ev) {
     const hc = $("#hoverCard"); if (!hc) return;
+    clearTimeout(hcTimer);
     if (!p || !canHover() || !D || !countryOn) { if (hcOn) { hc.classList.remove("show", "vn-hc"); hc.setAttribute("aria-hidden", "true"); hcOn = false; } return; }
-    hc.innerHTML = cardHTML(p, o); hc.classList.add("show", "vn-hc"); hc.removeAttribute("aria-hidden"); hc.hidden = false; hc.style.margin = "0"; hcOn = true;
-    placeCard(ev);
+    // a short pause: sweeping the pointer across the pins no longer covers their name plates one after another (critique 6 F20)
+    const x = ev && { clientX: ev.clientX, clientY: ev.clientY };
+    hcTimer = setTimeout(() => {
+      hc.innerHTML = cardHTML(p, o); hc.classList.add("show", "vn-hc"); hc.removeAttribute("aria-hidden"); hc.hidden = false; hc.style.margin = "0"; hcOn = true;
+      placeCard(x);
+    }, hcOn ? 0 : 300);
   }
   function placeCard(ev) {
     const hc = $("#hoverCard"); if (!hcOn || !hc || !ev) return;
@@ -541,8 +547,8 @@ ${green}${heat}
     return {
       top: Math.max(64, ...bars.map((x) => x.bottom)),
       left: !isPhone() && side && side.width ? side.right : 0,
-      // phones: the month box (extra.js) and the map credits above it; the box may not be built yet on the first view (about 190 px)
-      bottom: !isPhone() ? 0 : (mb && mb.height ? innerHeight - mb.top : 190) + 36
+      // phones: the month box (extra.js; the credits button now sits top right); the box may not be built yet on the first view (about 150 px)
+      bottom: !isPhone() ? 0 : (mb && mb.height ? innerHeight - mb.top : 150) + 12
     };
   }
   /* name plates: right of the pin, else left; hidden when both sides are taken (shown on hover/selection).

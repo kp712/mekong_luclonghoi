@@ -2,7 +2,8 @@
 /* pins: the province's own point full size, former provinces smaller, the Sóc Trăng areas smallest */
 .vn-pin-former .sg-pin-btn { width: 32px; height: 32px; }
 /* the drawn pins stay small; the button grows a transparent tap area (44px for provinces, 36px for the closer-set areas) */
-.vn-pin-former .sg-pin-btn::before, .vn-pin-area .sg-pin-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50% }
+.vn-pin-former .sg-pin-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50% }
+.vn-pin-area .sg-pin-btn::before { content: ""; position: absolute; inset: -10px; border-radius: 50% }   /* 44 px to tap (critique 6 B8) */
 .vn-pin-former .sg-p-core { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
 .vn-pin-former .sg-p-ring, .vn-pin-former .sg-p-pulse { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
 .vn-pin-former .sg-p-pulse, .vn-pin-area .sg-p-pulse { display: none; }

@@ -10,7 +10,7 @@ Object.assign(STR.en, {
 plTabsL: "App views", plTabExplore: "Explorer", plTabLab: "Test your own plan",
 plEyebrow: "Plan lab", plH: "Paint your own 12-month calendar",
 plIntro: "Pick your area, paint what grows in each month, and see how the app's own card rules score it.",
-plStep1: "Your area", plStep2: "Start from", plBlank: "Blank calendar", plFromRec: "Or start from a recommended plan",
+plStep1: "Your area", plConfLow: "Low confidence", plStep2: "Start from", plBlank: "Blank calendar", plFromRec: "Or start from a recommended plan",
 plStep3: "Paint the calendar", plPaintHint: "Choose a brush, then tap a month. On a computer you can also drag across months.",
 plBrushL: "Crop brush", plVariantL: "Upland crop",
 plB_R: "Rice", plB_T: "Salt-tolerant rice", plB_S: "Shrimp", plB_U: "Upland crop", "plB_-": "Rest",
@@ -52,7 +52,7 @@ Object.assign(STR.vi, {
 plTabsL: "Chế độ xem", plTabExplore: "Khám phá", plTabLab: "Tự thiết kế & chấm điểm lịch mùa vụ",
 plEyebrow: "Tự xếp lịch mùa vụ", plH: "Tự vẽ lịch mùa vụ 12 tháng của bạn",
 plIntro: "Chọn khu vực, tô cây trồng cho từng tháng, rồi xem điểm theo đúng quy tắc chấm thẻ của ứng dụng.",
-plStep1: "Khu vực của bạn", plStep2: "Bắt đầu từ", plBlank: "Lịch trống", plFromRec: "Hoặc bắt đầu từ một kế hoạch gợi ý",
+plStep1: "Khu vực của bạn", plConfLow: "Độ tin cậy thấp", plStep2: "Bắt đầu từ", plBlank: "Lịch trống", plFromRec: "Hoặc bắt đầu từ một kế hoạch gợi ý",
 plStep3: "Tô lịch mùa vụ", plPaintHint: "Chọn cọ, rồi chạm vào một tháng. Trên máy tính, bạn cũng có thể kéo qua nhiều tháng.",
 plBrushL: "Cọ cây trồng", plVariantL: "Loại cây màu",
 plB_R: "Lúa", plB_T: "Lúa chịu mặn", plB_S: "Tôm", plB_U: "Cây màu", "plB_-": "Nghỉ",
@@ -275,8 +275,9 @@ function renderAll() {
 if (!root || !st.site) return;
 skeleton();
 const v = st.view;
-$("#plSites").innerHTML = sites().map(s => `<button type="button" class="pl-chip" data-site="${s.id}" aria-pressed="${s.id === st.site}">
-<b>${esc(shortName(s))}</b><small class="lvl-${B.sites[s.id][v].level}">${esc(t("plLevel")[B.sites[s.id][v].level])}</small></button>`).join("");
+const lowAll = s => s.cards.filter(c => c.confidence).every(c => c.confidence === "low");   // every card Low: a distant or stale salt record
+$("#plSites").innerHTML = sites().map((s, i, a) => (!i || a[i - 1].former !== s.former ? `<p class="area-group">${esc(pick(s.former_name))}</p>` : "") + `<button type="button" class="pl-chip" data-site="${s.id}" aria-pressed="${s.id === st.site}">
+<b>${esc(shortName(s))}</b><small class="lvl-${B.sites[s.id][v].level}">${esc(t("plLevel")[B.sites[s.id][v].level])}</small>${lowAll(s) ? `<small class="pl-low">${esc(t("plConfLow"))}</small>` : ""}</button>`).join("");
 $("#plViewNote").textContent = t("plView")[v];
 const cards = ranked(siteObj(st.site));
 $("#plStart").innerHTML = `<button type="button" class="pl-opt" data-start="blank" aria-pressed="${st.startId === "blank"}">${ic("fallow")}<span>${esc(t("plBlank"))}</span></button>
