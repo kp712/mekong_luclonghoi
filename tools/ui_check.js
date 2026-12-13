@@ -196,6 +196,15 @@ const CHECKS = [
       }
     }
   } },
+  { name: 'money-wrap', async run({ page, url }) {   // the money unit stays whole in the two-column tiles (critique 6 F5), and Today names the salt station when it is far (F4)
+    await page.setViewportSize({ width: 390, height: 844 }); await toCards(page, url);
+    await page.waitForSelector('.cs-cell > b .u', { state: 'visible' });
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.cs-cell > b .u')].filter(e => e.getBoundingClientRect().height > 24 || e.getBoundingClientRect().right > e.closest('.cs-cell').getBoundingClientRect().right).length);
+    assert(bad === 0, bad + ' money units wrap or overflow at 390');
+    await page.evaluate(() => { const f = JSON.parse(localStorage.getItem('mre-farm')); f.fields.forEach(q => q.site = 'u_minh'); localStorage.setItem('mre-farm', JSON.stringify(f)); });
+    await home(page, url); await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.s-salt .s-stn', { state: 'attached' });
+    assert(/Sông Đốc/.test(await page.locator('.s-salt .s-stn').textContent()) && /thấp/.test(await page.locator('.s-salt .s-stn').textContent()), 'U Minh salt card names the far station and Low confidence');
+  } },
   { name: 'create', async run({ page, url }) {
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
     const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); };
