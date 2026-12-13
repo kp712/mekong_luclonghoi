@@ -39,3 +39,9 @@ No long salt record exists for either area, so a pin there would read Low (dista
 - Papers found are models, not records: the MIKE 11 Cà Mau Peninsula study (Nguyen et al., E3S Web Conf. 496, 03002, 2024, LJMU repository) validates at four stations and publishes no series; a TCKHTV 2023 paper (747) is about water level. The preprints.org copy and the vjol.info.vn PDF download did not open (403 and a download), so they were not read.
 - The Cái Lớn-Cái Bé sluices make Thới Bình and U Minh fresh-managed, which a model fill cannot show; an observed Thới Bình record would have to come from the Cà Mau hydromet service.
 - Result: nothing to add. A pin there would stay Low and would need a data request to Đài KTTV Cà Mau for a Thới Bình or Cà Mau-city salinity series.
+
+## U Minh pin (13 Dec 2026, Ken chose "Add a Low pin anyway")
+- find-hls around Thới Bình town (9.37 N 105.10 E): 0 of 121 points rice. Around Tân Lộc (9.30 N 105.07 E): 2 of 121, both at 9.25-9.26 N 105.03 E, which lies in the old U Minh district (geoBoundaries), not Thới Bình.
+- 9.26 N 105.03 E failed the full-record HLS test (dip 0.37, limit 0.35); 9.25 N 105.03 E passes (peak 0.79, dip 0.28). The 3-season find-hls number is not enough: check the full-record dip before fetching NDVI and HLS-VI.
+- Salt: Sông Đốc 31.7 km (22 seasons) is a distant estimate, so rice2, rice3, rice-shrimp and salt-tolerant are all Low. The pin stays Low until a measured series nearer U Minh exists.
+- Seasonal outlook read in Ken's Chrome again (Open-Meteo 429 from the cloud).

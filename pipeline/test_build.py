@@ -983,13 +983,16 @@ def test_pin_districts():
 
 
 def test_new_pins():
-    """The Bạc Liêu, Trà Vinh, Bến Tre and Cà Mau pins sit on rice, within 25 km of a KTTV station with a long record, under their former province."""
+    """The Bạc Liêu, Trà Vinh, Bến Tre and Cà Mau pins sit on rice, under their former province. All but U Minh are within 25 km of a KTTV station with a long record."""
     d = json.loads((build.OUT).read_text(encoding="utf-8"))["sites"]
-    assert [s["id"] for s in d][-5:] == ["vinh_loi", "gia_rai", "cau_ke", "ba_tri", "tran_van_thoi"] and all(s["former"] and s["former_name"]["vi"] for s in d)
-    assert {s["former"] for s in d[:5]} == {"soc_trang"} and [s["former"] for s in d[5:]] == ["bac_lieu", "bac_lieu", "tra_vinh", "ben_tre", "ca_mau"]
+    assert [s["id"] for s in d][-6:] == ["vinh_loi", "gia_rai", "cau_ke", "ba_tri", "tran_van_thoi", "u_minh"] and all(s["former"] and s["former_name"]["vi"] for s in d)
+    assert {s["former"] for s in d[:5]} == {"soc_trang"} and [s["former"] for s in d[5:]] == ["bac_lieu", "bac_lieu", "tra_vinh", "ben_tre", "ca_mau", "ca_mau"]
     for s in d[5:]:
-        assert s["salinity"].get("far_km") is None and s["salinity"]["level"] != "unknown", s["id"]  # a station within 25 km, else every card is capped Low
-        assert s["salinity"]["seasons"] >= 5 and s["salinity"]["last_year"] > 2022, s["id"]  # a short-record station (Gành Hào, 3 seasons) caps every card at Low
+        if s["id"] == "u_minh":  # the nearest long-record station is 45 km away: a distant estimate that caps every card at Low (Ken, 13 Dec 2026)
+            assert 25 < s["salinity"]["far_km"] <= 50 and all(c["confidence"] == "low" for c in s["cards"] if c.get("confidence")), s["id"]
+        else:
+            assert s["salinity"].get("far_km") is None and s["salinity"]["level"] != "unknown", s["id"]  # a station within 25 km, else every card is capped Low
+            assert s["salinity"]["seasons"] >= 5 and s["salinity"]["last_year"] > 2022, s["id"]  # a short-record station (Gành Hào, 3 seasons) caps every card at Low
         assert s["hls_check"]["rice_like"] and s["ndvi"] and all(c.get("confidence") or c.get("variants") for c in s["cards"]), s["id"]
 
 

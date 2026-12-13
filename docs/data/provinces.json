@@ -12210,7 +12210,8 @@
    "areas": [
     "vinh_loi",
     "gia_rai",
-    "tran_van_thoi"
+    "tran_van_thoi",
+    "u_minh"
    ],
    "points": {
     "weather": [
@@ -55489,6 +55490,27 @@
     "estimate": true
    },
    "crops": 2.1
+  },
+  {
+   "id": "u_minh",
+   "name": {
+    "en": "Former U Minh area",
+    "vi": "Khu vực U Minh cũ"
+   },
+   "lat": 9.25,
+   "lon": 105.03,
+   "salt": {
+    "level": "high",
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "max_ppt": 32.1,
+    "elnino_max_ppt": 37.3,
+    "estimate": true
+   },
+   "crops": 3.4
   }
  ],
  "stations": [

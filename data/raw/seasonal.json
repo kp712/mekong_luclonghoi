@@ -172,6 +172,23 @@
     "anom_pct": -82.2,
     "label": "drier"
    }
+  ],
+  "u_minh": [
+   {
+    "month": "2026-12",
+    "anom_pct": -38.3,
+    "label": "drier"
+   },
+   {
+    "month": "2027-01",
+    "anom_pct": -77.4,
+    "label": "drier"
+   },
+   {
+    "month": "2027-02",
+    "anom_pct": -82.2,
+    "label": "drier"
+   }
   ]
  }
 }
