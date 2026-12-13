@@ -567,6 +567,8 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   function labels(l) {
     if (l) lang = l;
     if (credBtn) credBtn.setAttribute("aria-label", lang === "vi" ? "Nguồn bản đồ" : "Map credits");
+    // Leaflet's own zoom buttons come in English only (critique 6 B4)
+    [["in", "Phóng to", "Zoom in"], ["out", "Thu nhỏ", "Zoom out"]].forEach(([k, vi, en]) => { const z = document.querySelector(".leaflet-control-zoom-" + k); if (z) { z.title = lang === "vi" ? vi : en; z.setAttribute("aria-label", z.title) } });
     sites.forEach((s) => {
       const p = pins[s.id];
       if (!p) return;

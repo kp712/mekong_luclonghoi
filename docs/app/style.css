@@ -240,7 +240,7 @@ body.has-site .fx-shade { opacity: .35 }
 
 .tools { display: flex; align-items: center; gap: .6rem; flex: none }
 
-#langSeg button { min-width: 42px; padding: .3rem .5rem; font: 600 .875rem/1 var(--font); letter-spacing: 0 }
+#langSeg button { min-width: 44px; padding: .3rem .5rem; font: 600 .875rem/1 var(--font); letter-spacing: 0 }
 
 /* settings popover */
 .set-wrap { position: relative }
@@ -540,7 +540,7 @@ body.field-mode #topbar .seg button { min-height: 38px; font-size: .875rem }
   #brand { height: var(--top-h); padding: 0 0 0 var(--gut); flex: 1 1 auto; overflow: hidden }
   #brand b { font-size: 1.25rem }
   .tools { height: var(--top-h); gap: .4rem }
-  #langSeg button { min-width: 42px; padding: .3rem .45rem }
+  #langSeg button { min-width: 44px; padding: .3rem .45rem }
   /* steps: a second, swipeable row only while the sheet is open */
   #steps { display: none; order: 3; flex: 1 0 100%; height: 44px; margin: 0 calc(-1 * var(--gut)) 0 0; padding: 0 var(--gut); border-top: 1px solid var(--line); overflow-x: auto; overscroll-behavior-x: contain }
   body.drawer-open #steps { display: flex }
@@ -788,7 +788,7 @@ body.drawer-open .sg-map .leaflet-bottom.leaflet-right { right: 460px; }
 }
 .sg-map .leaflet-bar a, .sg-map .leaflet-bar a:hover {
   background: transparent; color: var(--ink, #F3EFE7); border: 0; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--ink) 8%, transparent));
-  width: 36px; height: 36px; line-height: 36px; font: 400 18px/36px var(--font);
+  width: 44px; height: 44px; line-height: 44px; font: 400 20px/44px var(--font);   /* 44 px to tap (critique 6 B9) */
 }
 .sg-map .leaflet-bar a:last-child { border-bottom: 0; }
 .sg-map .leaflet-bar a:hover { color: var(--gold-ink); background: var(--gold-soft, color-mix(in srgb, var(--gold) 14%, transparent)); }
@@ -1631,6 +1631,7 @@ details.fold[open] > summary::after { transform: rotate(-135deg) }
 .pl-tile.k-F { --kc: var(--ink-3); border-style: dashed !important; border-color: var(--line-2) !important; background: transparent !important }
 .pl-tile:hover { border-color: var(--gold-ink) !important }
 .pl-tile.risky { border-color: var(--risk) !important; border-style: solid !important }
+@media (max-width: 360px) { .pl-months { grid-template-columns: repeat(4, minmax(0, 1fr)) } }   /* 4 across on narrow phones: tiles stay 44 px wide (critique 6 B6) */
 .pl-m { font: 500 .875rem/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2) }
 .pl-ic { display: block; margin-top: 2px } .pl-ic .pl-i { width: 22px; height: 22px } .pl-ic.dim { opacity: .4 }
 .pl-c { font: 500 .875rem/1.1 var(--font); letter-spacing: 0; text-transform: none; text-align: center; color: var(--ink); max-width: 100%; overflow-wrap: normal; word-break: normal }
@@ -2256,6 +2257,7 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 #hub{width:min(720px,calc(100vw - 24px));max-width:none;max-height:min(90dvh,860px);padding:0;border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel-solid);color:var(--ink);overflow:hidden}
 #hub[open]{display:flex;flex-direction:column}
 #hub::backdrop{background:rgba(0,0,0,.55)}
+.hb-title{order:0;flex:1 1 0;margin:0;padding:0 .4rem;font-size:1.0625rem;font-weight:700;color:var(--ink)} .hb-head #hbClose{order:1} .hb-head #hbTabs{order:2}
 .hb-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem .6rem .5rem .5rem;border-bottom:1px solid var(--line)}
 #hbClose{order:-1;margin-left:auto}   /* Close alone on the top row; the six tabs fill a 3 x 2 grid under it */
 #hbTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;flex:1 1 100%}   /* wraps: a scrolling strip cut "Kiểm tra" in half */   /* fade = more tabs to scroll to */#hbTabs::-webkit-scrollbar{display:none}

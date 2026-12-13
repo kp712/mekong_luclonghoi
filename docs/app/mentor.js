@@ -171,7 +171,8 @@ const Hub = (() => {
     return `<p class="hb-lead">${L(T.varNote)}</p>${vs.length ? vs.map(row).join("") : `<p class="ph">${L(T.noFig)}</p>`}<h3>${L({ vi: "Theo khu vực", en: "By area" })}</h3>${areaCards}`;
   }
   const badge = (v) => ` <span class="hb-b ${v ? "ok" : "no"}">${L(v ? T.verified : T.unverified)}</span>`;
-  const srcList = (arr) => (arr && arr.length ? `<ul class="hb-src">${arr.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.publisher || s.url)}</a>${badge(s.verified)}<small>${esc([s.publisher, s.date].filter(Boolean).join(" · "))}</small>${s.quote ? `<q>${esc(s.quote)}</q>` : ""}</li>`).join("")}</ul>` : "");
+  const qLang = (q) => (/[ăâđêôơưáàảãạéèẻẽẹíìỉĩịóòỏõọúùủũụýỳỷỹỵ]/i.test(q) ? "vi" : "en");   /* a source line keeps its own language, and says so when it is not the page's (critique 6 B10) */
+  const srcList = (arr) => (arr && arr.length ? `<ul class="hb-src">${arr.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.publisher || s.url)}</a>${badge(s.verified)}<small>${esc([s.publisher, s.date].filter(Boolean).join(" · "))}</small>${s.quote ? `<q lang="${qLang(s.quote)}">${esc(s.quote)}</q>${qLang(s.quote) !== Prefs.lang ? `<small class="hb-ql">${esc(L(qLang(s.quote) === "en" ? { vi: "(bản gốc tiếng Anh)", en: "" } : { vi: "", en: "(Vietnamese original)" }))}</small>` : ""}` : ""}</li>`).join("")}</ul>` : "");
 
   /* ----- tab: check sources ----- */
   function sourcesHTML() {
@@ -261,7 +262,7 @@ const Hub = (() => {
   /* ----- dialog ----- */
   const TABS = [["field", fieldHTML, wireField], ["var", varietyHTML], ["src", sourcesHTML], ["col", colourHTML], ["fb", feedbackHTML, wireFeedback], ["live", liveHTML, wireLive]];
   let cur = "field";
-  function show(tab) { { const d = $("#hub"); if (d) d.setAttribute("aria-label", L({ en: "Tools", vi: "Công cụ" })) }
+  function show(tab) { { const t = $("#hbTitle"); if (t) t.textContent = L({ en: "Tools", vi: "Công cụ" }) }
     cur = tab || cur; const dlg = $("#hub"); if (!dlg) return;
     $("#hbTabs").innerHTML = TABS.map(([k]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === cur}">${L(T.tabs[k])}</button>`).join("");
     const t = TABS.find((x) => x[0] === cur);
@@ -278,7 +279,7 @@ const Hub = (() => {
     const tools = $("#topbar .tools"), sw = tools && $(".set-wrap", tools);
     const tb = `<button id="hubBtn" type="button" class="icon-btn icon-btn-t" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span></span></button>`;
     if (sw) sw.insertAdjacentHTML("beforebegin", tb); else document.body.insertAdjacentHTML("beforeend", tb);
-    document.body.insertAdjacentHTML("beforeend", `<dialog id="hub" aria-label="Tools"><div class="hb-head"><div id="hbTabs" role="tablist"></div><button id="hbClose" class="btn sm" type="button"></button></div><div id="hbBody"></div></dialog>`);
+    document.body.insertAdjacentHTML("beforeend", `<dialog id="hub" aria-labelledby="hbTitle"><div class="hb-head"><h2 id="hbTitle" class="hb-title"></h2><div id="hbTabs" role="tablist"></div><button id="hbClose" class="btn sm" type="button"></button></div><div id="hbBody"></div></dialog>`);
     $("#hubBtn").onclick = () => open();
     $("#hbClose").onclick = () => $("#hub").close();
     $("#hbTabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.t); });

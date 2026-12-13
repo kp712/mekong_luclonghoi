@@ -144,6 +144,7 @@ body:not(.dv-on) #dvPanel { display:none }
 .dv-welcome h3 { margin:0 0 8px; font-size:1.5rem; line-height:1.25; text-wrap:balance } .dv-welcome > p { margin:0 auto; color:var(--ink-2); max-width:44ch }
 .dv-welcome .dv-addbig { font-size:1.0625rem; min-height:56px }
 .dv-welcome .sd-note { margin-top:14px !important }
+@media (min-width:761px) { body.dv-on .dv-page[data-view] > .dv-top:not(.has-f) { max-width:560px } .dv-welcome { margin-top:2vh !important; margin-bottom:32px !important } }   /* the title shares the card's left edge and the card clears the bottom bar (critique 6 F22) */
 
 /* ---------- SIMPLE: few big cards, plain words ---------- */
 .dv-s { display:grid; grid-template-columns:minmax(0, 1fr); gap:14px }
@@ -187,6 +188,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .a-pill { padding:5px 12px; border-radius:var(--r); border:1px solid var(--line-2); font-size:.875rem; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink-2) }
 .a-pill.hot { color:var(--risk); border-color:color-mix(in srgb, var(--risk) 55%, transparent); background:var(--panel-solid) }
 .a-grid { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:12px }
+.a-morebtn { display:none }
 .a-t { min-width:0; display:flex; flex-direction:column; gap:8px; padding:16px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line) }
 .a-h { display:flex; align-items:center; gap:6px; margin:0; font-size:.875rem; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink-3) }
 .a-src { margin:auto 0 0; padding-top:6px; font-size:.875rem; color:var(--ink-3); line-height:1.4 }
@@ -239,6 +241,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
   .dv-page { padding:14px 12px calc(28px + env(safe-area-inset-bottom)) }
   .dv-top h2 { font-size:1.375rem } .dv-tr { width:100%; justify-content:flex-start } .dv-addtop { margin-left:0; padding:0 14px }   /* phones: "Add field" starts on the left, under the title */
   .a-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px }
+  .a-grid:not(.more) :is(.a-g7, .a-g8, .a-g9) { display:none } .a-morebtn { display:flex; width:100%; justify-content:center; margin:12px 0 }
   .a-t { padding:13px }
   .a-g1, .a-g3, .a-g4, .a-g10 { grid-column:span 1 } .a-g2, .a-g5, .a-g6, .a-g7, .a-g8, .a-g9, .a-grid:not(:has(.a-g10)) .a-g9 { grid-column:span 2 }
   .a-num.big { font-size:1.875rem } .a-num { font-size:1.625rem } .a-donut { width:104px }
@@ -691,7 +694,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-open .dv-i { color:var(--gold-ink); transition:transform .2s var(--ease) }
 .dv-clock:not(.open) .ck-open .dv-i { transform:rotate(90deg) } .dv-clock.open .ck-open .dv-i { transform:rotate(-90deg) }
 @media (prefers-reduced-motion:reduce) { .ck-open .dv-i { transition:none } }
-.ck-play { flex:none; display:grid; place-items:center; width:var(--tap); height:var(--tap); border-radius:var(--r); border:2px solid var(--ink); background:var(--gold); color:#14110A; transition:transform .12s var(--ease) }
+.ck-play { flex:none; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 12px; font:700 .9375rem var(--font); min-width:var(--tap); height:var(--tap); border-radius:var(--r); border:2px solid var(--ink); background:var(--gold); color:#14110A; transition:transform .12s var(--ease) }
 .ck-play:active { transform:scale(.94) }
 .ck-play.on { background:var(--ink); color:var(--panel-solid); box-shadow:none }
 .ck-d { flex:1; min-width:0; display:flex; align-items:center; gap:10px }
@@ -716,9 +719,11 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-hz button { min-width:46px; min-height:44px; padding:0 6px; border-radius:0; font-size:.875rem; font-weight:600; color:var(--ink); white-space:nowrap }
 .ck-hz button[aria-pressed="true"] { background:var(--gold); color:#14110A }
 /* the slider sits on the season map: one block per month, coloured by crop, a red line under salty months */
-.ck-track { position:relative; flex:1; min-width:0; height:58px }
-.ck-map { position:absolute; left:0; right:0; top:15px; height:14px; border-radius:2px; overflow:hidden; background:var(--bg) }
-.ck-yrs { position:absolute; left:0; right:0; top:40px; height:16px; pointer-events:none }
+.ck-track { position:relative; flex:1; min-width:0; height:76px }
+.ck-map { position:absolute; left:0; right:0; top:10px; height:20px; border-radius:2px; overflow:hidden; background:var(--bg) }
+.ck-yrs { position:absolute; left:0; right:0; top:56px; height:16px; pointer-events:none }
+.ck-mon { position:absolute; left:0; right:0; top:32px; height:18px; pointer-events:none }   /* month marks under the strip (critique 6 F14) */
+.ck-mon b { position:absolute; transform:translateX(-50%); font-size:.875rem; font-weight:600; line-height:18px; color:var(--ink-3); font-variant-numeric:tabular-nums }
 .ck-yrs b { position:absolute; top:0; transform:translateX(-50%); font-size:.875rem; font-weight:600; line-height:16px; color:var(--ink-2); font-variant-numeric:tabular-nums }
 .ck-yrs b.first { transform:none }
 .ck-map i { position:absolute; top:0; bottom:0; border-right:1px solid var(--panel-solid) }
@@ -730,7 +735,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-range { position:absolute; inset:0 0 auto; width:100%; height:44px; margin:0; background:transparent; -webkit-appearance:none; appearance:none; cursor:pointer }
 .ck-range::-webkit-slider-runnable-track { height:44px; background:transparent }
 .ck-range::-moz-range-track { height:44px; background:transparent }
-.ck-range::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; margin-top:9px; border-radius:50%; background:var(--panel-solid); border:3px solid var(--gold-ink); box-shadow:none}
+.ck-range::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; margin-top:7px; border-radius:50%; background:var(--panel-solid); border:3px solid var(--gold-ink); box-shadow:none}
 .ck-range::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:var(--panel-solid); border:3px solid var(--gold-ink); box-shadow:none}
 .ck-range:focus-visible { outline:none } .ck-range:focus-visible::-webkit-slider-thumb { outline:3px solid var(--ink); outline-offset:2px }
 .ck-note { margin:0; font-size:.875rem; line-height:1.4; color:var(--ink-2) }
