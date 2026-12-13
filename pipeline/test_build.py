@@ -220,8 +220,8 @@ def test_confidence():
     L = build.LEVELS
     def lvl(r, nd=nd, sal=good, nh=False, el=False):
         return build.confidence(rots[r], nd, sal, nh, el)[0]
-    # every card with a rest month carries the pest break-credit team estimate (one level); rice3's autumn–winter rice has only fallback figures
-    assert lvl("rice2") == "medium" and lvl("rice3") == "low"
+    # every card with a rest month carries the pest break-credit team estimate (one level); rice3 has no rest month but its soil weights are estimates too
+    assert lvl("rice2") == "medium" and lvl("rice3") == "medium"   # autumn–winter rice now has 3 solid figures (was 1: weak income, Low)
     assert lvl("rice2", None) == "low" and lvl("rice2", sal=dict(good, last_year=2022)) == "low"   # no MODIS; Khanh Hoa-style gap
     assert lvl("rice2", sal=dict(good, seasons=4)) == "low"
     assert lvl("rice_shrimp", nh=True) == "low"                       # fallback income + not here
@@ -313,7 +313,7 @@ def test_profit_figures():
     assert (info["watermelon"]["q"], info["watermelon"]["n"]) == (1, 5) and build.median_profit("watermelon") == 100  # 1 survey figure + 4 fallbacks
     assert (info["maize"]["q"], info["maize"]["n"]) == (1, 1) and build.median_profit("maize") == 100
     assert build.yearly_profit(up("mungbean"), {"months": []}, False, False) is None and build.score_income(None, 95) is None
-    assert info["rice_aw"]["fallback"]                                   # autumn–winter rice still thin: keeps the upland card capped
+    assert (info["rice_aw"]["q"], info["rice_aw"]["fallback"], info["rice_aw"]["n"]) == (3, False, 3)   # autumn–winter rice: survey 27.9, cooperative 27.5, district office 25 (3 news figures left out)
     assert build.median_profit("rice_ws") == statistics.median(f["value"] for f in pf["figures"] if f["key"] == "rice_ws" and not f["fallback"])
 
 
@@ -707,7 +707,7 @@ def test_hls_check_bare_rule():
 
 def test_profit_range():
     """Every card with an income score carries profit_range: lowest <= median <= highest yearly profit (M ₫/ha);
-    the median is the same number the income line uses, and 3 rice crops is the README baseline (≈ 95.4)."""
+    the median is the same number the income line uses, and 3 rice crops is the README baseline (≈ 92.9)."""
     d = json.loads((pathlib.Path(__file__).resolve().parents[1] / "docs/data/sites.json").read_text(encoding="utf-8"))
     def cards(view):
         for c in view["cards"]:
@@ -721,7 +721,7 @@ def test_profit_range():
                     continue
                 assert pr and pr["lo"] <= pr["mid"] <= pr["hi"] and pr["n"] >= 1, (s["id"], c["id"], pr)
     r3 = next(c for c in d["sites"][0]["cards"] if c["id"] == "rice3")
-    assert r3["profit_range"]["mid"] == 95.4, r3["profit_range"]
+    assert r3["profit_range"]["mid"] == 92.9, r3["profit_range"]
 
 
 def test_pest_sources():

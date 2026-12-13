@@ -197,6 +197,36 @@
    }
   },
   {
+   "key": "rice_aw",
+   "value": 27.5,
+   "unit": "crop",
+   "place": "Mỹ Quới cooperative, Cái Bè, Tiền Giang (25–30)",
+   "year": 2023,
+   "kind": "cooperative",
+   "fallback": false,
+   "source": {
+    "title": "Báo Nông nghiệp và Môi trường (16 Oct 2023), Nhìn vào vụ lúa thu đông 2023 [Bài 2]: Vùng hạ chuẩn bị 'mở đồng'",
+    "url": "https://nongnghiepmoitruong.vn/nhin-vao-vu-lua-thu-dong-2023-bai-2-vung-ha-chuan-bi-mo-dong-d364409.html",
+    "note": "Checked 13 Dec 2026 (read in a browser: the site blocks cloud servers). Autumn–winter 2023, Hợp tác xã Mỹ Quới (Hậu Mỹ Bắc B, Cái Bè), 160 ha OM18 and 70 ha ML232 on the cooperative's field: 'Sau khi trừ chi phí, bà con bỏ túi từ 25 – 30 triệu đồng/ha.' The cooperative's deputy director (Phan Văn Ngọc) says profit was over twice the year before. A record-price season (paddy 7,900-8,200 đồng/kg).",
+    "verified": true
+   }
+  },
+  {
+   "key": "rice_aw",
+   "value": 25,
+   "unit": "crop",
+   "place": "Càng Long district, Trà Vinh (at least 25)",
+   "year": 2023,
+   "kind": "government",
+   "fallback": false,
+   "source": {
+    "title": "Báo Nông nghiệp và Môi trường (16 Oct 2023), Nhìn vào vụ lúa thu đông 2023 [Bài 2]: Vùng hạ chuẩn bị 'mở đồng'",
+    "url": "https://nongnghiepmoitruong.vn/nhin-vao-vu-lua-thu-dong-2023-bai-2-vung-ha-chuan-bi-mo-dong-d364409.html",
+    "note": "Checked 13 Dec 2026 (read in a browser). Autumn–winter 2023, the head of Càng Long district's agriculture office (Nguyễn Văn Á, Trưởng phòng NN-PTNT): about 8,300 ha harvesting, yield about 5.5 t/ha, 'Sau khi trừ các chi phí, bà con lãi từ 2,5 triệu đồng/công (1.000m2)'. We read 2.5 million per 1,000 m² as 25 million/ha, a floor (the source says 'từ', from). A record-price season (paddy 8,000-8,200 đồng/kg).",
+    "verified": true
+   }
+  },
+  {
    "key": "st_ws",
    "value": 60,
    "unit": "crop",
