@@ -34,8 +34,8 @@ No `local` calendar added for either pin; nothing here gives months a card could
 - Result: Ba Tri winter-spring (Nov-Feb) matches the Sóc Trăng default already; Vĩnh Lợi stays on it too.
 
 ## Thới Bình / U Minh coverage (13 Dec 2026)
-No long salt record exists for either area, so a pin there would read Low (distant estimate, capped). Distances from the two serving stations: Thới Bình (9.37 N 105.11 E) about 48 km from Sông Đốc and 55 km from Gành Hào; U Minh (9.42 N 104.98 E) about 45 km from Sông Đốc. Both fall in the 25-50 km "distant estimate" band, so every card is capped at Low.
-- Observed series: the Cà Mau shrimp-water notices already give Thới Bình and Lương Thế Trân window stations, but only for the months they read, with a few seasons, and by rule they never serve a point.
+No long salt record exists for either area, so a pin there would read Low (distant estimate, capped). Distances from the two serving stations: Thới Bình (9.37 N 105.11 E) about 47 km from Sông Đốc and 51 km from Gành Hào; U Minh (9.42 N 104.98 E) about 45 km from Sông Đốc. Both fall in the 25-50 km "distant estimate" band, so every card is capped at Low.
+- Observed series: the Cà Mau shrimp-water notices already give a Thới Bình window station, but only for the months they read, with a few seasons, and by rule they never serve a point.
 - Papers found are models, not records: the MIKE 11 Cà Mau Peninsula study (Nguyen et al., E3S Web Conf. 496, 03002, 2024, LJMU repository) validates at four stations and publishes no series; a TCKHTV 2023 paper (747) is about water level. The preprints.org copy and the vjol.info.vn PDF download did not open (403 and a download), so they were not read.
 - The Cái Lớn-Cái Bé sluices make Thới Bình and U Minh fresh-managed, which a model fill cannot show; an observed Thới Bình record would have to come from the Cà Mau hydromet service.
 - Result: nothing to add. A pin there would stay Low and would need a data request to Đài KTTV Cà Mau for a Thới Bình or Cà Mau-city salinity series.
