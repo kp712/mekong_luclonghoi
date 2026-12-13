@@ -19,7 +19,7 @@
 </head>
 <body class="dv-on"><!-- dv-on from the first paint: the dashboard (dash.js) is the start screen -->
 <!-- Full-screen satellite map (map.js renders into #map) -->
-<div id="map" role="region" aria-label="Map of the Mekong Delta coast"></div>
+<div id="map" role="region" aria-label="Map of the Mekong Delta coast" data-al="mapRegion"></div>
 
 <!-- Visual overlay: a soft shade and vignette. Never takes clicks. -->
 <div id="fx" aria-hidden="true">
@@ -36,7 +36,7 @@
 
 
   <div class="tools">
-    <div class="seg" id="langSeg" role="group" aria-label="Language">
+    <div class="seg" id="langSeg" role="group" aria-label="Language" data-al="langG">
       <button type="button" id="lEn" aria-pressed="false" lang="en">EN</button>
       <button type="button" id="lVi" aria-pressed="true" lang="vi">VI</button>
     </div>
