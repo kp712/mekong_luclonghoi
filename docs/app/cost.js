@@ -25,7 +25,7 @@ const Cost = (() => {
     haL: { vi: "Diện tích ruộng (ha)", en: "Field size (ha)" },
     haHint: { vi: "1 công = 0,1 ha", en: "1 công = 0.1 ha" },
     fromField: { vi: (n) => `Theo ruộng đã lưu: ${n}`, en: (n) => `From your saved field: ${n}` },
-    cost: { vi: "Tiền vốn (chi phí sản xuất)", en: "Money to put in (production cost)" },
+    cost: { vi: "Tiền vốn (chi phí sản xuất)", en: "Upfront cost (production cost)" },
     profit: { vi: "Tiền lời", en: "Profit" },
     gross: { vi: "Tiền bán được (ước tính)", en: "Money from the harvest (estimate)" },
     byCrop: { vi: "Vốn từng vụ", en: "Cost per crop" },
@@ -119,7 +119,8 @@ const Cost = (() => {
   }
   /* the face tile: cost and profit for the area, no ranges. The ranges, harvest money, cost per crop, machine/labour
      coverage and sources are extra(c): they sit in the card's fold. */
-  const cell = (lab, v, k, cls, lo, hi) => `<div class="cs-cell ${cls}"><span>${esc(lab)}</span><b>${esc(money(v * k))}</b>${lo != null && hi != null && hi > lo ? `<small>${esc(L(T.range)(money(lo * k), money(hi * k)))}</small>` : ""}</div>`;
+  const unit = (m) => esc(m).replace(/^(\S+)\s(.+)$/, '$1 <span class="u">$2</span>');   /* the unit stays whole under the number (critique 6 F5) */
+  const cell = (lab, v, k, cls, lo, hi) => `<div class="cs-cell ${cls}"><span>${esc(lab)}</span><b>${unit(money(v * k))}</b>${lo != null && hi != null && hi > lo ? `<small>${esc(L(T.range)(money(lo * k), money(hi * k)))}</small>` : ""}</div>`;
   const headOf = (ha) => ha ? L(T.forHa)(num(ha, 2)) : L(T.perHa);
   function box(c) {
     const r = calc(c), { ha } = getHa(), k = ha || 1;

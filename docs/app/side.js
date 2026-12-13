@@ -29,11 +29,11 @@ const Side = (() => {
     legendNote: { vi: "Độ mặn: ước tính từ báo cáo trạm đo, không phải vệ tinh", en: "Salinity: estimate from station reports, not satellite" },
     chosen: { vi: "Khu vực đã chọn", en: "Selected area" },
     monHint: { vi: "Kéo thanh tháng bên dưới để xem tháng khác", en: "Move the month slider below to see another month" },
-    rain: { vi: "Mưa trong tháng", en: "Rain this month" },
+    rain: { vi: "Mưa {m}", en: "Rain in {m}" },
     need: { vi: "Cây cần", en: "Crop needs" },
     rainUp: { vi: "Mưa nhiều hơn nhu cầu nước của cây", en: "Rain is above the crop's water need" },
     rainDown: { vi: "Mưa ít hơn nhu cầu nước của cây", en: "Rain is below the crop's water need" },
-    salt: { vi: "Mặn tháng này", en: "Salt this month" },
+    salt: { vi: "Mặn {m}", en: "Salt in {m}" },
     yes: { vi: "Có", en: "Yes" }, no: { vi: "Không", en: "No" },
     saltSrc: { vi: "Ước tính từ báo cáo trạm đo, không phải vệ tinh", en: "Estimate from station reports, not satellite" },
     crops: { vi: "Số vụ mỗi năm", en: "Crops a year" },
@@ -104,21 +104,21 @@ const Side = (() => {
   }
   function areaHTML(id, m) {
     const c = C(), r = c.site(id), rain = Math.round(r.rain[m]), need = Math.round(r.et0[m]);
-    const salty = r.salt.includes(m + 1), top = Math.max(rain, need, 1);
+    const salty = r.salt.includes(m + 1), top = Math.max(rain, need, 1), mName = Prefs.lang === "vi" ? c.monthsLong()[m].toLowerCase() : c.monthsLong()[m];
     return `<div class="sd-hudh"><p class="sd-eyebrow">${esc(L(T.chosen))}</p><button type="button" class="sd-hudbtn" data-sd="hud" aria-expanded="${hudOpen}">${esc(L(hudOpen ? T.less : T.more))}</button></div>
       <div class="sd-title"><h2 class="sd-h">${esc(c.short(r))}</h2><span class="sd-chip lv-${lvOf(r)}"><i class="sd-dot lv-${lvOf(r)}" aria-hidden="true"></i>${esc(lvName(r))}</span></div>
       <p class="sd-mon"><b>${esc(c.monthsLong()[m])}</b><span>${esc(L(T.monHint))}</span></p>
       <dl class="sd-stats">
-        <div class="sd-stat sd-rain"><dt>${esc(L(T.rain))}</dt>
+        <div class="sd-stat sd-rain"><dt>${esc(L(T.rain).replace("{m}", mName))}</dt>
           <dd><b>${nf(rain)} mm</b><span>${esc(L(T.need))} ~${nf(need)} mm</span></dd>
           <dd class="sd-bars" aria-hidden="true"><i class="r" style="width:${(100 * rain / top).toFixed(1)}%"></i><i class="n" style="width:${(100 * need / top).toFixed(1)}%"></i></dd>
           <dd class="sd-say">${esc(L(rain >= need ? T.rainUp : T.rainDown))}</dd>
           <dd class="sd-src">CHIRPS · ERA5</dd></div>
-        <div class="sd-stat"><dt>${esc(L(T.salt))}</dt>
+        <div class="sd-stat"><dt>${esc(L(T.salt).replace("{m}", mName))}</dt>
           <dd${salty ? ' class="risk"' : ""}><b>${esc(L(salty ? T.yes : T.no))}</b>${salty ? `<span>${esc(lvName(r).toLowerCase())}</span>` : ""}</dd>
           <dd class="sd-src">${esc(L(T.saltSrc))}</dd></div>
         <div class="sd-stat"><dt>${esc(L(T.crops))}</dt>
-          <dd><b>${typeof r.crops === "number" ? nf(r.crops, 1) : "–"}</b><span>${esc(L(T.cropsU))}</span></dd>
+          <dd><b>${typeof r.crops === "number" ? "≈ " + nf(r.crops, 0) : "–"}</b><span>${esc(L(T.cropsU))}</span></dd>
           <dd class="sd-src">${esc(L(T.cropsSrc))}</dd></div>
       </dl>`;
   }

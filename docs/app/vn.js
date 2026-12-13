@@ -70,7 +70,7 @@ const VnMap = (() => {
     you: ["your location", "vị trí của bạn"], locFail: ["Could not get your location.", "Không lấy được vị trí của bạn."],
     osm: ["Place search: OpenStreetMap Nominatim", "Tìm địa điểm: OpenStreetMap Nominatim"],
     chosen: ["Selected area", "Khu vực đã chọn"], details: ["Full details", "Xem đầy đủ"], hideD: ["Hide details", "Ẩn chi tiết"],
-    rainM: ["Rain this month", "Mưa trong tháng"], saltMon: ["Salt this month", "Mặn tháng này"], noData: ["No data", "Chưa có"], seeF: ["See each former province", "Xem từng tỉnh cũ"],
+    rainM: ["Rain in {m}", "Mưa {m}"], saltMon: ["Salt in {m}", "Mặn {m}"], noData: ["No data", "Chưa có"], seeF: ["See each former province", "Xem từng tỉnh cũ"],
     stn: ["{n} station, {k} km", "Trạm {n}, {k} km"], ruleTxt: ["Wet-season rule or fresh bound, not a reading", "Theo quy tắc mùa mưa hoặc ranh ngọt, không phải số đo"], cropsY: ["Crops a year", "Số vụ mỗi năm"], pts: ["{n} points", "{n} điểm"],
     sAvg: ["Average {a} mm · wettest {n} {m} mm", "Trung bình {a} mm · mưa nhiều nhất {n} {m} mm"],
     sBal: ["{n} of {t} places get more rain than crops need", "{n}/{t} nơi có mưa nhiều hơn cây cần"],
@@ -79,6 +79,7 @@ const VnMap = (() => {
   };
   const t = (k, sub) => { let s = (sub ? T[k][sub] : T[k])[lang === "vi" ? 1 : 0]; return s; };
   const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
+  const monName = () => (lang === "vi" ? MONL.vi[mon].toLowerCase() : MONL.en[mon]);   // the slider month by name, so a label never says "this month" for another month (critique 6 F8)
   const num = (v, d = 0) => v == null ? "—" : Number(v).toLocaleString(lang === "vi" ? "vi-VN" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   const nm = (o) => (o && (o[lang] || o.en)) || "";
   const sum = (a) => a.reduce((x, y) => x + y, 0);
@@ -418,8 +419,8 @@ const VnMap = (() => {
     return `<div class="sd-hudh"><p class="sd-eyebrow">${esc(t("chosen"))}</p><button type="button" class="sd-hudbtn" data-vncard="toggle" aria-expanded="${panelOpen}">${esc(t(panelOpen ? "hideD" : "details"))}</button></div>
 <div class="sd-title"><h2 class="sd-h">${esc(nm(view !== "avg" && view !== p.id ? PL[view].name : p.name))}</h2><span class="sd-chip vn-chip"><i class="sg-dot vn-dot-${esc(p.region)}" aria-hidden="true"></i>${esc(nm(D.regions[p.region]).split(" và ")[0].split(" and ")[0])}</span></div>
 <dl class="sd-stats vn-cstats">
-<div class="sd-stat"><dt>${esc(t("rainM"))}</dt><dd><b>${num(rain)} mm</b></dd></div>
-<div class="sd-stat"><dt>${esc(t("saltMon"))}</dt>${sv == null && !avg && modelTxt(o) ? `<dd class="vn-model"><b>${esc(modelTxt(o)[0])}</b><small>${esc(modelTxt(o)[1])}</small></dd>` : sv == null ? `<dd class="vn-nodata"><b>${esc(t("noData"))}</b>${avg ? `<small>${esc(t("seeF"))}</small>` : ""}</dd>` : `<dd><b>${esc((sv ? "" : t("lvlSalt", salOf(o).level) + " · ") + salTxt(sv))}</b><small>${esc(ruleAt(o, mon) ? t("ruleTxt") : fill(t("stn"), { n: salOf(o).station, k: kmText(salOf(o).km) }))}</small></dd>`}</div>
+<div class="sd-stat"><dt>${esc(fill(t("rainM"), { m: monName() }))}</dt><dd><b>${num(rain)} mm</b></dd></div>
+<div class="sd-stat"><dt>${esc(fill(t("saltMon"), { m: monName() }))}</dt>${sv == null && !avg && modelTxt(o) ? `<dd class="vn-model"><b>${esc(modelTxt(o)[0])}</b><small>${esc(modelTxt(o)[1])}</small></dd>` : sv == null ? `<dd class="vn-nodata"><b>${esc(t("noData"))}</b>${avg ? `<small>${esc(t("seeF"))}</small>` : ""}</dd>` : `<dd><b>${esc((sv ? "" : t("lvlSalt", salOf(o).level) + " · ") + salTxt(sv))}</b><small>${esc(ruleAt(o, mon) ? t("ruleTxt") : fill(t("stn"), { n: salOf(o).station, k: kmText(salOf(o).km) }))}</small></dd>`}</div>
 <div class="sd-stat"><dt>${esc(t("cropsY"))}</dt><dd><b>${crops == null ? "–" : num(crops, 1)}</b></dd></div></dl>`;
   }
   document.addEventListener("click", (e) => {

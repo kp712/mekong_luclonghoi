@@ -672,9 +672,9 @@ function vsNow(c, list) {
 const now = (list.find(x => x.c.id === cur) || {}).c;
 if (!now || c.id === cur || typeof Cost === "undefined") return "";
 const ha = Cost.ha(), k = ha || 1, a = Cost.calc(c), b = Cost.calc(now);
-const amt = d => `${d > 0 ? "+" : "−"}${Cost.money(Math.abs(d))}${ha ? "" : "/ha"}`;
+const amt = d => `${Cost.money(Math.abs(d))}${ha ? "" : "/ha"}`;   // more or less is a word in the string, never a bare sign (a "−" read as a loss, critique 6 F6)
 // under 10% of the current figure is within the spread of the published figures: say "about the same"
-const diff = (x, y, key) => x == null || y == null ? t(key + "None") : Math.abs(x - y) < .1 * Math.abs(y) || !Math.round((x - y) * k) ? t(key + "Same") : t(key)(amt(Math.round((x - y) * k)));
+const diff = (x, y, key) => x == null || y == null ? t(key + "None") : Math.abs(x - y) < .1 * Math.abs(y) || !Math.round((x - y) * k) ? t(key + "Same") : t(key)(amt(Math.round((x - y) * k)), x > y);
 const salt = V(site).salt, hurt = m => salt.filter(i => /[RU]/.test((m.months[i - 1] || "-")[0])).length, ds = hurt(now) - hurt(c);
 const parts = [diff(a.profit, b.profit, "vsProfit"), diff(a.partial ? null : a.cost, b.partial ? null : b.cost, "vsCost")];
 if (salt.length) parts.push(ds ? t(ds > 0 ? "vsSaltLess" : "vsSaltMore")(num(Math.abs(ds))) : t("vsSaltSame"));
@@ -785,7 +785,7 @@ const lab = i => { const d = new Date(now.getFullYear(), m0 + i); return lang ==
 const span = (a, b) => a === b ? lab(a) : `${lab(a)} – ${lab(b)}`;
 const code = i => c.cells ? (i < 0 ? c.before : i > 11 ? c.after : c.cells[i].code) : c.months[((m0 + i) % 12 + 12) % 12], salt = V(site).salt, isSalt = i => salt.includes((m0 + i) % 12 + 1);
 $("#planFor").textContent = `${t("planFor")}: ${pick(c.name)} · ${pick(site.name)}`;
-{ let n = document.querySelector("#planNowNote"); if (!n) { $("#planFor").insertAdjacentHTML("afterend", `<p id="planNowNote" class="sd-note" hidden></p>`); n = document.querySelector("#planNowNote") } const msg = typeof Dash !== "undefined" && Dash.formNote ? Dash.formNote() : ""; n.textContent = msg; n.hidden = !msg }   /* a rice field the farmer just named: the plan has no harvest date yet */
+/* the "starts from the general calendar" note now sits under the guessed row itself (critique 6 F11) */
 { let ok = document.querySelector("#planOk"); if (!ok) { $("#planFor").insertAdjacentHTML("beforebegin", `<div id="planOk" class="plan-ok" role="status"></div>`); ok = document.querySelector("#planOk") }
 const sc = (ranked().find(x => x.c.id === c.id) || {}).s, why = (c.why || [])[0];
 const low = c.confidence === "low"; ok.classList.toggle("low", low);
@@ -858,7 +858,7 @@ const rows = runs.map((r, n) => {
   const salt = sm.length ? `<span class="s4-salt" title="${esc(t("s4Salt"))}">${ico("drop", 12)}${esc(t("s4SaltS"))} ${sm.map(([a, b]) => rg(a, b)).join(", ")}</span>` : "";
   const y0 = yr(r.from), y1 = yr(r.to), temp = !n && typeof Dash !== "undefined" && Dash.formNote && Dash.formNote() ? `<span class="s4-tmp">${esc(t("s4Temp"))}</span>` : "";   /* a rice field with no weeks yet: row 1 is a guess */
   return `<li class="s4-st s4k-${k}${n ? "" : " now"}"><span class="s4-ico" aria-hidden="true">${ico(kind, 18)}</span>
-    <span class="s4-b"><span class="s4-l1"><b class="s4-what">${esc(what)}</b>${temp}${salt}</span>${act ? `<span class="s4-act">${esc(act)}</span>` : ""}</span>
+    <span class="s4-b"><span class="s4-l1"><b class="s4-what">${esc(what)}</b>${temp}${salt}</span>${temp || act ? `<span class="s4-act">${esc(temp ? Dash.formNote() : act)}</span>` : ""}</span>
     <span class="s4-when"><b>${rg(r.from, r.to)}</b><small>${n ? (y0 === y1 ? y0 : `${y0}–${y1}`) : esc(t("calNow"))}</small></span></li>`;
 }).join("");
 const keys = [...new Set(runs.filter(r => r.code !== "-").flatMap(r => c.plan[r.code].res || []))].filter(x => SHORT[x]);
