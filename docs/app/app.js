@@ -74,14 +74,14 @@ Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", 
 Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn" });
 Object.assign(STR.en, {
 step1hintTap: "Tap an area on the map to see its typical year and open everything about it.",
-planAuto: "Choose this plan", s4Temp: "Estimate", srcFind: "Filter sources (name, year, place)", dlgDetails: "Details", skipTo: "Skip to content", alArea: "Area", alYear: "Year", alRot: "Rotations", alPlan12: "12-month plan", alPlanView: "Plan view", alLab: "Plan Lab", alClose: "Close", docTitle: "Mekong Rotation Explorer", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
+planAuto: "Choose this plan", s4Temp: "Estimate", srcFind: "Filter sources (name, year, place)", srcG: ["Data and methods", "Studies and papers", "Government and news"], dlgDetails: "Details", skipTo: "Skip to content", alArea: "Area", alYear: "Year", alRot: "Rotations", alPlan12: "12-month plan", alPlanView: "Plan view", alLab: "Plan Lab", alClose: "Close", docTitle: "Mekong Rotation Explorer", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
 curDefault: "Guessed from satellite. Tap to change",
 wDefault: "Starting point: all five count the same. Tap a goal or change a level to set your own.",
 congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figures divided by 10."
 });
 Object.assign(STR.vi, {
 step1hintTap: "Chạm vào một khu vực trên bản đồ để xem một năm điển hình và mở mọi thông tin của khu vực đó.",
-planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", srcFind: "Lọc nguồn (tên, năm, nơi)", dlgDetails: "Chi tiết", skipTo: "Chuyển đến nội dung", alArea: "Khu vực", alYear: "Năm", alRot: "Luân canh", alPlan12: "Kế hoạch 12 tháng", alPlanView: "Cách xem kế hoạch", alLab: "Tự xếp lịch", alClose: "Đóng", docTitle: "Mekong Rotation Explorer: chọn luân canh lúa", poLow: "Độ tin cậy thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng độ tin cậy thấp",
+planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", srcFind: "Lọc nguồn (tên, năm, nơi)", srcG: ["Dữ liệu và phương pháp", "Nghiên cứu và bài báo khoa học", "Cơ quan nhà nước và báo chí"], dlgDetails: "Chi tiết", skipTo: "Chuyển đến nội dung", alArea: "Khu vực", alYear: "Năm", alRot: "Luân canh", alPlan12: "Kế hoạch 12 tháng", alPlanView: "Cách xem kế hoạch", alLab: "Tự xếp lịch", alClose: "Đóng", docTitle: "Mekong Rotation Explorer: chọn luân canh lúa", poLow: "Độ tin cậy thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng độ tin cậy thấp",
 curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
 wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
 congNote: "1 công = 1.000 m² = 1/10 ha. Số cho mỗi công là số mỗi ha chia 10."
@@ -981,7 +981,12 @@ ${r ? `<div class="pp-score g-${r.g}"><b class="pp-word">${esc(t("ppW" + r.g))}<
 const aboutInner = () => `${nasaBadges()}${ABOUT[lang].map(([h, p]) => `<div class="about-item"><h3>${h}</h3><p>${p}</p></div>`).join("")}
 <button type="button" class="ghost-btn" data-open="sources">${esc(t("sourcesTitle")(DATA.sources.length))}</button>
 <p class="disclaimer">${esc(t("disclaimer"))}</p><p class="copy4">${esc(t("copy4"))}</p>`;
-const sourceItems = () => DATA.sources.map((x, i) => `<li id="src-${i + 1}" tabindex="-1">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)} ${x.verified ? "" : `<span class="unv">${t("unverified")}</span>`}</li>`).join("");
+/* Sources grouped by type, Vietnamese first (Ken, 14 Dec 2026). shortcut: type is read from the title and web address, no tag in the data; add a `kind` to the pipeline's source if a guess goes wrong. Numbers stay the citation numbers (value=). */
+const VIET = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+const srcKind = x => /doi\.org|vjol|ctujsvn|journal|banglajol|\(\d{4}\)|et al\.|Tạp chí/i.test(x.title + " " + (x.url || "")) ? 1 : /ERA5|CHIRPS|MODIS|HLS|NOAA|FAO|SoilGrids|IMERG|SEAS5|NASA|Open-Meteo|AppEEARS|geoBoundaries|OCHA|OpenStreetMap|RONI|FPMA/.test(x.title) ? 0 : 2;
+const sourceItems = () => [0, 1, 2].map(k => {
+const rows = DATA.sources.map((x, i) => [x, i]).filter(([x]) => srcKind(x) === k).sort((a, b) => VIET.test(b[0].title) - VIET.test(a[0].title) || a[1] - b[1]);
+return rows.length ? `<li class="src-h" role="presentation">${esc(t("srcG")[k])} (${rows.length})</li>` + rows.map(([x, i]) => `<li id="src-${i + 1}" value="${i + 1}" tabindex="-1"><span lang="${VIET.test(x.title) ? "vi" : "en"}">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</span> ${x.verified ? "" : `<span class="unv">${t("unverified")}</span>`}</li>`).join("") : "" }).join("");
 const inShell = sel => has(sel) && !document.querySelector("#mBody").contains(document.querySelector(sel));
 function openAbout() {
 if (inShell("#aboutBox")) { $("#aboutBody").innerHTML = aboutInner(); $("#aboutH").textContent = t("aboutH"); $("#aboutH").setAttribute("tabindex", "-1"); openModal("", "about", "aboutH", "#aboutBox"); setTimeout(() => $("#aboutH").focus({ preventScroll: true }), 30); return }
@@ -989,11 +994,11 @@ openModal(`<div class="about"><h2 id="aboutH" tabindex="-1">${esc(t("aboutH"))}<
 <button type="button" class="ghost-btn" data-open="sources">${esc(t("sourcesTitle")(DATA.sources.length))}</button>
 <p class="disclaimer">${esc(t("disclaimer"))}</p><p class="copy4">${esc(t("copy4"))}</p></div>`, "about", "aboutH");
 }
-document.addEventListener("input", e => { if (e.target.id !== "srcFind") return; const q = e.target.value.trim().toLowerCase(); $$("#sourceList li").forEach(li => { li.hidden = !!q && !li.textContent.toLowerCase().includes(q) }) });   /* 100+ sources: a plain text filter */
+document.addEventListener("input", e => { if (e.target.id !== "srcFind") return; const q = e.target.value.trim().toLowerCase(); let h = null, any = false; $$("#sourceList li").forEach(li => { if (li.classList.contains("src-h")) { if (h) h.hidden = !any; h = li; any = false; return } li.hidden = !!q && !li.textContent.toLowerCase().includes(q); any = any || !li.hidden }); if (h) h.hidden = !any });   /* 100+ sources: a plain text filter */
 function openSources(n) {
 if (inShell("#sourcesBox")) { $("#sourceList").innerHTML = sourceItems(); { const f = $("#srcFind"); f.placeholder = t("srcFind"); f.setAttribute("aria-label", t("srcFind")); f.value = "" } $("#sourcesH").textContent = t("sourcesTitle")(DATA.sources.length); $("#sourcesH").setAttribute("tabindex", "-1"); openModal("", "sources", "sourcesH", "#sourcesBox"); setTimeout(() => $("#sourcesH").focus({ preventScroll: true }), 30) }
 else openModal(`<div class="sources"><h2 id="sourcesH" tabindex="-1">${esc(t("sourcesTitle")(DATA.sources.length))}</h2>
-<input type="search" id="srcFind" class="src-find" autocomplete="off" aria-controls="sourceList" placeholder="${esc(t("srcFind"))}" aria-label="${esc(t("srcFind"))}"><ol id="sourceList">${DATA.sources.map((x, i) => `<li id="src-${i + 1}" tabindex="-1">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)} ${x.verified ? "" : `<span class="unv">${t("unverified")}</span>`}</li>`).join("")}</ol>
+<input type="search" id="srcFind" class="src-find" autocomplete="off" aria-controls="sourceList" placeholder="${esc(t("srcFind"))}" aria-label="${esc(t("srcFind"))}"><ol id="sourceList">${sourceItems()}</ol>
 <p class="disclaimer">${esc(t("disclaimer"))}</p></div>`, "sources", "sourcesH");
 if (n) setTimeout(() => { const li = document.querySelector("#src-" + n); if (!li) return;
 li.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); li.focus({ preventScroll: true });
@@ -1178,7 +1183,7 @@ if (!has("#setBody")) return;
 const seg = (attr, items, pressed) => `<div class="seg" role="group">${items.map(([v, txt, id]) => `<button type="button" ${id ? `id="${id}" ` : ""}data-${attr}="${v}" aria-pressed="${pressed(v)}">${txt}</button>`).join("")}</div>`;
 const size = root.classList.contains("big") ? "big" : root.classList.contains("small") ? "small" : "n", lite = document.body.classList.contains("calm");
 const pe = document.querySelector("#setPanel > .eyebrow"); if (pe) pe.textContent = tt("settings");
-$("#setBody").innerHTML = `<button type="button" class="btn" id="setClose">${esc(t("drawerClose"))}</button><p class="set-note">${esc(t("setNote"))}</p>
+$("#setBody").innerHTML = `<button type="button" class="icon-btn" id="setClose" aria-label="${esc(t("drawerClose"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="set-note">${esc(t("setNote"))}</p>
 <div class="set-row"><span class="set-cap">${esc(tt("text"))}</span><div class="seg textsize" role="group" aria-label="${esc(tt("size"))}">${[["small", "A−"], ["n", "A"], ["big", "A+"]].map(([v, x]) => `<button type="button" data-size="${v}" aria-label="${x}" aria-pressed="${v === size}">${x}</button>`).join("")}</div><small class="set-hint">${esc(t("h_text"))}</small></div>
 <div class="set-row"><span class="set-cap">${esc(tt("theme"))}</span>${seg("thm", [["light", esc(tt("thLight"))], ["dark", esc(tt("thDark"))], ["auto", esc(tt("thAuto"))]], v => v === (root.dataset.theme || "auto"))}<small class="set-hint">${esc(t("h_theme"))}</small></div>
 <div class="set-row"><span class="set-cap">${esc(tt("motion"))}</span>${seg("motion", [["anim", esc(tt("anim"))], ["lite", esc(tt("lite"))]], v => (v === "lite") === lite)}<small class="set-hint">${esc(t("h_motion"))}</small></div>

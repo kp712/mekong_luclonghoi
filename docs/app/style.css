@@ -252,7 +252,7 @@ body.has-site .fx-shade { opacity: .35 }
 }
 #gearBtn[aria-expanded="true"] + #setPanel { display: block; animation: popIn .22s var(--ease) }
 #setPanel > .eyebrow { margin-bottom: .75rem; color: var(--ink); font-size: 1.375rem; font-weight: 800; letter-spacing: 0; text-transform: none }   /* a page title, like Khác and Ruộng của tôi */
-#setClose { justify-self: end; width: auto }
+#setClose { position: absolute; top: .5rem; right: .5rem; background: var(--panel-solid) }   /* the same top-right X as every dialog (critique 7 F26) */
 #setBody { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem }   /* minmax(0,…): a wide child must not stretch the panel past the screen at 320 px */
 #setBody .seg { width: 100% }
 #setBody .seg button { flex: 1; min-width: 0; min-height: 44px }
@@ -1447,6 +1447,7 @@ body.field-mode .track { display: none }
 #sourceList li { font-size: .875rem; line-height: 1.5; padding: .2rem .3rem; border-radius: 2px; overflow-wrap: anywhere }
 .src-find { width: 100%; min-height: 44px; margin: 0 0 .75rem; padding: 0 .75rem; border: 2px solid var(--ink); border-radius: var(--r); background: var(--panel-solid); color: var(--ink); font: inherit }
 #sourceList li a { color: var(--ink); text-decoration-color: var(--gold-ink) }
+#sourceList li.src-h { list-style: none; margin: .6rem 0 0 -1.4rem; font-weight: 700; color: var(--ink) }
 #sourceList li.flash { background: var(--gold-soft); outline: 1px solid var(--gold-ink) }
 .unv { color: var(--ink-3); font-size: .875rem }
 .f-cong { font-size: .875rem; color: var(--ink-3) }
@@ -1588,6 +1589,7 @@ details.fold[open] > summary::after { transform: rotate(-135deg) }
 .pl-view { margin: 13px 0 0; font: 500 .875rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink) }
 
 /* choice buttons: area chips and starting plans */
+.pl-fixed { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 }
 .pl-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
 .pl-chip, .pl-opt { display: flex; align-items: center; gap: 10px; min-height: 52px; min-width: 0; padding: 8px 12px; border: 1px solid var(--line-2) !important; border-radius: var(--r); background: var(--panel-solid) !important; text-align: left; transition: border-color .2s, background .2s }
 .pl-chip { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px }

@@ -35,7 +35,7 @@
 .vn-note { font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
 .vn-pill { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: var(--r); background: var(--panel-solid); box-shadow: none; font-weight: 600; font-size: 14px; }
 .vn-pill em { font-style: normal; font-weight: 500; color: var(--ink-2); }
-.vn-x { width: 40px; height: 40px; border-radius: var(--r); color: var(--ink-2); font-size: 16px; }
+.vn-x { width: 44px; height: 44px; border-radius: var(--r); color: var(--ink-2); font-size: 16px; }
 .vn-x:hover { background: var(--gold-soft); color: var(--ink); }
 .vn-pill:focus-visible, .vn-x:focus-visible, .vn-key select:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
 

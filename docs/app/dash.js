@@ -372,6 +372,7 @@ const Dash = (() => {
       ${planNo(f)}
       ${monthStrip(f, c)}
       ${d.clash.length ? `<div class="s-card s-warn a-warn">${ic("warn", 26)}<div><b>${esc(T("clash")(d.clash))}</b></div></div>` : ""}
+      <nav class="a-jump" aria-label="${esc(T("jumpH"))}">${[["salt", "jSalt"], ["money", "jMoney"], ["chart", "jChart"], ["rank", "jRank"], ["rib", "jRib"], ["yrs", "jYrs"]].map(([k, l]) => `<button type="button" data-dvjump="${k}">${esc(T(l))}</button>`).join("")}</nav>
       <p class="a-tip">${ic("expand", 14)}${esc(T("tapTile"))}</p>
       <div class="a-grid${dataMore ? " more" : ""}">
         ${tile("job", "a-g5", esc(T("monthOn")(m + 1)), `<p class="a-job">${iconOf(c.months[m])}<b>${esc(d.job)}</b></p><p class="a-mut">${esc(T("nextM")(d.nm + 1))}: ${esc(jobAt(c, d.nm))}</p>`, "")}
@@ -390,7 +391,7 @@ const Dash = (() => {
         ${nino ? tile("nino", "a-g10 hot", esc(T("ninoH")), `${ninoPct()}<p class="a-mut">${esc(T("ninoNote"))}</p>`, "NOAA CPC") : ""}
       </div>
       <button type="button" class="btn a-morebtn" data-datamore aria-expanded="${dataMore}">${esc(T(dataMore ? "dataLess" : "dataMore"))}</button>
-      <details class="fold a-yrs-fold"${Folds.attrs("years")}><summary>${esc(T("yrsH"))}</summary>${yearsBlock(f)}</details>
+      <details class="fold a-yrs-fold" id="dvYrsFold"${Folds.attrs("years")}><summary>${esc(T("yrsH"))}</summary>${yearsBlock(f)}</details>
       <details class="fold a-yrs-fold"${Folds.attrs("extras")}><summary>${esc(T("extrasH"))}</summary><div class="a-duo">${remindCard(f)}${progressCard(f)}${suggestions(f)}</div></details>
       <div class="dv-acts a-acts"><button type="button" class="btn gold" data-dv="choose">${ic("swap", 16)}<span>${esc(T("change"))}</span></button><button type="button" class="btn" data-dv="plan">${ic("cal", 16)}<span>${esc(T("tapPlanS"))}</span></button><button type="button" class="btn" data-dv="paper">${ic("print", 16)}<span>${esc(T("print"))}</span></button>
         <button type="button" class="btn" data-dv="editmap">${ic("map", 16)}<span>${esc(T("editMap"))}</span></button><button type="button" class="btn" data-dv="opts">${ic("edit", 16)}<span>${esc(T("editAns"))}</span></button><button type="button" class="btn" data-open="sources"><span>${esc(T("sources"))}</span></button></div>
@@ -464,19 +465,19 @@ const Dash = (() => {
       case "money": { const top = d.r.slice(0, 5).map(({ c: y }) => ({ y, p: profit(y) })).filter((x) => x.p), mx = Math.max(1, ...top.map((x) => x.p.hi));
         return `${d.mon ? `<div class="z-hero"><p class="a-num big">${d.mon.per}<small> ${esc(T("perHaS"))}</small></p><div>${rangeBar(d.shown)}${d.mon.tot ? `<p class="a-mut">${esc(d.mon.tot)}</p>` : ""}</div></div>` : `<p class="a-mut">${esc(T("noMoney"))}</p>`}
         ${d.p && d.pe && d.p.mid !== d.pe.mid ? `<p class="a-mut">${esc(T("years").typical)}: <b>${cong(d.p.mid)}</b> · ${esc(T("years").elnino)}: <b>${cong(d.pe.mid)}</b> ${esc(T("perHaS"))}</p>` : ""}
-        <h5 class="z-h">${esc(T("cmpH"))}</h5><ul class="z-bars">${top.map(({ y, p }) => `<li class="${y.id === f.rot ? "cur" : ""}"><span>${esc(L(y.name))}</span><i><b style="left:${(p.lo / mx * 100).toFixed(1)}%;width:${((p.hi - p.lo) / mx * 100).toFixed(1)}%"></b><u style="left:${(p.mid / mx * 100).toFixed(1)}%"></u></i><em>${cong(p.mid)}</em></li>`).join("")}</ul>
+        <h4 class="z-h">${esc(T("cmpH"))}</h4><ul class="z-bars">${top.map(({ y, p }) => `<li class="${y.id === f.rot ? "cur" : ""}"><span>${esc(L(y.name))}</span><i><b style="left:${(p.lo / mx * 100).toFixed(1)}%;width:${((p.hi - p.lo) / mx * 100).toFixed(1)}%"></b><u style="left:${(p.mid / mx * 100).toFixed(1)}%"></u></i><em>${cong(p.mid)}</em></li>`).join("")}</ul>
         <p class="a-src">${esc(srcM("moneySrc"))}</p>`; }
       case "job": { const code = c.months[m], r = code === "-" ? null : DATA.resources[resKey(c, code)];
         return `<div class="z-hero"><span class="z-big">${ic({ R: "rice", S: "shrimp", U: "upland" }[code[0]] || "fallow", 44)}</span><div><p class="a-job"><b>${esc(d.job)}</b></p><p class="a-mut">${esc(cropName(c, code))}</p></div></div>
         ${r ? `<dl class="z-dl"><div><dt>${ic("seed", 18)}${esc(T("seed"))}</dt><dd>${esc(L(r.seed))}</dd></div>${r.fertiliser && fertW(r.fertiliser) ? `<div><dt>${ic("drop", 18)}${esc(T("fert"))}</dt><dd>${chem(esc(fertW(r.fertiliser)))}</dd></div>` : ""}</dl>${r.src && r.src.length ? `<p class="a-src">${esc(T("seedSrc"))} ${srcLinks(r.src)}</p>` : ""}
-          <h5 class="z-h">${esc(T("steps"))}</h5><ol class="z-steps">${(r.steps || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>` : ""}
-        <h5 class="z-h">${esc(T("nextM")(d.nm + 1))}</h5><p class="a-job sm">${iconOf(c.months[d.nm])}<span>${esc(jobAt(c, d.nm))}</span></p><p class="a-src">${esc(T("ask"))}</p>`; }
+          <h4 class="z-h">${esc(T("steps"))}</h4><ol class="z-steps">${(r.steps || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>` : ""}
+        <h4 class="z-h">${esc(T("nextM")(d.nm + 1))}</h4><p class="a-job sm">${iconOf(c.months[d.nm])}<span>${esc(jobAt(c, d.nm))}</span></p><p class="a-src">${esc(T("ask"))}</p>`; }
       case "scores": return `<div class="a-bars z-sc">${SK.map((q) => { const v = c.scores[q]; return `<div><span>${esc(T("sc")[q])}</span><i><b style="width:${v == null ? 0 : (v - 1) / 4 * 100}%"></b></i><em>${v == null ? "–" : nf(v, 1)}</em></div>` }).join("")}</div>
-        <h5 class="z-h">${esc(T("whyScores"))}</h5><ul class="z-why">${(c.why || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ul>${whyFit(c, f)}<p class="a-src">${esc(T("scSrc"))}</p>`;
+        <h4 class="z-h">${esc(T("whyScores"))}</h4><ul class="z-why">${(c.why || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ul>${whyFit(c, f)}<p class="a-src">${esc(T("scSrc"))}</p>`;
       case "nums": { const nd = (nino && s.el && s.el.ndvi) || s.ndvi || [], mr = Math.max(1, ...d.rainA, ...d.et0A);
-        return `<h5 class="z-h">${esc(T("rainNeed"))}</h5><div class="z-rn">${[...Array(12)].map((_, i) => `<button type="button" class="${i === m ? "on" : ""}" data-dvsel="${i}" aria-label="${esc(MLONG(i))}"><i class="r" style="height:${(d.rainA[i] / mr * 100).toFixed(0)}%"></i><i class="n" style="bottom:${(d.et0A[i] / mr * 100).toFixed(0)}%"></i><span>${MS()[i]}</span></button>`).join("")}</div>
+        return `<h4 class="z-h">${esc(T("rainNeed"))}</h4><div class="z-rn">${[...Array(12)].map((_, i) => `<button type="button" class="${i === m ? "on" : ""}" data-dvsel="${i}" aria-label="${esc(MLONG(i))}"><i class="r" style="height:${(d.rainA[i] / mr * 100).toFixed(0)}%"></i><i class="n" style="bottom:${(d.et0A[i] / mr * 100).toFixed(0)}%"></i><span>${MS()[i]}</span></button>`).join("")}</div>
         <p class="a-key"><span><i class="k rn"></i>${esc(T("rainM"))} (CHIRPS)</span><span><i class="k lf"></i>${esc(T("needH"))} (ERA5)</span></p>
-        ${nd.length ? `<h5 class="z-h">${esc(T("ndviH"))}</h5><div class="z-nd">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%" title="${MS()[i]}: ${v == null ? "–" : nf(v, 2)}"></i>`).join("")}</div><p class="a-mut">${esc(T("seen")(nf(s.crops, 1)))}</p>` : ""}`; }
+        ${nd.length ? `<h4 class="z-h">${esc(T("ndviH"))}</h4><div class="z-nd">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%" title="${MS()[i]}: ${v == null ? "–" : nf(v, 2)}"></i>`).join("")}</div><p class="a-mut">${esc(T("seen")(nf(s.crops, 1)))}</p>` : ""}`; }
       case "rank": return `<div class="dv-opts-list">${d.r.map(({ c: y, s: sc, no }) => `<div class="dv-optc${y.id === f.rot ? " cur" : ""}${no ? " no" : ""}"><div class="dv-optt"><b>${esc(L(y.name))}</b>${no ? `<small class="a-no">${esc(T("notHere"))}</small>` : ""}<small>${esc(L(y.calendar))}</small><span class="sd-chip">${esc(T("fit"))} ${nf(sc, 1)}/5</span>${whyFit(y, f)}</div>
         ${y.id === f.rot ? `<span class="sd-chip lv-low">${esc(T("current"))}</span>` : `<button type="button" class="btn${y.id === (d.r.find((x) => !x.no) || {c: {}}).c.id ? " gold" : ""}" data-use="${y.id}">${esc(T("use"))}</button>`}</div>`).join("")}</div><p class="a-src">${esc(T("rankSrc"))}</p>`;
       case "rib": return `${ribbon(f, c)}<p class="sd-note">${esc(T("tapMonth"))}</p>${planTable(f, c)}<p class="a-src">${esc(T("est"))}</p>`;
@@ -484,7 +485,7 @@ const Dash = (() => {
         return `${ninoPct()}<p class="a-mut">${esc(L(DATA.outlook && DATA.outlook.text))}</p>
         ${ty && ty.nino ? `<dl class="a-kpi z-kpi"><div><dt>${esc(T("peakH"))} · ${esc(T("years").typical)}</dt><dd>${ppt(ty.peak, 1)}</dd></div><div><dt>${esc(T("peakH"))} · El Niño</dt><dd>${ppt(ty.nino.peak, 1)}</dd></div>
           <div><dt>${esc(T("saltMs"))} · ${esc(T("years").typical)}</dt><dd class="sm">${(ty.salt || []).map((x) => "T" + x).join(", ") || "–"}</dd></div><div><dt>${esc(T("saltMs"))} · El Niño</dt><dd class="sm">${(ty.nino.salt || []).map((x) => "T" + x).join(", ") || "–"}</dd></div></dl>` : ""}
-        <h5 class="z-h">${esc(T("rainCmp"))}</h5><div class="z-cmp">${MS().map((t, i) => `<div><i class="a" style="height:${((tr[i] || 0) / mr * 100).toFixed(0)}%"></i><i class="b" style="height:${((er[i] || 0) / mr * 100).toFixed(0)}%"></i><span>${t}</span></div>`).join("")}</div>
+        <h4 class="z-h">${esc(T("rainCmp"))}</h4><div class="z-cmp">${MS().map((t, i) => `<div><i class="a" style="height:${((tr[i] || 0) / mr * 100).toFixed(0)}%"></i><i class="b" style="height:${((er[i] || 0) / mr * 100).toFixed(0)}%"></i><span>${t}</span></div>`).join("")}</div>
         <p class="a-key"><span><i class="k lr"></i>${esc(T("years").typical)}</span><span><i class="k th"></i>${esc(T("years").elnino)}</span></p><p class="a-src">NOAA CPC · CHIRPS · ${esc(T("est"))}</p>`; }
     }
     return "";
@@ -729,7 +730,7 @@ const Dash = (() => {
     afterL: (n, d) => `Sau đó: ${n}, bắt đầu ≈ ${d}`, afterRest: (r) => `nghỉ ${r}`, afterNone: "Sau đó: cho ruộng nghỉ", restFrom: (d) => `nghỉ từ ${d}`,
     heroSrc0: "Ngày là ước tính từ lịch vụ và số tuần bạn nhập.", heroSrc: "Ngày là ước tính từ lịch vụ và số tuần bạn nhập. Lúa 90–100 ngày; bón thúc 7–10, 18–22, 38–42 ngày sau sạ; rút nước 7–15 ngày trước gặt (hướng dẫn kỹ thuật).",
     mk: { top1: "Bón thúc lần 1", top2: "Bón thúc lần 2", top3: "Bón thúc lần 3", drain: "Rút nước trước khi gặt" },
-    todoH: "Việc cần làm", seedSrc: "Nguồn của lượng giống và phân:", flSort: "Xếp theo việc gấp: nước mặn trước, rồi ngày gần nhất.", dataMore: "Xem thêm số liệu", dataLess: "Ẩn bớt số liệu", flGuess: "tạm tính", hxSim: "Xem trước", flActH: "Làm gì với ruộng này", hxKey: "Vạch trên thanh: bón thúc, rút nước", todoTemp: "Tạm tính theo lịch chung của khu vực, đến khi bà con cho biết ruộng đang ở đâu.", todoNow: (m) => `Tháng ${m}`, todoNext: (m) => `Tháng ${m}`, planL: "Cách trồng",
+    todoH: "Việc cần làm", seedSrc: "Nguồn của lượng giống và phân:", flSort: "Xếp theo việc gấp: nước mặn trước, rồi ngày gần nhất.", jumpH: "Đến mục", jSalt: "Độ mặn", jMoney: "Tiền lời", jChart: "Mặn và mưa theo tháng", jRank: "Cách trồng khác", jRib: "Lịch 12 tháng", jYrs: "Nhiều năm", dataMore: "Xem thêm số liệu", dataLess: "Ẩn bớt số liệu", flGuess: "tạm tính", hxSim: "Xem trước", flActH: "Làm gì với ruộng này", hxKey: "Vạch trên thanh: bón thúc, rút nước", todoTemp: "Tạm tính theo lịch chung của khu vực, đến khi bà con cho biết ruộng đang ở đâu.", todoNow: (m) => `Tháng ${m}`, todoNext: (m) => `Tháng ${m}`, planL: "Cách trồng",
     pestH: "Sâu bệnh tháng này", pestLv: { lo: "Thấp", mid: "Vừa", hi: "Cao" }, pestWord: (l) => `Áp lực sâu bệnh: ${l}`,
     pestWho: { R: "Rầy nâu trên lúa", S: "Bệnh tôm khi trời nóng", U: "Sâu hại cây màu", "-": "Ruộng nghỉ" },
     pestWhy: { R: (t) => `Nhiệt độ trung bình ${t} °C. Rầy nâu phát triển đủ ở 25–30 °C, không lớn được ở 20 °C và 35 °C.`, S: (h) => `${h} ngày từ 35 °C trở lên trong tháng. Không có ngày nào thì vẫn tính mức nền (ước tính của nhóm).`, U: "Chưa có số liệu sâu cây màu theo nhiệt độ, nên tính ở mức cao.", "-": "Không có lúa trong ruộng: vòng đời rầy nâu bị cắt." },
@@ -769,7 +770,7 @@ const Dash = (() => {
     afterL: (n, d) => `Then: ${n}, starting ≈ ${d}`, afterRest: (r) => `rest ${r}`, afterNone: "Then: the field rests", restFrom: (d) => `rest from ${d}`,
     heroSrc0: "Dates are estimates from the crop calendar and the weeks you entered.", heroSrc: "Dates are estimates from the crop calendar and the weeks you entered. Rice takes 90–100 days; top-dress at 7–10, 18–22 and 38–42 days after sowing; drain 7–15 days before harvest (technical guide).",
     mk: { top1: "First top-dressing", top2: "Second top-dressing", top3: "Third top-dressing", drain: "Drain before harvest" },
-    todoH: "What to do", seedSrc: "Source of the seed and fertiliser amounts:", flSort: "Most urgent first: salty water, then the nearest date.", dataMore: "Show more figures", dataLess: "Show fewer figures", flGuess: "rough guess", hxSim: "Preview", flActH: "What to do with this field", hxKey: "Marks on the bar: top-dressing, draining", todoTemp: "A rough guess from the area's usual calendar, until you tell us where the field is now.", todoNow: (m) => MLONG(m - 1), todoNext: (m) => MLONG(m - 1), planL: "Rotation",
+    todoH: "What to do", seedSrc: "Source of the seed and fertiliser amounts:", flSort: "Most urgent first: salty water, then the nearest date.", jumpH: "Jump to", jSalt: "Salt", jMoney: "Profit", jChart: "Salt and rain by month", jRank: "Other plans", jRib: "12-month calendar", jYrs: "Several years", dataMore: "Show more figures", dataLess: "Show fewer figures", flGuess: "rough guess", hxSim: "Preview", flActH: "What to do with this field", hxKey: "Marks on the bar: top-dressing, draining", todoTemp: "A rough guess from the area's usual calendar, until you tell us where the field is now.", todoNow: (m) => MLONG(m - 1), todoNext: (m) => MLONG(m - 1), planL: "Rotation",
     pestH: "Pests this month", pestLv: { lo: "Low", mid: "Medium", hi: "High" }, pestWord: (l) => `Pest pressure: ${l}`,
     pestWho: { R: "Brown planthopper on rice", S: "Shrimp disease in hot spells", U: "Upland crop pests", "-": "Field resting" },
     pestWhy: { R: (t) => `Mean temperature ${t} °C. Brown planthoppers develop fully at 25–30 °C and fail to grow at 20 °C and 35 °C.`, S: (h) => `${h} days at or above 35 °C this month. With none, a base level still counts (team estimate).`, U: "No temperature data for upland pests yet, so it counts as high.", "-": "No rice in the field: the brown planthopper cycle is broken." },
@@ -1161,6 +1162,13 @@ const Dash = (() => {
     if (!e.target.closest) return;
     const nb = e.target.closest("[data-dvnav]"); if (nb) { const v = nb.dataset.dvnav; if (nb.getAttribute("aria-disabled") === "true") { try { App.toast(T("navNeed")) } catch (x) {} return } Sim.stop(); if (v === "plan+") { const f = fieldSel(); return toMap(f && f.demo ? null : f, true) }   /* the planner knows only saved fields, not the sample */ return go(v) }
     if (e.target.closest("[data-datamore]")) { dataMore = !dataMore; return render() }
+    const jb = e.target.closest("[data-dvjump]");   /* the Data page's jump row: scroll to a tile, opening what is hidden on a phone (critique 7 F19) */
+    if (jb) {
+      const k = jb.dataset.dvjump, tl = () => (k === "yrs" ? document.getElementById("dvYrsFold") : document.querySelector(`.a-t[data-zoom="${k}"]`));
+      if (!tl() || !tl().offsetParent) { dataMore = true; render() }
+      const el = tl(); if (!el) return; if (k === "yrs") el.open = true;
+      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); el.tabIndex = -1; el.focus({ preventScroll: true }); return
+    }
     if (e.target.closest("#ckOpen")) { ckOpen = !ckOpen; if (!ckOpen) Sim.stop(); return paintClock() }
     if (e.target.closest("#ckPlay")) return Sim.playing() ? Sim.stop() : Sim.play();
     const fl = e.target.closest("#ckPrev, #ckNext"); if (fl) { Sim.stop(); Sim.to(Sim.week() + (fl.id === "ckNext" ? 1 : -1), false); return }
@@ -1197,8 +1205,7 @@ const Dash = (() => {
     curSite = f.site; curNino = isNino(f);
     sheet(`<h2>${esc(lang() === "vi" ? "Tháng " + (m + 1) : "Month " + (m + 1))}: ${esc(cropName(c, code))}</h2><p class="dv-job sm">${iconOf(code)}<span>${esc(jobAt(c, m))}</span></p>
       ${r ? `<dl class="dv-dl"><dt>${esc(T("seed"))}</dt><dd>${esc(L(r.seed))}</dd>${r.fertiliser && fertW(r.fertiliser) ? `<dt>${esc(T("fert"))}</dt><dd>${chem(esc(fertW(r.fertiliser)))}</dd>` : ""}</dl><p class="sd-k">${esc(T("steps"))}</p><ol class="dv-steps">${(r.steps || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>` : ""}
-      <div class="dv-salt"><span class="sd-dot lv-${LVC[lv]}"></span><div><b>${esc(T("lv")[lv])}${code[0] === "R" || code[0] === "U" ? `: ${esc(T("lvD")[lv])}` : ""}</b><small>${esc(T("est"))}</small></div></div>
-      <button type="button" class="btn gold dv-full" data-dv="close">${esc(T("close"))}</button>`);
+      <div class="dv-salt"><span class="sd-dot lv-${LVC[lv]}"></span><div><b>${esc(T("lv")[lv])}${code[0] === "R" || code[0] === "U" ? `: ${esc(T("lvD")[lv])}` : ""}</b><small>${esc(T("est"))}</small></div></div>`);
   }
 
   /* ---------------- print: a 12-month farm calendar on paper, one box per month, icons for every job ---------------- */
