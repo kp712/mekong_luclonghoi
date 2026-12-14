@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="app/vn.css">
 </head>
 <body class="dv-on"><!-- dv-on from the first paint: the dashboard (dash.js) is the start screen -->
+<a class="skip-link" href="#" data-t="skipTo">Skip to content</a>
 <!-- Full-screen satellite map (map.js renders into #map) -->
 <div id="map" role="region" aria-label="Map of the Mekong Delta coast" data-al="mapRegion"></div>
 
@@ -81,15 +82,15 @@
       <p id="dSub" class="eyebrow">Area · Long Phú</p>
       <h2 id="dTitle" data-t="navArea">Area</h2>
     </div>
-    <button type="button" class="icon-btn" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="icon-btn" id="dClose" aria-label="Close" data-al="alClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </header>
   <div class="d-prog" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <div class="d-body" tabindex="0" role="region" aria-labelledby="dTitle">
-    <section class="view on" id="v1" aria-label="Area">
+    <section class="view on" id="v1" aria-label="Area" data-al="alArea">
       <div id="areaHead"><p class="eyebrow">Selected area</p><p class="ph-big">Long Phú</p></div>
       <details class="fold" data-fold="area" id="areaFold"><summary data-t="foldArea">See the area's numbers</summary>
-        <div class="seg" id="modeSeg" role="group" aria-label="Year">
+        <div class="seg" id="modeSeg" role="group" aria-label="Year" data-al="alYear">
           <button type="button" data-mode="typical" aria-pressed="true" data-t="modeTypical">Typical year</button>
           <button type="button" data-mode="elnino" aria-pressed="false" data-t="modeElnino">El Niño year</button>
           <button type="button" data-mode="latest" aria-pressed="false" data-t="modeLatest">Latest 12 months</button>
@@ -103,7 +104,7 @@
       </details>
     </section>
 
-    <section class="view" id="v3" aria-label="Rotations">
+    <section class="view" id="v3" aria-label="Rotations" data-al="alRot">
       <p id="common" hidden></p>
       <details class="fold" id="prio" data-fold="prio"><summary data-t="foldPrio">Change what matters to you</summary>
         <div id="sliders" class="sliders"><p class="ph">4 priority sliders</p></div>
@@ -116,7 +117,7 @@
       <div id="cards" class="cards"><p class="ph">Rotation cards</p></div>
     </section>
 
-    <section class="view" id="v4" aria-label="12-month plan" data-pv="cal">
+    <section class="view" id="v4" aria-label="12-month plan" data-pv="cal" data-al="alPlan12">
       <p id="planFor" class="eyebrow">Plan for · Long Phú</p>
       <div class="plan-tools">
         <button type="button" class="btn" id="printPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/></svg><span data-t="printPlan">Print or save as PDF</span></button>
@@ -126,7 +127,7 @@
       </div>
       <p id="planWarn" class="warn" hidden></p>
       <details class="fold" data-fold="plan" id="planFold"><summary data-t="foldPlan">See the detailed calendar</summary>
-      <div class="seg" id="planView" role="group" aria-label="Plan view">
+      <div class="seg" id="planView" role="group" aria-label="Plan view" data-al="alPlanView">
         <button type="button" data-pv="cal" aria-pressed="true"><span data-t="calView">Calendar</span></button>
         <button type="button" data-pv="list" aria-pressed="false"><span data-t="listView">List</span></button>
       </div>
@@ -141,7 +142,7 @@
       <p id="talk" class="talk" data-t="talk">Talk it over with your local agricultural extension officer before you change your rotation.</p>
     </section>
 
-    <section class="view" id="vLab" aria-label="Plan Lab">
+    <section class="view" id="vLab" aria-label="Plan Lab" data-al="alLab">
       <section id="planLab" tabindex="-1"><p class="ph">Plan Lab</p></section>
     </section>
   </div>
@@ -154,7 +155,7 @@
 
 <!-- ============ Dialog: plan popup, about, sources, field form ============ -->
 <dialog id="modal" aria-label="Details" data-al="dlgDetails">
-  <button type="button" class="icon-btn" id="mClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="icon-btn" id="mClose" aria-label="Close" data-al="alClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="mBody">
     <p class="eyebrow">Plan</p>
     <p class="ph">Plan popup with score</p>

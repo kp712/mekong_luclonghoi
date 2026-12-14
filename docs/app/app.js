@@ -74,14 +74,14 @@ Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", 
 Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn" });
 Object.assign(STR.en, {
 step1hintTap: "Tap an area on the map to see its typical year and open everything about it.",
-planAuto: "Choose this plan", s4Temp: "Estimate", srcFind: "Filter sources (name, year, place)", dlgDetails: "Details", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
+planAuto: "Choose this plan", s4Temp: "Estimate", srcFind: "Filter sources (name, year, place)", dlgDetails: "Details", skipTo: "Skip to content", alArea: "Area", alYear: "Year", alRot: "Rotations", alPlan12: "12-month plan", alPlanView: "Plan view", alLab: "Plan Lab", alClose: "Close", docTitle: "Mekong Rotation Explorer", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
 curDefault: "Guessed from satellite. Tap to change",
 wDefault: "Starting point: all five count the same. Tap a goal or change a level to set your own.",
 congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figures divided by 10."
 });
 Object.assign(STR.vi, {
 step1hintTap: "Chạm vào một khu vực trên bản đồ để xem một năm điển hình và mở mọi thông tin của khu vực đó.",
-planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", srcFind: "Lọc nguồn (tên, năm, nơi)", dlgDetails: "Chi tiết", poLow: "Mức chắc chắn thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng chắc chắn thấp",
+planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", srcFind: "Lọc nguồn (tên, năm, nơi)", dlgDetails: "Chi tiết", skipTo: "Chuyển đến nội dung", alArea: "Khu vực", alYear: "Năm", alRot: "Luân canh", alPlan12: "Kế hoạch 12 tháng", alPlanView: "Cách xem kế hoạch", alLab: "Tự xếp lịch", alClose: "Đóng", docTitle: "Mekong Rotation Explorer: chọn luân canh lúa", poLow: "Độ tin cậy thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng độ tin cậy thấp",
 curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
 wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
 congNote: "1 công = 1.000 m² = 1/10 ha. Số cho mỗi công là số mỗi ha chia 10."
@@ -1319,10 +1319,10 @@ const vi = lang === "vi";
 txt = txt.replace(reList, (all, list) => all + ` (${vi ? "mỗi công" : "per công"}: ${list.replace(new RegExp("\\b(N|P2O5|K2O|P|K)(\\s+)(" + NUMRE + ")", "g"), (m, lab, sp, v) => { const tail = /[.,]$/.test(v) ? v.slice(-1) : ""; return lab + sp + per(tail ? v.slice(0, -1) : v).map(F).join("–") + tail })} kg/công)`);
 txt = txt.replace(reKg, (all, a) => all + (vi ? `, khoảng ${kgTxt(per(a))}/công` : ` (≈ ${kgTxt(per(a))}/công)`));
 txt = txt.replace(reMoney, (all, a, vs, b, unit, yr) => {
-if (vi) { const u = "triệu đồng"; return all + (vs ? ` (mỗi công khoảng ${per(a).map(F).join("–")} ${vs} ${per(b).map(F).join("–")} ${u})` : `, khoảng ${per(a).map(F).join("–")} ${u}/công`) }
-/* English: the pipeline text is in million ₫; show dollars (money.js), per ha and per công */
+if (vi) return all;
+/* English: the pipeline text is in million ₫; show dollars (money.js), per ha (Ken: money is per hectare everywhere) */
 const usd = (r, k) => r.split(/\s*[–-]\s*/).map(N).map(x => Money.n(x / k, 1, false)).join("–");
-return `${usd(a, 1)}${vs ? ` ${vs} ${usd(b, 1)}` : ""}/ha${yr || ""} (${vs ? "per công ≈" : "≈"} ${usd(a, 10)}${vs ? ` ${vs} ${usd(b, 10)}` : " per công"})`;
+return `${usd(a, 1)}${vs ? ` ${vs} ${usd(b, 1)}` : ""}/ha${yr || ""}`;
 });
 return txt;
 }
@@ -1343,7 +1343,7 @@ if (step === "lab" && drawerOpen()) { const L = PL(); if (L && L.refresh) { try 
 $$("#heroAreas [data-site], #areaHead [data-site]").forEach(b => b.setAttribute("aria-pressed", !!site && site.id === b.dataset.site));
 }
 function applyAll() {
-document.documentElement.lang = lang;
+document.documentElement.lang = lang; document.title = t("docTitle");   /* the tab and the screen reader say it in the page language (critique 7 B6) */
 const b = document.body;
 b.classList.toggle("lang-vi", lang === "vi");
 fillT();
@@ -1378,6 +1378,7 @@ if ((b = c(".cite"))) { e.preventDefault(); openSources(b.dataset.src); return }
 if ((b = c("[data-open]"))) { e.preventDefault(); b.dataset.open === "about" ? openAbout() : openSources(); return }
 if (c("#aboutLink") || c('a[href="#about"]')) { e.preventDefault(); openAbout(); return }
 if (c('a[href="#sources"]')) { e.preventDefault(); openSources(); return }
+if (c(".skip-link")) { e.preventDefault(); const m = document.querySelector("#dvPanel:not([hidden])") || document.querySelector("#drawer"); if (m) { m.setAttribute("tabindex", "-1"); m.focus() } return }
 /* modal */
 if (c("#mClose")) return closeModal();
 if (T === modal()) return closeModal();
@@ -1449,6 +1450,14 @@ if (e.target.closest && e.target.closest("#fieldForm")) { formChecks(); if (e.ta
 
 });
 document.addEventListener("submit", e => { if (e.target.id === "fieldForm") { e.preventDefault(); submitField() } });
+/* Settings is a popover over the page: Tab stays inside it until it is closed (critique 7 B10) */
+document.addEventListener("keydown", e => {
+if (e.key !== "Tab" || !setOpen()) return;
+const xs = [...document.querySelectorAll("#setPanel button, #setPanel a[href], #setPanel input, #setPanel select")].filter(x => !x.disabled && x.getClientRects().length); if (!xs.length) return;
+const first = xs[0], last = xs[xs.length - 1], on = document.activeElement;
+if (e.shiftKey && (on === first || !document.querySelector("#setPanel").contains(on))) { e.preventDefault(); last.focus() }
+else if (!e.shiftKey && (on === last || !document.querySelector("#setPanel").contains(on))) { e.preventDefault(); first.focus() }
+});
 document.addEventListener("keydown", e => {
 if (e.key === "Escape") {
 if (modalOpen()) { e.preventDefault(); return closeModal() }

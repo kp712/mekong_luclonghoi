@@ -478,7 +478,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     L.control.zoom({ position: "bottomright" }).addTo(map);
     /* phones: the credits sit behind an info button (the 14px text would cover the south of the map) */
     credBtn = L.DomUtil.create("button", "sg-cred");
-    credBtn.type = "button"; credBtn.textContent = "ⓘ"; credBtn.setAttribute("aria-expanded", "false");
+    credBtn.type = "button"; credBtn.textContent = "ⓘ Nguồn"; credBtn.setAttribute("aria-expanded", "false");
     credBtn.onclick = (e) => { e.stopPropagation(); credBtn.setAttribute("aria-expanded", el.classList.toggle("credits-open")); };
     new (L.Control.extend({ onAdd: () => credBtn }))({ position: "topright" }).addTo(map);
     map.on("click", () => { el.classList.remove("credits-open"); credBtn.setAttribute("aria-expanded", "false"); });
@@ -569,7 +569,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
 
   function labels(l) {
     if (l) lang = l;
-    if (credBtn) credBtn.setAttribute("aria-label", lang === "vi" ? "Nguồn bản đồ" : "Map credits");
+    if (credBtn) { credBtn.setAttribute("aria-label", lang === "vi" ? "Nguồn bản đồ" : "Map credits"); credBtn.textContent = lang === "vi" ? "ⓘ Nguồn" : "ⓘ Credits"; }   /* named, not just an icon (critique 7 F21) */
     // Leaflet's own zoom buttons come in English only (critique 6 B4)
     [["in", "Phóng to", "Zoom in"], ["out", "Thu nhỏ", "Zoom out"]].forEach(([k, vi, en]) => { const z = document.querySelector(".leaflet-control-zoom-" + k); if (z) { z.title = lang === "vi" ? vi : en; z.setAttribute("aria-label", z.title) } });
     sites.forEach((s) => {
