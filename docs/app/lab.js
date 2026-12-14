@@ -39,7 +39,7 @@ plSugFallow: (c, r) => `Rest the field in ${r} instead of ${c}`, plSugShrimp: (c
 plSugShift: (s, d) => `Start ${s} one month ${d < 0 ? "earlier" : "later"}`, plSugTol: s => `Use salt-tolerant rice for ${s}`,
 plSugCrop: (a, b) => `Grow ${b} instead of ${a}`, plSugShrimpSeason: r => `Raise one shrimp season in ${r}, over the salt months`,
 plPrio: "Scored with the priorities you set under “Change what matters to you” when choosing a rotation:", plK: { water: "Water", income: "Income", soil: "Soil", salt: "Weather & salt", pests: "Pests" },
-plView: { typical: "Typical year", elnino: "El Niño year" }, plLevel: { low: "Salt: low", medium: "Salt: medium", high: "Salt: high" },
+plShowing: "Showing: ", plView: { typical: "Typical year", elnino: "Dry, salty year (El Niño)" }, plLevel: { low: "Salt: low", medium: "Salt: medium", high: "Salt: high" },
 plHowH: "How this score works",
 plHow: [
 "The five scores are the app's published card rules (the same formulas as the rotation cards), applied to the calendar you paint. Your plan score is their average, weighted by your priorities, turned into 0–100 as (score − 1) ÷ 4 × 100. Grades: A from 80, B from 65, C from 50, D below 50.",
@@ -81,7 +81,7 @@ plSugFallow: (c, r) => `Cho ruộng nghỉ vào ${r} thay vì ${c}`, plSugShrimp
 plSugShift: (s, d) => `Xuống giống ${s} ${d < 0 ? "sớm" : "muộn"} hơn một tháng`, plSugTol: s => `Dùng lúa chịu mặn cho ${s}`,
 plSugCrop: (a, b) => `Trồng ${b} thay vì ${a}`, plSugShrimpSeason: r => `Nuôi một vụ tôm vào ${r}, trùm qua các tháng mặn`,
 plPrio: "Chấm điểm theo ưu tiên bạn đặt ở mục “Đổi điều bạn coi trọng” khi chọn cách trồng:", plK: { water: "Nước", income: "Thu nhập", soil: "Đất", salt: "Thời tiết & mặn", pests: "Sâu bệnh" },
-plView: { typical: "Năm bình thường", elnino: "Năm El Niño" }, plLevel: { low: "Mặn: thấp", medium: "Mặn: trung bình", high: "Mặn: cao" },
+plShowing: "Đang xem: ", plView: { typical: "Năm bình thường", elnino: "Năm hạn mặn (El Niño)" }, plLevel: { low: "Mặn: thấp", medium: "Mặn: trung bình", high: "Mặn: cao" },
 plHowH: "Cách tính điểm này",
 plHow: [
 "Năm điểm số dùng đúng quy tắc chấm thẻ đã công bố của ứng dụng (cùng công thức với các thẻ luân canh), áp dụng cho lịch bạn tô. Điểm kế hoạch là trung bình của năm điểm, có trọng số theo ưu tiên của bạn, đổi sang thang 0–100 bằng (điểm − 1) ÷ 4 × 100. Hạng: A từ 80, B từ 65, C từ 50, D dưới 50.",
@@ -185,16 +185,13 @@ salt: '<path d="M5 6h4v4H5Z"/><path d="M14.5 5h4v4h-4Z"/><path d="M9.5 14h4v4h-4
 const ic = n => `<svg class="pl-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[n] || ""}</svg>`;
 /* per-công next to per-ha money (same rule as Draft 3 fix 17, money only; the app's own pass skips text that already has it) */
 const cN = x => { x = x.trim().replace(/[.,]$/, ""); return L() === "vi" ? +x.replace(/\./g, "").replace(",", ".") : +x.replace(/,/g, "") };
-const cF = x => { const r = x >= 100 ? Math.round(x) : Math.round(x * 10) / 10; return r.toLocaleString(L() === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: 1 }) };
 const cNUM = "\\d[\\d.,]*(?:\\s*[–-]\\s*\\d[\\d.,]*)?";
-const cPer = range => range.split(/\s*[–-]\s*/).map(cN).map(x => x / 10);
 const cNOT = "(?!(?:\\/năm| a year)?\\s*\\((?:≈|,? ?khoảng|\\d|mỗi công|per công))";
 const cMoney = new RegExp("(" + cNUM + ")\\s*(M ₫|triệu đồng|triệu đ|triệu)\\/ha((?:\\/năm)|(?: a year))?" + cNOT, "g");
 const cong = txt => {
 if (txt.indexOf("/ha") < 0 || /\/công|mỗi công|per công/.test(txt)) return txt;
 const vi = L() === "vi";
-return txt.replace(cMoney, (all, a, unit, yr) => vi ? all + `, khoảng ${cPer(a).map(cF).join("–")} triệu đồng/công`
-  : `${a.split(/\s*[–-]\s*/).map(x => Money.n(cN(x), 1, false)).join("–")}/ha${yr || ""} (≈ ${a.split(/\s*[–-]\s*/).map(x => Money.n(cN(x) / 10, 1, false)).join("–")} per công)`);
+return txt.replace(cMoney, (all, a, unit, yr) => vi ? all : `${a.split(/\s*[–-]\s*/).map(x => Money.n(cN(x), 1, false)).join("–")}/ha${yr || ""}`);
 };
 /* app state, read from window.App when it offers it, otherwise from the shell's own controls (Draft 3 ids) */
 const KEYS = ["water", "income", "soil", "salt", "pests"];
@@ -278,7 +275,7 @@ const v = st.view;
 const lowAll = s => s.cards.filter(c => c.confidence).every(c => c.confidence === "low");   // every card Low: a distant or stale salt record
 $("#plSites").innerHTML = sites().map((s, i, a) => (!i || a[i - 1].former !== s.former ? `<p class="area-group">${esc(pick(s.former_name))}</p>` : "") + `<button type="button" class="pl-chip" data-site="${s.id}" aria-pressed="${s.id === st.site}">
 <b>${esc(shortName(s))}</b><small class="lvl-${B.sites[s.id][v].level}">${esc(t("plLevel")[B.sites[s.id][v].level])}</small>${lowAll(s) ? `<small class="pl-low">${esc(t("plConfLow"))}</small>` : ""}</button>`).join("");
-$("#plViewNote").textContent = t("plView")[v];
+$("#plViewNote").textContent = t("plShowing") + t("plView")[v];
 const cards = ranked(siteObj(st.site));
 $("#plStart").innerHTML = `<button type="button" class="pl-opt" data-start="blank" aria-pressed="${st.startId === "blank"}">${ic("fallow")}<span>${esc(t("plBlank"))}</span></button>
 <p class="pl-sub">${esc(t("plFromRec"))}</p>

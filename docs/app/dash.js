@@ -22,7 +22,7 @@ const Dash = (() => {
       viewing: "Đang xem", nowTag: "(tháng này)", resetM: "Về tháng này", pickM: "Chọn tháng để xem", tapTile: "Chạm vào một ô để mở to và xem chi tiết. Chạm vào một tháng để xem tháng đó.", open: "Mở",
       saltA: "Độ mặn trong ruộng", rainMo: "Mưa tháng này", needMo: "Cây cần nước", cropH: "Trồng", needH: "Cây cần nước",
       mOk: (m) => `${m}: cây trồng an toàn`, mBad: (m) => `${m}: cây gặp nước mặn`, mRest: (m) => `${m}: không trồng lúa hay cây màu`,
-      rangeK: "thấp nhất · giữa · cao nhất (triệu đồng/công)", figs: "số liệu", cmpH: "So với các cách trồng khác", safeWhy: "Các tháng có lúa hoặc cây màu, tháng nào nước trong ruộng không mặn (dưới 2‰) là an toàn.",
+      rangeK: "thấp nhất · giữa · cao nhất (triệu đồng/ha)", figs: "số liệu", cmpH: "So với các cách trồng khác", safeWhy: "Các tháng có lúa hoặc cây màu, tháng nào nước trong ruộng không mặn (dưới 2‰) là an toàn.",
       zOk: "An toàn", zBad: "Gặp mặn", whyScores: "Vì sao có điểm này", rainNeed: "Mưa và nước cây cần, từng tháng", ndviH: "Độ xanh của ruộng (NDVI, NASA HLS-VI, 30 m)",
       kWhy: (n) => `(hiệu chỉnh bằng NASA MODIS: vệ tinh thấy ${n} vụ/năm, nên các vụ đó không mất mùa vì mặn năm thường).`,
       peakH: "Mặn cao nhất ở trạm", saltMs: "Tháng mặn", rainCmp: "Mưa từng tháng: năm thường và năm El Niño",
@@ -30,7 +30,7 @@ const Dash = (() => {
       foldWhy: "Vì sao hợp",
       sNow: "Nước tháng này", sMoney: "Tiền lời", sTodo: "Việc tháng này",
       addShort: "Thêm ruộng", welcome: "Chào mừng! Hãy tạo ruộng đầu tiên", welcomeP: "Bạn chưa có ruộng nào. Tạo ruộng để xem lịch làm, nước mặn và tiền lời của ruộng mình.",  create: "Tạo ruộng",
-      waterNow: "Nước trong ruộng tháng này", perCong: "triệu đồng mỗi công mỗi năm", perCongS: "triệu đồng/công", tapPlanS: "Kế hoạch 12 tháng", ninoShort: "Năm nay có thể hạn mặn (El Niño). Mặn có thể đến sớm hơn.",
+      waterNow: "Nước trong ruộng tháng này", perHa: "triệu đồng mỗi ha mỗi năm", perHaS: "triệu đồng/ha", tapPlanS: "Kế hoạch 12 tháng", ninoShort: "Năm nay có thể hạn mặn (El Niño). Mặn có thể đến sớm hơn.",
       saltNowA: "Độ mặn trong ruộng, tháng này", chartH: "Mặn và mưa trong 12 tháng", chartL: "Biểu đồ độ mặn và lượng mưa theo tháng", rainM: "Mưa", safeH: "Tháng có cây trồng an toàn mặn", safeL: "tháng có cây",
       nums: "Số liệu khu vực", cropsY: "Vụ/năm thấy từ vệ tinh", rainY: "Mưa cả năm", needY: "Cây cần nước cả năm", kL: "hệ số sông → ruộng", rankH: "Cách trồng hợp nhất", rankSrc: "Điểm 1–5 theo câu trả lời của bạn", ninoH: "El Niño năm nay", aheadH: "Mùa tới", aheadHow: "Cách tính, nguồn và lưu ý",
       eyebrow: "Ven biển Đồng bằng sông Cửu Long · số liệu mưa, mặn và vệ tinh", brand: "Ruộng của tôi", lead: "Các ruộng bạn đã lập kế hoạch. Chạm vào một ruộng để xem lại kế hoạch đã chọn.",
@@ -42,11 +42,11 @@ const Dash = (() => {
       lv: { ngot: "Ngọt", lo: "Hơi mặn", man: "Mặn" }, lvL: { ngot: "ngọt", lo: "hơi mặn", man: "mặn" },
       lvD: { ngot: "dưới 1‰: lúa an toàn", lo: "1–2‰: lúa bắt đầu yếu", man: "trên 2‰: lúa giảm năng suất (FAO)" },
       clash: (xs) => `Chú ý: lúa gặp nước mặn ở ${xs.join(", ")}. Đo độ mặn trước khi sạ, nước còn mặn thì chờ mưa.`, noClash: "Tốt: lịch này tránh được tháng nước mặn",
-      ninoNote: "Năm nay nhiều khả năng là năm hạn mặn (El Niño, theo dự báo của NOAA). Mặn có thể đến sớm hơn và mặn hơn.", thisYr: "Năm nay", years: { typical: "Năm thường", elnino: "Năm El Niño" },
-      moneyYr: "Năm nay, có thể hạn mặn.", moneyTyp: (a) => `Năm bình thường: ${a} triệu đồng/công.`, moneySrcS: "Lấy số giữa của các số liệu lợi nhuận đã công bố · 1 công = 1.000 m²",
+      ninoNote: "Năm nay nhiều khả năng là năm hạn mặn (El Niño, theo dự báo của NOAA). Mặn có thể đến sớm hơn và mặn hơn.", thisYr: "Năm nay", years: { typical: "Năm thường", elnino: "Năm hạn mặn (El Niño)" },
+      moneyYr: "Năm nay, có thể hạn mặn.", moneyTyp: (a) => `Năm bình thường: ${a} triệu đồng/ha.`, moneySrcS: "Lấy số giữa của các số liệu lợi nhuận đã công bố",
       rbKey: "Số = tháng · Thanh màu = nước trong kênh", rbNow: "Tháng này", rbKeyA: "T1–T12 = tháng 1–12 · Thanh màu = nước trong kênh", usedT: (n) => `Đã đổi sang: ${n}`, editField: "Dời ruộng trên bản đồ",  editForm: "Sửa tên, diện tích", langH: "Ngôn ngữ · Language",
-      moneyH: "Tiền lời ước tính", money: (a, b) => `Năm nay khoảng <b>${b}</b> triệu đồng/công. Năm bình thường: ${a} triệu đồng/công.`, money1: (a) => `Khoảng <b>${a}</b> triệu đồng/công mỗi năm.`,
-      tot: (h, v) => `Cả ruộng ${h} ha: khoảng ${v} triệu đồng.`, noMoney: "Chưa đủ số liệu lợi nhuận cho cách trồng này", moneySrc: "Trung vị lợi nhuận đã công bố · 1 công = 1.000 m²",
+      moneyH: "Tiền lời ước tính", money: (a, b) => `Năm nay khoảng <b>${b}</b> triệu đồng/ha. Năm bình thường: ${a} triệu đồng/ha.`, money1: (a) => `Khoảng <b>${a}</b> triệu đồng/ha mỗi năm.`,
+      tot: (h, v) => `Cả ruộng ${h} ha: khoảng ${v} triệu đồng.`, noMoney: "Chưa đủ số liệu lợi nhuận cho cách trồng này", moneySrc: "Trung vị lợi nhuận đã công bố",
       whyH: "Vì sao chọn cách này", riskH: "Cần lưu ý", scoreH: "Điểm của cách trồng (1–5)", sc: { salt: "An toàn mặn", water: "Tiết kiệm nước", soil: "Tốt cho đất", income: "Thu nhập", pests: "Ít sâu bệnh" },
       print: "In / lưu file", change: "Đổi cách trồng", editMap: "Sửa trên bản đồ", sources: "Nguồn dữ liệu", back: "Quay lại", close: "Đóng",
       crop: { R: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" },
@@ -56,11 +56,11 @@ const Dash = (() => {
       tMonth: "Tháng", tJob: "Việc chính", tSalt: "Nước", seed: "Giống", fert: "Phân bón", steps: "Các bước chính", tapMonth: "Chạm vào một tháng để xem giống, phân bón và các bước.",
       preview: "Bản in", save: "Lưu file", doPrint: "In", printHint: "Bản in khổ A4. Lưu file rồi mở để in hoặc lưu PDF.", saved: "Đã lưu",
       ask: "Hỏi cán bộ khuyến nông trước khi đổi cách canh tác.", chooseH: "Đổi cách trồng", chooseP: "Các cách trồng xếp theo độ hợp với ruộng của bạn:", bestFor: (n) => `Hợp với ruộng bạn nhất: ${n}`,
-      use: "Dùng cách này", current: "Đang dùng", fit: "Hợp", optsH: "Câu trả lời về ruộng", editAns: "Sửa câu trả lời", sizeErr: "Hãy nhập diện tích lớn hơn 0 và dưới 1.000 ha (1 ha = 10 công).", notHere: "Không làm được ở ruộng này", planNo: "Ruộng bạn không lấy được nước lợ, nên cách trồng này không làm được ở đây. Hãy chọn cách trồng khác.",
+      use: "Dùng cách này", current: "Đang dùng", fit: "Điểm hợp", optsH: "Câu trả lời về ruộng", editAns: "Sửa câu trả lời", sizeErr: "Hãy nhập diện tích lớn hơn 0 và dưới 1.000 ha (1 ha = 10 công).", notHere: "Không làm được ở ruộng này", planNo: "Ruộng bạn không lấy được nước lợ, nên cách trồng này không làm được ở đây. Hãy chọn cách trồng khác.",
       yrsH: "Kế hoạch nhiều năm", extrasH: "Nhắc việc, tiến độ và gợi ý", yrsN: (n) => `${n} năm`, yrsP: "Mỗi năm chọn một cách trồng và năm thường hay năm El Niño. Năm 1 theo dự báo NOAA; các năm sau là giả định để so sánh.",
       yrN: (i) => `Năm ${i}`, yrPick: (i) => `Cách trồng năm ${i}`, yrType: (i) => `Loại năm ${i}`, yrProfit: "Lời", yrCost: "Vốn", yrNoFig: "chưa có số liệu",
       yrClash: (n) => `${n} tháng cây gặp mặn`, yrSafe: "Cây không gặp mặn", yrSum: (n) => `Cộng ${n} năm`, yrSumP: "Tổng lời", yrSumC: "Tổng vốn",
-      yrField: (h) => `cho cả ruộng ${h} ha`, yrCong: "cho 1 công", yrNoSize: "Nhập diện tích ruộng (Sửa câu trả lời) để xem số cho cả ruộng.",
+      yrHa: "cho 1 ha",
       yrSwitch: "Đổi cách trồng giữa hai năm: ruộng cần thời gian rửa mặn hoặc làm lại bờ, nên tháng đầu năm mới có thể trễ hơn.",
       yrWho: (p, m) => `Câu trả lời của bạn: người làm trong nhà: ${p} · máy móc: ${m}.`, yrHow: "Tổng lời = lời giữa các số liệu đã công bố × số năm (năm El Niño dùng số năm El Niño). Giá thay đổi mỗi năm; đây là ước tính, không phải dự báo giá.",
       seasons: "Ba vụ trong năm", sz: ["Vụ Đông Xuân (T11–T2)", "Vụ Hè Thu (T4–T7)", "Vụ Thu Đông (T8–T10)"],
@@ -69,7 +69,7 @@ const Dash = (() => {
       better: (n) => `Với câu trả lời mới, cách trồng hợp hơn: ${n}`, del: "Xoá ruộng", delQ: "Xoá ruộng này?", fieldN: (i) => `Ruộng ${i}`,
       saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào khu vực có ruộng của bạn", mapDelta: "Bản đồ độ mặn ĐBSCL: chạm một khu vực", mapEdit: "Đang sửa: {n}",
       tabs: { salt: "Mặn", money: "Tiền", soil: "Đất & nước" }, river: "Sông (trạm đo)", field: "Trong ruộng (ước tính)",
-      seen: (n) => `Vệ tinh NASA MODIS thấy khoảng ${n} vụ/năm`, rain: (n) => `Mưa cả năm khoảng ${n} mm (CHIRPS)`, clay: "Đất sét", range: (a, b, c) => `${a}–${c} triệu đồng/công (giữa ${b})`,
+      seen: (n) => `Vệ tinh NASA MODIS thấy khoảng ${n} vụ/năm`, rain: (n) => `Mưa cả năm khoảng ${n} mm (CHIRPS)`, clay: "Đất sét", range: (a, b, c) => `${a}–${c} triệu đồng/ha (giữa ${b})`,
       areaSalt: { high: "Mặn cao", medium: "Mặn vừa", low: "Mặn thấp" }, conf: "Độ tin cậy", confL: { high: "cao", medium: "vừa", low: "thấp" },
       scSrc: "Nước: mưa CHIRPS và thời tiết ERA5 · Mặn: trạm đo KTTV · Thu nhập: lợi nhuận đã công bố · Sâu bệnh: ước tính từ nhiệt độ", why: "Vì sao"
     },
@@ -77,7 +77,7 @@ const Dash = (() => {
       viewing: "Viewing", nowTag: "(this month)", resetM: "Back to this month", pickM: "Pick a month to view", tapTile: "Tap a tile to open it large with details. Tap a month to view that month.", open: "Open",
       saltA: "Salt in the field", rainMo: "Rain this month", needMo: "Crop water need", cropH: "Growing", needH: "Crop water need",
       mOk: (m) => `${m}: crops are safe`, mBad: (m) => `${m}: crops meet salty water`, mRest: (m) => `${m}: no rice or upland crop`,
-      rangeK: "lowest · middle · highest (per công)", figs: "figures", cmpH: "Compared with other plans", safeWhy: "Months with rice or an upland crop; a month is safe when the field water is not salty (under 2‰).",
+      rangeK: "lowest · middle · highest (per ha)", figs: "figures", cmpH: "Compared with other plans", safeWhy: "Months with rice or an upland crop; a month is safe when the field water is not salty (under 2‰).",
       zOk: "Safe", zBad: "Salty", whyScores: "Why these scores", rainNeed: "Rain and crop water need, month by month", ndviH: "Field greenness (NDVI, NASA HLS-VI, 30 m)",
       kWhy: (n) => `(NASA MODIS calibration: the satellite sees ${n} crops a year, so those crops lose nothing to salt in a typical year).`,
       peakH: "Highest salt at the station", saltMs: "Salty months", rainCmp: "Rain by month: typical and El Niño years",
@@ -85,7 +85,7 @@ const Dash = (() => {
       foldWhy: "Why it fits",
       sNow: "Water this month", sMoney: "Profit", sTodo: "This month's job",
       addShort: "Add field", welcome: "Welcome! Please create your first field", welcomeP: "You have no fields yet. Create one to see your jobs, salty water and profit for your field.",  create: "Create a field",
-      waterNow: "Water in your field this month", perCong: "per công per year", perCongS: "per công", tapPlanS: "12-month plan", ninoShort: "This may be a drought-and-salt year (El Niño). Salt may come earlier.",
+      waterNow: "Water in your field this month", perHa: "per ha per year", perHaS: "per ha", tapPlanS: "12-month plan", ninoShort: "This may be a drought-and-salt year (El Niño). Salt may come earlier.",
       saltNowA: "Salt in the field, this month", chartH: "Salt and rain over 12 months", chartL: "Chart of salt and rain by month", rainM: "Rain", safeH: "Crop months safe from salt", safeL: "crop months",
       nums: "Area numbers", cropsY: "Crops/year seen by satellite", rainY: "Rain in a year", needY: "Crop water need in a year", kL: "river → field factor", rankH: "Best-fitting plans", rankSrc: "Scores 1–5 from your answers", ninoH: "El Niño this year", aheadH: "The season ahead", aheadHow: "Method, source and notes",
       eyebrow: "Mekong Delta coast · rain, salt and satellite data", brand: "My fields", lead: "Fields you have planned. Tap one to see the plan you chose.",
@@ -97,11 +97,11 @@ const Dash = (() => {
       lv: { ngot: "Fresh", lo: "Brackish", man: "Salty" }, lvL: { ngot: "fresh", lo: "brackish", man: "salty" },
       lvD: { ngot: "under 1‰: rice is safe", lo: "1–2‰: rice starts to suffer", man: "over 2‰: rice loses yield (FAO)" },
       clash: (xs) => `Careful: crops meet salty water in ${xs.join(", ")}. Measure salt before sowing; wait for rain if it is still salty.`, noClash: "Good: this plan avoids the salty months",
-      ninoNote: "This is likely a drought-and-salt year (El Niño, per NOAA's forecast). Salt may come earlier and stronger.", thisYr: "This year", years: { typical: "Typical year", elnino: "El Niño year" },
-      moneyYr: "This year, a possible drought-and-salt year.", moneyTyp: (a) => `Typical year: ${a} per công.`, moneySrcS: "Middle value of the published profit figures · 1 công = 1,000 m²",
+      ninoNote: "This is likely a drought-and-salt year (El Niño, per NOAA's forecast). Salt may come earlier and stronger.", thisYr: "This year", years: { typical: "Typical year", elnino: "Dry, salty year (El Niño)" },
+      moneyYr: "This year, a possible drought-and-salt year.", moneyTyp: (a) => `Typical year: ${a} per ha.`, moneySrcS: "Middle value of the published profit figures",
       rbKey: "Coloured bar = canal water", rbNow: "This month", rbKeyA: "Coloured bar = canal water", usedT: (n) => `Changed to: ${n}`, editField: "Move on the map", editForm: "Edit name and size", langH: "Language · Ngôn ngữ",
-      moneyH: "Estimated profit", money: (a, b) => `This year about <b>${b}</b> per công. Typical year: ${a} per công.`, money1: (a) => `About <b>${a}</b> per công a year.`,
-      tot: (h, v) => `Whole field ${h} ha: about ${v}.`, noMoney: "Not enough profit data for this plan yet", moneySrc: "Median of published profit figures · 1 công = 1,000 m²",
+      moneyH: "Estimated profit", money: (a, b) => `This year about <b>${b}</b> per ha. Typical year: ${a} per ha.`, money1: (a) => `About <b>${a}</b> per ha a year.`,
+      tot: (h, v) => `Whole field ${h} ha: about ${v}.`, noMoney: "Not enough profit data for this plan yet", moneySrc: "Median of published profit figures",
       whyH: "Why this plan", riskH: "Watch out for", scoreH: "Plan scores (1–5)", sc: { salt: "Salt safety", water: "Saves water", soil: "Better soil", income: "Income", pests: "Fewer pests" },
       print: "Print / save file", change: "Change plan", editMap: "Edit on the map", sources: "Data sources", back: "Back", close: "Close",
       crop: { R: "Rice", S: "Shrimp", U: "Upland crop", "-": "Rest" },
@@ -115,7 +115,7 @@ const Dash = (() => {
       yrsH: "Plan over several years", extrasH: "Reminders, progress and tips", yrsN: (n) => (n === 1 ? "1 year" : `${n} years`), yrsP: "Pick a plan for each year, and a typical or El Niño year. Year 1 follows the NOAA forecast; later years are what-ifs to compare.",
       yrN: (i) => `Year ${i}`, yrPick: (i) => `Plan for year ${i}`, yrType: (i) => `Kind of year ${i}`, yrProfit: "Profit", yrCost: "Cost", yrNoFig: "no figure yet",
       yrClash: (n) => (n === 1 ? "1 crop month meets salt" : `${n} crop months meet salt`), yrSafe: "Crops stay clear of salt", yrSum: (n) => (n === 1 ? "1 year" : `${n} years together`), yrSumP: "Total profit", yrSumC: "Total cost",
-      yrField: (h) => `for the whole field, ${h} ha`, yrCong: "for 1 công", yrNoSize: "Enter your field size (Change my answers) to see whole-field money.",
+      yrHa: "for 1 ha",
       yrSwitch: "Changing plan between two years: the field needs time to flush salt or rebuild banks, so the first month of the new year may start later.",
       yrWho: (p, m) => `Your answers: people at home: ${p} · machines: ${m}.`, yrHow: "Total profit = middle of the published profit figures, year by year (El Niño years use the El Niño figure). Prices change every year; this is an estimate, not a price forecast.",
       seasons: "Three seasons", sz: ["Winter–spring (Nov–Feb)", "Summer–autumn (Apr–Jul)", "Autumn–winter (Aug–Oct)"],
@@ -124,7 +124,7 @@ const Dash = (() => {
       better: (n) => `With your new answers, a better fit: ${n}`, del: "Delete field", delQ: "Delete this field?", fieldN: (i) => `Field ${i}`,
       saveField: "Use this plan for my field", updField: "Use this plan for my field", savedT: "Saved to My fields", toDash: "My fields", mapHint: "Tap the area where your field is", mapDelta: "Delta salinity map: tap an area", mapEdit: "Editing: {n}",
       tabs: { salt: "Salt", money: "Money", soil: "Soil & water" }, river: "River (station)", field: "In the field (estimate)",
-      seen: (n) => `NASA MODIS sees about ${n} crops a year`, rain: (n) => `Rain about ${n} mm a year (CHIRPS)`, clay: "Clay", range: (a, b, c) => `${a}–${c} per công (middle ${b})`,
+      seen: (n) => `NASA MODIS sees about ${n} crops a year`, rain: (n) => `Rain about ${n} mm a year (CHIRPS)`, clay: "Clay", range: (a, b, c) => `${a}–${c} per ha (middle ${b})`,
       areaSalt: { high: "High salt", medium: "Medium salt", low: "Low salt" }, conf: "Confidence", confL: { high: "high", medium: "medium", low: "low" },
       scSrc: "Water: CHIRPS rain and ERA5 weather · Salt: KTTV stations · Income: published profit · Pests: estimated from temperature", why: "Why"
     }
@@ -218,7 +218,7 @@ const Dash = (() => {
   const stnNote = (s) => { const z = s && s.stn; return z && z.km != null ? T("stn")(z.name, nf(z.km), z.far) : "" };
   const profit = (c) => (c && c.profit_range && c.profit_range.mid ? c.profit_range : null);
   const srcM = (k) => T(k) + (Money.note() ? " · " + Money.note() : "");   /* English: the dollar rate and its date */
-  const cong = (m) => Money.n(m / 10, 1);   /* million ₫ per ha -> per công, in the language's money (money.js) */
+  const cong = (m) => Money.n(m, 1);   /* million ₫ per ha, in the language's money (money.js); Ken chose per hectare everywhere */
 
   /* ---------------- state ---------------- */
   const st = Farm.st;   /* the one saved field list, shared with the planner (load.js) */
@@ -230,7 +230,7 @@ const Dash = (() => {
   function shell() {
     if ($("#dv")) return;
     const d = document.createElement("div"); d.id = "dv";
-    d.innerHTML = `<section id="dvClock" class="dv-clock" aria-labelledby="ckDate"><h1 class="sr" data-t="title">${Prefs.lang === "vi" ? "Khám phá luân canh Mê Kông" : "Mekong Rotation Explorer"}</h1><div class="ck-in">
+    d.innerHTML = `<section id="dvClock" class="dv-clock" aria-labelledby="ckDate"><div class="ck-in">
         <div class="ck-row"><button type="button" id="ckPlay" class="ck-play"></button>
           <div class="ck-d"><div class="ck-dt"><b id="ckDate"></b><small id="ckSub" class="ck-sub"></small></div></div>
           <button type="button" id="ckOpen" class="ck-open" aria-expanded="false"><span></span>${ic("chev", 16)}</button>
@@ -285,7 +285,7 @@ const Dash = (() => {
   const planNo = (f) => { const id = cardOf(f).id, r = rank(f).find((y) => y.c.id === id); return r && r.no ? `<div class="s-card s-warn dv-planno" role="alert">${ic("warn", 30)}<div><b>${esc(T("planNo"))}</b></div><button type="button" class="btn gold" data-dv="choose">${ic("swap", 18)}<span>${esc(T("change"))}</span></button></div>` : "" };
   /* this year and a normal year side by side, so the figure agrees with the one shown when the plan was chosen */
   function moneyYears(f, x) {
-    if (!(x.shown && x.pe && x.pt) || nf(x.pe.mid / 10, 1) === nf(x.pt.mid / 10, 1)) return null;
+    if (!(x.shown && x.pe && x.pt) || nf(x.pe.mid, 1) === nf(x.pt.mid, 1)) return null;
     const totOf = (m) => (f.size ? " " + T("tot")(haS(f.size), Money.n(m.mid * f.size, 0)) : "");
     return [T("moneyYr") + totOf(x.shown), T("moneyTyp")(cong(x.pt.mid)) + totOf(x.pt)];
   }
@@ -322,7 +322,7 @@ const Dash = (() => {
   }
   /* salt (river and field) as lines, rain as bars; each month column is a button that puts that month in view */
   function lineChart(f, big) {
-    const nino = isNino(f), s = siteOf(f.site), rain = (nino && s.el && s.el.rain) || s.rain || [], W0 = 320, H0 = big ? 170 : 150, pl = 30, pr = 34, pt = 12, pb = 20, m0 = mv();
+    const nino = isNino(f), s = siteOf(f.site), rain = (nino && s.el && s.el.rain) || s.rain || [], W0 = 320, H0 = big ? 170 : 150, pl = 30, pr = 34, pt = 22, pb = 20, m0 = mv();   /* pt leaves room for the unit above the top tick (critique 7 F20) */
     const rv = [...Array(12)].map((_, m) => riverSalt(f.site, m, nino)), fv = [...Array(12)].map((_, m) => fieldSalt(f.site, m, nino));
     const mx = Math.max(2, ...rv) * 1.1, rmx = Math.max(100, ...rain) * 1.1, X = (m) => pl + m * (W0 - pl - pr) / 11, Y = (v) => pt + (H0 - pt - pb) * (1 - v / mx), YR = (v) => H0 - pb - (H0 - pt - pb) * v / rmx;
     const line = (a) => a.map((v, m) => `${m ? "L" : "M"}${X(m).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
@@ -343,7 +343,7 @@ const Dash = (() => {
   function donut(n, of, lab) {
     const r = 34, C0 = 2 * Math.PI * r, k = of ? n / of : 0;
     return `<div class="a-donut"><svg viewBox="0 0 90 90" aria-hidden="true"><circle class="bg" cx="45" cy="45" r="${r}"/><circle class="fg" cx="45" cy="45" r="${r}" stroke-dasharray="${(C0 * k).toFixed(1)} ${C0.toFixed(1)}" transform="rotate(-90 45 45)"/></svg>
-      <div class="a-dv"><b>${n}<small>/${of}</small></b><span>${esc(lab)}</span></div></div>`;
+      <div class="a-dv"><b>${n}<small>/${of}</small></b></div></div><span class="a-dl">${esc(lab)}</span>`;   /* the label sits under the ring, not inside it (critique 7 F11) */
   }
   /* the month strip: 12 buttons coloured by the field's water level, crop icon on top; the one in view is raised */
   function monthStrip(f, c) {
@@ -378,7 +378,7 @@ const Dash = (() => {
         ${tile("salt", "a-g1", `${esc(T("saltA"))} · ${esc(MS()[m])}`, `${gauge(d.g)}<p class="a-num">${ppt(d.g, 1)}</p><p class="a-mut lv-${lvCls(d.lv, d.g)}">${esc(lvWord(d.lv, d.g))} · ${esc(d.g > 0 || d.lv !== "ngot" ? T("lvD")[d.lv] : T("lvNoneD"))}</p>`, T("est"))}
         ${tile("chart", "a-g2", esc(T("chartH")), lineChart(f), lang() === "vi" ? "Mặn: trạm đo + ERA5 (ước tính) · Mưa: CHIRPS · chạm một tháng để xem" : "Salt: stations + ERA5 (estimate) · Rain: CHIRPS · tap a month to view it")}
         ${tile("safe", "a-g3", esc(T("safeH")), `${donut(d.safe, d.crop.length, T("safeL"))}<p class="a-mut">${cropM ? esc((level(fieldSalt(f.site, m, nino)) === "man" ? T("mBad") : T("mOk"))(MS()[m])) : esc(T("mRest")(MS()[m]))}</p>`, T("est"))}
-        ${tile("money", "a-g4", esc(T("moneyH")), (d.mon ? `<p class="a-num big">${d.mon.per}<small> ${esc(T("perCongS"))}</small></p>${d.shown ? rangeBar(d.shown) : ""}${two ? two.map((t) => `<p class="a-mut">${esc(t)}</p>`).join("") : d.mon.tot ? `<p class="a-mut">${esc(d.mon.tot)}</p>` : ""}` : `<p class="a-mut">${esc(T("noMoney"))}</p>`) + priceNote(), T("moneySrc"))}
+        ${tile("money", "a-g4", esc(T("moneyH")), (d.mon ? `<p class="a-num big">${d.mon.per}<small> ${esc(T("perHaS"))}</small></p>${d.shown ? rangeBar(d.shown) : ""}${two ? two.map((t) => `<p class="a-mut">${esc(t)}</p>`).join("") : d.mon.tot ? `<p class="a-mut">${esc(d.mon.tot)}</p>` : ""}` : `<p class="a-mut">${esc(T("noMoney"))}</p>`) + priceNote(), T("moneySrc"))}
         ${tile("scores", "a-g6", esc(T("scoreH")), `<div class="a-bars">${SK.map((q) => { const v = c.scores[q]; return `<div><span>${esc(T("sc")[q])}</span><i><b style="width:${v == null ? 0 : (v - 1) / 4 * 100}%"></b></i><em>${v == null ? "–" : nf(v, 1)}</em></div>` }).join("")}</div>${c.confidence ? `<p class="a-mut">${esc(T("conf"))}: ${esc(T("confL")[c.confidence] || c.confidence)}</p>` : ""}`, T("scSrc"))}
         ${tile("nums", "a-g7", `${esc(T("nums"))} · ${esc(MS()[m])}`, `<dl class="a-kpi"><div><dt>${esc(T("rainMo"))}</dt><dd>${nf(Math.round(d.rainA[m] || 0), 0)}<small> mm</small><small class="a-kn">CHIRPS</small></dd></div>
           <div><dt>${esc(T("needMo"))}</dt><dd>${nf(Math.round(d.et0A[m] || 0), 0)}<small> mm</small><small class="a-kn">ERA5</small></dd></div>
@@ -406,8 +406,8 @@ const Dash = (() => {
     return `<ol class="rb sm y-rb">${[...Array(12)].map((_, i) => { const m = (m0 + i) % 12, code = c.months[m]; return `<li class="${code[0] === "-" ? "rest" : code[0]}" title="${esc(cropName(c, code))}">${iconOf(code)}<span class="mo">${MS()[m]}</span><i class="sb ${level(fieldSalt(f.site, m, nino))}"></i></li>` }).join("")}</ol>`;
   }
   function yearsBlock(f) {
-    const Y = yearsOf(f), s0 = startOf(f), size = +f.size || 0, k = size ? size * 10 : 1;
-    const mo = (v) => (v == null ? "–" : size ? Money.n(v * size, 0) : cong(v)), ut = lang() === "vi" ? " triệu đồng" : "", u = size ? ut.trim() : T("perCongS");
+    const Y = yearsOf(f), s0 = startOf(f);
+    const mo = (v) => (v == null ? "–" : cong(v)), ut = T("perHaS"), u = ut;
     let sp = 0, slo = 0, shi = 0, sc = 0, missP = false, missC = false;
     const cols = Y.yrs.map((y, i) => {
       const c = yearCard(f, y), nino = y.yr === "elnino", p = profit(c), cc = typeof Cost !== "undefined" && Cost.calc ? Cost.calc(c) : null;
@@ -424,7 +424,7 @@ const Dash = (() => {
         <p class="y-salt lv-${clash ? "man" : "ngot"}">${ic(clash ? "warn" : "check", 14)}${esc(clash ? T("yrClash")(clash) : T("yrSafe"))}</p>
         ${prev && prev.id !== c.id ? `<p class="y-sw">${ic("swap", 14)}${esc(T("yrSwitch"))}</p>` : ""}</div>`;
     }).join("");
-    const unit = size ? T("yrField")(haS(size)) : T("yrCong"), seg = [1, 3, 5].map((n) => `<button type="button" data-dvyn="${n}" aria-pressed="${Y.n === n}">${esc(T("yrsN")(n))}</button>`).join("");
+    const unit = T("yrHa"), seg = [1, 3, 5].map((n) => `<button type="button" data-dvyn="${n}" aria-pressed="${Y.n === n}">${esc(T("yrsN")(n))}</button>`).join("");
     const P = T("pv"), M = T("mv");
     return `<section class="a-yrs" aria-labelledby="dvYrsH"><header class="y-top"><div><h3 id="dvYrsH">${ic("cal", 16)}${esc(T("yrsH"))}</h3><p class="a-mut">${esc(T("yrsP"))}</p></div><div class="seg" role="group" aria-label="${esc(T("yrsH"))}">${seg}</div></header>
       <div class="y-track n${Y.n}">${cols}</div>
@@ -432,7 +432,7 @@ const Dash = (() => {
         <dl class="y-kpi big"><div><dt>${esc(T("yrSumP"))}</dt><dd class="p">${missP ? "–" : mo(sp)}<small>${missP ? "" : ` ${esc(ut)} · ${mo(slo)}–${mo(shi)}`}</small></dd></div>
         <div><dt>${esc(T("yrSumC"))}</dt><dd class="c">${sc ? mo(sc) + (missC ? "*" : "") : "–"}<small>${sc ? esc(ut) : ""}</small></dd></div></dl>
         <p class="y-mach">${ic("warn", 14)}<span>${esc(typeof Cost !== "undefined" && Cost.machNo ? Cost.machNo() : "")} ${esc(T("yrWho")(P[f.wfP ?? 1], M[f.wfM ?? 0]))}</span></p>
-        ${size ? "" : `<p class="a-mut">${esc(T("yrNoSize"))}</p>`}<p class="a-src">${esc(T("yrHow"))} ${esc(srcM("moneySrc"))}</p></div></section>`;
+        <p class="a-src">${esc(T("yrHow"))} ${esc(srcM("moneySrc"))}</p></div></section>`;
   }
   function rangeBar(p) {
     const lo = p.lo, hi = Math.max(p.hi, lo + .1), at = (v) => ((v - lo) / (hi - lo) * 100).toFixed(1);
@@ -462,8 +462,8 @@ const Dash = (() => {
           return `<li class="${bad ? "bad" : grow ? "ok" : "rest"}${i === m ? " on" : ""}" data-dvsel="${i}"><b>${MS()[i]}</b>${iconOf(code)}<span>${esc(cropName(c, code))}</span><em>${grow ? esc(bad ? T("zBad") : T("zOk")) : esc(T("crop")[code[0] === "S" ? "S" : "-"])}</em></li>` }).join("")}</ol>
         <p class="a-mut">${esc(d.clash.length ? T("clash")(d.clash) : T("noClash"))}</p><p class="a-src">${esc(T("est"))}</p>`;
       case "money": { const top = d.r.slice(0, 5).map(({ c: y }) => ({ y, p: profit(y) })).filter((x) => x.p), mx = Math.max(1, ...top.map((x) => x.p.hi));
-        return `${d.mon ? `<div class="z-hero"><p class="a-num big">${d.mon.per}<small> ${esc(T("perCongS"))}</small></p><div>${rangeBar(d.shown)}${d.mon.tot ? `<p class="a-mut">${esc(d.mon.tot)}</p>` : ""}</div></div>` : `<p class="a-mut">${esc(T("noMoney"))}</p>`}
-        ${d.p && d.pe && d.p.mid !== d.pe.mid ? `<p class="a-mut">${esc(T("years").typical)}: <b>${cong(d.p.mid)}</b> · ${esc(T("years").elnino)}: <b>${cong(d.pe.mid)}</b> ${esc(T("perCongS"))}</p>` : ""}
+        return `${d.mon ? `<div class="z-hero"><p class="a-num big">${d.mon.per}<small> ${esc(T("perHaS"))}</small></p><div>${rangeBar(d.shown)}${d.mon.tot ? `<p class="a-mut">${esc(d.mon.tot)}</p>` : ""}</div></div>` : `<p class="a-mut">${esc(T("noMoney"))}</p>`}
+        ${d.p && d.pe && d.p.mid !== d.pe.mid ? `<p class="a-mut">${esc(T("years").typical)}: <b>${cong(d.p.mid)}</b> · ${esc(T("years").elnino)}: <b>${cong(d.pe.mid)}</b> ${esc(T("perHaS"))}</p>` : ""}
         <h5 class="z-h">${esc(T("cmpH"))}</h5><ul class="z-bars">${top.map(({ y, p }) => `<li class="${y.id === f.rot ? "cur" : ""}"><span>${esc(L(y.name))}</span><i><b style="left:${(p.lo / mx * 100).toFixed(1)}%;width:${((p.hi - p.lo) / mx * 100).toFixed(1)}%"></b><u style="left:${(p.mid / mx * 100).toFixed(1)}%"></u></i><em>${cong(p.mid)}</em></li>`).join("")}</ul>
         <p class="a-src">${esc(srcM("moneySrc"))}</p>`; }
       case "job": { const code = c.months[m], r = code === "-" ? null : DATA.resources[resKey(c, code)];
@@ -720,7 +720,7 @@ const Dash = (() => {
   Object.assign(W.vi, {
     demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở khu vực Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
     navLabel: "Các trang", waterW: (w) => `Nước ${w.toLowerCase()}`, navToday: "Hôm nay", navSeason: "Mùa vụ", navPlan: "Kế hoạch", navData: "Số liệu", navFields: "Ruộng", navMore: "Khác", moreDet: "Chi tiết: mưa, sâu bệnh, tiền lời, nhắc việc",
-    moreG1: "Ruộng của tôi", moreG2: "Lập kế hoạch và bản đồ", moreG3: "Về ứng dụng", moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ ĐBSCL", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt", moreSetS: "Cỡ chữ, nền sáng hoặc tối, hướng dẫn",
+    moreG1: "Ruộng của tôi", moreG2: "Lập kế hoạch và bản đồ", moreG3: "Về ứng dụng", moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt", moreSetS: "Cỡ chữ, nền sáng hoặc tối, hướng dẫn",
     clkToday: "Bây giờ", clkNow: "Bây giờ", clkSim: (y) => `Xem trước năm ${y}`, clkPlayS: "Chạy", clkPauseS: "Dừng", clkPlay: (y) => `Chạy thử ${y} năm tới`, clkPause: "Tạm dừng", clkReset: "Về hôm nay", navNeed: "Tạo ruộng trước, rồi lịch mùa vụ sẽ hiện ở đây.", clkOpen: "Xem trước", clkShut: "Thu gọn", clkPrev: "Lùi một tuần", clkNext: "Lật sang tuần sau", clkSlider: (y) => `Kéo để xem thử một ngày trong ${y} năm tới`,
     hzH: "Xem trước bao xa", hzL: (y) => `${y} năm`,
     clkNote: (y2) => `Đang xem thử: không lưu gì. Mưa, nước và độ mặn là trung bình nhiều năm, không phải dự báo.${y2 ? " Năm 2–3 dùng năm điển hình (dự báo El Niño chỉ cho mùa này)." : ""}`,
@@ -983,7 +983,7 @@ const Dash = (() => {
   function moneyCard(f, x) {
     const mon = shownMoney(f, x), two = mon && moneyYears(f, x);
     return `<div class="s-card s-money"><span class="s-k">${ic("coin", 18)}${esc(T("moneyH"))}</span>
-      ${mon ? `<div class="s-row"><span class="s-coin" aria-hidden="true">${ic("coin", 46)}</span><div><b class="s-num">${mon.per}</b><span class="s-unit">${esc(T("perCong"))}</span></div></div>${two ? two.map((t) => `<span class="s-sub s-yr">${esc(t)}</span>`).join("") : mon.tot ? `<span class="s-sub">${esc(mon.tot)}</span>` : ""}` : `<span class="s-sub">${esc(T("noMoney"))}</span>`}
+      ${mon ? `<div class="s-row"><span class="s-coin" aria-hidden="true">${ic("coin", 46)}</span><div><b class="s-num">${mon.per}</b><span class="s-unit">${esc(T("perHa"))}</span></div></div>${two ? two.map((t) => `<span class="s-sub s-yr">${esc(t)}</span>`).join("") : mon.tot ? `<span class="s-sub">${esc(mon.tot)}</span>` : ""}` : `<span class="s-sub">${esc(T("noMoney"))}</span>`}
       ${(p => p ? `<span class="s-sub">${esc(L(p))}</span>` : "")(Ahead.price())}
       <small>${esc(srcM("moneySrcS"))}</small></div>`;
   }
@@ -992,7 +992,7 @@ const Dash = (() => {
     const fk = formKind(f), ask = Season.valid(f.now) ? "" : `<section class="t-card t-ask" aria-labelledby="tAkH"><span class="t-aki" aria-hidden="true">${ic("rice", 28)}</span><div><h3 id="tAkH">${esc(fk ? T("nowAskH2") : T("nowAskH"))}</h3><p>${esc(fk ? T("nowAskP2")(T("nowK")[fk].toLowerCase()) : T("nowAskP"))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>`;
     return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navToday"))}</h2>
-      <div class="t-chips"><button type="button" class="t-field" data-dv="fields"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
+      <div class="t-chips"><button type="button" class="t-field" data-dv="fields" aria-label="${esc(f.name)}, ${esc(f.size ? haS(f.size) + " ha" : short(x.s))}"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
         <span class="t-stat lv-${lvCls(x.lv, x.g)}"><i aria-hidden="true"></i>${esc(T("waterW")(lvWord(x.lv, x.g)))}</span></div>
       <p class="t-plan"><span>${esc(T("planL"))}:</span> <b>${esc(L(c.name))}</b></p>
       ${planNo(f)}${ask}<div class="t-cols">${ask ? "" : hero(f, c)}${todo(f, x)}
@@ -1246,7 +1246,7 @@ const Dash = (() => {
     }).join("");
     return `<div class="paper"><header class="ph"><div><p class="pp-k">${esc(T("brand"))} · Mekong Rotation Explorer</p><h1>${esc(P.title)}</h1>
         <p class="who"><b>${esc(f.name)}</b> · ${esc(L(c.name))}<br>${esc(L(s.name))}${f.size ? ` · ${esc(P.size)} ${nf(f.size, 1)} ha` : ""} · ${esc(P.made)} ${esc(d)}</p></div>
-        ${mon ? `<div class="pm">${pic("coin", 22)}<span><small>${esc(P.money)}</small><b>${mon.per}</b> ${esc(T("perCongS"))}${mon.tot ? `<small>${esc(mon.tot)}</small>` : ""}</span></div>` : ""}</header>
+        ${mon ? `<div class="pm">${pic("coin", 22)}<span><small>${esc(P.money)}</small><b>${mon.per}</b> ${esc(T("perHaS"))}${mon.tot ? `<small>${esc(mon.tot)}</small>` : ""}</span></div>` : ""}</header>
       <h2>${esc(P.year)}</h2><table class="strip"><tr>${strip}</tr></table>
       <p class="legend"><b>${esc(P.legend)}:</b> ${["sow", "tend", "harvest", "rest", "wait"].map((k) => `<span>${pic(k, 14)}${esc(P.k[k])}</span>`).join("")}
         <span class="w ngot">${pic("drop", 12)}${esc(P.fresh)}</span><span class="w lo">${pic("drop", 12)}${esc(P.brack)}</span><span class="w man">${pic("drop", 12)}${esc(P.salty)}</span></p>

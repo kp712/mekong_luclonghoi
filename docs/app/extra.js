@@ -26,7 +26,7 @@ const D5 = (() => {
   const COL = { R: "var(--rice)", U: "var(--upland)", S: "var(--shrimp)", "-": "var(--rest)" };
   const sites = () => C.sites();
   const anySalt = (m) => sites().some((s) => s.salt.includes(m + 1));
-  let mon = new Date().getMonth(); if (!anySalt(mon)) mon = 2;   /* open on a salt month so the map shows something */
+  let mon = new Date().getMonth();   /* opens on this month, whatever it shows (it used to jump to March, so "now" was wrong: critique 7 F23) */
   let timer = null;
 
   /* ---------- theme ---------- */

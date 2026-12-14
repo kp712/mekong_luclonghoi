@@ -1013,7 +1013,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 input, textarea, select, [contenteditable="true"], #sourceList, .about-item p { -webkit-user-select: text; user-select: text }
 img, svg { -webkit-user-drag: none }
 .ico { display: inline-block; vertical-align: -.2em; flex: none }
-.cite { font: 500 .875rem/1 var(--font); color: var(--gold-ink); text-decoration: none; margin-left: .25em; padding: 15px 4px; white-space: nowrap }   /* inline: the padding grows the tap area, not the line */
+.cite { display: inline-block; min-width: 44px; text-align: center; font: 500 .875rem/1 var(--font); color: var(--gold-ink); text-decoration: none; margin: -15px -6px -15px 0; padding: 15px 4px; white-space: nowrap }   /* 44 x 44 tap, no taller line (critique 7 B11) */   /* inline: the padding grows the tap area, not the line */
 .cite:hover { text-decoration: underline }
 :is(.cite, .src, .s-src, .field8):not(details.fold *) { display: none !important }
 body:not(.more15) #cards > .card:nth-child(n+4):not(.isplan):not(.isnow) { display: none !important }
@@ -2330,3 +2330,12 @@ body.dv-on #toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) }
 /* Critique 7 F15: crops differ by pattern as well as colour (rice solid, shrimp stripes, upland dots, rest plain grey) */
 .ic15-m.k-S i, .ic15-key .k-S { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 3px, transparent 3px 7px) }
 .ic15-m.k-U i, .ic15-key .k-U { background-image: radial-gradient(rgba(255,255,255,.6) 1.6px, transparent 2.2px); background-size: 6px 6px }
+
+/* Critique 7 B5: the browser's grey placeholder is 4.3:1 on the paper; use the ink-3 token everywhere */
+input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1 }
+
+/* Critique 7 F27: a skip link for keyboard and screen-reader users, visible only when focused */
+.skip-link { position: fixed; left: 8px; top: -80px; z-index: 200; padding: 12px 16px; border-radius: var(--r); background: var(--panel-solid); color: var(--ink); border: 2px solid var(--ink); font: 700 .9375rem/1.2 var(--font) }
+.skip-link:focus { top: 8px }
+
+.sg-cred { width: auto; padding: 0 12px; font-size: .9375rem; font-weight: 700 }

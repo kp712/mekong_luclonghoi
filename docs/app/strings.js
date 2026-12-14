@@ -84,7 +84,7 @@ step4: "So sánh các cách trồng", openSub4: "Chọn một. Hợp nhất ở 
 allOptions: "Với mọi cách trồng ở đây:",
 yourNow: "Cách bạn đang làm", vsH: (n, guess) => guess ? `Nếu bạn đang trồng ${n}:` : `So với ${n} (bạn đang trồng):`, vsProfit: (d, up) => `lời ${up ? "hơn" : "ít hơn"} khoảng ${d}/năm`, vsProfitSame: "lời gần như bằng", vsProfitNone: "lời: chưa có số liệu", vsCost: (d, up) => `vốn ${up ? "nhiều hơn" : "ít hơn"} khoảng ${d}/năm`, vsCostSame: "vốn gần như bằng", vsCostNone: "vốn: chưa đủ số liệu", vsSaltLess: n => `ít hơn ${n} tháng cây bị mặn`, vsSaltMore: n => `nhiều hơn ${n} tháng cây bị mặn`, vsSaltSame: "số tháng cây bị mặn như nhau", vsSrc: "(ước tính từ số liệu đã công bố)", notHere: "Cần nước lợ", match: "Mức hợp với ưu tiên của bạn", of5: "/ 5",
 scoreNames: { water: "Nước", income: "Thu nhập", soil: "Đất", salt: "Thời tiết & mặn", pests: "Sâu bệnh" }, noScore: "chưa có số liệu",
-confidence: "Mức chắc chắn", high: "Cao", medium: "Trung bình", low: "Thấp",
+confidence: "Độ tin cậy", high: "Cao", medium: "Trung bình", low: "Thấp",
 beforeChoose: "Trước khi chọn", why: "Vì sao đề xuất", benefits: "Lợi ích", risks: "Rủi ro và điều chưa biết", cardSrc: "Nguồn cho nội dung thẻ:",
 isNow: "Đây là cách bạn đang làm, nên được dùng làm mốc để so sánh.",
 cropPick: "Cây:", planBtn: "Chọn cách trồng này", planOn: "Kế hoạch đang dùng cách trồng này", labourWarn: "Cây màu cần nhiều công tay hơn.",

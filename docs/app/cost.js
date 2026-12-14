@@ -22,7 +22,7 @@ const Cost = (() => {
     h: { vi: "Tiền vốn và tiền lời", en: "Costs and profit" },
     forHa: { vi: (ha) => `cho ${ha} ha, mỗi năm`, en: (ha) => `for ${ha} ha, per year` },
     perHa: { vi: "cho 1 ha, mỗi năm", en: "for 1 ha, per year" },
-    perCong: { vi: (m) => `= ${m} mỗi công`, en: (m) => `= ${m} per công` },   /* farmers count in công: the figure for one công sits under the field's (critique 7 F12) */
+    wholeField: { vi: (ha, m) => `Cả ruộng ${ha} ha: ${m}`, en: (ha, m) => `Whole ${ha} ha field: ${m}` },   /* every figure is per ha; the field's total sits under it (critique 7 F12, Ken: per hectare everywhere) */
     haL: { vi: "Diện tích ruộng (ha)", en: "Field size (ha)" },
     haHint: { vi: "1 công = 0,1 ha", en: "1 công = 0.1 ha" },
     fromField: { vi: (n) => `Theo ruộng đã lưu: ${n}`, en: (n) => `From your saved field: ${n}` },
@@ -121,27 +121,26 @@ const Cost = (() => {
   /* the face tile: cost and profit for the area, no ranges. The ranges, harvest money, cost per crop, machine/labour
      coverage and sources are extra(c): they sit in the card's fold. */
   const unit = (m) => esc(m).replace(/^(\S+)\s(.+)$/, '$1 <span class="u">$2</span>');   /* the unit stays whole under the number (critique 6 F5) */
-  const cell = (lab, v, k, cls, lo, hi) => `<div class="cs-cell ${cls}"><span>${esc(lab)}</span><b>${unit(money(v * k))}</b><small class="cs-pc">${esc(L(T.perCong)(money(v / 10)))}</small>${lo != null && hi != null && hi > lo ? `<small>${esc(L(T.range)(money(lo * k), money(hi * k)))}</small>` : ""}</div>`;
-  const headOf = (ha) => ha ? L(T.forHa)(num(ha, 2)) : L(T.perHa);
+  const cell = (lab, v, ha, cls, lo, hi) => `<div class="cs-cell ${cls}"><span>${esc(lab)}</span><b>${unit(money(v))}</b>${lo != null && hi != null && hi > lo ? `<small>${esc(L(T.range)(money(lo), money(hi)))}</small>` : ""}${ha ? `<small class="cs-pc">${esc(L(T.wholeField)(num(ha, 2), money(v * ha)))}</small>` : ""}</div>`;
   function box(c) {
-    const r = calc(c), { ha } = getHa(), k = ha || 1;
-    const cells = [cell(L(T.cost), r.cost, k, "c")];
-    if (r.profit != null) cells.push(cell(L(T.profit), r.profit, k, "p"));
+    const r = calc(c), { ha } = getHa();
+    const cells = [cell(L(T.cost), r.cost, ha, "c")];
+    if (r.profit != null) cells.push(cell(L(T.profit), r.profit, ha, "p"));
     return `<div class="cs-box">
-      <p class="cs-h">${esc(L(T.h))} <span>· ${esc(headOf(ha))}</span></p>
+      <p class="cs-h">${esc(L(T.h))} <span>· ${esc(L(T.perHa))}</span></p>
       <div class="cs-grid">${cells.join("")}</div>
       ${r.partial ? `<p class="cs-warn">${esc(L(T.partial))}</p>` : ""}
       <p class="cs-note">${esc(L(T.machS))}</p>
     </div>`;
   }
   function extra(c) {
-    const r = calc(c), { ha } = getHa(), k = ha || 1;
-    const crops = r.crops.map((x) => `<li><span>${esc(words(x.key))}</span><b>${x.cost ? esc(money(x.cost.mid * k)) : `<em>${esc(L(T.noCost))}</em>`}</b></li>`).join("");
-    const cells = [cell(L(T.cost), r.cost, k, "c", r.lo, r.hi)];
-    if (r.profit != null) cells.push(cell(L(T.profit), r.profit, k, "p", r.plo, r.phi), cell(L(T.gross), r.cost + r.profit, k, "g"));
+    const r = calc(c), { ha } = getHa();
+    const crops = r.crops.map((x) => `<li><span>${esc(words(x.key))}</span><b>${x.cost ? esc(money(x.cost.mid)) : `<em>${esc(L(T.noCost))}</em>`}</b></li>`).join("");
+    const cells = [cell(L(T.cost), r.cost, ha, "c", r.lo, r.hi)];
+    if (r.profit != null) cells.push(cell(L(T.profit), r.profit, ha, "p", r.plo, r.phi), cell(L(T.gross), r.cost + r.profit, ha, "g"));
     cells.push(`<div class="cs-cell k"><span>${esc(L(T.byCrop))}</span><ul class="cs-crops">${crops}</ul></div>`);
     return `<div class="cs-extra">
-      <p class="cs-h">${esc(L(T.h))} <span>· ${esc(headOf(ha))}</span></p>
+      <p class="cs-h">${esc(L(T.h))} <span>· ${esc(L(T.perHa))}</span></p>
       <div class="cs-grid">${cells.join("")}</div>
       ${machBlock(r.crops)}<p class="cs-note">${esc(note())}</p>${srcList(r.crops)}
     </div>`;

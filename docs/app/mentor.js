@@ -48,7 +48,7 @@ const Hub = (() => {
     verified: { vi: "đã kiểm tra", en: "checked" }, unverified: { vi: "chưa kiểm tra", en: "not checked" },
     quote: { vi: "Trích", en: "Quote" }, open: { vi: "Mở nguồn", en: "Open source" },
     srcLead: { vi: "Mỗi phần dữ liệu có nguồn riêng. Chạm vào để mở trang gốc và đọc đúng câu trích.", en: "Every data part has its own sources. Open the page and read the quoted line yourself." },
-    conf: { low: { vi: "Mức chắc chắn: thấp", en: "Confidence: low" }, medium: { vi: "Mức chắc chắn: trung bình", en: "Confidence: medium" }, high: { vi: "Mức chắc chắn: cao", en: "Confidence: high" } },
+    conf: { low: { vi: "Độ tin cậy: thấp", en: "Confidence: low" }, medium: { vi: "Độ tin cậy: trung bình", en: "Confidence: medium" }, high: { vi: "Độ tin cậy: cao", en: "Confidence: high" } },
     colLead: { vi: "Mỗi màu trong ứng dụng có một nghĩa.", en: "Each colour in the app has one meaning." },
     fbLead: { vi: "Bạn đã thử kế hoạch? Cho chúng tôi biết kết quả để dự báo gần ruộng bạn hơn. Dữ liệu ở lại trên máy bạn.", en: "Tried the plan? Tell us what happened so the forecast fits fields like yours. Your data stays on this device." },
     q1: { vi: "Vụ này ruộng bạn bị thiệt hại do mặn bao nhiêu?", en: "How much did salt cost you this crop?" },
