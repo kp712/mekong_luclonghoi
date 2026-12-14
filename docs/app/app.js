@@ -457,7 +457,9 @@ function seasonChecks(s, sz) {
 }
 const checksHTML = (xs) => xs.length ? `<ul class="sz-checks">${xs.map(x => `<li class="${x.ok === true ? "ok" : x.ok === false ? "no" : "mid"}"><i aria-hidden="true">${x.ok === true ? "✓" : x.ok === false ? "!" : "?"}</i><span>${esc(x.t)}</span></li>`).join("")}</ul>` : "";
 /* a size typed in ha, or with "công" (1 công = 1/10 ha) */
-const parseHa = (v) => { const s = String(v || ""), n = parseFloat(s.replace(",", ".")); return /c[oô]ng/i.test(s) ? n / 10 : n };
+/* "1,5 ha 20 công" adds up to 3,5 ha (it used to read 0,15); a bare number is ha */
+const parseHa = (v) => { const m = [...String(v || "").toLowerCase().replace(/,/g, ".").matchAll(/(\d+(?:\.\d+)?|\.\d+)\s*(ha|c[oô]ng)?/g)]; if (!m.length) return NaN; return m.reduce((a, [, n, u]) => a + (u && u[0] === "c" ? +n / 10 : +n), 0) };
+const sizeEcho = ha => { const vi = lang === "vi"; return ha > 0 ? `= ${num(Math.round(ha * 1000) / 1000)} ha = ${num(Math.round(ha * 100) / 10)} công` : vi ? "Bỏ trống: số tiền sẽ hiện theo công (1/10 ha)." : "Left empty: money shows per công (1/10 ha)." };
 function sizeCheck(ha) {
   const vi = lang === "vi";
   if (!(ha > 0)) return null;
@@ -473,6 +475,7 @@ function formChecks(first) {
   const s = siteById((document.querySelector("#fArea") || {}).value), sz = [0, 1, 2].map(i => (document.querySelector("#fS" + i) || {}).value || "R");
   const ha = parseHa((document.querySelector("#fSize") || {}).value), sc = sizeCheck(ha);
   box.innerHTML = checksHTML((sc ? [sc] : []).concat(seasonChecks(s, sz)));
+  const pe = document.querySelector("#fParsed"); if (pe) pe.textContent = sizeEcho(ha);
   if (!first && box.querySelector(".no")) box.closest("details").open = true;   /* a warning must not hide in a closed fold once the farmer has typed (this also saves "checks" as open); the first draw of an untouched form stays shut */
 }
 function renderWorkforce() {
@@ -567,7 +570,7 @@ cur = s.crops && s.crops < 2.5 ? "rice2" : "rice3"; seasons = SEAS_OF[cur].slice
 document.body.classList.add("has-site");
 mv("select", s.id);
 renderAll();
-if (!quiet) { mv("focus", s.id); openPanel(innerWidth > 760 && document.body.classList.contains("has-side") ? 2 : 1) }
+if (!quiet) { mv("focus", s.id); openPanel(innerWidth > 760 && document.body.classList.contains("has-side") && hasField() ? 2 : 1)   /* no field yet: the confirm step first, as on phones (critique 7 F5) */ }
 }
 function openField(id, quiet) {
 const f = fields().find(x => x.id === id); if (!f) return;
@@ -1008,7 +1011,9 @@ const fm0 = $("#fieldForm"); if (fm0.reset) fm0.reset();
 const h = fm0.querySelector("h2"); if (h) { h.id = h.id || "fH"; h.removeAttribute("data-t"); h.setAttribute("tabindex", "-1"); h.textContent = t(edit ? "fEdit" : "addField") }
 fm0.querySelectorAll("label > span[data-t]").forEach(x => x.textContent = t(x.dataset.t));
 $("#fArea").innerHTML = areaOptions();
-{ const fn = $("#fNow"), host = fm0.querySelector(".f-seasons") || (fn && fn.closest("label")); if (host) host.outerHTML = seasonsHTML() }
+{ const fn = $("#fNow"), host = fm0.querySelector(".f-seasons") || (fn && fn.closest("label")), keep = $("#fSize").closest("label"); if (host && host.contains(keep)) host.before(keep); if (host) host.outerHTML = seasonsHTML() }   /* the size label lives inside the fieldset after the first open: take it out before the fieldset is rebuilt */
+{ const lb = $("#fSize").closest("label"), d = fm0.querySelector(".f-seasons > details");   /* size right under the crop, above the fold of the other two seasons (critique 7 F3) */
+  if (lb && d) d.before(lb); if (lb && !fm0.querySelector("#fParsed")) lb.insertAdjacentHTML("afterend", `<p class="f-parsed" id="fParsed" aria-live="polite"></p>`) }
 if (!fm0.querySelector(".f-cong")) { const fa = fm0.querySelector(".f-actions"); if (fa) fa.insertAdjacentHTML("beforebegin", `<p class="f-cong"></p>`) }
 const fc = fm0.querySelector(".f-cong"); if (fc) fc.textContent = t("congNote");
 $("#fSize").placeholder = t("fSizeEg");
@@ -1025,8 +1030,7 @@ return }
 openModal(`<form class="f-form" id="fieldForm"><h2 id="fH" tabindex="-1">${esc(t(edit ? "fEdit" : "addField"))}</h2>
 <label><span>${t("fName")}</span><input id="fName" maxlength="40" autocomplete="off" autofocus></label>
 <label><span>${t("fArea")}</span><select id="fArea">${areaOptions()}</select></label>
-${seasonsHTML()}
-<label><span>${t("fSize")}</span><input id="fSize" type="text" inputmode="decimal" autocomplete="off" placeholder="${esc(t("fSizeEg"))}"></label>
+${seasonsHTML().replace("<details", `<label><span>${t("fSize")}</span><input id="fSize" type="text" inputmode="decimal" autocomplete="off" placeholder="${esc(t("fSizeEg"))}"></label><p class="f-parsed" id="fParsed" aria-live="polite"></p><details`)}
 <p class="f-cong">${esc(t("congNote"))}</p>${fchk()}
 <div class="f-actions"><button type="submit" class="go-btn">${t(edit ? "fUpdate" : "fSave")}</button><button type="button" class="ghost-btn" id="fTry" hidden>${t("fTry")}</button><button type="button" class="ghost-btn" id="fCancel">${t("fCancel")}</button></div>
 <p class="f-note">${t("fNote")}</p></form>`, "field", "fH");
@@ -1349,7 +1353,7 @@ $$(".ex3-ban").forEach(x => { x.hidden = !exOn; x.querySelector("span").textCont
 { let dock = document.querySelector("#areaDock");  // phones: one-tap area buttons above the bottom strip (map pins are small there)
   if (!dock) { dock = document.createElement("nav"); dock.id = "areaDock"; document.body.appendChild(dock) }
   dock.setAttribute("aria-label", t("step1"));
-  dock.innerHTML = document.body.classList.contains("no-map") ? areaButtons() : [...new Set(DATA.sites.map(s => s.former))].map(f => `<button type="button" data-former="${f}">${esc(pick(DATA.sites.find(s => s.former === f).former_name))}</button>`).join("") }
+  dock.innerHTML = document.body.classList.contains("no-map") ? areaButtons() : [...new Set(DATA.sites.map(s => s.former))].map(f => `<button type="button" data-former="${f}">${esc(pick(DATA.sites.find(s => s.former === f).former_name))}</button>`).join("") + `<button type="button" data-otherprov>${esc(t("otherProv"))}</button>` }
 if (has("#heroAreas")) $("#heroAreas").outerHTML = areaButtons("hero-areas").replace('class="area-list hero-areas"', 'class="area-list hero-areas" id="heroAreas"');
 if (!site) $("#readL").textContent = t("readPlan"); else if (!(ss && ss.speaking) && !ttsOn) $("#readL").textContent = t("readPlan");
 mv("labels", lang);
@@ -1398,6 +1402,7 @@ if (c("#heroCta") || c("[data-pickarea]")) { if (c("[data-pickarea]")) closePane
 if (c("#ex3Btn")) { exGo = true; try { choose(siteById(EX_ID), true) } finally { exGo = false } exOn = true; mv("focus", EX_ID); applyAll(); go(3); return }
 if (c("[data-ex3back]")) { exOn = false; closePanel(); pulsePins(); applyAll(); return }
 if ((b = c("[data-former]"))) { MV().group(b.dataset.former); return }
+if (c("[data-otherprov]")) { typeof VnMap !== "undefined" && VnMap.country(true); return }   /* the nine provinces without an area pin: the Delta map, search open */
 if ((b = c("[data-site]"))) { const s = siteById(b.dataset.site); if (s) choose(s); return }
 /* drawer and steps */
 if (c("#dClose")) return closePanel();

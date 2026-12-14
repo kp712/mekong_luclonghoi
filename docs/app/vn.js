@@ -698,7 +698,8 @@ ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${
   Prefs.onLang(() => setTimeout(sync, 0));
 
   /* the whole area on this map; from the dashboard, step out to the map first */
-  function showCountry() {
+  function showCountry(find) {
+    if (find && isPhone() && !keyOpen) { keyOpen = true; if (D) drawKey(); }   // "Other provinces": the key holds the search box
     if (!map || !D) { want = true; start(); return; }  // before the data: once it is drawn
     try { if (typeof Dash !== "undefined" && Dash.showMap) Dash.showMap(); } catch (e) {}
     try { if (window.App && App.closePanel) App.closePanel(); } catch (e) {}
@@ -747,5 +748,5 @@ ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${
     }).catch((e) => console.warn("vn.js", e));
   }
   if (typeof MapView !== "undefined" && MapView.leaflet) start(); else document.addEventListener("mapview:ready", start, { once: true });
-  return { country: showCountry, card, sliderInfo, saltCount, mount: drawKey, selected: () => sel };
+  return { country: (f) => showCountry(f === true), card, sliderInfo, saltCount, mount: drawKey, selected: () => sel };
 })();
