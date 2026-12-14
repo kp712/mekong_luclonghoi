@@ -45,13 +45,13 @@ gd: [["Chọn khu vực", "Bấm vào khu vực có ruộng của bạn. Nhãn d
 Object.assign(STR.en, {
 st12: "Start", st12s: "Choose your area on the map", st12w: "3 short steps: your area, what matters to you, your plan",
 nx1: a => `OK, ${a} is my area. Next`, nx1wait: "Tap your area on the map above first",
-nx3: "OK, show my best plans", nx4: n => `OK, see the plan: ${n}`, nx5top: "Done. Back to the top", nx5lab: "Edit in Plan Lab",
+nx3: "OK, show my best plans", nx4: n => `OK, see the plan: ${n}`, nx4s: "OK, see the best plan", nx5top: "Done. Back to the top", nx5lab: "Edit in Plan Lab",
 nxL1: "OK, next: how to start", nxL2: "OK, next: fill in the months", nxL3: "OK, see my score"
 });
 Object.assign(STR.vi, {
 st12: "Bắt đầu", st12s: "Chọn khu vực của bạn trên bản đồ", st12w: "3 bước ngắn: khu vực, điều bạn quan tâm, kế hoạch",
 nx1: a => `Đồng ý, ${a} là khu vực của tôi. Tiếp`, nx1wait: "Hãy bấm vào khu vực của bạn trên bản đồ trước",
-nx3: "Đồng ý, xem phương án hợp nhất", nx4: n => `Đồng ý, xem kế hoạch: ${n}`, nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong Tự xếp lịch",
+nx3: "Đồng ý, xem phương án hợp nhất", nx4: n => `Đồng ý, xem kế hoạch: ${n}`, nx4s: "Đồng ý, xem kế hoạch tốt nhất", nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong Tự xếp lịch",
 nxL1: "Đồng ý, tiếp: cách bắt đầu", nxL2: "Đồng ý, tiếp: điền các tháng", nxL3: "Đồng ý, xem điểm"
 });
 Object.assign(STR.en, {
@@ -128,7 +128,6 @@ const PL = () => (typeof Lab !== "undefined" ? Lab : null) || window.PlanLab || 
 
 /* ---------- state (same names and defaults as Draft 3) ---------- */
 let lang = Prefs.lang, mode = "typical", site = null, cur = "rice3", planId = null, upCrop = null;
-let viewId = null;   /* the card in view on step 2: the footer button commits to it */
 const KEYS = ["water", "income", "soil", "salt", "pests"];
 const w = { water: 2, income: 2, soil: 2, salt: 2, pests: 2 };
 let step = 1, exOn = false, exGo = false, curPicked = false, wPicked = false;
@@ -393,7 +392,7 @@ Object.assign(STR.en, {
   wfML: "Machines (tractor, harvester, pump)", wfM: ["None", "Can hire", "Own machines"],
   wfFewMach: "Few people but machines: rice can be done by machine; melon and chilli still need picking by hand.",
   wfPen: (p) => p > 0 ? `Other crops (melon, maize, chilli) need much hand work, so their scores drop by ${p.toFixed(1)} point (team estimate).` : "Enough hands for other crops: no score is taken off.",
-  fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "The other two seasons (optional)", fNowS: "What are you growing now?", setT: "Settings", mapRegion: "Map of the Mekong Delta coast", langG: "Language", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
+  fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "The other two seasons (optional)", fSaved: "Field saved. Now pick a rotation.", fWk: "Weeks until harvest (optional)", fWkNo: "Not sure", fWkU: "weeks", fNowS: "What are you growing now?", setT: "Settings", mapRegion: "Map of the Mekong Delta coast", langG: "Language", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
   s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], savedPlan: "Plan saved as a text file. Send it on Zalo or keep it.", savedPrint: "Plan saved. Open the file: it asks to print or save as PDF."
 });
 Object.assign(STR.vi, {
@@ -407,7 +406,7 @@ Object.assign(STR.vi, {
   wfML: "Máy móc (máy cày, máy gặt, máy bơm)", wfM: ["Không có", "Thuê được", "Có máy"],
   wfFewMach: "Ít người nhưng có máy: lúa làm bằng máy được; dưa, ớt vẫn phải hái tay.",
   wfPen: (p) => p > 0 ? `Cây màu (dưa, bắp, ớt) cần nhiều công tay, nên điểm cây màu bị trừ ${p.toFixed(1).replace(".", ",")} điểm (ước tính của nhóm).` : "Đủ sức làm cây màu: không trừ điểm.",
-  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fOther: "Hai vụ còn lại (không bắt buộc)", fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
+  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fSaved: "Đã lưu ruộng. Giờ chọn luân canh.", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
   s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
 });
 const SEAS_OPTS = ["R", "S", "U", "-"];
@@ -476,6 +475,7 @@ function formChecks(first) {
   const ha = parseHa((document.querySelector("#fSize") || {}).value), sc = sizeCheck(ha);
   box.innerHTML = checksHTML((sc ? [sc] : []).concat(seasonChecks(s, sz)));
   const pe = document.querySelector("#fParsed"); if (pe) pe.textContent = sizeEcho(ha);
+  const wl = document.querySelector("#fWkL"), cs = document.querySelector("#fS" + curSeas()); if (wl && cs) wl.hidden = cs.value === "-";
   if (!first && box.querySelector(".no")) box.closest("details").open = true;   /* a warning must not hide in a closed fold once the farmer has typed (this also saves "checks" as open); the first draw of an untouched form stays shut */
 }
 function renderWorkforce() {
@@ -699,7 +699,7 @@ const stepF = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1
 requestAnimationFrame(stepF);
 }
 /* the card in view (else the plan card): the footer button of step 2 commits to it and says so */
-function footCard() { const r = ranked(); return r.find(k => k.c.id === (viewId || planId)) || r[0] }
+function footCard() { const r = ranked(); return r.find(k => k.c.id === planId) || r[0] }   /* the chosen plan, else the best one: the footer no longer follows the scroll (critique 7 F7) */
 function planName() { const x = footCard(); return x ? pick(x.c.name) : "" }
 function renderCards(fresh) {
 if (!site) { $("#cards").innerHTML = ""; $("#common").hidden = true; $("#bestNow").innerHTML = ""; return }
@@ -865,7 +865,8 @@ const rows = runs.map((r, n) => {
     <span class="s4-when"><b>${rg(r.from, r.to)}</b><small>${n ? (y0 === y1 ? y0 : `${y0}–${y1}`) : esc(t("calNow"))}</small></span></li>`;
 }).join("");
 const keys = [...new Set(runs.filter(r => r.code !== "-").flatMap(r => c.plan[r.code].res || []))].filter(x => SHORT[x]);
-const need = keys.map(x => `<li><b>${esc(pick(DATA.resources[x] ? DATA.resources[x].name : x))}</b>${SHORT[x].seed ? `<span>${esc(t("seed"))}: ${esc(L(SHORT[x].seed))}</span>` : ""}${SHORT[x].fert ? `<span>${esc(t("fert"))}: ${esc(L(SHORT[x].fert))}</span>` : ""}</li>`).join("");
+const chem = x => x.replace(/P2O5/g, "P<sub>2</sub>O<sub>5</sub>").replace(/K2O/g, "K<sub>2</sub>O");   /* subscripts, applied after esc (critique 7 F30) */
+const need = keys.map(x => `<li><b>${esc(pick(DATA.resources[x] ? DATA.resources[x].name : x))}</b>${cite(DATA.resources[x] && DATA.resources[x].src)}${SHORT[x].seed ? `<span>${esc(t("seed"))}: ${esc(L(SHORT[x].seed))}</span>` : ""}${SHORT[x].fert ? `<span>${esc(t("fert"))}: ${chem(esc(L(SHORT[x].fert)))}</span>` : ""}</li>`).join("");
 let money = "";
 if (typeof Cost !== "undefined" && Cost.calc) { const r = Cost.calc(c0 || c), h = Cost.ha ? Cost.ha() : null, k = h || 1;
   if (r.cost || r.profit != null) money = `<div class="s4-money">${r.cost ? `<div class="c"><span>${esc(t("s4Cost"))}</span><b>${esc(Cost.money(r.cost * k))}</b></div>` : ""}${r.profit != null ? `<div class="p"><span>${esc(t("s4Profit"))}</span><b>${esc(Cost.money(r.profit * k))}</b></div>` : ""}
@@ -1000,9 +1001,11 @@ li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); se
 }
 /* field form (add / edit), Draft 3's form in the modal */
 /* the season running now comes first; the other two sit under "Other seasons" (the fields keep their ids fS0..fS2) */
-const seasonsHTML = () => { const S = t("seasons"), k = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 0, 0][new Date().getMonth()];
+const curSeas = () => [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 0, 0][new Date().getMonth()];
+const seasonsHTML = () => { const S = t("seasons"), k = curSeas();
 const row = i => `<label class="f-seas"><span>${esc(S[i][0])} <small>${esc(S[i][1])}</small></span><select id="fS${i}">${SEAS_OPTS.map(o => `<option value="${o}">${esc(t("sCrop")[o])}</option>`).join("")}</select></label>`;
-return `<fieldset class="f-seasons"><legend>${esc(t("fNowS"))}</legend>${row(k)}<details class="fold"${Folds.attrs("seasons")}><summary>${esc(t("fOther"))}</summary>${[0, 1, 2].filter(i => i !== k).map(row).join("")}</details></fieldset>` };
+const wk = `<label class="f-wk" id="fWkL"><span>${esc(t("fWk"))}</span><select id="fWk"><option value="">${esc(t("fWkNo"))}</option>${[2, 4, 6, 8, 10, 12].map(n => `<option value="${n}">${n} ${esc(t("fWkU"))}</option>`).join("")}</select></label>`;   /* so the first Today shows the crop, not a question (critique 7 F8) */
+return `<fieldset class="f-seasons"><legend>${esc(t("fNowS"))}</legend>${row(k)}${wk}<details class="fold"${Folds.attrs("seasons")}><summary>${esc(t("fOther"))}</summary>${[0, 1, 2].filter(i => i !== k).map(row).join("")}</details></fieldset>` };
 function openFieldForm(preset, edit) {
 editId = edit ? edit.id : null; pendingNext = false;
 document.querySelectorAll("#fieldForm [aria-invalid]").forEach(x => x.removeAttribute("aria-invalid")); fErr("");
@@ -1046,10 +1049,11 @@ $("#fName").removeAttribute("aria-invalid"); $("#fSize").removeAttribute("aria-i
 const old = editId && fields().find(x => x.id === editId);
 const f = { id: old ? old.id : Date.now().toString(36), name: String($("#fName").value || "").trim() || (old ? old.name : defaultName($("#fArea").value)), site: $("#fArea").value, seasons: [0, 1, 2].map(i => (document.querySelector("#fS" + i) || {}).value || "R"), size: ha > 0 ? Math.round(ha * 10) / 10 : null };
 f.cur = curFrom(f.seasons);
+{ const n = +($("#fWk") || {}).value, k = f.seasons[curSeas()]; if (n > 0 && ["R", "S", "U"].includes(k)) f.now = { k, weeks: n, choice: "keep", at: Date.now() } }   /* the farmer said what grows and how long is left: Today starts from it */
 if (old) { if (old.site !== f.site) delete old.rot; Object.assign(old, f) } else Farm.st.fields.push(f);   /* in place: the dashboard's plan for this field stays */
 try { typeof Dash !== "undefined" && Dash.syncField && Dash.syncField() } catch (e) {}
 const goOn = pendingNext;
-trySite = null; adding = false; saveFields(); closeModal(false); openField(f.id);
+trySite = null; adding = false; saveFields(); closeModal(false); openField(f.id); toast(t("fSaved"));   /* the field is saved here; step 3 is only the plan (critique 7 F9) */
 if (goOn) { pendingNext = false; setTimeout(() => go(3), 80) }
 }
 const saveFields = () => Farm.save();
@@ -1086,7 +1090,7 @@ if (sv === 2) sv = 3;   /* the steps are area, rotations, plan */
 if ((sv === 3 || sv === 4) && site && !hasField()) { sv = 1; setTimeout(askField, 60) }
 const wasOpen = drawerOpen(), changed = sv !== step;
 if (sv !== "lab" && gi >= 0) guide(-1);
-step = sv; viewId = null;
+step = sv;
 $$("section.view").forEach(v => { const on = v.id === VIEW[sv]; v.classList.toggle("on", on); v.toggleAttribute("inert", !on) });
 const d = document.querySelector("#drawer"); if (d) { d.inert = false; d.hidden = false }
 document.body.classList.add("drawer-open");
@@ -1116,15 +1120,10 @@ const prev = document.querySelector("#dPrev"), next = document.querySelector("#d
 if (prev) { prev.hidden = sv === 1; setTxt(prev, t("drawerPrev")) }
 if (next) {
 next.hidden = sv === "lab"; next.classList.toggle("wait", sv === 1 && (!site || exOn));
-setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 3 ? t("nx4")(planName()) : t("nx5lab"));
+setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 3 ? (planId ? t("nx4")(planName()) : t("nx4s")) : t("nx5lab"));
 }
 const dc = document.querySelector("#dClose"); if (dc) { dc.setAttribute("aria-label", t("drawerClose")); if (!dc.textContent.trim() && !dc.querySelector("svg")) dc.innerHTML = ico("x", 18) }
 }
-/* step 2: the footer button follows the card in view */
-{ const b = document.querySelector("#drawer .d-body"); let raf = 0;
-if (b) b.addEventListener("scroll", () => { if (step !== 3 || raf) return; raf = requestAnimationFrame(() => { raf = 0;
-const y = b.getBoundingClientRect().top + b.clientHeight * .4, el = $$("#cards .card").find(e => { const r = e.getBoundingClientRect(); return r.height && r.top <= y && r.bottom > y });
-if (el && el.dataset.id !== viewId) { viewId = el.dataset.id; renderHead() } }) }, { passive: true }) }
 /* a saved field on the chosen area (the example area needs none) */
 function hasField() {
 if (!site || exOn || trySite === site.id) return true;
@@ -1160,7 +1159,8 @@ if (step === 3) { const p = footCard(); if (p) { planId = p.c.id; renderCards(fa
 if (step === 4) return openLab();
 }
 function openLab() {
-const L = PL(), c = site && cardsOf(V(site)).find(x => x.id === ((document.querySelector("#cards .card.isplan") || {}).dataset || {}).id);
+const L = PL(), fx = fields().find(f => f.id === fieldId), fc = footCard(),   /* the plan on screen, else the field's own rotation, else the best one: never a blank grid with a red warning (critique 7 F10) */
+  c = site && cardsOf(V(site)).find(x => x.id === (((document.querySelector("#cards .card.isplan") || {}).dataset || {}).id || (fx && fx.rot) || (fc && fc.c.id)));
 if (L && site && typeof L.open === "function") { try { L.open(site.id, c); if (step !== "lab") go("lab"); return } catch (e) { console.warn(e) } }
 go("lab");
 }
@@ -1465,7 +1465,7 @@ if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() 
 });
 
 /* ---------- start ---------- */
-window.App = { refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, guide, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
+window.App = { openLab: () => openLab(), refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, guide, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
   fields: () => fields(), removeField, planDoc: () => planDocHTML(), openField: id => openField(id), openFieldForm: (siteId, edit) => openFieldForm(siteId, edit), startAdd: on => { adding = on; if (on) fieldId = null } };
 function start() {
 buildExtras();

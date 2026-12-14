@@ -2324,3 +2324,9 @@ body.drawer-open .mk-pill span { white-space: normal; line-height: 1.2; min-widt
 .f-parsed { margin: -.25rem 0 .5rem; font-size: .875rem; color: var(--ink-2) }
 #fieldForm .f-actions #fCancel { flex: 0 0 auto; padding-inline: 1.25rem }
 #fieldForm .f-actions #fTry { flex: 1 1 0; white-space: nowrap }
+/* Critique 7 F16: the toast sits above the bottom nav and above the drawer's footer buttons, not on the to-do list or the Next button */
+body.dv-on #toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) }
+@media (max-width: 760px) { body.drawer-open #toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) } }
+/* Critique 7 F15: crops differ by pattern as well as colour (rice solid, shrimp stripes, upland dots, rest plain grey) */
+.ic15-m.k-S i, .ic15-key .k-S { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 3px, transparent 3px 7px) }
+.ic15-m.k-U i, .ic15-key .k-U { background-image: radial-gradient(rgba(255,255,255,.6) 1.6px, transparent 2.2px); background-size: 6px 6px }

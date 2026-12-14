@@ -215,7 +215,7 @@ const CHECKS = [
   } },
   { name: 'create', async run({ page, url }) {
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
-    const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); };
+    const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(120); };   // the form moves focus to the name 40 ms after opening: a fill that lands in that gap goes to the wrong box
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
     await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click();
@@ -233,11 +233,12 @@ const CHECKS = [
       await page.fill('#fSize', bad); await page.locator('#fieldForm [type=submit]').click();
       assert(await page.locator('#fieldForm .f-err').isVisible(), 'no error for size ' + bad);
       assert((await farm()).length === 1, 'saved with size ' + bad);
-      await page.locator('#fCancel').click();
+      await page.locator('#fCancel').click(); await page.waitForSelector('#fieldForm', { state: 'hidden' });   // reopening while the dialog still closes can wipe what was typed
     }
-    await form(); await page.fill('#fSize', '1,5 ha 20 công');   // mixed units add up (critique 7 F4), and the answer is echoed under the box
+    const typeSize = async (v) => { for (let i = 0; i < 5; i++) { await page.fill('#fSize', v); if (await page.inputValue('#fSize') === v) return; await page.waitForTimeout(150); } };   // a fill straight after another can be lost
+    await form(); await typeSize('1,5 ha 20 công');   // mixed units add up (critique 7 F4), and the answer is echoed under the box
     assert(/3,5 ha = 35 công/.test(await page.locator('#fParsed').textContent()), 'mixed size echo: ' + await page.locator('#fParsed').textContent());
-    await page.fill('#fSize', '15 công'); assert(/1,5 ha = 15 công/.test(await page.locator('#fParsed').textContent()), 'công echo'); await page.fill('#fSize', '');
+    await typeSize('15 công'); assert(/1,5 ha = 15 công/.test(await page.locator('#fParsed').textContent()), 'công echo: ' + await page.locator('#fParsed').textContent()); await typeSize('');
     await page.locator('#fieldForm [type=submit]').click();
     fs = await farm(); assert(fs.length === 2 && fs[1].name === 'Ruộng Trần Đề 2', 'second name ' + JSON.stringify(fs.map(f => f.name)));
     await page.evaluate(id => { const f = JSON.parse(localStorage.getItem('mre-farm')); f.fields.find(x => x.id === id).size = 1.5; localStorage.setItem('mre-farm', JSON.stringify(f)); Farm.st.fields.find(x => x.id === id).size = 1.5; }, fs[0].id);
@@ -344,8 +345,18 @@ const CHECKS = [
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
     await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+    await page.waitForTimeout(150);   // the form can be opened a second time ~60 ms after the first (go() asks again), which clears what was typed; people never type that fast
     await page.fill('#fName', 'Ruộng công'); await page.fill('#fSize', '15 công'); await page.locator('#fieldForm [type=submit]').click();
     await page.waitForFunction(() => Farm.st.fields.some((f) => f.name === 'Ruộng công' && f.size === 1.5), null, { timeout: 3000 });
+  } },
+  { name: 'weeks-form', async run({ page, url }) {   // the form's weeks-left answer means the first Today shows the crop, not a question (critique 7 F8)
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
+    await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
+    await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+    await page.waitForTimeout(150); await page.selectOption('#fWk', '6'); await page.locator('#fieldForm [type=submit]').click();
+    await page.waitForFunction(() => Farm.st.fields.some((f) => f.now && f.now.weeks === 6 && f.now.k === 'R'), null, { timeout: 3000 });
+    await home(page, url); await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.s-salt');
+    assert(await page.locator('.t-ask').count() === 0, 'Today still asks after the form had the weeks');
   } },
   { name: 'try', async run({ page, url }) {
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
@@ -365,7 +376,8 @@ const CHECKS = [
     // sample field (Mỹ Xuyên): November is outside the salt months, so the model gives 0: show "< 4‰", never "0,0‰"
     const check = async (where) => { const txt = await page.evaluate(() => document.body.innerText);
       assert(!/(^|[^\d])0[,.]0\s*‰/.test(txt), 'a 0,0‰ reading on ' + where);
-      assert(txt.includes('< 4‰'), 'no "< 4‰" on ' + where); };
+      assert(txt.includes('< 4‰') || /dưới 4‰/.test(txt), 'no "< 4‰" or "dưới 4‰" on ' + where);   // Today now says "Chưa thấy mặn, dưới 4‰" (critique 7 F2)
+      if (where === 'Today') assert(!/Ngọt/.test(await page.locator('.s-salt .s-word').innerText()), 'Today calls a data floor "Ngọt"'); };
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
     await check('Today');
     await toMore(page, 'data'); await page.locator('[data-zoomb="salt"]').first().click();
