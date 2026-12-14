@@ -25,7 +25,7 @@
 
 /* ---- key ---- */
 .vn-key { left: 16px; bottom: 16px; display: grid; gap: 8px; justify-items: start; max-width: min(340px, calc(100% - 32px)); }
-.vn-key-pop { display: grid; gap: 10px; width: 100%; padding: 14px; border-radius: var(--r); background: var(--panel); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: none; }
+.vn-key-pop { display: grid; gap: 10px; width: 100%; padding: 14px; border-radius: var(--r); background: var(--panel-solid); box-shadow: none; }   /* solid: the credits button behind it showed through (critique 7) */
 .vn-key-top { display: flex; align-items: center; justify-content: space-between; }
 .vn-key-h { font-size: 14px; font-weight: 600; line-height: 1.3; }
 .vn-key select { min-height: 40px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--panel-solid); padding: 0 10px; font-weight: 500; }
@@ -206,3 +206,5 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 
 /* zoomed out to the country: the 5 Sóc Trăng area plates (map.js) would float over other provinces */
 body.vn-far .sg-label-wrap { display: none }
+
+@media (max-width: 760px) { body.vn-far .vn-pin-own .sg-p-pulse { display: none } }   /* 14 overlapping pulse rings at the country view (critique 7 B2) */

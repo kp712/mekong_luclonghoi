@@ -185,14 +185,22 @@ const CHECKS = [
     }
   } },
   { name: 'area-chips', async run({ page, url }) {   // phone picker: a chip per former province, and tapping one puts its pins on screen (critique 6 F1)
-    for (const w of [320, 390]) {
+    for (const w of [320, 360, 390]) {
       await page.setViewportSize({ width: w, height: 740 }); await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
       await page.waitForSelector('#areaDock [data-former]', { state: 'visible' });
       assert(await page.locator('#areaDock [data-former]').count() === 5, '5 province chips at ' + w);
+      for (let i = 0; i < 5; i++) {   // every chip keeps the planner view; none drops into the Delta view with the month box over the chips (critique 7 B1)
+        await page.locator('#areaDock [data-former]').nth(i).click({ timeout: 3000 }); await page.waitForTimeout(900);
+        assert(!(await page.evaluate(() => document.body.classList.contains('vn-country'))), `chip ${i} at ${w} opened the Delta view`);
+      }
       for (const [f, want] of [['ca_mau', /Trần Văn Thời|U Minh/], ['ben_tre', /Ba Tri/]]) {
         const chip = page.locator(`#areaDock [data-former]`).filter({ hasText: f === 'ca_mau' ? 'Cà Mau' : 'Bến Tre' }); await chip.click(); await page.waitForTimeout(1200);
         const n = await page.evaluate(([re, w]) => [...document.querySelectorAll('.sg-pin-btn')].filter(e => new RegExp(re).test(e.getAttribute('aria-label')) && e.getBoundingClientRect().x > 0 && e.getBoundingClientRect().right < w).length, [want.source, w]);
         assert(n >= 1, `${f}: pins on screen after the chip at ${w} ` + JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.sg-pin-btn')].filter(e => /Văn Thời|U Minh|Ba Tri/.test(e.getAttribute('aria-label'))).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), innerWidth, innerHeight] }))));
+      }
+      if (w === 390) {   // the nine provinces without an area pin: "Other provinces" opens the Delta map with the search box open (critique 7 F1)
+        await page.locator('#areaDock [data-otherprov]').click(); await page.waitForSelector('#vnFind', { state: 'visible', timeout: 4000 });
+        assert(await page.evaluate(() => document.body.classList.contains('vn-country')), 'Other provinces did not open the Delta map');
       }
     }
   } },
@@ -227,7 +235,10 @@ const CHECKS = [
       assert((await farm()).length === 1, 'saved with size ' + bad);
       await page.locator('#fCancel').click();
     }
-    await form(); await page.locator('#fieldForm [type=submit]').click();
+    await form(); await page.fill('#fSize', '1,5 ha 20 công');   // mixed units add up (critique 7 F4), and the answer is echoed under the box
+    assert(/3,5 ha = 35 công/.test(await page.locator('#fParsed').textContent()), 'mixed size echo: ' + await page.locator('#fParsed').textContent());
+    await page.fill('#fSize', '15 công'); assert(/1,5 ha = 15 công/.test(await page.locator('#fParsed').textContent()), 'công echo'); await page.fill('#fSize', '');
+    await page.locator('#fieldForm [type=submit]').click();
     fs = await farm(); assert(fs.length === 2 && fs[1].name === 'Ruộng Trần Đề 2', 'second name ' + JSON.stringify(fs.map(f => f.name)));
     await page.evaluate(id => { const f = JSON.parse(localStorage.getItem('mre-farm')); f.fields.find(x => x.id === id).size = 1.5; localStorage.setItem('mre-farm', JSON.stringify(f)); Farm.st.fields.find(x => x.id === id).size = 1.5; }, fs[0].id);
     await page.evaluate(id => App.openField(id), fs[1].id);

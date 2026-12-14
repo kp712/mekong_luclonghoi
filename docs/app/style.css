@@ -245,7 +245,7 @@ body.has-site .fx-shade { opacity: .35 }
 /* settings popover */
 .set-wrap { position: relative }
 #setPanel {
-  position: absolute; top: calc(100% + 10px); right: 0; z-index: 35;
+  position: fixed; top: calc(var(--top-h) + 10px); right: 16px; z-index: 35;   /* below the top bar: it used to open over the language switch (critique 7 B4) */
   width: 320px; max-height: calc(100dvh - var(--top-h) - 24px); overflow: auto;
   padding: 1rem; border-radius: var(--r);
   display: none; box-shadow: none;
@@ -641,7 +641,7 @@ body.calm #modal::backdrop { -webkit-backdrop-filter: none; backdrop-filter: non
     border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel-solid) 88%, transparent); color: var(--ink); font: 600 .9375rem/1 var(--font); cursor: pointer; white-space: nowrap }
   #areaDock > button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--on-gold); background: var(--gold) }
   #areaDock > button:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
-  body.drawer-open #areaDock, body.field-mode.drawer-open #areaDock, body.has-site #areaDock { display: none }
+  body.drawer-open #areaDock, body.field-mode.drawer-open #areaDock, body.has-site #areaDock, body.vn-country #areaDock { display: none }   /* in the Delta view the month box sits over it */
   body.no-map #areaDock { display: block; top: calc(var(--top-h, 56px) + 72px); bottom: 12px; overflow-y: auto }   /* no map: the grouped list of all 11 areas is the picker */
 }
 #hoverCard { pointer-events: none }
@@ -2310,3 +2310,17 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 
 #dSub { text-wrap: balance }   /* no one-word second line in the step subtitle */
 .sl-top label, #hbBody a, #sourceList li a, #xSources a { display: inline-flex; align-items: center; min-height: 44px }   /* 44px tap height for the slider labels and the links in Tools and Sources */
+
+/* Critique 7 F6/B4: the drawer and the settings panel were see-through, so map labels, the hover card and
+   the language switch ghosted behind them. Solid, no blur. */
+#drawer.glass, #setPanel.glass { background: var(--panel-solid); backdrop-filter: none; -webkit-backdrop-filter: none }
+body.drawer-open #hoverCard { display: none }
+/* Critique 7 B3: with the drawer open the map key is narrower than its one-line pill; let the words wrap, not run under the drawer */
+@media (min-width: 761px) { body.drawer-open .mk { max-width: calc(100vw - var(--drawer-w) - 48px) } }
+body.drawer-open .mk-pill { max-width: 100% }
+body.drawer-open .mk-pill span { white-space: normal; line-height: 1.2; min-width: 0 }
+
+/* Critique 7 F3/F4: the size answer echoed under the box, and a footer that leaves room on a 320 px phone */
+.f-parsed { margin: -.25rem 0 .5rem; font-size: .875rem; color: var(--ink-2) }
+#fieldForm .f-actions #fCancel { flex: 0 0 auto; padding-inline: 1.25rem }
+#fieldForm .f-actions #fTry { flex: 1 1 0; white-space: nowrap }

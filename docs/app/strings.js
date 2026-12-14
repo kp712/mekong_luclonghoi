@@ -2,7 +2,7 @@ const STR = {
 en: {
 title: "Mekong Rotation Explorer", tagline: "Plan your next 12 months of rice, shrimp or upland crops with NASA data.",
 
-step1: "Pick your area", step1ask: "Is this your area?", redKey: "On the map, red is salty water (an estimate); green is fresh.", stepWord: "Step", step1hint: "Hover over the map to see each area's typical year. Click to choose it.",
+step1: "Pick your area", otherProv: "Other provinces", step1ask: "Is this your area?", redKey: "On the map, red is salty water (an estimate); green is fresh.", stepWord: "Step", step1hint: "Hover over the map to see each area's typical year. Click to choose it.",
 hoverHint: "Hover an area, click to choose", tapHint: "Tap an area to choose it", legendT: "Usual salt months", lg3: "3 months", lg4: "4 months", lg5: "5 months",
 yearEyebrow: "Your area's typical year (average since Dec 2000)", yearEyebrowEl: "Your area in an El Niño year (a dry year: salt comes earlier and further inland)",
 rainy: "Rainy", dryS: "Dry", wet: "Rain above crop water use", dry: "Drier than crops need", salt: "Usual salt months (estimate)",
@@ -66,7 +66,7 @@ months: ["1","2","3","4","5","6","7","8","9","10","11","12"], monthsLong: ["Jan"
 vi: {
 title: "Khám phá luân canh Mê Kông", tagline: "Lập kế hoạch 12 tháng tới cho lúa, tôm hoặc cây màu với dữ liệu NASA.",
 
-step1: "Chọn khu vực của bạn", step1ask: "Đây có phải khu vực của bạn không?", redKey: "Trên bản đồ, màu đỏ là nước mặn (ước tính), màu xanh là nước ngọt.", stepWord: "Bước", step1hint: "Rê chuột trên bản đồ để xem một năm điển hình của từng khu vực. Bấm để chọn.",
+step1: "Chọn khu vực của bạn", otherProv: "Tỉnh khác", step1ask: "Đây có phải khu vực của bạn không?", redKey: "Trên bản đồ, màu đỏ là nước mặn (ước tính), màu xanh là nước ngọt.", stepWord: "Bước", step1hint: "Rê chuột trên bản đồ để xem một năm điển hình của từng khu vực. Bấm để chọn.",
 hoverHint: "Rê chuột lên khu vực, bấm để chọn", tapHint: "Chạm vào một khu vực để chọn", legendT: "Số tháng thường bị mặn", lg3: "3 tháng", lg4: "4 tháng", lg5: "5 tháng",
 yearEyebrow: "Một năm thường của khu vực (trung bình từ tháng 12/2000)", yearEyebrowEl: "Khu vực của bạn trong năm El Niño (năm nắng hạn, mặn vào sớm và sâu hơn)",
 rainy: "Mùa mưa", dryS: "Mùa khô", wet: "Mưa nhiều hơn nhu cầu nước", dry: "Khô hơn nhu cầu của cây", salt: "Tháng thường bị mặn (ước tính)",

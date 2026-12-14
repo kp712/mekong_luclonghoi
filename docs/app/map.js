@@ -545,8 +545,11 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   function group(former) {
     const g = sites.filter((s) => s.former === former);
     if (!map || !g.length) return;
-    const p = homePad();
-    map.fitBounds(L.latLngBounds(g.map((s) => [s.lat, s.lon])), { paddingTopLeft: p.tl, paddingBottomRight: p.br, maxZoom: 10.5, animate: !reduced() });
+    const p = homePad(), b = L.latLngBounds(g.map((s) => [s.lat, s.lon]));
+    /* never below HOME_MIN_Z: on a 320 px phone the padded box is tiny, and fitBounds would drop into the Delta view (critique 7 B1) */
+    const z = Math.max(HOME_MIN_Z, Math.min(10.5, map.getBoundsZoom(b, false, L.point(p.tl).add(L.point(p.br)))));
+    const off = L.point((p.tl[0] - p.br[0]) / 2, (p.tl[1] - p.br[1]) / 2);
+    map.setView(map.unproject(map.project(b.getCenter(), z).subtract(off), z), z, { animate: !reduced() });
   }
 
   function focus(id) {
