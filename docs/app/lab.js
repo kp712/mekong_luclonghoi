@@ -10,7 +10,7 @@ Object.assign(STR.en, {
 plTabsL: "App views", plTabExplore: "Explorer", plTabLab: "Test your own plan",
 plEyebrow: "Plan lab", plH: "Paint your own 12-month calendar",
 plIntro: "Pick your area, paint what grows in each month, and see how the app's own card rules score it.",
-plStep1: "Your area", plConfLow: "Low confidence", plStep2: "Start from", plBlank: "Blank calendar", plFromRec: "Or start from a recommended plan",
+plStep1: "Your area", plChange: "Change area", plConfLow: "Low confidence", plStep2: "Start from", plBlank: "Blank calendar", plFromRec: "Or start from a recommended plan",
 plStep3: "Paint the calendar", plPaintHint: "Choose a brush, then tap a month. On a computer you can also drag across months.",
 plBrushL: "Crop brush", plVariantL: "Upland crop",
 plB_R: "Rice", plB_T: "Salt-tolerant rice", plB_S: "Shrimp", plB_U: "Upland crop", "plB_-": "Rest",
@@ -52,7 +52,7 @@ Object.assign(STR.vi, {
 plTabsL: "Chế độ xem", plTabExplore: "Khám phá", plTabLab: "Tự thiết kế & chấm điểm lịch mùa vụ",
 plEyebrow: "Tự xếp lịch mùa vụ", plH: "Tự vẽ lịch mùa vụ 12 tháng của bạn",
 plIntro: "Chọn khu vực, tô cây trồng cho từng tháng, rồi xem điểm theo đúng quy tắc chấm thẻ của ứng dụng.",
-plStep1: "Khu vực của bạn", plConfLow: "Độ tin cậy thấp", plStep2: "Bắt đầu từ", plBlank: "Lịch trống", plFromRec: "Hoặc bắt đầu từ một kế hoạch gợi ý",
+plStep1: "Khu vực của bạn", plChange: "Đổi khu vực", plConfLow: "Độ tin cậy thấp", plStep2: "Bắt đầu từ", plBlank: "Lịch trống", plFromRec: "Hoặc bắt đầu từ một kế hoạch gợi ý",
 plStep3: "Tô lịch mùa vụ", plPaintHint: "Chọn cọ, rồi chạm vào một tháng. Trên máy tính, bạn cũng có thể kéo qua nhiều tháng.",
 plBrushL: "Cọ cây trồng", plVariantL: "Loại cây màu",
 plB_R: "Lúa", plB_T: "Lúa chịu mặn", plB_S: "Tôm", plB_U: "Cây màu", "plB_-": "Nghỉ",
@@ -217,7 +217,7 @@ return avg - (card.upland ? labPen() : 0);
 const shortName = s => { const m = L() === "vi" ? s.name.vi.match(/Khu vực (.+?) cũ/) : s.name.en.match(/Former (.+?) area/); return m ? m[1] : pick(s.name) };
 const BRUSHES = [["R", "rice"], ["T", "shield"], ["S", "shrimp"], ["U", "upland"], ["-", "fallow"]];
 const iconOf = c => (BRUSHES.find(b => b[0] === c[0]) || BRUSHES[4])[1];
-const st = { site: null, view: "typical", months: Array(12).fill("-"), crop: B.upland_crops[0], brush: "R", undo: [], start: null, startId: "blank", shown: 0, flash: [] };
+const st = { site: null, view: "typical", months: Array(12).fill("-"), crop: B.upland_crops[0], brush: "R", undo: [], start: null, startId: "blank", shown: 0, flash: [], fixed: false };   /* fixed: opened from a field or plan, so its area is shown and the picker waits behind "Change area" (critique 7 F10) */
 let root = null, lastApp = null, sugg = [];
 const siteObj = id => DATA.sites.find(s => s.id === id);
 const sites = () => DATA.sites.filter(s => B.sites[s.id]);
@@ -273,7 +273,7 @@ if (!root || !st.site) return;
 skeleton();
 const v = st.view;
 const lowAll = s => s.cards.filter(c => c.confidence).every(c => c.confidence === "low");   // every card Low: a distant or stale salt record
-$("#plSites").innerHTML = sites().map((s, i, a) => (!i || a[i - 1].former !== s.former ? `<p class="area-group">${esc(pick(s.former_name))}</p>` : "") + `<button type="button" class="pl-chip" data-site="${s.id}" aria-pressed="${s.id === st.site}">
+$("#plSites").innerHTML = st.fixed ? `<p class="pl-fixed"><b>${esc(shortName(siteObj(st.site)))}</b> <button type="button" class="pl-btn ghost" data-change-area>${esc(t("plChange"))}</button></p>` : sites().map((s, i, a) => (!i || a[i - 1].former !== s.former ? `<p class="area-group">${esc(pick(s.former_name))}</p>` : "") + `<button type="button" class="pl-chip" data-site="${s.id}" aria-pressed="${s.id === st.site}">
 <b>${esc(shortName(s))}</b><small class="lvl-${B.sites[s.id][v].level}">${esc(t("plLevel")[B.sites[s.id][v].level])}</small>${lowAll(s) ? `<small class="pl-low">${esc(t("plConfLow"))}</small>` : ""}</button>`).join("");
 $("#plViewNote").textContent = t("plShowing") + t("plView")[v];
 const cards = ranked(siteObj(st.site));
@@ -399,6 +399,7 @@ let b;
 if ((b = g(".pl-tile"))) { if (skipClick) { skipClick = false; return } const i = +b.dataset.i; commit(paint(st.months, i, st.brush), st.crop, [i]); refocusTile(e, i); return }
 if ((b = g("[data-brush]"))) { st.brush = b.dataset.brush; $$("#plBrushes [data-brush]").forEach(x => x.setAttribute("aria-checked", x === b)); return }
 if ((b = g("[data-crop]"))) { commit(st.months, b.dataset.crop, st.months.map((c, i) => c[0] === "U" ? i : -1).filter(i => i >= 0)); return }
+if (g("[data-change-area]")) { st.fixed = false; renderAll(); return }
 if ((b = g("[data-site]"))) { chooseSite(b.dataset.site); return }
 if ((b = g("[data-start]"))) { st.startId = b.dataset.start; chooseSite(st.site); return }
 if ((b = g("[data-sug]"))) { const x = sugg[+b.dataset.sug]; if (x) commit(x.months, x.crop, x.changed); return }
@@ -440,7 +441,7 @@ refresh() { if (!root) return; sync(); renderAll() },
 has: id => !!B.sites[id],
 score(siteId, card) { const p = toPlan(card), ev = evaluate(siteId, viewOf(), p.months, p.crop), s = planScore(ev, weights()); return { p: s, g: grade(s), ev, months: p.months, crop: p.crop } },
 open(siteId, card) {  // preselect an area and a recommended plan, then show the lab
-st.startId = card ? card.id : "blank"; st.view = viewOf(); chooseSite(siteId, true); lastApp = appSiteId();
+st.startId = card ? card.id : "blank"; st.view = viewOf(); st.fixed = true; chooseSite(siteId, true); lastApp = appSiteId();
 if (typeof A().go === "function") A().go("lab");
 if (root) renderAll();
 },

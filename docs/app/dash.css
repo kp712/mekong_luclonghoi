@@ -267,6 +267,9 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .dv-page.is-adv .a-t:hover { border-color:color-mix(in srgb, var(--gold-ink) 55%, transparent) }
 .dv-page.is-adv .a-t:active { transform:scale(.99) }
 .a-h { justify-content:flex-start } .a-exp { margin-left:auto; color:var(--ink-3); display:inline-flex } .a-t:hover .a-exp { color:var(--gold-ink) }
+.a-jump { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 }
+.a-jump button { min-height:44px; padding:0 14px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); font:inherit; font-size:.875rem; font-weight:700; cursor:pointer }
+.a-jump button:hover { border-color:var(--gold-ink) }
 .a-tip { display:flex; align-items:center; gap:6px; margin:0; font-size:.875rem; color:var(--ink-3) }
 /* month strip */
 .a-months { display:grid; gap:8px; padding:12px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line) }

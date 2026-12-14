@@ -4,6 +4,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const { chromium, devices } = require('playwright');
 const root = path.join(__dirname, '..', 'docs');
+const DATA_SOURCES = () => JSON.parse(fs.readFileSync(path.join(root, 'data', 'sites.json'), 'utf8')).sources.length;
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const server = http.createServer((q, r) => {
   const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
@@ -357,6 +358,23 @@ const CHECKS = [
     await page.waitForFunction(() => Farm.st.fields.some((f) => f.now && f.now.weeks === 6 && f.now.k === 'R'), null, { timeout: 3000 });
     await home(page, url); await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.s-salt');
     assert(await page.locator('.t-ask').count() === 0, 'Today still asks after the form had the weeks');
+  } },
+  { name: 'leftovers', async run({ page, url }) {   // critique 7 leftovers: Data jump row, Sources groups, Plan Lab keeps its area, Settings closes with the same X
+    await page.setViewportSize({ width: 390, height: 844 }); await toCards(page, url); await page.reload(); await page.waitForSelector('body.dv-on');
+    await page.locator('[data-dvnav=more]').click(); await page.locator('.fl-it[data-dv=data]').click(); await page.waitForSelector('.a-jump');
+    await page.locator('[data-dvjump=rank]').click(); await page.waitForTimeout(300);
+    assert(await page.locator('.a-t[data-zoom=rank]').isVisible(), 'jump to "other plans" must show the tile even when the phone hides it');
+    await page.locator('.a-acts [data-open=sources]').click(); await page.waitForSelector('#sourceList .src-h');
+    const g = await page.evaluate(() => ({ h: document.querySelectorAll('#sourceList .src-h').length, n: document.querySelectorAll('#sourceList li[id^=src-]').length, first: document.querySelector('#sourceList .src-h + li').textContent }));
+    assert(g.h === 3 && g.n === DATA_SOURCES(), 'sources: ' + JSON.stringify(g));
+    await page.fill('#srcFind', 'zzzzqq'); assert(await page.locator('#sourceList .src-h:visible').count() === 0, 'a group heading stays with no source under it');
+    await page.locator('#mClose').click();
+    await page.locator('[data-dvnav=more]').click(); await page.locator('.fl-it[data-dv=settings]').click(); await page.waitForSelector('#setPanel', { state: 'visible' });
+    const x = await page.locator('#setClose').boundingBox(); assert(x && x.width >= 44 && !(await page.locator('#setClose').textContent()).trim(), 'Settings close is not the 44 px X');
+    await page.locator('#setClose').click(); await page.waitForSelector('#setPanel', { state: 'hidden' });
+    await page.locator('.fl-it[data-dv=maplab]').click(); await page.waitForSelector('.pl-fixed', { timeout: 6000 });
+    assert(await page.locator('#plSites .pl-chip').count() === 0, 'Plan Lab shows its area picker when opened from a field');
+    await page.locator('[data-change-area]').click(); assert(await page.locator('#plSites .pl-chip').count() > 3, 'Change area does not bring the picker back');
   } },
   { name: 'try', async run({ page, url }) {
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
