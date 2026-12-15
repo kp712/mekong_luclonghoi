@@ -13,6 +13,7 @@ const PRECACHE = [
   "app/score.js",
   "app/ahead.js",
   "app/prefs.js",
+  "app/qr.js",
   "app/money.js",
   "app/cells.js",
   "app/cost.js",

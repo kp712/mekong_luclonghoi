@@ -547,6 +547,20 @@ const CHECKS = [
     await f.locator(':scope > summary').click(); await page.waitForTimeout(200);
     assert(!errs.length, 'page errors: ' + errs.join(' | '));
   } },
+  // A shared link or printed QR (index.html#a=<area id>) opens the add-a-field map on that area; the shared plan text carries the link; the printed sheet has a QR.
+  { name: 'share-link', async run({ page, url }) {
+    await page.goto(url + '#a=ba_tri'); await page.waitForSelector('#v1.on', { timeout: 15000 });
+    assert(await page.evaluate(() => App.site() && App.site().id) === 'ba_tri', 'the link did not choose the area');
+    await toCards(page, url); await toStep(page, 4);
+    await page.evaluate(() => { window.__shared = null; navigator.share = async d => { window.__shared = d } });
+    await page.locator('#sharePlan').click(); await page.waitForFunction(() => window.__shared);
+    assert(/#a=tran_de\b/.test(await page.evaluate(() => window.__shared.text)), 'shared plan text has no link to the area');
+    await home(page, url);   // the field made above is saved, so home is its Today
+    await page.locator('[data-dvnav=season]').click(); await page.waitForTimeout(300);
+    await page.locator('[data-dv=paper]').first().click(); await page.waitForSelector('.paper-frame', { timeout: 10000 });
+    const doc = await page.locator('.paper-frame').getAttribute('srcdoc');
+    assert(doc.includes('class="qr"') && /<svg[^>]*class=|<svg[^>]*viewBox/.test(doc) && /#a=[a-z_]+/.test(doc), 'printed sheet has no QR');
+  } },
   // The one check that lets sw.js run (all others block it): the worker registers, then the app reopens offline from the saved copy.
   { name: 'offline', sw: true, async run({ page, url, errs }) {
     await home(page, url);
