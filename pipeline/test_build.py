@@ -1518,6 +1518,21 @@ def test_sw_parses():
     assert r.returncode == 0, r.stderr
 
 
+def test_share_preview_tags():
+    """Zalo and Facebook read the static head, not the JS title: Vietnamese title, description, an absolute https preview image that
+    exists in docs/, and a canonical address. qr.js (printed-plan QR) is vendored and cached for offline."""
+    import re
+    docs = pathlib.Path(__file__).resolve().parent.parent / "docs"
+    idx = (docs / "index.html").read_text(encoding="utf-8")
+    meta = dict(re.findall(r'<meta (?:property|name)="([^"]+)" content="([^"]*)"', idx))
+    assert "chọn luân canh" in re.search(r"<title>(.*?)</title>", idx).group(1)
+    assert meta["og:title"] and meta["og:description"] and meta["og:locale"] == "vi_VN" and meta["twitter:card"], meta
+    base = "https://kp712.github.io/mekong_luclonghoi/"
+    assert meta["og:url"] == base and f'<link rel="canonical" href="{base}">' in idx
+    assert meta["og:image"].startswith(base) and (docs / meta["og:image"][len(base):]).is_file(), meta["og:image"]
+    assert '"app/qr.js"' in (docs / "sw.js").read_text(encoding="utf-8") and (docs / "app" / "qr.js").is_file()
+
+
 def test_index_html_well_formed():
     """index.html has no unmatched or unclosed tags and no repeated ids (a cut once left four stray end tags and
     two invisible links first in the Tab order)."""

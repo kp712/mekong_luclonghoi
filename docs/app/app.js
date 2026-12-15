@@ -884,7 +884,7 @@ const setPv = v => { pv = v; $("#v4").dataset.pv = v; $$("#planView [data-pv]").
 function planLines() {
 const lines = [t("shareTitle"), $("#planFor").textContent, ""];
 planText.forEach(x => lines.push("• " + x));
-lines.push("", t("talk")); return lines;
+lines.push("", location.origin + location.pathname + "#a=" + site.id, "", t("talk")); return lines;
 }
 async function sharePlan() {
 const text = planLines().join("\n"), msg = $("#shareMsg");

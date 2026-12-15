@@ -1259,6 +1259,7 @@ const Dash = (() => {
         <span class="w ngot">${pic("drop", 12)}${esc(P.fresh)}</span><span class="w lo">${pic("drop", 12)}${esc(P.brack)}</span><span class="w man">${pic("drop", 12)}${esc(P.salty)}</span></p>
       <p class="tip">${esc(P.tip)}</p>
       <div class="boxes">${boxes}</div>
+      ${qrHTML(f.site)}
       <footer><p>${lang() === "vi" ? "Dữ liệu: CHIRPS (mưa), ERA5 / ERA5-Land (nhiệt độ, nhu cầu nước), NASA MODIS NDVI (số vụ), NOAA (El Niño), SoilGrids (đất). Độ mặn: ước tính từ báo cáo trạm đo công khai, không đo bằng vệ tinh. Giống, phân bón và các bước: tài liệu khuyến nông đã công bố." : "Data: CHIRPS (rain), ERA5 / ERA5-Land (heat, water need), NASA MODIS NDVI (crop count), NOAA (El Niño), SoilGrids (soil). Salinity: estimate from public station reports, not satellite. Seed, fertiliser and steps: published extension guides."}</p><p><b>${esc(T("ask"))}</b></p></footer></div>`;
   }
   const PAPER_CSS = `*{box-sizing:border-box}body{margin:0;background:#fff;color:#1a1a1a;font:13px/1.45 "Be Vietnam Pro",Arial,sans-serif}
@@ -1283,9 +1284,15 @@ h2{font-size:13px;letter-spacing:.06em;margin:14px 0 6px;color:#444}
 .res{margin:4px 0;padding:6px 8px;background:#f7f7f2;border-radius:4px;font-size:11.5px}.res p{margin:0 0 3px;display:flex;gap:5px;align-items:flex-start}.res .st{font-weight:700;color:#1f8a4c}
 .res ol{margin:2px 0 0;padding-left:18px}.res li{margin:1px 0}
 .nt{margin:6px 0 0;font-size:11px;color:#888;white-space:nowrap;overflow:hidden}
+.qr{display:flex;gap:10px;align-items:center;margin-top:12px;break-inside:avoid}.qr svg{width:84px;height:84px;flex:none}.qr p{margin:0;font-size:12px}.qr small{color:#555;word-break:break-all}
 footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;padding-top:6px}
 @media (max-width:600px){.boxes{grid-template-columns:1fr}.paper{padding:12px}.ph{flex-direction:column}}
 @media print{.paper{padding:0;max-width:none}@page{size:A4;margin:12mm}.mb.now{border-width:1.5px}}`;
+  /* the QR on the printed plan opens the app on this field's area (#a=<id>, handled at start-up). qr.js (20 KB) loads only when a plan is printed; without it the sheet prints with no code. */
+  const loadQR = () => new Promise((ok) => { if (window.qrcode) return ok(); const s = document.createElement("script"); s.src = "app/qr.js"; s.onload = s.onerror = () => ok(); document.head.appendChild(s) });
+  const shareUrl = (id) => location.origin + location.pathname + "#a=" + id;
+  const qrHTML = (id) => { if (!window.qrcode) return ""; try { const q = qrcode(0, "M"); q.addData(shareUrl(id)); q.make();
+    return `<div class="qr">${q.createSvgTag({ cellSize: 3, margin: 0, scalable: true })}<p>${esc(lang() === "vi" ? "Quét mã để mở ứng dụng ở khu vực này trên điện thoại" : "Scan to open the app on this area on a phone")}<br><small>${esc(shareUrl(id))}</small></p></div>` } catch (e) { return "" } };
   function paperSheet() {
     Sim.reset();   /* the printed plan is always from today, never from a preview date */
     const doc = `<!doctype html><html><head><meta charset="utf-8"><style>${PAPER_CSS}</style></head><body>${paperHTML()}</body></html>`;
@@ -1504,7 +1511,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "add": return toMap(null);
       case "editform": { const f = fieldSel(); return f && window.App && App.openFieldForm(f.site, f) }
       case "editmap": return toMap(fieldSel());
-      case "paper": return paperSheet();
+      case "paper": return loadQR().then(paperSheet);
       case "choose": return chooseSheet();
       case "opts": return optsSheet();
       case "close": return closeSheet();
@@ -1552,6 +1559,8 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     let hq = 0; new MutationObserver(() => { if (!hq) hq = setTimeout(() => { hq = 0; hookPlanOk() }, 30) }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     if (location.hash === "#plan-lab") { document.body.classList.remove("dv-on"); document.body.classList.add("dv-off"); $("#dvBack").hidden = false; backLabel(); return }
     importPlanner(); on = true; document.body.classList.add("dv-on"); render();
+    const shared = /^#a=([a-z_]+)$/.exec(location.hash), si = shared ? sites().findIndex((s) => s.id === shared[1]) : -1;   /* a link from a shared plan or a printed QR */
+    if (si >= 0) { toMap(null); setTimeout(() => { const p = $$("path.sg-area")[si]; if (p) p.dispatchEvent(new MouseEvent("click", { bubbles: true })) }, 400) }
     const ck = $("#dvClock"), setH = () => document.documentElement.style.setProperty("--ck-h", `${ck && !document.body.classList.contains("dv-noclock") ? ck.offsetHeight : 0}px`);
     try { new ResizeObserver(setH).observe(ck) } catch (e) {} setH();
     /* short phones: the clock bar scrolls away with the page (hides past 80px, returns near the top, stays while open or previewing) */
