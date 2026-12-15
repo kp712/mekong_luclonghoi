@@ -1337,6 +1337,23 @@ def test_planting_window_stale():
     assert r["now"]["vi"].startswith("L\u1ecbch th\u1eddi v\u1ee5 ch\u00ednh th\u1ee9c, \u0110\u00f4ng Xu\u00e2n 2026\u201327 (C\u1ee5c Tr\u1ed3ng tr\u1ecdt v\u00e0 BVTV, ban h\u00e0nh ng\u00e0y 19/6/2026): 1\u201331/12, ") and "10/1/2027" in r["now"]["vi"]
 
 
+def test_season_advice():
+    """Ahead.advice shows each dated item until its own `until` (Delta only); Ahead.saltNone says plainly that the KTTV forecast is old,
+    in the dry-season months only and never while a forecast is current."""
+    js = r"""
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
+    const adv = (y, m, d, reg) => ctx.Ahead.advice(reg, new Date(y, m - 1, d)).map((x) => x.src);
+    const none = (y, m, d) => ctx.Ahead.saltNone(new Date(y, m - 1, d));
+    console.log(JSON.stringify({ dec: adv(2026, 12, 15), jan10: adv(2027, 1, 10), jan11: adv(2027, 1, 11), mar31: adv(2027, 3, 31), apr1: adv(2027, 4, 1), tn: adv(2026, 12, 15, "southeast"),
+      nDec: none(2026, 12, 15), nJul: none(2026, 7, 15), nMay: none(2026, 5, 20), nJun: none(2026, 6, 20) }));
+    """
+    r = node_eval(js)
+    assert r["dec"] == ["SIWRP \u00b7 Ti\u1ec1n Phong", "C\u1ee5c Tr\u1ed3ng tr\u1ecdt (MAE)"] and r["jan10"] == r["dec"], r
+    assert r["jan11"] == ["SIWRP \u00b7 Ti\u1ec1n Phong"] and r["mar31"] == r["jan11"] and r["apr1"] == [] and r["tn"] == [], r
+    assert r["nDec"]["en"].startswith("No current KTTV 10-day salt forecast: the latest was issued 31 May 2026 for 1\u201310 Jun.") and "31/5/2026" in r["nDec"]["vi"], r
+    assert r["nJul"] is None and r["nMay"] is None and r["nJun"] is None, r  # rainy months, and May 2026 while the 31 May bulletin is still current
+
+
 def test_seasonal_outlook():
     """The fetcher turns a saved Open-Meteo response into 3 months of anomaly % (anomaly / (mean - anomaly)) and the +-20% label."""
     import fetch_seasonal

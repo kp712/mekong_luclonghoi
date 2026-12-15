@@ -4,7 +4,7 @@ Last checked 15 Dec 2026 against main after PR #112. Older plans and handoffs ar
 ## Staged plan (Ken, 15 Dec 2026): get the app into farmers' hands
 Plan doc: https://claude.ai/artifact/7GK4FrjVSczebJ9JxJoxFR . One PR per stage, in this order:
 1. Offline fix and guard (done: `sw.js` parse error, `test_sw_parses`, `ui_check offline`).
-2. This winter's official advice, dated and sourced (sow before 10 Jan 2027; say plainly when no KTTV salt bulletin is current; age rule for the El Niño text).
+2. This winter's official advice, dated and sourced (done: `season_advice.json`, `Ahead.advice`, `Ahead.saltNone`; the El Niño text already shows its issue date, so no age rule was added). Refresh the two items or add new ones when a primary document or a newer bulletin appears.
 3. Zalo sharing: link per area and field, Vietnamese title and preview tags, link inside shared text, QR on the printed plan.
 4. Faster first screen on slow phones (welcome card before `sites.json`; lazy-load lab, mentor, map, sources).
 5. Feedback link plus opt-in anonymous counters (off until the farmer agrees).

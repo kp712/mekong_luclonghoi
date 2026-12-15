@@ -1107,6 +1107,7 @@ def build():
                       "seasonal": {k: seasonal[k] for k in ("issued", "model")} if seasonal else None,  # per-pin 3-month rain outlook is in each site's outlook3 (pipeline/fetch_seasonal.py)
                       "bounds": area_bounds(salinity.DATA["area"]), "soil_help": soil_help,
                       "salt_forecast": {k: v for k, v in (salinity.DATA["forecast"] or {}).items() if k != "stations"} or None,  # per-point values are in each site's salt_forecast
+                      "advice": json.loads((ROOT / "pipeline" / "season_advice.json").read_text(encoding="utf-8")),  # hand-kept dated advice; each item hides itself after its own `until` (Ahead.advice)
                       "planting": json.loads((ROOT / "pipeline" / "planting_windows.json").read_text(encoding="utf-8")),  # hand-kept official windows; Ahead.planting hides them after finish_by
                       "outlook": dict({k: OUTLOOK[k] for k in ("elnino", "pct", "text")}, src=outlook_src), "resources": resources, "pest_rule": pest_rule,
                       **area, "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "sites": sites})
