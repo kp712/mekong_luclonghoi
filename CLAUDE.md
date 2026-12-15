@@ -8,6 +8,7 @@ A static PWA for Mekong Delta rice farmers and extension officers (started at NA
 - Salinity, scoring, provinces, anything shown as a number: `notes/data-rules.md`, then `SOURCES.md` by grep.
 - Fetchers, data refresh, adding a pin, Node rule tests: `notes/pipeline.md`.
 - Restyling: `DESIGN.md`. Research findings: `research/README.md` first.
+- Which skill fits a task: `notes/skills.md`. Invoke the matching skill yourself; Ken never names skills in prompts. Always: `superpowers:using-superpowers` first, `ponytail` before a change, `superpowers:verification-before-completion` before saying done.
 
 ## Commands
 - Tests: `python3 pipeline/test_build.py` (plain `test_*` functions, no pytest; needs `pip install pdfplumber tifffile imagecodecs openpyxl numpy` because it imports the salinity and CHIRPS fetchers). Run them after any change to `pipeline/` or `docs/data/`.
@@ -24,7 +25,7 @@ A static PWA for Mekong Delta rice farmers and extension officers (started at NA
 - Ask the user with multiple-choice question boxes (AskUserQuestion), as often as useful. Give a recommended option first.
 - Work on a `claude/*` branch with one PR per finished task; batch small notes and fixes into it. Create the PR as a draft, mark it ready, then merge it into `main` right away (the user's standing rule). Merge needs the full 40-character head SHA (`git rev-parse HEAD`).
 - End commit messages with the attribution lines from the session reminder. Never put model names in commits, code or PRs.
-- Use subagents only for long web research. Make code changes and reviews inline. One exception (Ken, 8 Dec 2026): `/impeccable` review commands (`critique`, `audit`) run as the skill directs, with isolated subagents for their assessments and no "degraded" banner. Spawning them is allowed without asking again.
+- Subagents are allowed whenever they help (Ken, 15 Dec 2026: no limit). `/impeccable` critique and audit run as the skill directs, with isolated subagents and no "degraded" banner.
 - Store research findings in `research/<topic>.md`, with raw quotes in `research/data/`.
 - Money (Ken, 11 Dec 2026; per hectare everywhere, 14 Dec 2026: the plan step, Today and Data all show million ₫ or dollars per ha, the field's total sits under it, never per công): Vietnamese shows đồng ("triệu đồng", "đồng/kg"), English shows US dollars, whole dollars (cents only per kg), at the dated `fx` rate. All of it goes through `docs/app/money.js` (`Money.n`, `Money.kg`, `Money.note`); the data stays in million ₫ and the pipeline's English text still says "M ₫/ha" (`cong()` in `app.js` and `lab.js` converts it). English falls back to dong when `fx` is missing or over 90 days old. Sources lists keep the published dong.
 - Keep the app bilingual: every user-facing string gets EN and VI. The README is Vietnamese first, English below; SOURCES.md is English.
