@@ -547,6 +547,14 @@ const CHECKS = [
     await f.locator(':scope > summary').click(); await page.waitForTimeout(200);
     assert(!errs.length, 'page errors: ' + errs.join(' | '));
   } },
+  // The one check that lets sw.js run (all others block it): the worker registers, then the app reopens offline from the saved copy.
+  { name: 'offline', sw: true, async run({ page, url, errs }) {
+    await home(page, url);
+    await page.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('sw.js never became active')), 15000))]));   // active only after install saved every PRECACHE file
+    await page.context().setOffline(true);
+    await page.reload(); await page.waitForSelector('.dv-welcome', { timeout: 15000 });
+    errs.splice(0, errs.length, ...errs.filter(e => !/ERR_INTERNET_DISCONNECTED|Failed to load resource/.test(e)));   // map tiles and live weather cannot load offline
+  } },
 ];
 
 server.listen(0, async () => {
@@ -554,7 +562,7 @@ server.listen(0, async () => {
   const b = await chromium.launch(); let bad = 0;
   const only = process.argv.slice(2);   // node tools/ui_check.js create try: run only those checks
   for (const c of CHECKS.filter(c => !only.length || only.includes(c.name))) {
-    const ctx = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' }), errs = [];
+    const ctx = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: c.sw ? 'allow' : 'block' }), errs = [];
     // LEAFLET_JS=<path to leaflet.js> (npm pack leaflet, dist/leaflet-src.js): offline mode for a sandbox that cannot reach the CDN, tiles or Open-Meteo
     if (process.env.LEAFLET_JS) {
       await ctx.route('**/leaflet.min.js', r => r.fulfill({ path: process.env.LEAFLET_JS, contentType: 'text/javascript' }));

@@ -1489,6 +1489,18 @@ def test_offline_precache():
     assert all((docs / i["src"]).is_file() and i["src"] in pre for i in man["icons"])
 
 
+def test_sw_parses():
+    """sw.js must parse: a `//` comment once swallowed a closing `});`, the worker never registered, and the app
+    lost its offline mode from 8 Dec 2026 until this test. Needs node (CI and the dev containers have it)."""
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    assert node, "node is needed to syntax-check docs/sw.js"
+    sw = pathlib.Path(__file__).resolve().parent.parent / "docs" / "sw.js"
+    r = subprocess.run([node, "--check", str(sw)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+
+
 def test_index_html_well_formed():
     """index.html has no unmatched or unclosed tags and no repeated ids (a cut once left four stray end tags and
     two invisible links first in the Tab order)."""
