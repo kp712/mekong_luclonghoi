@@ -353,7 +353,8 @@ $("#areaHead").innerHTML = `<span class="rg-badge">${t("chosenArea")}</span><p c
 renderYear(site);
 $("#outlook").innerHTML = (mode === "elnino" ? `<div class="mode-note">${t("modeNote")}</div>` : mode === "latest" ? `<div class="mode-note">${t("modeNoteLt")}</div>` : "")
 + (o.elnino ? `<div class="outlook"><b>${t("forecast")}:</b> ${esc(pick(o.text))}</div>` : "")
-+ ((sf) => sf ? `<div class="outlook">${esc(pick(sf))}</div>` : "")(Ahead.salt(site.id))
++ ((sf) => sf ? `<div class="outlook">${esc(pick(sf))}</div>` : "")(Ahead.salt(site.id) || Ahead.saltNone())
++ Ahead.advice(site.region).map((a) => `<div class="outlook">${esc(pick(a))}</div>`).join("")
 + ((ro) => ro ? `<div class="outlook">${esc(pick(ro))}</div>` : "")(Ahead.outlook(site.id))
 + ((pw) => pw ? `<div class="outlook">${esc(pick(pw))}</div>` : "")(Ahead.planting(site.region));
 /* part 8: fresh water and salt, and how the area fits what matters to you */

@@ -2,7 +2,7 @@
    Ahead.salt(siteId, today) -> {en, vi, risk} for the KTTV 10-day salt forecast at a site, or null when there is none or its
    period ended more than 14 days before `today` (the forecast is then old news and is hidden, not shown as current).
    Reads SITES_JSON (load.js): salt_forecast (issue date, period, risk) and the site's salt_forecast (station, ppt), both from build.py.
-   test_build.py (test_forecast_stale) runs this file in Node. Ahead.planting(today): the official planting windows, hidden after finish_by. Ahead.outlook(siteId, today): the 3-month SEAS5 rain outlook, hidden when its months are past or its issue date is over 45 days old. Ahead.price(today): the rice price line, hidden when its month is over 3 months old. */
+   test_build.py (test_forecast_stale) runs this file in Node. Ahead.saltNone(today): a plain "no current forecast" line when the KTTV one is hidden (Nov-May). Ahead.advice(region, today): dated official advice for the season, hidden after each item's own date. Ahead.planting(today): the official planting windows, hidden after finish_by. Ahead.outlook(siteId, today): the 3-month SEAS5 rain outlook, hidden when its months are past or its issue date is over 45 days old. Ahead.price(today): the rice price line, hidden when its month is over 3 months old. */
 const Ahead = (() => {
   const STALE_DAYS = 14;
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -14,17 +14,33 @@ const Ahead = (() => {
     if (vi) return m1 === m2 ? `${d1}–${d2}/${m2}` : `${d1}/${m1}–${d2}/${m2}`;
     return m1 === m2 ? `${d1}–${d2} ${MON[m2 - 1]}` : `${d1} ${MON[m1 - 1]}–${d2} ${MON[m2 - 1]}`;
   };
+  const staleFc = (m, today) => { const [y, mo, d] = ymd(m.to); return Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(y, mo - 1, d) > STALE_DAYS * 864e5 };
   function salt(siteId, today = new Date()) {
     const J = typeof SITES_JSON !== "undefined" && SITES_JSON, m = J && J.salt_forecast;
     const s = m && J.sites.find((x) => x.id === siteId), f = s && s.salt_forecast;
     if (!f) return null;
     const [y, mo, d] = ymd(m.to), [iy, im, id] = ymd(m.issued);
-    if (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(y, mo - 1, d) > STALE_DAYS * 864e5) return null;
+    if (staleFc(m, today)) return null;
     return {
       en: `KTTV forecast, ${span(m.from, m.to)}: up to ${num(f.ppt)}‰ at ${f.station} station (issued ${id} ${MON[im - 1]} ${iy}).`,
       vi: `Dự báo KTTV, ${span(m.from, m.to, true)}: tối đa ${num(f.ppt, true)}‰ tại trạm ${f.station} (bản tin ngày ${id}/${im}/${iy}).`,
       risk: m.risk ? { en: `KTTV salt disaster-risk level: ${m.risk}.`, vi: `Cấp độ rủi ro thiên tai do xâm nhập mặn (KTTV): cấp ${m.risk}.` } : null
     };
+  }
+  /* Said plainly when the KTTV forecast is hidden as old, so a missing line is not read as "no salt risk". Only in the dry-season months (Nov-May), when KTTV bulletins matter. */
+  function saltNone(today = new Date()) {
+    const J = typeof SITES_JSON !== "undefined" && SITES_JSON, m = J && J.salt_forecast;
+    if (!m || ![11, 12, 1, 2, 3, 4, 5].includes(today.getMonth() + 1) || !staleFc(m, today)) return null;
+    const [iy, im, id] = ymd(m.issued);
+    return {
+      en: `No current KTTV 10-day salt forecast: the latest was issued ${id} ${MON[im - 1]} ${iy} for ${span(m.from, m.to)}. Follow your province's salt bulletin on Zalo, radio and the commune speakers.`,
+      vi: `Chưa có dự báo mặn 10 ngày của KTTV còn hiệu lực: bản mới nhất ban hành ngày ${id}/${im}/${iy} cho ${span(m.from, m.to, true)}. Theo dõi bản tin độ mặn của tỉnh trên Zalo, đài và loa xã.`
+    };
+  }
+  /* Dated official advice for the season (pipeline/season_advice.json, hand-kept): [{en, vi, src}], each item gone after its own `until`. The text says when an item is a press report. */
+  function advice(region = "mekong_delta", today = new Date()) {
+    const t = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    return (typeof SITES_JSON !== "undefined" && SITES_JSON.advice || []).filter((x) => x.region === region && t <= Date.UTC(...ymd(x.until).map((v, i) => (i === 1 ? v - 1 : v))));
   }
   /* Official planting windows (pipeline/planting_windows.json, hand-kept): the first entry for `region` whose finish_by has not passed, else null; its windows whose end date (`to`) has passed are left out (finish_by line only when none is left).
      Pins carry no region and are all in the Delta, hence the default. */
@@ -75,5 +91,5 @@ const Ahead = (() => {
       src: "FAO FPMA · VFA"
     };
   }
-  return { salt, planting, outlook, price };
+  return { salt, saltNone, advice, planting, outlook, price };
 })();

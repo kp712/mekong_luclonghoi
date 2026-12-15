@@ -300,13 +300,13 @@ const Dash = (() => {
   const mv = () => (selM == null ? CM : selM);
   const MLONG = (m) => (lang() === "vi" ? "Tháng " + (m + 1) : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m]);
   /* the season ahead: the KTTV salt forecast now; the planting window and the rain outlook join it (Ahead, ahead.js). Hidden when nothing is current. */
-  const aheadParts = (f) => ({ sf: Ahead.salt(f.site), ro: Ahead.outlook(f.site), pw: Ahead.planting(siteOf(f.site).region) });
+  const aheadParts = (f) => ({ sf: Ahead.salt(f.site), sn: Ahead.salt(f.site) ? null : Ahead.saltNone(), sa: Ahead.advice(siteOf(f.site).region), ro: Ahead.outlook(f.site), pw: Ahead.planting(siteOf(f.site).region) });
   /* one sentence per line, the rest (method, thresholds, notes) under a fold */
-  const aheadText = (f) => { const { sf, ro, pw } = aheadParts(f), one = (x) => { const t = L(x), i = t.search(/\.\s/); return i < 0 ? t : t.slice(0, i + 1) };
-    const parts = [sf, sf && sf.risk, ro, pw].filter(Boolean); if (!parts.length) return "";
-    const rest = [ro, pw].filter((x) => x && L(x) !== one(x));
+  const aheadText = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f), one = (x) => { const t = L(x), i = t.search(/\.\s/); return i < 0 ? t : t.slice(0, i + 1) };
+    const parts = [sf, sf && sf.risk, sn, ...sa, ro, pw].filter(Boolean); if (!parts.length) return "";
+    const rest = [sn, ...sa, ro, pw].filter((x) => x && L(x) !== one(x));
     return parts.map((x) => `<p class="a-mut">${esc(one(x))}</p>`).join("") + (rest.length ? `<details class="fold"${Folds.attrs("ahead")}><summary>${esc(T("aheadHow"))}</summary>${rest.map((x) => `<p class="a-mut">${esc(L(x))}</p>`).join("")}</details>` : "") };
-  const aheadSrc = (f) => { const { sf, ro, pw } = aheadParts(f); return [sf && "KTTV", ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean).join(" · ") };
+  const aheadSrc = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f); return [...new Set([(sf || sn) && "KTTV", ...sa.map((x) => x.src), ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean))].join(" · ") };
   const priceNote = () => { const p = Ahead.price(); return p ? `<p class="a-mut">${esc(L(p))}</p>` : "" };  // beside the profit figures; they do not move with it
   let dataMore = false;   /* phones: the Data page shows the main tiles first and the rest on a tap (critique 6 B11) */
   const aheadTile = (f) => { const b = aheadText(f); return b ? tile("ahead", "a-g10", esc(T("aheadH")), b, aheadSrc(f)) : "" };

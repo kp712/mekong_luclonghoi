@@ -1,0 +1,33 @@
+[
+ {
+  "id": "salt_reach_dong_xuan_2026_27",
+  "region": "mekong_delta",
+  "until": "2027-03-31",
+  "src": "SIWRP · Tiền Phong",
+  "en": "Southern Institute of Water Resources Research outlook (press report, 5 Oct 2026): the 4 g/l salt line may reach 50–65 km inland on the Mekong rivers in Jan–Feb 2027, like 2016. It may reach 55–70 km in early March; late March depends on releases from upstream reservoirs. The Ministry's news site (9 Oct 2026) says salt is expected to peak from late February to March. These are forecasts reported in the press, not the institute's own document.",
+  "vi": "Dự báo của Viện Khoa học Thủy lợi miền Nam (theo báo Tiền Phong, 5/10/2026): ranh mặn 4 g/l có thể vào sâu 50–65 km trên các sông Cửu Long trong tháng 1–2/2027, tương đương năm 2016. Nửa đầu tháng 3 có thể vào sâu 55–70 km; nửa cuối tháng 3 tùy lượng nước xả từ các hồ thượng nguồn. Cổng tin của Bộ Nông nghiệp và Môi trường (9/10/2026) cho biết đỉnh mặn dự kiến từ cuối tháng 2 đến tháng 3. Đây là dự báo đăng trên báo, không phải văn bản gốc của Viện.",
+  "source": {
+   "title": "Tiền Phong: Khuyến cáo miền Tây ứng phó hạn, mặn gay gắt mùa khô sắp tới",
+   "url": "https://tienphong.vn/khuyen-cao-mien-tay-ung-pho-han-man-gay-gat-mua-kho-sap-toi-post1882122.tpo",
+   "date": "2026-10-05"
+  },
+  "source2": {
+   "title": "Bộ Nông nghiệp và Môi trường: ĐBSCL chủ động né hạn, mặn, bảo đảm sản xuất vụ đông xuân 2026-2027",
+   "url": "https://mae.gov.vn/dbscl-chu-dong-ne-han-man-bao-dam-san-xuat-vu-dong-xuan-20262027-23153.htm",
+   "date": "2026-10-09"
+  }
+ },
+ {
+  "id": "sowing_dong_xuan_2026_27",
+  "region": "mekong_delta",
+  "until": "2027-01-10",
+  "src": "Cục Trồng trọt (MAE)",
+  "en": "Cục Trồng trọt và BVTV (conference of 9 Oct 2026, as reported by the Ministry's news site): finish winter–spring sowing before 10 Jan 2027, and sow early in coastal, river-mouth and tail-end areas. Fields sown late should be grown only where irrigation water is secured. Localities should plan a favourable and an adverse water scenario.",
+  "vi": "Cục Trồng trọt và BVTV (hội nghị ngày 9/10/2026, theo cổng tin của Bộ Nông nghiệp và Môi trường): hoàn thành gieo sạ đông xuân trước ngày 10/1/2027, vùng ven biển, cửa sông và cuối nguồn ưu tiên xuống giống sớm. Diện tích xuống giống muộn chỉ nên sản xuất khi chủ động được nước tưới. Các địa phương xây dựng hai kịch bản nguồn nước: thuận lợi và bất lợi.",
+  "source": {
+   "title": "Bộ Nông nghiệp và Môi trường: ĐBSCL chủ động né hạn, mặn, bảo đảm sản xuất vụ đông xuân 2026-2027",
+   "url": "https://mae.gov.vn/dbscl-chu-dong-ne-han-man-bao-dam-san-xuat-vu-dong-xuan-20262027-23153.htm",
+   "date": "2026-10-09"
+  }
+ }
+]
