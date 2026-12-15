@@ -1,5 +1,5 @@
 /* sw.js: the app works with no signal in the field.
-   - On the first visit it saves the app and its data (PRECACHE, about 0.8 MB compressed).
+   - On the first visit it saves the app and its data (PRECACHE, about 0.9 MB compressed).
    - App files and data are served from that saved copy at once and refreshed in the background, so a new version
      shows the next time the app is opened, with no prompt.
    - Map tiles (the saved Sóc Trăng tiles and the online imagery) are kept as the farmer views them, up to TILE_MAX.

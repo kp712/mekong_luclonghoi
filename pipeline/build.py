@@ -991,7 +991,7 @@ def write_dated(path, data):
             data["generated"] = old["generated"]
     except (OSError, ValueError, KeyError):
         pass
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # minified: this is what travels to the phone; git diff shows one line, use json.load to read it
 
 
 def write_builder(rot_file, sites, chirps):
