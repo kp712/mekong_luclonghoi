@@ -6,7 +6,7 @@ Plan doc: https://claude.ai/artifact/7GK4FrjVSczebJ9JxJoxFR . One PR per stage, 
 1. Offline fix and guard (done: `sw.js` parse error, `test_sw_parses`, `ui_check offline`).
 2. This winter's official advice, dated and sourced (done: `season_advice.json`, `Ahead.advice`, `Ahead.saltNone`; the El Niño text already shows its issue date, so no age rule was added). Refresh the two items or add new ones when a primary document or a newer bulletin appears.
 3. Zalo sharing (done: `#a=<area id>` link, Vietnamese title and preview tags, link in shared text, QR on the printed field calendar; not done: a QR on the planner's own print (`planDoc`), a per-field link (a field lives only on its phone), a 1200x630 preview image (the 512 px icon is used)).
-4. Faster first screen on slow phones (welcome card before `sites.json`; lazy-load lab, mentor, map, sources).
+4. Faster first screen on slow phones (done in a small form: minified data JSON, scripts preloaded beside the data, first-visit message; headless Chromium at 4x CPU: 400 kbps first use 16.5 s to 14.9 s, 1.6 Mbps 5.2 s to 4.6 s, first paint unchanged, 726 KB to 676 KB). Left: first use is bandwidth-bound (about 280 KB of JS and 66 KB of CSS, gzip). Next real cut needs a minify/bundle build step or lazy-loading Leaflet, the Delta map and the Plan Lab (risky: load order is coupled through `AppReady`).
 5. Feedback link plus opt-in anonymous counters (off until the farmer agrees).
 
 ## Critique 7 leftovers

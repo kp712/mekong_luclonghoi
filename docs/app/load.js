@@ -87,7 +87,11 @@ AppReady.on(() => Folds.apply());
   const wait = document.createElement("p");
   wait.className = "boot-wait"; wait.setAttribute("role", "status");
   wait.innerHTML = '<span lang="vi">Đang tải dữ liệu…</span> <span lang="en">Loading data…</span>';
+  if ("serviceWorker" in navigator && !navigator.serviceWorker.controller && location.protocol !== "file:") wait.innerHTML += '<br><small><span lang="vi">Lần đầu mở khá nặng, khoảng 0,9 MB. Lần sau ứng dụng mở ngay, kể cả khi không có mạng.</span> <span lang="en">The first visit is about 0.9 MB. After that the app opens at once, even with no signal.</span></small>';
   document.body.appendChild(wait);
+  /* the app scripts only run after the data, so they used to start downloading after it; start them beside it. Added once the page is parsed (their tags come after this file), so the first paint is not slowed. */
+  const preload = () => document.querySelectorAll('script[type="text/x-after-data"]').forEach((t) => { const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = t.dataset.src; document.head.appendChild(l) });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", preload); else preload();
   const fail = (e) => {
     wait.remove();
     /* no data, no app: cover the page with a two-language message instead of a half-drawn, broken screen */

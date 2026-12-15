@@ -543,7 +543,7 @@ def test_sites_json_contract():
     titles = [x["title"] for x in S]
     assert len(titles) == len(set(titles)) and all(x["title"] and "note" not in x for x in S)
     assert S[d["outlook"]["src"][0]]["title"] == build.OUTLOOK["source"]["title"] and S[d["elnino_src"][0]]["title"] == build.RONI_SRC["title"]
-    refs = [i for m in re.finditer(r'"(?:src|cal_src|chart_src|salt_src|soil_src|elnino_src)": \[([^\]]*)\]', build.OUT.read_text(encoding="utf-8")) for i in json.loads("[" + m.group(1) + "]")]
+    refs = [i for m in re.finditer(r'"(?:src|cal_src|chart_src|salt_src|soil_src|elnino_src)":\s*\[([^\]]*)\]', build.OUT.read_text(encoding="utf-8")) for i in json.loads("[" + m.group(1) + "]")]
     assert refs and all(0 <= i < len(S) for i in refs) and set(refs) == set(range(len(S))), "every source cited, every citation real"
     rot_file = json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))
     inputs = [x for r in rot_file["rotations"] for x in r["sources"] + r["calendar_sources"]] + [x for r in rot_file["rotations"] for v in r.get("local", {}).values() for x in v["sources"]] + [x for h in rot_file["soil_help"] for x in h["sources"]] \
@@ -552,7 +552,7 @@ def test_sites_json_contract():
     assert {x["title"] for x in inputs} <= set(titles), {x["title"] for x in inputs} - set(titles)
     assert "url" not in json.dumps(d["sites"]) and "data_sources" not in d   # no source lists left anywhere else
     unverified |= {x["title"] for x in S if not x["verified"]}
-    vi_texts = re.findall(r'"vi": "((?:[^"\\]|\\.)*)"', build.OUT.read_text(encoding="utf-8"))
+    vi_texts = re.findall(r'"vi":\s*"((?:[^"\\]|\\.)*)"', build.OUT.read_text(encoding="utf-8"))
     assert vi_texts and not [v for v in vi_texts if re.search(r"\d\.\d(?!\d\d(?!\d))", v)], "Vietnamese text must use decimal commas (3,0 not 3.0); 1.000 is a thousands dot"
     rot_ids = {c["id"] for c in d["sites"][0]["cards"]}
     for h in d["soil_help"]:  # soil-health explainers: bilingual, tied to real cards, every claim sourced
@@ -850,9 +850,9 @@ def test_provinces_output():
     assert d["sources"][d["region_src"][0]]["title"] == sites.REGION_SRC["title"]
     # its own numbered source list: every source cited, every citation real
     text = build.PROV_OUT.read_text(encoding="utf-8")
-    refs = [i for m in re.finditer(r'"(?:src|cal_src|chart_src|soil_src|region_src|elnino_src|ndvi_src|outline_src|salt_src|rain_check_src)": \[([^\]]*)\]', text) for i in json.loads("[" + m.group(1) + "]")]
+    refs = [i for m in re.finditer(r'"(?:src|cal_src|chart_src|soil_src|region_src|elnino_src|ndvi_src|outline_src|salt_src|rain_check_src)":\s*\[([^\]]*)\]', text) for i in json.loads("[" + m.group(1) + "]")]
     assert set(refs) == set(range(len(d["sources"]))) and "url" not in json.dumps(d["provinces"]) + json.dumps(d["places"])
-    vi = re.findall(r'"vi": "((?:[^"\\]|\\.)*)"', text)
+    vi = re.findall(r'"vi":\s*"((?:[^"\\]|\\.)*)"', text)
     assert vi and not [v for v in vi if re.search(r"\d\.\d(?!\d\d(?!\d))", v)], "Vietnamese text must use decimal commas"
     for p in d["provinces"]:
         assert len(p["climate"]["rain_mm"]) == 12 and len(p["elnino"]["climate"]["rain_mm"]) == 12
