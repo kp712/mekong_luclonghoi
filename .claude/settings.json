@@ -2,6 +2,18 @@
   "permissions": {
     "allow": [
       "Bash(python3 pipeline/test_build.py)",
+      "Bash(python3 -m pyflakes pipeline)",
+      "Bash(python3 pipeline/build.py)",
+      "Bash(tools/check.sh:*)",
+      "Bash(node tools/ui_check.js:*)",
+      "Bash(node tools/shot.js:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
       "mcp__github__pull_request_read"
     ]
   }
