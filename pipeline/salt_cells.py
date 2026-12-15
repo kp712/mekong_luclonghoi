@@ -7,7 +7,7 @@ month of one view, in this order (first that holds):
   3 NONE     nothing (grey).
 A station colours a month of a view when it has that view and, for a window station (a few days' map), a value that month, otherwise when
 `read` lists the month. The colour value of a READING or ESTIMATE cell is blended in the browser from the same stations (`sets`, `readers`).
-Plan: plans/2026-12-06-salt-cells.md. Run: python3 pipeline/salt_cells.py (state shares per province, February and September)."""
+Plan: archive/plans/2026-12-06-salt-cells.md. Run: python3 pipeline/salt_cells.py (state shares per province, February and September)."""
 import math
 
 import numpy as np

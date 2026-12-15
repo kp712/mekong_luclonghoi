@@ -8,7 +8,7 @@ salinity_siwrr_weekly.json. A month a zone has no anchor for is interpolated cel
 no zone has any anchor for (Oct-Dec) is shown as three classes only (fresh under 1‰, brackish 1-4‰, salty 4‰ and over), never as a number.
 In the wet-season rule's months an interpolated Mekong-side value is capped at 3.9‰ (the rule keeps that side under 4‰).
 El Niño: a zone's own El Niño anchors where it has them, else the typical value times the measured El Niño/typical ratio.
-Plans: plans/2026-12-06-salinity-100pct.md. Run: python3 pipeline/salt_model.py (prints the error table)."""
+Plans: archive/plans/2026-12-06-salinity-100pct.md. Run: python3 pipeline/salt_model.py (prints the error table)."""
 import json
 import math
 import statistics

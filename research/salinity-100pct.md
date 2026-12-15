@@ -1,6 +1,6 @@
 # Salinity data hunt for the 100% map (6 Dec 2026)
 
-Question: what measured salinity exists for the places and months the map still has grey: Kiên Giang's coast and islands, June, September, December? Plan: `plans/2026-12-06-salinity-100pct.md`.
+Question: what measured salinity exists for the places and months the map still has grey: Kiên Giang's coast and islands, June, September, December? Plan: `archive/plans/2026-12-06-salinity-100pct.md`.
 
 ## Found and used
 | Source | What | Used as |
@@ -21,7 +21,7 @@ The built-in browser pane reaches `vawr.org.vn`; the cloud and the PC's Linux VM
 
 ## The model fill: error by zone and month (`python3 pipeline/salt_model.py`)
 
-Model: `pipeline/salt_model.py`, plan `plans/2026-12-06-salinity-100pct.md`. ±‰ is the leave-one-station-out root-mean-square error where the zone fits or takes the nearest reading with 2 or more anchors; `n` is the anchors; `~` marks a month with no anchor of its own (interpolated between months, or El Niño derived from typical × the measured ratio) that borrows the zone's worst error; right-call is the share of held-out anchors on the right side of 4‰. Oct–Dec have no anchor in any zone and show three bands only. Mekong side Jul–Nov is capped at 3.9‰ by the wet-season rule (an assumption within 25 km of a mouth).
+Model: `pipeline/salt_model.py`, plan `archive/plans/2026-12-06-salinity-100pct.md`. ±‰ is the leave-one-station-out root-mean-square error where the zone fits or takes the nearest reading with 2 or more anchors; `n` is the anchors; `~` marks a month with no anchor of its own (interpolated between months, or El Niño derived from typical × the measured ratio) that borrows the zone's worst error; right-call is the share of held-out anchors on the right side of 4‰. Oct–Dec have no anchor in any zone and show three bands only. Mekong side Jul–Nov is capped at 3.9‰ by the wet-season rule (an assumption within 25 km of a mouth).
 
 | view | zone | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|

@@ -7,7 +7,7 @@ changed since is not seen. Bash `curl` from the sandbox is blocked by the egress
 kttv.gov.vn and vawr.org.vn (HTTP 000 / proxy 403), so **no HTTP status or size was measured by me**; every size below is
 "per WebFetch of the landing page". Only `storage.googleapis.com` answered (200). Quotes are under 15 words.
 Existing project notes read first: `research/soil-salinity-maps.md`, `research/research_notes/Mekong app data source alternatives/salinity.md`,
-`plans/2026-12-05-salinity-coverage-handoff.md`.
+`archive/plans/2026-12-05-salinity-coverage-handoff.md`.
 
 ## Summary table
 
