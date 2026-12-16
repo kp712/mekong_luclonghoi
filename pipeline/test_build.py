@@ -1751,6 +1751,10 @@ def test_prefs():
     const boom = { getItem() { throw new Error("blocked") }, setItem() { throw new Error("blocked") }, removeItem() { throw new Error("blocked") } };
     P = fresh(boom); P.setLang("en"); P.set("a", "1"); P.drop("a");
     out.boom = [P.lang, P.get("a"), P.getJson("a", 5), P.setJson("a", 1) === null];
+    const hits = []; globalThis.Image = function () { const o = {}; Object.defineProperty(o, "src", { set: (v) => hits.push(v) }); return o };
+    P = fresh(mem({})); P.countUrl = "https://x.example"; P.count("a");
+    P.setCount(true); P.count("b"); P.setCount(false); P.count("c"); P.setCount(true); P.countUrl = ""; P.count("d");
+    out.count = [hits, P.countOn()];
     console.log(JSON.stringify(out));
     """
     r = node_eval(js)
@@ -1758,6 +1762,7 @@ def test_prefs():
     assert r["set"] == ["vi", "vi", "vi", ["aen", "ben", "avi", "bvi"]], r  # setLang("xx") falls back to vi
     assert r["json"] == [{"a": [1, 2]}, 7, 8, None, '{"a":[1,2]}'], r
     assert r["boom"] == ["en", None, 5, True], r
+    assert r["count"] == [["https://x.example/count?p=%2Fb&e=true"], True], r  # off by default, on after opt-in, off again, and nothing without a service URL
 
 
 def test_season_js():

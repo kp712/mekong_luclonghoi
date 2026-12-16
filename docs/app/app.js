@@ -110,6 +110,8 @@ ex3Ban: n => `Đang xem ví dụ ${n}. Chọn khu vực của bạn trên bản 
 ex3Back: "Về bản đồ",
 lab3: "Tự xếp lịch của bạn và xem điểm"
 });
+Object.assign(STR.en, { cntL: "Count my visits anonymously", cntH: "Helps us see if the app is used. No name, no place, no phone number. Off unless you switch it on." });
+Object.assign(STR.vi, { cntL: "Đếm lượt dùng ẩn danh", cntH: "Giúp nhóm biết ứng dụng có được dùng không. Không ghi tên, nơi ở hay số điện thoại. Mặc định tắt, bạn bật mới đếm." });
 Object.assign(STR.en, { copy4: "© 2026 Mekong Rotation Explorer team · Free to use and share: code MIT, content CC BY 4.0. Questions: github.com/kp712/mekong_luclonghoi/issues" });
 Object.assign(STR.vi, { copy4: "© 2026 Nhóm Mekong Rotation Explorer · Được dùng và chia sẻ tự do: mã nguồn MIT, nội dung CC BY 4.0. Hỏi đáp: github.com/kp712/mekong_luclonghoi/issues" });
 /* ================= the app (Draft 3 logic, new DOM targets) ================= */
@@ -887,7 +889,7 @@ planText.forEach(x => lines.push("• " + x));
 lines.push("", location.origin + location.pathname + "#a=" + site.id, "", t("talk")); return lines;
 }
 async function sharePlan() {
-const text = planLines().join("\n"), msg = $("#shareMsg");
+const text = planLines().join("\n"), msg = $("#shareMsg"); Prefs.count("share");
 try { if (navigator.share) { await navigator.share({ title: t("shareTitle"), text }); return } await navigator.clipboard.writeText(text); msg.textContent = t("copied") }
 catch (err) { if (err && err.name === "AbortError") return;
 if (dlApi) { try { await dlApi.save({ filename: (lang === "vi" ? "ke-hoach-12-thang" : "12-month-plan") + ".txt", data: text }); msg.textContent = t("savedPlan") } catch (e2) { if (!e2 || e2.code !== "declined") window.prompt(t("shareTitle"), text) } setTimeout(() => msg.textContent = "", 5000); return }
@@ -1188,6 +1190,7 @@ $("#setBody").innerHTML = `<button type="button" class="icon-btn" id="setClose" 
 <div class="set-row"><span class="set-cap">${esc(tt("text"))}</span><div class="seg textsize" role="group" aria-label="${esc(tt("size"))}">${[["small", "A−"], ["n", "A"], ["big", "A+"]].map(([v, x]) => `<button type="button" data-size="${v}" aria-label="${x}" aria-pressed="${v === size}">${x}</button>`).join("")}</div><small class="set-hint">${esc(t("h_text"))}</small></div>
 <div class="set-row"><span class="set-cap">${esc(tt("theme"))}</span>${seg("thm", [["light", esc(tt("thLight"))], ["dark", esc(tt("thDark"))], ["auto", esc(tt("thAuto"))]], v => v === (root.dataset.theme || "auto"))}<small class="set-hint">${esc(t("h_theme"))}</small></div>
 <div class="set-row"><span class="set-cap">${esc(tt("motion"))}</span>${seg("motion", [["anim", esc(tt("anim"))], ["lite", esc(tt("lite"))]], v => (v === "lite") === lite)}<small class="set-hint">${esc(t("h_motion"))}</small></div>
+${Prefs.countUrl ? `<div class="set-row"><button type="button" class="ghost-btn" id="countBtn" role="switch" aria-checked="${Prefs.countOn()}">${esc(t("cntL"))}: ${Prefs.countOn() ? "✓" : "–"}</button><small class="set-hint">${esc(t("cntH"))}</small></div>` : ""}
 <button type="button" class="set-guide" id="tourBtn">${ico("guide", 20)}<span><b>${esc(t("guideB"))}</b><small>${esc(t("guideS"))}</small></span></button>
 <div class="set-links"><button type="button" class="ghost-btn" data-open="about">${esc(t("about"))}</button><button type="button" class="ghost-btn" data-open="sources">${esc(t("sources"))}</button></div>
 ${dlApi && copyB64.length > 100 ? `<button type="button" class="ghost-btn" id="saveCopy">${esc(t("saveCopy"))}</button><span class="share-msg" id="saveMsg" role="status"></span>` : ""}
@@ -1397,6 +1400,7 @@ if (c("#gearBtn")) { toggleSettings(!setOpen()); return }
 if (c("#setClose")) { toggleSettings(false); const g = document.querySelector("#gearBtn"); g && g.focus(); return }
 if (setOpen() && !c("#setPanel")) toggleSettings(false);
 if ((b = c("[data-fm]"))) { setFm(b.dataset.fm, true); return }
+if (c("#countBtn")) { Prefs.setCount(!Prefs.countOn()); renderSettings(); const f = document.querySelector("#countBtn"); f && f.focus({ preventScroll: true }); return }
 if ((b = c("[data-size]"))) { setSize(b.dataset.size); return }
 if ((b = c("[data-motion]"))) { setCalm(b.dataset.motion === "lite", true); return }
 if ((b = c("[data-thm]"))) { const v = b.dataset.thm;   /* not data-theme: <html> carries that one */ if (v === "auto") { delete root.dataset.theme; drop("mre-theme") } else { root.dataset.theme = v; save("mre-theme", v) } renderSettings(); return }

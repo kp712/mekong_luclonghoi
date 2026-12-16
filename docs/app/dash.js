@@ -1516,7 +1516,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "add": return toMap(null);
       case "editform": { const f = fieldSel(); return f && window.App && App.openFieldForm(f.site, f) }
       case "editmap": return toMap(fieldSel());
-      case "paper": return loadQR().then(paperSheet);
+      case "paper": Prefs.count("print"); return loadQR().then(paperSheet);
       case "choose": return chooseSheet();
       case "opts": return optsSheet();
       case "close": return closeSheet();
