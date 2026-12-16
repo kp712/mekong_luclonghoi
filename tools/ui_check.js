@@ -574,6 +574,24 @@ const CHECKS = [
     await page.locator('[data-dv=feedback]').click();
     assert(new URL(await page.evaluate(() => window.__opened)).searchParams.get('title') === 'App feedback', 'English note missing');
   } },
+  // Anonymous counters: no Settings row while no service is set; with one, off until the farmer switches it on; events go out only then.
+  { name: 'counters', async run({ page, url }) {
+    await home(page, url);
+    await page.evaluate(() => { window.__hits = []; window.Image = function () { const o = {}; Object.defineProperty(o, 'src', { set: (v) => window.__hits.push(v) }); return o } });
+    const gear = () => page.evaluate(() => document.querySelector('#gearBtn').click());   // the top bar is hidden on the phone layout; Settings opens from More
+    await gear();
+    assert(await page.locator('#countBtn').count() === 0, 'counter row shown with no service set');
+    await page.evaluate(() => { Prefs.countUrl = 'https://x.example'; Prefs.count('share') });
+    assert((await page.evaluate(() => window.__hits)).length === 0, 'counted without opt-in');
+    await gear(); await gear();
+    await page.locator('#countBtn').click();
+    assert(await page.locator('#countBtn').getAttribute('aria-checked') === 'true', 'switch did not turn on');
+    await page.evaluate(() => Prefs.count('share'));
+    const hits = await page.evaluate(() => window.__hits);
+    assert(hits.length === 1 && hits[0] === 'https://x.example/count?p=%2Fshare&e=true', 'wrong event: ' + hits);
+    await page.locator('#countBtn').click(); await page.evaluate(() => Prefs.count('share'));
+    assert((await page.evaluate(() => window.__hits)).length === 1, 'counted after switching off');
+  } },
   // The one check that lets sw.js run (all others block it): the worker registers, then the app reopens offline from the saved copy.
   { name: 'offline', sw: true, async run({ page, url, errs }) {
     await home(page, url);
