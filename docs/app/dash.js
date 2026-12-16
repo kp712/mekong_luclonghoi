@@ -147,6 +147,7 @@ const Dash = (() => {
     swap: '<path d="M7 7h12l-3-3M17 17H5l3 3"/>', map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>', chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     expand: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
     seed: '<path d="M12 20c-4 0-7-3-7-8 4 0 7 3 7 8Z"/><path d="M12 20c0-6 3-10 8-11 0 6-3 10-8 11Z"/>', drop: '<path d="M12 3.5c3.5 4.2 6 7.6 6 10.5a6 6 0 0 1-12 0c0-2.9 2.5-6.3 6-10.5Z"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
     tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
     doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
@@ -721,7 +722,7 @@ const Dash = (() => {
   Object.assign(W.vi, {
     demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở khu vực Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
     navLabel: "Các trang", waterW: (w) => `Nước ${w.toLowerCase()}`, navToday: "Hôm nay", navSeason: "Mùa vụ", navPlan: "Kế hoạch", navData: "Số liệu", navFields: "Ruộng", navMore: "Khác", moreDet: "Chi tiết: mưa, sâu bệnh, tiền lời, nhắc việc",
-    moreG1: "Ruộng của tôi", moreG2: "Lập kế hoạch và bản đồ", moreG3: "Về ứng dụng", moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt", moreSetS: "Cỡ chữ, nền sáng hoặc tối, hướng dẫn",
+    moreG1: "Ruộng của tôi", moreG2: "Lập kế hoạch và bản đồ", moreG3: "Về ứng dụng", moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt", moreSetS: "Cỡ chữ, nền sáng hoặc tối, hướng dẫn", moreFb: "Góp ý, báo lỗi", moreFbS: "Mở trang GitHub (cần tài khoản miễn phí). Hoặc nói với cán bộ khuyến nông",
     clkToday: "Bây giờ", clkNow: "Bây giờ", clkSim: (y) => `Xem trước năm ${y}`, clkPlayS: "Chạy", clkPauseS: "Dừng", clkPlay: (y) => `Chạy thử ${y} năm tới`, clkPause: "Tạm dừng", clkReset: "Về hôm nay", navNeed: "Tạo ruộng trước, rồi lịch mùa vụ sẽ hiện ở đây.", clkOpen: "Xem trước", clkShut: "Thu gọn", clkPrev: "Lùi một tuần", clkNext: "Lật sang tuần sau", clkSlider: (y) => `Kéo để xem thử một ngày trong ${y} năm tới`,
     hzH: "Xem trước bao xa", hzL: (y) => `${y} năm`,
     clkNote: (y2) => `Đang xem thử: không lưu gì. Mưa, nước và độ mặn là trung bình nhiều năm, không phải dự báo.${y2 ? " Năm 2–3 dùng năm điển hình (dự báo El Niño chỉ cho mùa này)." : ""}`,
@@ -761,7 +762,7 @@ const Dash = (() => {
   Object.assign(W.en, {
     demoB: "Try a sample field", tourL: "How to use the app", demoP: "A sample field in the Mỹ Xuyên area, with rice 6 weeks from harvest. You can delete it any time.", demoN: "Sample field",
     navLabel: "Pages", waterW: (w) => `${w} water`, navToday: "Today", navSeason: "Season", navPlan: "Plan", navData: "Data", navFields: "Fields", navMore: "More", moreDet: "Details: rain, pests, profit, reminders",
-    moreG1: "My fields", moreG2: "Planning and maps", moreG3: "About the app", moreData: "Field data", moreDataS: "Rain, salt, crop and profit by month", moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreLab: "Plan Lab", moreLabS: "Paint your own 12-month calendar and see its score", moreTools: "Tools", moreToolsS: "Quick estimate, varieties, sources, colours, feedback", moreSrc: "Data sources", moreSrcS: "Where the numbers come from", moreSet: "Settings", moreSetS: "Text size, light or dark, the guided tour",
+    moreG1: "My fields", moreG2: "Planning and maps", moreG3: "About the app", moreData: "Field data", moreDataS: "Rain, salt, crop and profit by month", moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreLab: "Plan Lab", moreLabS: "Paint your own 12-month calendar and see its score", moreTools: "Tools", moreToolsS: "Quick estimate, varieties, sources, colours, feedback", moreSrc: "Data sources", moreSrcS: "Where the numbers come from", moreSet: "Settings", moreSetS: "Text size, light or dark, the guided tour", moreFb: "Feedback and problems", moreFbS: "Opens GitHub (needs a free account). Or tell your extension officer",
     clkToday: "Now", clkNow: "Now", clkSim: (y) => `Preview · year ${y}`, clkPlayS: "Play", clkPauseS: "Pause", clkPlay: (y) => `Play the next ${y} year${y > 1 ? "s" : ""}`, clkPause: "Pause", clkReset: "Back to today", navNeed: "Create a field first. Then your season plan shows here.", clkOpen: "Look ahead", clkShut: "Close", clkPrev: "Back one week", clkNext: "Flip to next week", clkSlider: (y) => `Drag to preview a day in the next ${y} year${y > 1 ? "s" : ""}`,
     hzH: "How far to preview", hzL: (y) => `${y} yr`,
     clkNote: (y2) => `Preview only: nothing is saved. Rain, water and salt are long-term averages, not a forecast.${y2 ? " Years 2–3 use the typical year (the El Niño outlook covers this season only)." : ""}`,
@@ -1057,12 +1058,15 @@ const Dash = (() => {
   }
 
   /* ---------- More: everything that is not Today, Season or Plan, one tap away ---------- */
+  const feedbackUrl = () => { const f = fieldSel(), vi = lang() === "vi",
+    body = (vi ? "Bạn muốn nói gì về ứng dụng? (viết tiếng Việt hoặc tiếng Anh đều được)\n\n\n---\nKhu vực: " : "What would you like to tell us? (Vietnamese or English)\n\n\n---\nArea: ") + (f ? f.site : "-") + "\nData: " + (typeof SITES_JSON !== "undefined" && SITES_JSON.generated || "");
+    return "https://github.com/kp712/mekong_luclonghoi/issues/new?title=" + encodeURIComponent(vi ? "Góp ý về ứng dụng" : "App feedback") + "&body=" + encodeURIComponent(body) };
   function morePage(f) {
     const row = (act, i, k, extra = "") => `<li><button type="button" class="fl-it"${act ? ` data-dv="${act}"` : ""}${extra}>${ic(i, 22)}<span class="fl-tx"><b>${esc(T(k))}</b><small>${esc(T(k + "S"))}</small></span>${ic("chev", 16)}</button></li>`;
     return `<div class="t-page"><header class="ss-hd"><h2 id="dvH" class="ss-h">${esc(T("navMore"))}</h2></header>
       <h3 class="ml-g">${esc(T("moreG1"))}</h3><ul class="fl-list">${f ? row("data", "chart", "moreData") : ""}${row("fields", "pin", "moreFields")}</ul>
       <h3 class="ml-g">${esc(T("moreG2"))}</h3><ul class="fl-list">${row("areamap", "map", "moreMap")}${f ? row("maplab", "edit", "moreLab") : ""}${row("tools", "tool", "moreTools")}</ul>
-      <h3 class="ml-g">${esc(T("moreG3"))}</h3><ul class="fl-list">${row("", "doc", "moreSrc", ' data-open="sources"')}${row("settings", "gear", "moreSet")}</ul></div>`;
+      <h3 class="ml-g">${esc(T("moreG3"))}</h3><ul class="fl-list">${row("", "doc", "moreSrc", ' data-open="sources"')}${row("settings", "gear", "moreSet")}${row("feedback", "chat", "moreFb")}</ul></div>`;
   }
 
   /* ---------- top date bar + bottom bar (made once; only their text and state change) ---------- */
@@ -1495,6 +1499,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "maplab": { const f = fieldSel(); toMap(f); return setTimeout(() => { try { App.openLab() } catch (e) { try { App.go("lab") } catch (e2) {} } }, 600) }   /* the field's own rotation preloaded, not a blank grid (critique 7 F10) */
       case "areamap": { const r = typeof VnMap !== "undefined" && VnMap.country(); backLabel(); return r }
       case "tools": return typeof Hub !== "undefined" && Hub.open();
+      case "feedback": window.open(feedbackUrl(), "_blank", "noopener"); return;
       case "settings": { const g = $("#gearBtn"); return g && g.click() }
       case "data": return go("data");
       case "nownow": return nowSheet(true);

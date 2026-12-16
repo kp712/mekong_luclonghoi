@@ -561,6 +561,19 @@ const CHECKS = [
     const doc = await page.locator('.paper-frame').getAttribute('srcdoc');
     assert(doc.includes('class="qr"') && /<svg[^>]*class=|<svg[^>]*viewBox/.test(doc) && /#a=[a-z_]+/.test(doc), 'printed sheet has no QR');
   } },
+  // "Góp ý, báo lỗi" on the More page opens a new GitHub issue with a short prefilled note, in both languages.
+  { name: 'feedback', async run({ page, url }) {
+    await home(page, url);
+    await page.evaluate(() => { window.__opened = null; window.open = (u) => { window.__opened = u } });
+    await page.locator('[data-dvnav=more]').click();
+    await page.locator('[data-dv=feedback]').click();
+    const u = new URL(await page.evaluate(() => window.__opened));
+    assert(u.origin + u.pathname === 'https://github.com/kp712/mekong_luclonghoi/issues/new', 'wrong address: ' + u);
+    assert(u.searchParams.get('title') === 'Góp ý về ứng dụng' && /Khu vực/.test(u.searchParams.get('body')), 'Vietnamese note missing');
+    await page.locator('#lEn').click(); await page.waitForTimeout(200);
+    await page.locator('[data-dv=feedback]').click();
+    assert(new URL(await page.evaluate(() => window.__opened)).searchParams.get('title') === 'App feedback', 'English note missing');
+  } },
   // The one check that lets sw.js run (all others block it): the worker registers, then the app reopens offline from the saved copy.
   { name: 'offline', sw: true, async run({ page, url, errs }) {
     await home(page, url);
