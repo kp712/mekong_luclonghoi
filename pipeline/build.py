@@ -228,6 +228,23 @@ def climate(weather, keep=None, rain=None):
         s["hot"] += land is not None and land >= PESTS["shrimp"]["hot_c"]
         s["tmean"] += (tmax + tmin) / 2
         s["n"] += 1
+    return summarise(sums, rain)
+
+
+def cell_climate(cells, pcode, keep, rain):
+    """climate() for a commune, from the monthly sums of its grid cells (data/raw/cell_weather.json.gz, fetch_cells.py).
+    A month is in or out as a whole, like the Dec-Nov seasons keep() picks."""
+    era5, land = cells["communes"][pcode]
+    sums = {}
+    for ym, (n, et0, tmax, tmean) in cells["era5"][era5].items():
+        y, m = int(ym[:4]), int(ym[5:])
+        if in_period(date(y, m, 1)) and keep(date(y, m, 1)):
+            sums[(y, m)] = dict(n=n, et0=et0, tmax=tmax, tmean=tmean, hot=cells["era5_land"][land].get(ym, 0))
+    return summarise(sums, rain)
+
+
+def summarise(sums, rain):
+    """{(year, month): day count and totals} + monthly rain -> the 12-month typical year."""
     for (y, m), s in sums.items():
         s["rain"] = rain[f"{y}-{m:02d}"]
     out = {"rain_mm": [], "rain_min_mm": [], "rain_max_mm": [], "et0_mm": [], "tmax_c": [], "hot_days": [], "tmean_c": []}
@@ -961,6 +978,28 @@ def place(f, pr, rotations, chirps, imerg):
                 not_scored=None if scored else NOT_SCORED, cards=cards, summary=place_summary(clim, use, sal, scored),
                 rain_check=rain_check(rain, imerg[f["id"]]),
                 elnino={"climate": clim_e, "salinity": sal_e, "cards": cards_e, "summary": place_summary(clim_e, use, sal_e, scored, elnino=True)})
+
+
+def commune_places(rotations):
+    """{pcode: a record shaped like place()'s} for the new communes (docs/data/communes.json): grid-cell weather, CHIRPS rain,
+    SoilGrids soil. No satellite greenness, no IMERG rain check, and no salt estimate until salt stations are matched.
+    Not written to docs/data yet: the picker will, one file per commune, once salt is in (every file changes then)."""
+    communes = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    cells = json.loads(gzip.decompress((RAW / "cell_weather.json.gz").read_bytes()))
+    land = json.loads(gzip.decompress((RAW / "commune_land.json.gz").read_bytes()))
+    region = {p["id"]: p["region"] for p in PROVINCES}
+    out = {}
+    for i, c in communes.items():
+        rain = dict(zip(land["months"], land["rain"][i]))
+        clim, clim_e = cell_climate(cells, i, typical_year, rain), cell_climate(cells, i, in_elnino, rain)
+        soil, sal = land["soil"][i], salinity.unknown()
+        cards = [card(r, clim, None, sal, soil=soil, site=i) for r in rotations]
+        cards_e = [card(r, clim_e, None, sal, elnino=True, soil=soil, site=i) for r in rotations]
+        out[i] = dict(id=i, name=line(c["name"], c["name"]), lat=c["lat"], lon=c["lon"], province=c["province"], region=region[c["province"]],
+                      own=False, climate=clim, ndvi=None, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
+                      summary=summary(clim, None, sal), rain_check=None,
+                      elnino={"climate": clim_e, "salinity": sal, "cards": cards_e, "summary": summary(clim_e, None, sal, elnino=True)})
+    return out
 
 
 def salt_fresh(db=None):
