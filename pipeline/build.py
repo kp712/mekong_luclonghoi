@@ -983,11 +983,25 @@ def salt_wet():
     return {k: rule[k] for k in ("months", "km", "source")}
 
 
+def salt_samples(sites, areas, rounds):
+    """Each listed area's newest water sample at its irrigation-institute point (salt_stations.json "institute")."""
+    out = {}
+    for s in sites:
+        a = areas.get(s["id"])
+        r = a and max((r for r in rounds if a["point"] in r["ppt"]), key=lambda r: r["to"], default=None)
+        if r:
+            out[s["id"]] = {"en": a["en"], "vi": a["vi"], "km": round(salinity.km_between(s["lat"], s["lon"], a["lat"], a["lon"]), 1),
+                            "from": r["from"], "to": r["to"], "ppt": r["ppt"][a["point"]], "url": f"https://marinemekong.com/forecast-bulletins/{r['bulletin']}/download"}
+    return out
+
+
 def salt_now(db, sites, province_items):
     """The salt card's small file (docs/data/salt_now.json): the newest KTTV bulletin's measured and forecast highest salinity
-    at each area's station (salt_stations.json), and the hand-kept province forecasts."""
+    at each area's station (salt_stations.json), the irrigation institute's newest water samples, and the hand-kept province forecasts."""
     fc = db.get("forecast")
-    out = {"issued": None, "url": None, "measured": None, "forecast": None, "areas": {}, "province": province_items}
+    out = {"issued": None, "url": None, "measured": None, "forecast": None, "areas": {}, "province": province_items,
+           "samples": salt_samples(sites, json.loads((HERE / "salt_stations.json").read_text(encoding="utf-8"))["institute"],
+                                   json.loads((RAW / "institute_water.json").read_text(encoding="utf-8"))["rounds"])}
     if not fc:
         return out
     readings = db["bulletins"].get(fc["issued"], {}).get("readings", {})

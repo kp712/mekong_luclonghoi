@@ -1286,6 +1286,26 @@ def test_salt_now():
     assert a["tran_de"]["max"] == raw["bulletins"][fc["issued"]]["readings"].get("Trần Đề") and a["tran_de"]["en"] == "Hậu River"
 
 
+def test_institute_water():
+    """The irrigation institute's bulletins: delta systems only, measured tables only (a forecast is never a reading), and each
+    listed area carries its point's newest sample."""
+    import fetch_institute as fi
+    page = ''.join(f'<div class="forecast-title">{t}</div></td><a href="https://marinemekong.com/forecast-bulletins/{i}/download">'
+                   for i, t in ((103, "HTTL Quản Lộ - Phụng Hiệp 2027"), (112, "HTTL Dầu Tiếng 2027"), (99, "HTTL Cái Lớn - Cái Bé")))
+    assert fi.parse_index(page) == [(99, "CL"), (103, "QL")]
+    text = "Ngày lấy mẫu: 02/12/2026 → 04/12/2026\nP HẦN 2: KẾT QUẢ PHÂN TÍCH CHẤT LƯỢNG NƯỚC\n1 QL1 8,2 0,4 15,2\n9 QL9 7,42 0 21,6\n3 QL3 7,92 22,5 6\nPHẦN 3\n1 QL1 7 9 1\n"
+    assert fi.parse_measured(text) == {"from": "2026-12-02", "to": "2026-12-04", "ppt": {"QL01": 0.4, "QL09": 0.0, "QL03": 22.5}}
+    assert fi.parse_measured("Ngày lấy mẫu: 02/12/2026 → 04/12/2026\nPHẦN 2: KẾT QUẢ DỰ BÁO CHẤT LƯỢNG NƯỚC\n1 QL1 8,2 0,4 15,2\n") is None
+    site = {"id": "a", "lat": 9.55, "lon": 105.6}
+    areas = {"a": {"point": "QL09", "lat": 9.556, "lon": 105.588, "en": "e", "vi": "v"}}
+    rounds = [{"bulletin": n, "from": d, "to": d, "ppt": {"QL09": v}} for n, d, v in ((5, "2027-02-03", 2.0), (3, "2027-01-04", 1.0))]
+    got = build.salt_samples([site], areas, rounds + [{"bulletin": 7, "from": "2027-03-01", "to": "2027-03-01", "ppt": {"QL01": 9.0}}])["a"]
+    assert (got["ppt"], got["to"], got["km"]) == (2.0, "2027-02-03", 1.5) and got["url"].endswith("/5/download"), got
+    listed = json.loads((build.HERE / "salt_stations.json").read_text(encoding="utf-8"))["institute"]
+    stored = json.loads((build.RAW / "institute_water.json").read_text(encoding="utf-8"))["rounds"]
+    assert set(listed) <= {s["id"] for s in build.SITES} and all(any(a["point"] in r["ppt"] for r in stored) for a in listed.values())
+
+
 def test_salt_forecast_in_build():
     """sites.json carries the forecast meta and, per pin and province point, the nearest station's value within 25 km (or none)."""
     build.build()
@@ -1352,19 +1372,29 @@ def test_salt_card_js():
     const real = JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8"));
     const J = { ...real, issued: "2027-02-10", measured: { from: "2027-02-01", to: "2027-02-10" }, forecast: { from: "2027-02-11", to: "2027-02-20", risk: 2 },
       areas: { ...real.areas, tran_de: { station: "Trần Đề", en: "Hậu River", vi: "sông Hậu", km: 11.6, max: 3.2, next: 4.5 }, long_phu: { station: "Long Phú", en: "Hậu River", vi: "sông Hậu", km: 2.8, max: null, next: null } },
-      province: [{ areas: ["ba_tri"], date: "2027-03-20", en: "P", vi: "P", src: "s", url: "u" }, { areas: ["tran_de"], date: "2027-02-10", en: "P", vi: "P", src: "s", url: "u" }] };
+      province: [{ areas: ["ba_tri"], date: "2027-03-20", en: "P", vi: "P", src: "s", url: "u" }, { areas: ["tran_de"], date: "2027-02-10", en: "P", vi: "P", src: "s", url: "u" }],
+      samples: { vinh_loi: { en: "Cầu Sập sluice", vi: "cống Cầu Sập", km: 8.6, from: "2027-02-02", to: "2027-02-04", ppt: 0, url: "u" },
+        tran_de: { en: "Test sluice", vi: "cống thử", km: 2, from: "2027-02-02", to: "2027-02-04", ppt: 6, url: "u" },
+        gia_rai: { en: "Test sluice", vi: "cống thử", km: 2, from: "2027-03-02", to: "2027-03-04", ppt: 1, url: "u" } } };
     const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
     const at = (id, y, m, d) => ctx.Ahead.now(id, new Date(y, m - 1, d));
     console.log(JSON.stringify({ on: at("tran_de", 2027, 2, 12), last: at("tran_de", 2027, 3, 6), old: at("tran_de", 2027, 3, 7), summer: at("tran_de", 2027, 7, 1),
-      none: at("nga_nam", 2027, 2, 12), gap: at("long_phu", 2027, 2, 12), prov: at("ba_tri", 2027, 3, 30), provOld: at("ba_tri", 2027, 3, 31), provOther: at("tran_de", 2027, 3, 30) }));
+      none: at("nga_nam", 2027, 2, 12), gap: at("long_phu", 2027, 2, 12), prov: at("ba_tri", 2027, 3, 30), provOld: at("ba_tri", 2027, 3, 31), provOther: at("tran_de", 2027, 3, 30),
+      sample: at("vinh_loi", 2027, 3, 6), sampleGone: at("vinh_loi", 2027, 3, 7), sampleEarly: at("vinh_loi", 2027, 2, 3), sampleRiver: at("gia_rai", 2027, 3, 7) }));
     """
     r = node_eval(js)
     on = r["on"]
-    assert on["state"] == "on" and on["v"] == 4.5 and on["province"] and r["last"]["state"] == "on", r
+    # a water sample (30 days from its last day) is its own card where no station reads the area, and a third row beside a bulletin
+    s = r["sample"]
+    assert s["state"] == "on" and s["v"] == 0 and s["title"]["vi"] == "Cống Cầu Sập, cách 8,6 km", r
+    assert [(x["k"]["en"], x["v"]["en"]) for x in s["rows"]] == [("Measured, 2–4 Feb", "0.0‰")] and "0.0‰" in s["share"]["en"], s
+    assert r["sampleGone"]["state"] == "old" and r["sampleEarly"]["state"] == "nostation", r
+    assert "No current" not in s["note"]["en"] and r["sampleRiver"]["note"]["en"].startswith("No current official salt bulletin."), r  # only where a river station is matched too
+    assert on["state"] == "on" and on["v"] == 6 and on["province"] and r["last"]["state"] == "on", r
     assert on["title"]["en"] == "Trần Đề station, Hậu River, 11.6 km away" and on["title"]["vi"] == "Trạm Trần Đề, sông Hậu, cách 11,6 km"
-    assert [(x["k"]["en"], x["v"]["en"]) for x in on["rows"]] == [("Highest, 1–10 Feb", "3.2‰"), ("Forecast, 11–20 Feb", "4.5‰")]
-    assert on["note"]["en"] == "Official KTTV bulletin of 10 Feb 2027. This is the river or canal at the station, not your field."
-    assert on["share"]["vi"] == "Độ mặn tại trạm Trần Đề (sông Hậu). Cao nhất 1–10/2: 3,2‰. Dự báo 11–20/2: 4,5‰. Bản tin KTTV ngày 10/2/2027."
+    assert [(x["k"]["en"], x["v"]["en"]) for x in on["rows"]] == [("Highest, 1–10 Feb", "3.2‰"), ("Forecast, 11–20 Feb", "4.5‰"), ("Measured at Test sluice, 2.0 km away, 2–4 Feb", "6.0‰")]
+    assert on["note"]["en"].startswith("Official KTTV bulletin of 10 Feb 2027. This is the river or canal at the station, not your field. Water sample by")
+    assert on["share"]["vi"] == "Độ mặn tại trạm Trần Đề (sông Hậu). Cao nhất 1–10/2: 3,2‰. Dự báo 11–20/2: 4,5‰. Bản tin KTTV ngày 10/2/2027. Đo tại cống thử, cách 2,0 km, 2–4/2: 6,0‰."
     assert r["old"]["state"] == "old" and "10 Feb 2027" in r["old"]["note"]["en"] and r["summer"] is None, r
     assert r["none"]["state"] == "nostation" and r["gap"]["state"] == "nostation", r  # no matched station, or none of its values in the bulletin
     assert r["prov"]["province"] and not r["provOld"]["province"] and not r["provOther"]["province"], r  # 10 days, listed areas only

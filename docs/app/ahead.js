@@ -96,12 +96,34 @@ const Ahead = (() => {
   const PROV_DAYS = 10, SALT_MONTHS = [12, 1, 2, 3, 4, 5];
   const day = (iso, vi) => { const [y, m, d] = ymd(iso); return vi ? `${d}/${m}/${y}` : `${d} ${MON[m - 1]} ${y}` };
   const both = (f) => ({ en: f(false), vi: f(true) });
+  const SAMPLE_DAYS = 30;
+  const utc = (today) => Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  /* the newest still-valid province forecast for this area */
+  const provFor = (J, id, t) => { const age = (p) => t - Date.parse(p.date); return (J.province || []).filter((p) => p.areas.includes(id) && age(p) >= 0 && age(p) <= PROV_DAYS * 864e5).sort((a, b) => age(a) - age(b))[0] || null };
+  /* A water sample taken in the last SAMPLE_DAYS (J.samples, the irrigation institute) joins the bulletin card, or is the card where there is no current bulletin reading. */
   function now(id, today = new Date()) {
+    const J = typeof SALT_NOW !== "undefined" && SALT_NOW, card = bulletin(id, today);
+    const s = J && (J.samples || {})[id], t = utc(today), age = s ? t - Date.parse(s.to) : -1;
+    if (age < 0 || age > SAMPLE_DAYS * 864e5) return card;
+    const val = both((vi) => num(s.ppt, vi) + "‰"), when = both((vi) => span(s.from, s.to, vi)), src = { url: s.url, name: "Viện Kỹ thuật Biển" };
+    const by = both((vi) => vi ? "Mẫu nước của Viện Kỹ thuật Biển, vài tuần mới lấy một lần." : "Water sample by the Institute of Coastal and Offshore Engineering, taken every few weeks.");
+    if (card && card.state === "on") {
+      const k = both((vi) => vi ? `Đo tại ${s.vi}, cách ${num(s.km, true)} km, ${when.vi}` : `Measured at ${s.en}, ${num(s.km)} km away, ${when.en}`);
+      return { ...card, v: Math.max(card.v, s.ppt), rows: [...card.rows, { k, v: val }], src,
+        note: both((vi) => `${card.note[vi ? "vi" : "en"]} ${by[vi ? "vi" : "en"]}`),
+        share: both((vi) => `${card.share[vi ? "vi" : "en"]} ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}.`) };
+    }
+    const k = both((vi) => (vi ? `Đo ngày ${when.vi}` : `Measured, ${when.en}`));
+    return { state: "on", province: provFor(J, id, t), v: s.ppt, src, rows: [{ k, v: val }],
+      title: both((vi) => (vi ? `${s.vi[0].toUpperCase() + s.vi.slice(1)}, cách ${num(s.km, true)} km` : `${s.en}, ${num(s.km)} km away`)),
+      note: both((vi) => { const gone = card && card.state === "old" && J.areas[id] ? card.note[vi ? "vi" : "en"] + " " : "";  // a river station is matched here too: say its bulletin is not current
+        return `${gone}${by[vi ? "vi" : "en"]} ${vi ? "Đây là nước kênh tại cống, không phải ruộng của bạn." : "This is the canal at the sluice, not your field."}` }),
+      share: both((vi) => `${vi ? "Độ mặn tại" : "Salt at"} ${vi ? s.vi : s.en}. ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}. ${vi ? "Mẫu nước của Viện Kỹ thuật Biển." : "Sample by the Institute of Coastal and Offshore Engineering."}`) };
+  }
+  function bulletin(id, today) {
     const J = typeof SALT_NOW !== "undefined" && SALT_NOW;
     if (!J || !J.forecast) return null;
-    const t = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-    const age = (p) => t - Date.parse(p.date);  // ms since the report; the newest still-valid one for this area wins
-    const province = (J.province || []).filter((p) => p.areas.includes(id) && age(p) >= 0 && age(p) <= PROV_DAYS * 864e5).sort((a, b) => age(a) - age(b))[0] || null;
+    const province = provFor(J, id, utc(today));
     if (staleFc(J.forecast, today)) {
       if (!SALT_MONTHS.includes(today.getMonth() + 1)) return null;
       return { state: "old", province, note: both((vi) => vi
