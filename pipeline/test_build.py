@@ -393,7 +393,10 @@ def test_odv_readings():
     assert b["2021-01-20"]["readings"]["Trà Vinh"] == 6.5  # this row's year cell is blank
     assert b["2022-03-10"]["readings"]["Trần Đề"] == 19.6
     rows = salinity.odv_bulletins(salinity.DATA["stations"])
-    assert len({n for x in rows.values() for n in x["readings"]}) == 28, "of the file's 30 stations only Đồng Tâm and Xẻo Rô have no position on file"
+    assert len({n for x in rows.values() for n in x["readings"]}) == 30, "every station of the file has a position"
+    seen = {s["name"]: s for s in salinity.stations()}
+    assert seen["Xẻo Rô"]["window"] and seen["Đồng Tâm"]["window"], "two-season-less stations only colour the map"
+    assert salinity.kttv_salinity(salinity.DATA, 10.34177, 106.3026)[0]["station"] != "Đồng Tâm"
     assert salinity.salt_months(salinity.DATA, "Gành Hào")[0] == 1
 
 
@@ -1297,6 +1300,32 @@ def test_salt_now():
     assert a["tran_de"]["max"] == raw["bulletins"][fc["issued"]]["readings"].get("Trần Đề") and a["tran_de"]["en"] == "Hậu River"
 
 
+def test_tiengiang_report():
+    """The Tiền Giang company's daily report: the river's higher value of the report's own day (not the day before, which the
+    table repeats), the two canal values, and the home page's links by report day."""
+    import fetch_tiengiang as tg
+    row = lambda *c: "<tr>" + "".join(f"<td><p>{x}</p></td>" for x in c) + "</tr>"
+    page = "<table>" + "".join([
+        row("(Từ 7h00 ngày 21/12/2026 đến 7h00 ngày 22/12/2026)"),
+        row("Điểm đo", "Độ mặn cao nhất (g/l)", "a", "b", "7h00 22/12/2026"),
+        row("Chiều 20/12", "Sáng 21/12", "Chiều 21/12", "Sáng 22/12"),
+        row("Vàm Kênh", "19,00(13h40)", "18,70(0h35)", "16,90(14h45)", "18,60(1h15)", "tăng", "giảm", "14,30"),
+        row("III. MỰC NƯỚC ĐỒNG PHÍA TÂY (m)"),
+        row("Điểm đo", "Mực nước (m)", "Độ mặn (g/l)", "Mưa (mm)"),
+        row("- Xuân Hòa", "0,68", "0,56-:-1,58", "tăng 0,02 m", "0,00", "-", "-"),
+        row("- Cầu Tân Thành", "0,45", "", "", "", "", "-")]) + "</table>"
+    day, got = tg.parse_report(page)
+    assert day == "2026-12-22" and got == {"river": {"Vàm Kênh": [18.6, 14.3]}, "canal": {"Xuân Hòa": [0.0, None]}}, got
+    link = '<a href="/web/thuyloitiengiang/chi-tiet-tin-tuc?id=7" class="x"> Báo cáo tình hình mặn, mực nước, mưa và vận hành công trình ngày 2/1/2027 </a>'
+    assert tg.parse_index(link) == {"2027-01-02": "7"}
+    for bad in ("<table></table>", page.replace("18,60(1h15)", "186,0(1h15)")):
+        try:
+            tg.parse_report(bad)
+            raise AssertionError("an unreadable report must be refused")
+        except ValueError:
+            pass
+
+
 def test_institute_water():
     """The irrigation institute's bulletins: delta systems only, measured tables only (a forecast is never a reading), and each
     listed area carries its point's newest sample."""
@@ -2104,7 +2133,8 @@ def test_namb_vs_bulletin():
     # map stations colour the map in the months a map covers and never serve a province point
     exp = {x["name"]: x for x in salinity.kttv_stations(salinity.DATA)}
     notice = {n for n, s in st.items() if s.get("from") in ("camau_notice", "kg_survey") and n in exp}  # in the app's area
-    assert all(exp[n].get("window") for n in mapped | notice) and not any(exp[n].get("window") for n in exp if n not in mapped | notice)
+    filed = {n for n, s in st.items() if s.get("from") == "odv_only"}  # read only from Open Development's January-March file
+    assert all(exp[n].get("window") for n in mapped | notice | filed) and not any(exp[n].get("window") for n in exp if n not in mapped | notice | filed)
     assert exp["Cà Mau"]["elnino"]["monthly"][2] == 31.7 and exp["Cà Mau"]["elnino"]["monthly"][0] is None
     for n in mapped:
         assert salinity.nearest_station(salinity.DATA, st[n]["lat"], st[n]["lon"])[0] not in mapped, n

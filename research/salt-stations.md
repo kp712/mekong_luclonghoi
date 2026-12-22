@@ -8,7 +8,7 @@ The list is `data/salt-stations.csv`. **It is not complete**: several networks p
 
 | Network | Entries in the CSV | Readings | Last evidence | In the app |
 |---|---|---|---|---|
-| National hydro-met (KTTV) points | 81 | 69 in bulletins, 3 on old maps only, 9 none found | mostly 2026 | 44 |
+| National hydro-met (KTTV) points | 81 | 69 in bulletins, 3 on old maps only, 9 none found | mostly 2026 | 46 |
 | Tiền Giang irrigation company | 34 (10 river, 24 canal) | public web, daily | 22 Dec 2026 | none (some names match KTTV) |
 | Trà Vinh irrigation company, daily notices | 16 | public web, stopped | 9 Jan 2025 | none |
 | Trà Vinh provincial list (company automatic, environment dept) | 28 | none found | 2023 list | none |
@@ -21,15 +21,15 @@ Rows are entries, not unique sites: one place can appear under two networks.
 
 Count only, no names yet (last 8 rows of the CSV): Rynan 149 (private app, login; includes non-salinity and out-of-delta stations), Bến Tre irrigation company 70 points, Southern irrigation company 42 SCADA stations (not all salinity), GIZ 21, World Bank 20 (operation unverified), Vĩnh Long in-field 14, Long An 13, Bewaco 5.
 
-## KTTV points the app lacks (37)
+## KTTV points the app lacks (35)
 
-- In the national plan (Decision 289/QĐ-TTg, 2024): Vàm Thơm, Đồng Tâm, Vũng Liêm, Mang Thít, Xẻo Rô.
+- In the national plan (Decision 289/QĐ-TTg, 2024): Vàm Thơm, Vũng Liêm, Mang Thít. (Đồng Tâm and Xẻo Rô were added 22 Dec from a 2021–22 file, map colour only.)
 - Reported outside the plan (32): 27 points in the Vĩnh Long weekly bulletin, Lương Tâm / Lương Nghĩa, Xẻo Chít, Ngã ba Nước Trong, Cống Xuân Hòa, Sóc Cung.
 
 ## Where the missing records are
 
 1. **Vĩnh Long weekly bulletin**: 43 measured points with last year's value. Four 2026 issues parsed before (`provincial-salinity-bulletins.md`). The portal returned 403 to the cloud on 22 Dec, and there is no index page.
-2. **Tiền Giang company**, `thuyloitiengiang.vn`: daily highest salinity at 10 river points and readings at 24 canal points; readable from the cloud. How far back the reports go is not checked.
+2. **Tiền Giang company**, `thuyloitiengiang.vn`: daily highest salinity at 10 river points and readings at 24 canal points; readable from the cloud. Collected daily since 22 Dec 2026 (`pipeline/fetch_tiengiang.py`, Ken's choice), not shown in the app. The home page links only the last few reports; older ones were not found as a list.
 3. **Viện Kỹ thuật Biển**, `marinemekong.com/forecast-bulletins`: periodic samples at 42 delta points. The point list is JSON at `/admin/api/water/station` (undocumented).
 4. **Bến Tre company**, `ctythuyloibentre.com/?cat=17`: season files 2016 to 2020 linked on Google Drive (not opened).
 5. **SIWRP** PDFs: Nam Măng Thít and Ô Môn–Xà No sampling.
