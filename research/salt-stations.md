@@ -47,7 +47,7 @@ Ken asked for this before the commune salt step. Cloud only.
 - **The 27 bulletin points**: the same file holds those four weeks of 2026 and 2025. That is too little for a salt month, and the points still have no coordinates.
 - **Vũng Liêm, Mang Thít**: no readings found. Neither is in the bulletin's table.
 - **Bến Tre company** (`ctythuyloibentre.com/?cat=17`): its season posts link daily sluice readings for 2015-2020 and weather-service readings for 2017-2019. Of the files tried, only 15 open (late February to April and June 2018, one week in 2020); the rest ask for a Google sign-in or are gone, including every weather-service file. Nothing was used.
-- Not tried: the Vĩnh Long pages in a normal browser (the portal answers 403 to the cloud), which might hold older bulletins.
+- **More bulletins exist.** `nongnghiepvinhlong.vn` (opens from the cloud) posts them as news items, e.g. <https://nongnghiepvinhlong.vn/InfoRSS.aspx?id=243202615333115>, with issues of 19 and 26 February and 19 March 2026 seen, beyond the four saved. A Google summary says the agriculture department's list runs to December 2026 (not checked). The PDFs sit on `snnmt.vinhlong.gov.vn`, which answers 403 to the cloud and did not load in Ken's Chrome either (nor did `thanhduc.vinhlong.gov.vn` or web.archive.org). None of the new issues has been read. With enough 2026 issues, the last-year column would give two dry seasons for the bulletin points.
 
 ## Also worth knowing
 
