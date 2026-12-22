@@ -64,6 +64,8 @@ The model runs at all 19 points:
 
 **Commune outlines** (`docs/data/communes.json`, not yet shown in the app): OCHA COD-AB Viet Nam admin2 (HDX `cod-ab-vnm`, communes since July 2025, CC BY-IGO), simplified by `pipeline/make_communes.py`. It keeps the 555 communes of the Mekong Delta, islands included, and leaves out the 36 of old Tây Ninh.
 
+**Commune flood months** (`data/raw/floods.json`, not yet shown in the app): land use (500 m) and 8-day MODIS flood maps of the Delta (232 m for 2015-2017, 500 m from 2018) (Vu et al. 2022, [Mendeley Data kpftzmsyyz v2](https://data.mendeley.com/datasets/kpftzmsyyz/2), CC BY 4.0), 2015-2020. A month from August to December counts as flooded when at least a quarter of the commune's rice land is water. A commune with under 2 km² of rice gets no flood advice (117 of 555). The maps are coarse and older than some dykes.
+
 Points: `pipeline/sites.py`; download: `py pipeline/fetch_era5.py` (skips points already saved this month; backs off on HTTP 429 and stops on the daily quota: run it again later), `py pipeline/fetch_enso.py`, `py pipeline/fetch_chirps.py` (and `py pipeline/fetch_gpm.py` for the cross-check), `py pipeline/fetch_soil.py` then `py pipeline/fetch_soil.py nearby`; outlines: `py pipeline/make_outlines.py`.
 </details>
 
