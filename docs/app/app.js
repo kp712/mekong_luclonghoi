@@ -112,8 +112,8 @@ lab3: "Tự xếp lịch của bạn và xem điểm"
 });
 Object.assign(STR.en, { cntL: "Count my visits anonymously", cntH: "Helps us see if the app is used. No name, no place, no phone number. Off unless you switch it on." });
 Object.assign(STR.vi, { cntL: "Đếm lượt dùng ẩn danh", cntH: "Giúp nhóm biết ứng dụng có được dùng không. Không ghi tên, nơi ở hay số điện thoại. Mặc định tắt, bạn bật mới đếm." });
-Object.assign(STR.en, { copy4: "© 2026 Mekong Rotation Explorer team · Free to use and share: code MIT, content CC BY 4.0. Questions: github.com/kp712/mekong_luclonghoi/issues" });
-Object.assign(STR.vi, { copy4: "© 2026 Nhóm Mekong Rotation Explorer · Được dùng và chia sẻ tự do: mã nguồn MIT, nội dung CC BY 4.0. Hỏi đáp: github.com/kp712/mekong_luclonghoi/issues" });
+Object.assign(STR.en, { copy4: "© 2026 Mekong Rotation Explorer team · Free to use and share: code MIT, content CC BY 4.0 (calculated data CC BY-SA 4.0). Questions: github.com/kp712/mekong_luclonghoi/issues" });
+Object.assign(STR.vi, { copy4: "© 2026 Nhóm Mekong Rotation Explorer · Được dùng và chia sẻ tự do: mã nguồn MIT, nội dung CC BY 4.0 (số liệu tính toán CC BY-SA 4.0). Hỏi đáp: github.com/kp712/mekong_luclonghoi/issues" });
 /* ================= the app (Draft 3 logic, new DOM targets) ================= */
 (() => {
 "use strict";

@@ -1014,6 +1014,10 @@ def salt_now(db, sites, province_items):
     return out
 
 
+# Ken, 22 Dec 2026: figures worked out from Open Development Vietnam's CC BY-SA salt readings are shared alike (LICENSE-CONTENT.md)
+SHARE_ALIKE = "Figures calculated by this project in this file: CC BY-SA 4.0. Third-party data in it keeps its own terms: see LICENSE-CONTENT.md."
+
+
 def write_dated(path, data):
     """Write data under today's "generated" date, but keep the old date when nothing else changed (no date-only diffs)."""
     data = json.loads(json.dumps({"generated": date.today().isoformat(), **data}))
@@ -1060,7 +1064,8 @@ def write_builder(rot_file, sites, chirps):
         last = sorted(chirps[s["id"]])[-12:]
         latest[s["id"]] = {"from": last[0], "to": last[-1], "rain": [round(chirps[s["id"]][k]) for k in sorted(last, key=lambda k: int(k[5:]))]}
     text = ("/* builder.js: the Plan Lab's model constants (BUILDER) and the latest-12-months rain and canal-water view (EXTRA).\n"
-            "   Written by pipeline/build.py (write_builder): do not edit. Everything else is read live from docs/data/sites.json. */\n"
+            "   Written by pipeline/build.py (write_builder): do not edit. Everything else is read live from docs/data/sites.json.\n"
+            f"   {SHARE_ALIKE} */\n"
             f"const BUILDER = {json.dumps(b, ensure_ascii=False, separators=(',', ':'))};\n"
             f"const EXTRA = {json.dumps({'latest': latest, 'water': water}, ensure_ascii=False, separators=(',', ':'))};\n")
     BUILDER_OUT.write_text(text, encoding="utf-8")
@@ -1134,7 +1139,7 @@ def build():
     soil_help = [dict({k: v for k, v in h.items() if k != "sources"}, src=cite(h["sources"])) for h in rot_file["soil_help"]]
     resources = {k: dict({a: b for a, b in r.items() if a != "sources"}, src=cite(r["sources"])) for k, r in RESOURCES.items()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    write_dated(OUT, {"fx": {k: fx[k] for k in ("usd_vnd", "date", "source")} if fx else None,  # Money (docs/app/money.js): English shows dollars at this dated rate, dong without it
+    write_dated(OUT, {"license": SHARE_ALIKE, "fx": {k: fx[k] for k in ("usd_vnd", "date", "source")} if fx else None,  # Money (docs/app/money.js): English shows dollars at this dated rate, dong without it
                       "rice_price": price,  # Ahead.price (docs/app/ahead.js) shows it beside the profit figures, which it does not move
                       "seasonal": {k: seasonal[k] for k in ("issued", "model")} if seasonal else None,  # per-pin 3-month rain outlook is in each site's outlook3 (pipeline/fetch_seasonal.py)
                       "bounds": area_bounds(salinity.DATA["area"]), "soil_help": soil_help,
@@ -1158,16 +1163,16 @@ def build():
                  salt={"level": s["salinity"]["level"], "months": s["salinity"]["months"], "max_ppt": s["salinity"]["max_ppt"],
                        "elnino_max_ppt": s["elnino"]["salinity"]["max_ppt"], "estimate": True},
                  crops=s["ndvi"]["crops_per_year"] if s["ndvi"] else None) for s in sites]
-    write_dated(PROV_OUT, {"regions": REGIONS, **head,
+    write_dated(PROV_OUT, {"license": SHARE_ALIKE, "regions": REGIONS, **head,
                            "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "provinces": provinces,
                            "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_est_km": salinity.SALT_EST_KM, "salt_fresh": salt_fresh(), "salt_wet": salt_wet()})
     print("wrote", PROV_OUT, len(provinces), "provinces,", len(places), "province points")
     write_dated(NOW_OUT, salt_now(salinity.DATA, sites, json.loads((HERE / "province_forecast.json").read_text(encoding="utf-8"))))
     print("wrote", NOW_OUT)
     fill = salt_model.export(salt_model.model(salinity.DATA))
-    write_dated(MODEL_OUT, fill)
+    write_dated(MODEL_OUT, {"license": SHARE_ALIKE, **fill})
     print("wrote", MODEL_OUT)
-    write_dated(CELLS_OUT, salt_cells.export(salt_cells.make(salinity.DATA, area_bounds(salinity.DATA["area"]), fill)))
+    write_dated(CELLS_OUT, {"license": SHARE_ALIKE, **salt_cells.export(salt_cells.make(salinity.DATA, area_bounds(salinity.DATA["area"]), fill))})
     print("wrote", CELLS_OUT)
 
 
