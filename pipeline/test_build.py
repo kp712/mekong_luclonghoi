@@ -84,11 +84,13 @@ def test_whole_period():
 
 def test_elnino_year():
     weather = build.read_weather("tran_de")
-    assert build.ELNINO == [2002, 2004, 2006, 2009, 2014, 2015, 2018, 2023], build.ELNINO  # from NOAA's Dec-Feb RONI >= 0.5; 2019-20 is 0.14, not El Niño
+    # from NOAA's Dec-Feb RONI >= 0.5; 2019-20 is 0.14, not El Niño. Only past winters are pinned: the list grows as PERIOD rolls.
+    assert [y for y in build.ELNINO if y < 2025] == [2002, 2004, 2006, 2009, 2014, 2015, 2018, 2023], build.ELNINO
     assert build.in_elnino(date(2015, 12, 1)) and build.in_elnino(date(2016, 11, 30)) and not build.in_elnino(date(2016, 12, 1))
     assert build.typical_year(date(2017, 6, 1)) and not build.typical_year(date(2016, 3, 1))
-    assert not build.typical_year(date(2026, 3, 1))  # outside PERIOD
-    assert build.PERIOD[1] == date(2025, 11, 30) and build.RECENT[0] == date(2015, 12, 1)
+    end = build.PERIOD[1]  # rolls forward each December as the data grow
+    assert not build.typical_year(end + timedelta(days=1))  # outside PERIOD
+    assert end >= date(2025, 11, 30) and (end.month, end.day) == (11, 30) and build.RECENT[0] == date(end.year - 10, 12, 1)
     gpm = json.loads((build.RAW / "chirps.json").read_text(encoding="utf-8"))["tran_de"]
     typ, eln = (build.climate(weather, keep, gpm) for keep in (build.typical_year, build.in_elnino))
     for ym, keep in (("2022-11", build.typical_year), ("2024-11", build.in_elnino)):
@@ -450,8 +452,9 @@ def test_rain_cross_check():
         if orig:
             build.statistics.correlation = orig
     assert build.rain_check(dict(list(chirps.items())[:10]), imerg) is None   # too few months to compare
-    outside = {**chirps, "1990-01": 9.0, "2026-06": 9.0}   # months outside PERIOD are not compared
-    assert build.rain_check(outside, {**imerg, "1990-01": 1.0, "2026-06": 1.0}) == g
+    after = f"{build.PERIOD[1].year}-12"
+    outside = {**chirps, "1990-01": 9.0, after: 9.0}   # months outside PERIOD are not compared
+    assert build.rain_check(outside, {**imerg, "1990-01": 1.0, after: 1.0}) == g
 
 
 def test_noaa_outlook():
@@ -674,8 +677,9 @@ def test_hls_encoding():
 
 
 def _hls_series(per_year, month=3):
-    """per_year: {year: [values of that year's clear dates in `month`]} -> series; years are RECENT seasons 2016-2025."""
-    return {f"{y}-{month:02d}-{1 + 3 * i:02d}": v for y, vs in per_year.items() for i, v in enumerate(vs)}
+    """per_year: {year: [values of that year's clear dates in `month`]} -> series; years are written as if RECENT were 2016-2025 and move with it."""
+    roll = build.PERIOD[1].year - 2025
+    return {f"{y + roll}-{month:02d}-{1 + 3 * i:02d}": v for y, vs in per_year.items() for i, v in enumerate(vs)}
 
 
 def test_hls_check_bare_rule():
@@ -694,14 +698,14 @@ def test_hls_check_bare_rule():
     # a year-month votes once with the MEAN of its dates: three dates (0.1, 0.1, 0.8) average 0.33, not bare; pooling dates would say bare
     assert 3 not in check({y: [0.1, 0.1, 0.8] for y in range(2016, 2021)})["bare_months"]
     # no value is borrowed from a neighbouring month: Feb and Apr data never make March covered
-    s = {f"{y}-{m:02d}-01": low for y in range(2016, 2021) for m in (2, 4)}
+    s = {**_hls_series({y: [low] for y in range(2016, 2021)}, 2), **_hls_series({y: [low] for y in range(2016, 2021)}, 4)}
     r = build.hls_check(s, [2])
     assert r["years_covered_per_month"][2] == 0 and 3 in r["unknown_months"] and 2 in r["bare_months"] and 4 in r["bare_months"]
     assert r["modis_bare_months"] == [2]
     # clear dates per month: average over the 10 years, a year with none counts as 0; dates outside the RECENT seasons are ignored
     r = check({y: [green, green] for y in range(2016, 2021)})
     assert r["clear_dates_per_month"][2] == 1.0 and r["years_covered_per_month"][2] == 5
-    assert build.hls_check({"2013-03-01": low, "2026-03-01": low})["years_covered_per_month"] == [0] * 12
+    assert build.hls_check({"2013-03-01": low, f"{build.PERIOD[1].year + 1}-03-01": low})["years_covered_per_month"] == [0] * 12
     assert build.hls_check({})["unknown_months"] == list(range(1, 13))
 
 
