@@ -11,12 +11,13 @@ from collections import defaultdict
 from datetime import date
 
 import hls
+import floods
 import limits
 import match_salt
 import ndvi
 import salt_cells
 import salt_model
-from make_outlines import SRC as OUTLINE_SRC
+from make_outlines import SRC as OUTLINE_SRC, inside, ring_pts
 import salinity
 from salinity import SALT_EST_KM, SALT_KM, UNKNOWN
 from text import MONTHS, km_text, line, month_names, vi_num, whole
@@ -32,6 +33,7 @@ BUILDER_OUT = ROOT / "docs" / "app" / "builder.js"  # the Plan Lab's constants (
 PROV_OUT = ROOT / "docs" / "data" / "provinces.json"  # the 6 provinces and their 14 province points (the map)
 MODEL_OUT = ROOT / "docs" / "data" / "salt_model.json"  # the salt map's model fill (pipeline/salt_model.py), read by vn.js
 CELLS_OUT = ROOT / "docs" / "data" / "salt_cells.json"  # the salt map's cell states (pipeline/salt_cells.py), read by vn.js
+COMMUNE_DIR = ROOT / "docs" / "data" / "communes"  # one place record per commune, loaded when a farmer picks it
 NOW_OUT = ROOT / "docs" / "data" / "salt_now.json"  # the salt card's small file (salt_now), served network-first by sw.js
 
 # Canal water of a rotation (FAO Manual 3 section 4.4, month by month): crop water use (FAO-56 Table 12 crop factor x ET0),
@@ -710,7 +712,7 @@ def confidence(rot, nd, sal, not_here, elnino=False):
         why.append(line(f"Income rests on few or widely spread published figures for {en}.", f"Thu nhập của {vi} dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."))
     if nd is None:
         conf -= 1
-        why.append(line("Satellite greenness (NDVI) is not loaded for this site.", "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."))
+        why.append(line("No satellite greenness (NDVI) record for this place yet.", "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."))
     elif (set(nd["bare_months"]) | set(nd.get("hls_bare_months", ()))) & {2, 3, 4} and rot["id"] in ("rice_upland", "salt_tolerant"):
         conf += 1  # team rule: the dry-season gap this option needs already exists (bare in MODIS or in 30 m HLS)
     if sal.get("far_km"):  # a point 25-50 km from its station: an estimate, never above Low (Ken, 6 Dec 2026)
@@ -994,13 +996,18 @@ def commune_places(rotations):
     """{pcode: a record shaped like place()'s} for the new communes (docs/data/communes.json): grid-cell weather, CHIRPS rain,
     SoilGrids soil, salt from its station in commune_salt.json (Ken approved the list, 23 Dec 2026) or none. No satellite greenness,
     no IMERG rain check. Where no salt has been reported to reach (match_salt.FRESH_WHY), no rotation that needs brackish water.
-    Not written to docs/data yet: the picker will, one file per commune."""
-    communes = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    "flood_months": the months a quarter of its rice land is usually under water (None: too little rice to judge).
+    build() writes each to COMMUNE_DIR."""
+    outlines = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))
+    communes, arcs = outlines["communes"], outlines["arcs"]
     cells = json.loads(gzip.decompress((RAW / "cell_weather.json.gz").read_bytes()))
     land = json.loads(gzip.decompress((RAW / "commune_land.json.gz").read_bytes()))
     region = {p["id"]: p["region"] for p in PROVINCES}
+    province_name = {p["id"]: p["name"] for p in PROVINCES}
     picks = json.loads((HERE / "commune_salt.json").read_text(encoding="utf-8"))["communes"]
+    shares = json.loads((RAW / "floods.json").read_text(encoding="utf-8"))["communes"]
     db = salinity.newspaper_db(salinity.DATA)
+    fc = (salinity.DATA.get("forecast") or {}).get("stations", {})
     upriver = line("no salt of 4‰ or more has been reported this far from the sea", "chưa ghi nhận mặn từ 4‰ trở lên vào xa đến đây")
     fresh_sal = dict(salinity.unknown(),
                      note=line(f"No salinity estimate here: {upriver['en']}. Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
@@ -1012,15 +1019,20 @@ def commune_places(rotations):
         clim, clim_e = cell_climate(cells, i, typical_year, rain), cell_climate(cells, i, in_elnino, rain)
         soil, (station, why) = land["soil"][i], picks[i]
         fresh = why.startswith(match_salt.FRESH_WHY)
+        water = forecast = None
         if station:
             sal, sal_e = salinity.kttv_salinity(db, c["lat"], c["lon"], station)
+            river = db["stations"][station].get("river", "").split(" (")[0]
+            water = {"station": station, "km": sal["km"], "en": f"{river} River", "vi": f"sông {river}"}
+            forecast = {"station": station, "km": sal["km"], "ppt": fc[station]} if station in fc else None
         else:
             sal = sal_e = fresh_sal if fresh else salinity.unknown()
         here = [r for r in rotations if not (fresh and r.get("needs_brackish"))]
         cards = [card(r, clim, None, sal, soil=soil, site=i) for r in here]
         cards_e = [card(r, clim_e, None, sal_e, elnino=True, soil=soil, site=i) for r in here]
         out[i] = dict(id=i, name=line(c["name"], c["name"]), lat=c["lat"], lon=c["lon"], province=c["province"], region=region[c["province"]],
-                      own=False, climate=clim, ndvi=None, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
+                      own=False, former=c["province"], former_name=province_name[c["province"]], water=water, salt_forecast=forecast,
+                      flood_months=floods.flood_months(shares[i]), outline=[ring_pts(arcs, r) for r in c["rings"]], climate=clim, ndvi=None, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
                       summary=summary(clim, None, sal), rain_check=None,
                       elnino={"climate": clim_e, "salinity": sal_e, "cards": cards_e, "summary": summary(clim_e, None, sal_e, elnino=True)})
     return out
@@ -1058,6 +1070,24 @@ def salt_samples(sites, areas, rounds):
     return out
 
 
+def moved_to(sites, communes):
+    """{old area id: the commune its pin sits in}: where a field saved on that area moves."""
+    ringed = {i: [ring_pts(communes["arcs"], r) for r in c["rings"]] for i, c in communes["communes"].items()}
+    return {s["id"]: next(i for i, rings in ringed.items() if inside(s["lon"], s["lat"], rings)) for s in sites}
+
+
+def for_communes(now, communes, picks):
+    """salt_now's water samples and province forecasts are listed per old area: the communes of a district matched to it get them too
+    (commune_salt.json "why"), a sample with its distance to the commune."""
+    areas = {i: why.split(": ")[1] for i, (_, why) in picks.items() if why.startswith("district already matched: ")}
+    point = json.loads((HERE / "salt_stations.json").read_text(encoding="utf-8"))["institute"]
+    for i, a in areas.items():
+        if a in now["samples"]:
+            now["samples"][i] = dict(now["samples"][a], km=round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], point[a]["lat"], point[a]["lon"]), 1))
+    now["province"] = [dict(p, areas=p["areas"] + [i for i, a in areas.items() if a in p["areas"]]) for p in now["province"]]
+    return now
+
+
 def salt_now(db, sites, province_items):
     """The salt card's small file (docs/data/salt_now.json): the newest KTTV bulletin's measured and forecast highest salinity
     at each area's station (salt_stations.json), the irrigation institute's newest water samples, and the hand-kept province forecasts."""
@@ -1069,6 +1099,7 @@ def salt_now(db, sites, province_items):
         return out
     readings = db["bulletins"].get(fc["issued"], {}).get("readings", {})
     out.update(issued=fc["issued"], url=fc.get("url"), measured=fc.get("measured"), forecast={k: fc[k] for k in ("from", "to", "risk")})
+    out["stations"] = {n: {"max": readings.get(n), "next": fc["stations"].get(n)} for n in sorted({*readings, *fc["stations"]})}
     for s in sites:
         m, f = db["areas"].get(s["id"]), salinity.forecast_at(s, db)
         st = m and db["stations"][m["station"]]  # the distance stands even when the bulletin has no forecast for the station
@@ -1199,10 +1230,12 @@ def build():
                           hls_check=hls_result,
                           elnino={"climate": clim_e, "ndvi": nd_e, "salinity": sal_e, "cards": cards_e,
                                   "summary": summary(clim_e, nd, sal_e, elnino=True), "seed_check": seed_check(clim_e, sal_e)}))
+    communes = commune_places(rotations)  # before sites.json is written: their sources join its numbered list
     soil_help = [dict({k: v for k, v in h.items() if k != "sources"}, src=cite(h["sources"])) for h in rot_file["soil_help"]]
     resources = {k: dict({a: b for a, b in r.items() if a != "sources"}, src=cite(r["sources"])) for k, r in RESOURCES.items()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    write_dated(OUT, {"license": SHARE_ALIKE, "fx": {k: fx[k] for k in ("usd_vnd", "date", "source")} if fx else None,  # Money (docs/app/money.js): English shows dollars at this dated rate, dong without it
+    outlines = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))
+    write_dated(OUT, {"license": SHARE_ALIKE, "moved": moved_to(SITES, outlines), "fx": {k: fx[k] for k in ("usd_vnd", "date", "source")} if fx else None,  # Money (docs/app/money.js): English shows dollars at this dated rate, dong without it
                       "rice_price": price,  # Ahead.price (docs/app/ahead.js) shows it beside the profit figures, which it does not move
                       "seasonal": {k: seasonal[k] for k in ("issued", "model")} if seasonal else None,  # per-pin 3-month rain outlook is in each site's outlook3 (pipeline/fetch_seasonal.py)
                       "bounds": area_bounds(salinity.DATA["area"]), "soil_help": soil_help,
@@ -1212,6 +1245,13 @@ def build():
                       "outlook": dict({k: OUTLOOK[k] for k in ("elnino", "pct", "text")}, src=outlook_src), "resources": resources, "pest_rule": pest_rule,
                       **area, "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "sites": sites})
     print("wrote", OUT, len(sites), "sites")
+    COMMUNE_DIR.mkdir(exist_ok=True)
+    for old in COMMUNE_DIR.glob("*.json"):
+        if old.stem not in communes:
+            old.unlink()
+    for i, record in communes.items():
+        write_dated(COMMUNE_DIR / f"{i}.json", {"license": SHARE_ALIKE, "place": record})
+    print("wrote", COMMUNE_DIR, len(communes), "communes")
     write_builder(rot_file, sites, chirps)
     # The provinces go to their own file with its own numbered source list, so the file every phone downloads stays small
     SOURCES.clear()
@@ -1230,7 +1270,8 @@ def build():
                            "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "provinces": provinces,
                            "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_est_km": salinity.SALT_EST_KM, "salt_fresh": salt_fresh(), "salt_wet": salt_wet()})
     print("wrote", PROV_OUT, len(provinces), "provinces,", len(places), "province points")
-    write_dated(NOW_OUT, salt_now(salinity.DATA, sites, json.loads((HERE / "province_forecast.json").read_text(encoding="utf-8"))))
+    now = salt_now(salinity.DATA, sites, json.loads((HERE / "province_forecast.json").read_text(encoding="utf-8")))
+    write_dated(NOW_OUT, for_communes(now, communes, json.loads((HERE / "commune_salt.json").read_text(encoding="utf-8"))["communes"]))
     print("wrote", NOW_OUT)
     fill = salt_model.export(salt_model.model(salinity.DATA))
     write_dated(MODEL_OUT, {"license": SHARE_ALIKE, **fill})

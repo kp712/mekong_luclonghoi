@@ -130,7 +130,9 @@ const Ahead = (() => {
         ? `Chưa có bản tin mặn chính thức còn hiệu lực. Bản gần nhất ban hành ngày ${day(J.issued, true)} cho ${span(J.forecast.from, J.forecast.to, true)}.`
         : `No current official salt bulletin. The last one was issued ${day(J.issued)} for ${span(J.forecast.from, J.forecast.to)}.`) };
     }
-    const a = J.areas[id];
+    /* a commune (load.js Areas) reads its station's newest figures; one with no station has none */
+    const w = SITES_JSON.sites.find((s) => s.id === id && s.water !== undefined), now = w && w.water && (J.stations || {})[w.water.station];
+    const a = w ? now && { ...w.water, max: now.max, next: now.next } : J.areas[id];
     if (!a || (a.max == null && a.next == null)) return { state: "nostation", province, note: both((vi) => vi
       ? "Bản tin mới nhất không có trạm nào đo nguồn nước của khu vực này. Theo dõi bản tin độ mặn của tỉnh trên Zalo, đài và loa xã."
       : "The latest bulletin has no station reading this area's water. Follow your province's salt bulletin on Zalo, radio and the commune speakers.") };

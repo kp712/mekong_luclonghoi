@@ -12,12 +12,20 @@ const server = http.createServer((q, r) => {
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); r.end(d); });
 });
 
-const home = (page, url) => page.goto(url).then(() => page.waitForSelector('.sg-pin'));
+const home = (page, url) => page.goto(url).then(() => page.waitForSelector('.dv-welcome, .t-page', { state: 'attached' }));
+// The old areas have no pins any more (farmers pick a commune): choose one by its place in sites.json, as a pin tap did.
+const AREAS = JSON.parse(fs.readFileSync(path.join(root, 'data', 'sites.json'), 'utf8')).sites.map(s => s.id);
+const chooseArea = (page, n = 1) => page.evaluate(id => App.choose(id), AREAS[n]);
+const MOVED = JSON.parse(fs.readFileSync(path.join(root, 'data', 'sites.json'), 'utf8')).moved;   // old area -> the commune of its pin; saved fields and links move there
 // Home -> a new field on Trần Đề -> step 3 (the steps are area, rotations, plan).
 async function toCards(page, url) {
   await home(page, url);
   await page.locator('.dv-welcome [data-dv=add]').click();
-  await page.locator('.sg-pin').nth(1).click();
+  await chooseArea(page);
+  await saveField(page);
+}
+// Step 1 -> the field form -> step 3.
+async function saveField(page) {
   await page.locator('#dNext').click();   // step 1 "this is my area" opens the field form when the area has no field
   await page.waitForSelector('#fieldForm', { state: 'visible' });
   // The form can re-draw between two fills and send text to the wrong input: fill until both values stick.
@@ -168,57 +176,49 @@ const CHECKS = [
     assert(!/M ?₫|triệu/.test(txt), 'dong in English step 4: ' + (txt.match(/.{20}(M ?₫|triệu).{10}/) || [''])[0]);
     assert(/\$\d/.test(txt) || !/per công|\/ha/.test(txt), 'no dollar amount in English step 4');
   } },
-  { name: 'areas', async run({ page, url }) {   // 11 areas under their former provinces, VI and EN, at 320 and 360
-    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await page.waitForSelector('#areaHead .area-list', { state: 'attached' });   // shown only without a map; the list is still built
-    for (const [lang, want] of [['#lVi', ['Sóc Trăng', 'Bạc Liêu', 'Trà Vinh', 'Bến Tre', 'Cà Mau']], ['#lEn', ['Sóc Trăng', 'Bạc Liêu', 'Trà Vinh', 'Bến Tre', 'Cà Mau']]]) {
-      await page.evaluate(l => document.querySelector(l).click(), lang);
-      for (const w of [320, 360]) {
-        await page.setViewportSize({ width: w, height: 740 }); await page.waitForTimeout(150);
-        assert(await page.locator('#areaHead .area-list button').count() === 11, '11 area buttons at ' + w);
-        const g = await page.locator('#areaHead .area-group').allTextContents();
-        assert(JSON.stringify(g.map(x => x.trim())) === JSON.stringify(want), 'groups: ' + JSON.stringify(g));
-        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at ' + w + ' ' + lang);
-        assert(await page.evaluate(() => [...document.querySelectorAll('#areaHead .area-group, #areaHead .area-list b, #areaHead .area-list small')].every(e => parseFloat(getComputedStyle(e).fontSize) >= 14)), 'area text under 14px');
-      }
-      await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' });
-      const og = await page.locator('#fArea optgroup').evaluateAll(g => g.map(x => x.label + ':' + x.children.length));
-      assert(og.join() === (want.map((w, i) => w + ':' + [5, 2, 1, 1, 2][i])).join(), 'field form groups ' + og.join());
-    }
-  } },
-  { name: 'area-chips', async run({ page, url }) {   // phone picker: a chip per former province, and tapping one puts its pins on screen (critique 6 F1)
-    for (const w of [320, 360, 390]) {
+  // Commune picker: opens from the dock, searches without accents, loads one commune; unknown salt never reads as fresh; flood months and the dyked switch.
+  { name: 'commune', async run({ page, url }) {
+    for (const w of [320, 390]) {
       await page.setViewportSize({ width: w, height: 740 }); await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-      await page.waitForSelector('#areaDock [data-former]', { state: 'visible' });
-      assert(await page.locator('#areaDock [data-former]').count() === 5, '5 province chips at ' + w);
-      for (let i = 0; i < 5; i++) {   // every chip keeps the planner view; none drops into the Delta view with the month box over the chips (critique 7 B1)
-        await page.locator('#areaDock [data-former]').nth(i).click({ timeout: 3000 }); await page.waitForTimeout(900);
-        assert(!(await page.evaluate(() => document.body.classList.contains('vn-country'))), `chip ${i} at ${w} opened the Delta view`);
-      }
-      for (const [f, want] of [['ca_mau', /Trần Văn Thời|U Minh/], ['ben_tre', /Ba Tri/]]) {
-        const chip = page.locator(`#areaDock [data-former]`).filter({ hasText: f === 'ca_mau' ? 'Cà Mau' : 'Bến Tre' }); await chip.click(); await page.waitForTimeout(1200);
-        const n = await page.evaluate(([re, w]) => [...document.querySelectorAll('.sg-pin-btn')].filter(e => new RegExp(re).test(e.getAttribute('aria-label')) && e.getBoundingClientRect().x > 0 && e.getBoundingClientRect().right < w).length, [want.source, w]);
-        assert(n >= 1, `${f}: pins on screen after the chip at ${w} ` + JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.sg-pin-btn')].filter(e => /Văn Thời|U Minh|Ba Tri/.test(e.getAttribute('aria-label'))).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), innerWidth, innerHeight] }))));
-      }
-      if (w === 390) {   // the nine provinces without an area pin: "Other provinces" opens the Delta map with the search box open (critique 7 F1)
-        await page.locator('#areaDock [data-otherprov]').click(); await page.waitForSelector('#vnFind', { state: 'visible', timeout: 4000 });
-        assert(await page.evaluate(() => document.body.classList.contains('vn-country')), 'Other provinces did not open the Delta map');
-      }
+      await page.locator('#areaDock [data-picker]').click(); await page.waitForSelector('#picker[open]');
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll with the picker open at ' + w);
+      await page.keyboard.press('Escape');
     }
+    await page.locator('#areaDock [data-picker]').click(); await page.locator('#picker input[type=search]').fill('vinh phong');
+    await page.locator('#picker').getByRole('button', { name: /Vĩnh Phong/ }).first().click();
+    await page.waitForSelector('#v1.on'); assert(await page.evaluate(() => App.site().id) === 'VNM.012.007', 'picked another commune');
+    assert(/chưa có (số liệu|ước tính)/i.test(await page.locator('#v1').textContent()), 'unknown salt not said');
+    await saveField(page);
+    assert(/Thường ngập vào T8–T9/.test(await page.locator('#floodTx').textContent()), 'flood months not said');
+    assert(await page.locator('#cards .tag.flood').count() > 0, 'no card marked as flooded');
+    await page.locator('#dyked').check();
+    assert(await page.locator('#cards .tag.flood').count() === 0, 'dyked field still marked');
+    assert(await page.evaluate(() => Score.ofCard(App.site().id, 'typical', App.ranked()[0].c, null).scores.salt) === null, 'Plan Lab scores salt where there is no salt data');
+    await page.evaluate(() => App.openFieldForm('VNM.012.007')); await page.waitForSelector('#fieldForm', { state: 'visible' });
+    await page.selectOption('#fArea', '__pick'); await page.waitForSelector('#picker[open]'); await page.keyboard.press('Escape');
+    await page.waitForSelector('#picker[open]', { state: 'detached' });
+    assert(await page.locator('#fieldForm').isVisible(), 'Escape in the picker closed the field form too');
+  } },
+  // A field saved on one of the old areas opens on the commune that holds its pin.
+  { name: 'commune-moved', async run({ page, url }) {
+    await page.addInitScript(() => { if (!localStorage.getItem('mre-farm')) localStorage.setItem('mre-farm', JSON.stringify({ sel: 'f1', fields: [{ id: 'f1', name: 'Ruộng cũ', site: 'tran_de', size: 1, seasons: ['R', 'R', 'R'], rot: 'rice3', savedAt: 1, startAt: 1 }] })) });
+    await home(page, url);
+    assert((await page.evaluate(() => Farm.st.fields[0].site)).startsWith('VNM.'), 'field not moved to a commune');
   } },
   { name: 'money-wrap', async run({ page, url }) {   // the money unit stays whole in the two-column tiles (critique 6 F5), and Today names the salt station when it is far (F4)
     await page.setViewportSize({ width: 390, height: 844 }); await toCards(page, url);
     await page.waitForSelector('.cs-cell > b .u', { state: 'visible' });
     const bad = await page.evaluate(() => [...document.querySelectorAll('.cs-cell > b .u')].filter(e => e.getBoundingClientRect().height > 24 || e.getBoundingClientRect().right > e.closest('.cs-cell').getBoundingClientRect().right).length);
     assert(bad === 0, bad + ' money units wrap or overflow at 390');
-    await page.evaluate(() => { const f = JSON.parse(localStorage.getItem('mre-farm')); f.fields.forEach(q => q.site = 'u_minh'); localStorage.setItem('mre-farm', JSON.stringify(f)); });
+    await page.evaluate(() => { const f = JSON.parse(localStorage.getItem('mre-farm')); f.fields.forEach(q => q.site = 'VNM.012.009'); localStorage.setItem('mre-farm', JSON.stringify(f)); });
     await home(page, url); await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.s-salt .s-stn', { state: 'attached' });
-    assert(/Sông Đốc/.test(await page.locator('.s-salt .s-stn').textContent()) && /thấp/.test(await page.locator('.s-salt .s-stn').textContent()), 'U Minh salt card names the far station and Low confidence');
+    assert(/An Ninh/.test(await page.locator('.s-salt .s-stn').textContent()) && /thấp/.test(await page.locator('.s-salt .s-stn').textContent()), 'Hòa Hưng salt card names the far station and Low confidence');
   } },
   { name: 'create', async run({ page, url }) {
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
     const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(120); };   // the form moves focus to the name 40 ms after opening: a fill that lands in that gap goes to the wrong box
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
+    await chooseArea(page); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click();
     await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
     assert(await page.locator('#needField').count() === 0, 'step 2 gate box still there');
@@ -253,7 +253,7 @@ const CHECKS = [
   } },
   { name: 'create-en', async run({ page, url }) {
     await home(page, url); await page.locator('#lEn').click(); await page.locator('.dv-welcome [data-dv=add]').click();
-    await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
+    await chooseArea(page); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
     assert(await page.getAttribute('#fName', 'placeholder') === 'Field Trần Đề', 'EN placeholder: ' + await page.getAttribute('#fName', 'placeholder'));
     assert((await page.locator('#fTry').textContent()).trim() === "Just look, don't save", 'EN Xem thử label');
@@ -261,7 +261,7 @@ const CHECKS = [
   { name: 'form-320', async run({ page, url }) {
     await page.setViewportSize({ width: 320, height: 640 });
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await page.locator('.sg-pin .sg-pin-btn').nth(1).evaluate(b => b.click()); await page.waitForSelector('#v1.on');
+    await chooseArea(page, 1); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
     for (const b of await page.locator('#fieldForm .f-actions button:visible').all()) {
       const r = await b.boundingBox(); assert(r && r.x >= 0 && r.x + r.width <= 320, 'off screen at 320 px: ' + (await b.textContent()).trim());
@@ -344,7 +344,7 @@ const CHECKS = [
   { name: 'size-cong', async run({ page, url }) {
     // "15 công" is 1.5 ha
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
+    await chooseArea(page); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
     await page.waitForTimeout(150);   // the form can be opened a second time ~60 ms after the first (go() asks again), which clears what was typed; people never type that fast
     await page.fill('#fName', 'Ruộng công'); await page.fill('#fSize', '15 công'); await page.locator('#fieldForm [type=submit]').click();
@@ -352,7 +352,7 @@ const CHECKS = [
   } },
   { name: 'weeks-form', async run({ page, url }) {   // the form's weeks-left answer means the first Today shows the crop, not a question (critique 7 F8)
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
+    await chooseArea(page); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
     await page.waitForTimeout(150); await page.selectOption('#fWk', '6'); await page.locator('#fieldForm [type=submit]').click();
     await page.waitForFunction(() => Farm.st.fields.some((f) => f.now && f.now.weeks === 6 && f.now.k === 'R'), null, { timeout: 3000 });
@@ -374,18 +374,20 @@ const CHECKS = [
     await page.locator('#setClose').click(); await page.waitForSelector('#setPanel', { state: 'hidden' });
     await page.locator('.fl-it[data-dv=maplab]').click(); await page.waitForSelector('.pl-fixed', { timeout: 6000 });
     assert(await page.locator('#plSites .pl-chip').count() === 0, 'Plan Lab shows its area picker when opened from a field');
-    await page.locator('[data-change-area]').click(); assert(await page.locator('#plSites .pl-chip').count() > 3, 'Change area does not bring the picker back');
+    await page.locator('[data-change-area]').click(); assert(await page.locator('#plSites .pl-chip').count() >= 1 && await page.locator('#plSites [data-picker]').count() === 1, 'Change area does not bring the chips and the picker back');
+    await page.locator('#plSites [data-picker]').click(); await page.locator('#picker input[type=search]').fill('vinh phong'); await page.locator('#picker [data-commune]').first().click();
+    await page.waitForFunction(() => /Vĩnh Phong/.test(document.querySelector('#plSites [aria-pressed=true]').textContent));
   } },
   { name: 'try', async run({ page, url }) {
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await page.locator('.sg-pin').nth(1).click(); await page.waitForSelector('#v1.on');
+    await chooseArea(page); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
     await page.locator('#fTry').click();
     await page.waitForSelector('#v3.on');
     assert(await page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields.length) === 0, 'Xem thử saved a field');
     assert(/1 ha/.test(await page.locator('#cards .card:visible .cs-h').first().textContent()), 'cards not per 1 ha');
     assert(await page.locator('#cards .card:visible > .vs-now .vs-ask').count() >= 1, 'no "which crop do you grow" prompt on the card face when no crop is picked');
-    const again = async (n) => { await page.locator('#dClose').click(); await page.locator('.sg-pin .sg-pin-btn').nth(n).evaluate(b => b.click());   // the map zooms to the chosen area, so a pin can be off screen await page.waitForSelector('#v1.on');
+    const again = async (n) => { await page.locator('#dClose').click(); await chooseArea(page, n);   // the map zooms to the chosen area, so a pin can be off screen await page.waitForSelector('#v1.on');
       await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 }); await page.locator('#fCancel').click(); };
     await again(2);   // another area asks again
     await again(1);   // and back on the first area too
@@ -409,7 +411,7 @@ const CHECKS = [
     await toCards(page, url); await toSave();
     const before = (await farm())[0];
     await toMore(page, 'fields'); await page.locator('[data-dv=add]:visible').first().click();   // More > Fields: Thêm ruộng
-    await page.locator('.sg-pin .sg-pin-btn').nth(1).evaluate(b => b.click()); await page.waitForSelector('#v1.on');
+    await chooseArea(page, 1); await page.waitForSelector('#v1.on');
     await page.locator('#dNext').click();
     await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });   // asks for the new field, not the old one
     await page.locator('#fieldForm [type=submit]').click(); await page.waitForSelector('#v3.on');
@@ -498,7 +500,7 @@ const CHECKS = [
   // Salt now: a current bulletin gets its own card above the crop card and can be shared; an old, missing or unmatched one falls back to the usual-month card.
   { name: 'saltnow', async run({ page, url }) {
     const J = { issued: '2027-02-10', url: 'https://example.invalid/b', measured: { from: '2027-02-01', to: '2027-02-10' }, forecast: { from: '2027-02-11', to: '2027-02-20', risk: 2 }, province: [],
-      areas: { tran_de: { station: 'Trần Đề', en: 'Hậu River', vi: 'sông Hậu', km: 11.6, max: 3.2, next: 4.5 } } };
+      areas: {}, stations: { 'Trần Đề': { max: 3.2, next: 4.5 } } };   // Trần Đề's commune (Liêu Tú) reads that station
     await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: J }));
     await page.clock.setFixedTime(new Date(2027, 1, 12, 9));
     const sheet = page.locator('#dvSheet:not([hidden])');
@@ -509,7 +511,7 @@ const CHECKS = [
     await page.evaluate(() => localStorage.setItem('mre-farm', JSON.stringify({ fields: [{ id: 'f1', name: 'Ruộng thử', site: 'tran_de', size: 1.5, seasons: ['R', 'R', 'R'], rot: 'rice3', now: { k: 'R', weeks: 6, choice: 'keep', at: Date.now() }, startAt: Date.now(), savedAt: Date.now() }], sel: 'f1' })));
     await page.reload(); const card = page.locator('.t-page .s-bul'); await card.waitFor();
     const t = await card.innerText();
-    ['Trạm Trần Đề', 'cách 11,6 km', '3,2‰', '4,5‰', 'ngày 10/2/2027'].forEach((w) => assert(t.includes(w), 'salt card lacks "' + w + '": ' + t));
+    ['Trạm Trần Đề', 'cách 13,4 km', '3,2‰', '4,5‰', 'ngày 10/2/2027'].forEach((w) => assert(t.includes(w), 'salt card lacks "' + w + '": ' + t));
     assert(await page.locator('.t-page .s-salt').count() === 1 && await page.locator('.t-stat').count() === 0, 'the estimate card or water chip still shows beside the bulletin');
     const above = () => page.evaluate(() => { const [a, b] = ['.t-page .s-salt', '.t-page .hx'].map((q) => document.querySelector(q)); return !!(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) });
     assert(await above(), 'salt card is not above the crop card');
@@ -517,7 +519,7 @@ const CHECKS = [
     await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d } });
     await card.locator('[data-dv=saltshare]').click();
     const sh = await page.evaluate(() => window.__shared && window.__shared.text);
-    assert(sh && sh.includes('Độ mặn tại trạm Trần Đề') && /#s=tran_de$/.test(sh), 'share text: ' + sh);
+    assert(sh && sh.includes('Độ mặn tại trạm Trần Đề') && sh.endsWith('#s=' + MOVED.tran_de), 'share text: ' + sh);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll');
     await page.clock.setFixedTime(new Date(2027, 2, 7, 9)); await page.reload(); await page.waitForSelector('.t-page .s-nobul');
     assert((await page.locator('.t-page .s-salt').innerText()).includes('Chưa có bản tin') && await card.count() === 0 && await above(), 'an old bulletin should leave the usual card, at the top, saying so');
@@ -553,9 +555,9 @@ const CHECKS = [
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload(); await page.waitForSelector('.s-ahead', { state: 'attached' });
     await page.locator('details.t-moref > summary').click(); await page.waitForSelector('.s-ahead', { state: 'visible' });   // the card sits in Today's details fold
-    has(await page.locator('.s-ahead').innerText(), ['KTTV forecast', 'Official planting windows', 'Rain outlook'], 'Today card');
+    has(await page.locator('.s-ahead').innerText(), ['KTTV forecast', 'Official planting windows'], 'Today card');   // communes have no 3-month rain outlook yet
     await toMore(page, 'data'); await page.waitForSelector('[data-zoom=ahead]');
-    has(await page.locator('[data-zoom=ahead]').innerText(), ['KTTV forecast', 'Official planting windows', 'Rain outlook'], 'ahead tile');
+    has(await page.locator('[data-zoom=ahead]').innerText(), ['KTTV forecast', 'Official planting windows'], 'ahead tile');
     const ex = page.locator('details[data-fold=extras]');   // reminders, progress and tips share one closed fold at the bottom of Data
     assert(await ex.count() === 1 && !(await ex.evaluate(d => d.open)) && !(await page.locator('.dv-rm').first().isVisible()), 'Data extras fold missing or open');
     await ex.locator('summary').click(); assert(await page.locator('.dv-rm, .dv-prog, .dv-sug').evaluateAll(n => n.length === 3 && n.every(e => e.offsetParent)), 'extras fold lacks reminders, progress or tips');
@@ -575,7 +577,7 @@ const CHECKS = [
     await page.addInitScript(() => { const boom = () => { throw new Error('blocked') }; Storage.prototype.getItem = boom; Storage.prototype.setItem = boom; });
     await home(page, url);
     await page.locator('.dv-welcome [data-dv=add]').click();
-    await page.locator('.sg-pin').nth(1).click();
+    await chooseArea(page);
     await page.waitForSelector('#v1.on');
     const f = page.locator('#v1 details.fold[data-fold="area"]');
     assert(await f.count() === 1 && !(await f.evaluate(d => d.open)), 'area fold missing or open');
@@ -585,7 +587,7 @@ const CHECKS = [
   // A shared link or printed QR (index.html#a=<area id>) opens the add-a-field map on that area; the shared plan text carries the link; the printed sheet has a QR.
   { name: 'share-link', async run({ page, url }) {
     await page.goto(url + '#a=ba_tri'); await page.waitForSelector('#v1.on', { timeout: 15000 });
-    assert(await page.evaluate(() => App.site() && App.site().id) === 'ba_tri', 'the link did not choose the area');
+    assert(await page.evaluate(() => App.site() && App.site().id) === MOVED.ba_tri, 'the link did not choose the commune');
     await toCards(page, url); await toStep(page, 4);
     await page.evaluate(() => { window.__shared = null; navigator.share = async d => { window.__shared = d } });
     await page.locator('#sharePlan').click(); await page.waitForFunction(() => window.__shared);
@@ -594,7 +596,7 @@ const CHECKS = [
     await page.locator('[data-dvnav=season]').click(); await page.waitForTimeout(300);
     await page.locator('[data-dv=paper]').first().click(); await page.waitForSelector('.paper-frame', { timeout: 10000 });
     const doc = await page.locator('.paper-frame').getAttribute('srcdoc');
-    assert(doc.includes('class="qr"') && /<svg[^>]*class=|<svg[^>]*viewBox/.test(doc) && /#a=[a-z_]+/.test(doc), 'printed sheet has no QR');
+    assert(doc.includes('class="qr"') && /<svg[^>]*class=|<svg[^>]*viewBox/.test(doc) && /#a=[\w.]+/.test(doc), 'printed sheet has no QR');
   } },
   // "Góp ý, báo lỗi" on the More page opens a new GitHub issue with a short prefilled note, in both languages.
   { name: 'feedback', async run({ page, url }) {

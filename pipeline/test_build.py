@@ -567,7 +567,7 @@ def test_sites_json_contract():
     titles = [x["title"] for x in S]
     assert len(titles) == len(set(titles)) and all(x["title"] and "note" not in x for x in S)
     assert S[d["outlook"]["src"][0]]["title"] == build.OUTLOOK["source"]["title"] and S[d["elnino_src"][0]]["title"] == build.RONI_SRC["title"]
-    refs = [i for m in re.finditer(r'"(?:src|cal_src|chart_src|salt_src|soil_src|elnino_src)":\s*\[([^\]]*)\]', build.OUT.read_text(encoding="utf-8")) for i in json.loads("[" + m.group(1) + "]")]
+    refs = [i for m in re.finditer(r'"(?:src|cal_src|chart_src|salt_src|soil_src|elnino_src)":\s*\[([^\]]*)\]', "".join(f.read_text(encoding="utf-8") for f in [build.OUT, *build.COMMUNE_DIR.glob("*.json")])) for i in json.loads("[" + m.group(1) + "]")]
     assert refs and all(0 <= i < len(S) for i in refs) and set(refs) == set(range(len(S))), "every source cited, every citation real"
     rot_file = json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))
     inputs = [x for r in rot_file["rotations"] for x in r["sources"] + r["calendar_sources"]] + [x for r in rot_file["rotations"] for v in r.get("local", {}).values() for x in v["sources"]] + [x for h in rot_file["soil_help"] for x in h["sources"]] \
@@ -1701,7 +1701,10 @@ def test_commune_places():
     assert "Nàng Âm sluice" in said and "Nàng Âm station" not in said and "trạm Nàng Âm" not in said
     assert sum(len(r["cards"]) < len(rot) for r in recs.values()) > 100
     for i, r in recs.items():
-        assert set(r) == set(point) and r["scored"] and r["ndvi"] is None and r["rain_check"] is None, i
+        assert set(r) == set(point) | {"former", "former_name", "water", "salt_forecast", "flood_months", "outline"} and r["scored"] and r["ndvi"] is None and r["rain_check"] is None, i
+        assert r["outline"] and all(len(ring) >= 3 for ring in r["outline"]), i
+        assert r["flood_months"] is None or set(r["flood_months"]) <= {8, 9, 10, 11, 12}, i
+        assert (r["water"] or {}).get("station") == picks[i][0], i
         station, why = picks[i]
         fresh = why.startswith(match_salt.FRESH_WHY)
         assert r["salinity"].get("station") == r["elnino"]["salinity"].get("station") == station, i

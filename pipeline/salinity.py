@@ -69,7 +69,7 @@ def odv_bulletins(stations):
 NEWSPAPER = {"Nàng Âm": {"river": "Cổ Chiên", "lat": 10.0842, "lon": 106.2228}}
 NEWSPAPER_CSV = pathlib.Path(__file__).resolve().parent.parent / "research" / "data" / "vinhlong-newspaper-salinity.csv"
 NEWSPAPER_SOURCES = [{"title": "Báo Vĩnh Long (Vĩnh Long newspaper): Nàng Âm sluice salinity readings, 2020–2025, as the newspaper reported them",
-                      "url": "https://github.com/kp712/mekong_luclonghoi/blob/main/research/data/vinhlong-newspaper-salinity.csv"}]
+                      "url": "https://github.com/kp712/mekong_luclonghoi/blob/main/research/data/vinhlong-newspaper-salinity.csv", "verified": True}]
 
 
 def newspaper_db(db):

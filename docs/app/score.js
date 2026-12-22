@@ -95,7 +95,7 @@ const canal = saltIdx.reduce((a, i) => a + needM[i], 0), baseSalty = saltIdx.red
 const risk = [saltIdx.length ? saltIdx.reduce((a, i) => a + cls[i], 0) / saltIdx.length * severity : 0,
 Math.min(hot / C.HEAT_REF, 1), baseSalty ? Math.min(canal / baseSalty, 1) : 0];
 const parts = risk.map(r => 1 + 4 * (1 - r));
-const saltScore = pyRound(parts.reduce((a, p, i) => a + C.WS_W[i] * p, 0), 1);
+const saltScore = v.level === "unknown" ? null : pyRound(parts.reduce((a, p, i) => a + C.WS_W[i] * p, 0), 1);   // build.py: not scored
 const rest = months.filter(c => c === "-").length, nonrice = months.filter(c => c[0] === "U" || c[0] === "S").length;
 const legume = B.legume.includes(crop) ? months.filter(c => c[0] === "U").length : 0, cover = months.some(c => c[0] === "T");
 const up = months.filter(c => c[0] === "U").length, riceM = months.filter(isRice).length, SW = C.SOIL_W;  // build.py score_soil

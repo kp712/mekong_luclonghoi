@@ -110,6 +110,7 @@
 .sg-map path.vn-prov { fill: #fff; fill-opacity: 0; stroke: #fff; stroke-opacity: .7; stroke-width: 1.5px; stroke-dasharray: 6 4; cursor: pointer; transition: fill-opacity .2s, stroke-opacity .2s; }
 .sg-map path.vn-prov.is-hover { fill-opacity: .08; stroke-opacity: 1; stroke-dasharray: none; }
 .sg-map path.vn-prov.is-sel { fill-opacity: .05; stroke: var(--gold-ink); stroke-opacity: 1; stroke-width: 3px; stroke-dasharray: none; }
+body:not(.vn-country) .sg-map path.vn-prov { pointer-events: none }   /* zoomed in, a tap picks the commune under it */
 body.vn-country #mapKey { display: none; }  /* zoomed out: the country key replaces the salt key */
 
 .vn-golink { border: 0; cursor: pointer; font: inherit; font-weight: 600; }

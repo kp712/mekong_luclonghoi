@@ -12,8 +12,8 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   const LAYER_ZOOM = { sat: [9, 12] };
 
   let map, el, coordsEl, cb = {};
-  let sites = [], lang = "en", tileLayer = null, credBtn = null;
-  let cells = {};            // id -> { ring: [[lon,lat]...], poly, bounds }
+  let sites = [], base = [], lang = "en", tileLayer = null, credBtn = null;
+  let cells = {};            // id -> { outline, polys, bounds }
   let pins = {};             // id -> { btn, label, marker, labelMarker }
   let selId = null, cellOver = null, pinOver = null, lastEmit = null;
   let lastLL = null;
@@ -36,39 +36,15 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     const a = (k / 48) * 2 * Math.PI;
     return [s.lon + R_LON * Math.cos(a), s.lat + R_LAT * Math.sin(a)];
   });
-  /* Each area is a grid of hexagons (~1.6 km) clipped to its real district outline (DISTRICTS, districts.js,
-     geoBoundaries 2020, pre-2025 districts): a hex belongs to an area only if its centre is inside that district,
-     so nothing is drawn on the sea or outside the five areas. */
-  const HEX_KM = 1.6, HEX_GAP = .9;
+  /* The pins and outlines are the farmer's communes (or an old area a saved field is still on). The colour layer comes from `base`,
+     the areas with their own salt station, clipped to their district outlines (DISTRICTS, districts.js, geoBoundaries 2020). */
   const inRing = (x, y, ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
   const DIST = () => (typeof DISTRICTS !== "undefined" ? DISTRICTS : {});
-  function buildCells() {
-    cells = {};
-    if (!sites.length) return;
-    const D = DIST(), all = Object.values(D).flat();
-    if (!all.length) return;
-    const lat0 = sites.reduce((a, s) => a + s.lat, 0) / sites.length;
-    const kx = 111.32 * Math.cos(lat0 * Math.PI / 180), ky = 110.57, lon0 = sites.reduce((a, s) => a + s.lon, 0) / sites.length;
-    const r = HEX_KM, dx = Math.sqrt(3) * r, dy = 1.5 * r;
-    const xs = all.map((p) => (p[0] - lon0) * kx), ys = all.map((p) => (p[1] - lat0) * ky);
-    const x0 = Math.min(...xs) - dx, x1 = Math.max(...xs) + dx, y0 = Math.min(...ys) - dy, y1 = Math.max(...ys) + dy;
-    const corner = [0, 1, 2, 3, 4, 5].map((k) => { const a = (60 * k + 30) * Math.PI / 180; return [Math.cos(a) * r * HEX_GAP, Math.sin(a) * r * HEX_GAP]; });
-    sites.forEach((s) => { cells[s.id] = { ring: [], hexes: [], pts: [], bounds: null, outline: (D[s.id] || []).map(ll) }; });
-    for (let j = 0, y = y0; y <= y1; j++, y = y0 + j * dy) {
-      for (let x = x0 + (j & 1 ? dx / 2 : 0); x <= x1; x += dx) {
-        const lon = lon0 + x / kx, lat = lat0 + y / ky;
-        const sid = sites.map((s) => s.id).find((id) => D[id] && inRing(lon, lat, D[id]));
-        if (!sid) continue;
-        const c = cells[sid];
-        c.hexes.push({ c: [lat, lon], ring: corner.map((o) => [lat0 + (y + o[1]) / ky, lon0 + (x + o[0]) / kx]) });
-        c.pts.push([lat, lon]);
-      }
-    }
-    sites.forEach((s) => { const c = cells[s.id]; if (c.pts.length) { c.bounds = L.latLngBounds(c.outline.length ? c.outline : c.pts); c.ring = [1]; } });
+  function cellFor(s) {
+    const D = DIST()[s.id];
+    const outline = s.outline ? s.outline.map((r) => [r.map(ll)]) : D ? [[D.map(ll)]] : [];   /* one polygon per ring: islands are not holes */
+    cells[s.id] = { outline, bounds: outline.length ? L.latLngBounds(outline.flat(2)) : L.latLngBounds([[s.lat, s.lon]]) };
   }
-  function areaAt(lon, lat) { const D = DIST(); return sites.map((s) => s.id).find((id) => D[id] && inRing(lon, lat, D[id])) || null; }
-  function inLand(lon, lat) { return !!areaAt(lon, lat); }
-  function nearest(lon, lat) { return areaAt(lon, lat); }
 
   /* ---------- what the hex colours show: salt (by month) or soil nitrogen ---------- */
   /* Salt bands (water, ‰) tied to what grows; see the "Salt and crops" doc (FAO Paper 29 Table 4, VnEconomy 2023). */
@@ -92,7 +68,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   /* blend the 5 area values between their pins (one station per area), so colour changes gradually */
   function saltBlend(lat, lon, vals) {
     let w = 0, v = 0;
-    for (const s of sites) { const d2 = (s.lat - lat) ** 2 + ((s.lon - lon) * 0.987) ** 2; if (d2 < 1e-8) return vals[s.id]; const q = 1 / (d2 * d2); w += q; v += q * vals[s.id]; }
+    for (const s of base) { const d2 = (s.lat - lat) ** 2 + ((s.lon - lon) * 0.987) ** 2; if (d2 < 1e-8) return vals[s.id]; const q = 1 / (d2 * d2); w += q; v += q * vals[s.id]; }
     return v / w;
   }
   const N_COL = "#8E5BD0";
@@ -122,7 +98,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   function paintCells() {
     if (!map) return;
     const vals = {};
-    sites.forEach((s) => { vals[s.id] = typeof RX !== "undefined" && RX.Model && RX.Model.saltAt ? RX.Model.saltAt(s.id, mon, false, water === "field") : 0; if (cells[s.id]) cells[s.id].salt = vals[s.id]; });
+    base.forEach((s) => { vals[s.id] = typeof RX !== "undefined" && RX.Model && RX.Model.saltAt ? RX.Model.saltAt(s.id, mon, false, water === "field") : 0; });
     const D = DIST(), rings = Object.values(D);
     if (!rings.length) { drawLegend(); return; }
     if (!gradBox) { const all = rings.flat(); gradBox = { w: Math.min(...all.map((p) => p[0])), e: Math.max(...all.map((p) => p[0])), s: Math.min(...all.map((p) => p[1])), n: Math.max(...all.map((p) => p[1])) }; }
@@ -247,27 +223,27 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   function choose(id) { if (id && cb.onSelect) cb.onSelect(id); }
 
   /* ---------- drawing ---------- */
+  let cellsR = null;
+  /* one shape per place: the colour comes from the see-through gradient layer under it; this shape is the outline and the tap target */
+  function drawArea(s) {
+    const c = cells[s.id];
+    c.polys = c.outline.length ? [L.polygon(c.outline, { pane: "cells", renderer: cellsR, noClip: true, smoothFactor: 0, className: "sg-cell sg-area", bubblingMouseEvents: false, weight: 1.5 }).addTo(map)] : [];
+    c.polys.forEach((poly) => {
+      poly.on("mouseover mousemove", (e) => { cellOver = s.id; curPoint = rectPt(e.containerPoint); emitHover(curPoint); });
+      poly.on("mouseout", () => { cellOver = null; curPoint = null; emitHover(); });
+      poly.on("click", () => choose(s.id));
+    });
+  }
   function drawCells() {
     map.createPane("river").style.zIndex = 405;
     map.createPane("cells").style.zIndex = 410;
     /* one renderer drawn well past the screen edge, no clipping or per-zoom simplifying: outlines no longer pop or jump while zooming */
-    const cellsR = L.svg({ pane: "cells", padding: 0.6 });
+    cellsR = L.svg({ pane: "cells", padding: 0.6 });
     map.createPane("hi").style.zIndex = 420;
     map.createPane("grad").style.zIndex = 404;
     map.getPane("grad").style.pointerEvents = "none";
     L.polyline(RIVER.map(ll), { pane: "river", renderer: L.svg({ pane: "river", padding: 0.6 }), noClip: true, smoothFactor: 0, interactive: false, className: "sg-river", weight: 1 }).addTo(map);
-    sites.forEach((s) => {
-      const c = cells[s.id];
-      if (!c.ring.length) return;
-      /* one shape per area: the colour comes from the see-through gradient layer under it; this shape is the outline and the tap target */
-      c.polys = [c.outline].filter((o) => o.length).map(() => {
-        const poly = L.polygon(c.outline, { pane: "cells", renderer: cellsR, noClip: true, smoothFactor: 0, className: "sg-cell sg-area", bubblingMouseEvents: false, weight: 1.5 }).addTo(map);
-        poly.on("mouseover mousemove", (e) => { cellOver = s.id; curPoint = rectPt(e.containerPoint); emitHover(curPoint); });
-        poly.on("mouseout", () => { cellOver = null; curPoint = null; emitHover(); });
-        poly.on("click", () => choose(s.id));
-        return poly;
-      });
-    });
+    sites.forEach(drawArea);
     paintCells();
   }
 
@@ -276,7 +252,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   function fillLabel(el, s) {
     el.textContent = "";
     /* salt level as a coloured dot (estimate from station reports, never satellite) */
-    const lv = s.level === "high" || s.level === "medium" || s.level === "low" ? s.level : "medium";
+    const lv = s.level === "high" || s.level === "medium" || s.level === "low" ? s.level : "unknown";
     const dot = document.createElement("i"); dot.className = "sg-dot sg-lv-" + lv; dot.setAttribute("aria-hidden", "true"); el.appendChild(dot);
     const b = document.createElement("b"); b.textContent = shortName(s); el.appendChild(b);
     if (typeof s.crops === "number") {
@@ -331,7 +307,9 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   }
   function drawPins() {
     map.createPane("labels").style.zIndex = 610;
-    sites.forEach((s) => {
+    sites.forEach(drawPin);
+  }
+  function drawPin(s) {
       const marker = L.marker([s.lat, s.lon], {
         icon: L.divIcon({ className: "sg-pin", html: pinHTML(s), iconSize: [44, 44], iconAnchor: [22, 22] }),
         interactive: false, keyboard: false, zIndexOffset: 100
@@ -360,7 +338,6 @@ const MapView = typeof L === "undefined" ? {} : (() => {
       btn.addEventListener("click", (e) => { e.stopPropagation(); choose(s.id); });
       L.DomEvent.disableClickPropagation(btn);
       L.DomEvent.on(btn, "dblclick mousedown touchstart", L.DomEvent.stopPropagation);
-    });
   }
 
   /* Place each name plate where it overlaps no other plate or pin: right of the pin, else left
@@ -441,7 +418,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   }
   function allBounds() {
     let b = null;
-    sites.forEach((s) => { const c = cells[s.id]; if (c && c.bounds) b = b ? b.extend(c.bounds) : L.latLngBounds(c.bounds.getSouthWest(), c.bounds.getNorthEast()); });
+    (sites.length ? sites : base).forEach((s) => { const c = cells[s.id]; if (c) b = b ? b.extend(c.bounds) : L.latLngBounds(c.bounds.getSouthWest(), c.bounds.getNorthEast()); });
     return b || L.latLngBounds([BBOX.s, BBOX.w], [BBOX.n, BBOX.e]);
   }
 
@@ -454,12 +431,13 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   }
 
   /* ---------- public API ---------- */
-  function init(container, siteList, callbacks) {
+  function init(container, siteList, callbacks, baseList) {
     el = container;
-    sites = siteList || [];
+    sites = (siteList || []).slice();
+    base = baseList || sites;
     cb = callbacks || {};
     coordsEl = document.getElementById("coords");
-    buildCells();
+    [...base, ...sites].forEach(cellFor);
     if (typeof NITROGEN !== "undefined") setNitrogen(NITROGEN.points);
 
     /* one map for the area: zoom out from the Sóc Trăng areas to the Mekong Delta + Tây Ninh (vn.js) */
@@ -495,9 +473,8 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     /* the class goes on the map element, not <body>: a body class restyles the whole page at the start of every zoom */
     map.on("movestart zoomstart", () => { moving = true; emitHover(); el.classList.add("map-moving"); glassOver(true); const hc = document.getElementById("hoverCard"); if (hc) hc.style.visibility = "hidden"; });
     map.on("moveend zoomend", () => { el.classList.remove("map-moving"); glassOver(false); const hc = document.getElementById("hoverCard"); if (hc) hc.style.visibility = ""; });
-    map.on("click", (e) => {
-      if (inLand(e.latlng.lng, e.latlng.lat)) choose(nearest(e.latlng.lng, e.latlng.lat));
-    });
+    /* a tap picks the commune under it; far out, taps belong to the province map (vn.js) */
+    map.on("click", (e) => { if (cb.onTap && map.getZoom() >= HOME_MIN_Z) cb.onTap(e.latlng.lat, e.latlng.lng); });
     map.on("mouseout", () => { lastLL = null; });
 
     updateCoords();
@@ -525,6 +502,12 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     paintHover(pinOver || cellOver);
     updateLabelVisibility();
   }
+  /* a commune picked after the map was drawn */
+  function add(s) {
+    if (sites.some((x) => x.id === s.id)) return;
+    sites.push(s); cellFor(s);
+    if (map) { drawArea(s); drawPin(s); updateLabelVisibility(); }
+  }
   /* Light up an area from outside the map (e.g. a row in the side panel), without the hover card. */
   function hover(id) { if (map) paintHover(id || null); }
 
@@ -533,23 +516,13 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   function home(animate = !reduced()) {
     if (!map) return;
     const p = homePad();
-    const b = isPhone() ? L.latLngBounds(sites.map((s) => [s.lat, s.lon])) : allBounds();  // phones: fit the pins, not the circles, for a closer view
+    const shown = sites.length ? sites : base;
+    const b = isPhone() ? L.latLngBounds(shown.map((s) => [s.lat, s.lon])) : allBounds();  // phones: fit the pins, not the circles, for a closer view
     if (map.getBoundsZoom(b, false, L.point(p.tl).add(L.point(p.br))) < HOME_MIN_Z) {  // too many areas to fit: start on the middle one, not in the Delta view
-      const mid = sites.map((x) => [x.lat, x.lon]).sort((m, n) => m[1] - n[1])[sites.length >> 1];
+      const mid = shown.map((x) => [x.lat, x.lon]).sort((m, n) => m[1] - n[1])[shown.length >> 1];
       const off = L.point((p.tl[0] - p.br[0]) / 2, (p.tl[1] - p.br[1]) / 2);  // centre the pin in the free space, not under the panels
       map.setView(map.unproject(map.project(mid, HOME_MIN_Z).subtract(off), HOME_MIN_Z), HOME_MIN_Z, { animate });
     } else map.fitBounds(b, { paddingTopLeft: p.tl, paddingBottomRight: p.br, animate });   /* one GPU zoom step, not a frame-by-frame fly: no stutter */
-  }
-
-  /* Show every area of one former province (the phone area chips): the first view cannot hold all pins. */
-  function group(former) {
-    const g = sites.filter((s) => s.former === former);
-    if (!map || !g.length) return;
-    const p = homePad(), b = L.latLngBounds(g.map((s) => [s.lat, s.lon]));
-    /* never below HOME_MIN_Z: on a 320 px phone the padded box is tiny, and fitBounds would drop into the Delta view (critique 7 B1) */
-    const z = Math.max(HOME_MIN_Z, Math.min(10.5, map.getBoundsZoom(b, false, L.point(p.tl).add(L.point(p.br)))));
-    const off = L.point((p.tl[0] - p.br[0]) / 2, (p.tl[1] - p.br[1]) / 2);
-    map.setView(map.unproject(map.project(b.getCenter(), z).subtract(off), z), z, { animate: !reduced() });
   }
 
   function focus(id) {
@@ -582,6 +555,6 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     if (map) updateLabelVisibility();
   }
 
-  return { init, select, home, group, focus, resize, labels, month, hover, setMonth, setMode, setNitrogen, get mode() { return mode; },
+  return { init, add, select, home, focus, resize, labels, month, hover, setMonth, setMode, setNitrogen, get mode() { return mode; },
     get leaflet() { return map; }, drawerPad };
 })();

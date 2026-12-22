@@ -88,21 +88,23 @@ const Hub = (() => {
   /* ----- shared selection ----- */
   const sel = Object.assign({ area: null, rot: null, variety: "" }, store("mre-sel") || {});
   const sites = () => (D() ? D().sites : []);
-  const site = () => sites().find((s) => s.id === sel.area) || (window.App && App.site && App.site()) || sites()[0];
+  const listed = () => { const ids = Areas.mine().map((m) => m.id), now = window.App && App.site && App.site(); return sites().filter((s) => ids.includes(s.id) || (now && s.id === now.id)); };
+  const site = () => listed().find((s) => s.id === sel.area) || listed()[0];
   const cardsOf = (s) => (s && s.cards) || [];
   const nameOf = (s) => { try { return RX.Core.short(RX.Core.site(s.id)); } catch (e) { return s.id; } };
   const cardName = (c) => L(c.name) || c.id;
 
   /* ----- tab: my field ----- */
   const FAO = (ppt) => { const ec = ppt <= 3.2 ? ppt / 0.64 : ppt / 0.8; return Math.min(100, Math.max(0, 12 * (ec - 3))); };
+  const noCommune = () => `<p class="ph">${L({ vi: "Chọn xã của bạn trước.", en: "Pick your commune first." })}</p>`;
   function fieldHTML() {
-    const s = site(); if (!s) return `<p class="ph">${L(T.noPlan)}</p>`;
+    const s = site(); if (!s) return noCommune();
     const cs = cardsOf(s); if (!cs.find((c) => c.id === sel.rot)) sel.rot = (cs[0] || {}).id;
     const f = store("mre-household") || {};
     const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(t)}</option>`;
     const vars = VAR().varieties.map((v) => opt(v.id, v.name, sel.variety)).join("");
     return `<div class="hb-form">
-      <label>${L(T.area)}<select id="hbArea">${sites().map((x) => opt(x.id, nameOf(x), s.id)).join("")}</select></label>
+      <label>${L(T.area)}<select id="hbArea">${listed().map((x) => opt(x.id, nameOf(x), s.id)).join("")}</select></label>
       <label>${L(T.rot)}<select id="hbRot">${cs.map((c) => opt(c.id, cardName(c), sel.rot)).join("")}</select></label>
       <label>${L(T.variety)}<select id="hbVar">${opt("", L(T.anyVar), sel.variety)}${vars}</select></label>
       <div class="hb-row">
@@ -139,10 +141,12 @@ const Hub = (() => {
       }
     }
     if (f.lab && f.ha) { const d = Math.round(f.lab * f.ha); out += `<p class="hb-sub">${L(T.days)(d, +f.crew || 1)}<br><small>${L(T.labNote)}</small></p>`; }
+    if (salt == null && RX.Core.site(s.id).level === "unknown") out += `<p class="hb-note">${L({ vi: "Xã này chưa có số liệu mặn: ước tính trên chưa tính đến mặn. Hãy nhập độ mặn bạn đo được.", en: "No salt data for this commune: the figure above leaves salt out. Enter the salt you measure." })}</p>`;
     out += `<p class="hb-note">${L(T.saltNote)}</p>`;
     host.innerHTML = out;
   }
   function wireField() {
+    if (!$("#hbArea")) return;
     const upd = () => {
       sel.area = $("#hbArea").value; sel.rot = $("#hbRot").value; sel.variety = $("#hbVar").value; store("mre-sel", sel);
       store("mre-household", { ha: $("#hbHa").value, salt: $("#hbSalt").value, crew: $("#hbCrew").value, bud: budKeep($("#hbBud").value), lab: $("#hbLab").value });
@@ -191,9 +195,10 @@ const Hub = (() => {
   /* ----- tab: feedback + learning ----- */
   let picked = { loss: null, ok: null, changed: null };
   function feedbackHTML() {
+    if (!site()) return noCommune();
     const s = site(), cs = cardsOf(s), seg = (k, items) => `<div class="hb-seg" data-k="${k}">${items.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${String(picked[k]) === String(v)}">${L(t)}</button>`).join("")}</div>`;
     return `<p class="hb-lead">${L(T.fbLead)}</p>
-      <label>${L(T.area)}<select id="hbArea">${sites().map((x) => `<option value="${esc(x.id)}"${x.id === (s && s.id) ? " selected" : ""}>${esc(nameOf(x))}</option>`).join("")}</select></label>
+      <label>${L(T.area)}<select id="hbArea">${listed().map((x) => `<option value="${esc(x.id)}"${x.id === (s && s.id) ? " selected" : ""}>${esc(nameOf(x))}</option>`).join("")}</select></label>
       <label>${L(T.rot)}<select id="hbRot">${cs.map((c) => `<option value="${esc(c.id)}"${c.id === sel.rot ? " selected" : ""}>${esc(cardName(c))}</option>`).join("")}</select></label>
       <p class="hb-q">${L(T.q1)}</p>${seg("loss", [["none", T.loss0], ["little", T.loss1], ["some", T.loss2], ["most", T.loss3]])}
       <p class="hb-q">${L(T.q2)}</p>${seg("ok", [["true", T.yes], ["false", T.no]])}
@@ -221,6 +226,7 @@ const Hub = (() => {
     $("#hbMerge").onclick = () => { const t = $("#hbCode"); t.readOnly = false; if (t.dataset.armed === "1") { const r = Learn.importText(t.value); $("#hbMsg").textContent = L(T.merged)(r.added || 0); show("fb"); } else { t.value = ""; t.dataset.armed = "1"; t.placeholder = "{…}"; t.focus(); } };
   }
   function wireFeedback() {
+    if (!$("#hbArea")) return;
     $$(".hb-seg").forEach((g) => g.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; picked[g.dataset.k] = b.dataset.v; $$("button", g).forEach((x) => x.setAttribute("aria-pressed", x === b)); }));
     $("#hbArea").addEventListener("change", () => { sel.area = $("#hbArea").value; sel.rot = null; store("mre-sel", sel); show("fb"); });
     $("#hbRot").addEventListener("change", () => { sel.rot = $("#hbRot").value; store("mre-sel", sel); paintLearn(); });
@@ -254,7 +260,7 @@ const Hub = (() => {
       <p class="hb-note">${L(T.saltNote)}</p>`;
   }
   async function wireLive() {
-    const s = site(), host = $("#hbLive"); if (!s || !host) return;
+    const s = site(), host = $("#hbLive"); if (!host) return; if (!s) { host.innerHTML = noCommune(); return; }
     const paint = (o, off) => { host.innerHTML = `<b>${L(T.liveRain)} · ${esc(nameOf(s))}</b>${off ? `<p class="hb-bad">${L(T.offline)}</p>` : ""}<div class="hb-rain">${o.mm.map((v, i) => `<div title="${esc(o.days[i])}: ${v} mm"><i style="height:${Math.max(3, Math.min(100, v * 3))}%"></i><span>${nf(v, 0)}</span></div>`).join("")}</div><small>${L(T.mm)} · ${L(T.asOf)} ${esc(o.at)} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small>`; };
     try { paint(await loadRain(s), false); } catch (e) { const c = (store(LIVEKEY) || {})[s.id]; if (c) paint(c, true); else host.innerHTML = `<p class="hb-bad">${L(T.offline)}</p>`; }
   }

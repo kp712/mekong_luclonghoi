@@ -11,7 +11,7 @@ const VnMap = (() => {
   const COUNTRY_Z = 9.25;  // the planner's own view starts at zoom 9 (map.js used to stop there)
   document.body.insertAdjacentHTML("beforeend", '<div class="vn-key vn-app" id="vnKey" hidden></div><aside class="vn-panel vn-app" id="vnPanel" hidden aria-live="polite"></aside>');
   const T = {
-    title: ["Mekong Delta map", "Bản đồ Đồng bằng sông Cửu Long"], pick: ["Choose a province", "Chọn tỉnh"], back: ["Sóc Trăng areas", "5 khu vực Sóc Trăng"],
+    title: ["Mekong Delta map", "Bản đồ Đồng bằng sông Cửu Long"], pick: ["Choose a province", "Chọn tỉnh"], back: ["My commune", "Xã của tôi"],
     load: ["Loading…", "Đang tải…"], fail: ["Could not load the data. Check your connection and reload.", "Không tải được dữ liệu. Kiểm tra kết nối rồi tải lại trang."],
     nomap: ["The map library did not load, so only the province list works.", "Không tải được thư viện bản đồ, chỉ dùng được danh sách tỉnh."],
     show: ["Map colour shows:", "Màu trên bản đồ là:"], rain: ["Rain", "Mưa"], bal: ["Rain minus water need", "Mưa trừ nhu cầu nước"],
@@ -63,10 +63,10 @@ const VnMap = (() => {
     lvlSalt: { low: ["Low salt", "Mặn thấp"], medium: ["Medium salt", "Mặn vừa"], high: ["High salt", "Mặn cao"] },
     rainNote: ["One scale all year. Colour between data points is an estimate, not a measurement.", "Một thang màu cả năm. Màu giữa các điểm số liệu là ước tính, không phải số đo."],
     find: ["Find your area", "Tìm khu vực của bạn"], findPh: ["Province, district or town", "Tỉnh, huyện hoặc thị trấn"],
-    loc: ["Use my location", "Dùng vị trí của tôi"], kProv: ["Province", "Tỉnh"], kFormer: ["former province", "tỉnh cũ"], kArea: ["Sóc Trăng area", "Khu vực Sóc Trăng"],
+    loc: ["Use my location", "Dùng vị trí của tôi"], kProv: ["Province", "Tỉnh"], kFormer: ["former province", "tỉnh cũ"], kArea: ["your commune", "xã của bạn"],
     search: ["Search the map for “{q}”", "Tìm “{q}” trên bản đồ"], searching: ["Searching…", "Đang tìm…"],
     notFound: ["No place found. Try a province or district name.", "Không tìm thấy. Thử tên tỉnh hoặc huyện."],
-    near: ["Nearest data: {n}, {k} km from {q}.", "Số liệu gần nhất: {n}, cách {q} {k} km."], inArea: ["{q} is in the {n} area.", "{q} nằm trong khu vực {n}."],
+    near: ["Nearest data: {n}, {k} km from {q}.", "Số liệu gần nhất: {n}, cách {q} {k} km."], inArea: ["{q} is in {n}.", "{q} thuộc {n}."],
     you: ["your location", "vị trí của bạn"], locFail: ["Could not get your location.", "Không lấy được vị trí của bạn."],
     osm: ["Place search: OpenStreetMap Nominatim", "Tìm địa điểm: OpenStreetMap Nominatim"],
     chosen: ["Selected area", "Khu vực đã chọn"], details: ["Full details", "Xem đầy đủ"], hideD: ["Hide details", "Ẩn chi tiết"],
@@ -316,7 +316,7 @@ const VnMap = (() => {
     const out = [];
     D.provinces.forEach((p) => out.push({ k: "prov", id: p.id, name: nm(p.name), sub: t("kProv") + " · " + nm(D.regions[p.region]), region: p.region, keys: [p.name.en, p.name.vi] }));
     D.places.filter((x) => !x.own).forEach((x) => out.push({ k: "place", id: x.id, prov: x.province, name: nm(x.name), sub: t("kFormer") + " → " + nm(P[x.province].name), region: x.region, keys: [x.name.en, x.name.vi] }));
-    stSites().forEach((s) => out.push({ k: "site", id: s.id, name: RX.Core.short(s), sub: t("kArea"), region: "mekong_delta", keys: [s.name && s.name.en, s.name && s.name.vi, RX.Core.short(s)] }));
+    mySites().forEach((s) => out.push({ k: "site", id: s.id, name: RX.Core.short(s), sub: t("kArea"), region: "mekong_delta", keys: [s.name && s.name.en, s.name && s.name.vi, RX.Core.short(s)] }));
     return out;
   }
   function listFor(q) {
@@ -365,15 +365,19 @@ const VnMap = (() => {
     }
   }
   const kmBetween = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
-  const inRing = (x, y, ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
-  /* a place (searched or the phone's location) -> its Sóc Trăng area, else the nearest data point */
+  /* a place (searched or the phone's location) -> its commune, else (outside the Delta, or offline) the nearest data point */
+  const mySites = () => { const ids = Areas.mine().map((m) => m.id); return stSites().filter((s) => ids.includes(s.id)); };
   function nearestTo(lat, lon, label) {
     mark([lat, lon]);
-    const Dd = typeof DISTRICTS !== "undefined" ? DISTRICTS : {};
-    const sid = Object.keys(Dd).find((id) => inRing(lon, lat, Dd[id]));
-    if (sid) { const s = stSites().find((x) => x.id === sid); msg(fill(t("inArea"), { q: label, n: s ? RX.Core.short(s) : sid })); goTo({ k: "site", id: sid }); return; }
+    Picker.at(lat, lon).then((id) => id && Areas.pick(id)).then((id) => {
+      if (!id) { nearestPoint(lat, lon, label); return; }
+      const s = stSites().find((x) => x.id === id); msg(fill(t("inArea"), { q: label, n: s ? RX.Core.short(s) : id }));
+      choose(null); App.choose(id); try { MapView.focus(id); } catch (er) {}
+    }, () => nearestPoint(lat, lon, label));
+  }
+  function nearestPoint(lat, lon, label) {
     const cand = D.places.map((x) => ({ o: { k: x.own ? "prov" : "place", id: x.own ? x.province : x.id, prov: x.province }, n: nm(x.name), km: kmBetween(lat, lon, x.lat, x.lon) }))
-      .concat(stSites().map((s) => ({ o: { k: "site", id: s.id }, n: RX.Core.short(s), km: kmBetween(lat, lon, s.lat, s.lon) })));
+      .concat(mySites().map((s) => ({ o: { k: "site", id: s.id }, n: RX.Core.short(s), km: kmBetween(lat, lon, s.lat, s.lon) })));
     const best = cand.sort((a, b) => a.km - b.km)[0];
     msg(fill(t("near"), { n: best.n, k: num(best.km), q: label }));
     goTo(best.o);

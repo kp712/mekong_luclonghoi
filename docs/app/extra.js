@@ -67,7 +67,9 @@ const D5 = (() => {
   }
   function setMonth(m) { mon = m; paintSlider(); paintWheels(); typeof Side !== "undefined" && Side.render && Side.render(); }
   function paintSlider() {
-    const ids = sites().filter((s) => s.salt.includes(mon + 1)).map((s) => s.id), n = ids.length, t = sites().length;
+    /* a pin dims when its place is known not to be salty this month; no data does not dim it */
+    const ids = sites().filter((s) => s.level === "unknown" || s.salt.includes(mon + 1)).map((s) => s.id), own = sites().filter((s) => !Areas.isCommune(s.id)),   /* the count is about the map's colour layer */
+      n = own.filter((s) => s.salt.includes(mon + 1)).length, t = own.length;
     /* the rain layers (vn.js) write their own line and mark the wet months; salt keeps its own */
     const rain = typeof VnMap !== "undefined" && VnMap.sliderInfo ? VnMap.sliderInfo(mon) : null;
     $("#d5Month").classList.toggle("is-rain", !!rain);
@@ -117,7 +119,7 @@ const D5 = (() => {
       <div class="d5-legend">${leg}</div>
       <dl class="d5-mon"><dt>${C.monthsLong()[mon]}</dt><dd></dd>
         <dt>${L(T.grow)}</dt><dd>${C.esc(L(C.codeOf(m)))}${m.length > 1 ? " · " + (Prefs.lang === "vi" ? "vụ " : "crop ") + m[1] : ""}</dd>
-        <dt>${L(T.salty)}</dt><dd class="${salty ? "risk" : ""}">${L(salty ? T.yes : T.no)}${salty ? " (" + L(C.UI.salt[s.level]).toLowerCase() + ")" : ""}</dd>
+        <dt>${L(T.salty)}</dt><dd class="${salty ? "risk" : ""}">${s.level === "unknown" ? L(C.UI.salt.unknown) : L(salty ? T.yes : T.no) + (salty ? " (" + L(C.UI.salt[s.level]).toLowerCase() + ")" : "")}</dd>
         <dt>${L(T.rain)}</dt><dd>${s.rain[mon]} mm · ${L(T.need)} ~${s.et0[mon]} mm <span class="src">(CHIRPS, ERA5)</span></dd></dl>`;
   }
   const fmtN = (n) => Prefs.lang === "vi" ? n.toFixed(1).replace(".", ",") : n.toFixed(1);
