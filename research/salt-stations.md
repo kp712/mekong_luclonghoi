@@ -8,7 +8,7 @@ The list is `data/salt-stations.csv`. **It is not complete**: several networks p
 
 | Network | Entries in the CSV | Readings | Last evidence | In the app |
 |---|---|---|---|---|
-| National hydro-met (KTTV) points | 81 | 69 in bulletins, 3 on old maps only, 9 none found | mostly 2026 | 46 |
+| National hydro-met (KTTV) points | 81 | 69 in bulletins, 3 on old maps only, 2 in a 2021–22 file, 2 in newspaper reports, 5 none found | mostly 2026 | 46 |
 | Tiền Giang irrigation company | 34 (10 river, 24 canal) | public web, daily | 22 Dec 2026 | none (some names match KTTV) |
 | Trà Vinh irrigation company, daily notices | 16 | public web, stopped | 9 Jan 2025 | none |
 | Trà Vinh provincial list (company automatic, environment dept) | 28 | none found | 2023 list | none |
