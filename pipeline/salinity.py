@@ -8,6 +8,7 @@ build.py only calls the interface:
 
 db bundles every input (load()); tests pass small fixtures instead of the real files.
 """
+import csv
 import json
 import math
 import pathlib
@@ -43,6 +44,24 @@ def open_series():
     return {**a, **b}
 
 
+ODV_URL = "https://data.vietnam.opendevelopmentmekong.net/dataset/saline-intrusion-in-the-southern-region-vietnam"
+ODV_ENDS = ("01-10", "01-20", "01-31", "02-10", "02-20", "02-28", "03-10", "03-20", "03-31")  # last day of each of the file's 10-day columns
+
+
+def odv_bulletins(stations):
+    """Open Development Vietnam's station maxima of 1 Jan-31 Mar 2021 and 2022 (CC BY-SA: its file is kept unchanged, on its own),
+    shaped like bulletins: {period's last day: {url, readings}}. A blank year cell is in the 2021 block. A station with no position
+    on file (Đồng Tâm, Xẻo Rô) is left out."""
+    rows = csv.reader((RAW / "odv_saline_intrusion_2021_2022.csv").read_text(encoding="utf-8-sig").splitlines())
+    out = {}
+    for r in list(rows)[1:]:
+        name = r[0].strip().replace("Cầu Nổi", "Cầu Nối")  # the file's spelling
+        for end, v in zip(ODV_ENDS, r[4:13]):
+            if name in stations and v.strip() not in ("", "-"):
+                out.setdefault(f"{r[13].strip() or 2021}-{end}", {"url": ODV_URL, "readings": {}})["readings"][name] = float(v)
+    return out
+
+
 def load():
     """Every input, read once: KTTV bulletins and station positions, the Sóc Trăng paper table, salinity.json (the pins),
     the names linking the table to the bulletins, and the app's area (province outlines from make_outlines.py)."""
@@ -55,13 +74,13 @@ def load():
     siwrr = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))  # June anchors for pipeline/salt_model.py: {month (0-based): {station: {year: [‰]}}}
     for a in json.loads((RAW / "salinity_siwrr_weekly.json").read_text(encoding="utf-8"))["anchors"]:
         siwrr[int(a["date"][5:7]) - 1][a["station"]][a["date"][:4]].append(a["ppt"])
-    bulletins = dict(kttv["bulletins"])
+    st_ = json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
+    bulletins = {**odv_bulletins(st_), **kttv["bulletins"]}
     for d, m in namb.items():  # a map's last day can be a bulletin's day: add the map-only stations to that bulletin
         b = bulletins.get(d) or {"url": m["urls"][0], "readings": {}}
         bulletins[d] = {**b, "readings": {**b["readings"], **m["readings"]}}
-    st_ = json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
     return {"bulletins": bulletins, "forecast": kttv.get("forecast"),
-            "stations": json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"],
+            "stations": st_,
             "siwrr": {m: [(st_[n]["lat"], st_[n]["lon"], round(sum(max(v) for v in yrs.values()) / len(yrs), 1)) for n, yrs in sts.items()]
                       for m, sts in siwrr.items()},
             "open": open_series(),
@@ -203,18 +222,27 @@ def salt_months(db, name, seasons=None, need=2):
     return sorted(m for m, ys in seen.items() if len(ys) >= need)
 
 
+def view_months(db, name, view, level):
+    """(months, rule) of one view: see station_view."""
+    ms = salt_months(db, name)
+    if ms:
+        return ms, "two"
+    q = salt_months(db, name, set(view), 1) if level != "low" else []
+    return (list(range(min(q), max(q) + 1)), "any") if q else ([], "none")
+
+
 def station_view(db, name, view):
     """One view (typical or El Niño seasons, {season: (max_ppt, month, partial)}) of a station: (max_ppt, level, months,
     rule). max_ppt: the average of the seasons' peaks. months: salt_months (rule "two"); if none while the level is medium or
     high (ruling R3), the range from the first to the last month that reached 4‰ in any season of this view (rule "any");
-    else none (rule "none")."""
+    else none (rule "none"). Open Development's 2021-22 file stops on 31 March, so it may add months but never drop one the
+    other readings give without it (at Tân An its March readings would otherwise replace the range to May)."""
     ppt = round(sum(r[0] for r in view.values()) / len(view), 1)
-    ms, rule = salt_months(db, name), "two"
-    if not ms and salt_level(ppt) != "low":
-        q = salt_months(db, name, set(view), 1)
-        ms, rule = list(range(min(q), max(q) + 1)), "any"
-    elif not ms:
-        rule = "none"
+    ms, rule = view_months(db, name, view, salt_level(ppt))
+    without = {**db, "bulletins": {d: b for d, b in db["bulletins"].items() if b.get("url") != ODV_URL}}
+    old, old_rule = view_months(without, name, view, salt_level(ppt))
+    if set(old) - set(ms):
+        ms, rule = sorted(set(old) | set(ms)), old_rule
     return ppt, salt_level(ppt), ms, rule
 
 

@@ -386,6 +386,17 @@ def point_salinity(lat, lon, db=salinity.DATA):
     return salinity.at({"id": "_", "lat": lat, "lon": lon}, db)
 
 
+def test_odv_readings():
+    """Open Development's 2021-22 file joins the bulletins: each 10-day column under its last day, blank years as 2021."""
+    b = salinity.DATA["bulletins"]
+    assert b["2021-01-31"]["readings"]["Gành Hào"] == 30.4
+    assert b["2021-01-20"]["readings"]["Trà Vinh"] == 6.5  # this row's year cell is blank
+    assert b["2022-03-10"]["readings"]["Trần Đề"] == 19.6
+    rows = salinity.odv_bulletins(salinity.DATA["stations"])
+    assert len({n for x in rows.values() for n in x["readings"]}) == 28, "of the file's 30 stations only Đồng Tâm and Xẻo Rô have no position on file"
+    assert salinity.salt_months(salinity.DATA, "Gành Hào")[0] == 1
+
+
 def test_salinity_station_data():
     sal = json.loads((build.HERE / "salinity.json").read_text(encoding="utf-8"))["sites"]
     assert [k for k, s in sal.items() if "level" in s] == ["nga_nam"]  # the one stated exception to the station rule
@@ -1118,7 +1129,7 @@ def test_kttv_salt_months():
         return {d[:4] for d, v in b.items() if int(d[5:7]) == m and v["readings"].get(name, 0) >= salinity.SALT_MED}
     assert len(seasons("Long Phú", 3)) >= 2 and len(seasons("Long Phú", 1)) == 1  # the data this test relies on
     t, e = point_salinity(*station_at("Long Phú"))
-    assert 3 in t["months"] and 1 not in t["months"] and t["months"] == e["months"]
+    assert 3 in t["months"] and 1 in t["months"] and t["months"] == e["months"]  # January: one bulletin season, two more in Open Development's file
     assert len(seasons("Sóc Trăng", 5)) == 1 and 5 not in point_salinity(*station_at("Sóc Trăng"))[0]["months"]
 
 
@@ -1128,7 +1139,7 @@ def test_kttv_partial_label():
     for s in (t, e):
         assert "may miss an earlier peak" in s["note"]["en"] and "An Ninh" in s["note"]["en"] and "‰" in s["note"]["vi"]
     assert "one" in e["note"]["en"] and "duy nhất" in e["note"]["vi"]  # the El Niño view rests on 2024 alone
-    assert e["station_ppt"] == 19.8 and t["station_ppt"] == round((16.5 + 17.7) / 2, 1)
+    assert e["station_ppt"] == 19.8 and t["station_ppt"] == round((18.6 + 22.4 + 16.5 + 17.7) / 4, 1)  # 2021-22 from Open Development, 2025-26 from the bulletins
     assert not point_salinity(*station_at("Trần Đề"))[0]["partial"]
     sm = build.summary({"rain_mm": [100] * 12, "et0_mm": [120] * 12}, None, t)[1]
     assert "An Ninh" in sm["en"] and f"{build.km_text(t['km'])} km" in sm["en"] and "may miss an earlier peak" in sm["en"] and "An Ninh" in sm["vi"]
@@ -1190,8 +1201,8 @@ def test_salt_months_when_salty():
     pts = points()
     t, e = point_salinity(pts["long_an"]["lat"], pts["long_an"]["lon"])  # Tân An: El Niño medium, no month at 4‰ in 2 seasons
     assert e["level"] == "medium" and "any El Niño season" in e["note"]["en"] and "bất kỳ" in e["note"]["vi"]
-    assert t["level"] == "low" and "any" not in t["note"]["en"] and not t["months"]
-    assert e["months"] == [3, 4, 5]  # Tân An 2024: 4.7-11.1‰ Mar-May
+    assert t["level"] == "low" and "any" not in t["note"]["en"] and t["months"] == [3]  # March 2021 and 2024
+    assert e["months"] == [3, 4, 5]  # Tân An 2024: 4.7-11.1‰ Mar-May; the 2021-22 file (to 31 March) must not cut it to March
     # R3 fallback: a range from the first to the last month at 4‰, so no month inside it reads 0 in profile() (docs/app/rx.js)
     db = dict(salinity.DATA, bulletins={"2024-02-10": {"readings": {"X": 5.0}}, "2024-05-10": {"readings": {"X": 6.0}}})
     assert salinity.station_view(db, "X", {2024: (6.0, 5, False)}) == (6.0, "medium", [2, 3, 4, 5], "any")  # internal rule
