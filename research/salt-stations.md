@@ -35,7 +35,7 @@ Count only, no names yet (last 8 rows of the CSV): Rynan 149 (private app, login
 5. **SIWRP** PDFs: Nam Măng Thít and Ô Môn–Xà No sampling.
 6. **Rynan**: needs Ken's account; readings are private, so publishing them needs Rynan's permission.
 
-Checked further for the institute (item 3): its Quản Lộ–Phụng Hiệp points are 1.6 km from the Ngã Năm pin (QL09), 8.6 km from Vĩnh Lợi (QL01) and 1.9 km from Giá Rai (QL03). Ngã Năm and Vĩnh Lợi have no station on the salt card. The 2–4 Dec 2026 round read 0 ‰ at QL09 and about 1.1 ‰ at QL01 (`/forecast-bulletins/104/download`, readable from the cloud). Whether a point reads the water an area takes is not checked.
+Checked further for the institute (item 3): its Quản Lộ–Phụng Hiệp points are 1.6 km from the Ngã Năm pin (QL09), 8.6 km from Vĩnh Lợi (QL01) and 1.9 km from Giá Rai (QL03). Ngã Năm and Vĩnh Lợi have no station on the salt card. The latest round, sampled 2–4 Dec 2026, measured 0 ‰ at QL09, 0.4 ‰ at QL01 and 0.9 ‰ at QL03 (`/forecast-bulletins/103/download`, readable from the cloud); bulletin 104 is the forecast that goes with it, not a reading. Published sampling rounds run Feb–Jun 2025, mid-April to June 2026 and Nov–Dec 2026, none between July 2025 and mid-April 2026. Whether a point reads the water an area takes is not checked.
 
 No licence is stated by the Tiền Giang company, Viện Kỹ thuật Biển or SIWRP.
 
