@@ -1695,6 +1695,9 @@ def test_commune_places():
         assert set(r) == set(point) and r["scored"] and r["ndvi"] is None and r["rain_check"] is None, i
         assert r["salinity"]["level"] == build.UNKNOWN and len(r["cards"]) == len(r["elnino"]["cards"]) == len(rot), i
         assert len(r["climate"]["et0_mm"]) == 12 and len(gzip.compress(json.dumps(r, ensure_ascii=False).encode("utf-8"))) < 25_000, i
+    cells = {"communes": {"x": ["a", "b"]}, "era5": {"a": {}}, "era5_land": {"b": {}}}
+    with _raises(ValueError):  # a month missing from the cells stops the build, as missing rain does
+        build.cell_climate(cells, "x", build.typical_year, {})
     # the commune around a pin reads close to the pin's own weather and rain (other download, same ERA5 and CHIRPS)
     pin = next(s for s in json.loads(build.OUT.read_text(encoding="utf-8"))["sites"] if s["id"] == "vinh_chau")
     near = min(recs.values(), key=lambda r: (r["lat"] - pin["lat"]) ** 2 + (r["lon"] - pin["lon"]) ** 2)

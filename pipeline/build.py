@@ -235,6 +235,12 @@ def cell_climate(cells, pcode, keep, rain):
     """climate() for a commune, from the monthly sums of its grid cells (data/raw/cell_weather.json.gz, fetch_cells.py).
     A month is in or out as a whole, like the Dec-Nov seasons keep() picks."""
     era5, land = cells["communes"][pcode]
+    have = cells["era5"][era5].keys() & cells["era5_land"][land].keys()
+    # no holes; the cells may lag the pins by one season (they are refetched by hand), never more
+    need = (f"{y}-{m:02d}" for y in range(PERIOD[0].year, PERIOD[1].year) for m in range(1, 13)
+            if (y, m) >= (PERIOD[0].year, PERIOD[0].month) and (y, m) <= (PERIOD[1].year - 1, 11))
+    if gap := next((ym for ym in need if ym not in have), None):
+        raise ValueError(f"no grid-cell weather for {pcode} in {gap} (run pipeline/fetch_cells.py)")
     sums = {}
     for ym, (n, et0, tmax, tmean) in cells["era5"][era5].items():
         y, m = int(ym[:4]), int(ym[5:])
