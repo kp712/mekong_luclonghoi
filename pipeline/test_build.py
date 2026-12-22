@@ -1684,6 +1684,28 @@ def test_rice_price():
     assert "$0.37/kg" in o["dn"]["en"] and "9,235 \u20ab/kg" in o["nofx"]["en"] and "4.3% below" in o["dn"]["en"] and "9.235 \u0111\u1ed3ng/kg" in o["dn"]["vi"] and "4,3% th\u1ea5p h\u01a1n" in o["dn"]["vi"], o["dn"]
 
 
+def test_commune_places():
+    """Every commune gets a record shaped like a province point's, with cards, and no salt estimate yet."""
+    rot = json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))["rotations"]
+    recs = build.commune_places(rot)
+    communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    assert set(recs) == set(communes) and len(recs) == 555
+    point = json.loads(build.PROV_OUT.read_text(encoding="utf-8"))["places"][0]
+    for i, r in recs.items():
+        assert set(r) == set(point) and r["scored"] and r["ndvi"] is None and r["rain_check"] is None, i
+        assert r["salinity"]["level"] == build.UNKNOWN and len(r["cards"]) == len(r["elnino"]["cards"]) == len(rot), i
+        assert len(r["climate"]["et0_mm"]) == 12 and len(gzip.compress(json.dumps(r, ensure_ascii=False).encode("utf-8"))) < 25_000, i
+    cells = {"communes": {"x": ["a", "b"]}, "era5": {"a": {}}, "era5_land": {"b": {}}}
+    with _raises(ValueError):  # a month missing from the cells stops the build, as missing rain does
+        build.cell_climate(cells, "x", build.typical_year, {})
+    # the commune around a pin reads close to the pin's own weather and rain (other download, same ERA5 and CHIRPS)
+    pin = next(s for s in json.loads(build.OUT.read_text(encoding="utf-8"))["sites"] if s["id"] == "vinh_chau")
+    near = min(recs.values(), key=lambda r: (r["lat"] - pin["lat"]) ** 2 + (r["lon"] - pin["lon"]) ** 2)
+    for k, tol in (("et0_mm", 0.03), ("rain_mm", 0.15), ("hot_days", 0.25)):
+        a, b = sum(near["climate"][k]), sum(pin["climate"][k])
+        assert abs(a - b) <= tol * b + 3, (k, a, b)
+
+
 def test_score_parity():
     """docs/app/score.js (Plan Lab, dashboard pests) gives every card in sites.json the same scores as build.py."""
     js = r"""
