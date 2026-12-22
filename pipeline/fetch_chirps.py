@@ -88,8 +88,9 @@ def cell(lon, lat, geo):
     return int(round((lon - x0) / dx, 6) // 1), int(round((y0 - lat) / dy, 6) // 1)
 
 
-def month(y, m, pts):
-    """{point id: mm} for one month, from the one tile that holds the points. Raises HTTPError 404 when the month is not published."""
+def month(y, m, pts, near=0):
+    """{point id: mm} for one month, from the one tile that holds the points. Raises HTTPError 404 when the month is not published.
+    near: for a point on a no-data (sea) cell, take the closest cell with a value up to this many cells away in its tile."""
     url = URL.format(y=y, m=m)
     with tifffile.TiffFile(HttpFile(url)) as tf:
         p = tf.pages[0]  # full-resolution image; later pages are overviews
@@ -105,7 +106,14 @@ def month(y, m, pts):
                 off, cnt = p.dataoffsets[ti], p.databytecounts[ti]
                 seg, _, shape = p.decode(get(url, off, off + cnt), ti)
                 tiles[ti] = seg.reshape(shape[-3], shape[-2])  # (rows, cols) of one band
-            v = float(tiles[ti][row % tl, col % tw])
+            r, c = row % tl, col % tw
+            v = float(tiles[ti][r, c])
+            if (v < -9000 or np.isnan(v)) and near:
+                part = tiles[ti][max(r - near, 0):r + near + 1, max(c - near, 0):c + near + 1]
+                rows, cols = np.nonzero(part > -9000)
+                if len(rows):
+                    i = int(np.argmin((rows + max(r - near, 0) - r) ** 2 + (cols + max(c - near, 0) - c) ** 2))
+                    v = float(part[rows[i], cols[i]])
             if v < -9000 or np.isnan(v):
                 raise ValueError(f"no CHIRPS value for {q['id']} in {y}-{m:02d}: the point is on a no-data (sea) cell")
             out[q["id"]] = round(v, 1)

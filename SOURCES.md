@@ -68,6 +68,8 @@ The model runs at all 19 points:
 
 **Commune weather** (`data/raw/cell_weather.json.gz`, not yet shown in the app): the same ERA5 and ERA5-Land hourly values as the pins, read from [Open-Meteo's open data](https://github.com/open-meteo/open-data) (CC BY 4.0) by `pipeline/fetch_cells.py`, 58 and 296 grid cells, land before sea as the API chooses (Phú Quốc has no land cell in ERA5 and keeps its sea one). FAO-56 ET₀ is computed here, with the night-time Rs/Rso set to 0.4 to match the API: monthly ET₀ and maximum temperature agree with the pins' API files within 2%. Days at 35 °C or more come out a few percent fewer, because the API also warms low ground for its height. Thổ Châu, outside ERA5-Land, borrows the nearest land cell.
 
+**Commune rain and soil** (`data/raw/commune_land.json.gz`, not yet shown in the app): CHIRPS v3.0 monthly rain at a point inside each commune (the nearest land cell for small islands), and SoilGrids 2.0 clay and organic carbon, 0-15 cm, as the median of the pixels inside the commune that have soil (552 of 555), from `pipeline/fetch_land.py`.
+
 Points: `pipeline/sites.py`; download: `py pipeline/fetch_era5.py` (skips points already saved this month; backs off on HTTP 429 and stops on the daily quota: run it again later), `py pipeline/fetch_enso.py`, `py pipeline/fetch_chirps.py` (and `py pipeline/fetch_gpm.py` for the cross-check), `py pipeline/fetch_soil.py` then `py pipeline/fetch_soil.py nearby`; outlines: `py pipeline/make_outlines.py`.
 </details>
 

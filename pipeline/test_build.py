@@ -18,6 +18,7 @@ import coverage
 import fetch_cells
 import fetch_chirps
 import fetch_gpm
+import fetch_land
 import fetch_hlsvi
 import fetch_enso
 import fetch_salinity_vietnam
@@ -1062,6 +1063,28 @@ def test_cell_weather():
             n = sum(api[m][2] for m in months)
             assert abs(sum(hot[m] for m in months) - n) <= 0.15 * n + 3, (p["id"], n)
     assert checked >= 10, checked
+
+
+def test_commune_land():
+    """data/raw/commune_land.json.gz (pipeline/fetch_land.py): monthly CHIRPS rain for every commune, and topsoil where
+    SoilGrids has any."""
+    data = json.loads(gzip.decompress(fetch_land.OUT.read_bytes()))
+    geo = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))
+    com, months = geo["communes"], data["months"]
+    assert set(data["rain"]) == set(data["soil"]) == set(com)
+    assert months[0] == "2000-12" and months[-1] >= "2025-11" and not fetch_cells.gaps(months, f"{months[-1]}-28")
+    assert all(len(v) == len(months) and all(0 <= x < 2000 for x in v) for v in data["rain"].values())
+    got = [v for v in data["soil"].values() if v]
+    assert len(got) >= 450 and all(5 <= v["clay_pct"] <= 75 and 3 <= v["soc_g_kg"] <= 250 for v in got), len(got)
+    rain = json.loads((build.RAW / "chirps.json").read_text(encoding="utf-8"))
+    rings = {i: [make_outlines.ring_pts(geo["arcs"], r) for r in c["rings"]] for i, c in com.items()}
+    for s in build.SITES:  # the commune a pin sits in gets about the pin's rain
+        i = next((i for i, r in rings.items() if make_outlines.inside(s["lon"], s["lat"], r)), None)
+        if i is None:  # a pin outside the Delta's communes
+            continue
+        both = [(mm, rain[s["id"]][m]) for m, mm in zip(months, data["rain"][i]) if m in rain[s["id"]]]
+        ours, pin = map(sum, zip(*both))
+        assert abs(ours / pin - 1) < 0.15, (s["id"], ours, pin)  # Giá Rai's commune centre is 10 km toward wetter ground
 
 
 def test_outlines():
