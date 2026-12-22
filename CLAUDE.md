@@ -30,7 +30,7 @@ A static PWA for Mekong Delta rice farmers and extension officers (started at NA
 - Money (Ken, 11 Dec 2026; per hectare everywhere, 14 Dec 2026: the plan step, Today and Data all show million ₫ or dollars per ha, the field's total sits under it, never per công): Vietnamese shows đồng ("triệu đồng", "đồng/kg"), English shows US dollars, whole dollars (cents only per kg), at the dated `fx` rate. All of it goes through `docs/app/money.js` (`Money.n`, `Money.kg`, `Money.note`); the data stays in million ₫ and the pipeline's English text still says "M ₫/ha" (`cong()` in `app.js` and `lab.js` converts it). English falls back to dong when `fx` is missing or over 90 days old. Sources lists keep the published dong.
 - Keep the app bilingual: every user-facing string gets EN and VI. The README is Vietnamese first, English below; SOURCES.md is English.
 - Saved settings use the `mre-` prefix only and go through `Prefs`; read the language from `Prefs.lang`, never from `App` or `RX`.
-- Licence: code MIT (`LICENSE`), content CC BY 4.0 (`LICENSE-CONTENT.md`). Contact is the GitHub Issues page.
+- Licence: code MIT (`LICENSE`), content CC BY 4.0, calculated data files CC BY-SA 4.0 (`LICENSE-CONTENT.md`). Contact is the GitHub Issues page.
 
 ## Gotchas
 - Cloud sessions block background servers. Start the server inside the test script, as `tools/shot.js` does.
