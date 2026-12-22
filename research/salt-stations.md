@@ -39,6 +39,16 @@ Checked further for the institute (item 3): its Quản Lộ–Phụng Hiệp poi
 
 No licence is stated by the Tiền Giang company, Viện Kỹ thuật Biển or SIWRP.
 
+## Search for the missing points, 23 Dec 2026
+
+Ken asked for this before the commune salt step. Cloud only.
+
+- **Vàm Thơm**: readings exist. The Vĩnh Long bulletin prints it as "Vàm Thom" (Cổ Chiên, 47 km from the mouth). The four saved issues give 1.0, 2.9, 1.9 and 1.7 ‰ in April and May 2026, against 8.9, 3.7, 0.5 and 2.7 ‰ for the same weeks of 2025 (`data/provincial-salinity-bulletins.json`).
+- **The 27 bulletin points**: the same file holds those four weeks of 2026 and 2025. That is too little for a salt month, and the points still have no coordinates.
+- **Vũng Liêm, Mang Thít**: no readings found. Neither is in the bulletin's table.
+- **Bến Tre company** (`ctythuyloibentre.com/?cat=17`): its season posts link daily sluice readings for 2015-2020 and weather-service readings for 2017-2019. Of the files tried, only 15 open (late February to April and June 2018, one week in 2020); the rest ask for a Google sign-in or are gone, including every weather-service file. Nothing was used.
+- Not tried: the Vĩnh Long pages in a normal browser (the portal answers 403 to the cloud), which might hold older bulletins.
+
 ## Also worth knowing
 
 - Decision 289 Annex I §13 (scanned, PDF pages 253–256) gives official VN-2000 coordinates for the national stations. The app's KTTV coordinates are approximate, from OpenStreetMap. Link: <https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/4/289-ttg.signed.pdf>
