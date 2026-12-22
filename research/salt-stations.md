@@ -1,0 +1,46 @@
+# Which salt stations are operating in the Mekong Delta?
+
+Researched 22 Dec 2026. Scope (Ken): every network, national, provincial, irrigation, research and private, each marked with whether its readings can be obtained. The app shows only stations with readings; the rest stay here until their data arrives.
+
+The list is `data/salt-stations.csv`. **It is not complete**: several networks publish a count and no names, and few stations are proven to be working in December 2026 (`last_evidence` says when each was last seen).
+
+## Networks
+
+| Network | Entries in the CSV | Readings | Last evidence | In the app |
+|---|---|---|---|---|
+| National hydro-met (KTTV) points | 81 | 69 in bulletins, 3 on old maps only, 9 none found | mostly 2026 | 44 |
+| Tiền Giang irrigation company | 34 (10 river, 24 canal) | public web, daily | 22 Dec 2026 | none (some names match KTTV) |
+| Trà Vinh irrigation company, daily notices | 16 | public web, stopped | 9 Jan 2025 | none |
+| Trà Vinh provincial list (company automatic, environment dept) | 28 | none found | 2023 list | none |
+| Hậu Giang automatic | 2 | none found | Feb 2024 | none |
+| Viện Kỹ thuật Biển irrigation monitoring | 42, with coordinates | public PDF bulletins | 21 Dec 2026 | none |
+| Viện Quy hoạch Thủy lợi miền Nam (SIWRP) | 26, VN-2000 X/Y | public PDF bulletins | May 2026 | none |
+| Cà Mau fisheries sampling | 17 | public PDF notices | Aug 2026 | 17 |
+
+Rows are entries, not unique sites: one place can appear under two networks.
+
+Count only, no names yet (last 8 rows of the CSV): Rynan 149 (private app, login; includes non-salinity and out-of-delta stations), Bến Tre irrigation company 70 points, Southern irrigation company 42 SCADA stations (not all salinity), GIZ 21, World Bank 20 (operation unverified), Vĩnh Long in-field 14, Long An 13, Bewaco 5.
+
+## KTTV points the app lacks (37)
+
+- In the national plan (Decision 289/QĐ-TTg, 2024): Vàm Thơm, Đồng Tâm, Vũng Liêm, Mang Thít, Xẻo Rô.
+- Reported outside the plan (32): 27 points in the Vĩnh Long weekly bulletin, Lương Tâm / Lương Nghĩa, Xẻo Chít, Ngã ba Nước Trong, Cống Xuân Hòa, Sóc Cung.
+
+## Where the missing records are
+
+1. **Vĩnh Long weekly bulletin**: 43 measured points with last year's value. Four 2026 issues parsed before (`provincial-salinity-bulletins.md`). The portal returned 403 to the cloud on 22 Dec, and there is no index page.
+2. **Tiền Giang company**, `thuyloitiengiang.vn`: daily highest salinity at 10 river points and readings at 24 canal points; readable from the cloud. How far back the reports go is not checked.
+3. **Viện Kỹ thuật Biển**, `marinemekong.com/forecast-bulletins`: periodic samples at 42 delta points. The point list is JSON at `/admin/api/water/station` (undocumented).
+4. **Bến Tre company**, `ctythuyloibentre.com/?cat=17`: season files 2016 to 2020 linked on Google Drive (not opened).
+5. **SIWRP** PDFs: Nam Măng Thít and Ô Môn–Xà No sampling.
+6. **Rynan**: needs Ken's account; readings are private, so publishing them needs Rynan's permission.
+
+No licence is stated by the Tiền Giang company, Viện Kỹ thuật Biển or SIWRP.
+
+## Also worth knowing
+
+- Decision 289 Annex I §13 (scanned, PDF pages 253–256) gives official VN-2000 coordinates for the national stations. The app's KTTV coordinates are approximate, from OpenStreetMap. Link: <https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/4/289-ttg.signed.pdf>
+- The plan spells two names the app has differently: "Cầu Nổi" (app: Cầu Nối) and "Chủ Chí" (app: Chủ Chi).
+- `kttvtudong.net` looks like the hydro-met service's internal logbook, open without a login. Only its station name list was read. Do not feed the app from it without the service's permission.
+- Left out: planned stations not yet built (23 KTTV, 3 An Giang), the Mekong River Commission (no salinity series; conductivity ends Dec 2023), HCMC stations, and Rynan station names published by third parties (scraped with someone else's account).
+- Not found: KTTV point lists for An Giang, Đồng Tháp and Tây Ninh; SIWRR's own points (its site runs a bot check); whether each KTTV station is automatic or manual.

@@ -15,6 +15,9 @@ Plan doc: https://claude.ai/artifact/E4nE45QDwA2igPYkCJ2XGW (approved). In this 
 2. Every Mekong Delta commune on the map, aimed for February: flood months fitted into crop plans first.
 3. Next crop and sowing date, early March.
 
+## Salt station records (22 Dec)
+- `research/salt-stations.md` lists the networks and where their records are. None of the missing ones is in the app yet; Ken picks which to take in first.
+
 ## Critique 7 leftovers
 - B7: English descriptors inside Vietnamese evidence lines (not located yet).
 - Heading levels in the planner panels (not audited).
