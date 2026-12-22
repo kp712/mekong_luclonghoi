@@ -13,7 +13,7 @@ The list is `data/salt-stations.csv`. **It is not complete**: several networks p
 | Trà Vinh irrigation company, daily notices | 16 | public web, stopped | 9 Jan 2025 | none |
 | Trà Vinh provincial list (company automatic, environment dept) | 28 | none found | 2023 list | none |
 | Hậu Giang automatic | 2 | none found | Feb 2024 | none |
-| Viện Kỹ thuật Biển irrigation monitoring | 42, with coordinates | public PDF bulletins | 21 Dec 2026 | none |
+| Viện Kỹ thuật Biển irrigation monitoring | 42, with coordinates | public PDF bulletins | 21 Dec 2026 | QL09, QL01, QL03 (PR 128) |
 | Viện Quy hoạch Thủy lợi miền Nam (SIWRP) | 26, VN-2000 X/Y | public PDF bulletins | May 2026 | none |
 | Cà Mau fisheries sampling | 17 | public PDF notices | Aug 2026 | 17 |
 
@@ -35,7 +35,7 @@ Count only, no names yet (last 8 rows of the CSV): Rynan 149 (private app, login
 5. **SIWRP** PDFs: Nam Măng Thít and Ô Môn–Xà No sampling.
 6. **Rynan**: needs Ken's account; readings are private, so publishing them needs Rynan's permission.
 
-Checked further for the institute (item 3): its Quản Lộ–Phụng Hiệp points are 1.6 km from the Ngã Năm pin (QL09), 8.6 km from Vĩnh Lợi (QL01) and 1.9 km from Giá Rai (QL03). Ngã Năm and Vĩnh Lợi have no station on the salt card. The latest round, sampled 2–4 Dec 2026, measured 0 ‰ at QL09, 0.4 ‰ at QL01 and 0.9 ‰ at QL03 (`/forecast-bulletins/103/download`, readable from the cloud); bulletin 104 is the forecast that goes with it, not a reading. Published sampling rounds run Feb–Jun 2025, mid-April to June 2026 and Nov–Dec 2026, none between July 2025 and mid-April 2026. Whether a point reads the water an area takes is not checked.
+Checked further for the institute (item 3): its Quản Lộ–Phụng Hiệp points are 1.6 km from the Ngã Năm pin (QL09), 8.6 km from Vĩnh Lợi (QL01) and 1.9 km from Giá Rai (QL03). Since PR 128 the salt card reads these samples for Ngã Năm, Vĩnh Lợi and Giá Rai. The latest round, sampled 2–4 Dec 2026, measured 0 ‰ at QL09, 0.4 ‰ at QL01 and 0.9 ‰ at QL03 (`/forecast-bulletins/103/download`, readable from the cloud); bulletin 104 is the forecast that goes with it, not a reading. Published sampling rounds run Feb–Jun 2025, mid-April to June 2026 and Nov–Dec 2026, none between July 2025 and mid-April 2026. Whether a point reads the water an area takes is not checked.
 
 No licence is stated by the Tiền Giang company, Viện Kỹ thuật Biển or SIWRP.
 

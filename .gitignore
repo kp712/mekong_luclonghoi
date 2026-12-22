@@ -5,5 +5,7 @@ data/appeears/
 # satellite flood maps for floods.py (downloaded when missing)
 data/raw/flood/
 data/raw/flood.part/
+# archive reads kept by fetch_cells.py
+data/raw/cells/
 # 2020 province outlines for fetch_soil.py: make_outlines.load() downloads them (pinned commit) when missing
 data/raw/adm1_vnm_2020.geojson
