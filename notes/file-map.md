@@ -8,6 +8,7 @@ Moved out of CLAUDE.md to keep every session cheap. Read it when you need to fin
   - `cells.js`: reads `docs/data/salt_cells.json` (`SaltCells.at`, `readers`); `test_salt_cells_js` runs it in Node.
   - `vn_geo.js`: outlines of the new provinces in `sites.PROVINCES` only (OCHA COD-AB v02; former provinces are points, not drawn), written by `pipeline/make_outlines.py`. It caches only those provinces in `data/raw/adm1_vnm_2025.geojson.gz`: delete it after adding a province.
   - `docs/data/communes.json`: the 555 Delta communes (outlines, name, province, one point inside), written by `pipeline/make_communes.py`; not loaded by the app yet. Delete `data/raw/adm2_vnm_delta.geojson.gz` to download fresh boundaries.
+  - `pipeline/commune_salt.json`: draft salt station per commune, written by `pipeline/match_salt.py <waterways.geojson>` (HDX download, not committed); the app does not read it until Ken approves the list.
   - `data/raw/floods.json`: each commune's August to December flood shares (`pipeline/floods.py`, which downloads ~60 MB into `data/raw/flood/`, not committed); `floods.flood_months` applies the quarter cut-off.
   - `data/raw/cell_weather.json.gz`: monthly ET0, temperature and hot days per ERA5 / ERA5-Land grid cell for the communes, and each commune's two cells (`pipeline/fetch_cells.py`; needs `omfiles`, `fsspec`, `s3fs`; rerun after each Dec-Nov season).
   - `data/raw/commune_land.json.gz`: each commune's monthly rain and topsoil (`pipeline/fetch_land.py`; rerun after each Dec-Nov season).
