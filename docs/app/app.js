@@ -152,8 +152,8 @@ const shortName = s => { const m = lang === "vi" ? s.name.vi.match(/Khu vực (.
 const ranges = ids => { const n = [...new Set(ids.map(i => i + 1))].sort((a, b) => a - b), out = [];
 n.forEach(x => { const r = out[out.length - 1]; if (r && x === r[1] + 1) r[1] = x; else out.push([x, x]) });
 return out.map(([a, b]) => a === b ? a : b === a + 1 ? `${a},${b}` : `${a}–${b}`).join(",") };
-/* "–" where the reports show no 4‰ months; "no data" where no station speaks for the place at all */
-const saltRuns = v => v.salt.length ? runsText(v.salt.map(m => m - 1)) : v.level === "unknown" ? t("noSaltData") : "–";
+/* "–" where the reports show no 4‰ months; "none reported" past the farthest salt (no station); "no data" where nothing speaks for the place */
+const saltRuns = v => v.salt.length ? runsText(v.salt.map(m => m - 1)) : v.inland ? t("saltNone") : v.level === "unknown" ? t("noSaltData") : "–";
 const cite = ids => ids && ids.length ? `<a class="cite" href="#src-${ids[0] + 1}" data-src="${ids[0] + 1}">[${ranges(ids)}]</a>` : "";
 const siteById = id => DATA.sites.find(s => s.id === id);
 
@@ -680,7 +680,7 @@ if (by.S.length) out.push(t("wS")(runsText(by.S)));
 if (by["-"].length) out.push(t("wRest")(runsText(by["-"])));
 if (by.R.length) out.push(t("wR")(runsText(by.R)));
 if (by.U.length) out.push(t("wU")(runsText(by.U)));
-} else out.push(t(v.level === "unknown" ? "saltUnk" : "wNoSalt"));
+} else out.push(t(v.level === "unknown" ? "saltUnk" : v.inland ? "wInland" : "wNoSalt"));
 const rice = c.months.map((m, i) => m[0] === "R" ? i : -1).filter(i => i >= 0);
 if (rice.length) out.push(t("wRain")(rice.filter(i => v.rain[i] >= v.et0[i]).length, rice.length));
 const wt = waterOf(c); if (wt) out.push(t("wWater")(wt[0].toLocaleString(lang === "vi" ? "vi-VN" : "en-US"), Math.round(wt[1] * 100)));

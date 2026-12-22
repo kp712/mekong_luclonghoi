@@ -1708,7 +1708,13 @@ def test_commune_places():
         station, why = picks[i]
         fresh = why.startswith(match_salt.FRESH_WHY)
         assert r["salinity"].get("station") == r["elnino"]["salinity"].get("station") == station, i
-        assert (r["salinity"]["level"] == build.UNKNOWN) == (station is None), i
+        assert (r["salinity"]["level"] == build.UNKNOWN) == (station is None and not fresh), i
+        if fresh:  # past the farthest salt: counted as fresh, scored, and never said to have a station
+            assert station is None and r["salinity"]["inland"] and r["salinity"]["months"] == [] and any("none reported" in s["en"] for s in r["summary"]), i
+            assert all(c["confidence"] == "low" and c["scores"].get("salt") is not None for c in r["cards"] if c.get("confidence")), i
+        if match_salt.BORROWED in why:  # a borrowed station: always Low confidence, and the text says borrowed
+            assert r["salinity"]["borrowed"] and r["water"]["borrowed"] and r["salinity"]["km"] <= build.SALT_KM, i
+            assert all(c["confidence"] == "low" for c in r["cards"] if c.get("confidence")) and any("borrowed" in s["en"] for s in r["summary"]), i
         for cards in (r["cards"], r["elnino"]["cards"]):
             assert len(cards) == len(rot) - fresh and any(c["id"] in brackish for c in cards) != fresh, i
         assert len(r["climate"]["et0_mm"]) == 12 and len(gzip.compress(json.dumps(r, ensure_ascii=False).encode("utf-8"))) < 25_000, i
@@ -2380,8 +2386,25 @@ def test_commune_salt_list():
     """The draft list covers every commune and names only stations the rule may use (or one of Ken's district matches)."""
     out = json.loads(match_salt.OUT.read_text(encoding="utf-8"))["communes"]
     communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
-    known = {n for v in match_salt.stations().values() for n in v} | {m["station"] for m in salinity.DATA["areas"].values() if m}
+    st = match_salt.stations()
+    known = {n for v in st.values() for n in v} | {m["station"] for m in salinity.DATA["areas"].values() if m}
     assert set(out) == set(communes) and {v[0] for v in out.values()} - {None} <= known
+    at = {n: p for v in st.values() for n, p in v.items()}
+    for i, (station, why) in out.items():  # rule 6 is applied to every commune it covers, and only within SALT_KM
+        c = communes[i]
+        near = min(salinity.km_between(c["lat"], c["lon"], *p) for p in at.values())
+        if station is None:
+            assert why.startswith(match_salt.FRESH_WHY) or near > salinity.SALT_KM, i
+        elif match_salt.BORROWED in why:
+            assert salinity.km_between(c["lat"], c["lon"], *at[station]) <= salinity.SALT_KM, i
+
+
+def test_commune_samples():
+    """A commune with no station of its own water gets the nearest measured institute point's sample within SAMPLE_KM."""
+    communes = {"c": {"lat": 9.55, "lon": 105.59}, "far": {"lat": 11.5, "lon": 106.0}, "own": {"lat": 9.55, "lon": 105.59}}
+    picks = {"c": [None, "no main river within 15 km"], "far": [None, "no main river within 15 km"], "own": ["An Định", "Tiền, 1 km"]}
+    got = build.for_communes({"samples": {}, "province": []}, communes, picks)["samples"]
+    assert set(got) == {"c"} and got["c"]["km"] <= build.SAMPLE_KM and got["c"]["en"].startswith("sampling point ") and got["c"]["url"].endswith("/download"), got
 
 
 if __name__ == "__main__":

@@ -14,10 +14,10 @@ const SiteData = (() => {
   const card = (c) => (c.variants ? { id: c.id, kind: c.kind, variants: map(c.variants, card), crop_default: c.crop_default } : pick(c, CARD_KEYS));
   const line = (x) => ({ en: x.plain ? x.plain.en : x.en, vi: x.plain ? x.plain.vi : x.vi, full: { en: x.en, vi: x.vi }, salt: !!x.salt, src: x.src });
   const view = (v, base) => ({ rain: v.climate.rain_mm, climate: pick(v.climate, ["rain_min_mm", "rain_max_mm"]), et0: v.climate.et0_mm, ndvi: v.ndvi && v.ndvi.monthly,
-    crops: (v.ndvi && v.ndvi.crops_per_year) ?? (base && base.ndvi && base.ndvi.crops_per_year),   /* El Niño view: the satellite crop count of the area */ salt: v.salinity.months, level: v.salinity.level, saltNote: v.salinity.note, summary: (v.summary || []).map(line), cards: (v.cards || []).map(card) });
+    crops: (v.ndvi && v.ndvi.crops_per_year) ?? (base && base.ndvi && base.ndvi.crops_per_year),   /* El Niño view: the satellite crop count of the area */ salt: v.salinity.months, level: v.salinity.level, inland: v.salinity.inland, saltNote: v.salinity.note, summary: (v.summary || []).map(line), cards: (v.cards || []).map(card) });
   function app(J) {
     return {
-      sites: J.sites.map((s) => Object.assign({ id: s.id, lat: s.lat, lon: s.lon, name: s.name, former: s.former, former_name: s.former_name, stn: s.salinity.station ? { name: s.salinity.station, km: s.salinity.km, far: !!s.salinity.far_km } : null, flood: s.flood_months, outline: s.outline }, view(s), s.elnino ? { el: view(s.elnino, s) } : {})),
+      sites: J.sites.map((s) => Object.assign({ id: s.id, lat: s.lat, lon: s.lon, name: s.name, former: s.former, former_name: s.former_name, stn: s.salinity.station ? { name: s.salinity.station, km: s.salinity.km, far: !!s.salinity.far_km, borrowed: !!s.salinity.borrowed } : null, flood: s.flood_months, outline: s.outline }, view(s), s.elnino ? { el: view(s.elnino, s) } : {})),
       resources: map(J.resources, (r) => pick(r, ["name", "seed", "fertiliser", "steps"])),
       sources: J.sources, outlook: J.outlook, chart_src: J.chart_src, hlsvi: J.hlsvi, salt_src: J.salt_src, elnino_src: J.elnino_src
     };

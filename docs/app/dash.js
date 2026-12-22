@@ -37,7 +37,7 @@ const Dash = (() => {
       eyebrow: "Ven biển Đồng bằng sông Cửu Long · số liệu mưa, mặn và vệ tinh", brand: "Ruộng của tôi", lead: "Các ruộng bạn đã lập kế hoạch. Chạm vào một ruộng để xem lại kế hoạch đã chọn.",
       add: "Thêm ruộng trên bản đồ", emptyP: "Chọn khu vực trên bản đồ, trả lời vài câu, rồi chọn cách luân canh. Kế hoạch sẽ được lưu ở đây.",
       monthOn: (m) => `Tháng ${m} trên ruộng của bạn`, nextM: (m) => `Tháng ${m}`,
-      saltIn: (a, b) => `Nước mặn từ tháng ${a} đến khoảng tháng ${b}`, saltNow: (lv, m) => `Nước đang ${lv}, đến khoảng tháng ${m}`, saltNone: "Chưa thấy mặn từ 4‰ ở ruộng này trong năm", stn: (n, km, low) => `Trạm đo gần nhất: ${n}, cách ${km} km.${low ? " Xa hơn 25 km nên độ tin cậy thấp." : ""}`,
+      saltIn: (a, b) => `Nước mặn từ tháng ${a} đến khoảng tháng ${b}`, saltNow: (lv, m) => `Nước đang ${lv}, đến khoảng tháng ${m}`, saltNone: "Chưa thấy mặn từ 4‰ ở ruộng này trong năm", stn: (n, km, low, lent) => `Trạm đo gần nhất: ${n}, cách ${km} km.${lent ? " Trạm mượn, không nằm trên nguồn nước của bạn nên độ tin cậy thấp." : low ? " Xa hơn 25 km nên độ tin cậy thấp." : ""}`,
       est: "Độ mặn là ước tính từ báo cáo trạm đo, không đo bằng vệ tinh. ‰ là gam muối trong một lít nước", ribbonH: "Lịch 12 tháng", tapPlan: "Xem bảng kế hoạch 12 tháng",
       lvNone: "Chưa thấy mặn", lvNoneS: "dưới 4‰, chưa có số đo chi tiết hơn", lvNoneD: "Số đo chỉ cho biết mức dưới 4‰; chưa nói ngọt hay hơi mặn.",
       lv: { ngot: "Ngọt", lo: "Hơi mặn", man: "Mặn", unk: "Chưa có số liệu mặn" }, lvL: { ngot: "ngọt", lo: "hơi mặn", man: "mặn" },
@@ -93,7 +93,7 @@ const Dash = (() => {
       eyebrow: "Mekong Delta coast · rain, salt and satellite data", brand: "My fields", lead: "Fields you have planned. Tap one to see the plan you chose.",
       add: "Add a field on the map", emptyP: "Pick your area on the map, answer a few questions, then choose a rotation. The plan is saved here.",
       monthOn: (m) => `Month ${m} on your field`, nextM: (m) => `Month ${m}`,
-      saltIn: (a, b) => `Salty water from month ${a} to about month ${b}`, saltNow: (lv, m) => `Water is ${lv} now, until about month ${m}`, saltNone: "No salt of 4‰ or more seen in this field all year", stn: (n, km, low) => `Nearest salinity station: ${n}, ${km} km away.${low ? " Over 25 km, so low confidence." : ""}`,
+      saltIn: (a, b) => `Salty water from month ${a} to about month ${b}`, saltNow: (lv, m) => `Water is ${lv} now, until about month ${m}`, saltNone: "No salt of 4‰ or more seen in this field all year", stn: (n, km, low, lent) => `Nearest salinity station: ${n}, ${km} km away.${lent ? " Borrowed: it is not on your water, so low confidence." : low ? " Over 25 km, so low confidence." : ""}`,
       est: "Salt is an estimate from station reports, not measured by satellite. ‰ means grams of salt per litre of water", ribbonH: "12-month calendar", tapPlan: "See the 12-month plan table",
       lvNone: "No salt seen", lvNoneS: "under 4‰, no finer reading", lvNoneD: "The data only say below 4‰; they do not say fresh or slightly salty.",
       lv: { ngot: "Fresh", lo: "Brackish", man: "Salty", unk: "No salt data" }, lvL: { ngot: "fresh", lo: "brackish", man: "salty" },
@@ -221,7 +221,7 @@ const Dash = (() => {
     return { txt: T("saltNone"), lv: "ngot" };
   }
   /* where the salt number comes from: the pins on new provinces read a station that may be far (critique 6 F4) */
-  const stnNote = (s) => { const z = s && s.stn; return z && z.km != null ? T("stn")(z.name, nf(z.km), z.far) : "" };
+  const stnNote = (s) => { const z = s && s.stn; return z && z.km != null ? T("stn")(z.name, nf(z.km), z.far, z.borrowed) : "" };
   const profit = (c) => (c && c.profit_range && c.profit_range.mid ? c.profit_range : null);
   const srcM = (k) => T(k) + (Money.note() ? " · " + Money.note() : "");   /* English: the dollar rate and its date */
   const cong = (m) => Money.n(m, 1);   /* million ₫ per ha, in the language's money (money.js); Ken chose per hectare everywhere */
@@ -1030,7 +1030,7 @@ const Dash = (() => {
     const n = Ahead.now(f.site), on = n && n.state === "on", salt = on ? bulletinSalt(f.site, n) : usualSalt(x.s, x.g, x.sl.txt, n);
     return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navToday"))}</h2>
       <div class="t-chips"><button type="button" class="t-field" data-dv="fields" aria-label="${esc(f.name)}, ${esc(f.size ? haS(f.size) + " ha" : short(x.s))}"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
-        ${on ? "" : `<span class="t-stat lv-${lvCls(x.lv, x.g)}"><i aria-hidden="true"></i>${esc(T("waterW")(lvWord(x.lv, x.g)))}</span>`}</div>
+        ${on ? "" : `<span class="t-stat lv-${lvCls(x.lv, x.g)}"><i aria-hidden="true"></i>${esc(lvCls(x.lv, x.g) === "none" ? lvWord(x.lv, x.g) : T("waterW")(lvWord(x.lv, x.g)))}</span>`}</div>
       <p class="t-plan"><span>${esc(T("planL"))}:</span> <b>${esc(L(c.name))}</b></p>
       ${planNo(f)}${floodWarn(f)}${ask}<div class="t-cols">${n ? salt : ""}${ask ? "" : hero(f, c)}${todo(f, x)}
       ${n ? "" : salt}

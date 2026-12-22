@@ -2,7 +2,7 @@ const STR = {
 en: {
 title: "Mekong Rotation Explorer", tagline: "Plan your next 12 months of rice, shrimp or upland crops with NASA data.",
 
-step1: "Pick your commune", pickOther: "Another commune…", noSaltData: "no data", step1ask: "Is this your commune?", redKey: "On the map, red is salty water (an estimate); green is fresh.", stepWord: "Step", step1hint: "Click your commune on the map, or use the button below.",
+step1: "Pick your commune", pickOther: "Another commune…", noSaltData: "no data", saltNone: "none reported", step1ask: "Is this your commune?", redKey: "On the map, red is salty water (an estimate); green is fresh.", stepWord: "Step", step1hint: "Click your commune on the map, or use the button below.",
 hoverHint: "Hover an area, click to choose", tapHint: "Tap an area to choose it", legendT: "Usual salt months", lg3: "3 months", lg4: "4 months", lg5: "5 months",
 yearEyebrow: "Your area's typical year (average since Dec 2000)", yearEyebrowEl: "Your area in an El Niño year (a dry year: salt comes earlier and further inland)",
 rainy: "Rainy", dryS: "Dry", wet: "Rain above crop water use", dry: "Drier than crops need", salt: "Usual salt months (estimate)",
@@ -66,7 +66,7 @@ months: ["1","2","3","4","5","6","7","8","9","10","11","12"], monthsLong: ["Jan"
 vi: {
 title: "Khám phá luân canh Mê Kông", tagline: "Lập kế hoạch 12 tháng tới cho lúa, tôm hoặc cây màu với dữ liệu NASA.",
 
-step1: "Chọn xã của bạn", pickOther: "Xã khác…", noSaltData: "chưa có số liệu", step1ask: "Đây có phải xã của bạn không?", redKey: "Trên bản đồ, màu đỏ là nước mặn (ước tính), màu xanh là nước ngọt.", stepWord: "Bước", step1hint: "Bấm vào xã của bạn trên bản đồ, hoặc bấm nút bên dưới.",
+step1: "Chọn xã của bạn", pickOther: "Xã khác…", noSaltData: "chưa có số liệu", saltNone: "chưa ghi nhận", step1ask: "Đây có phải xã của bạn không?", redKey: "Trên bản đồ, màu đỏ là nước mặn (ước tính), màu xanh là nước ngọt.", stepWord: "Bước", step1hint: "Bấm vào xã của bạn trên bản đồ, hoặc bấm nút bên dưới.",
 hoverHint: "Rê chuột lên khu vực, bấm để chọn", tapHint: "Chạm vào một khu vực để chọn", legendT: "Số tháng thường bị mặn", lg3: "3 tháng", lg4: "4 tháng", lg5: "5 tháng",
 yearEyebrow: "Một năm thường của khu vực (trung bình từ tháng 12/2000)", yearEyebrowEl: "Khu vực của bạn trong năm El Niño (năm nắng hạn, mặn vào sớm và sâu hơn)",
 rainy: "Mùa mưa", dryS: "Mùa khô", wet: "Mưa nhiều hơn nhu cầu nước", dry: "Khô hơn nhu cầu của cây", salt: "Tháng thường bị mặn (ước tính)",
@@ -152,7 +152,7 @@ wS: m => `In ${m} the field holds shrimp, which are raised in brackish water.`,
 wRest: m => `The field rests in ${m}, so no crop stands in salty water then.`,
 wR: m => `Rice is still in the field in ${m}, when salt can reach it.`,
 wU: m => `The upland crop is in the field in ${m} and needs fresh water then.`,
-wNoSalt: "Station reports show no regular salt months here.", saltUnk: "No salt data for this commune: no station speaks for it. Measure your water before pumping.",
+wNoSalt: "Station reports show no regular salt months here.", wInland: "No salt reported this far up the river. No station here, so check the water in a dry year.", saltUnk: "No salt data for this commune: no station speaks for it. Measure your water before pumping.",
 wRain: (a, b) => `${a} of its ${b} rice months fall in the rainy season, when CHIRPS rain is above crop water use (ERA5).`,
 wWater: (mm, p) => `It needs about ${mm} mm of canal water a year${p ? `, ${p}% less than three rice crops` : ""}.`,
 wCrops: n => `NASA MODIS sees about ${n} crops a year in this area now.`,
@@ -191,7 +191,7 @@ wS: m => `Trong ${m} ruộng nuôi tôm, loài được nuôi trong nước lợ
 wRest: m => `Ruộng nghỉ trong ${m}, nên không có cây trồng nào đứng trong nước mặn lúc đó.`,
 wR: m => `Lúa vẫn còn trên ruộng trong ${m}, khi mặn có thể vào tới.`,
 wU: m => `Cây màu còn trên ruộng trong ${m} và cần nước ngọt lúc đó.`,
-wNoSalt: "Báo cáo trạm đo không cho thấy tháng mặn thường xuyên ở đây.", saltUnk: "Chưa có số liệu độ mặn cho xã này: chưa có trạm đo nào đại diện. Hãy đo nước trước khi bơm.",
+wNoSalt: "Báo cáo trạm đo không cho thấy tháng mặn thường xuyên ở đây.", wInland: "Chưa ghi nhận mặn vào xa đến đây trên sông. Ở đây không có trạm đo, năm hạn hãy đo nước.", saltUnk: "Chưa có số liệu độ mặn cho xã này: chưa có trạm đo nào đại diện. Hãy đo nước trước khi bơm.",
 wRain: (a, b) => `${a} trong ${b} tháng trồng lúa rơi vào mùa mưa, khi mưa đo bởi CHIRPS cao hơn nhu cầu nước của cây (ERA5).`,
 wWater: (mm, p) => `Cần khoảng ${mm} mm nước kênh mỗi năm${p ? `, ít hơn ${p}% so với ba vụ lúa` : ""}.`,
 wCrops: n => `Vệ tinh NASA MODIS thấy khoảng ${n} vụ mỗi năm ở khu vực này hiện nay.`,

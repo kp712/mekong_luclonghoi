@@ -115,23 +115,27 @@ const Ahead = (() => {
     }
     const k = both((vi) => (vi ? `Đo ngày ${when.vi}` : `Measured, ${when.en}`));
     return { state: "on", province: provFor(J, id, t), v: s.ppt, src, rows: [{ k, v: val }],
-      title: both((vi) => (vi ? `${s.vi[0].toUpperCase() + s.vi.slice(1)}, cách ${num(s.km, true)} km` : `${s.en}, ${num(s.km)} km away`)),
+      title: both((vi) => (vi ? `${s.vi[0].toUpperCase() + s.vi.slice(1)}, cách ${num(s.km, true)} km` : `${s.en[0].toUpperCase() + s.en.slice(1)}, ${num(s.km)} km away`)),
       note: both((vi) => { const gone = card && card.state === "old" && J.areas[id] ? card.note[vi ? "vi" : "en"] + " " : "";  // a river station is matched here too: say its bulletin is not current
-        return `${gone}${by[vi ? "vi" : "en"]} ${vi ? "Đây là nước kênh tại cống, không phải ruộng của bạn." : "This is the canal at the sluice, not your field."}` }),
+        return `${gone}${by[vi ? "vi" : "en"]} ${vi ? "Đây là nước tại điểm lấy mẫu, không phải ruộng của bạn." : "This is the water at the sampling point, not your field."}` }),
       share: both((vi) => `${vi ? "Độ mặn tại" : "Salt at"} ${vi ? s.vi : s.en}. ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}. ${vi ? "Mẫu nước của Viện Kỹ thuật Biển." : "Sample by the Institute of Coastal and Offshore Engineering."}`) };
   }
   function bulletin(id, today) {
     const J = typeof SALT_NOW !== "undefined" && SALT_NOW;
     if (!J || !J.forecast) return null;
+    /* a commune (load.js Areas) reads its station's newest figures; one past the farthest salt has no station and says so all year */
+    const w = SITES_JSON.sites.find((s) => s.id === id && s.water !== undefined);
     const province = provFor(J, id, utc(today));
+    if (w && !w.water && w.salinity.inland) return { state: "nostation", province, note: both((vi) => vi
+      ? "Chưa ghi nhận mặn vào xa đến đây trên sông, và không có trạm đo nào ở đây. Năm hạn, hãy theo dõi bản tin độ mặn của tỉnh."
+      : "No salt has been reported this far up the river, and no station is here. In a dry year, follow your province's salt bulletin.") };
     if (staleFc(J.forecast, today)) {
       if (!SALT_MONTHS.includes(today.getMonth() + 1)) return null;
       return { state: "old", province, note: both((vi) => vi
         ? `Chưa có bản tin mặn chính thức còn hiệu lực. Bản gần nhất ban hành ngày ${day(J.issued, true)} cho ${span(J.forecast.from, J.forecast.to, true)}.`
         : `No current official salt bulletin. The last one was issued ${day(J.issued)} for ${span(J.forecast.from, J.forecast.to)}.`) };
     }
-    /* a commune (load.js Areas) reads its station's newest figures; one with no station has none */
-    const w = SITES_JSON.sites.find((s) => s.id === id && s.water !== undefined), now = w && w.water && (J.stations || {})[w.water.station];
+    const now = w && w.water && (J.stations || {})[w.water.station];
     const a = w ? now && { ...w.water, max: now.max, next: now.next } : J.areas[id];
     if (!a || (a.max == null && a.next == null)) return { state: "nostation", province, note: both((vi) => vi
       ? "Bản tin mới nhất không có trạm nào đo nguồn nước của khu vực này. Theo dõi bản tin độ mặn của tỉnh trên Zalo, đài và loa xã."
@@ -142,7 +146,7 @@ const Ahead = (() => {
     return {
       state: "on", a, province, url: J.url, v: Math.max(...rows.map((r) => r.v)), rows: rows.map((r) => ({ k: r.k, v: both((vi) => num(r.v, vi) + "‰") })),
       title: both((vi) => (vi ? `Trạm ${a.station}, ${a.vi}, cách ${num(a.km, true)} km` : `${a.station} station, ${a.en}, ${num(a.km)} km away`)),
-      note: both((vi) => `${issued[vi ? "vi" : "en"]}. ${vi ? "Đây là nước sông hoặc kênh tại trạm, không phải ruộng của bạn." : "This is the river or canal at the station, not your field."}`),
+      note: both((vi) => `${issued[vi ? "vi" : "en"]}. ${a.borrowed ? (vi ? "Trạm này mượn từ nơi gần nhất, không nằm trên nguồn nước được biết là chảy đến đây. " : "This station is borrowed from nearby: it is not on the water known to reach here. ") : ""}${vi ? "Đây là nước sông hoặc kênh tại trạm, không phải ruộng của bạn." : "This is the river or canal at the station, not your field."}`),
       share: both((vi) => `${vi ? "Độ mặn tại trạm" : "Salt at"} ${a.station}${vi ? ` (${a.vi})` : ` station (${a.en})`}. ${rows.map((r) => `${r.k[vi ? "vi" : "en"]}: ${num(r.v, vi)}‰`).join(". ")}. ${issued[vi ? "vi" : "en"]}.`)
     };
   }

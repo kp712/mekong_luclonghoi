@@ -353,10 +353,11 @@ def no_estimate(db, lat, lon):
                             f"Mặn: chưa có ước tính ở đây: {why['vi']} (độ mặn không đo bằng vệ tinh)."))
 
 
-def kttv_salinity(db, lat, lon, station=None):
+def kttv_salinity(db, lat, lon, station=None, borrowed=False):
     """(typical, El Niño) salinity of a province point from its nearest KTTV station (site_salinity's dict shape plus station,
     km, partial and caveat), or None when that station is over SALT_EST_KM away or has no dry season in one of the views.
-    `station`: a commune's station (commune_salt.json), matched by water source, so it is read whatever its distance."""
+    `station`: a commune's station (commune_salt.json), matched by water source, so it is read whatever its distance.
+    `borrowed`: not on the commune's water (match_salt rule 6), so low confidence at any distance."""
     if station:
         name, km = station, km_between(lat, lon, db["stations"][station]["lat"], db["stations"][station]["lon"])
     else:
@@ -383,6 +384,9 @@ def kttv_salinity(db, lat, lon, station=None):
                f"KTTV salinity station {name}", f"trạm đo mặn KTTV {name}")
         at = line(f"Estimate from the water that reaches here: {who[0]}, {d[0]} km away{low[0]}; position approximate.",
                   f"Ước tính theo nguồn nước chảy đến đây: {who[1]}, cách {d[1]} km{low[1]}; vị trí gần đúng.")
+        if borrowed:
+            at = line(f"Estimate borrowed from the nearest station: {who[0]}, {d[0]} km away in a straight line. It is not on the water known to reach here, so confidence is low; position approximate.",
+                      f"Ước tính mượn từ trạm gần nhất: {who[1]}, cách {d[1]} km theo đường chim bay. Trạm không nằm trên nguồn nước được biết là chảy đến đây nên độ tin cậy thấp; vị trí gần đúng.")
     found = line("newspaper reports", "bài báo") if name in NEWSPAPER else line("bulletins", "bản tin")
 
     def one(view, kind):
@@ -406,7 +410,7 @@ def kttv_salinity(db, lat, lon, station=None):
         note = {k: at[k] + peak[k] + (caveat[k] if caveat else "") + month_note[k] for k in ("en", "vi")}
         return dict(months=ms, note=note, station_ppt=ppt, estimate=True, seasons=len(rec), last_year=max(rec),
                     level=salt_level(ppt), max_ppt=ppt, station=name, km=km, partial=bool(part), caveat=caveat,
-                    monthly=station_monthly(db, name, view), **({"far_km": km} if far else {}))
+                    monthly=station_monthly(db, name, view), **({"far_km": km} if far or borrowed else {}), **({"borrowed": True} if borrowed else {}))
     return one(views[0], ("typical", "năm thường")), one(views[1], ("El Niño", "năm El Niño"))
 
 

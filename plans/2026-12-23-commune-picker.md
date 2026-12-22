@@ -15,7 +15,9 @@ The 11 old areas stop being listed; their data stays in `sites.json` for the sou
    null), push. At start, load the communes of saved fields; a saved field on an old area moves to `moved[id]`.
 3. **Picker.** Province, then commune; search without accents; "use my location" (point in `communes.json` rings).
    Area lists show the farmer's own communes plus a button to the picker. Planner map draws the commune outline.
-4. **Unknown salt.** 270 communes have none: every salt figure, strip and tile says "no salt data", never fresh.
+4. **Salt where no station reads the water** (Ken, 23 Dec). Of 270 such communes: 116 past the farthest reported salt count as
+   fresh ("none reported"); 38 borrow the nearest station within 25 km (low confidence); communes within 10 km of an institute
+   sampling point show its latest sample. The other 116 say "no salt data", never fresh.
 5. **Floods.** A plan with rice or an upland crop in a flood month is marked "floods" and ranks after those without;
    a per-field "dyked field" switch turns it off. No flood data: say so.
 6. **Checks.** `tools/check.sh`, `node tools/ui_check.js` for the touched checks, a new `commune` check, phone and
