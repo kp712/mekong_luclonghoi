@@ -39,7 +39,7 @@ const Dash = (() => {
       monthOn: (m) => `Tháng ${m} trên ruộng của bạn`, nextM: (m) => `Tháng ${m}`,
       saltIn: (a, b) => `Nước mặn từ tháng ${a} đến khoảng tháng ${b}`, saltNow: (lv, m) => `Nước đang ${lv}, đến khoảng tháng ${m}`, saltNone: "Chưa thấy mặn từ 4‰ ở ruộng này trong năm", stn: (n, km, low, lent) => `Trạm đo gần nhất: ${n}, cách ${km} km.${lent ? " Trạm mượn, không nằm trên nguồn nước của bạn nên độ tin cậy thấp." : low ? " Xa hơn 25 km nên độ tin cậy thấp." : ""}`,
       est: "Độ mặn là ước tính từ báo cáo trạm đo, không đo bằng vệ tinh. ‰ là gam muối trong một lít nước", ribbonH: "Lịch 12 tháng", tapPlan: "Xem bảng kế hoạch 12 tháng",
-      lvNone: "Chưa thấy mặn", lvNoneS: "dưới 4‰, chưa có số đo chi tiết hơn", lvNoneD: "Số đo chỉ cho biết mức dưới 4‰; chưa nói ngọt hay hơi mặn.",
+      lvInland: "Chưa ghi nhận mặn", saltInland: "Chưa ghi nhận mặn vào xa đến đây trên sông; ở đây không có trạm đo.", lvNone: "Chưa thấy mặn", lvNoneS: "dưới 4‰, chưa có số đo chi tiết hơn", lvNoneD: "Số đo chỉ cho biết mức dưới 4‰; chưa nói ngọt hay hơi mặn.",
       lv: { ngot: "Ngọt", lo: "Hơi mặn", man: "Mặn", unk: "Chưa có số liệu mặn" }, lvL: { ngot: "ngọt", lo: "hơi mặn", man: "mặn" },
       lvD: { ngot: "dưới 1‰: lúa an toàn", lo: "1–2‰: lúa bắt đầu yếu", man: "trên 2‰: lúa giảm năng suất (FAO)", unk: "Chưa có trạm đo nào đại diện cho xã này: hãy đo nước trước khi bơm." },
       clash: (xs) => `Chú ý: lúa gặp nước mặn ở ${xs.join(", ")}. Đo độ mặn trước khi sạ, nước còn mặn thì chờ mưa.`, noClash: "Tốt: lịch này tránh được tháng nước mặn",
@@ -95,7 +95,7 @@ const Dash = (() => {
       monthOn: (m) => `Month ${m} on your field`, nextM: (m) => `Month ${m}`,
       saltIn: (a, b) => `Salty water from month ${a} to about month ${b}`, saltNow: (lv, m) => `Water is ${lv} now, until about month ${m}`, saltNone: "No salt of 4‰ or more seen in this field all year", stn: (n, km, low, lent) => `Nearest salinity station: ${n}, ${km} km away.${lent ? " Borrowed: it is not on your water, so low confidence." : low ? " Over 25 km, so low confidence." : ""}`,
       est: "Salt is an estimate from station reports, not measured by satellite. ‰ means grams of salt per litre of water", ribbonH: "12-month calendar", tapPlan: "See the 12-month plan table",
-      lvNone: "No salt seen", lvNoneS: "under 4‰, no finer reading", lvNoneD: "The data only say below 4‰; they do not say fresh or slightly salty.",
+      lvInland: "No salt reported", saltInland: "No salt reported this far up the river; there is no station here.", lvNone: "No salt seen", lvNoneS: "under 4‰, no finer reading", lvNoneD: "The data only say below 4‰; they do not say fresh or slightly salty.",
       lv: { ngot: "Fresh", lo: "Brackish", man: "Salty", unk: "No salt data" }, lvL: { ngot: "fresh", lo: "brackish", man: "salty" },
       lvD: { ngot: "under 1‰: rice is safe", lo: "1–2‰: rice starts to suffer", man: "over 2‰: rice loses yield (FAO)", unk: "No station speaks for this commune: measure your water before pumping." },
       clash: (xs) => `Careful: crops meet salty water in ${xs.join(", ")}. Measure salt before sowing; wait for rain if it is still salty.`, noClash: "Good: this plan avoids the salty months",
@@ -194,6 +194,7 @@ const Dash = (() => {
   const riverSalt = (id, m, nino) => { if (noSalt(id)) return null; try { return RX.Model.saltAt(id, m, nino, false) || 0 } catch (e) { return 0 } };
   const level = (g) => (g == null ? "unk" : g < 1 ? "ngot" : g < 2 ? "lo" : "man");
   /* g is 0 when no reading reached 4‰: that is a data floor, not a measured fresh (critique 7 F2), so it gets a neutral word */
+  const inland = (id) => !!(siteOf(id) || {}).inland;   /* past the farthest salt: no station, so never "under 4‰" */
   const lvWord = (lv, g) => (!(g > 0) && lv === "ngot" ? T("lvNone") : T("lv")[lv]), lvCls = (lv, g) => (lv === "unk" || (!(g > 0) && lv === "ngot") ? "none" : lv);
   /* a salt figure: the model gives 0 outside the salt months, which reads "< 4‰", never "0,0‰" (as vn.js salTxt); small wraps the unit */
   const ppt = (g, small) => (g == null ? "–" : g > 0 ? nf(g, 1) + (small ? "<small>‰</small>" : "‰") : "< 4‰");
@@ -213,6 +214,7 @@ const Dash = (() => {
   }
   const clashOf = (f, c) => { const nino = isNino(f), out = []; c.months.forEach((code, m) => { if ((code[0] === "R" || code[0] === "U") && level(fieldSalt(f.site, m, nino)) === "man") out.push(lang() === "vi" ? "T" + (m + 1) : new Date(2000, m, 1).toLocaleString("en-US", { month: "short" })) }); return out };
   function saltLine(f) {
+    if (inland(f.site)) return { txt: T("saltInland"), lv: "ngot" };
     const nino = isNino(f), lvs = [...Array(12)].map((_, m) => level(fieldSalt(f.site, m, nino)));
     if (lvs[CM] === "unk") return { txt: T("lvD").unk, lv: "unk" };
     if (lvs.every((x) => x === "ngot")) return { txt: T("saltNone"), lv: "ngot" };
@@ -384,7 +386,7 @@ const Dash = (() => {
       <p class="a-tip">${ic("expand", 14)}${esc(T("tapTile"))}</p>
       <div class="a-grid${dataMore ? " more" : ""}">
         ${tile("job", "a-g5", esc(T("monthOn")(m + 1)), `<p class="a-job">${iconOf(c.months[m])}<b>${esc(d.job)}</b></p><p class="a-mut">${esc(T("nextM")(d.nm + 1))}: ${esc(jobAt(c, d.nm))}</p>`, "")}
-        ${tile("salt", "a-g1", `${esc(T("saltA"))} · ${esc(MS()[m])}`, `${gauge(d.g)}<p class="a-num">${ppt(d.g, 1)}</p><p class="a-mut lv-${lvCls(d.lv, d.g)}">${esc(lvWord(d.lv, d.g))} · ${esc(d.g > 0 || d.lv !== "ngot" ? T("lvD")[d.lv] : T("lvNoneD"))}</p>`, T("est"))}
+        ${tile("salt", "a-g1", `${esc(T("saltA"))} · ${esc(MS()[m])}`, `${gauge(d.g)}<p class="a-num">${ppt(d.g, 1)}</p><p class="a-mut lv-${lvCls(d.lv, d.g)}">${inland(f.site) ? esc(T("saltInland")) : `${esc(lvWord(d.lv, d.g))} · ${esc(d.g > 0 || d.lv !== "ngot" ? T("lvD")[d.lv] : T("lvNoneD"))}`}</p>`, T("est"))}
         ${tile("chart", "a-g2", esc(T("chartH")), lineChart(f), lang() === "vi" ? "Mặn: trạm đo + ERA5 (ước tính) · Mưa: CHIRPS · chạm một tháng để xem" : "Salt: stations + ERA5 (estimate) · Rain: CHIRPS · tap a month to view it")}
         ${d.lv === "unk" ? "" : tile("safe", "a-g3", esc(T("safeH")), `${donut(d.safe, d.crop.length, T("safeL"))}<p class="a-mut">${cropM ? esc((level(fieldSalt(f.site, m, nino)) === "man" ? T("mBad") : T("mOk"))(MS()[m])) : esc(T("mRest")(MS()[m]))}</p>`, T("est"))}
         ${tile("money", "a-g4", esc(T("moneyH")), (d.mon ? `<p class="a-num big">${d.mon.per}<small> ${esc(T("perHaS"))}</small></p>${d.shown ? rangeBar(d.shown) : ""}${two ? two.map((t) => `<p class="a-mut">${esc(t)}</p>`).join("") : d.mon.tot ? `<p class="a-mut">${esc(d.mon.tot)}</p>` : ""}` : `<p class="a-mut">${esc(T("noMoney"))}</p>`) + priceNote(), T("moneySrc"))}
@@ -460,7 +462,7 @@ const Dash = (() => {
     const d = advData(f), { c, s, nino, m } = d, lvCell = (i) => { const g = fieldSalt(f.site, i, nino), lv = level(g); return `<span class="z-lv lv-${lvCls(lv, g)}">${esc(lvWord(lv, g))}</span>` };
     const cropCell = (i) => `<span class="z-crop">${iconOf(c.months[i])}${esc(cropName(c, c.months[i]))}</span>`;
     switch (key) {
-      case "salt": return `<div class="z-hero">${gauge(d.g, true)}<div><p class="a-num big">${ppt(d.g, 1)}</p><p class="z-lvw lv-${lvCls(d.lv, d.g)}">${esc(lvWord(d.lv, d.g))}</p><p class="a-mut">${esc(d.g > 0 || d.lv !== "ngot" ? T("lvD")[d.lv] : T("lvNoneD"))}</p></div></div>
+      case "salt": return `<div class="z-hero">${gauge(d.g, true)}<div><p class="a-num big">${ppt(d.g, 1)}</p><p class="z-lvw lv-${lvCls(d.lv, d.g)}">${esc(inland(f.site) ? T("lvInland") : lvWord(d.lv, d.g))}</p><p class="a-mut">${esc(inland(f.site) ? T("saltInland") : d.g > 0 || d.lv !== "ngot" ? T("lvD")[d.lv] : T("lvNoneD"))}</p></div></div>
         <ul class="z-scale">${["ngot", "lo", "man"].map((x) => `<li class="lv-${x}"><i></i><b>${esc(T("lv")[x])}</b><span>${esc(T("lvD")[x])}</span></li>`).join("")}</ul>
         ${monthTable(f, d, [{ h: T("river"), v: (i) => ppt(riverSalt(f.site, i, nino)) }, { h: T("field"), v: (i) => ppt(fieldSalt(f.site, i, nino)) }, { h: T("tSalt"), v: lvCell }, { h: T("cropH"), v: cropCell }])}
         <p class="a-mut">${lang() === "vi" ? "Trong ruộng = sông × " : "Field = river × "}<b>${d.k == null ? "–" : nf(d.k, 2)}</b> ${esc(s.crops == null ? T("kNone") : T("kWhy")(nf(s.crops, 1)))}</p><p class="a-src">${esc(T("est"))}</p>`;
@@ -998,10 +1000,10 @@ const Dash = (() => {
   }
   /* Salt on Today and behind a shared link. n = Ahead.now(site): a current bulletin gives its own card; otherwise the usual-month estimate, with the reason and any province forecast. */
   const provLine = (p) => p ? `<p class="s-sub"><b>${esc(T("saltProv"))}:</b> ${esc(L(p))}</p><small><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src)}</a></small>` : "";
-  const saltFace = (g, read) => { const lv = level(g); return `<div class="s-row"><span class="s-drop" aria-hidden="true">${ic("drop", 46)}</span><div><b class="s-word">${esc(read ? T("lv")[lv] : lvWord(lv, g))} <small>${read ? nf(g, 1) + "‰" : lv === "unk" ? "" : g > 0 ? ppt(g) : esc(T("lvNoneS"))}</small></b>
+  const saltFace = (g, read, far) => { const lv = level(g); return `<div class="s-row"><span class="s-drop" aria-hidden="true">${ic("drop", 46)}</span><div><b class="s-word">${esc(read ? T("lv")[lv] : far ? T("lvInland") : lvWord(lv, g))} <small>${read ? nf(g, 1) + "‰" : lv === "unk" || far ? "" : g > 0 ? ppt(g) : esc(T("lvNoneS"))}</small></b>
         <span class="s-light" aria-hidden="true"><i class="ngot"></i><i class="lo"></i><i class="man"></i></span></div></div>` };
   const usualSalt = (s, g, txt, n) => `<div class="s-card s-salt lv-${lvCls(level(g), g)}"><span class="s-k">${ic("drop", 18)}${esc(T("waterNow"))}</span>
-        ${n ? `<p class="s-sub s-nobul">${esc(L(n.note))}</p>${provLine(n.province)}` : ""}${saltFace(g)}
+        ${n ? `<p class="s-sub s-nobul">${esc(L(n.note))}</p>${provLine(n.province)}` : ""}${saltFace(g, false, s.inland)}
         <span class="s-sub">${esc(txt)}</span><small>${esc(T("est"))}</small>${stnNote(s) ? `<small class="s-stn">${esc(stnNote(s))}</small>` : ""}</div>`;
   const bulletinSalt = (id, n) => `<div class="s-card s-salt s-bul lv-${level(n.v)}"><span class="s-k">${ic("drop", 18)}${esc(T("saltH"))}</span>
         <span class="s-sub">${esc(L(n.title))}</span>${saltFace(n.v, true)}${n.rows.length > 1 ? `<small>${esc(T("saltHigher"))}</small>` : ""}
@@ -1030,7 +1032,7 @@ const Dash = (() => {
     const n = Ahead.now(f.site), on = n && n.state === "on", salt = on ? bulletinSalt(f.site, n) : usualSalt(x.s, x.g, x.sl.txt, n);
     return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navToday"))}</h2>
       <div class="t-chips"><button type="button" class="t-field" data-dv="fields" aria-label="${esc(f.name)}, ${esc(f.size ? haS(f.size) + " ha" : short(x.s))}"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
-        ${on ? "" : `<span class="t-stat lv-${lvCls(x.lv, x.g)}"><i aria-hidden="true"></i>${esc(lvCls(x.lv, x.g) === "none" ? lvWord(x.lv, x.g) : T("waterW")(lvWord(x.lv, x.g)))}</span>`}</div>
+        ${on ? "" : `<span class="t-stat lv-${lvCls(x.lv, x.g)}"><i aria-hidden="true"></i>${esc(inland(f.site) ? T("lvInland") : lvCls(x.lv, x.g) === "none" ? lvWord(x.lv, x.g) : T("waterW")(lvWord(x.lv, x.g)))}</span>`}</div>
       <p class="t-plan"><span>${esc(T("planL"))}:</span> <b>${esc(L(c.name))}</b></p>
       ${planNo(f)}${floodWarn(f)}${ask}<div class="t-cols">${n ? salt : ""}${ask ? "" : hero(f, c)}${todo(f, x)}
       ${n ? "" : salt}

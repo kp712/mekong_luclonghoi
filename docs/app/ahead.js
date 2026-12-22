@@ -15,15 +15,17 @@ const Ahead = (() => {
     return m1 === m2 ? `${d1}–${d2} ${MON[m2 - 1]}` : `${d1} ${MON[m1 - 1]}–${d2} ${MON[m2 - 1]}`;
   };
   const staleFc = (m, today) => { const [y, mo, d] = ymd(m.to); return Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(y, mo - 1, d) > STALE_DAYS * 864e5 };
+  const LENT = { en: "This station is borrowed from nearby: it is not on the water known to reach here.", vi: "Trạm này mượn từ nơi gần nhất, không nằm trên nguồn nước được biết là chảy đến đây." };
   function salt(siteId, today = new Date()) {
     const J = typeof SITES_JSON !== "undefined" && SITES_JSON, m = J && J.salt_forecast;
     const s = m && J.sites.find((x) => x.id === siteId), f = s && s.salt_forecast;
     if (!f) return null;
     const [y, mo, d] = ymd(m.to), [iy, im, id] = ymd(m.issued);
     if (staleFc(m, today)) return null;
+    const lent = s.water && s.water.borrowed;
     return {
-      en: `KTTV forecast, ${span(m.from, m.to)}: up to ${num(f.ppt)}‰ at ${f.station} station (issued ${id} ${MON[im - 1]} ${iy}).`,
-      vi: `Dự báo KTTV, ${span(m.from, m.to, true)}: tối đa ${num(f.ppt, true)}‰ tại trạm ${f.station} (bản tin ngày ${id}/${im}/${iy}).`,
+      en: `KTTV forecast, ${span(m.from, m.to)}: up to ${num(f.ppt)}‰ at ${f.station} station (issued ${id} ${MON[im - 1]} ${iy}).${lent ? " " + LENT.en : ""}`,
+      vi: `Dự báo KTTV, ${span(m.from, m.to, true)}: tối đa ${num(f.ppt, true)}‰ tại trạm ${f.station} (bản tin ngày ${id}/${im}/${iy}).${lent ? " " + LENT.vi : ""}`,
       risk: m.risk ? { en: `KTTV salt disaster-risk level: ${m.risk}.`, vi: `Cấp độ rủi ro thiên tai do xâm nhập mặn (KTTV): cấp ${m.risk}.` } : null
     };
   }
@@ -107,7 +109,7 @@ const Ahead = (() => {
     if (age < 0 || age > SAMPLE_DAYS * 864e5) return card;
     const val = both((vi) => num(s.ppt, vi) + "‰"), when = both((vi) => span(s.from, s.to, vi)), src = { url: s.url, name: "Viện Kỹ thuật Biển" };
     const by = both((vi) => vi ? "Mẫu nước của Viện Kỹ thuật Biển, vài tuần mới lấy một lần." : "Water sample by the Institute of Coastal and Offshore Engineering, taken every few weeks.");
-    if (card && card.state === "on") {
+    if (card && card.state === "on" && !(card.a && card.a.borrowed)) {  // a local sample replaces a borrowed station's figure
       const k = both((vi) => vi ? `Đo tại ${s.vi}, cách ${num(s.km, true)} km, ${when.vi}` : `Measured at ${s.en}, ${num(s.km)} km away, ${when.en}`);
       return { ...card, v: Math.max(card.v, s.ppt), rows: [...card.rows, { k, v: val }], src,
         note: both((vi) => `${card.note[vi ? "vi" : "en"]} ${by[vi ? "vi" : "en"]}`),
@@ -146,8 +148,8 @@ const Ahead = (() => {
     return {
       state: "on", a, province, url: J.url, v: Math.max(...rows.map((r) => r.v)), rows: rows.map((r) => ({ k: r.k, v: both((vi) => num(r.v, vi) + "‰") })),
       title: both((vi) => (vi ? `Trạm ${a.station}, ${a.vi}, cách ${num(a.km, true)} km` : `${a.station} station, ${a.en}, ${num(a.km)} km away`)),
-      note: both((vi) => `${issued[vi ? "vi" : "en"]}. ${a.borrowed ? (vi ? "Trạm này mượn từ nơi gần nhất, không nằm trên nguồn nước được biết là chảy đến đây. " : "This station is borrowed from nearby: it is not on the water known to reach here. ") : ""}${vi ? "Đây là nước sông hoặc kênh tại trạm, không phải ruộng của bạn." : "This is the river or canal at the station, not your field."}`),
-      share: both((vi) => `${vi ? "Độ mặn tại trạm" : "Salt at"} ${a.station}${vi ? ` (${a.vi})` : ` station (${a.en})`}. ${rows.map((r) => `${r.k[vi ? "vi" : "en"]}: ${num(r.v, vi)}‰`).join(". ")}. ${issued[vi ? "vi" : "en"]}.`)
+      note: both((vi) => `${issued[vi ? "vi" : "en"]}. ${a.borrowed ? (vi ? LENT.vi : LENT.en) + " " : ""}${vi ? "Đây là nước sông hoặc kênh tại trạm, không phải ruộng của bạn." : "This is the river or canal at the station, not your field."}`),
+      share: both((vi) => `${vi ? "Độ mặn tại trạm" : "Salt at"} ${a.station}${vi ? ` (${a.vi})` : ` station (${a.en})`}. ${rows.map((r) => `${r.k[vi ? "vi" : "en"]}: ${num(r.v, vi)}‰`).join(". ")}. ${issued[vi ? "vi" : "en"]}.${a.borrowed ? " " + (vi ? LENT.vi : LENT.en) : ""}`)
     };
   }
   return { salt, saltNone, advice, planting, outlook, price, now };

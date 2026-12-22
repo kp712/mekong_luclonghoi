@@ -8,7 +8,7 @@ import pathlib
 import re
 import statistics
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 
 import hls
 import floods
@@ -715,7 +715,10 @@ def confidence(rot, nd, sal, not_here, elnino=False):
         why.append(line("No satellite greenness (NDVI) record for this place yet.", "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."))
     elif (set(nd["bare_months"]) | set(nd.get("hls_bare_months", ()))) & {2, 3, 4} and rot["id"] in ("rice_upland", "salt_tolerant"):
         conf += 1  # team rule: the dry-season gap this option needs already exists (bare in MODIS or in 30 m HLS)
-    if sal.get("far_km"):  # a point 25-50 km from its station: an estimate, never above Low (Ken, 6 Dec 2026)
+    if sal.get("borrowed"):
+        why.append(line(f"The salt station is borrowed, {km_text(sal['km'])} km away and not on this place's water, so confidence is low.",
+                        f"Trạm đo mặn là trạm mượn, cách {vi_num(km_text(sal['km']))} km và không nằm trên nguồn nước ở đây, nên độ tin cậy thấp."))
+    elif sal.get("far_km"):  # a point 25-50 km from its station: an estimate, never above Low (Ken, 6 Dec 2026)
         why.append(line(f"The salinity estimate comes from a station {km_text(sal['far_km'])} km away, so confidence is low.", f"Ước tính độ mặn lấy từ trạm cách {vi_num(km_text(sal['far_km']))} km nên độ tin cậy thấp."))
     if sal["level"] == UNKNOWN:
         conf -= 1
@@ -836,10 +839,13 @@ def make_card(rot, clim, nd, sal, elnino=False):
 
     # Salinity: local estimate, never satellite
     risk = sal["level"]  # the El Niño view passes the El Niño seasons' salinity
-    not_here = risk == "low" and rot.get("needs_brackish", False)
+    not_here = risk == "low" and rot.get("needs_brackish", False) and not sal.get("borrowed")  # a borrowed station is no proof of fresh water
     if risk == UNKNOWN and rot.get("needs_brackish"):
         risks.insert(0, line("No salinity estimate here: check that brackish water reaches your field before stocking shrimp.",
                              "Chưa có ước tính độ mặn ở đây: hãy kiểm tra nước lợ có vào được ruộng của bạn không trước khi thả tôm."))
+    if sal.get("borrowed") and rot.get("needs_brackish"):
+        risks.insert(0, line("The salt figure is borrowed from another water: check that brackish water reaches your field before stocking shrimp.",
+                             "Số liệu mặn mượn từ nguồn nước khác: hãy kiểm tra nước lợ có vào được ruộng của bạn không trước khi thả tôm."))
     if risk == "high" and rot.get("needs_brackish"):
         why.append(sourced(line("High salinity estimate here: this option is designed for salty dry seasons.",
                                 "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn."), salinity.sources_of(sal)))
@@ -1096,16 +1102,19 @@ def for_communes(now, communes, picks):
             now["samples"][i] = dict(now["samples"][a], km=round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], point[a]["lat"], point[a]["lon"]), 1))
     rounds = json.loads((RAW / "institute_water.json").read_text(encoding="utf-8"))["rounds"]
     points = json.loads((HERE / "salt_stations.json").read_text(encoding="utf-8"))["points"]
-    measured = {p: a for p, a in points.items() if any(p in r["ppt"] for r in rounds)}
+    newest = {p: max(r["to"] for r in rounds if p in r["ppt"]) for p in points if any(p in r["ppt"] for r in rounds)}
+    lately = str(date.fromisoformat(max(newest.values())) - timedelta(days=30))  # the app hides older samples
     near = {}
     for i, (station, why) in picks.items():
         if i in now["samples"] or (station and match_salt.BORROWED not in why):
             continue
         at = communes[i]
-        km, p = min((salinity.km_between(at["lat"], at["lon"], a["lat"], a["lon"]), p) for p, a in measured.items())
-        if km <= SAMPLE_KM:
-            a = measured[p]
-            near[i] = {"point": p, "lat": a["lat"], "lon": a["lon"], "en": f"sampling point {a['name']}", "vi": f"điểm lấy mẫu {a['name']}"}
+        close = [(newest[p] < lately, salinity.km_between(at["lat"], at["lon"], points[p]["lat"], points[p]["lon"]), p) for p in newest]
+        close = [x for x in close if x[1] <= SAMPLE_KM]
+        if close:
+            p = min(close)[2]
+            a = points[p]
+            near[i] = {"point": p, "lat": a["lat"], "lon": a["lon"], "en": f"sampling point at {a['en']}", "vi": f"điểm lấy mẫu {a['name']}"}
     now["samples"].update(salt_samples([dict(communes[i], id=i) for i in near], near, rounds))
     now["province"] = [dict(p, areas=p["areas"] + [i for i, a in areas.items() if a in p["areas"]]) for p in now["province"]]
     return now

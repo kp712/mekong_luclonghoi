@@ -79,7 +79,7 @@ return pyRound(clamp(1 + 4 * (1 - (rice * (1 - SITES_JSON.pest_rule.break_weight
 }
 function evaluate(siteId, view, months, crop) {
 const v = B.sites[siteId][view], salt = v.salt, saltIdx = salt.map(m => m - 1);
-const hasS = months.includes("S"), notHere = v.level === "low" && hasS;  // build.py make_card not_here
+const hasS = months.includes("S"), notHere = v.level === "low" && !v.borrowed && hasS;  // build.py make_card not_here
 const allS = months.map((c, i) => c === "S" ? i : -1).filter(i => i >= 0);
 const seasons = runs(months).filter(([c]) => c !== "-").map(([code, idx]) => ({ code, kind: code[0], idx, start: idx[0] + 1,
 key: profitKey(code, idx[0] + 1, hasS, crop), short: idx.length < minMonths(code), allS, salty: idx.filter(i => salt.includes(i + 1)) }));

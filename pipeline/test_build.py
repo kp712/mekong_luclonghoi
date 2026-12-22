@@ -1540,11 +1540,17 @@ def test_salt_card_js():
       samples: { vinh_loi: { en: "Cầu Sập sluice", vi: "cống Cầu Sập", km: 8.6, from: "2027-02-02", to: "2027-02-04", ppt: 0, url: "u" },
         tran_de: { en: "Test sluice", vi: "cống thử", km: 2, from: "2027-02-02", to: "2027-02-04", ppt: 6, url: "u" },
         gia_rai: { en: "Test sluice", vi: "cống thử", km: 2, from: "2027-03-02", to: "2027-03-04", ppt: 1, url: "u" } } };
-    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
+    const S = sites();
+    S.sites.push({ id: "lent", water: { station: "Trần Đề", en: "Hậu River", vi: "sông Hậu", km: 12, borrowed: true }, salinity: {} });
+    S.sites.push({ ...S.sites.at(-1), id: "lent2" });
+    J.stations = { "Trần Đề": { max: 20, next: 21 } };
+    J.samples.lent = { en: "sampling point at Test canal", vi: "điểm lấy mẫu kênh thử", km: 5, from: "2027-02-02", to: "2027-02-04", ppt: 0.1, url: "u" };
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: S, SALT_NOW: J });
     const at = (id, y, m, d) => ctx.Ahead.now(id, new Date(y, m - 1, d));
     console.log(JSON.stringify({ on: at("tran_de", 2027, 2, 12), last: at("tran_de", 2027, 3, 6), old: at("tran_de", 2027, 3, 7), summer: at("tran_de", 2027, 7, 1),
       none: at("nga_nam", 2027, 2, 12), gap: at("long_phu", 2027, 2, 12), prov: at("ba_tri", 2027, 3, 30), provOld: at("ba_tri", 2027, 3, 31), provOther: at("tran_de", 2027, 3, 30),
-      sample: at("vinh_loi", 2027, 3, 6), sampleGone: at("vinh_loi", 2027, 3, 7), sampleEarly: at("vinh_loi", 2027, 2, 3), sampleRiver: at("gia_rai", 2027, 3, 7) }));
+      sample: at("vinh_loi", 2027, 3, 6), sampleGone: at("vinh_loi", 2027, 3, 7), sampleEarly: at("vinh_loi", 2027, 2, 3), sampleRiver: at("gia_rai", 2027, 3, 7),
+      lent: at("lent", 2027, 2, 12), lentOnly: at("lent2", 2027, 2, 12) }));
     """
     r = node_eval(js)
     on = r["on"]
@@ -1562,6 +1568,9 @@ def test_salt_card_js():
     assert r["old"]["state"] == "old" and "10 Feb 2027" in r["old"]["note"]["en"] and r["summer"] is None, r
     assert r["none"]["state"] == "nostation" and r["gap"]["state"] == "nostation", r  # no matched station, or none of its values in the bulletin
     assert r["prov"]["province"] and not r["provOld"]["province"] and not r["provOther"]["province"], r  # 10 days, listed areas only
+    # a borrowed station: a local sample is the card on its own, and the station's own card and shared text say it is borrowed
+    assert r["lent"]["v"] == 0.1 and r["lent"]["title"]["en"] == "Sampling point at Test canal, 5.0 km away" and len(r["lent"]["rows"]) == 1, r["lent"]
+    assert r["lentOnly"]["v"] == 21 and "borrowed" in r["lentOnly"]["share"]["en"] and "borrowed" in r["lentOnly"]["note"]["en"], r["lentOnly"]
 
 
 def test_planting_window_stale():
@@ -1714,7 +1723,8 @@ def test_commune_places():
             assert all(c["confidence"] == "low" and c["scores"].get("salt") is not None for c in r["cards"] if c.get("confidence")), i
         if match_salt.BORROWED in why:  # a borrowed station: always Low confidence, and the text says borrowed
             assert r["salinity"]["borrowed"] and r["water"]["borrowed"] and r["salinity"]["km"] <= build.SALT_KM, i
-            assert all(c["confidence"] == "low" for c in r["cards"] if c.get("confidence")) and any("borrowed" in s["en"] for s in r["summary"]), i
+            assert all(c["confidence"] == "low" and not c["not_here"] for c in r["cards"] if c.get("confidence")) and any("borrowed" in s["en"] for s in r["summary"]), i
+            assert all(any("borrowed" in w["en"] for w in c["why"] + c["risks"]) for c in r["cards"] if c.get("confidence")), i
         for cards in (r["cards"], r["elnino"]["cards"]):
             assert len(cards) == len(rot) - fresh and any(c["id"] in brackish for c in cards) != fresh, i
         assert len(r["climate"]["et0_mm"]) == 12 and len(gzip.compress(json.dumps(r, ensure_ascii=False).encode("utf-8"))) < 25_000, i

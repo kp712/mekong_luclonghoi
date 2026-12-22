@@ -14,7 +14,7 @@ const SiteData = (() => {
   const card = (c) => (c.variants ? { id: c.id, kind: c.kind, variants: map(c.variants, card), crop_default: c.crop_default } : pick(c, CARD_KEYS));
   const line = (x) => ({ en: x.plain ? x.plain.en : x.en, vi: x.plain ? x.plain.vi : x.vi, full: { en: x.en, vi: x.vi }, salt: !!x.salt, src: x.src });
   const view = (v, base) => ({ rain: v.climate.rain_mm, climate: pick(v.climate, ["rain_min_mm", "rain_max_mm"]), et0: v.climate.et0_mm, ndvi: v.ndvi && v.ndvi.monthly,
-    crops: (v.ndvi && v.ndvi.crops_per_year) ?? (base && base.ndvi && base.ndvi.crops_per_year),   /* El Niño view: the satellite crop count of the area */ salt: v.salinity.months, level: v.salinity.level, inland: v.salinity.inland, saltNote: v.salinity.note, summary: (v.summary || []).map(line), cards: (v.cards || []).map(card) });
+    crops: (v.ndvi && v.ndvi.crops_per_year) ?? (base && base.ndvi && base.ndvi.crops_per_year),   /* El Niño view: the satellite crop count of the area */ salt: v.salinity.months, level: v.salinity.level, inland: v.salinity.inland, borrowed: v.salinity.borrowed, saltNote: v.salinity.note, summary: (v.summary || []).map(line), cards: (v.cards || []).map(card) });
   function app(J) {
     return {
       sites: J.sites.map((s) => Object.assign({ id: s.id, lat: s.lat, lon: s.lon, name: s.name, former: s.former, former_name: s.former_name, stn: s.salinity.station ? { name: s.salinity.station, km: s.salinity.km, far: !!s.salinity.far_km, borrowed: !!s.salinity.borrowed } : null, flood: s.flood_months, outline: s.outline }, view(s), s.elnino ? { el: view(s.elnino, s) } : {})),
@@ -36,7 +36,7 @@ const SiteData = (() => {
       outlook: tx(J.outlook.text),
       sites: J.sites.map((s) => {
         const sal = s.salinity;
-        return { id: s.id, lat: s.lat, lon: s.lon, name: tx(s.name), salt: sal.months, level: sal.level, saltNote: tx(sal.note || {}),
+        return { id: s.id, lat: s.lat, lon: s.lon, name: tx(s.name), salt: sal.months, level: sal.level, inland: sal.inland, borrowed: sal.borrowed, saltNote: tx(sal.note || {}),
           rain: s.climate.rain_mm, et0: s.climate.et0_mm, crops: s.ndvi && s.ndvi.crops_per_year, clay: s.soil && s.soil.clay_pct,
           cards: s.cards.map(one).filter((c) => c.scores).map((c) => ({ id: c.id, kind: c.kind, name: tx(c.name), cal: tx(c.calendar || {}), months: c.months, scores: c.scores,
             conf: c.confidence, pros: (c.benefits || []).slice(0, 2).map(tx), cons: (c.risks || []).slice(0, 2).map(tx), water: c.water_mm })),
@@ -93,7 +93,7 @@ const Areas = (() => {
   const get = (id) => { const url = "data/communes/" + encodeURIComponent(id) + ".json"; return SiteData.get(url).then((j) => { keep(url, j); return j.place }) };
   const picked = () => Prefs.getJson("mre-communes", []);
   const forLab = (s) => { if (typeof BUILDER === "undefined") return;
-    const view = (c, sal) => ({ rain: c.rain_mm, et0: c.et0_mm, hot: c.hot_days, salt: sal.months, ppt: sal.station_ppt, max_ppt: sal.max_ppt, level: sal.level });
+    const view = (c, sal) => ({ rain: c.rain_mm, et0: c.et0_mm, hot: c.hot_days, salt: sal.months, ppt: sal.station_ppt, max_ppt: sal.max_ppt, level: sal.level, borrowed: sal.borrowed });
     BUILDER.sites[s.id] = { typical: view(s.climate, s.salinity), elnino: view(s.elnino.climate, s.elnino.salinity) };
   };
   function add(place) {

@@ -441,7 +441,7 @@ function seasonChecks(s, sz) {
   if (!s) return [];
   const vi = lang === "vi", S = t("seasons"), salt = (V(s).salt || s.salt || []), out = [], area = shortName(s);
   const mm = (a) => a.map(m => (vi ? "T" + m : t("monthsLong")[m - 1])).join(", ");
-  const sluice = s.level === "low", noData = s.level === "unknown";
+  const sluice = s.level === "low" && !s.borrowed && !s.inland, noData = s.level === "unknown";
   if (noData && sz.some(c => c !== "-")) out.push({ ok: false, t: t("saltUnk") });
   sz.forEach((c, i) => {
     if (noData) return;   /* nothing to say about salt months: never "usually fresh" */
