@@ -15,6 +15,7 @@ import numpy as np
 import appeears
 import build
 import coverage
+import fetch_cells
 import fetch_chirps
 import fetch_gpm
 import fetch_hlsvi
@@ -1009,6 +1010,58 @@ def test_floods():
     assert len(rows) == 12 and (1, 1) not in set(zip(rows.tolist(), cols.tolist()))
     months = [floods.flood_months(v) for v in shares.values()]
     assert 170 <= sum(bool(m) for m in months) <= 195 and 105 <= sum(m is None for m in months) <= 130
+
+
+def test_cell_weather():
+    """data/raw/cell_weather.json.gz (pipeline/fetch_cells.py): every commune has its two grid cells over the whole PERIOD,
+    and where a pin's API weather used the same ERA5 cell, the sums computed here agree with it."""
+    # FAO-56 example 19: 16.22 N, 16.25 W, 1 October, the hour 15:00-16:00 UTC: Ra = 3.54 MJ/m2
+    hour = np.array([np.datetime64("2001-10-01T16", "h").astype(int)])
+    assert abs(fetch_cells.radiation_outside(hour, np.array([16.2167]), np.array([-16.25]))[0, 0] - 3.543) < 0.03
+    data = json.loads(gzip.decompress(fetch_cells.OUT.read_bytes()))
+    com = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    assert set(data["communes"]) == set(com) and data["source"]["hot_c"] == build.PESTS["shrimp"]["hot_c"]
+    have = sorted(next(iter(data["era5"].values())))
+    # PERIOD rolls on with the pins' refresh; this file is refetched by hand, so only ask for the months it holds
+    assert have[-1] >= "2025-11" and not any(fetch_cells.gaps(data[k][c], f"{have[-1]}-28")
+                                             for k in ("era5", "era5_land") for c in data[k])
+    start, end = build.PERIOD
+    months = [m for m in have if f"{start:%Y-%m}" <= m <= f"{end:%Y-%m}"]
+    for era5, land in data["communes"].values():
+        assert era5 in data["era5"] and land in data["era5_land"], (era5, land)
+    assert fetch_cells.final("year_2001", date(2026, 1, 1)) and fetch_cells.final("chunk_904", date(2026, 1, 1))
+    assert not fetch_cells.final("chunk_990", date(2026, 12, 20))
+    sea = set(data["source"]["era5_sea"])
+    checked = 0
+    for p in build.sites.points():  # the same coarse cell as the API picks, land before sea
+        w = build.read_weather(p["id"])
+        rows, cols = fetch_cells.box(0.25)
+        land = np.array([[fetch_cells.cell_key("copernicus_era5", (r, c)) not in sea for c in range(cols.stop - cols.start)]
+                         for r in range(rows.stop - rows.start)])
+        mine = fetch_cells.cell_key("copernicus_era5", fetch_cells.nearest("copernicus_era5", p["lat"], p["lon"], land))
+        assert mine == "{:.2f},{:.2f}".format(*w["source"]["cells"]["era5"]), (p["id"], mine)
+        lat, lon = w["source"]["cells"]["era5"]
+        ours = data["era5"].get(f"{lat:.2f},{lon:.2f}")
+        if not ours:
+            continue
+        checked += 1
+        api = {}
+        for i, d in enumerate(w["daily"]["time"]):
+            if d[:7] not in months:
+                continue
+            s = api.setdefault(d[:7], [0, 0, 0])
+            s[0] += w["daily"]["et0"][i]
+            s[1] += w["daily"]["tmax"][i]
+            s[2] += (w["daily"]["tmax_land"][i] or 0) >= data["source"]["hot_c"]
+        for m in months:  # month by month, so a shifted or misread archive file cannot average out
+            days, et0, tmax, _ = ours[m]
+            assert abs(et0 / api[m][0] - 1) < 0.02 and abs(tmax - api[m][1]) / days < 0.3, (p["id"], m, ours[m], api[m])
+        a, b = w["source"]["cells"]["era5_land"]
+        hot = data["era5_land"].get(f"{a:.2f},{b:.2f}")
+        if hot:  # a few days fewer than the API, which warms low ground a little for its height
+            n = sum(api[m][2] for m in months)
+            assert abs(sum(hot[m] for m in months) - n) <= 0.15 * n + 3, (p["id"], n)
+    assert checked >= 10, checked
 
 
 def test_outlines():
