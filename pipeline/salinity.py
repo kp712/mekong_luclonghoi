@@ -24,7 +24,9 @@ SALT_HIGH, SALT_MED = 15, 4  # ‰ cut-offs of the salinity level rule (see sali
 SALT_SEASONS = (1999, 2026)
 SALT_KM = 25  # a province point takes its nearest KTTV station's salinity only this close (km, team rule); else no estimate
 SALT_EST_KM = 50  # from SALT_KM to here a point takes its nearest station's salinity as a Low-confidence estimate (far_km), 6 Dec 2026 (Ken)
-WINDOW_FROM = ("namb_map", "camau_notice", "kg_survey")  # kttv_stations.json "from" of stations with short windows, not seasons
+# kttv_stations.json "from" of stations with short windows, not seasons. odv_only: Đồng Tâm and Xẻo Rô have only the 2021-22 file (January-March);
+# serving a place from Đồng Tâm's one season would take Vĩnh Long's estimate away.
+WINDOW_FROM = ("namb_map", "camau_notice", "kg_survey", "odv_only")
 UNKNOWN = "unknown"  # salinity level of a place with no salinity estimate (the province averages): salt is not assessed there# The 24 full Dec-Nov seasons where NASA POWER, NASA GPM and NASA MODIS all have data; data/raw holds longer records.
 SALT_ELNINO = {int(r[1]) for r in (ln.split() for ln in (RAW / "roni.txt").read_text(encoding="utf-8").splitlines())
                if r[:1] == ["DJF"] and float(r[2]) >= 0.5}
@@ -51,7 +53,7 @@ ODV_ENDS = ("01-10", "01-20", "01-31", "02-10", "02-20", "02-28", "03-10", "03-2
 def odv_bulletins(stations):
     """Open Development Vietnam's station maxima of 1 Jan-31 Mar 2021 and 2022 (CC BY-SA: its file is kept unchanged, on its own),
     shaped like bulletins: {period's last day: {url, readings}}. A blank year cell is in the 2021 block. A station with no position
-    on file (Đồng Tâm, Xẻo Rô) is left out."""
+    on file is left out."""
     rows = csv.reader((RAW / "odv_saline_intrusion_2021_2022.csv").read_text(encoding="utf-8-sig").splitlines())
     out = {}
     for r in list(rows)[1:]:

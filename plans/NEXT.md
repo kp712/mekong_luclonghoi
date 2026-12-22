@@ -16,7 +16,7 @@ Plan doc: https://claude.ai/artifact/E4nE45QDwA2igPYkCJ2XGW (approved). In this 
 3. Next crop and sowing date, early March.
 
 ## Salt station records (22 Dec)
-- `research/salt-stations.md` lists the networks and where their records are. The irrigation institute's samples are in (Ngã Năm, Vĩnh Lợi, Giá Rai; `pipeline/fetch_institute.py`). Not yet seen: the daily GitHub run reaching marinemekong.com (first run 23 Dec). The other networks are not in the app.
+- `research/salt-stations.md` lists the networks and where their records are. The irrigation institute's samples are in (Ngã Năm, Vĩnh Lợi, Giá Rai; `pipeline/fetch_institute.py`). Not yet seen: the daily GitHub run reaching marinemekong.com (first run 23 Dec). The Tiền Giang company's daily report is collected (`data/raw/tiengiang_water.json`, shown nowhere until Tiền Giang places are in the app; first GitHub run not yet seen). The other networks are not in the app.
 
 ## Critique 7 leftovers
 - B7: English descriptors inside Vietnamese evidence lines (not located yet).

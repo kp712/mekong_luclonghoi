@@ -13,7 +13,7 @@ Asked: are these worth adding to the app, with Rynan set aside? Raw quotes: `dat
 
 - 60 rows, 444 readings. Two 2022 columns are empty (21-28 Feb, 21-31 Mar); some 2022 river names are wrong; some Year cells are blank.
 - Against the Sóc Trăng paper's table: 7 of 10 station-years identical. The other 3 are lower, explained by April peaks or the empty February column.
-- Has Đồng Tâm (2021 only) and Xẻo Rô, which have no position on file, so the app still leaves them out.
+- Has Đồng Tâm (2021 only) and Xẻo Rô, added later the same day with the official positions of Decision 289 (Ken's choice), map colour only: serving places from Đồng Tâm's one season removed Vĩnh Long's estimate.
 - At Cầu Nối it reads 6.8‰ and 3.2‰ on 10 and 28 Feb 2022, where the hand-typed KTTV Nam Bộ maps read 14.3‰ and 11.4‰. The map value is the one used.
 - Added as extra bulletin readings: no salinity level changes. Gành Hào, Cầu Quan, Sơn Đốc and Sông Đốc salt months move to start in January, which changes Giá Rai, Cầu Kè, Ba Tri, Trần Văn Thời and U Minh (also some province points). 3 of 132 plan rankings change (site × year type × goal × brackish water).
 - Why January is missing now: the 2024 and 2026 January-February bulletins are not online, so those months have one season only.
