@@ -1265,6 +1265,24 @@ def test_salt_forecast_parse():
     assert fetch_salinity_vietnam.parse_forecast(p2, names)["from"] == "2026-05-25"
 
 
+def test_salt_now():
+    """The salt card's file: every pin is in the station list, matched stations have coordinates, and each area carries its own
+    station's measured and forecast highest values from the newest bulletin, or nothing."""
+    db = salinity.DATA
+    assert set(db["areas"]) == {s["id"] for s in build.SITES} and all(m is None or m["station"] in db["stations"] for m in db["areas"].values())
+    assert fetch_salinity_vietnam.measured_period([{"text": "Bảng 1. Bảng độ mặn cao nhất từ ngày 21-31/5/2026"}]) == {"from": "2026-05-21", "to": "2026-05-31"}
+    assert fetch_salinity_vietnam.measured_period([{"text": "Bảng 1. Bảng độ mặn cao nhất từ ngày 25/12-03/1/2027"}]) == {"from": "2026-12-25", "to": "2027-01-03"}
+    build.build()
+    now = json.loads(build.NOW_OUT.read_text(encoding="utf-8"))
+    raw = json.loads((build.RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))
+    fc = raw["forecast"]
+    assert now["issued"] == fc["issued"] and now["measured"] == fc["measured"] and now["forecast"]["to"] == fc["to"]
+    a = now["areas"]
+    assert a["nga_nam"] is None and a["vinh_loi"] is None and a["u_minh"] is None
+    assert a["vinh_chau"]["station"] == "Trần Đề" and a["vinh_chau"]["next"] == fc["stations"]["Trần Đề"]
+    assert a["tran_de"]["max"] == raw["bulletins"][fc["issued"]]["readings"]["Trần Đề"] and a["tran_de"]["en"] == "Hậu River"
+
+
 def test_salt_forecast_in_build():
     """sites.json carries the forecast meta and, per pin and province point, the nearest station's value within 25 km (or none)."""
     build.build()
@@ -1273,7 +1291,7 @@ def test_salt_forecast_in_build():
     assert d["salt_forecast"] == {k: v for k, v in fc.items() if k != "stations"} and "stations" not in d["salt_forecast"]
     got = {s["id"]: s["salt_forecast"] for s in d["sites"]}
     assert got["tran_de"] == {"station": "Trần Đề", "km": got["tran_de"]["km"], "ppt": fc["stations"]["Trần Đề"]} and got["tran_de"]["km"] <= salinity.SALT_KM
-    assert got["nga_nam"] is None  # no KTTV station within 25 km
+    assert got["nga_nam"] is None  # no station reads its water (salt_stations.json)
     for s in d["sites"]:
         assert s["salt_forecast"] == salinity.forecast_at(s)
     far = salinity.forecast_at({"lat": 21.03, "lon": 105.85})  # Hà Nội

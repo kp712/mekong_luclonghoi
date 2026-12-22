@@ -31,6 +31,7 @@ BUILDER_OUT = ROOT / "docs" / "app" / "builder.js"  # the Plan Lab's constants (
 PROV_OUT = ROOT / "docs" / "data" / "provinces.json"  # the 6 provinces and their 14 province points (the map)
 MODEL_OUT = ROOT / "docs" / "data" / "salt_model.json"  # the salt map's model fill (pipeline/salt_model.py), read by vn.js
 CELLS_OUT = ROOT / "docs" / "data" / "salt_cells.json"  # the salt map's cell states (pipeline/salt_cells.py), read by vn.js
+NOW_OUT = ROOT / "docs" / "data" / "salt_now.json"  # the salt card's small file (salt_now), served network-first by sw.js
 
 # Canal water of a rotation (FAO Manual 3 section 4.4, month by month): crop water use (FAO-56 Table 12 crop factor x ET0),
 # plus for flooded rice 200 mm to soak the soil the month before sowing, a 100 mm water layer at sowing and 4 mm/day seepage
@@ -982,6 +983,21 @@ def salt_wet():
     return {k: rule[k] for k in ("months", "km", "source")}
 
 
+def salt_now(db, sites, province_items):
+    """The salt card's small file (docs/data/salt_now.json): the newest KTTV bulletin's measured and forecast highest salinity
+    at each area's station (salt_stations.json), and the hand-kept province forecasts."""
+    fc = db.get("forecast")
+    out = {"issued": None, "url": None, "measured": None, "forecast": None, "areas": {}, "province": province_items}
+    if not fc:
+        return out
+    readings = db["bulletins"].get(fc["issued"], {}).get("readings", {})
+    out.update(issued=fc["issued"], url=fc.get("url"), measured=fc.get("measured"), forecast={k: fc[k] for k in ("from", "to", "risk")})
+    for s in sites:
+        m, f = db["areas"].get(s["id"]), salinity.forecast_at(s, db)
+        out["areas"][s["id"]] = m and {**m, "km": f["km"] if f else None, "max": readings.get(m["station"]), "next": f and f["ppt"]}
+    return out
+
+
 def write_dated(path, data):
     """Write data under today's "generated" date, but keep the old date when nothing else changed (no date-only diffs)."""
     data = json.loads(json.dumps({"generated": date.today().isoformat(), **data}))
@@ -1130,6 +1146,8 @@ def build():
                            "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "provinces": provinces,
                            "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_est_km": salinity.SALT_EST_KM, "salt_fresh": salt_fresh(), "salt_wet": salt_wet()})
     print("wrote", PROV_OUT, len(provinces), "provinces,", len(places), "province points")
+    write_dated(NOW_OUT, salt_now(salinity.DATA, sites, json.loads((HERE / "province_forecast.json").read_text(encoding="utf-8"))))
+    print("wrote", NOW_OUT)
     fill = salt_model.export(salt_model.model(salinity.DATA))
     write_dated(MODEL_OUT, fill)
     print("wrote", MODEL_OUT)
