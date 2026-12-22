@@ -26,6 +26,7 @@ import floods
 import hls
 import limits
 import make_outlines
+import match_salt
 import salinity
 import salt_cells
 import salt_model
@@ -2338,6 +2339,33 @@ def test_camau_notices():
     assert exp["Tân Ân"]["window"] and [i for i, v in enumerate(mon) if v is not None] == [4, 5, 6, 7] and max(mon[4:8]) == 33.0
     for n in places:
         assert salinity.nearest_station(salinity.DATA, st[n]["lat"], st[n]["lon"])[0] not in places, n
+
+
+def test_match_salt_rule():
+    """A commune reads a station on the river its water comes from: a district Ken matched wins, then fresh, no river near, no station on
+    that river, past its reported salt, and last the nearest station on the same river (not the nearest station of all)."""
+    segments = {"Hậu": [([106.0, 9.5], [106.0, 10.5])], "Ba Lai": [([106.5, 9.5], [106.5, 10.5])]}
+    by_river = {"Hậu": {"near": (9.6, 106.0), "far": (10.4, 106.0)}, "Ba Lai": {}}
+    ring = [[105.9, 9.55], [106.1, 9.55], [106.1, 9.65], [105.9, 9.65]]
+    run = lambda lat, lon, areas={}, reach=200, by_reach={}: match_salt.match(
+        lat, lon, segments, by_river, {"d": ring}, areas, reach, [(9.5, 106.0, 0)], by_reach)[0]
+    assert run(9.7, 106.01) == "near" and run(10.3, 106.01) == "far"
+    assert run(9.6, 106.01, areas={"d": {"station": "other"}}) == "other" and run(9.6, 106.01, areas={"d": None}) is None
+    assert run(10.3, 106.01, reach=20) is None, "fresh"
+    assert run(10.0, 106.25) is None, "no river within WATER_KM"
+    assert run(10.0, 106.49) is None, "no station on the Ba Lai"
+    assert run(10.3, 106.01, by_reach={"Hậu": (20, [(9.5, 106.0, 0)])}) is None, "past the reach reported on this river"
+    shared = [([106.0, 9.5], [106.0, 10.5])]
+    both = {"Hậu": {"far": (10.4, 106.0)}, "Ba Lai": {"near": (9.6, 106.0)}}
+    assert match_salt.match(9.7, 106.01, {"Hậu": shared, "Ba Lai": shared}, both, {}, {}, 200, [(9.5, 106.0, 0)], {})[0] == "near", "a shared stretch"
+
+
+def test_commune_salt_list():
+    """The draft list covers every commune and names only stations the rule may use (or one of Ken's district matches)."""
+    out = json.loads(match_salt.OUT.read_text(encoding="utf-8"))["communes"]
+    communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    known = {n for v in match_salt.stations().values() for n in v} | {m["station"] for m in salinity.DATA["areas"].values() if m}
+    assert set(out) == set(communes) and {v[0] for v in out.values()} - {None} <= known
 
 
 if __name__ == "__main__":
