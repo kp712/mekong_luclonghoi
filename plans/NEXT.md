@@ -9,6 +9,12 @@ Plan doc: https://claude.ai/artifact/7GK4FrjVSczebJ9JxJoxFR . One PR per stage, 
 4. Faster first screen on slow phones (done in a small form: minified data JSON, scripts preloaded beside the data, first-visit message; headless Chromium at 4x CPU: 400 kbps first use 16.5 s to 14.9 s, 1.6 Mbps 5.2 s to 4.6 s, first paint unchanged, 726 KB to 676 KB). 22 Dec: the service worker now registers after the app is up, so its offline download no longer shares the link with the first screen (400 kbps with the worker on: 16.5 s to 14.0 s). Left: first use is bandwidth-bound (about 280 KB of JS and 66 KB of CSS, gzip). Next real cut needs a minify/bundle build step or lazy-loading Leaflet, the Delta map and the Plan Lab (risky: load order is coupled through `AppReady`).
 5. Done: feedback button (More > "Góp ý, báo lỗi" opens a prefilled GitHub issue; Ken chose GitHub Issues only, 16 Dec) and the opt-in counter plumbing (`Prefs.count/countOn/setCount`, events open/share/print; the Settings switch stays hidden while `Prefs.countUrl` in `docs/app/prefs.js` is empty). Open: Ken picks a cookieless service (GoatCounter fits the request shape) and sets `countUrl`.
 
+## Salt now, communes, next crop (Ken, 22 Dec 2026)
+Plan doc: https://claude.ai/artifact/E4nE45QDwA2igPYkCJ2XGW (approved). In this order:
+1. Salt card (done: `plans/2026-12-22-salt-card.md`). Open: weekly province forecast, drafted by Claude and approved by Ken before it goes live (`pipeline/province_forecast.json`, empty so far).
+2. Every Mekong Delta commune on the map, aimed for February: flood months fitted into crop plans first.
+3. Next crop and sowing date, early March.
+
 ## Critique 7 leftovers
 - B7: English descriptors inside Vietnamese evidence lines (not located yet).
 - Heading levels in the planner panels (not audited).
