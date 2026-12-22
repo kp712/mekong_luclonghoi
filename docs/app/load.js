@@ -47,7 +47,7 @@ const SiteData = (() => {
   }
   return { get, app, rx };
 })();
-let SITES_JSON, DATA, COSTS, RESEARCH;
+let SITES_JSON, DATA, COSTS, RESEARCH, SALT_NOW;
 /* esc: the one HTML escape for every script (they all load after this file); a missing value gives "" */
 const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 /* Farm: the one saved list of fields, shared by the planner (app.js) and the dashboard (dash.js), in "mre-farm".
@@ -112,8 +112,9 @@ AppReady.on(() => Folds.apply());
     tags.forEach((t) => { const s = document.createElement("script"); s.src = t.dataset.src; s.async = false; s.onload = done; s.onerror = done; t.replaceWith(s) });
     if (!left) { wait.remove(); AppReady.flush() }
   };
-  Promise.all([SiteData.get("data/sites.json"), SiteData.get("app/costs.json"), SiteData.get("app/research.json")])
-    .then(([j, c, r]) => { SITES_JSON = j; DATA = SiteData.app(j); COSTS = c; RESEARCH = r; start() })
+  Promise.all([SiteData.get("data/sites.json"), SiteData.get("app/costs.json"), SiteData.get("app/research.json"),
+    SiteData.get("data/salt_now.json").catch(() => null)])   /* the salt card: the app works without it */
+    .then(([j, c, r, n]) => { SALT_NOW = n; SITES_JSON = j; DATA = SiteData.app(j); COSTS = c; RESEARCH = r; start() })
     .catch(fail);
 })();
 /* offline copy and home-screen install (sw.js); not available when the page is opened from disk (file://). Registered only once the app is up: saving

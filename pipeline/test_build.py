@@ -1339,6 +1339,30 @@ def test_forecast_stale():
     assert r["on"]["vi"].startswith("D\u1ef1 b\u00e1o KTTV, 1\u201310/6: t\u1ed1i \u0111a 4,8\u2030") and r["on"]["vi"].endswith("(b\u1ea3n tin ng\u00e0y 31/5/2026).")
 
 
+def test_salt_card_js():
+    """Ahead.now: the card's states by date, with fixed made-up dates so a data refresh cannot move them."""
+    js = r"""
+    const real = JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8"));
+    const J = { ...real, issued: "2027-02-10", measured: { from: "2027-02-01", to: "2027-02-10" }, forecast: { from: "2027-02-11", to: "2027-02-20", risk: 2 },
+      areas: { ...real.areas, tran_de: { station: "Trần Đề", en: "Hậu River", vi: "sông Hậu", km: 11.6, max: 3.2, next: 4.5 }, long_phu: { station: "Long Phú", en: "Hậu River", vi: "sông Hậu", km: 2.8, max: null, next: null } },
+      province: [{ areas: ["ba_tri"], date: "2027-03-20", en: "P", vi: "P", src: "s", url: "u" }] };
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
+    const at = (id, y, m, d) => ctx.Ahead.now(id, new Date(y, m - 1, d));
+    console.log(JSON.stringify({ on: at("tran_de", 2027, 2, 12), last: at("tran_de", 2027, 3, 6), old: at("tran_de", 2027, 3, 7), summer: at("tran_de", 2027, 7, 1),
+      none: at("nga_nam", 2027, 2, 12), gap: at("long_phu", 2027, 2, 12), prov: at("ba_tri", 2027, 3, 30), provOld: at("ba_tri", 2027, 3, 31), provOther: at("tran_de", 2027, 3, 30) }));
+    """
+    r = node_eval(js)
+    on = r["on"]
+    assert on["state"] == "on" and on["v"] == 4.5 and r["last"]["state"] == "on", r
+    assert on["title"]["en"] == "Trần Đề station, Hậu River, 11.6 km away" and on["title"]["vi"] == "Trạm Trần Đề, sông Hậu, cách 11,6 km"
+    assert [(x["k"]["en"], x["v"]["en"]) for x in on["rows"]] == [("Highest, 1–10 Feb", "3.2‰"), ("Forecast, 11–20 Feb", "4.5‰")]
+    assert on["note"]["en"] == "Official KTTV bulletin of 10 Feb 2027. This is the river or canal at the station, not your field."
+    assert on["share"]["vi"] == "Độ mặn tại trạm Trần Đề (sông Hậu). Cao nhất 1–10/2: 3,2‰. Dự báo 11–20/2: 4,5‰. Bản tin KTTV ngày 10/2/2027."
+    assert r["old"]["state"] == "old" and "10 Feb 2027" in r["old"]["note"]["en"] and r["summer"] is None, r
+    assert r["none"]["state"] == "nostation" and r["gap"]["state"] == "nostation", r  # no matched station, or none of its values in the bulletin
+    assert r["prov"]["province"] and not r["provOld"]["province"] and not r["provOther"]["province"], r  # 10 days, listed areas only
+
+
 def test_planting_window_stale():
     """Ahead.planting shows the official planting windows until finish_by (10 Jan 2027) and hides them the day after."""
     js = r"""
@@ -1521,7 +1545,7 @@ def test_offline_precache():
     sw, idx = (docs / "sw.js").read_text(encoding="utf-8"), (docs / "index.html").read_text(encoding="utf-8")
     pre = set(re.findall(r'^  "([^"]+)",?$', sw, re.M)) - {"./"}
     need = set(re.findall(r'(?:src|href)="((?:app|data)/[^"#?]+)"', idx)) | set(re.findall(r'data-src="([^"]+)"', idx))
-    need |= {"index.html", "data/sites.json", "data/provinces.json", "data/salt_model.json", "app/vn_geo.js", "app/costs.json", "app/research.json", "manifest.webmanifest"}
+    need |= {"index.html", "data/sites.json", "data/provinces.json", "data/salt_model.json", "data/salt_now.json", "app/vn_geo.js", "app/costs.json", "app/research.json", "manifest.webmanifest"}
     assert need <= pre, sorted(need - pre)
     assert all((docs / p).is_file() for p in pre), [p for p in pre if not (docs / p).is_file()]
     man = json.loads((docs / "manifest.webmanifest").read_text(encoding="utf-8"))

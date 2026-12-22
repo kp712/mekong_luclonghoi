@@ -2,7 +2,7 @@
    Ahead.salt(siteId, today) -> {en, vi, risk} for the KTTV 10-day salt forecast at a site, or null when there is none or its
    period ended more than 14 days before `today` (the forecast is then old news and is hidden, not shown as current).
    Reads SITES_JSON (load.js): salt_forecast (issue date, period, risk) and the site's salt_forecast (station, ppt), both from build.py.
-   test_build.py (test_forecast_stale) runs this file in Node. Ahead.saltNone(today): a plain "no current forecast" line when the KTTV one is hidden (Nov-May). Ahead.advice(region, today): dated official advice for the season, hidden after each item's own date. Ahead.planting(today): the official planting windows, hidden after finish_by. Ahead.outlook(siteId, today): the 3-month SEAS5 rain outlook, hidden when its months are past or its issue date is over 45 days old. Ahead.price(today): the rice price line, hidden when its month is over 3 months old. */
+   test_build.py (test_forecast_stale) runs this file in Node. Ahead.saltNone(today): a plain "no current forecast" line when the KTTV one is hidden (Nov-May). Ahead.advice(region, today): dated official advice for the season, hidden after each item's own date. Ahead.planting(today): the official planting windows, hidden after finish_by. Ahead.outlook(siteId, today): the 3-month SEAS5 rain outlook, hidden when its months are past or its issue date is over 45 days old. Ahead.price(today): the rice price line, hidden when its month is over 3 months old. Ahead.now(siteId, today): the salt card. */
 const Ahead = (() => {
   const STALE_DAYS = 14;
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -91,5 +91,35 @@ const Ahead = (() => {
       src: "FAO FPMA · VFA"
     };
   }
-  return { salt, saltNone, advice, planting, outlook, price };
+  /* The salt card (SALT_NOW = data/salt_now.json, build.py salt_now): the newest bulletin at the station matched to the area's water.
+     {state: "on", title, rows, note, share, v} while the bulletin is current (the forecast's 14-day rule); else "nostation" (no station reads this water) or "old" (no current bulletin, Dec-May only); else null. */
+  const PROV_DAYS = 10, SALT_MONTHS = [12, 1, 2, 3, 4, 5];
+  const day = (iso, vi) => { const [y, m, d] = ymd(iso); return vi ? `${d}/${m}/${y}` : `${d} ${MON[m - 1]} ${y}` };
+  const both = (f) => ({ en: f(false), vi: f(true) });
+  function now(id, today = new Date()) {
+    const J = typeof SALT_NOW !== "undefined" && SALT_NOW;
+    if (!J || !J.forecast) return null;
+    const t = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    const province = (J.province || []).find((p) => p.areas.includes(id) && t >= Date.UTC(...ymd(p.date).map((v, i) => (i === 1 ? v - 1 : v))) && t - Date.UTC(...ymd(p.date).map((v, i) => (i === 1 ? v - 1 : v))) <= PROV_DAYS * 864e5) || null;
+    if (staleFc(J.forecast, today)) {
+      if (!SALT_MONTHS.includes(today.getMonth() + 1)) return null;
+      return { state: "old", province, note: both((vi) => vi
+        ? `Chưa có bản tin mặn chính thức còn hiệu lực. Bản gần nhất ban hành ngày ${day(J.issued, true)} cho ${span(J.forecast.from, J.forecast.to, true)}.`
+        : `No current official salt bulletin. The last one was issued ${day(J.issued)} for ${span(J.forecast.from, J.forecast.to)}.`) };
+    }
+    const a = J.areas[id];
+    if (!a || (a.max == null && a.next == null)) return { state: "nostation", province, note: both((vi) => vi
+      ? "Bản tin mới nhất không có trạm nào đo nguồn nước của khu vực này. Theo dõi bản tin độ mặn của tỉnh trên Zalo, đài và loa xã."
+      : "The latest bulletin has no station reading this area's water. Follow your province's salt bulletin on Zalo, radio and the commune speakers.") };
+    const rows = [a.max != null && J.measured && { k: both((vi) => `${vi ? "Cao nhất" : "Highest,"} ${span(J.measured.from, J.measured.to, vi)}`), v: a.max },
+      a.next != null && { k: both((vi) => `${vi ? "Dự báo" : "Forecast,"} ${span(J.forecast.from, J.forecast.to, vi)}`), v: a.next }].filter(Boolean);
+    const issued = both((vi) => (vi ? `Bản tin KTTV ngày ${day(J.issued, true)}` : `Official KTTV bulletin of ${day(J.issued)}`));
+    return {
+      state: "on", a, url: J.url, v: Math.max(...rows.map((r) => r.v)), rows: rows.map((r) => ({ k: r.k, v: both((vi) => num(r.v, vi) + "‰") })),
+      title: both((vi) => (vi ? `Trạm ${a.station}, ${a.vi}, cách ${num(a.km, true)} km` : `${a.station} station, ${a.en}, ${num(a.km)} km away`)),
+      note: both((vi) => `${issued[vi ? "vi" : "en"]}. ${vi ? "Đây là nước sông hoặc kênh tại trạm, không phải ruộng của bạn." : "This is the river or canal at the station, not your field."}`),
+      share: both((vi) => `${vi ? "Độ mặn tại trạm" : "Salt at"} ${a.station}${vi ? ` (${a.vi})` : ` station (${a.en})`}. ${rows.map((r) => `${r.k[vi ? "vi" : "en"]}: ${num(r.v, vi)}‰`).join(". ")}. ${issued[vi ? "vi" : "en"]}.`)
+    };
+  }
+  return { salt, saltNone, advice, planting, outlook, price, now };
 })();
