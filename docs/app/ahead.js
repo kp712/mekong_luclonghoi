@@ -115,7 +115,7 @@ const Ahead = (() => {
       a.next != null && { k: both((vi) => `${vi ? "Dự báo" : "Forecast,"} ${span(J.forecast.from, J.forecast.to, vi)}`), v: a.next }].filter(Boolean);
     const issued = both((vi) => (vi ? `Bản tin KTTV ngày ${day(J.issued, true)}` : `Official KTTV bulletin of ${day(J.issued)}`));
     return {
-      state: "on", a, url: J.url, v: Math.max(...rows.map((r) => r.v)), rows: rows.map((r) => ({ k: r.k, v: both((vi) => num(r.v, vi) + "‰") })),
+      state: "on", a, province, url: J.url, v: Math.max(...rows.map((r) => r.v)), rows: rows.map((r) => ({ k: r.k, v: both((vi) => num(r.v, vi) + "‰") })),
       title: both((vi) => (vi ? `Trạm ${a.station}, ${a.vi}, cách ${num(a.km, true)} km` : `${a.station} station, ${a.en}, ${num(a.km)} km away`)),
       note: both((vi) => `${issued[vi ? "vi" : "en"]}. ${vi ? "Đây là nước sông hoặc kênh tại trạm, không phải ruộng của bạn." : "This is the river or canal at the station, not your field."}`),
       share: both((vi) => `${vi ? "Độ mặn tại trạm" : "Salt at"} ${a.station}${vi ? ` (${a.vi})` : ` station (${a.en})`}. ${rows.map((r) => `${r.k[vi ? "vi" : "en"]}: ${num(r.v, vi)}‰`).join(". ")}. ${issued[vi ? "vi" : "en"]}.`)

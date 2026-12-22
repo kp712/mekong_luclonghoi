@@ -1345,7 +1345,7 @@ def test_salt_card_js():
     const real = JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8"));
     const J = { ...real, issued: "2027-02-10", measured: { from: "2027-02-01", to: "2027-02-10" }, forecast: { from: "2027-02-11", to: "2027-02-20", risk: 2 },
       areas: { ...real.areas, tran_de: { station: "Trần Đề", en: "Hậu River", vi: "sông Hậu", km: 11.6, max: 3.2, next: 4.5 }, long_phu: { station: "Long Phú", en: "Hậu River", vi: "sông Hậu", km: 2.8, max: null, next: null } },
-      province: [{ areas: ["ba_tri"], date: "2027-03-20", en: "P", vi: "P", src: "s", url: "u" }] };
+      province: [{ areas: ["ba_tri"], date: "2027-03-20", en: "P", vi: "P", src: "s", url: "u" }, { areas: ["tran_de"], date: "2027-02-10", en: "P", vi: "P", src: "s", url: "u" }] };
     const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
     const at = (id, y, m, d) => ctx.Ahead.now(id, new Date(y, m - 1, d));
     console.log(JSON.stringify({ on: at("tran_de", 2027, 2, 12), last: at("tran_de", 2027, 3, 6), old: at("tran_de", 2027, 3, 7), summer: at("tran_de", 2027, 7, 1),
@@ -1353,7 +1353,7 @@ def test_salt_card_js():
     """
     r = node_eval(js)
     on = r["on"]
-    assert on["state"] == "on" and on["v"] == 4.5 and r["last"]["state"] == "on", r
+    assert on["state"] == "on" and on["v"] == 4.5 and on["province"] and r["last"]["state"] == "on", r
     assert on["title"]["en"] == "Trần Đề station, Hậu River, 11.6 km away" and on["title"]["vi"] == "Trạm Trần Đề, sông Hậu, cách 11,6 km"
     assert [(x["k"]["en"], x["v"]["en"]) for x in on["rows"]] == [("Highest, 1–10 Feb", "3.2‰"), ("Forecast, 11–20 Feb", "4.5‰")]
     assert on["note"]["en"] == "Official KTTV bulletin of 10 Feb 2027. This is the river or canal at the station, not your field."
