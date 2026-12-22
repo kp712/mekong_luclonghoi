@@ -64,6 +64,30 @@ def odv_bulletins(stations):
     return out
 
 
+# Sluices with readings only from the Vĩnh Long newspaper (research/data), read by the communes matched to them and by no one else.
+# Position from OpenStreetMap "Cống Nàng Âm".
+NEWSPAPER = {"Nàng Âm": {"river": "Cổ Chiên", "lat": 10.0842, "lon": 106.2228}}
+NEWSPAPER_CSV = pathlib.Path(__file__).resolve().parent.parent / "research" / "data" / "vinhlong-newspaper-salinity.csv"
+NEWSPAPER_SOURCES = [{"title": "Báo Vĩnh Long (Vĩnh Long newspaper): Nàng Âm sluice salinity readings, 2020–2025, as the newspaper reported them",
+                      "url": "https://github.com/kp712/mekong_luclonghoi/blob/main/research/data/vinhlong-newspaper-salinity.csv"}]
+
+
+def newspaper_db(db):
+    """db with the NEWSPAPER stations and their readings added (highest per date; a month-only figure sits on the 15th)."""
+    bulletins = {d: {**b, "readings": dict(b["readings"])} for d, b in db["bulletins"].items()}
+    for r in csv.DictReader(NEWSPAPER_CSV.read_text(encoding="utf-8").splitlines()):
+        if r["station"] in NEWSPAPER:
+            d = r["date"] if len(r["date"]) == 10 else r["date"] + "-15"
+            got = bulletins.setdefault(d, {"url": r["source"], "readings": {}})["readings"]
+            got[r["station"]] = max(float(r["permille"]), got.get(r["station"], 0))
+    return {**db, "bulletins": bulletins, "stations": {**db["stations"], **NEWSPAPER}}
+
+
+def sources_of(sal):
+    """The sources to cite for a place's salinity record."""
+    return NEWSPAPER_SOURCES if sal.get("station") in NEWSPAPER else SOURCES
+
+
 def load():
     """Every input, read once: KTTV bulletins and station positions, the Sóc Trăng paper table, salinity.json (the pins),
     the names linking the table to the bulletins, and the app's area (province outlines from make_outlines.py)."""
@@ -329,12 +353,16 @@ def no_estimate(db, lat, lon):
                             f"Mặn: chưa có ước tính ở đây: {why['vi']} (độ mặn không đo bằng vệ tinh)."))
 
 
-def kttv_salinity(db, lat, lon):
+def kttv_salinity(db, lat, lon, station=None):
     """(typical, El Niño) salinity of a province point from its nearest KTTV station (site_salinity's dict shape plus station,
-    km, partial and caveat), or None when that station is over SALT_KM away or has no dry season in one of the views."""
-    name, km = nearest_station(db, lat, lon)
-    if km > SALT_EST_KM:
-        return None
+    km, partial and caveat), or None when that station is over SALT_EST_KM away or has no dry season in one of the views.
+    `station`: a commune's station (commune_salt.json), matched by water source, so it is read whatever its distance."""
+    if station:
+        name, km = station, km_between(lat, lon, db["stations"][station]["lat"], db["stations"][station]["lon"])
+    else:
+        name, km = nearest_station(db, lat, lon)
+        if km > SALT_EST_KM:
+            return None
     km = round(km, 1)
     far = km > SALT_KM
     views = station_views(db, name)
@@ -347,6 +375,16 @@ def kttv_salinity(db, lat, lon):
         at = line(f"Estimate from the nearest KTTV salinity station, {name}, {km_text(km)} km away (over {SALT_KM} km, so low confidence; station position approximate).",
                   f"Ước tính từ trạm đo mặn KTTV gần nhất, {name}, cách {vi_num(km_text(km))} km (xa hơn {SALT_KM} km nên độ tin cậy thấp; vị trí trạm gần đúng).")
 
+    if station:
+        d = (km_text(km), vi_num(km_text(km)))
+        low = (f" (over {SALT_KM} km, so low confidence)", f" (xa hơn {SALT_KM} km nên độ tin cậy thấp)") if far else ("", "")
+        who = (f"{name} sluice, readings as the Vĩnh Long newspaper reported them (not a station bulletin)",
+               f"cống {name}, số đo do báo Vĩnh Long đăng (không phải bản tin trạm)") if name in NEWSPAPER else (
+               f"KTTV salinity station {name}", f"trạm đo mặn KTTV {name}")
+        at = line(f"Estimate from the water that reaches here: {who[0]}, {d[0]} km away{low[0]}; position approximate.",
+                  f"Ước tính theo nguồn nước chảy đến đây: {who[1]}, cách {d[1]} km{low[1]}; vị trí gần đúng.")
+    found = line("newspaper reports", "bài báo") if name in NEWSPAPER else line("bulletins", "bản tin")
+
     def one(view, kind):
         ppt, _, ms, rule = station_view(db, name, view)
         if rule == "two":
@@ -358,13 +396,13 @@ def kttv_salinity(db, lat, lon):
             month_note = line(" No month reached 4‰ there in 2 dry seasons.", " Chưa tháng nào độ mặn tại trạm đạt 4‰ trong 2 mùa khô.")
         ys, part = ", ".join(map(str, sorted(view))), sorted(y for y, r in view.items() if r[2])
         if len(view) == 1:
-            peak = line(f" Highest reading of the one {kind[0]} dry season in the bulletins: {ppt}‰ ({ys}); one season only, so a rough guide.",
-                        f" Độ mặn cao nhất của mùa khô {kind[1]} duy nhất có trong bản tin: {vi_num(ppt)}‰ ({ys}); chỉ một mùa nên chỉ để tham khảo.")
+            peak = line(f" Highest reading of the one {kind[0]} dry season in the {found['en']}: {ppt}‰ ({ys}); one season only, so a rough guide.",
+                        f" Độ mặn cao nhất của mùa khô {kind[1]} duy nhất có trong {found['vi']}: {vi_num(ppt)}‰ ({ys}); chỉ một mùa nên chỉ để tham khảo.")
         else:
             peak = line(f" Highest reading of each {kind[0]} dry season there: {ppt}‰ on average ({ys}).",
                         f" Độ mặn cao nhất mỗi mùa khô {kind[1]} tại trạm: trung bình {vi_num(ppt)}‰ ({ys}).")
-        caveat = line(f" Dry season {', '.join(map(str, part))}: highest in the bulletins found; may miss an earlier peak.",
-                      f" Mùa khô {', '.join(map(str, part))}: cao nhất trong các bản tin tìm được; có thể bỏ sót đỉnh mặn sớm hơn.") if part else None
+        caveat = line(f" Dry season {', '.join(map(str, part))}: highest in the {found['en']} found; may miss an earlier peak.",
+                      f" Mùa khô {', '.join(map(str, part))}: cao nhất trong các {found['vi']} tìm được; có thể bỏ sót đỉnh mặn sớm hơn.") if part else None
         note = {k: at[k] + peak[k] + (caveat[k] if caveat else "") + month_note[k] for k in ("en", "vi")}
         return dict(months=ms, note=note, station_ppt=ppt, estimate=True, seasons=len(rec), last_year=max(rec),
                     level=salt_level(ppt), max_ppt=ppt, station=name, km=km, partial=bool(part), caveat=caveat,

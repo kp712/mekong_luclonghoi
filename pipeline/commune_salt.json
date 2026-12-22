@@ -1,5 +1,5 @@
 {
- "_readme": "Written by pipeline/match_salt.py: [station, why] per commune. Not approved by Ken yet; the app does not read it. River lines © OpenStreetMap contributors, ODbL.",
+ "_readme": "Written by pipeline/match_salt.py: [station, why] per commune. Approved by Ken, 23 Dec 2026. River lines © OpenStreetMap contributors, ODbL.",
  "communes": {
   "VNM.012.001": [null, "no main river within 15 km"],
   "VNM.012.002": [null, "past the farthest salt reported on the Hậu"],

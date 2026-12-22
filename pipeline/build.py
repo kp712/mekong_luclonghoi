@@ -12,6 +12,7 @@ from datetime import date
 
 import hls
 import limits
+import match_salt
 import ndvi
 import salt_cells
 import salt_model
@@ -604,7 +605,8 @@ def summary(clim, nd, sal, elnino=False):
         salt = sal.get("reason") or line("Salt: no estimate for this area yet (salinity is never measured by satellite; no public report checked here).",
                     "Mặn: chưa có ước tính cho khu vực này (độ mặn không đo bằng vệ tinh; chưa kiểm tra báo cáo công khai nào ở đây).")
     else:
-        at = (f" at {sal['station']} station, {km_text(sal['km'])} km away", f" tại trạm {sal['station']}, cách {vi_num(km_text(sal['km']))} km") if "station" in sal else ("", "")
+        kind = ("sluice", "cống") if sal.get("station") in salinity.NEWSPAPER else ("station", "trạm")
+        at = (f" at {sal['station']} {kind[0]}, {km_text(sal['km'])} km away", f" tại {kind[1]} {sal['station']}, cách {vi_num(km_text(sal['km']))} km") if "station" in sal else ("", "")
         when = (f"Salt usually {month_names(sal['months'], 'en')}", f"Mặn thường vào {month_names(sal['months'], 'vi')}") if sal["months"] else ("Salt", "Mặn")
         far = sal.get("far_km")  # 25-50 km from its station: say so in the line, not only in the note
         salt = line(f"{when[0]}: {lvl}{at[0]} ({'distant estimate, low confidence; ' if far else 'estimate '}from public reports, not satellite).",
@@ -614,7 +616,7 @@ def summary(clim, nd, sal, elnino=False):
     out = [dict(sourced(line(f"{water['en']} (ERA5 + CHIRPS{', El Niño average' if elnino else ''}; FAO method).",
                              f"{water['vi']} (ERA5 + CHIRPS{', trung bình El Niño' if elnino else ''}; phương pháp FAO)."), ERA5_SRC, CHIRPS_SRC, FAO_SRCS),
                 plain=line(water["en"] + ".", water["vi"] + ".")),
-           dict(sourced(salt, *([] if lvl == UNKNOWN else [salinity.SOURCES])), salt=True, plain=dict(salt))]
+           dict(sourced(salt, *([] if lvl == UNKNOWN else [salinity.sources_of(sal)])), salt=True, plain=dict(salt))]
     if nd:
         bare_en = f" and bare fields in {bare_text(nd, 'en')}" if nd["bare_months"] else ""
         bare_vi = f" và ruộng trống vào {bare_text(nd, 'vi')}" if nd["bare_months"] else ""
@@ -719,7 +721,7 @@ def confidence(rot, nd, sal, not_here, elnino=False):
                         "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."))
     elif sal["seasons"] < 5 or sal["last_year"] <= 2022:
         conf -= 1
-        why.append(sourced(line(f"The salinity station has few recent readings (last: {sal['last_year']}).", f"Trạm đo mặn có ít số liệu gần đây (gần nhất: năm {sal['last_year']})."), salinity.SOURCES))
+        why.append(sourced(line(f"The salinity station has few recent readings (last: {sal['last_year']}).", f"Trạm đo mặn có ít số liệu gần đây (gần nhất: năm {sal['last_year']})."), salinity.sources_of(sal)))
     if not_here:
         conf -= 1
         why.append(line("Inland freshwater area: brackish water is not normally available here.", "Vùng nước ngọt nội đồng: thường không có nước lợ để nuôi tôm."))
@@ -783,16 +785,18 @@ def make_card(rot, clim, nd, sal, elnino=False):
                                 f"Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. {vi_num(whole(w['hot_days']))} ngày từ 35 °C trở lên khi cây đang sinh trưởng ({pw['vi']})."), ERA5_SRC, HEAT_SRC))
     else:
         if "station" in sal:  # a province point: its nearest KTTV station
-            part = ("; highest in the bulletins found; may miss an earlier peak", "; cao nhất trong các bản tin tìm được, có thể bỏ sót đỉnh mặn sớm hơn") if sal["partial"] else ("", "")
-            peak_en = f"{sal['station']} station {km_text(sal['km'])} km away, typical highest reading {w['ppt']}‰{part[0]}; estimate from station reports"
-            peak_vi = f"trạm {sal['station']} cách {vi_num(km_text(sal['km']))} km, độ mặn cao nhất thường gặp {vi_num(w['ppt'])}‰{part[1]}; ước tính từ báo cáo trạm"
+            found = ("newspaper reports", "bài báo") if sal["station"] in salinity.NEWSPAPER else ("bulletins", "bản tin")
+            part = (f"; highest in the {found[0]} found; may miss an earlier peak", f"; cao nhất trong các {found[1]} tìm được, có thể bỏ sót đỉnh mặn sớm hơn") if sal["partial"] else ("", "")
+            kind, src = (("sluice", "cống"), ("newspaper", "báo chí")) if sal["station"] in salinity.NEWSPAPER else (("station", "trạm"), ("station", "trạm"))
+            peak_en = f"{sal['station']} {kind[0]} {km_text(sal['km'])} km away, typical highest reading {w['ppt']}‰{part[0]}; estimate from {src[0]} reports"
+            peak_vi = f"{kind[1]} {sal['station']} cách {vi_num(km_text(sal['km']))} km, độ mặn cao nhất thường gặp {vi_num(w['ppt'])}‰{part[1]}; ước tính từ báo cáo {src[1]}"
         elif sal["max_ppt"] is not None:
             peak_en, peak_vi = f"station typical highest reading {w['ppt']}‰, estimate from station reports", f"độ mặn cao nhất thường gặp tại trạm {vi_num(w['ppt'])}‰, ước tính từ báo cáo trạm"
         else:
             peak_en = f"station typical highest reading {w['ppt']}‰, but rated low here: sluices keep salt out of the fields; estimate from station reports"
             peak_vi = f"độ mặn cao nhất thường gặp tại trạm {vi_num(w['ppt'])}‰, nhưng được xếp mức thấp ở đây: cống ngăn mặn giữ cho ruộng không bị mặn; ước tính từ báo cáo trạm"
         why.append(sourced(line(f"Weather & salt {x}: crops in the field in {w['salt_k']} of {w['salt_n']} salt months ({peak_en}); {whole(w['hot_days'])} days at or above 35 °C while crops grow ({pw['en']}); {w['canal_mm']} mm of canal water needed in salty months ({wsrc['en']}).",
-                        f"Thời tiết & mặn {vi_num(x)}: có cây trồng trên ruộng trong {w['salt_k']}/{w['salt_n']} tháng mặn ({peak_vi}); {vi_num(whole(w['hot_days']))} ngày từ 35 °C trở lên khi cây đang sinh trưởng ({pw['vi']}); cần {w['canal_mm']} mm nước tưới từ kênh trong các tháng mặn ({wsrc['vi']})."), salinity.SOURCES, ERA5_SRC, HEAT_SRC, CHIRPS_SRC))
+                        f"Thời tiết & mặn {vi_num(x)}: có cây trồng trên ruộng trong {w['salt_k']}/{w['salt_n']} tháng mặn ({peak_vi}); {vi_num(whole(w['hot_days']))} ngày từ 35 °C trở lên khi cây đang sinh trưởng ({pw['vi']}); cần {w['canal_mm']} mm nước tưới từ kênh trong các tháng mặn ({wsrc['vi']})."), salinity.sources_of(sal), ERA5_SRC, HEAT_SRC, CHIRPS_SRC))
 
     # Soil: counted on the calendar (legume months, optional cover crop, dry months, rice months, brackish months), no satellite data
     x, o = score_soil(rot)
@@ -832,14 +836,14 @@ def make_card(rot, clim, nd, sal, elnino=False):
                              "Chưa có ước tính độ mặn ở đây: hãy kiểm tra nước lợ có vào được ruộng của bạn không trước khi thả tôm."))
     if risk == "high" and rot.get("needs_brackish"):
         why.append(sourced(line("High salinity estimate here: this option is designed for salty dry seasons.",
-                                "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn."), salinity.SOURCES))
+                                "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn."), salinity.sources_of(sal)))
 
     # Upland crops in salt months: river water at medium or high level (4‰ ≈ 5 dS/m or more) is far above what FAO lists for maize
     upl = sorted({i + 1 for i, m in enumerate(rot["months"]) if m == "U"} & set(sal["months"]))
     if rot.get("upland") and upl and risk in ("medium", "high"):
         risks.insert(0, sourced(line(f"Canal water here in {month_names(upl, 'en')} is usually far saltier than upland crops tolerate (FAO: maize loses yield above about 0.7‰; watermelon and mung bean are no hardier): grow them only with stored fresh water.",
                                      f"Nước kênh ở đây vào {month_names(upl, 'vi')} thường mặn hơn nhiều so với mức cây màu chịu được (FAO: bắp giảm năng suất khi nước mặn trên khoảng 0,7‰; dưa hấu và đậu xanh không chịu mặn hơn): chỉ nên trồng khi có nước ngọt trữ sẵn."),
-                                salinity.SOURCES, FAO29_SRC, FAO48_SRC))
+                                salinity.sources_of(sal), FAO29_SRC, FAO48_SRC))
         risks = [r for r in risks if not r["en"].startswith("Upland crops are also hurt")]  # the flag above says it with numbers
 
     # Income: medians of published profit figures (profits.json), compared with 3 rice crops at the same pin and view
@@ -988,23 +992,37 @@ def place(f, pr, rotations, chirps, imerg):
 
 def commune_places(rotations):
     """{pcode: a record shaped like place()'s} for the new communes (docs/data/communes.json): grid-cell weather, CHIRPS rain,
-    SoilGrids soil. No satellite greenness, no IMERG rain check, and no salt estimate until salt stations are matched.
-    Not written to docs/data yet: the picker will, one file per commune, once salt is in (every file changes then)."""
+    SoilGrids soil, salt from its station in commune_salt.json (Ken approved the list, 23 Dec 2026) or none. No satellite greenness,
+    no IMERG rain check. Where no salt has been reported to reach (match_salt.FRESH_WHY), no rotation that needs brackish water.
+    Not written to docs/data yet: the picker will, one file per commune."""
     communes = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
     cells = json.loads(gzip.decompress((RAW / "cell_weather.json.gz").read_bytes()))
     land = json.loads(gzip.decompress((RAW / "commune_land.json.gz").read_bytes()))
     region = {p["id"]: p["region"] for p in PROVINCES}
+    picks = json.loads((HERE / "commune_salt.json").read_text(encoding="utf-8"))["communes"]
+    db = salinity.newspaper_db(salinity.DATA)
+    upriver = line("no salt of 4‰ or more has been reported this far from the sea", "chưa ghi nhận mặn từ 4‰ trở lên vào xa đến đây")
+    fresh_sal = dict(salinity.unknown(),
+                     note=line(f"No salinity estimate here: {upriver['en']}. Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
+                               f"Chưa có ước tính độ mặn ở đây: {upriver['vi']}. Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."),
+                     reason=line(f"Salt: no estimate here: {upriver['en']}.", f"Mặn: chưa có ước tính ở đây: {upriver['vi']}."))
     out = {}
     for i, c in communes.items():
         rain = dict(zip(land["months"], land["rain"][i]))
         clim, clim_e = cell_climate(cells, i, typical_year, rain), cell_climate(cells, i, in_elnino, rain)
-        soil, sal = land["soil"][i], salinity.unknown()
-        cards = [card(r, clim, None, sal, soil=soil, site=i) for r in rotations]
-        cards_e = [card(r, clim_e, None, sal, elnino=True, soil=soil, site=i) for r in rotations]
+        soil, (station, why) = land["soil"][i], picks[i]
+        fresh = why.startswith(match_salt.FRESH_WHY)
+        if station:
+            sal, sal_e = salinity.kttv_salinity(db, c["lat"], c["lon"], station)
+        else:
+            sal = sal_e = fresh_sal if fresh else salinity.unknown()
+        here = [r for r in rotations if not (fresh and r.get("needs_brackish"))]
+        cards = [card(r, clim, None, sal, soil=soil, site=i) for r in here]
+        cards_e = [card(r, clim_e, None, sal_e, elnino=True, soil=soil, site=i) for r in here]
         out[i] = dict(id=i, name=line(c["name"], c["name"]), lat=c["lat"], lon=c["lon"], province=c["province"], region=region[c["province"]],
                       own=False, climate=clim, ndvi=None, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
                       summary=summary(clim, None, sal), rain_check=None,
-                      elnino={"climate": clim_e, "salinity": sal, "cards": cards_e, "summary": summary(clim_e, None, sal, elnino=True)})
+                      elnino={"climate": clim_e, "salinity": sal_e, "cards": cards_e, "summary": summary(clim_e, None, sal_e, elnino=True)})
     return out
 
 
