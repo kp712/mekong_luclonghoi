@@ -47,7 +47,7 @@ const SiteData = (() => {
   }
   return { get, app, rx };
 })();
-let SITES_JSON, DATA, COSTS, RESEARCH;
+let SITES_JSON, DATA, COSTS, RESEARCH, SALT_NOW, SALT_READY;
 /* esc: the one HTML escape for every script (they all load after this file); a missing value gives "" */
 const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 /* Farm: the one saved list of fields, shared by the planner (app.js) and the dashboard (dash.js), in "mre-farm".
@@ -112,6 +112,8 @@ AppReady.on(() => Folds.apply());
     tags.forEach((t) => { const s = document.createElement("script"); s.src = t.dataset.src; s.async = false; s.onload = done; s.onerror = done; t.replaceWith(s) });
     if (!left) { wait.remove(); AppReady.flush() }
   };
+  /* the salt card: never waited for (sw.js asks the network first, seconds on a weak signal); dash.js redraws when it lands */
+  SALT_READY = SiteData.get("data/salt_now.json").catch(() => null).then((n) => { SALT_NOW = n });
   Promise.all([SiteData.get("data/sites.json"), SiteData.get("app/costs.json"), SiteData.get("app/research.json")])
     .then(([j, c, r]) => { SITES_JSON = j; DATA = SiteData.app(j); COSTS = c; RESEARCH = r; start() })
     .catch(fail);

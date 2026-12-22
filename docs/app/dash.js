@@ -30,7 +30,7 @@ const Dash = (() => {
       foldWhy: "Vì sao hợp",
       sNow: "Nước tháng này", sMoney: "Tiền lời", sTodo: "Việc tháng này",
       addShort: "Thêm ruộng", welcome: "Chào mừng! Hãy tạo ruộng đầu tiên", welcomeP: "Bạn chưa có ruộng nào. Tạo ruộng để xem lịch làm, nước mặn và tiền lời của ruộng mình.",  create: "Tạo ruộng",
-      waterNow: "Nước trong ruộng tháng này", perHa: "triệu đồng mỗi ha mỗi năm", perHaS: "triệu đồng/ha", tapPlanS: "Kế hoạch 12 tháng", ninoShort: "Năm nay có thể hạn mặn (El Niño). Mặn có thể đến sớm hơn.",
+      waterNow: "Nước ruộng thường gặp tháng này", saltH: "Độ mặn mới nhất", saltProv: "Dự báo của tỉnh", saltHigher: "Mức trên lấy số cao hơn trong hai số dưới đây.", saltShare: "Gửi Zalo", saltCopied: "Đã chép. Dán vào Zalo.", perHa: "triệu đồng mỗi ha mỗi năm", perHaS: "triệu đồng/ha", tapPlanS: "Kế hoạch 12 tháng", ninoShort: "Năm nay có thể hạn mặn (El Niño). Mặn có thể đến sớm hơn.",
       saltNowA: "Độ mặn trong ruộng, tháng này", chartH: "Mặn và mưa trong 12 tháng", chartL: "Biểu đồ độ mặn và lượng mưa theo tháng", rainM: "Mưa", safeH: "Tháng có cây trồng an toàn mặn", safeL: "tháng có cây",
       nums: "Số liệu khu vực", cropsY: "Vụ/năm thấy từ vệ tinh", rainY: "Mưa cả năm", needY: "Cây cần nước cả năm", kL: "hệ số sông → ruộng", rankH: "Cách trồng hợp nhất", rankSrc: "Điểm 1–5 theo câu trả lời của bạn", ninoH: "El Niño năm nay", aheadH: "Mùa tới", aheadHow: "Cách tính, nguồn và lưu ý",
       eyebrow: "Ven biển Đồng bằng sông Cửu Long · số liệu mưa, mặn và vệ tinh", brand: "Ruộng của tôi", lead: "Các ruộng bạn đã lập kế hoạch. Chạm vào một ruộng để xem lại kế hoạch đã chọn.",
@@ -85,7 +85,7 @@ const Dash = (() => {
       foldWhy: "Why it fits",
       sNow: "Water this month", sMoney: "Profit", sTodo: "This month's job",
       addShort: "Add field", welcome: "Welcome! Please create your first field", welcomeP: "You have no fields yet. Create one to see your jobs, salty water and profit for your field.",  create: "Create a field",
-      waterNow: "Water in your field this month", perHa: "per ha per year", perHaS: "per ha", tapPlanS: "12-month plan", ninoShort: "This may be a drought-and-salt year (El Niño). Salt may come earlier.",
+      waterNow: "Usual water in your field this month", saltH: "Latest salt reading", saltProv: "Province forecast", saltHigher: "The level above is the higher of the two numbers below.", saltShare: "Share to Zalo", saltCopied: "Copied. Paste it into Zalo.", perHa: "per ha per year", perHaS: "per ha", tapPlanS: "12-month plan", ninoShort: "This may be a drought-and-salt year (El Niño). Salt may come earlier.",
       saltNowA: "Salt in the field, this month", chartH: "Salt and rain over 12 months", chartL: "Chart of salt and rain by month", rainM: "Rain", safeH: "Crop months safe from salt", safeL: "crop months",
       nums: "Area numbers", cropsY: "Crops/year seen by satellite", rainY: "Rain in a year", needY: "Crop water need in a year", kL: "river → field factor", rankH: "Best-fitting plans", rankSrc: "Scores 1–5 from your answers", ninoH: "El Niño this year", aheadH: "The season ahead", aheadHow: "Method, source and notes",
       eyebrow: "Mekong Delta coast · rain, salt and satellite data", brand: "My fields", lead: "Fields you have planned. Tap one to see the plan you chose.",
@@ -989,19 +989,44 @@ const Dash = (() => {
       ${(p => p ? `<span class="s-sub">${esc(L(p))}</span>` : "")(Ahead.price())}
       <small>${esc(srcM("moneySrcS"))}</small></div>`;
   }
+  /* Salt on Today and behind a shared link. n = Ahead.now(site): a current bulletin gives its own card; otherwise the usual-month estimate, with the reason and any province forecast. */
+  const provLine = (p) => p ? `<p class="s-sub"><b>${esc(T("saltProv"))}:</b> ${esc(L(p))}</p><small><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src)}</a></small>` : "";
+  const saltFace = (g, read) => { const lv = level(g); return `<div class="s-row"><span class="s-drop" aria-hidden="true">${ic("drop", 46)}</span><div><b class="s-word">${esc(read ? T("lv")[lv] : lvWord(lv, g))} <small>${read ? nf(g, 1) + "‰" : g > 0 ? ppt(g) : esc(T("lvNoneS"))}</small></b>
+        <span class="s-light" aria-hidden="true"><i class="ngot"></i><i class="lo"></i><i class="man"></i></span></div></div>` };
+  const usualSalt = (s, g, txt, n) => `<div class="s-card s-salt lv-${lvCls(level(g), g)}"><span class="s-k">${ic("drop", 18)}${esc(T("waterNow"))}</span>
+        ${n ? `<p class="s-sub s-nobul">${esc(L(n.note))}</p>${provLine(n.province)}` : ""}${saltFace(g)}
+        <span class="s-sub">${esc(txt)}</span><small>${esc(T("est"))}</small>${stnNote(s) ? `<small class="s-stn">${esc(stnNote(s))}</small>` : ""}</div>`;
+  const bulletinSalt = (id, n) => `<div class="s-card s-salt s-bul lv-${level(n.v)}"><span class="s-k">${ic("drop", 18)}${esc(T("saltH"))}</span>
+        <span class="s-sub">${esc(L(n.title))}</span>${saltFace(n.v, true)}${n.rows.length > 1 ? `<small>${esc(T("saltHigher"))}</small>` : ""}
+        ${n.rows.map((r) => `<span class="s-sub s-val">${esc(L(r.k))}: <b>${esc(L(r.v))}</b></span>`).join("")}
+        <small>${esc(L(n.note))}</small>${provLine(n.province)}
+        <button type="button" class="btn gold t-wide" data-dv="saltshare" data-site="${esc(id)}">${ic("chat", 18)}<span>${esc(T("saltShare"))}</span></button></div>`;
+  function saltShare(id) {
+    const n = Ahead.now(id); if (!n || !n.share) return;
+    const txt = `${L(n.share)} ${location.origin + location.pathname}#s=${id}`, tst = (m) => { try { App.toast(m) } catch (e) {} };
+    Prefs.count("share");
+    if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+    else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => tst(T("saltCopied"))).catch(() => tst(txt));
+    else tst(txt);
+  }
+  /* a shared #s=<area> link: that area's salt card, with or without a field */
+  function saltSheet(id) {
+    const f = { site: id }, s = siteOf(id), n = Ahead.now(id);
+    sheet(`<div class="dv-sheethead"><h2>${esc(L(s.name))}</h2><button type="button" class="dv-shx" data-dv="close" aria-label="${esc(T("close"))}">${ic("x", 22)}</button></div>
+      ${n && n.state === "on" ? bulletinSalt(id, n) : usualSalt(s, fieldSalt(id, CM, isNino(f)), saltLine(f).txt, n)}`);
+  }
   function todayPage(f) {
     const x = facts(f), { c } = x;
     const fk = formKind(f), ask = Season.valid(f.now) ? "" : `<section class="t-card t-ask" aria-labelledby="tAkH"><span class="t-aki" aria-hidden="true">${ic("rice", 28)}</span><div><h3 id="tAkH">${esc(fk ? T("nowAskH2") : T("nowAskH"))}</h3><p>${esc(fk ? T("nowAskP2")(T("nowK")[fk].toLowerCase()) : T("nowAskP"))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>`;
+    /* salt goes above the crop card while there is a bulletin or it is salt season (n), and keeps its old place otherwise */
+    const n = Ahead.now(f.site), on = n && n.state === "on", salt = on ? bulletinSalt(f.site, n) : usualSalt(x.s, x.g, x.sl.txt, n);
     return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navToday"))}</h2>
       <div class="t-chips"><button type="button" class="t-field" data-dv="fields" aria-label="${esc(f.name)}, ${esc(f.size ? haS(f.size) + " ha" : short(x.s))}"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
-        <span class="t-stat lv-${lvCls(x.lv, x.g)}"><i aria-hidden="true"></i>${esc(T("waterW")(lvWord(x.lv, x.g)))}</span></div>
+        ${on ? "" : `<span class="t-stat lv-${lvCls(x.lv, x.g)}"><i aria-hidden="true"></i>${esc(T("waterW")(lvWord(x.lv, x.g)))}</span>`}</div>
       <p class="t-plan"><span>${esc(T("planL"))}:</span> <b>${esc(L(c.name))}</b></p>
-      ${planNo(f)}${ask}<div class="t-cols">${ask ? "" : hero(f, c)}${todo(f, x)}
-      <div class="s-card s-salt lv-${lvCls(x.lv, x.g)}"><span class="s-k">${ic("drop", 18)}${esc(T("waterNow"))}</span>
-        <div class="s-row"><span class="s-drop" aria-hidden="true">${ic("drop", 46)}</span><div><b class="s-word">${esc(lvWord(x.lv, x.g))} <small>${x.g > 0 ? ppt(x.g) : esc(T("lvNoneS"))}</small></b>
-        <span class="s-light" aria-hidden="true"><i class="ngot"></i><i class="lo"></i><i class="man"></i></span></div></div>
-        <span class="s-sub">${esc(x.sl.txt)}</span><small>${esc(T("est"))}</small>${stnNote(x.s) ? `<small class="s-stn">${esc(stnNote(x.s))}</small>` : ""}</div>
+      ${planNo(f)}${ask}<div class="t-cols">${n ? salt : ""}${ask ? "" : hero(f, c)}${todo(f, x)}
+      ${n ? "" : salt}
       <details class="fold t-moref"${Folds.attrs("today")}><summary>${esc(T("moreDet"))}</summary><div class="t-more">${tiles(f, x)}${aheadCard(f)}${pestCard(f, x)}${remindCard(f)}${moneyCard(f, x)}
       <button type="button" class="s-card s-cal" data-dv="season"><span class="s-k">${ic("cal", 18)}${esc(T("ribbonH"))}</span>${ribbon(f, c)}<span class="dv-more">${esc(T("tapPlan"))} ${ic("chev", 14)}</span></button></div></details></div>
       <p class="sd-note s-ask">${esc(T("ask"))}</p></div>`;
@@ -1520,6 +1545,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "choose": return chooseSheet();
       case "opts": return optsSheet();
       case "close": return closeSheet();
+      case "saltshare": return saltShare(d.site);
       case "savefile": return saveFile();
       case "doprint": { Sim.reset(); const w = document.createElement("iframe"); w.style.cssText = "position:fixed;width:0;height:0;border:0"; document.body.appendChild(w); w.srcdoc = `<html><head><meta charset="utf-8"><style>${PAPER_CSS}</style></head><body>${paperHTML()}</body></html>`; w.onload = () => { try { w.contentWindow.print() } catch (er) { saveFile() } setTimeout(() => w.remove(), 4000) }; return }
       case "delask": { const f = fieldSel(); if (!f) return; sheet(`<div class="dv-delq"><span class="dv-delico">${ic("trash", 30)}</span><h2>${esc(T("delH")(f.name))}</h2><p class="sd-note">${esc(T("delP"))}</p>
@@ -1566,6 +1592,8 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     importPlanner(); on = true; document.body.classList.add("dv-on"); render();
     const shared = /^#a=([a-z_]+)$/.exec(location.hash), si = shared ? sites().findIndex((s) => s.id === shared[1]) : -1;   /* a link from a shared plan or a printed QR */
     if (si >= 0) { toMap(null); setTimeout(() => { const p = $$("path.sg-area")[si]; if (p) p.dispatchEvent(new MouseEvent("click", { bubbles: true })) }, 400) }
+    const salted = /^#s=([a-z_]+)$/.exec(location.hash);
+    SALT_READY.then(() => { if (on && view === "dash") render(); if (salted && sites().some((s) => s.id === salted[1])) saltSheet(salted[1]) });
     const ck = $("#dvClock"), setH = () => document.documentElement.style.setProperty("--ck-h", `${ck && !document.body.classList.contains("dv-noclock") ? ck.offsetHeight : 0}px`);
     try { new ResizeObserver(setH).observe(ck) } catch (e) {} setH();
     /* short phones: the clock bar scrolls away with the page (hides past 80px, returns near the top, stays while open or previewing) */

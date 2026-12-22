@@ -495,6 +495,41 @@ const CHECKS = [
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
   } },
+  // Salt now: a current bulletin gets its own card above the crop card and can be shared; an old, missing or unmatched one falls back to the usual-month card.
+  { name: 'saltnow', async run({ page, url }) {
+    const J = { issued: '2027-02-10', url: 'https://example.invalid/b', measured: { from: '2027-02-01', to: '2027-02-10' }, forecast: { from: '2027-02-11', to: '2027-02-20', risk: 2 }, province: [],
+      areas: { tran_de: { station: 'Trần Đề', en: 'Hậu River', vi: 'sông Hậu', km: 11.6, max: 3.2, next: 4.5 } } };
+    await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: J }));
+    await page.clock.setFixedTime(new Date(2027, 1, 12, 9));
+    const sheet = page.locator('#dvSheet:not([hidden])');
+    await page.goto(url + '#s=tran_de'); await sheet.locator('.s-bul').waitFor();   // no field yet
+    assert((await sheet.innerText()).includes('Trạm Trần Đề'), 'shared link sheet lacks the station');
+    await page.goto('about:blank'); await home(page, url + '#s=nowhere'); await page.waitForTimeout(400);
+    assert(await sheet.count() === 0, 'an unknown area id opened a sheet');
+    await page.evaluate(() => localStorage.setItem('mre-farm', JSON.stringify({ fields: [{ id: 'f1', name: 'Ruộng thử', site: 'tran_de', size: 1.5, seasons: ['R', 'R', 'R'], rot: 'rice3', now: { k: 'R', weeks: 6, choice: 'keep', at: Date.now() }, startAt: Date.now(), savedAt: Date.now() }], sel: 'f1' })));
+    await page.reload(); const card = page.locator('.t-page .s-bul'); await card.waitFor();
+    const t = await card.innerText();
+    ['Trạm Trần Đề', 'cách 11,6 km', '3,2‰', '4,5‰', 'ngày 10/2/2027'].forEach((w) => assert(t.includes(w), 'salt card lacks "' + w + '": ' + t));
+    assert(await page.locator('.t-page .s-salt').count() === 1 && await page.locator('.t-stat').count() === 0, 'the estimate card or water chip still shows beside the bulletin');
+    const above = () => page.evaluate(() => { const [a, b] = ['.t-page .s-salt', '.t-page .hx'].map((q) => document.querySelector(q)); return !!(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) });
+    assert(await above(), 'salt card is not above the crop card');
+    assert(await card.locator('.s-word').evaluate((e) => parseFloat(getComputedStyle(e).fontSize)) >= 28, 'the salt level is not drawn large');
+    await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d } });
+    await card.locator('[data-dv=saltshare]').click();
+    const sh = await page.evaluate(() => window.__shared && window.__shared.text);
+    assert(sh && sh.includes('Độ mặn tại trạm Trần Đề') && /#s=tran_de$/.test(sh), 'share text: ' + sh);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll');
+    await page.clock.setFixedTime(new Date(2027, 2, 7, 9)); await page.reload(); await page.waitForSelector('.t-page .s-nobul');
+    assert((await page.locator('.t-page .s-salt').innerText()).includes('Chưa có bản tin') && await card.count() === 0 && await above(), 'an old bulletin should leave the usual card, at the top, saying so');
+    // a weak signal: the app opens without waiting for the salt file, and the card follows when it lands
+    await page.unroute('**/data/salt_now.json'); let send; const held = new Promise((r) => { send = r });
+    await page.route('**/data/salt_now.json', async (r) => { await held; r.fulfill({ json: J }) });
+    await page.clock.setFixedTime(new Date(2027, 1, 12, 9)); await page.reload(); await page.waitForSelector('.t-page .s-salt');
+    assert(await card.count() === 0, 'card before its file arrived'); send(); await card.waitFor();
+    await page.unroute('**/data/salt_now.json'); await page.route('**/data/salt_now.json', (r) => r.fulfill({ body: 'not json', contentType: 'application/json' }));
+    await page.reload(); await page.waitForSelector('.t-page .s-salt');
+    assert(await page.locator('.t-page .s-nobul, .t-page .s-bul').count() === 0, 'a broken salt file should leave the plain usual card');
+  } },
   { name: 'layers', async run({ page, url }) {
     // 5 Jun 2026: inside the KTTV forecast period, the planting window, the SEAS5 run and the price month. 15 days after the forecast period the forecast must be gone.
     await page.clock.setFixedTime(new Date(2026, 5, 5, 9));

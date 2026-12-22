@@ -1,4 +1,5 @@
 # Twice a month: fetch new data, rebuild, test; if the data changed and the tests pass, open a PR and merge it.
+# Daily from December to May: the same, but only for the KTTV salt bulletin (the salt card). A failed fetch fails that run.
 # Needs (repository settings): Actions > General > "Allow GitHub Actions to create and approve pull requests", and the
 # secrets EARTHDATA_USERNAME / EARTHDATA_PASSWORD for HLS-VI and IMERG (without them those two are skipped).
 # A fetcher that fails writes nothing (each one is built that way), so its data stays as it was; the PR lists it.
@@ -6,6 +7,7 @@ name: data
 on:
   schedule:
     - cron: "17 1 8,20 * *"   # 08:17 Vietnam time on the 8th (SEAS5 run out) and the 20th (last month's CHIRPS out)
+    - cron: "17 9 * 12,1-5 *"  # 16:17 Vietnam time, daily Dec-May: the KTTV salt bulletin (10th, 20th, month end, about 15:00)
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,8 +27,10 @@ jobs:
         env:
           EARTHDATA_USERNAME: ${{ secrets.EARTHDATA_USERNAME }}
           EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASSWORD }}
+          SALT_ONLY: ${{ github.event.schedule == '17 9 * 12,1-5 *' }}
         run: |
           touch failed.txt
+          if [ "$SALT_ONLY" = true ]; then python3 pipeline/fetch_salinity_vietnam.py; exit; fi
           run() { echo "::group::$1"; python3 "pipeline/$1.py" || echo "$1" >> failed.txt; echo "::endgroup::"; }
           for f in fetch_chirps fetch_era5 fetch_enso fetch_salinity_vietnam fetch_seasonal fetch_prices fetch_fx; do run "$f"; done
           if [ -n "$EARTHDATA_USERNAME" ]; then run fetch_hlsvi; run fetch_gpm; else echo "no Earthdata secrets: HLS-VI and IMERG skipped" >> failed.txt; fi
@@ -38,7 +42,7 @@ jobs:
         run: |
           git add -A data/raw docs/data docs/app/builder.js
           if git diff --cached --quiet; then echo "no data change"; exit 0; fi
-          b="data/$(date -u +%Y-%m-%d)"
+          b="data/$(date -u +%Y-%m-%d)-$GITHUB_RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$b"

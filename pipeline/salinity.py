@@ -66,6 +66,7 @@ def load():
                       for m, sts in siwrr.items()},
             "open": open_series(),
             "table": json.loads((RAW / "salinity_stations.json").read_text(encoding="utf-8"))["stations"],
+            "areas": json.loads((pathlib.Path(__file__).resolve().parent / "salt_stations.json").read_text(encoding="utf-8"))["areas"],
             "pins": json.loads((pathlib.Path(__file__).resolve().parent / "salinity.json").read_text(encoding="utf-8")),
             # the Sóc Trăng table (salinity_stations.json ids) and the KTTV bulletins name the same 5 stations differently
             "links": {"tran_de": "Trần Đề", "long_phu": "Long Phú", "dai_ngai": "Đại Ngãi", "thanh_phu": "Thạnh Phú", "soc_trang": "Sóc Trăng"},
@@ -85,13 +86,23 @@ def at(point, db=DATA):
 
 
 def forecast_at(point, db=DATA):
-    """The newest KTTV 10-day forecast at a point {lat, lon}: {station, km, ppt} of its nearest station within SALT_KM, else None
-    (no forecast on file, the nearest station too far, or no forecast value for it)."""
+    """The newest KTTV 10-day forecast at a point {id?, lat, lon}: {station, km, ppt}. An area in salt_stations.json reads the
+    station matched to its water (or none); any other point its nearest station within SALT_KM. None when there is no forecast
+    on file or no value for that station."""
     fc = db.get("forecast")
     if not fc:
         return None
-    name, km = nearest_station(db, point["lat"], point["lon"])
-    if km > SALT_KM or name not in fc["stations"]:
+    if point.get("id") in db["areas"]:
+        m = db["areas"][point["id"]]
+        if not m:
+            return None
+        name = m["station"]
+        km = km_between(point["lat"], point["lon"], db["stations"][name]["lat"], db["stations"][name]["lon"])
+    else:
+        name, km = nearest_station(db, point["lat"], point["lon"])
+        if km > SALT_KM:
+            return None
+    if name not in fc["stations"]:
         return None
     return {"station": name, "km": round(km, 1), "ppt": fc["stations"][name]}
 

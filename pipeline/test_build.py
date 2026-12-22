@@ -1091,7 +1091,7 @@ def test_station_record_merge():
     months26 = {int(d[5:7]) for d, b in kttv_raw().items() if d[:4] == "2026" and "Trần Đề" in b["readings"]}
     if not {2, 3} <= months26:  # 2026 partial at Trần Đề: never merged into a full record
         assert 2026 not in rec
-    bd = {y: r for y, r in salinity.station_record(salinity.DATA, "Bình Đại").items() if y >= 2024}  # not a table station: bulletins from 2024 (1999-2018 come from the paper's chart)
+    bd = {y: r for y, r in salinity.station_record(salinity.DATA, "Bình Đại").items() if 2024 <= y <= 2026}  # not a table station: bulletins from 2024 (1999-2018 come from the paper's chart)
     assert set(bd) == {2024, 2025, 2026} and bd[2024] == (25.3, 3, True) and bd[2025] == (23.9, 2, False) and bd[2026][2] is True
 
 
@@ -1265,6 +1265,27 @@ def test_salt_forecast_parse():
     assert fetch_salinity_vietnam.parse_forecast(p2, names)["from"] == "2026-05-25"
 
 
+def test_salt_now():
+    """The salt card's file: every pin is in the station list, matched stations have coordinates, and each area carries its own
+    station's measured and forecast highest values from the newest bulletin, or nothing."""
+    db = salinity.DATA
+    assert set(db["areas"]) == {s["id"] for s in build.SITES} and all(m is None or m["station"] in db["stations"] for m in db["areas"].values())
+    assert fetch_salinity_vietnam.measured_period([{"text": "Bảng 1. Bảng độ mặn cao nhất từ ngày 21-31/5/2026"}]) == {"from": "2026-05-21", "to": "2026-05-31"}
+    assert fetch_salinity_vietnam.measured_period([{"text": "Bảng 1. Bảng độ mặn cao nhất từ ngày 25/12-03/1/2027"}]) == {"from": "2026-12-25", "to": "2027-01-03"}
+    # typed by hand each week: a missing "areas" breaks Today and a misspelt one never shows
+    for p in json.loads((build.HERE / "province_forecast.json").read_text(encoding="utf-8")):
+        assert set(p) == {"areas", "date", "en", "vi", "src", "url"} and p["areas"] and set(p["areas"]) <= set(db["areas"]) and date.fromisoformat(p["date"]) and p["url"].startswith("https://"), p
+    build.build()
+    now = json.loads(build.NOW_OUT.read_text(encoding="utf-8"))
+    raw = json.loads((build.RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))
+    fc = raw["forecast"]
+    assert now["issued"] == fc["issued"] and now["measured"] == fc["measured"] and now["forecast"]["to"] == fc["to"]
+    a = now["areas"]
+    assert a["nga_nam"] is None and a["vinh_loi"] is None and a["u_minh"] is None
+    assert a["vinh_chau"]["station"] == "Trần Đề" and a["vinh_chau"]["next"] == fc["stations"].get("Trần Đề")
+    assert a["tran_de"]["max"] == raw["bulletins"][fc["issued"]]["readings"].get("Trần Đề") and a["tran_de"]["en"] == "Hậu River"
+
+
 def test_salt_forecast_in_build():
     """sites.json carries the forecast meta and, per pin and province point, the nearest station's value within 25 km (or none)."""
     build.build()
@@ -1272,8 +1293,9 @@ def test_salt_forecast_in_build():
     fc = json.loads((build.RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))["forecast"]
     assert d["salt_forecast"] == {k: v for k, v in fc.items() if k != "stations"} and "stations" not in d["salt_forecast"]
     got = {s["id"]: s["salt_forecast"] for s in d["sites"]}
-    assert got["tran_de"] == {"station": "Trần Đề", "km": got["tran_de"]["km"], "ppt": fc["stations"]["Trần Đề"]} and got["tran_de"]["km"] <= salinity.SALT_KM
-    assert got["nga_nam"] is None  # no KTTV station within 25 km
+    t, ppt = got["tran_de"], fc["stations"].get("Trần Đề")  # None when the newest bulletin leaves the station out
+    assert t is None if ppt is None else t == {"station": "Trần Đề", "km": t["km"], "ppt": ppt} and t["km"] <= salinity.SALT_KM, t
+    assert got["nga_nam"] is None  # no station reads its water (salt_stations.json)
     for s in d["sites"]:
         assert s["salt_forecast"] == salinity.forecast_at(s)
     far = salinity.forecast_at({"lat": 21.03, "lon": 105.85})  # Hà Nội
@@ -1286,6 +1308,9 @@ def test_salt_forecast_in_build():
 NODE_PRELUDE = r"""
 const fs = require("fs"), vm = require("vm"), root = process.argv[1];
 const sites = () => JSON.parse(fs.readFileSync(root + "/data/sites.json", "utf8"));
+// the 31 May 2026 forecast, fixed: a newer bulletin on file must not move the tests that read it
+const sitesMay26 = () => { const S = sites(); S.salt_forecast = { ...S.salt_forecast, issued: "2026-05-31", from: "2026-06-01", to: "2026-06-10" };
+  for (const s of S.sites) if (s.id === "tran_de") s.salt_forecast = { station: "Trần Đề", km: 11.6, ppt: 4.8 }; return S };
 // load(["ahead.js", ...], {SITES_JSON: ...}): a fresh context holding those docs/app files; each top-level `const Name =` becomes ctx.Name
 const load = (files, globals = {}) => {
   const ctx = { ...globals }; vm.createContext(ctx);
@@ -1310,7 +1335,7 @@ def node_eval(js, *args):
 def test_forecast_stale():
     """Ahead.salt (docs/app/ahead.js) shows the forecast until 14 days after its period ends, then hides it; a missing one is hidden too."""
     js = r"""
-    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sitesMay26() });
     const at = (id, y, m, d) => ctx.Ahead.salt(id, new Date(y, m - 1, d));
     const r = { on: at("tran_de", 2026, 6, 24), off: at("tran_de", 2026, 6, 25), now: at("tran_de", 2026, 11, 24), before: at("tran_de", 2026, 6, 1), none: at("nga_nam", 2026, 6, 5) };
     console.log(JSON.stringify(r));
@@ -1319,6 +1344,30 @@ def test_forecast_stale():
     assert r["on"] and r["before"] and not r["off"] and not r["now"] and not r["none"], r  # period ends 10 Jun: shown to 24 Jun, hidden from 25 Jun
     assert r["on"]["en"] == "KTTV forecast, 1\u201310 Jun: up to 4.8\u2030 at Tr\u1ea7n \u0110\u1ec1 station (issued 31 May 2026)."
     assert r["on"]["vi"].startswith("D\u1ef1 b\u00e1o KTTV, 1\u201310/6: t\u1ed1i \u0111a 4,8\u2030") and r["on"]["vi"].endswith("(b\u1ea3n tin ng\u00e0y 31/5/2026).")
+
+
+def test_salt_card_js():
+    """Ahead.now: the card's states by date, with fixed made-up dates so a data refresh cannot move them."""
+    js = r"""
+    const real = JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8"));
+    const J = { ...real, issued: "2027-02-10", measured: { from: "2027-02-01", to: "2027-02-10" }, forecast: { from: "2027-02-11", to: "2027-02-20", risk: 2 },
+      areas: { ...real.areas, tran_de: { station: "Trần Đề", en: "Hậu River", vi: "sông Hậu", km: 11.6, max: 3.2, next: 4.5 }, long_phu: { station: "Long Phú", en: "Hậu River", vi: "sông Hậu", km: 2.8, max: null, next: null } },
+      province: [{ areas: ["ba_tri"], date: "2027-03-20", en: "P", vi: "P", src: "s", url: "u" }, { areas: ["tran_de"], date: "2027-02-10", en: "P", vi: "P", src: "s", url: "u" }] };
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
+    const at = (id, y, m, d) => ctx.Ahead.now(id, new Date(y, m - 1, d));
+    console.log(JSON.stringify({ on: at("tran_de", 2027, 2, 12), last: at("tran_de", 2027, 3, 6), old: at("tran_de", 2027, 3, 7), summer: at("tran_de", 2027, 7, 1),
+      none: at("nga_nam", 2027, 2, 12), gap: at("long_phu", 2027, 2, 12), prov: at("ba_tri", 2027, 3, 30), provOld: at("ba_tri", 2027, 3, 31), provOther: at("tran_de", 2027, 3, 30) }));
+    """
+    r = node_eval(js)
+    on = r["on"]
+    assert on["state"] == "on" and on["v"] == 4.5 and on["province"] and r["last"]["state"] == "on", r
+    assert on["title"]["en"] == "Trần Đề station, Hậu River, 11.6 km away" and on["title"]["vi"] == "Trạm Trần Đề, sông Hậu, cách 11,6 km"
+    assert [(x["k"]["en"], x["v"]["en"]) for x in on["rows"]] == [("Highest, 1–10 Feb", "3.2‰"), ("Forecast, 11–20 Feb", "4.5‰")]
+    assert on["note"]["en"] == "Official KTTV bulletin of 10 Feb 2027. This is the river or canal at the station, not your field."
+    assert on["share"]["vi"] == "Độ mặn tại trạm Trần Đề (sông Hậu). Cao nhất 1–10/2: 3,2‰. Dự báo 11–20/2: 4,5‰. Bản tin KTTV ngày 10/2/2027."
+    assert r["old"]["state"] == "old" and "10 Feb 2027" in r["old"]["note"]["en"] and r["summer"] is None, r
+    assert r["none"]["state"] == "nostation" and r["gap"]["state"] == "nostation", r  # no matched station, or none of its values in the bulletin
+    assert r["prov"]["province"] and not r["provOld"]["province"] and not r["provOther"]["province"], r  # 10 days, listed areas only
 
 
 def test_planting_window_stale():
@@ -1345,7 +1394,7 @@ def test_season_advice():
     """Ahead.advice shows each dated item until its own `until` (Delta only); Ahead.saltNone says plainly that the KTTV forecast is old,
     in the dry-season months only and never while a forecast is current."""
     js = r"""
-    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sitesMay26() });
     const adv = (y, m, d, reg) => ctx.Ahead.advice(reg, new Date(y, m - 1, d)).map((x) => x.src);
     const none = (y, m, d) => ctx.Ahead.saltNone(new Date(y, m - 1, d));
     console.log(JSON.stringify({ dec: adv(2026, 12, 15), jan10: adv(2027, 1, 10), jan11: adv(2027, 1, 11), mar31: adv(2027, 3, 31), apr1: adv(2027, 4, 1), tn: adv(2026, 12, 15, "southeast"),
@@ -1503,7 +1552,7 @@ def test_offline_precache():
     sw, idx = (docs / "sw.js").read_text(encoding="utf-8"), (docs / "index.html").read_text(encoding="utf-8")
     pre = set(re.findall(r'^  "([^"]+)",?$', sw, re.M)) - {"./"}
     need = set(re.findall(r'(?:src|href)="((?:app|data)/[^"#?]+)"', idx)) | set(re.findall(r'data-src="([^"]+)"', idx))
-    need |= {"index.html", "data/sites.json", "data/provinces.json", "data/salt_model.json", "app/vn_geo.js", "app/costs.json", "app/research.json", "manifest.webmanifest"}
+    need |= {"index.html", "data/sites.json", "data/provinces.json", "data/salt_model.json", "data/salt_now.json", "app/vn_geo.js", "app/costs.json", "app/research.json", "manifest.webmanifest"}
     assert need <= pre, sorted(need - pre)
     assert all((docs / p).is_file() for p in pre), [p for p in pre if not (docs / p).is_file()]
     man = json.loads((docs / "manifest.webmanifest").read_text(encoding="utf-8"))

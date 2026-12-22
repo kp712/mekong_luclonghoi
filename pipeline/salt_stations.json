@@ -1,0 +1,48 @@
+{
+ "_readme": "Which KTTV bulletin station each area reads, matched by where its water comes from, not by distance (Ken, 22 Dec 2026). en/vi name the river or canal the station is on. null: no station reads this area's water.",
+ "areas": {
+  "tran_de": {
+   "station": "Trần Đề",
+   "en": "Hậu River",
+   "vi": "sông Hậu"
+  },
+  "long_phu": {
+   "station": "Long Phú",
+   "en": "Hậu River",
+   "vi": "sông Hậu"
+  },
+  "cau_ke": {
+   "station": "Cầu Quan",
+   "en": "Hậu River",
+   "vi": "sông Hậu"
+  },
+  "ba_tri": {
+   "station": "Sơn Đốc",
+   "en": "Hàm Luông River",
+   "vi": "sông Hàm Luông"
+  },
+  "my_xuyen": {
+   "station": "Thạnh Phú",
+   "en": "Nhu Gia canal",
+   "vi": "kênh Nhu Gia"
+  },
+  "vinh_chau": {
+   "station": "Trần Đề",
+   "en": "Hậu River mouth, along the coast",
+   "vi": "cửa sông Hậu, dọc bờ biển"
+  },
+  "gia_rai": {
+   "station": "Gành Hào",
+   "en": "Gành Hào River",
+   "vi": "sông Gành Hào"
+  },
+  "tran_van_thoi": {
+   "station": "Sông Đốc",
+   "en": "Đốc River",
+   "vi": "sông Đốc"
+  },
+  "nga_nam": null,
+  "vinh_loi": null,
+  "u_minh": null
+ }
+}
