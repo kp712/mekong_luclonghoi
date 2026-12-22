@@ -1272,6 +1272,9 @@ def test_salt_now():
     assert set(db["areas"]) == {s["id"] for s in build.SITES} and all(m is None or m["station"] in db["stations"] for m in db["areas"].values())
     assert fetch_salinity_vietnam.measured_period([{"text": "Bảng 1. Bảng độ mặn cao nhất từ ngày 21-31/5/2026"}]) == {"from": "2026-05-21", "to": "2026-05-31"}
     assert fetch_salinity_vietnam.measured_period([{"text": "Bảng 1. Bảng độ mặn cao nhất từ ngày 25/12-03/1/2027"}]) == {"from": "2026-12-25", "to": "2027-01-03"}
+    # typed by hand each week: a missing "areas" breaks Today and a misspelt one never shows
+    for p in json.loads((build.HERE / "province_forecast.json").read_text(encoding="utf-8")):
+        assert set(p) == {"areas", "date", "en", "vi", "src", "url"} and p["areas"] and set(p["areas"]) <= set(db["areas"]) and date.fromisoformat(p["date"]) and p["url"].startswith("https://"), p
     build.build()
     now = json.loads(build.NOW_OUT.read_text(encoding="utf-8"))
     raw = json.loads((build.RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))
