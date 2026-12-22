@@ -198,7 +198,7 @@ def parse_forecast(pages, known=()):
 def measured_period(pages):
     """{from, to} of the measured table's caption ("... độ mặn cao nhất từ ngày 21-31/5/2026"); ValueError if not found."""
     text = unicodedata.normalize("NFC", "\n".join(p["text"] or "" for p in pages))
-    m = re.search(r"Bảng độ mặn cao nhất từ ngày (\d+)(?:/(\d+))?\s*(?:-|–|đến ngày)\s*(\d+)/(\d+)/(\d{4})", text)
+    m = re.search(r"Bảng\s+độ\s+mặn\s+cao\s+nhất\s+từ\s+ngày\s+(\d+)(?:/(\d+))?\s*(?:-|–|đến ngày)\s*(\d+)/(\d+)/(\d{4})", text)
     if not m:
         raise ValueError("measured table: period not found")
     to = datetime.date(int(m[5]), int(m[4]), int(m[3]))

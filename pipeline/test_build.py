@@ -1091,7 +1091,7 @@ def test_station_record_merge():
     months26 = {int(d[5:7]) for d, b in kttv_raw().items() if d[:4] == "2026" and "Trần Đề" in b["readings"]}
     if not {2, 3} <= months26:  # 2026 partial at Trần Đề: never merged into a full record
         assert 2026 not in rec
-    bd = {y: r for y, r in salinity.station_record(salinity.DATA, "Bình Đại").items() if y >= 2024}  # not a table station: bulletins from 2024 (1999-2018 come from the paper's chart)
+    bd = {y: r for y, r in salinity.station_record(salinity.DATA, "Bình Đại").items() if 2024 <= y <= 2026}  # not a table station: bulletins from 2024 (1999-2018 come from the paper's chart)
     assert set(bd) == {2024, 2025, 2026} and bd[2024] == (25.3, 3, True) and bd[2025] == (23.9, 2, False) and bd[2026][2] is True
 
 
@@ -1279,8 +1279,8 @@ def test_salt_now():
     assert now["issued"] == fc["issued"] and now["measured"] == fc["measured"] and now["forecast"]["to"] == fc["to"]
     a = now["areas"]
     assert a["nga_nam"] is None and a["vinh_loi"] is None and a["u_minh"] is None
-    assert a["vinh_chau"]["station"] == "Trần Đề" and a["vinh_chau"]["next"] == fc["stations"]["Trần Đề"]
-    assert a["tran_de"]["max"] == raw["bulletins"][fc["issued"]]["readings"]["Trần Đề"] and a["tran_de"]["en"] == "Hậu River"
+    assert a["vinh_chau"]["station"] == "Trần Đề" and a["vinh_chau"]["next"] == fc["stations"].get("Trần Đề")
+    assert a["tran_de"]["max"] == raw["bulletins"][fc["issued"]]["readings"].get("Trần Đề") and a["tran_de"]["en"] == "Hậu River"
 
 
 def test_salt_forecast_in_build():
@@ -1290,7 +1290,8 @@ def test_salt_forecast_in_build():
     fc = json.loads((build.RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))["forecast"]
     assert d["salt_forecast"] == {k: v for k, v in fc.items() if k != "stations"} and "stations" not in d["salt_forecast"]
     got = {s["id"]: s["salt_forecast"] for s in d["sites"]}
-    assert got["tran_de"] == {"station": "Trần Đề", "km": got["tran_de"]["km"], "ppt": fc["stations"]["Trần Đề"]} and got["tran_de"]["km"] <= salinity.SALT_KM
+    t, ppt = got["tran_de"], fc["stations"].get("Trần Đề")  # None when the newest bulletin leaves the station out
+    assert t is None if ppt is None else t == {"station": "Trần Đề", "km": t["km"], "ppt": ppt} and t["km"] <= salinity.SALT_KM, t
     assert got["nga_nam"] is None  # no station reads its water (salt_stations.json)
     for s in d["sites"]:
         assert s["salt_forecast"] == salinity.forecast_at(s)
@@ -1304,6 +1305,9 @@ def test_salt_forecast_in_build():
 NODE_PRELUDE = r"""
 const fs = require("fs"), vm = require("vm"), root = process.argv[1];
 const sites = () => JSON.parse(fs.readFileSync(root + "/data/sites.json", "utf8"));
+// the 31 May 2026 forecast, fixed: a newer bulletin on file must not move the tests that read it
+const sitesMay26 = () => { const S = sites(); S.salt_forecast = { ...S.salt_forecast, issued: "2026-05-31", from: "2026-06-01", to: "2026-06-10" };
+  for (const s of S.sites) if (s.id === "tran_de") s.salt_forecast = { station: "Trần Đề", km: 11.6, ppt: 4.8 }; return S };
 // load(["ahead.js", ...], {SITES_JSON: ...}): a fresh context holding those docs/app files; each top-level `const Name =` becomes ctx.Name
 const load = (files, globals = {}) => {
   const ctx = { ...globals }; vm.createContext(ctx);
@@ -1328,7 +1332,7 @@ def node_eval(js, *args):
 def test_forecast_stale():
     """Ahead.salt (docs/app/ahead.js) shows the forecast until 14 days after its period ends, then hides it; a missing one is hidden too."""
     js = r"""
-    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sitesMay26() });
     const at = (id, y, m, d) => ctx.Ahead.salt(id, new Date(y, m - 1, d));
     const r = { on: at("tran_de", 2026, 6, 24), off: at("tran_de", 2026, 6, 25), now: at("tran_de", 2026, 11, 24), before: at("tran_de", 2026, 6, 1), none: at("nga_nam", 2026, 6, 5) };
     console.log(JSON.stringify(r));
@@ -1387,7 +1391,7 @@ def test_season_advice():
     """Ahead.advice shows each dated item until its own `until` (Delta only); Ahead.saltNone says plainly that the KTTV forecast is old,
     in the dry-season months only and never while a forecast is current."""
     js = r"""
-    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sitesMay26() });
     const adv = (y, m, d, reg) => ctx.Ahead.advice(reg, new Date(y, m - 1, d)).map((x) => x.src);
     const none = (y, m, d) => ctx.Ahead.saltNone(new Date(y, m - 1, d));
     console.log(JSON.stringify({ dec: adv(2026, 12, 15), jan10: adv(2027, 1, 10), jan11: adv(2027, 1, 11), mar31: adv(2027, 3, 31), apr1: adv(2027, 4, 1), tn: adv(2026, 12, 15, "southeast"),

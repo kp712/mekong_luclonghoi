@@ -994,7 +994,9 @@ def salt_now(db, sites, province_items):
     out.update(issued=fc["issued"], url=fc.get("url"), measured=fc.get("measured"), forecast={k: fc[k] for k in ("from", "to", "risk")})
     for s in sites:
         m, f = db["areas"].get(s["id"]), salinity.forecast_at(s, db)
-        out["areas"][s["id"]] = m and {**m, "km": f["km"] if f else None, "max": readings.get(m["station"]), "next": f and f["ppt"]}
+        st = m and db["stations"][m["station"]]  # the distance stands even when the bulletin has no forecast for the station
+        out["areas"][s["id"]] = m and {**m, "km": round(salinity.km_between(s["lat"], s["lon"], st["lat"], st["lon"]), 1),
+                                       "max": readings.get(m["station"]), "next": f and f["ppt"]}
     return out
 
 

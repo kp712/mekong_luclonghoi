@@ -100,7 +100,8 @@ const Ahead = (() => {
     const J = typeof SALT_NOW !== "undefined" && SALT_NOW;
     if (!J || !J.forecast) return null;
     const t = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-    const province = (J.province || []).find((p) => p.areas.includes(id) && t >= Date.UTC(...ymd(p.date).map((v, i) => (i === 1 ? v - 1 : v))) && t - Date.UTC(...ymd(p.date).map((v, i) => (i === 1 ? v - 1 : v))) <= PROV_DAYS * 864e5) || null;
+    const age = (p) => t - Date.parse(p.date);  // ms since the report; the newest still-valid one for this area wins
+    const province = (J.province || []).filter((p) => p.areas.includes(id) && age(p) >= 0 && age(p) <= PROV_DAYS * 864e5).sort((a, b) => age(a) - age(b))[0] || null;
     if (staleFc(J.forecast, today)) {
       if (!SALT_MONTHS.includes(today.getMonth() + 1)) return null;
       return { state: "old", province, note: both((vi) => vi
