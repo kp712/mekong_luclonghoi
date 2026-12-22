@@ -1,11 +1,11 @@
 /* sw.js: the app works with no signal in the field.
    - On the first visit it saves the app and its data (PRECACHE, about 0.9 MB compressed).
    - App files and data are served from that saved copy at once and refreshed in the background, so a new version
-     shows the next time the app is opened, with no prompt.
+     shows the next time the app is opened, with no prompt. The salt readings (data/salt_now.json) ask the network first.
    - Map tiles (the saved Sóc Trăng tiles and the online imagery) are kept as the farmer views them, up to TILE_MAX.
    - Anything else (place search, live weather) goes to the network as before.
    pipeline/test_build.py checks that PRECACHE lists every local file index.html loads, and that each one exists. */
-const CACHE = "mre-app-58", TILES = "mre-tiles-1", TILE_MAX = 1500;
+const CACHE = "mre-app-59", TILES = "mre-tiles-1", TILE_MAX = 1500;
 const PRECACHE = [
   "./",
   "app/app.js",
@@ -49,6 +49,7 @@ const PRECACHE = [
   "data/provinces.json",
   "data/salt_model.json",
   "data/salt_cells.json",
+  "data/salt_now.json",
   "data/sites.json",
   "index.html",
   "manifest.webmanifest",
@@ -73,6 +74,12 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (!isApp(u)) return;
+  if (u.origin === self.location.origin && u.pathname.endsWith("/data/salt_now.json")) {  // salt readings: the network first, the saved copy after 4 s or offline
+    const net = fetch(r).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(r, copy)); } return res; });
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith(caches.match(r).then((hit) => (hit ? Promise.race([net.then((res) => (res.ok ? res : hit), () => hit), new Promise((ok) => setTimeout(ok, 4000, hit))]) : net)));
+    return;
+  }
   // the saved copy at once (a page address opens the saved app), refreshed in the background for the next open
   const root = new URL("./", self.location).pathname;  // only the app page shares the "./" key; other pages keep their own
   const key = r.mode === "navigate" && (u.pathname === root || u.pathname === root + "index.html") ? "./" : r;

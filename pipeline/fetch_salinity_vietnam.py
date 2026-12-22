@@ -195,9 +195,21 @@ def parse_forecast(pages, known=()):
             "risk": int(risk[1]) if risk else None, "stations": stations}
 
 
+def measured_period(pages):
+    """{from, to} of the measured table's caption ("... độ mặn cao nhất từ ngày 21-31/5/2026"); ValueError if not found."""
+    text = unicodedata.normalize("NFC", "\n".join(p["text"] or "" for p in pages))
+    m = re.search(r"Bảng\s+độ\s+mặn\s+cao\s+nhất\s+từ\s+ngày\s+(\d+)(?:/(\d+))?\s*(?:-|–|đến ngày)\s*(\d+)/(\d+)/(\d{4})", text)
+    if not m:
+        raise ValueError("measured table: period not found")
+    to = datetime.date(int(m[5]), int(m[4]), int(m[3]))
+    fm = int(m[2] or m[4])
+    return {"from": datetime.date(to.year - (fm > to.month), fm, int(m[1])).isoformat(), "to": to.isoformat()}
+
+
 def extract_forecast(pdf_bytes, known=()):
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-        return parse_forecast([{"text": p.extract_text(), "tables": p.extract_tables()} for p in pdf.pages], known)
+        pages = [{"text": p.extract_text(), "tables": p.extract_tables()} for p in pdf.pages]
+    return dict(parse_forecast(pages, known), measured=measured_period(pages))
 
 
 def extract_limits(pdf_bytes):
