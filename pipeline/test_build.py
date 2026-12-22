@@ -1,6 +1,7 @@
 """Self-checks. Run: python pipeline/test_build.py  (no pytest needed)"""
 import contextlib
 import csv
+import gzip
 import io
 import json
 import math
@@ -959,6 +960,28 @@ def test_no_orphans():
     for t in tiles["sat"]:
         z, x, y = map(int, t.split("/")); n = 2 ** z
         assert x / n * 360 - 180 < box["e"] and (x + 1) / n * 360 - 180 > box["w"] and lat(y + 1, n) < box["n"] and lat(y, n) > box["s"], t
+
+
+def test_communes():
+    """docs/data/communes.json: the 555 Delta communes of pipeline/make_communes.py, islands included, old Tây Ninh left out."""
+    data = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))
+    com = data["communes"]
+    assert "COD-AB" in data["src"]["title"] and len(com) == 555
+    by_province = {p: sum(c["province"] == p for c in com.values()) for p in {c["province"] for c in com.values()}}
+    assert by_province == {"an_giang": 102, "ca_mau": 64, "can_tho": 103, "dong_thap": 102, "tay_ninh": 60, "vinh_long": 124}
+    assert len({(c["province"], c["name"]) for c in com.values()}) == 555  # a picker can tell them apart by name
+    rings = {i: [make_outlines.ring_pts(data["arcs"], r) for r in c["rings"]] for i, c in com.items()}
+    for i, c in com.items():
+        assert rings[i] and all(len(set(map(tuple, r))) >= 3 for r in rings[i]), i
+        assert make_outlines.inside(c["lon"], c["lat"], rings[i]), i
+        assert all(103.1 <= x <= 106.85 and 8.3 <= y <= 11.1 for r in rings[i] for x, y in r), i  # nothing outside the Delta
+    assert com["VNM.012.001"]["name"] == "Phú Quốc"
+    raw = json.loads(gzip.decompress((build.ROOT / "data" / "raw" / "adm2_vnm_delta.geojson.gz").read_bytes()))
+    for f in raw["features"]:  # the point is in the commune before simplifying too: data is read there
+        c = com[f["properties"]["adm2_pcode"]]
+        assert make_outlines.inside(c["lon"], c["lat"], make_outlines.rings_of(f["geometry"])), c["name"]
+    for s in build.SITES:  # a saved field on a pin moves to exactly one commune
+        assert sum(make_outlines.inside(s["lon"], s["lat"], r) for r in rings.values()) == 1, s["id"]
 
 
 def test_outlines():

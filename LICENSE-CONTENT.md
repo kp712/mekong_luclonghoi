@@ -11,6 +11,7 @@
 - CHIRPS v3.0 rain: Climate Hazards Center, UC Santa Barbara, which has waived copyright and related rights; credit CHC (Funk et al., Scientific Data 2026, doi:10.1038/s41597-026-07096-4).
 - Satellite imagery tiles (`docs/app/tiles/`): © Esri, Maxar, Earthstar Geographics, under Esri's terms of use.
 - Province outlines: geoBoundaries / OCHA, CC BY 3.0 IGO.
+- Commune outlines (`docs/data/communes.json`, `data/raw/adm2_vnm_delta.geojson.gz`): OCHA COD-AB, CC BY-IGO.
 - Station positions: OpenStreetMap contributors, ODbL.
 - Topsoil: ISRIC SoilGrids 2.0, CC BY 4.0.
 - Salinity readings of January–March 2021 and 2022 (`data/raw/odv_saline_intrusion_2021_2022.csv`): [Open Development Vietnam](https://data.vietnam.opendevelopmentmekong.net/dataset/saline-intrusion-in-the-southern-region-vietnam), from NCHMF, [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). The file keeps that licence, not this one.
@@ -26,4 +27,4 @@
 
 **Ngoại lệ, chia sẻ tương tự.** Các con số dự án tự tính trong `docs/data/sites.json`, `docs/data/provinces.json`, `docs/data/salt_cells.json`, `docs/data/salt_model.json` và `docs/app/builder.js` dùng giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.vi), vì một số dựa trên số đo mặn CC BY-SA của Open Development Vietnam. Ghi nguồn như trên, và chia sẻ bản chỉnh sửa theo cùng giấy phép.
 
-**Dữ liệu của bên thứ ba giữ điều khoản riêng** (NASA, ảnh vệ tinh Esri, ranh giới tỉnh geoBoundaries, vị trí trạm OpenStreetMap, đất SoilGrids, bản tin mặn KTTV): xem SOURCES.md. Số đo mặn tháng 1–3 năm 2021 và 2022 của [Open Development Vietnam](https://data.vietnam.opendevelopmentmekong.net/dataset/saline-intrusion-in-the-southern-region-vietnam) (nguồn NCHMF) giữ giấy phép CC BY-SA.
+**Dữ liệu của bên thứ ba giữ điều khoản riêng** (NASA, ảnh vệ tinh Esri, ranh giới tỉnh geoBoundaries, ranh giới xã OCHA COD-AB (CC BY-IGO), vị trí trạm OpenStreetMap, đất SoilGrids, bản tin mặn KTTV): xem SOURCES.md. Số đo mặn tháng 1–3 năm 2021 và 2022 của [Open Development Vietnam](https://data.vietnam.opendevelopmentmekong.net/dataset/saline-intrusion-in-the-southern-region-vietnam) (nguồn NCHMF) giữ giấy phép CC BY-SA.

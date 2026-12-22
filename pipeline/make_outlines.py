@@ -24,8 +24,8 @@ from sites import PROVINCES, SITES
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "adm1_vnm_2025.geojson.gz"
 OUT = ROOT / "docs" / "app" / "vn_geo.js"
-URL = ("https://data.humdata.org/dataset/3cb544a9-9d04-4f54-94e2-93230efd8ceb/resource/048a6012-a8c2-4fa9-be87-cb6c01e9afbf/"
-       "download/vnm_admin_boundaries.geojson.zip")
+HDX = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-vnm"  # file addresses change, so ask for the current one
+# The saved file is v02; a fresh download gets HDX's current release, so check the version named here then.
 SRC = {"title": "OCHA COD-AB Viet Nam v02 (HDX): 34 provinces valid from 1 July 2025, OCHA ROAP + Government of Viet Nam, CC BY-IGO",
        "url": "https://data.humdata.org/dataset/cod-ab-vnm"}
 # the 63 former provinces (2020), only for fetch_soil.py: a soil sample must stay inside the pin's own former province
@@ -71,16 +71,28 @@ def load():
             for f in json.loads(RAW_2020.read_text(encoding="utf-8"))["features"]}
 
 
+def codab(layer):
+    """One layer ("admin1": provinces, "admin2": communes) of the COD-AB GeoJSON download (~80 MB): a list of features."""
+    agent = {"User-Agent": "mekong-rotation-explorer/1.0"}
+    with urllib.request.urlopen(urllib.request.Request(HDX, headers=agent), timeout=120) as r:
+        files = json.load(r)["result"]["resources"]
+    url = next(f["url"] for f in files if f["name"] == "vnm_admin_boundaries.geojson.zip")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=agent), timeout=600) as r:
+        return json.loads(zipfile.ZipFile(io.BytesIO(r.read())).read(f"vnm_{layer}.geojson"))["features"]
+
+
+def vi_name(props):
+    """The Vietnamese province name: v02 had it in adm1_name1, the 2026 file has it in adm1_name."""
+    return props.get("adm1_name1") or props["adm1_name"]
+
+
 def load_2025():
     """The provinces of sites.PROVINCES from COD-AB v02: {province id: rings}, matched by Vietnamese name."""
     if not RAW.exists():
-        req = urllib.request.Request(URL, headers={"User-Agent": "mekong-rotation-explorer/1.0"})
-        with urllib.request.urlopen(req, timeout=300) as r:
-            feats = json.loads(zipfile.ZipFile(io.BytesIO(r.read())).read("vnm_admin1.geojson"))["features"]
         keep = {p["name"]["vi"] for p in PROVINCES}
-        feats = [f for f in feats if f["properties"]["adm1_name1"] in keep]
+        feats = [f for f in codab("admin1") if vi_name(f["properties"]) in keep]
         RAW.write_bytes(gzip.compress(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False).encode("utf-8")))
-    feats = {f["properties"]["adm1_name1"]: f["geometry"] for f in json.loads(gzip.decompress(RAW.read_bytes()))["features"]}
+    feats = {vi_name(f["properties"]): f["geometry"] for f in json.loads(gzip.decompress(RAW.read_bytes()))["features"]}
     missing = [p["name"]["vi"] for p in PROVINCES if p["name"]["vi"] not in feats]
     assert not missing, ("not in COD-AB v02", missing)
     return {p["id"]: rings_of(feats[p["name"]["vi"]]) for p in PROVINCES}
@@ -178,9 +190,10 @@ def ring_pts(arcs, ring):
 
 def main():
     geo = load_2025()
-    # every data point must sit inside its own province (the 5 area pins inside Cần Thơ, which holds former Sóc Trăng)
+    # every data point and area pin must sit inside its own province
     bad = [(f["id"], p["id"]) for p in PROVINCES for f in p["former"] if not inside(f["lon"], f["lat"], geo[p["id"]])]
-    bad += [(s["id"], "can_tho") for s in SITES if not inside(s["lon"], s["lat"], geo["can_tho"])]
+    pins = {s["id"]: s for s in SITES}
+    bad += [(a, p["id"]) for p in PROVINCES for a in p["areas"] if not inside(pins[a]["lon"], pins[a]["lat"], geo[p["id"]])]
     assert not bad, ("points outside their province", bad)
 
     # drop tiny islands before building arcs (kept: the offshore archipelagos)
