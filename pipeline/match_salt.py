@@ -1,5 +1,5 @@
 """Which salt station each new commune reads, by where its water comes from (plans/2026-12-22-commune-map.md, step 5).
-Writes pipeline/commune_salt.json: {pcode: [station or null, why]}. Ken approves the list before the app reads it.
+Writes pipeline/commune_salt.json: {pcode: [station or null, why]}. Ken approved the list on 23 Dec 2026; show Ken any change to it.
 
 Run: python3 pipeline/match_salt.py <waterways.geojson>   (HDX hotosm_vnm_waterways, GeoJSON; © OpenStreetMap contributors, ODbL)
 
@@ -39,13 +39,13 @@ REACH = {"Hậu": (["Hậu"], ["Định An (Hậu)", "Trần Đề"]), "Tiền":
          "Cái Lớn": (["Cái Lớn"], ["Cái Bé (Gulf of Thailand)"]), "Cái Bé": (["Cái Lớn"], ["Cái Bé (Gulf of Thailand)"])}
 # the bulletin's river label (before " (") -> river system, where they differ
 LABEL = {"Cửa Tiểu": "Tiền", "Cửa Đại": "Tiền", "Sông Đốc": "Ông Đốc", "K. Như Gia": "Nhu Gia"}
-# Nàng Âm sluice: readings only from the Vĩnh Long newspaper (research/data/vinhlong-newspaper-salinity.csv); position from OSM "Cống Nàng Âm"
-EXTRA = {"Nàng Âm": {"river": "Cổ Chiên", "lat": 10.0842, "lon": 106.2228}}
+# the "why" of a commune no salt has been reported to reach: build.py gives it no rotation that needs brackish water
+FRESH_WHY = ("fresh:", "past the farthest salt")
 
 
 def stations(db=salinity.DATA):
     """{river system: {station: (lat, lon)}} of the stations a commune may read: whole-season bulletin stations with both a typical
-    and an El Niño view (the province points' rule), plus EXTRA."""
+    and an El Niño view (the province points' rule), plus salinity.NEWSPAPER."""
     out = {r: {} for r in RIVERS}
     for n in salinity.bulletin_stations(db):
         s = db["stations"][n]
@@ -55,7 +55,7 @@ def stations(db=salinity.DATA):
         river = LABEL.get(label, label)
         if river in out:
             out[river][n] = (s["lat"], s["lon"])
-    for n, s in EXTRA.items():
+    for n, s in salinity.NEWSPAPER.items():
         out[s["river"]][n] = (s["lat"], s["lon"])
     return out
 
@@ -132,7 +132,7 @@ def main(path):
     args = (read_segments(path), stations(db), districts(), db["areas"], salinity.max_reach(db), limits.mouths(db["stations"]), river_reach(db))
     out = {i: list(match(c["lat"], c["lon"], *args)) for i, c in communes.items()}
     rows = ",\n".join(f"  {json.dumps(i)}: {json.dumps(v, ensure_ascii=False)}" for i, v in sorted(out.items()))
-    OUT.write_text('{\n "_readme": "Written by pipeline/match_salt.py: [station, why] per commune. Not approved by Ken yet; the app does not read it. '
+    OUT.write_text('{\n "_readme": "Written by pipeline/match_salt.py: [station, why] per commune. Approved by Ken, 23 Dec 2026. '
                    'River lines © OpenStreetMap contributors, ODbL.",\n "communes": {\n' + rows + "\n }\n}\n", encoding="utf-8")
     print(sum(v[0] is not None for v in out.values()), "of", len(out), "communes have a station")
 

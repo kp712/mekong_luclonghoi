@@ -1686,15 +1686,28 @@ def test_rice_price():
 
 
 def test_commune_places():
-    """Every commune gets a record shaped like a province point's, with cards, and no salt estimate yet."""
+    """Every commune gets a record shaped like a province point's, with cards, and salt from its station in commune_salt.json."""
     rot = json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))["rotations"]
     recs = build.commune_places(rot)
     communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
     assert set(recs) == set(communes) and len(recs) == 555
     point = json.loads(build.PROV_OUT.read_text(encoding="utf-8"))["places"][0]
+    picks = json.loads(match_salt.OUT.read_text(encoding="utf-8"))["communes"]
+    brackish = {x["id"] for x in rot if x.get("needs_brackish")}
+    assert brackish
+    news = next(r for r in recs.values() if r["salinity"].get("station") == "Nàng Âm")
+    assert news["salinity"]["months"] == [1, 2, 3] and "newspaper" in news["salinity"]["note"]["en"], news["salinity"]
+    said = json.dumps([news["summary"], news["cards"]], ensure_ascii=False)
+    assert "Nàng Âm sluice" in said and "Nàng Âm station" not in said and "trạm Nàng Âm" not in said
+    assert sum(len(r["cards"]) < len(rot) for r in recs.values()) > 100
     for i, r in recs.items():
         assert set(r) == set(point) and r["scored"] and r["ndvi"] is None and r["rain_check"] is None, i
-        assert r["salinity"]["level"] == build.UNKNOWN and len(r["cards"]) == len(r["elnino"]["cards"]) == len(rot), i
+        station, why = picks[i]
+        fresh = why.startswith(match_salt.FRESH_WHY)
+        assert r["salinity"].get("station") == r["elnino"]["salinity"].get("station") == station, i
+        assert (r["salinity"]["level"] == build.UNKNOWN) == (station is None), i
+        for cards in (r["cards"], r["elnino"]["cards"]):
+            assert len(cards) == len(rot) - fresh and any(c["id"] in brackish for c in cards) != fresh, i
         assert len(r["climate"]["et0_mm"]) == 12 and len(gzip.compress(json.dumps(r, ensure_ascii=False).encode("utf-8"))) < 25_000, i
     cells = {"communes": {"x": ["a", "b"]}, "era5": {"a": {}}, "era5_land": {"b": {}}}
     with _raises(ValueError):  # a month missing from the cells stops the build, as missing rain does
