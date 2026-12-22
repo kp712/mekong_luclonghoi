@@ -11,6 +11,7 @@
 - Province outlines: geoBoundaries / OCHA, CC BY 3.0 IGO.
 - Station positions: OpenStreetMap contributors, ODbL.
 - Topsoil: ISRIC SoilGrids 2.0, CC BY 4.0.
+- Salinity readings of January–March 2021 and 2022 (`data/raw/odv_saline_intrusion_2021_2022.csv`): [Open Development Vietnam](https://data.vietnam.opendevelopmentmekong.net/dataset/saline-intrusion-in-the-southern-region-vietnam), from NCHMF, [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). The file keeps that licence, not this one.
 - Salinity bulletins: Vietnam's national hydro-meteorological forecasting centre (KTTV/NCHMF); published reports and news articles are quoted for reference with links.
 
 ---
@@ -21,4 +22,4 @@
 
 **Nội dung** (chữ trong ứng dụng, README, SOURCES.md, ghi chú nghiên cứu và các con số dự án tự tính trong `docs/data/` và `docs/app/builder.js`) dùng giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.vi): được chia sẻ và chỉnh sửa cho mọi mục đích, kể cả làm tài liệu tập huấn và khuyến nông, miễn là ghi nguồn "Nhóm Mekong Rotation Explorer, github.com/kp712/mekong_luclonghoi".
 
-**Dữ liệu của bên thứ ba giữ điều khoản riêng** (NASA, ảnh vệ tinh Esri, ranh giới tỉnh geoBoundaries, vị trí trạm OpenStreetMap, đất SoilGrids, bản tin mặn KTTV): xem SOURCES.md.
+**Dữ liệu của bên thứ ba giữ điều khoản riêng** (NASA, ảnh vệ tinh Esri, ranh giới tỉnh geoBoundaries, vị trí trạm OpenStreetMap, đất SoilGrids, bản tin mặn KTTV): xem SOURCES.md. Số đo mặn tháng 1–3 năm 2021 và 2022 của [Open Development Vietnam](https://data.vietnam.opendevelopmentmekong.net/dataset/saline-intrusion-in-the-southern-region-vietnam) (nguồn NCHMF) giữ giấy phép CC BY-SA.
