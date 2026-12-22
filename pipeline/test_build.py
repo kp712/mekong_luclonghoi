@@ -10,6 +10,8 @@ import re
 import statistics
 from datetime import date, timedelta
 
+import numpy as np
+
 import appeears
 import build
 import coverage
@@ -18,6 +20,7 @@ import fetch_gpm
 import fetch_hlsvi
 import fetch_enso
 import fetch_salinity_vietnam
+import floods
 import hls
 import limits
 import make_outlines
@@ -982,6 +985,27 @@ def test_communes():
         assert make_outlines.inside(c["lon"], c["lat"], make_outlines.rings_of(f["geometry"])), c["name"]
     for s in build.SITES:  # a saved field on a pin moves to exactly one commune
         assert sum(make_outlines.inside(s["lon"], s["lat"], r) for r in rings.values()) == 1, s["id"]
+
+
+def test_floods():
+    """data/raw/floods.json (pipeline/floods.py): every commune has Aug-Dec flood shares or none, and the quarter cut-off
+    gives the months seen on the map it was chosen from."""
+    com = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    data = json.loads((build.ROOT / "data" / "raw" / "floods.json").read_text(encoding="utf-8"))
+    shares = data["communes"]
+    assert data["months"] == floods.MONTHS and set(shares) == set(com)
+    assert all(v is None or (len(v) == 5 and all(0 <= s <= 1 for s in v)) for v in shares.values())
+    by_name = {(c["province"], c["name"]): floods.flood_months(shares[i]) for i, c in com.items()}
+    assert by_name["tay_ninh", "Vĩnh Hưng"] == [9, 10, 11]  # the Plain of Reeds floods every year
+    assert by_name["vinh_long", "Ba Tri"] == []             # the coast does not
+    assert floods.flood_months(None) is None and floods.flood_months([0.249, 0.25, 0, 0, 0]) == [9]
+    x, y = floods.utm48(np.array([105.0, 106.0]), np.array([10.0, 10.0]))  # WGS84 meridian arc to 10 N: 1,105,855 m
+    assert abs(x[0] - 500000) < 1 and abs(y[0] - 1105855 * 0.9996) < 2 and abs(x[1] - 609600) < 100
+    square = [np.array([(0, 0), (4, 0), (4, 4), (0, 4)]), np.array([(1, 1), (3, 1), (3, 3), (1, 3)])]  # with a hole
+    rows, cols = floods.pixels(square, (4, 4), 0, 4, 1)
+    assert len(rows) == 12 and (1, 1) not in set(zip(rows.tolist(), cols.tolist()))
+    months = [floods.flood_months(v) for v in shares.values()]
+    assert 170 <= sum(bool(m) for m in months) <= 195 and 105 <= sum(m is None for m in months) <= 130
 
 
 def test_outlines():

@@ -12,6 +12,7 @@
 - Satellite imagery tiles (`docs/app/tiles/`): © Esri, Maxar, Earthstar Geographics, under Esri's terms of use.
 - Province outlines: geoBoundaries / OCHA, CC BY 3.0 IGO.
 - Commune outlines (`docs/data/communes.json`, `data/raw/adm2_vnm_delta.geojson.gz`): OCHA COD-AB, CC BY-IGO.
+- Commune flood shares (`data/raw/floods.json`): computed from Vu et al. 2022 maps (Mendeley Data kpftzmsyyz v2), CC BY 4.0.
 - Station positions: OpenStreetMap contributors, ODbL.
 - Topsoil: ISRIC SoilGrids 2.0, CC BY 4.0.
 - Salinity readings of January–March 2021 and 2022 (`data/raw/odv_saline_intrusion_2021_2022.csv`): [Open Development Vietnam](https://data.vietnam.opendevelopmentmekong.net/dataset/saline-intrusion-in-the-southern-region-vietnam), from NCHMF, [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). The file keeps that licence, not this one.
