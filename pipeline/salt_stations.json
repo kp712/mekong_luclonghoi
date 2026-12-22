@@ -44,5 +44,10 @@
   "nga_nam": null,
   "vinh_loi": null,
   "u_minh": null
+ },
+ "institute": {
+  "nga_nam": {"point": "QL09", "lat": 9.55639, "lon": 105.58806, "en": "Cống Đá sluice, Quản Lộ – Phụng Hiệp canal", "vi": "cống Đá, kênh Quản Lộ – Phụng Hiệp"},
+  "vinh_loi": {"point": "QL01", "lat": 9.30417, "lon": 105.67611, "en": "Cầu Sập sluice, Ngan Dừa – Cầu Sập canal", "vi": "cống Cầu Sập, kênh Ngan Dừa – Cầu Sập"},
+  "gia_rai": {"point": "QL03", "lat": 9.24472, "lon": 105.45389, "en": "Giá Rai sluice, Phó Sinh – Giá Rai canal", "vi": "cống Giá Rai, kênh Phó Sinh – Giá Rai"}
  }
 }
