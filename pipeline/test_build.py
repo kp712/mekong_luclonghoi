@@ -2538,6 +2538,15 @@ def test_camau_water():
     page = ('href="/van-ban/thong-bao-ket-qua-quan-trac-va-canh-bao-moi-truong-nuoc-x-dot-13-nam-2026-1" '
             'href="/van-ban/thong-bao-ket-qua-quan-trac-va-canh-bao-moi-truong-nuoc-x-dot-2-nam-2025-2" href="/van-ban/khac-3"')
     assert fc.parse_index(page) == ["http://khuyennongcamau.vn/van-ban/thong-bao-ket-qua-quan-trac-va-canh-bao-moi-truong-nuoc-x-dot-13-nam-2026-1"]
+    # the list page leaves rounds out: walk the site's numbers, take this series only, stop after a run of empty ones
+    titles = {2: "Kết quả quan trắc chất lượng nước vùng nuôi tôm (đợt 21 năm 2026)",
+              3: "Thông báo Kết quả quan trắc và cảnh báo môi trường nước phục vụ cho nuôi trồng   thủy sản đợt 10 năm 2026",
+              4: "Thông báo Kết quả quan trắc và cảnh báo môi trường nước đợt 1 năm 2025"}
+    asked = []
+    def get(url):
+        asked.append(fc.number(url))
+        return f"<title>\n {titles.get(asked[-1], 'Văn bản - TRUNG TÂM')}</title>".encode()
+    assert fc.unlisted(0, get) == (["http://khuyennongcamau.vn/van-ban/x-3"], 4) and asked[-1] == 4 + fc.GAP, asked
     table = [["STT", "Điểm quan trắc", "Xã/\nphường", "pH", "Độ\nmặn\n(‰)"], ["1", "Sông A", "Xã Đất Mũi", "7,5", "2,5"], ["2", "Sông A", "Xã Đất Mũi", "7", "1"]]
     got = fc.parse_measured("đợt 13 (ngày 29 và 30/11/2026)", [table, [["TT", "AWQI"], ["1", "88"]]])
     assert got == {"from": "2026-11-29", "to": "2026-11-30", "ppt": {"Sông A|Xã Đất Mũi": 2.5}}, got
