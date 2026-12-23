@@ -1135,16 +1135,17 @@ def for_communes(now, communes, picks):
         at = communes[i]
         dist = lambda p: salinity.km_between(at["lat"], at["lon"], p["lat"], p["lon"])
         keep = not station and not why.startswith(match_salt.FRESH_WHY)
-        canal = min(((newest[p] < lately, dist(points[p]), p) for p in newest if dist(points[p]) <= SAMPLE_KM), default=None)
+        stale = lambda p: newest[p] < lately
+        canal = min(((stale(p), -int(newest[p][:4]) if stale(p) else 0, dist(points[p]), p) for p in newest if dist(points[p]) <= SAMPLE_KM), default=None)
         seen = min(((-int(past[n]["to"][:4]), dist(stations[n]), n) for n in past if dist(stations[n]) <= PAST_KM), default=None) if keep else None
-        if seen and (not canal or (canal[0] and seen[:2] < (-int(newest[canal[2]][:4]), canal[1]))):
+        if seen and (not canal or (canal[0] and seen[:2] < canal[1:3])):
             _, km, n = seen
             name = n.split(" (")[0]
             en, vi = {"namb": (f"{name} measuring point", f"điểm đo {name}"), "camau": (f"shrimp-farming water point {name}", f"điểm lấy nước nuôi tôm {name}"),
                       "kg": ("a survey point", "một điểm khảo sát")}[past[n]["by"]]
             older[i] = dict(past[n], en=en, vi=vi, km=round(km, 1), keep=True)
         elif canal:
-            p = canal[2]
+            p = canal[3]
             a = points[p]
             near[i] = {"point": p, "lat": a["lat"], "lon": a["lon"], "en": f"sampling point at {a['en']}", "vi": f"điểm lấy mẫu {a['name']}", "keep": keep}
     now["samples"].update(salt_samples([dict(communes[i], id=i) for i in near], near, rounds))

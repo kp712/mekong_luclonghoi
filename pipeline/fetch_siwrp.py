@@ -30,14 +30,14 @@ def parse_measured(text, tables):
     day = re.search(r"Đợt đo ngày\s*(\d+)/(\d+)/(\d{4})", unicodedata.normalize("NFC", text))
     ppt = {}
     for table in tables:
-        head = unicodedata.normalize("NFC", " ".join(c or "" for row in table[:9] for c in row))
-        if "mặn" not in head or "g/L" not in head:  # the forecast tables carry no salinity
+        head = [[unicodedata.normalize("NFC", c or "") for c in row] for row in table[:9]]
+        col = next((j for row in head for j, c in enumerate(row) if "mặn" in c), None)
+        if col is None or not any("g/L" in c for row in head for c in row):  # the forecast tables carry no salinity
             continue
         for row in table:
-            cells = [c for c in row if c]  # number, point, pH, temperature, salinity
-            point = len(cells) > 4 and re.match(r"OX\s?(\d+)", cells[1])
-            if point:
-                ppt[f"OX{int(point[1]):02d}"] = float(cells[4].replace(",", "."))
+            point = len(row) > col and re.match(r"OX\s?(\d+)", row[1] or "")
+            if point:  # read by the header's column, so a blank cell raises here and never lets a neighbour stand in
+                ppt[f"OX{int(point[1]):02d}"] = float((row[col] or "").replace(",", "."))
     if not day or not ppt or max(ppt.values()) > 40:
         raise ValueError("measured table in a layout this parser does not know")
     iso = f"{day[3]}-{int(day[2]):02d}-{int(day[1]):02d}"

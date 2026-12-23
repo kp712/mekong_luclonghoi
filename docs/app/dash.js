@@ -1028,14 +1028,14 @@ const Dash = (() => {
     const x = facts(f), { c } = x;
     const fk = formKind(f), ask = Season.valid(f.now) ? "" : `<section class="t-card t-ask" aria-labelledby="tAkH"><span class="t-aki" aria-hidden="true">${ic("rice", 28)}</span><div><h3 id="tAkH">${esc(fk ? T("nowAskH2") : T("nowAskH"))}</h3><p>${esc(fk ? T("nowAskP2")(T("nowK")[fk].toLowerCase()) : T("nowAskP"))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>`;
-    /* salt goes above the crop card while there is a bulletin or it is salt season (n), and keeps its old place otherwise */
-    const n = Ahead.now(f.site), on = n && n.state === "on", salt = on ? bulletinSalt(f.site, n) : usualSalt(x.s, x.g, x.sl.txt, n);
+    /* salt goes above the crop card while there is a bulletin or it is salt season (n, and not just an older reading), and keeps its old place otherwise */
+    const n = Ahead.now(f.site), on = n && n.state === "on", up = n && n.state !== "older", salt = on ? bulletinSalt(f.site, n) : usualSalt(x.s, x.g, x.sl.txt, n);
     return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navToday"))}</h2>
       <div class="t-chips"><button type="button" class="t-field" data-dv="fields" aria-label="${esc(f.name)}, ${esc(f.size ? haS(f.size) + " ha" : short(x.s))}"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
         ${on ? "" : `<span class="t-stat lv-${lvCls(x.lv, x.g)}"><i aria-hidden="true"></i>${esc(inland(f.site) ? T("lvInland") : lvCls(x.lv, x.g) === "none" ? lvWord(x.lv, x.g) : T("waterW")(lvWord(x.lv, x.g)))}</span>`}</div>
       <p class="t-plan"><span>${esc(T("planL"))}:</span> <b>${esc(L(c.name))}</b></p>
-      ${planNo(f)}${floodWarn(f)}${ask}<div class="t-cols">${n ? salt : ""}${ask ? "" : hero(f, c)}${todo(f, x)}
-      ${n ? "" : salt}
+      ${planNo(f)}${floodWarn(f)}${ask}<div class="t-cols">${up ? salt : ""}${ask ? "" : hero(f, c)}${todo(f, x)}
+      ${up ? "" : salt}
       <details class="fold t-moref"${Folds.attrs("today")}><summary>${esc(T("moreDet"))}</summary><div class="t-more">${tiles(f, x)}${aheadCard(f)}${pestCard(f, x)}${remindCard(f)}${moneyCard(f, x)}
       <button type="button" class="s-card s-cal" data-dv="season"><span class="s-k">${ic("cal", 18)}${esc(T("ribbonH"))}</span>${ribbon(f, c)}<span class="dv-more">${esc(T("tapPlan"))} ${ic("chev", 14)}</span></button></div></details></div>
       <p class="sd-note s-ask">${esc(T("ask"))}</p></div>`;

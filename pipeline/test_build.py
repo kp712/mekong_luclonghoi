@@ -1574,10 +1574,12 @@ def test_salt_card_js():
     assert r["lent"]["v"] == 0.1 and r["lent"]["title"]["en"] == "Sampling point at Test canal, 5.0 km away" and len(r["lent"]["rows"]) == 1, r["lent"]
     assert r["lentOnly"]["v"] == 21 and "borrowed" in r["lentOnly"]["share"]["en"] and "borrowed" in r["lentOnly"]["note"]["en"], r["lentOnly"]
     # an older reading is a dated line under the card, never a level: no v, so no coloured salt face and no share
+    assert r["none"]["state"] == "nostation" and r["olderSummer"]["state"] == "older", r  # out of season it keeps the salt card's usual place
     for c in (r["none"], r["olderSummer"]):
-        assert c["state"] == "nostation" and "v" not in c and "under 1.5‰" in c["older"]["en"] and "dưới 1,5‰" in c["older"]["vi"], c
+        assert "v" not in c and "under 1.5‰" in c["older"]["en"] and "dưới 1,5‰" in c["older"]["vi"], c
         assert "Read off a map" in c["older"]["en"] and "31 Mar 2020" in c["older"]["en"] and c["src"]["url"] == "k", c
-    assert r["none"]["note"]["en"].startswith("The latest bulletin has no station") and "note" not in r["olderSummer"], r["none"]
+    assert r["none"]["note"]["en"].startswith("The latest bulletin has no station"), r["none"]
+    assert "note" not in r["olderSummer"], r["olderSummer"]
     assert r["ox"]["v"] == 0.2 and r["ox"]["src"]["name"].startswith("Viện Quy hoạch") and "Water Resources Planning" in r["ox"]["share"]["en"], r["ox"]
     assert r["oxGone"] is None or "v" not in r["oxGone"], r["oxGone"]  # without keep, an old sample is dropped
 
@@ -2454,6 +2456,12 @@ def test_siwrp_water():
     assert fs.parse_index(page) == [base + "07-BT_OMXN_tuan_07_2026_gsdb_signed.pdf"]
     measured = [["TT", "Ký hiệu", "pH", "Nhiệt độ", "Độ mặn"], ["", "", "", "℃", "g/L"], ["1", "OX1 (Cống KH8-Đ)", "7,10", "32,3", "0,20"]]
     forecast = [["TT", "Ký hiệu", "DO"], ["1", "OX1", "9,99", "9,99", "9,99"]]
+    try:  # a blank salinity cell must not let the next column stand in
+        fs.parse_measured("Đợt đo ngày 02/5/2026", [measured[:2] + [["1", "OX1", "7,10", "32,3", None, "5,2"]]])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a blank salinity cell was filled from another column")
     got = fs.parse_measured("Đợt đo ngày 02/5/2026", [measured, forecast])
     assert got == {"from": "2026-05-02", "to": "2026-05-02", "ppt": {"OX01": 0.2}}, got
     try:

@@ -120,7 +120,7 @@ const Ahead = (() => {
       return vi
         ? `${by.canal ? "Mẫu nước cũ" : `Số đo cũ, cao nhất còn lưu của năm ${s.to.slice(0, 4)}`}: ${v}, ${s.vi}, ${away}, ${when}, của ${whose(by, true)}.${rough} Đo tại điểm đó, không phải ruộng của bạn.`
         : `${by.canal ? "Older sample" : `Older reading, the highest on file for ${s.to.slice(0, 4)}`}: ${v}, ${s.en}, ${away}, ${when}, by ${whose(by, false)}.${rough} It is from that point, not your field.` });
-    return { ...(card || { state: "nostation", province }), src: { url: s.url, name: by.name }, older: text };
+    return { ...(card || { state: "older", province }), src: { url: s.url, name: by.name }, older: text };
   }
   /* A canal sample taken in the last SAMPLE_DAYS (J.samples) joins the bulletin card, or is the card where there is no current bulletin reading. */
   function now(id, today = new Date()) {
