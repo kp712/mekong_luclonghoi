@@ -225,6 +225,15 @@ const CHECKS = [
     await page.locator('[data-dvnav=more]:visible').click(); await page.locator('[data-dv=fields]:visible').first().click(); await page.locator('[data-dv=add]:visible').first().click();
     await page.waitForSelector('[data-picker]:visible', { timeout: 10000 });
   } },
+  { name: 'harvest-past', async run({ page, url }) {   // the plan starts from the crop in the field; after its harvest date the app asks instead of listing the harvest
+    await page.clock.setFixedTime(new Date(2026, 11, 23, 9)); await home(page, url + '#a=VNM.034.009'); await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(150);
+    await page.selectOption('#fWk', '6'); await page.locator('#fieldForm [type=submit]').click(); await page.waitForSelector('#v3.on', { timeout: 20000 });
+    await page.locator('#cards .plan-btn').first().click(); await page.waitForSelector('#v4.on');
+    assert(/Lúa đang trồng/.test(await page.locator('.s4-st.now').innerText()), 'the plan does not start from the crop in the field');
+    await page.clock.setFixedTime(new Date(2027, 1, 15, 9)); await page.goto(url + '?x=1'); await page.waitForSelector('.t-page', { state: 'attached', timeout: 30000 });
+    assert((await page.locator('.t-page').innerText()).includes('Đã gặt chưa?'), 'no "harvested yet?" question');
+    assert(!/Thu hoạch lúa/.test(await page.locator('.t-todo').innerText()), 'a past harvest is still listed');
+  } },
   { name: 'create', async run({ page, url }) {
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
     const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(120); };   // the form moves focus to the name 40 ms after opening: a fill that lands in that gap goes to the wrong box

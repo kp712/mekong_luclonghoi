@@ -371,6 +371,7 @@
    "method": "stated",
    "calc": "26.14 M ₫ per shrimp season. UNIT DOUBT: the paper labels it 'per 1,000 m²', but its shrimp yield (558 kg) and revenue only make sense per ha for extensive tiger shrimp (558 kg/ha × 118,220 ₫/kg ≈ 66 M/ha), so the figure is taken as per ha. Read per 1,000 m² it would be 261 M/ha, which is not plausible",
    "covers": "not itemised",
+   "unit_note": {"vi": "Bài báo ghi “trên 1.000 m²”, nhưng sản lượng tôm chỉ hợp lý khi tính trên 1 ha, nên app tính con số này là mỗi ha.", "en": "The paper labels this “per 1,000 m²”, but its shrimp yield only makes sense per hectare, so the app reads it as per hectare."},
    "source": {
     "title": "Đặc điểm kỹ thuật, kinh tế, xã hội và môi trường của mô hình lúa - tôm và chuyên tôm tại huyện Mỹ Xuyên, tỉnh Sóc Trăng, Tạp chí Nông nghiệp và Phát triển nông thôn, kỳ 1 tháng 11/2024, Bảng 6 (survey Mar–May 2024)",
     "url": "https://tapchikhoahoc.nnmt.net.vn/index.php/vjae/article/view/104",

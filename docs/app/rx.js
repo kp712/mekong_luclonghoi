@@ -219,22 +219,23 @@ const Model = (() => {
       ${!r.fresh && Model.ans.fresh === "no" ? `<p class="pz-cal">${L(T.raw)}</p>` : ""}
       <p class="pz-conf ${confCls}"><b>${L(T.conf)}: ${L(T.lv[r.conf])}</b> — ${L(T.because)} ${r.why.map(L).join("; ")}.</p>
       <p class="pz-how">${L(T.how)}</p>
-      <button type="button" class="pz-copy" data-copy="${card.id}" data-site="${siteId}">${L(T.copy)}</button>
+      <button type="button" class="pz-copy" data-copy="${card.id}" data-for="${siteId}">${L(T.copy)}</button>
     </div>`;
   }
   function summary(card, siteId) {
     const r = predict(card, siteId), s = DATA.sites.find((x) => x.id === siteId), m = C.months();
-    const lines = [C.short(s) + " — " + L(card.name), L(card.cal)];
-    if (r.unk) lines.push(L(T.unk)); else r.crops.forEach((c) => lines.push(`${c.res ? L(c.res.name) : ""} ${m[c.b.from]}–${m[c.b.to]}: ${L(T.nino)} ${pct(c.nino)}, ${L(T.typ)} ${pct(c.typ)}`));
+    const lines = [C.short(s) + " — " + L(card.name) + " (" + new Date().toLocaleDateString(L({ vi: "vi-VN", en: "en-GB" })) + ")", L(card.cal)];
+    if (r.unk) lines.push(L(T.unk)); else if (r.crops.length) lines.push(L(T.h) + ":");
+    if (!r.unk) r.crops.forEach((c) => lines.push(`${c.res ? L(c.res.name) : ""} ${m[c.b.from]}–${m[c.b.to]}: ${L(T.nino)} ${pct(c.nino)}, ${L(T.typ)} ${pct(c.typ)}`));
     r.checks.forEach((x) => lines.push((x.ok ? "✓ " : "✗ ") + L(x.t)));
-    lines.push(L(T.conf) + ": " + L(T.lv[r.conf]), L(T.how));
+    lines.push(L(T.conf) + ": " + L(T.lv[r.conf]), L(T.how), location.origin + location.pathname + "#a=" + siteId);
     return lines.join("\n");
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-ans]"); if (a) { set(a.dataset.ans, a.dataset.v); return; }
     const cp = e.target.closest("[data-copy]");
     if (cp) {
-      const card = C.site(cp.dataset.site).cards.find((c) => c.id === cp.dataset.copy), txt = summary(card, cp.dataset.site);
+      const card = C.site(cp.dataset.for).cards.find((c) => c.id === cp.dataset.copy), txt = summary(card, cp.dataset.for);
       const done = () => { cp.textContent = L(T.copied); setTimeout(() => (cp.textContent = L(T.copy)), 1600); };
       try { navigator.clipboard.writeText(txt).then(done, () => { prompt0(txt); }); } catch (err) { prompt0(txt); }
     }

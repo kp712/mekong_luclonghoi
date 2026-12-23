@@ -102,7 +102,7 @@ const Hub = (() => {
     const cs = cardsOf(s); if (!cs.find((c) => c.id === sel.rot)) sel.rot = (cs[0] || {}).id;
     const f = store("mre-household") || {};
     const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(t)}</option>`;
-    const vars = VAR().varieties.map((v) => opt(v.id, v.name, sel.variety)).join("");
+    const vars = VAR().varieties.map((v) => opt(v.id, L({ vi: v.name_vi || v.name, en: v.name }), sel.variety)).join("");
     return `<div class="hb-form">
       <label>${L(T.area)}<select id="hbArea">${listed().map((x) => opt(x.id, nameOf(x), s.id)).join("")}</select></label>
       <label>${L(T.rot)}<select id="hbRot">${cs.map((c) => opt(c.id, cardName(c), sel.rot)).join("")}</select></label>
@@ -166,7 +166,7 @@ const Hub = (() => {
       const tol = (v.tolerance || []).length
         ? v.tolerance.map((t) => `<li><b>${esc(t.stage || "")}</b> ${esc(t.salt_ppt_or_note || "")}${t.effect ? ` · ${esc(t.effect)}` : ""} ${t.source_url ? `<a href="${esc(t.source_url)}" target="_blank" rel="noopener">${L(T.open)}</a>` : ""}${badge(t.verified)}</li>`).join("")
         : `<li class="ph">${L(T.noFig)}</li>`;
-      return `<details class="hb-card"><summary><b>${esc(v.name)}</b>${v.duration_days ? `<small>${esc(v.duration_days)} ${lang() === "vi" ? "ngày" : "days"}</small>` : ""}${v.yield_t_ha ? `<small>${esc(v.yield_t_ha)} t/ha</small>` : ""}</summary>
+      return `<details class="hb-card"><summary><b>${esc(L({ vi: v.name_vi || v.name, en: v.name }))}</b>${v.duration_days ? `<small>${esc(v.duration_days)} ${lang() === "vi" ? "ngày" : "days"}</small>` : ""}${v.yield_t_ha ? `<small>${esc(v.yield_t_ha)} t/ha</small>` : ""}</summary>
         ${where ? `<p><span class="hb-k">${L(T.grown)}</span> ${esc(where)}</p>` : ""}
         <p class="hb-k">${L(T.tol)}</p><ul>${tol}</ul>${v["notes_" + lang()] ? `<p>${esc(v["notes_" + lang()])}</p>` : ""}</details>`;
     };
