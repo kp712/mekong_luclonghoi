@@ -1,0 +1,4 @@
+# Quotes (read 23 Dec 2026)
+- Báo Nhân Dân, 20 May 2024, Sóc Trăng guidance: "Tiến hành đo độ mặn dưới 1‰ và pH đất từ 5,5-7 mới xuống giống." and "chỉ tổ chức canh tác khi đã xuất hiện mưa trên diện rộng hoặc ở vùng có nguồn nước bảo đảm." https://nhandan.vn/chu-dong-canh-tac-vu-lua-he-thu-hieu-qua-post810147.html
+- Khuyến nông Việt Nam, 18 Dec 2015: "nếu độ mặn còn 1 – 2‰ thì chưa nên xuống giống"; "nếu độ mặn dưới 1‰ thì mới an toàn để tiến hành chuẩn bị cho việc gieo sạ". https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/mot-so-giai-phap-xu-ly-ngo-doc-man-cho-cay-lua-13363.html
+- Cục Trồng trọt và BVTV, June 2026: "không gieo sạ khi độ mặn còn cao" (no figure); late-risk areas "ưu tiên sử dụng giống ngắn ngày, giống có khả năng chịu mặn". https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/2026.6.19-cv-chi-dao-sx-trong-trot-ung-pho-elnino-2026_-_nqmanh_19062026180253__19062026180725_signed.pdf

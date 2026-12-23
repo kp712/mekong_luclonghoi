@@ -2146,6 +2146,41 @@ def test_season_js():
     assert r["clock"] == [False, True, True, False, 2], r["clock"]
 
 
+def test_next_crop():
+    """Season.windowOf with unsafe months: the next crop not yet sown moves to its first month without salt or flood, the timeline moves with it,
+    the answer is the same as the months pass, and there is no sowing month when none leaves 3 months before the following crop."""
+    js = r"""
+    const S = load(["season.js"]).Season, noon = (y, m) => new Date(y, m - 1, 1, 12), idx = (y, m) => y * 12 + m - 1;
+    const card = { months: ["R1", "R1", "R1", "-", "-", "-", "-", "-", "-", "-", "R1", "R1"] };   // rice Nov-Mar
+    card.months = ["R1", "R1", "-", "R2", "R2", "R2", "R2", "-", "-", "-", "R1", "R1"];          // and Apr-Jul
+    const bad = (salt, flood = []) => (m) => (salt.includes(m + 1) ? "salt" : flood.includes(m + 1) ? "flood" : "");
+    const win = (from, unsafe, nw = null) => S.windowOf(card, nw, from, undefined, unsafe);
+    const sow = (w) => { const s = w.sow; return s && [s.code, s.planned - idx(2027, 1), s.from == null ? null : s.from - idx(2027, 1), s.to == null ? null : s.to - idx(2027, 1), s.why, s.before, s.during] };
+    const codes = (w) => w.cells.map((c) => c.code + (c.src === "wait" ? "w" : ""));
+    const out = {};
+    const a = win(noon(2026, 12), bad([1, 2, 3, 4]));
+    out.moved = [sow(a), codes(a), a.runs.filter((r) => r.code === "R2").map((r) => [r.sow.getMonth() + 1, r.har.getMonth() + 1])];
+    out.may = sow(win(noon(2027, 5), bad([1, 2, 3, 4])));
+    out.safe = [sow(win(noon(2026, 12), bad([]))), codes(win(noon(2026, 12), bad([]))).join() === codes(win(noon(2026, 12))).join()];
+    out.flood = sow(win(noon(2026, 12), bad([], [4])));
+    const n = win(noon(2026, 12), bad([4, 5, 6, 7, 8, 9]));
+    out.none = [sow(n), codes(n).slice(4, 8)];
+    out.shrimp = S.windowOf({ months: ["S", "S", "S", "-", "-", "-", "-", "R1", "R1", "R1", "-", "-"] }, null, noon(2026, 12), undefined, bad([1, 2, 3])).sow;
+    out.busy = sow(win(noon(2027, 3), bad([1, 2, 3, 4]), { k: "R", weeks: 8, at: +noon(2027, 3) }));
+    console.log(JSON.stringify(out));
+    """
+    r = node_eval(js)
+    assert r["moved"][0] == ["R2", 3, 4, 5, "salt", True, False], r["moved"]  # planned April, salty to April: May to June
+    assert r["moved"][1] == ["R1", "R1", "R1", "-", "-w", "R2", "R2", "R2", "R2", "-", "-", "R1"], r["moved"]
+    assert r["moved"][2] == [[5, 8]], r["moved"]
+    assert r["may"] == r["moved"][0], r["may"]  # seen again in May: the same advice
+    assert r["safe"] == [["R2", 3, 3, 4, "", False, False], True], r["safe"]  # nothing unsafe: the plan as it is
+    assert r["flood"] == ["R2", 3, 4, 5, "flood", False, False], r["flood"]
+    assert r["none"] == [["R2", 3, None, None, "salt", False, False], ["-w", "-w", "-w", "-w"]], r["none"]  # latest start is August, salty to September
+    assert r["shrimp"]["code"] == "S" and r["shrimp"]["why"] == "" and r["shrimp"]["from"] == r["shrimp"]["planned"], r["shrimp"]
+    assert r["busy"][:4] == ["R2", 4, 4, 5], r["busy"]  # this rice is harvested in April: the next is sown from May
+
+
 def test_fx_and_money_js():
     """fetch_fx.parse keeps a plausible dated rate and refuses the rest; Money (docs/app/money.js) writes dong in Vietnamese and whole dollars in
     English (cents only per kg), and falls back to dong when the rate is missing or older than 90 days."""

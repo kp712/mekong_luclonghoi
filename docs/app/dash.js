@@ -177,7 +177,9 @@ const Dash = (() => {
   const yr = (f) => (isNino(f) ? "elnino" : "typical");
   const cardOf = (f, year) => { const cs = cardsFor(siteOf(f.site), year || yr(f), f.crop); return cs.find((c) => c.id === f.rot) || cs[0] };
   /* the field's 12-month plan from this month: today's crop first, then the rotation (season.js) */
-  const planOf = (f, year) => { const a0 = Season.absOf(Season.real()); return Season.windowOf(cardOf(f, year), f.now, Season.mStart(a0 + 12 * Season.yearOf())) };
+  /* not a month to sow: the field water is usually at 1‰ or more (guidance: sow below 1‰), or the land usually floods */
+  const sowBlock = (id, dyked, nino) => (m) => (["lo", "man"].includes(level(fieldSalt(id, m, nino))) ? "salt" : !dyked && (siteOf(id).flood || []).includes(m + 1) ? "flood" : "");
+  const planOf = (f, year) => { const a0 = Season.absOf(Season.real()); return Season.windowOf(cardOf(f, year), f.now, Season.mStart(a0 + 12 * Season.yearOf()), undefined, sowBlock(f.site, f.dyked, year ? year === "elnino" : isNino(f))) };
   const PV = (c, m) => (c.pv ? c.pv[m] : c.months[(m + 11) % 12]), NX = (c, m) => (c.nx ? c.nx[m] : c.months[(m + 1) % 12]);
   const W0 = (c) => (c.m0 != null ? c.m0 : CM);   /* first month of the plan window */
   const weightsOf = (f) => { const w = f.weights || GOALS[f.goal || "salt"]; return { ...w, pests: w.pests ?? 2 } };   /* fields saved before the Pests score have no pests weight */
@@ -206,7 +208,7 @@ const Dash = (() => {
   function jobAt(c, m) {
     const code = c.months[m], prev = PV(c, m), next = NX(c, m), J = T("job");
     const cl = c.cells && c.cells.find((y) => y.m === m);
-    if (code === "-") return cl && cl.src === "wait" ? T("waitJob") : prev !== "-" && prev[0] !== "S" ? J.restA : J.rest;
+    if (code === "-") return cl && cl.src === "wait" ? (cl.why ? T("waitJobW")[cl.why] : T("waitJob")) : prev !== "-" && prev[0] !== "S" ? J.restA : J.rest;
     const k = code[0], n = cropName(c, code), st0 = prev !== code, en = next !== code, f = (x) => (typeof x === "function" ? x(n) : x);
     if (st0 && k !== "S" && curSite && level(fieldSalt(curSite, m, curNino)) === "man") return T("sowWait")(n);
     if (st0 && cl && cl.late) return T("lateSow")(n);
@@ -762,7 +764,14 @@ const Dash = (() => {
     nowSave: "Lưu", nowLater: "Để sau", nowSaved: "Đã lưu. Kế hoạch bắt đầu từ hôm nay.", nowEdit: "Sửa vụ đang trồng", acTable: "Bảng tháng", acPrint: "In / lưu", sayL: "Nghe", sayStop: "Dừng nghe", sayNo: "Thiết bị này chưa cài giọng đọc tiếng Việt. Hãy cài giọng đọc trong cài đặt điện thoại.",
     nowAskH: "Ruộng đang có gì?", nowAskP: "Trả lời 2 câu để kế hoạch bắt đầu đúng từ hôm nay: đang trồng gì, còn bao lâu nữa thu hoạch.", nowAskB: "Trả lời", nowAskH2: "Còn bao lâu nữa thu hoạch?", nowAskP2: (n) => `Bạn đã nhập ruộng đang có ${n}. Cho biết còn mấy tuần để biết ngày thu hoạch; việc cần làm bên dưới tạm theo lịch chung.`, nowNote: (n) => `Ruộng đang có ${n}, nên kế hoạch dưới đây bắt đầu từ lịch chung. Cho biết còn mấy tuần ở trang Hôm nay để có ngày đúng.`,
     nowFlow: "Chưa trả lời thì kế hoạch giả định ruộng đang theo đúng lịch vụ.",
-    waitJob: "Chờ vụ sau: không kịp sạ vụ này", lateSow: (n) => `Sạ muộn ${n}: dùng giống ngắn ngày (90–100 ngày)`,
+    waitJob: "Chờ vụ sau: không kịp sạ vụ này", waitJobW: { salt: "Chờ: thời điểm này nước thường còn mặn. Đo mặn trước khi gieo", flood: "Chờ nước lũ rút rồi mới gieo" },
+    stWhy: { salt: "Chờ nước bớt mặn", flood: "Chờ lũ rút" }, waitWhyW: { salt: (n) => `Nước thường còn quá mặn để gieo ${n}.`, flood: (n) => `Ruộng thường còn ngập: chưa gieo được ${n}.` },
+    nxK: "Vụ tới", nxSalt: (m) => `Ở đây mặn thường kéo dài đến ${m.toLowerCase()}.`, nxFlood: (m) => `Ở đây lũ thường kéo dài đến ${m.toLowerCase()}.`, nxTest: "Trước khi gieo, đo độ mặn của nước. Chỉ gieo sạ khi dưới 1‰, sau khi đã mưa nhiều hoặc chắc chắn có nước ngọt.", nxTestShort: "Đo độ mặn trước.",
+    nxNoSalt: "Khu vực này chưa có ước tính độ mặn nên không có tháng gieo. Đo độ mặn của nước, chỉ gieo sạ khi dưới 1‰.", nxLineNoSalt: (n) => `Trước khi gieo ${n}, đo độ mặn: chỉ gieo khi dưới 1‰.`,
+    nxNone: "Không có tháng nào thường đủ an toàn để gieo trước vụ kế tiếp.", nxNoneDo: (n) => `Đo độ mặn của nước. Nếu vẫn mặn hoặc còn ngập, cho ruộng nghỉ đến ${n.toLowerCase()}.`,
+    nxWait: (m, n) => `Nếu nước còn mặn: chờ và đo lại. Nếu đến cuối ${m.toLowerCase()} vẫn mặn, cho ruộng nghỉ đến vụ ${n.toLowerCase()}.`, nxTol: "Mặn thường trở lại trước khi thu hoạch: hãy chọn giống ngắn ngày, chịu mặn.", nxKeep: "Mặn thường trở lại trước khi thu hoạch: chuẩn bị sẵn nước ngọt.",
+    nxUpland: "Nếu không chắc có đủ nước ngọt, hãy chuyển sang trồng màu.", nxRest: "Nếu không chắc có đủ nước ngọt, cho ruộng nghỉ.", nxOff: "Chưa có lịch xuống giống chính thức cho vụ này.", nxEst: "Các tháng này dựa trên ước tính mặn và lũ thường lệ của ứng dụng, không phải số đo.", nxSrc: "Ngưỡng 1‰:",
+    lateSow: (n) => `Sạ muộn ${n}: dùng giống ngắn ngày (90–100 ngày)`,
     seasH: "Mùa vụ 12 tháng", stDone: "Xong", stNow: "Đang ở đây", stNext: "Sắp tới", stRest: "Cho ruộng nghỉ", stWait: "Chờ vụ sau",
     lateTag: "sạ muộn", saltTag: (ms) => `gặp mặn ${ms}`, waitWhy: (n) => `Không kịp ${n}: ruộng còn bận vụ trước.`, tableB: "Bảng việc từng tháng", seasTap: "Chạm vào một vụ để xem giống, phân bón và các bước.",
     fieldsH: "Ruộng của tôi", setH: "Cài đặt", langH2: "Ngôn ngữ", srcL: "Nguồn số liệu",
@@ -802,7 +811,14 @@ const Dash = (() => {
     nowSave: "Save", nowLater: "Later", nowSaved: "Saved. The plan now starts today.", nowEdit: "Edit the crop in the field", acTable: "Month table", acPrint: "Print / save", sayL: "Listen", sayStop: "Stop", sayNo: "This device has no voice for this language. Add one in the phone settings.",
     nowAskH: "What is in your field?", nowAskP: "Answer 2 questions so the plan starts from today: what grows now, and how long until harvest.", nowAskB: "Answer", nowAskH2: "How long until harvest?", nowAskP2: (n) => `You entered ${n} in the field now. Tell us the weeks left to get the harvest date; the to-do list below follows the general calendar for now.`, nowNote: (n) => `The field has ${n} now, so the plan below starts from the general calendar. Tell us the weeks left on Today for exact dates.`,
     nowFlow: "If you skip this, the plan assumes the field follows the usual crop calendar.",
-    waitJob: "Wait for the next season: too late to sow this one", lateSow: (n) => `Sow ${n} late: use a short variety (90–100 days)`,
+    waitJob: "Wait for the next season: too late to sow this one", waitJobW: { salt: "Wait: the water is usually still salty. Test it before sowing", flood: "Wait for the flood to pass before sowing" },
+    stWhy: { salt: "Wait for fresher water", flood: "Wait for the flood to pass" }, waitWhyW: { salt: (n) => `The water is usually still too salty to sow ${n}.`, flood: (n) => `The land usually floods: too early for ${n}.` },
+    nxK: "Next crop", nxSalt: (m) => `Salt usually lasts to ${m} here.`, nxFlood: (m) => `Floods usually last to ${m} here.`, nxTest: "Before sowing, test your water. Sow only below 1‰, after good rain or with sure fresh water.", nxTestShort: "Test your water first.",
+    nxNoSalt: "No salt estimate for this area, so no sowing months. Test your water and sow only below 1‰.", nxLineNoSalt: (n) => `Before sowing ${n}, test your water: sow only below 1‰.`,
+    nxNone: "No month is usually safe to sow before the following crop.", nxNoneDo: (n) => `Test your water. If it stays salty or flooded, rest the field until ${n}.`,
+    nxWait: (m, n) => `If it is still salty: wait and test again. If still salty at the end of ${m}, rest the field until the ${n} crop.`, nxTol: "Salt usually comes back before harvest: sow a short, salt-tolerant variety instead.", nxKeep: "Salt usually comes back before harvest: keep fresh water ready.",
+    nxUpland: "If fresh water is not sure, grow an upland crop instead.", nxRest: "If fresh water is not sure, rest the field.", nxOff: "No official sowing dates for this season yet.", nxEst: "Months come from the app's usual salt and flood estimate, not from a reading.", nxSrc: "1‰ limit:",
+    lateSow: (n) => `Sow ${n} late: use a short variety (90–100 days)`,
     seasH: "Your 12 months", stDone: "Done", stNow: "You are here", stNext: "Coming", stRest: "Rest the field", stWait: "Wait for the next season",
     lateTag: "sown late", saltTag: (ms) => `salt in ${ms}`, waitWhy: (n) => `Too late for ${n}: the field is still busy.`, tableB: "Month-by-month table", seasTap: "Tap a season to see seed, fertiliser and steps.",
     fieldsH: "My fields", setH: "Settings", langH2: "Language", srcL: "Data sources",
@@ -827,11 +843,12 @@ const Dash = (() => {
       const wk = d.weeks == null ? 6 : d.weeks, base = { k, weeks: wk, at: Date.now() }, eOk = Season.earlyOk(base);
       const hk = Season.harvestOf(base, "keep"), he = eOk ? Season.harvestOf(base, "early") : null, ch = d.choice === "early" && eOk ? "early" : "keep";
       const lvAt = (dt) => level(fieldSalt(ctx.site, dt.getMonth(), ctx.nino));
-      const nextOf = (choice) => { if (!ctx.card) return ""; const w = Season.windowOf(ctx.card, { ...base, choice }, Season.real()), r = w.runs.find((x) => !x.cur);
+      const un = ctx.site ? sowBlock(ctx.site, ctx.dyked, ctx.nino) : undefined;
+      const nextOf = (choice) => { if (!ctx.card) return ""; const w = Season.windowOf(ctx.card, { ...base, choice }, Season.real(), undefined, un), r = w.runs.find((x) => !x.cur);
         if (!r) return T("nextNone"); const mo = fMY(w.a0 + r.from), n = runName(w, r.code), gap = w.cells.slice(0, r.from).some((x) => x.src === "wait");
         return r.late ? T("nextLate")(n, mo) : gap ? T("nextWait")(mo, n) : T("nextOk")(n, mo) };
       /* best choice: the option whose 12 months put fewer crop months in salty water (estimate); a tie keeps the crop to ripeness */
-      const hits = (choice) => { if (!ctx.site) return 0; const w = ctx.card ? Season.windowOf(ctx.card, { ...base, choice }, Season.real()) : null;
+      const hits = (choice) => { if (!ctx.site) return 0; const w = ctx.card ? Season.windowOf(ctx.card, { ...base, choice }, Season.real(), undefined, un) : null;
         return w ? w.cells.filter((x) => (x.code[0] === "R" || x.code[0] === "U") && level(fieldSalt(ctx.site, x.m, ctx.nino)) === "man").length : lvAt(choice === "early" ? he : hk) === "man" ? 1 : 0 };
       const rec = ctx.site && he && hits("early") < hits("keep") ? "early" : "keep";
       const opt = (v, dt, dis) => `<button type="button" class="nw-o" id="${P}C${v}" data-nw="ch" data-v="${v}" aria-pressed="${ch === v}"${dis ? " disabled" : ""}>
@@ -865,7 +882,7 @@ const Dash = (() => {
   function nowSheet(open) {
     const f = fieldSel(); if (!f) return;
     if (open) shNow = Season.valid(f.now) ? { ...f.now, weeks: Season.growing(f.now) ? Season.weeksLeft(f.now) : 0 } : formKind(f) ? nwApply({}, { dataset: { nw: "k", v: formKind(f) } }) : null;
-    sheet(`<div class="nw nw-sheet">${nowForm(shNow, { site: f.site, nino: isNino(f), card: cardOf(f) }, false)}
+    sheet(`<div class="nw nw-sheet">${nowForm(shNow, { site: f.site, dyked: f.dyked, nino: isNino(f), card: cardOf(f) }, false)}
       <div class="dv-acts"><button type="button" class="btn gold" id="nsSave" data-dv="nwsave"${shNow && shNow.k ? "" : " disabled"}>${ic("check", 16)}<span>${esc(T("nowSave"))}</span></button><button type="button" class="btn" data-dv="close"><span>${esc(T("nowLater"))}</span></button></div></div>`);
   }
   function paintFlowNow(focusId) {
@@ -1035,22 +1052,59 @@ const Dash = (() => {
       <div class="t-chips"><button type="button" class="t-field" data-dv="fields" aria-label="${esc(f.name)}, ${esc(f.size ? haS(f.size) + " ha" : short(x.s))}"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
         ${on ? "" : `<span class="t-stat lv-${lvCls(x.lv, x.g)}"><i aria-hidden="true"></i>${esc(inland(f.site) ? T("lvInland") : lvCls(x.lv, x.g) === "none" ? lvWord(x.lv, x.g) : T("waterW")(lvWord(x.lv, x.g)))}</span>`}</div>
       <p class="t-plan"><span>${esc(T("planL"))}:</span> <b>${esc(L(c.name))}</b></p>
-      ${planNo(f)}${floodWarn(f)}${ask}<div class="t-cols">${up ? salt : ""}${ask ? "" : hero(f, c)}${todo(f, x)}
+      ${planNo(f)}${floodWarn(f)}${ask}${nextLine(f, c)}<div class="t-cols">${up ? salt : ""}${ask ? "" : hero(f, c)}${todo(f, x)}
       ${up ? "" : salt}
       <details class="fold t-moref"${Folds.attrs("today")}><summary>${esc(T("moreDet"))}</summary><div class="t-more">${tiles(f, x)}${aheadCard(f)}${pestCard(f, x)}${remindCard(f)}${moneyCard(f, x)}
       <button type="button" class="s-card s-cal" data-dv="season"><span class="s-k">${ic("cal", 18)}${esc(T("ribbonH"))}</span>${ribbon(f, c)}<span class="dv-more">${esc(T("tapPlan"))} ${ic("chev", 14)}</span></button></div></details></div>
       <p class="sd-note s-ask">${esc(T("ask"))}</p></div>`;
   }
 
+  /* ---------- the next crop in the farmer's plan: when to sow it, and what if that fails ---------- */
+  const SOW_SRC = [["Báo Nhân Dân (Sóc Trăng, 2024)", "https://nhandan.vn/chu-dong-canh-tac-vu-lua-he-thu-hieu-qua-post810147.html"], ["Khuyến nông Việt Nam (2015)", "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/mot-so-giai-phap-xu-ly-ngo-doc-man-cho-cay-lua-13363.html"]];
+  const nextName = (c, w) => cropName(c, w.code), sowRange = (w) => fRg(w.from, w.to);
+  function nextCard(f, c) {
+    const w = c.sow; if (!w) return "";
+    const unk = noSalt(f.site), shrimp = w.k === "S", inl = inland(f.site);
+    const verb = T(shrimp ? "rmStock" : "rmSow"), line = (t, cls = "") => `<p${cls ? ` class="${cls}"` : ""}>${esc(t)}</p>`;
+    let body = "";
+    if (w.from == null) body = line(T("nxNone"), "nx-big") + line(T("nxNoneDo")(MLONG(w.next % 12)));
+    else {
+      if (!(unk && !shrimp)) body = `<p class="nx-big"><b>${esc(verb)}: ${esc(sowRange(w))}</b></p>`;
+      if (shrimp) body += "";
+      else if (unk) body += line(T("nxNoSalt"), "nx-big");
+      else {
+        if (w.why && w.from > w.planned) body += line(T(w.why === "salt" ? "nxSalt" : "nxFlood")(MLONG((w.from - 1) % 12)));
+        if (!inl) body += line(T("nxTest"));
+        body += line(w.before ? T("nxWait")(MLONG(w.latest % 12), MLONG(w.next % 12)) : w.during ? T(c.id === "salt_tolerant" ? "nxKeep" : w.k === "R" ? "nxTol" : "nxRest") : T(w.k === "R" ? "nxUpland" : "nxRest"));
+      }
+    }
+    if (!shrimp && w.from != null && !unk) {
+      const a = Season.mStart(w.from), b = Season.mEnd(w.to), reg = siteOf(f.site).region || "mekong_delta", day = (x) => new Date(x + "T12:00:00");
+      const off = (SITES_JSON.planting || []).some((p) => p.region === reg && p.windows.some((x) => day(x.from) <= b && day(x.to) >= a)) ? Ahead.planting(reg, a) : null;
+      body += line(off ? L(off) : T("nxOff"), "t-note");
+      const o = (SITES_JSON.sites.find((x) => x.id === f.site) || {}).outlook3, ro = o && o.some((x) => { const [y, m] = x.month.split("-").map(Number), i = y * 12 + m - 1; return i >= w.from && i <= w.to }) && Ahead.outlook(f.site);
+      if (ro) body += line(L(ro), "t-note");
+      body += line(T("nxEst"), "t-note") + (inl ? "" : `<p class="t-note">${esc(T("nxSrc"))} ${SOW_SRC.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>`);
+    }
+    return `<section class="t-card t-next" aria-labelledby="nxH"><h3 class="t-k" id="nxH">${ic(KI[w.k], 18)}<span>${esc(T("nxK"))}: ${esc(nextName(c, w))}</span></h3>${body}</section>`;
+  }
+  /* one line on Today from 30 days before the first sowing month (the planned one when none is safe) until the last one is over */
+  function nextLine(f, c) {
+    const w = c.sow, d = Season.now();
+    if (!w || Season.days(d, Season.mStart(w.from ?? w.planned)) > 30 || d > Season.mEnd(w.to ?? w.latest)) return "";
+    const t = T(w.k === "S" ? "rmStock" : "rmSow"), n = nextName(c, w);
+    return `<button type="button" class="btn t-wide t-nxl" data-dv="season">${ic("seed", 18)}<span>${esc(w.from == null ? `${cap(n)}: ${T("nxNone")}` : noSalt(f.site) && w.k !== "S" ? T("nxLineNoSalt")(n) : `${t} ${n}: ${sowRange(w)}.${w.k === "S" || inland(f.site) ? "" : " " + T("nxTestShort")}`)}</span></button>`;
+  }
+
   /* ---------- Season: the 12 months as a path, done / you are here / coming ---------- */
   function seasonPage(f) {
     const c = planOf(f), d = Season.now(), ni = Season.absOf(d), nino = isNino(f), segs = [];
-    c.cells.forEach((x) => { const l = segs[segs.length - 1]; if (l && l.code === x.code && l.src === x.src) l.to = x.i; else segs.push({ code: x.code, src: x.src, from: x.i, to: x.i, miss: x.miss }) });
+    c.cells.forEach((x) => { const l = segs[segs.length - 1]; if (l && l.code === x.code && l.src === x.src && l.why === x.why) l.to = x.i; else segs.push({ code: x.code, src: x.src, why: x.why, from: x.i, to: x.i, miss: x.miss }) });
     const rows = segs.map((g) => {
       const a = c.a0 + g.from, b = c.a0 + g.to, stt = b < ni ? "done" : a <= ni ? "now" : "next", k = g.code === "-" ? "rest" : g.code[0];
-      const r = g.code !== "-" && c.runs.find((y) => y.from === g.from), name = g.code === "-" ? T(g.src === "wait" ? "stWait" : "stRest") : runName(c, g.code);
+      const r = g.code !== "-" && c.runs.find((y) => y.from === g.from), why = c.cells[g.from].why, name = g.code === "-" ? (why ? T("stWhy")[why] : T(g.src === "wait" ? "stWait" : "stRest")) : runName(c, g.code);
       const sm = []; for (let i = g.from; i <= g.to; i++) { const m = c.cells[i].m; if ((k === "R" || k === "U") && level(fieldSalt(f.site, m, nino)) === "man") sm.push(MNUM(m)) }
-      const det = r ? `${esc(T(k === "S" ? "stockA" : "sowA")(fDs(r.sow)))} · ${esc(T("harA")(fDs(r.har)))}` : g.src === "wait" && g.miss ? esc(T("waitWhy")(cropName(c, g.miss))) : "";
+      const det = r ? `${esc(T(k === "S" ? "stockA" : "sowA")(fDs(r.sow)))} · ${esc(T("harA")(fDs(r.har)))}` : g.src === "wait" && g.miss ? esc(why ? T("waitWhyW")[why](cropName(c, g.miss)) : T("waitWhy")(cropName(c, g.miss))) : "";
       return `<li class="ss-st st-${stt} ssk-${k}"><span class="ss-dot" aria-hidden="true">${stt === "done" ? ic("check", 16) : ic(KI[g.code === "-" ? "-" : g.code[0]], 16)}</span>
         <button type="button" class="ss-card" data-dvm="${c.cells[g.from].m}"><span class="ss-l1"><b>${esc(name)}</b>${stt === "next" ? "" : `<span class="ss-tag">${esc(T(stt === "done" ? "stDone" : "stNow"))}</span>`}</span>
           <span class="ss-when">${esc(fRg(a, b))}</span>${det ? `<span class="ss-det">${det}</span>` : ""}
@@ -1058,6 +1112,7 @@ const Dash = (() => {
     }).join("");
     return `<div class="t-page">
       <header class="ss-hd"><p class="sd-eyebrow">${esc(f.name)} · ${esc(short(siteOf(f.site)))}</p><h2 id="dvH" class="ss-h">${esc(T("seasH"))}</h2><p class="ss-sub"><b>${esc(L(c.name))}</b> · ${esc(fRg(c.a0, c.a0 + 11))}</p></header>
+      ${nextCard(f, c)}
       <p class="sd-note">${esc(T("seasTap"))}</p>
       <ol class="ss-tl">${rows}</ol>
       ${Season.valid(f.now) ? "" : `<button type="button" class="btn gold t-wide" data-dv="nownow">${ic("rice", 18)}<span>${esc(formKind(f) ? T("nowAskH2") : T("nowAskH"))}</span></button>`}
@@ -1123,7 +1178,7 @@ const Dash = (() => {
     const box = $("#ckMap"); if (!box) return; const a0 = Season.absOf(Season.real()), n = 12 * hz(), key = `${f.id}|${f.rot}|${JSON.stringify(f.now || null)}|${n}|${lang()}|${a0}|${f.year}|${f.crop}`;
     if (key === mapKey) return; mapKey = key;
     const nino0 = f.year ? f.year === "elnino" : true;
-    const ws = [...Array(hz())].map((_, y) => Season.windowOf(cardOf(f, y || !nino0 ? "typical" : "elnino"), f.now, Season.mStart(a0 + 12 * y)));
+    const ws = [...Array(hz())].map((_, y) => Season.windowOf(cardOf(f, y || !nino0 ? "typical" : "elnino"), f.now, Season.mStart(a0 + 12 * y), undefined, sowBlock(f.site, f.dyked, y ? false : nino0)));
     const sp = Season.span(hz()), t0 = +sp.from, t1 = +sp.to;
     const pos = (d) => Math.min(100, Math.max(0, ((+d - t0) / (t1 - t0)) * 100));
     box.innerHTML = [...Array(n)].map((_, i) => { const y = Math.floor(i / 12), x = ws[y].cells[i % 12], k = x.code === "-" ? "rest" : x.code[0];
@@ -1643,6 +1698,6 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   syncInert();
   /* step out of the dashboard to the map, like "add" (the Việt Nam button, vnbtn.js / vn.js) */
   function showMap() { if (on) { toMap(null); deltaMap = true; backLabel() } }   /* only VnMap.country() calls this: the strip names the Delta map */
-  return { init, render, unlink, syncField, nowBlock, showMap, flowNow: () => flowNow, formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
+  return { init, render, unlink, syncField, nowBlock, showMap, flowNow: () => flowNow, sowBlock, formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
 })();
 if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(() => setTimeout(Dash.init, 0)); else setTimeout(Dash.init, 0);

@@ -400,7 +400,7 @@ Object.assign(STR.en, {
   wfFewMach: "Few people but machines: rice can be done by machine; melon and chilli still need picking by hand.",
   wfPen: (p) => p > 0 ? `Other crops (melon, maize, chilli) need much hand work, so their scores drop by ${p.toFixed(1)} point (team estimate).` : "Enough hands for other crops: no score is taken off.",
   fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "The other two seasons (optional)", fSaved: "Field saved. Now pick a rotation.", fWk: "Weeks until harvest (optional)", fWkNo: "Not sure", fWkU: "weeks", fNowS: "What are you growing now?", setT: "Settings", mapRegion: "Map of the Mekong Delta coast", langG: "Language", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
-  s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], savedPlan: "Plan saved as a text file. Send it on Zalo or keep it.", savedPrint: "Plan saved. Open the file: it asks to print or save as PDF."
+  s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4WaitSalt: "Wait for fresher water before sowing", s4WaitFlood: "Wait for the flood to pass", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], savedPlan: "Plan saved as a text file. Send it on Zalo or keep it.", savedPrint: "Plan saved. Open the file: it asks to print or save as PDF."
 });
 Object.assign(STR.vi, {
   riceUpland: "Lúa + cây màu", seasH: "Bạn đang trồng gì? Chạm chọn cho từng vụ",
@@ -414,7 +414,7 @@ Object.assign(STR.vi, {
   wfFewMach: "Ít người nhưng có máy: lúa làm bằng máy được; dưa, ớt vẫn phải hái tay.",
   wfPen: (p) => p > 0 ? `Cây màu (dưa, bắp, ớt) cần nhiều công tay, nên điểm cây màu bị trừ ${p.toFixed(1).replace(".", ",")} điểm (ước tính của nhóm).` : "Đủ sức làm cây màu: không trừ điểm.",
   fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fSaved: "Đã lưu ruộng. Giờ chọn luân canh.", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
-  s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
+  s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4WaitSalt: "Chờ nước bớt mặn rồi mới gieo", s4WaitFlood: "Chờ lũ rút", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
 });
 const SEAS_OPTS = ["R", "S", "U", "-"];
 const SEAS_OF = { rice3: ["R", "R", "R"], rice2: ["R", "R", "-"], rice_shrimp: ["S", "S", "R"], rice_upland: ["R", "U", "R"] };
@@ -810,7 +810,8 @@ lastBest = v;
 function renderPlan(c0) {
 const now = new Date(), m0 = now.getMonth();
 /* the plan starts this month, from the crop in the field now (asked in step 2; season.js) */
-const c = typeof Season !== "undefined" ? Season.windowOf(c0, typeof Dash !== "undefined" && Dash.flowNow ? Dash.flowNow() : null, now) : c0;
+const c = typeof Season !== "undefined" ? Season.windowOf(c0, typeof Dash !== "undefined" && Dash.flowNow ? Dash.flowNow() : null, now, undefined, typeof Dash !== "undefined" && Dash.sowBlock ? Dash.sowBlock(site.id, isDyked(), mode === "elnino") : undefined) : c0;
+const waitKey = (r, k) => { const x = c.cells && c.cells[r.from]; return x && x.why ? (x.why === "salt" ? "s4WaitSalt" : "s4WaitFlood") : k };
 const isWait = r => !!(c.cells && c.cells[r.from] && c.cells[r.from].src === "wait"), isLate = r => !!(c.cells && c.cells[r.from] && c.cells[r.from].late);
 const lab = i => { const d = new Date(now.getFullYear(), m0 + i); return lang === "vi" ? `T${d.getMonth() + 1}/${d.getFullYear()}` : d.toLocaleString("en", { month: "short", year: "numeric" }) };
 const span = (a, b) => a === b ? lab(a) : `${lab(a)} – ${lab(b)}`;
@@ -833,7 +834,7 @@ for (let i = 0; i < 12; i++) { if (i && code(i) === code(i - 1)) runs[runs.lengt
 const items = runs.map((r, n) => {
 const sm = []; for (let i = r.from; i <= r.to; i++) if (isSalt(i)) { if (sm.length && sm[sm.length - 1][1] === i - 1) sm[sm.length - 1][1] = i; else sm.push([i, i]) }
 const saltLine = sm.length ? `<span class="salt-badge">${t("planSalt")}: ${sm.map(([a, b]) => span(a, b)).join(", ")}</span>` : "";
-if (r.code === "-") return `<li class="rest"><b>${span(r.from, r.to)}</b>${t(isWait(r) ? "s4Wait" : "planRest")}<br>${saltLine}</li>`;
+if (r.code === "-") return `<li class="rest"><b>${span(r.from, r.to)}</b>${t(isWait(r) ? waitKey(r, "s4Wait") : "planRest")}<br>${saltLine}</li>`;
 const p = c.plan[r.code], started = r.from === 0 && code(-1) === r.code, ends = code(r.to + 1) !== r.code;
 const marks = [started ? t("planCont") : `${t(r.code === "S" ? "planStock" : "planSow")}: ${lab(r.from)}${isLate(r) ? ` (${t("s4Late")})` : ""}`, ends ? `${t("planHarvest")}: ${lab(r.to)}` : ""].filter(Boolean);
 const name = pick(p.name);
@@ -842,7 +843,7 @@ return `<li class="${r.code[0]}"><b>${span(r.from, r.to)}</b>${esc(name[0].toUpp
 planText = runs.map(r => {
   const sm = []; for (let i = r.from; i <= r.to; i++) if (isSalt(i)) { if (sm.length && sm[sm.length - 1][1] === i - 1) sm[sm.length - 1][1] = i; else sm.push([i, i]) }
   const salt = sm.length ? ` (${t("planSalt")}: ${sm.map(([a, b]) => span(a, b)).join(", ")})` : "";
-  if (r.code === "-") return `${span(r.from, r.to)}: ${t(isWait(r) ? "s4Wait" : "planRest")}.${salt}`;
+  if (r.code === "-") return `${span(r.from, r.to)}: ${t(isWait(r) ? waitKey(r, "s4Wait") : "planRest")}.${salt}`;
   const nm = pick(c.plan[r.code].name), started = r.from === 0 && code(-1) === r.code, ends = code(r.to + 1) !== r.code;
   const marks = [started ? t("planCont") : `${t(r.code === "S" ? "planStock" : "planSow")}: ${lab(r.from)}`, ends ? `${t("planHarvest")}: ${lab(r.to)}` : ""].filter(Boolean).join(", ");
   return `${span(r.from, r.to)}: ${nm[0].toUpperCase() + nm.slice(1)}. ${marks[0].toUpperCase() + marks.slice(1)}.${salt}`;
@@ -881,7 +882,7 @@ const rows = runs.map((r, n) => {
   const sm = []; for (let i = r.from; i <= r.to; i++) if (isSalt(i)) { if (sm.length && sm[sm.length - 1][1] === i - 1) sm[sm.length - 1][1] = i; else sm.push([i, i]) }
   const k = r.code === "-" ? "F" : r.code[0], kind = { R: "rice", S: "shrimp", U: "upland" }[k] || "fallow";
   let what, act = "";
-  if (r.code === "-") what = t(isWait && isWait(r) ? "s4Wait" : "s4Rest");
+  if (r.code === "-") what = t(isWait && isWait(r) ? waitKey(r, "s4Wait") : "s4Rest");
   else { const nm = pick(c.plan[r.code].name), started = r.from === 0 && code(-1) === r.code, ends = code(r.to + 1) !== r.code;
     what = r.code[1] === "0" || !(k !== "U" && t("sCropL")[k]) ? nm[0].toUpperCase() + nm.slice(1) : t("sCropL")[k];   /* today's crop keeps its "now in the field" name */   /* rice and shrimp: one short word; an upland crop keeps its own name */
     act = [started ? (ends ? "" : t("planCont")) : `${t(k === "S" ? "planStock" : "planSow")} ${mo(r.from)}${isLate && isLate(r) ? ` (${t("s4Late")})` : ""}`, ends ? `${t("planHarvest")} ${mo(r.to)}` : ""].filter(Boolean).join(" · ");

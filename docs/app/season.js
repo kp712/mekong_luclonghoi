@@ -61,17 +61,47 @@ const Season = (() => {
   }
   const NOWNAME = { R: { vi: "lúa đang trồng", en: "current rice crop" }, S: { vi: "tôm đang nuôi", en: "current shrimp" }, U: { vi: "cây màu đang trồng", en: "current upland crop" } };
   const NOWRES = { R: ["rice"], S: ["shrimp"], U: [] };
+  /* ---------------- the next crop's sowing months ----------------
+     The next crop of the plan that is not sown yet moves to its first safe month, leaving LATE_MONTHS before the crop after it.
+     unsafe(month 0-11) -> "salt" | "flood" | "". Month indexes are absolute, so the answer does not change as months pass.
+     Returns { code, k, planned, from (null: no safe month), to, latest, e (last month in the field), next (start of the crop after),
+     why, before, during (salt in the 3 months before sowing / while the crop grows) }. */
+  function nextSow(card, end, a0, unsafe) {
+    for (let k = end ? end.idx + 1 : a0; k < a0 + 24; k++) {
+      const code = baseAt(card, k);
+      if (code === "-") continue;
+      const i0 = runStart(card, k), last = runEnd(card, k);
+      if (end && i0 <= end.idx && (code[0] !== "R" || last - end.idx < LATE_MONTHS)) { k = last; continue }   /* missed: cell() makes it wait */
+      let next = last + 1; while (next < last + 12 && baseAt(card, next) === "-") next++;
+      const planned = end ? Math.max(i0, end.idx + 1) : i0, deadline = Math.max(planned, next - LATE_MONTHS), shrimp = code[0] === "S";
+      let from = null;
+      for (let i = planned; i <= deadline && from == null; i++) if (shrimp || !unsafe(mOf(i))) from = i;
+      if ((from == null ? deadline : from) < a0) { k = last; continue }   /* taken as sown */
+      const e = from == null || from === planned ? last : Math.min(from + last - i0, next - 1);
+      const salty = (a, b) => !shrimp && [...Array(Math.max(0, b - a + 1))].some((_, i) => unsafe(mOf(a + i)) === "salt");
+      const at = from == null ? planned : from, latest = from == null ? deadline : Math.max(from, next - LATE_MONTHS);
+      const to = from == null ? null : !shrimp && from < latest && !unsafe(mOf(from + 1)) ? from + 1 : from;
+      return { code, k: code[0], planned, from, to, latest, e, end: last, next, why: shrimp ? "" : unsafe(mOf(planned)), before: salty(at - 3, at - 1), during: from != null && salty(from, e) };
+    }
+    return null;
+  }
+  const moved = (s, idx) => {
+    if (!s || s.from === s.planned || idx < s.planned || idx > Math.max(s.end, s.e)) return null;
+    if (s.from != null && idx >= s.from) return { code: idx <= s.e ? s.code : "-", src: "rot" };
+    return { code: "-", src: "wait", miss: s.code, why: s.why };
+  };
+
   /* a card-shaped object: months[] is indexed by calendar month (0 = January) like every rotation card, so the old code keeps
      working; pv[] / nx[] give the real previous / next month in time (the window does not wrap), cells[] is the window in order */
-  function windowOf(card, nw, from, choice) {
-    const a0 = absOf(from || real()), end = endOf(nw, choice);
-    const at = (i) => ({ ...cell(card, nw, end, a0 + i), i, idx: a0 + i, y: yOf(a0 + i), m: mOf(a0 + i) });
+  function windowOf(card, nw, from, choice, unsafe) {
+    const a0 = absOf(from || real()), end = endOf(nw, choice), sow = unsafe ? nextSow(card, end, a0, unsafe) : null;
+    const at = (i) => ({ ...(moved(sow, a0 + i) || cell(card, nw, end, a0 + i)), i, idx: a0 + i, y: yOf(a0 + i), m: mOf(a0 + i) });
     const cells = [...Array(12)].map((_, i) => at(i)), before = at(-1), after = at(12);
     const months = Array(12), pv = Array(12), nx = Array(12);
     cells.forEach((c, i) => { months[c.m] = c.code; pv[c.m] = (i ? cells[i - 1] : before).code; nx[c.m] = (i < 11 ? cells[i + 1] : after).code });
     const plan = { ...(card.plan || {}) };
     if (growing(nw)) plan[nw.k + "0"] = { name: NOWNAME[nw.k], res: NOWRES[nw.k] };
-    const w = { ...card, months, pv, nx, plan, cells, before: before.code, after: after.code, a0, m0: mOf(a0), y0: yOf(a0), end, now: valid(nw) ? nw : null };
+    const w = { ...card, months, pv, nx, plan, cells, before: before.code, after: after.code, a0, m0: mOf(a0), y0: yOf(a0), end, sow, now: valid(nw) ? nw : null };
     w.runs = runsOf(card, w);
     return w;
   }
@@ -93,7 +123,7 @@ const Season = (() => {
         r.sow = r.k === "R" ? new Date(+r.har - RICE_DAYS * DAY) : new Date(w.now.at);
         r.sowEst = true;
       } else {
-        r.har = mEnd(last ? runEnd(card, ti) : ti);
+        r.har = mEnd(w.sow && w.sow.from === fi ? w.sow.e : last ? runEnd(card, ti) : ti);   /* a moved crop is not where the card has it */
         r.sow = mStart(r.ongoing ? runStart(card, fi) : fi);
         /* a rice season in the calendar spans whole months; the crop itself takes at most 100 days, so the first weeks are land preparation */
         if (r.k === "R" && days(r.sow, r.har) > RICE_MAX) { r.sow = new Date(+r.har - RICE_MAX * DAY); r.sow.setHours(0, 0, 0, 0) }
