@@ -2447,7 +2447,8 @@ def test_commune_samples():
 
 
 def test_camau_water():
-    """Cà Mau's notices: the salinity column by its header, both days, a doubled point's higher value; every commune named is on the map."""
+    """Cà Mau's notices: the salinity column by its header, both days (also across months), a doubled point's higher value, whole names only.
+    Names in the fetched file are not asserted: a new one the map lacks must not hold back the data refresh."""
     import fetch_camau as fc
     page = ('href="/van-ban/thong-bao-ket-qua-quan-trac-va-canh-bao-moi-truong-nuoc-x-dot-13-nam-2026-1" '
             'href="/van-ban/thong-bao-ket-qua-quan-trac-va-canh-bao-moi-truong-nuoc-x-dot-2-nam-2025-2" href="/van-ban/khac-3"')
@@ -2455,11 +2456,14 @@ def test_camau_water():
     table = [["STT", "Điểm quan trắc", "Xã/\nphường", "pH", "Độ\nmặn\n(‰)"], ["1", "Sông A", "Xã Đất Mũi", "7,5", "2,5"], ["2", "Sông A", "Xã Đất Mũi", "7", "1"]]
     got = fc.parse_measured("đợt 13 (ngày 29 và 30/11/2026)", [table, [["TT", "AWQI"], ["1", "88"]]])
     assert got == {"from": "2026-11-29", "to": "2026-11-30", "ppt": {"Sông A|Xã Đất Mũi": 2.5}}, got
-    communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    for text, days in (("ngày 30/11 và 01/12/2026", ("2026-11-30", "2026-12-01")), ("ngày 31/12/2026 và ngày 01/01/2027", ("2026-12-31", "2027-01-01")),
+                       ("ngày 15/12/2026, 5 điểm", ("2026-12-15", "2026-12-15"))):
+        got = fc.parse_measured(text, [table])
+        assert (got["from"], got["to"]) == days, (text, got)
+    ids = {"phú mỹ": "a", "tân thành": "b"}
+    assert fc.commune("Xã Phú Mỹ", ids) == ("a", False) and fc.commune("Phường Tân Thành – 2", ids) == ("b", True) and not fc.commune("Xã Tân Phú Mỹ", ids)[0]
     rounds, points = build.camau_rounds()
-    named = {k.split("|")[1] for r in json.loads((build.RAW / "camau_water.json").read_text(encoding="utf-8"))["rounds"] for k in r["ppt"]}
-    lost = [n for n in named if not any(n.split(" – ")[0].casefold().endswith(communes[i[3:]]["name"].casefold()) for i in points)]
-    assert rounds and not lost, lost
+    assert rounds and points
 
 
 def test_tiengiang_and_paper():

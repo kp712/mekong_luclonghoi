@@ -26,9 +26,23 @@ def parse_index(page):
     return sorted({"http://khuyennongcamau.vn" + path for path, year in found if year >= "2026"})
 
 
+def commune_ids():
+    """{casefolded name: id} of Cà Mau's communes on the map."""
+    communes = json.loads((RAW.parent.parent / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    return {unicodedata.normalize("NFC", c["name"]).casefold(): i for i, c in communes.items() if c["province"] == "ca_mau"}
+
+
+def commune(label, ids):
+    """(id or None when the map has no such name, is a ward) of a notice's "Xã Name" or "Phường Name – second point"."""
+    kind, name = re.match(r"(Xã|Phường)?\s*(.*)", label, re.I).groups()
+    return ids.get(name.split(" – ")[0].strip().casefold()), (kind or "").casefold() == "phường"
+
+
 def parse_measured(text, tables):
     """{from, to, ppt: {"river|Xã name": ‰}} from a notice's text and tables; a point listed twice keeps its higher value."""
-    day = re.search(r"ngày\s+(\d{1,2})(?:\s*(?:và|,|-|–)\s*(\d{1,2}))?/(\d{1,2})/(\d{4})", unicodedata.normalize("NFC", text))
+    join = r"\s*(?:và|,|-|–)\s*(?:ngày\s+)?"  # "29 và 30/11/2026" or, across months, "30/11 và 01/12/2026"
+    day = re.search(rf"ngày\s+(\d{{1,2}})(?:/(\d{{1,2}})(?:/\d{{4}})?(?={join}))?(?:{join}(\d{{1,2}}))?/(\d{{1,2}})/(\d{{4}})",
+                    unicodedata.normalize("NFC", text))
     ppt = {}
     for table in tables:
         head = [unicodedata.normalize("NFC", " ".join((c or "").split())) for c in (table[0] if table else [])]
@@ -43,8 +57,8 @@ def parse_measured(text, tables):
                 ppt[key] = max(ppt.get(key, 0), float(cells[salt].replace(",", ".")))
     if not day or not ppt or max(ppt.values()) > 40:
         raise ValueError("measured table in a layout this parser does not know")
-    iso = lambda d: f"{day[4]}-{int(day[3]):02d}-{int(d):02d}"
-    return {"from": iso(day[1]), "to": iso(day[2] or day[1]), "ppt": ppt}
+    first, last, year = int(day[2] or day[4]), int(day[4]), int(day[5])
+    return {"from": f"{year - (first > last)}-{first:02d}-{int(day[1]):02d}", "to": f"{year}-{last:02d}-{int(day[3] or day[1]):02d}", "ppt": ppt}
 
 
 def fetch(url):
@@ -72,6 +86,8 @@ def main():
     data["rounds"] = sorted(rounds.values(), key=lambda r: (r["to"], r["url"]))
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(data['rounds'])} sampling rounds on file")
+    ids = commune_ids()
+    failed += [f"not on the map, so not shown: {n}" for n in sorted({k.split("|")[1] for r in data["rounds"] for k in r["ppt"]}) if not commune(n, ids)[0]]
     if failed:
         raise SystemExit("not read: " + "; ".join(failed))
 

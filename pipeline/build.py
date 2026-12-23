@@ -8,7 +8,6 @@ import math
 import pathlib
 import re
 import statistics
-import unicodedata
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -20,6 +19,7 @@ import ndvi
 import salt_cells
 import salt_model
 from make_outlines import SRC as OUTLINE_SRC, inside, ring_pts
+import fetch_camau
 import salinity
 from salinity import SALT_EST_KM, SALT_KM, UNKNOWN
 from text import MONTHS, km_text, line, month_names, vi_num, whole
@@ -1110,18 +1110,17 @@ def tiengiang_rounds(points):
 
 def camau_rounds():
     """(rounds, points) of the Cà Mau Fisheries Sub-department's notices: one point per commune they name, at the commune's centre,
-    holding the highest of its rivers and canals that day. A name not on the map is left out (test_camau_water lists none)."""
+    holding the highest of its rivers and canals that day. A name not on the map is left out (fetch_camau.py warns of it)."""
     communes = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
-    ids = {unicodedata.normalize("NFC", c["name"]).casefold(): i for i, c in communes.items() if c["province"] == "ca_mau"}
+    ids = fetch_camau.commune_ids()
     rounds, points = [], {}
     for r in json.loads((RAW / "camau_water.json").read_text(encoding="utf-8"))["rounds"]:
         ppt = {}
         for key, v in r["ppt"].items():
-            kind, name = re.match(r"(Xã|Phường)?\s*(.*)", key.split("|")[1], re.I).groups()
-            i = ids.get(name.split(" – ")[0].strip().casefold())
+            i, ward = fetch_camau.commune(key.split("|")[1], ids)
             if not i:
                 continue
-            c, ward = communes[i], (kind or "").casefold() == "phường"
+            c = communes[i]
             points["CM:" + i] = {"lat": c["lat"], "lon": c["lon"], "name": f"{'phường' if ward else 'xã'} {c['name']} (vị trí gần đúng)",
                                  "en": f"{c['name']} {'ward' if ward else 'commune'} (position approximate)"}
             ppt["CM:" + i] = max(v, ppt.get("CM:" + i, 0))
@@ -1180,16 +1179,16 @@ def for_communes(now, communes, picks):
     areas = {i: why.split(": ")[1].split(";")[0] for i, (_, why) in picks.items() if why.startswith("district already matched: ")}
     listed = json.loads((HERE / "salt_stations.json").read_text(encoding="utf-8"))
     point, points = listed["institute"], listed["points"]
-    for i, a in areas.items():
-        if a in now["samples"]:
-            now["samples"][i] = dict(now["samples"][a], km=round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], point[a]["lat"], point[a]["lon"]), 1),
-                                     **({} if picks[i][0] else {"keep": True}))
     rounds = [r for f in ("institute_water.json", "siwrp_water.json") for r in json.loads((RAW / f).read_text(encoding="utf-8"))["rounds"]]
     rounds += tiengiang_rounds(points)
     cm_rounds, cm_points = camau_rounds()
     rounds, points = rounds + cm_rounds, {**points, **cm_points}
     newest = {p: max(r["to"] for r in rounds if p in r["ppt"]) for p in points if any(p in r["ppt"] for r in rounds)}
     lately = str(date.fromisoformat(max(newest.values())) - timedelta(days=30))  # the app counts older samples as not current
+    for i, a in areas.items():
+        if a in now["samples"] and newest.get("CM:" + i, "") < lately:  # a commune a Cà Mau notice names keeps its own current reading
+            now["samples"][i] = dict(now["samples"][a], km=round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], point[a]["lat"], point[a]["lon"]), 1),
+                                     **({} if picks[i][0] else {"keep": True}))
     past = past_readings()
     stations = json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
     past = {n: r for n, r in past.items() if stations.get(n, {}).get("from") in salinity.WINDOW_FROM}
