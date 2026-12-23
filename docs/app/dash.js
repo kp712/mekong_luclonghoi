@@ -31,7 +31,7 @@ const Dash = (() => {
       foldWhy: "Vì sao hợp",
       sNow: "Nước tháng này", sMoney: "Tiền lời", sTodo: "Việc tháng này",
       addShort: "Thêm ruộng", welcome: "Chào mừng! Hãy tạo ruộng đầu tiên", welcomeP: "Bạn chưa có ruộng nào. Tạo ruộng để xem lịch làm, nước mặn và tiền lời của ruộng mình.",  create: "Tạo ruộng",
-      wcQ: "Bạn vừa đo nước? Nhập số ‰", wcYou: (v) => `Số bạn đo hôm nay: ${v}‰`, wcSow: ["Sạ lúa: dưới giới hạn 1‰.", "Sạ lúa: giới hạn là dưới 1‰. Hướng dẫn: chưa nên xuống giống."], wcGrow: ["Lúa đang trồng: an toàn.", "Lúa đang trồng: bắt đầu yếu (1–2‰).", "Lúa đang trồng: giảm năng suất (từ 2‰, FAO)."], wcOther: "Tôm hay cây khác: hỏi cán bộ khuyến nông.", wcTide: "Nước đổi theo con triều. Đo lại khi bơm.", wcUnit: "Số này lớn quá. Ô này nhận số ‰ (1‰ = 1 g/L = 1000 ppm). Kiểm tra đơn vị trên bút đo.", wcSend: "Gửi cho cán bộ khuyến nông", wcShare: (a, d, v) => `Tôi đo nước ở ${a} ngày ${d}: ${v}‰.`,
+      wcQ: "Bạn vừa đo nước? Nhập số ‰", wcYou: (v) => `Số bạn đo hôm nay: ${v}‰`, wcSow: ["Sạ lúa: dưới giới hạn 1‰.", "Sạ lúa: giới hạn là dưới 1‰. Hướng dẫn: chưa nên xuống giống."], wcGrow: ["Lúa đang trồng: an toàn.", "Lúa đang trồng: bắt đầu yếu (1–2‰).", "Lúa đang trồng: giảm năng suất (từ 2‰, FAO)."], wcOther: "Tôm hay cây khác: hỏi cán bộ khuyến nông.", wcTide: "Nước đổi theo con triều. Đo lại khi bơm.", wcUnit: "Số này lớn quá. Ô này nhận số ‰ (1‰ = 1 g/L = 1000 ppm). Kiểm tra đơn vị trên bút đo.", wcSend: "Gửi cho cán bộ khuyến nông", wcShare: (a, d, t, v) => `Tôi đo nước ở ${a} ngày ${d}${t ? ` lúc ${t}` : ""}: ${v}‰.`,
       waterNow: "Nước ruộng thường gặp tháng này", saltH: "Độ mặn mới nhất", saltProv: "Dự báo của tỉnh", saltHigher: "Mức trên lấy số cao nhất trong các số dưới đây.", saltShare: "Gửi Zalo", saltCopied: "Đã chép. Dán vào Zalo.", perHa: "triệu đồng mỗi ha mỗi năm", perHaS: "triệu đồng/ha", tapPlanS: "Kế hoạch 12 tháng", ninoShort: "Năm nay có thể hạn mặn (El Niño). Mặn có thể đến sớm hơn.",
       saltNowA: "Độ mặn trong ruộng, tháng này", chartH: "Mặn và mưa trong 12 tháng", chartL: "Biểu đồ độ mặn và lượng mưa theo tháng", rainM: "Mưa", safeH: "Tháng có cây trồng an toàn mặn", safeL: "tháng có cây",
       nums: "Số liệu khu vực", cropsY: "Vụ/năm thấy từ vệ tinh", rainY: "Mưa cả năm", needY: "Cây cần nước cả năm", kL: "hệ số sông → ruộng", rankH: "Cách trồng hợp nhất", rankSrc: "Điểm 1–5 theo câu trả lời của bạn", ninoH: "El Niño năm nay", aheadH: "Mùa tới", aheadHow: "Cách tính, nguồn và lưu ý",
@@ -90,7 +90,7 @@ const Dash = (() => {
       foldWhy: "Why it fits",
       sNow: "Water this month", sMoney: "Profit", sTodo: "This month's job",
       addShort: "Add field", welcome: "Welcome! Please create your first field", welcomeP: "You have no fields yet. Create one to see your jobs, salty water and profit for your field.",  create: "Create a field",
-      wcQ: "Measured your water? Enter ‰", wcYou: (v) => `Your reading today: ${v}‰`, wcSow: ["Sowing rice: under the 1‰ limit.", "Sowing rice: the limit is under 1‰. Guidance says do not sow yet."], wcGrow: ["Growing rice: safe.", "Growing rice: starts to suffer (1 to 2‰).", "Growing rice: loses yield (2‰ and over, FAO)."], wcOther: "Shrimp or other crops: ask your officer.", wcTide: "Water changes with the tide. Measure again when you pump.", wcUnit: "That number is too big. This box takes ‰ (1‰ = 1 g/L = 1,000 ppm). Check the unit on your pen.", wcSend: "Send to my officer", wcShare: (a, d, v) => `I measured the water at ${a} on ${d}: ${v}‰.`,
+      wcQ: "Measured your water? Enter ‰", wcYou: (v) => `Your reading today: ${v}‰`, wcSow: ["Sowing rice: under the 1‰ limit.", "Sowing rice: the limit is under 1‰. Guidance says do not sow yet."], wcGrow: ["Growing rice: safe.", "Growing rice: starts to suffer (1 to 2‰).", "Growing rice: loses yield (2‰ and over, FAO)."], wcOther: "Shrimp or other crops: ask your officer.", wcTide: "Water changes with the tide. Measure again when you pump.", wcUnit: "That number is too big. This box takes ‰ (1‰ = 1 g/L = 1,000 ppm). Check the unit on your pen.", wcSend: "Send to my officer", wcShare: (a, d, t, v) => `I measured the water at ${a} on ${d}${t ? ` at ${t}` : ""}: ${v}‰.`,
       waterNow: "Usual water in your field this month", saltH: "Latest salt reading", saltProv: "Province forecast", saltHigher: "The level above is the highest of the numbers below.", saltShare: "Share to Zalo", saltCopied: "Copied. Paste it into Zalo.", perHa: "per ha per year", perHaS: "per ha", tapPlanS: "12-month plan", ninoShort: "This may be a drought-and-salt year (El Niño). Salt may come earlier.",
       saltNowA: "Salt in the field, this month", chartH: "Salt and rain over 12 months", chartL: "Chart of salt and rain by month", rainM: "Rain", safeH: "Crop months safe from salt", safeL: "crop months",
       nums: "Area numbers", cropsY: "Crops/year seen by satellite", rainY: "Rain in a year", needY: "Crop water need in a year", kL: "river → field factor", rankH: "Best-fitting plans", rankSrc: "Scores 1–5 from your answers", ninoH: "El Niño this year", aheadH: "The season ahead", aheadHow: "Method, source and notes",
@@ -1047,16 +1047,21 @@ const Dash = (() => {
       <button type="button" class="btn t-wide" data-dv="watershare" data-site="${esc(id)}" data-v="${esc(raw.trim())}">${ic("chat", 18)}<span>${esc(T("wcSend"))}</span></button>`;
   }
   const wcBox = (id) => `<div class="s-water"><label>${esc(T("wcQ"))}<input type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-wc="${esc(id)}" value="${esc(wcRead(id))}"></label><div data-wc-out aria-live="polite">${wcOut(id, wcRead(id))}</div></div>`;
+  const wcTyped = {};   /* when each area's box was last typed in, for a phone that cannot save */
   document.addEventListener("input", (e) => {
     const i = e.target.closest && e.target.closest("[data-wc]"); if (!i) return;
     const id = i.dataset.wc, v = wcNum(i.value), all = get("mre-water", {});
-    if (v != null && v <= 40) all[id] = { v: i.value.trim(), d: new Date().toDateString() }; else delete all[id];
+    wcTyped[id] = Date.now();
+    if (v != null && v <= 40) all[id] = { v: i.value.trim(), d: new Date().toDateString(), t: wcTyped[id] }; else delete all[id];
     put("mre-water", all);
     /* Today and a shared link's sheet can both show this area's box: keep them on one number */
     $$("[data-wc]").filter((j) => j.dataset.wc === id).forEach((j) => { if (j !== i) j.value = i.value; j.closest(".s-water").querySelector("[data-wc-out]").innerHTML = wcOut(id, i.value) });
   });
-  /* the number on screen, not the saved one: a phone may refuse to save */
-  const waterShare = (id, raw) => send(T("wcShare")(L(siteOf(id).name), fD(new Date()), wcShown(raw)), id);
+  /* the number on screen, not the saved one (a phone may refuse to save), with the day and hour it was typed */
+  function waterShare(id, raw) {
+    const t = wcTyped[id] || (get("mre-water", {})[id] || {}).t, at = new Date(t || Date.now());
+    send(T("wcShare")(L(siteOf(id).name), fD(at), t ? `${at.getHours()}:${String(at.getMinutes()).padStart(2, "0")}` : "", wcShown(raw)), id);
+  }
   const usualSalt = (s, g, txt, n) => `<div class="s-card s-salt lv-${lvCls(level(g), g)}"><span class="s-k">${ic("drop", 18)}${esc(T("waterNow"))}</span>
         ${n ? `${n.note ? `<p class="s-sub s-nobul">${esc(L(n.note))}</p>` : ""}${olderLines(n)}${provLine(n.province)}` : ""}${saltFace(g, false, s.inland)}
         <span class="s-sub">${esc(txt)}</span><small>${esc(T("est"))}</small>${stnNote(s) ? `<small class="s-stn">${esc(stnNote(s))}</small>` : ""}${wcBox(s.id)}</div>`;

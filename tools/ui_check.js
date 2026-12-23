@@ -196,6 +196,7 @@ const CHECKS = [
     await page.waitForSelector('#fieldForm', { state: 'visible' });
     await saveField(page);
     assert(await page.evaluate(() => App.site().id) === 'VNM.019.084', 'picked another commune');
+    assert(await page.evaluate(() => !!Ahead.outlook(App.site().id, new Date(SITES_JSON.seasonal.issued))), 'no rain outlook for a picked commune');
     assert(/chưa có (số liệu|ước tính)/i.test(await page.locator('#v1').textContent()), 'unknown salt not said');
     assert(/Thường ngập vào T9–T11/.test(await page.locator('#floodTx').textContent()), 'flood months not said');
     assert(await page.locator('#cards .tag.flood').count() > 0, 'no card marked as flooded');
@@ -245,6 +246,7 @@ const CHECKS = [
     await page.addInitScript(() => { if (!localStorage.getItem('mre-farm')) localStorage.setItem('mre-farm', JSON.stringify({ sel: 'f1', fields: [{ id: 'f1', name: 'Ruộng cũ', site: 'tran_de', size: 1, seasons: ['R', 'R', 'R'], rot: 'rice3', savedAt: 1, startAt: 1 }] })) });
     await home(page, url);
     assert((await page.evaluate(() => Farm.st.fields[0].site)).startsWith('VNM.'), 'field not moved to a commune');
+    assert(await page.evaluate(() => !!Ahead.outlook(Farm.st.fields[0].site, new Date(SITES_JSON.seasonal.issued))), 'no rain outlook for a commune loaded at start');
   } },
   { name: 'money-wrap', async run({ page, url }) {   // the money unit stays whole in the two-column tiles (critique 6 F5), and Today names the salt station when it is far (F4)
     await page.setViewportSize({ width: 390, height: 844 }); await toCards(page, url);
@@ -619,15 +621,24 @@ const CHECKS = [
     await input.fill('1,4'); await page.reload(); await input.waitFor();
     assert(await input.inputValue() === '1,4' && (await out.innerText()).includes('chưa nên xuống giống'), 'the reading is lost on reload');
     await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d } });
-    await box.locator('[data-dv=watershare]').click();
+    // sent the next morning from a page left open: the day and hour are those of typing, not of sending
+    await page.clock.setFixedTime(new Date(2027, 1, 13, 7)); await box.locator('[data-dv=watershare]').click();
     const sh = await page.evaluate(() => window.__shared && window.__shared.text);
-    assert(sh && sh.includes('1,4‰') && sh.includes('12/2/2027') && sh.endsWith('#s=' + MOVED.tran_de), 'water share text: ' + sh);
+    assert(sh && sh.includes('12/2/2027 lúc 9:00: 1,4‰') && sh.endsWith('#s=' + MOVED.tran_de), 'water share text: ' + sh);
+    await page.clock.setFixedTime(new Date(2027, 1, 12, 11, 5));
+    // a reading saved before the hour was kept: no hour is made up
+    await page.evaluate(() => { const all = JSON.parse(localStorage.getItem('mre-water')); Object.values(all).forEach((r) => delete r.t); localStorage.setItem('mre-water', JSON.stringify(all)) });
+    await page.reload(); await input.waitFor();
+    await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d } });
+    await box.locator('[data-dv=watershare]').click();
+    const sh0 = await page.evaluate(() => window.__shared && window.__shared.text);
+    assert(sh0 && sh0.includes('12/2/2027: 1,4‰'), 'an old saved reading shared: ' + sh0);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll');
     // a phone that refuses to save: the message carries the number on screen, never an older saved one
     await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('blocked') }; window.__shared = null });
     await input.fill('0,8'); await box.locator('[data-dv=watershare]').click();
     const sh2 = await page.evaluate(() => window.__shared && window.__shared.text);
-    assert(sh2 && sh2.includes('0,8‰'), 'a blocked save shared another number: ' + sh2);
+    assert(sh2 && sh2.includes('lúc 11:05: 0,8‰'), 'a blocked save shared another number: ' + sh2);
     // the same area's box in a sheet over Today writes to both, so Today never keeps a different number
     const area = await input.getAttribute('data-wc'); await page.goto('about:blank'); await page.goto(url + '#s=' + area);
     await page.locator('#dvSheet .s-water input').fill('2');
