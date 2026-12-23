@@ -304,7 +304,7 @@ const Dash = (() => {
 
   const planNo = (f) => { const id = cardOf(f).id, r = rank(f).find((y) => y.c.id === id); return r && r.no ? `<div class="s-card s-warn dv-planno" role="alert">${ic("warn", 30)}<div><b>${esc(T("planNo"))}</b></div><button type="button" class="btn gold" data-dv="choose">${ic("swap", 18)}<span>${esc(T("change"))}</span></button></div>` : "" };
   const floodMonths = (fl) => fl.map((m) => MNUM(m - 1)).join(", ");
-  const floodWarn = (f) => { const fl = floodHit(siteOf(f.site), cardOf(f), f.dyked), wet = floodSown(siteOf(f.site), cardOf(f), f.dyked); return fl.length ? `<div class="s-card s-warn dv-planno dv-flood">${ic("warn", 30)}<div><b>${esc(T("floodW")(floodMonths(fl)))}</b></div><button type="button" class="btn" data-dv="dyked">${esc(T("dyked"))}</button></div>` : wet.length ? `<p class="sd-note">${esc(T("floodSown")(floodMonths(wet)))}</p>` : "" };
+  const floodWarn = (f) => { const c = planOf(f), fl = floodHit(siteOf(f.site), c, f.dyked), wet = floodSown(siteOf(f.site), c, f.dyked); return fl.length ? `<div class="s-card s-warn dv-planno dv-flood">${ic("warn", 30)}<div><b>${esc(T("floodW")(floodMonths(fl)))}</b></div><button type="button" class="btn" data-dv="dyked">${esc(T("dyked"))}</button></div>` : wet.length ? `<p class="sd-note">${esc(T("floodSown")(floodMonths(wet)))}</p>` : "" };
   /* this year and a normal year side by side, so the figure agrees with the one shown when the plan was chosen */
   function moneyYears(f, x) {
     if (!(x.shown && x.pe && x.pt) || nf(x.pe.mid, 1) === nf(x.pt.mid, 1)) return null;
