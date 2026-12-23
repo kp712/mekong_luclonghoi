@@ -2325,6 +2325,30 @@ def test_cost_js():
     assert r["en"] == ["$494", "$6,016", "–"] and r["vi"] == "12,3\u00a0triệu\u00a0đồng", r  # 12.34 million ₫ at 25,000 ₫ per dollar
 
 
+def test_sheet_js():
+    """Sheet.money (docs/app/sheet.js): the officer's season sheet counts only the crops sown between April 2027 and March 2028, so a
+    summer-autumn crop the salt rule drops, or a crop already in the field on 1 April, adds no cost and no profit. Also: the builder
+    carries a low and high profit for every crop key with a median."""
+    js = r"""
+    const g = { document: { readyState: "loading", addEventListener() {} }, AppReady: { on() {} }, Prefs: { lang: "en", get: () => null },
+      COSTS: { figures: [{ key: "ws", cost: 20 }, { key: "sa", cost: 21 }, { key: "aw", cost: 22 }] },
+      BUILDER: { rot_profit: { r3: { months: [], profit: { R1: "ws", R2: "sa", R3: "aw" } } }, median: { ws: 40, sa: 25, aw: 27 }, low: { ws: 30, sa: 17, aw: 20 }, high: { ws: 50, sa: 30, aw: 33 },
+        loss: [{ key: "aw", view: "typical", share: 0.5 }, { key: "ws", view: "elnino", share: 0.9 }] } };
+    const x = load(["season.js", "money.js", "cost.js", "sheet.js"], g);
+    const money = (months, salty) => { const card = { id: "r3", months };
+      return x.Sheet.money(card, x.Season.windowOf(card, null, new Date(2027, 3, 1), undefined, (m) => (salty.includes(m) ? "salt" : ""))) };
+    const three = ["R1", "R1", "-", "R2", "R2", "R2", "R2", "R3", "R3", "R3", "R1", "R1"], tail = ["R1", "R1", "R1", "R1", "-", "R2", "R2", "R2", "R2", "-", "-", "R1"];
+    const real = load(["builder.js"], {}).BUILDER;
+    console.log(JSON.stringify({ all: money(three, []), dropped: money(three, [0, 1, 2, 3, 4, 5, 6]), tail: money(tail, [11, 0, 1, 2]),
+      bad: Object.keys(real.median).filter((k) => real.median[k] != null && !(real.low[k] <= real.median[k] && real.median[k] <= real.high[k])) }));
+    """
+    r = node_eval(js)
+    assert r["all"] == {"codes": ["R2", "R3", "R1"], "cost": 63, "partial": False, "profit": 78.5, "lo": 57, "hi": 96.5}, r["all"]
+    assert r["dropped"] == {"codes": ["R3", "R1"], "cost": 42, "partial": False, "profit": 53.5, "lo": 40, "hi": 66.5}, r["dropped"]
+    assert r["tail"]["codes"] == ["R2"] and r["tail"]["profit"] == 25, r["tail"]
+    assert r["bad"] == [], r["bad"]
+
+
 def test_salt_cells():
     """The cell state is the rule applied cell by cell (readers within 25 km, then the fresh rules, then the 50 km ring, then the model fill),
     in every month and both views: sampled cells match the rule written one point at a time, no cell inside the provinces is left
