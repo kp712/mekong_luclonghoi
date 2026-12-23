@@ -4,7 +4,8 @@ Source: Vu et al. 2022, yearly land use and 8-day MODIS flood maps of the Mekong
 500 m from 2018; land use 500 m), Mendeley Data
 kpftzmsyyz v2, CC BY 4.0 (paper: PMC9126835). Flood value 1 = water (flooding, lake, pond; 2 = mixed, not counted),
 land use 6-9 = rice. Saved per commune: the share of rice pixels that are water, August to December, mean of 2015-2020;
-null where the satellite sees almost no rice. flood_months() turns the shares into months.
+null where the satellite sees almost no rice. flood_months() turns the shares into months, or None where the months
+would only repeat water already there in June and July (ponds or channels in the rice pixels, not a season of flood).
 Needs numpy and tifffile. The ~60 MB download is kept in data/raw/flood/ (not committed).
 Run: python pipeline/floods.py
 """
@@ -29,7 +30,8 @@ URL = "https://data.mendeley.com/public-api/zip/kpftzmsyyz/download/2"
 SRC = {"title": "Vu et al. 2022, land use and MODIS flood maps of the Vietnamese Mekong Delta 2000-2020, Mendeley Data v2, CC BY 4.0",
        "url": "https://data.mendeley.com/datasets/kpftzmsyyz/2"}
 YEARS = range(2015, 2021)
-MONTHS = [8, 9, 10, 11, 12]
+MONTHS = [6, 7, 8, 9, 10, 11, 12]   # June and July come before any flood season: the baseline (no map covers January to May)
+YEAR_ROUND = 0.2  # this much water already in both of them is ponds or channels in the rice pixels, not a season of flood
 MAPS = 161  # 27 a year, June to December; 2019 has 26
 RICE = [6, 7, 8, 9]
 MIN_RICE_KM2 = 2  # below that a share means little (an area: the maps are 232 m to 2017 and 500 m from 2018)
@@ -37,8 +39,12 @@ CUT = 0.25    # a month floods when this share of the rice land is water (Ken's 
 
 
 def flood_months(shares):
-    """[share for Aug..Dec] -> the months that usually flood; None (no rice to judge by) stays None."""
-    return None if shares is None else [m for m, s in zip(MONTHS, shares) if s >= CUT]
+    """[share for Jun..Dec] -> the months from August that usually flood. None = cannot judge: no rice, or months that
+    look flooded in a commune that already has that much water in June and July."""
+    if shares is None:
+        return None
+    months = [m for m, s in zip(MONTHS[2:], shares[2:]) if s >= CUT]
+    return None if months and min(shares[:2]) >= YEAR_ROUND else months
 
 
 def fetch():
@@ -144,7 +150,7 @@ def main():
                    encoding="utf-8")
     months = [flood_months(s) for s in out.values()]
     print(f"{len(files)} maps; {sum(bool(m) for m in months)} communes flood, {sum(m == [] for m in months)} do not, "
-          f"{sum(m is None for m in months)} have no rice to judge by -> {OUT}")
+          f"{sum(m is None for m in months)} cannot be judged (no rice, or water all year) -> {OUT}")
 
 
 if __name__ == "__main__":

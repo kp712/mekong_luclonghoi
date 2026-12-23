@@ -1009,12 +1009,15 @@ def place(f, pr, rotations, chirps, imerg):
 
 def after_flood(rot, flood, site, salt):
     """The two-crop rice plan in a commune that floods (Ken, 23 Dec 2026): offered to every farmer there, and sown in December
-    where the flood lasts into November. It stays as it is where no published calendar fits (flood into December, 4 communes)
-    and where December sowing would leave rice out in high salt (salt = the commune's level; Ken, 23 Dec)."""
-    if rot["id"] != "rice2" or not flood or 12 in flood or (11 in flood and salt == "high"):
+    where the flood lasts into November. In high salt (salt = the commune's level) summer-autumn rice waits for May, or for
+    June where Cà Mau's own calendar says so. A flood into December has no published calendar, so it stays as it is."""
+    if rot["id"] != "rice2" or not flood or 12 in flood:
         return rot
     if 11 in flood:
-        rot = dict(rot, local={site: rot["after_flood"]})
+        key = "after_flood"
+        if salt == "high":
+            key = "after_flood_tran_van_thoi" if site in rot["after_flood_tran_van_thoi"]["communes"] else "after_flood_salt"
+        rot = dict(rot, local={site: rot[key]})
     return dict(rot, kind="alt")
 
 
