@@ -7,6 +7,7 @@ A static PWA for Mekong Delta rice farmers and extension officers (started at NA
 - Where things live: `notes/file-map.md` (docs/app files, pipeline, data/raw, look and CSS rules). Big files (`README.md`, `SOURCES.md`, `build.py`, `test_build.py`, `dash.js`, `app.js`): grep, then read only those lines. Never read `vn_geo.js`.
 - Salinity, scoring, provinces, anything shown as a number: `notes/data-rules.md`, then `SOURCES.md` by grep.
 - Fetchers, data refresh, adding a pin, Node rule tests: `notes/pipeline.md`.
+- Who the app is for and its main job, before a new feature or screen: `PRODUCT.md`.
 - Restyling: `DESIGN.md`. Research findings: `research/README.md` first.
 - Which skill fits a task: `notes/skills.md`. Invoke the matching skill yourself; Ken never names skills in prompts. Always: `superpowers:using-superpowers` first, `ponytail` before a change, `superpowers:verification-before-completion` before saying done.
 
