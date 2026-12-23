@@ -184,17 +184,17 @@ const CHECKS = [
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll with the picker open at ' + w);
       await page.keyboard.press('Escape');
     }
-    await page.locator('#areaDock [data-picker]').click(); await page.locator('#picker input[type=search]').fill('vinh phong');
-    await page.locator('#picker').getByRole('button', { name: /Vĩnh Phong/ }).first().click();
-    await page.waitForSelector('#v1.on'); assert(await page.evaluate(() => App.site().id) === 'VNM.012.007', 'picked another commune');
+    await page.locator('#areaDock [data-picker]').click(); await page.locator('#picker input[type=search]').fill('phu cuong');
+    await page.locator('#picker').getByRole('button', { name: /Phú Cường/ }).first().click();
+    await page.waitForSelector('#v1.on'); assert(await page.evaluate(() => App.site().id) === 'VNM.019.084', 'picked another commune');
     assert(/chưa có (số liệu|ước tính)/i.test(await page.locator('#v1').textContent()), 'unknown salt not said');
     await saveField(page);
-    assert(/Thường ngập vào T8–T9/.test(await page.locator('#floodTx').textContent()), 'flood months not said');
+    assert(/Thường ngập vào T9–T11/.test(await page.locator('#floodTx').textContent()), 'flood months not said');
     assert(await page.locator('#cards .tag.flood').count() > 0, 'no card marked as flooded');
     await page.locator('#dyked').check();
     assert(await page.locator('#cards .tag.flood').count() === 0, 'dyked field still marked');
     assert(await page.evaluate(() => Score.ofCard(App.site().id, 'typical', App.ranked()[0].c, null).scores.salt) === null, 'Plan Lab scores salt where there is no salt data');
-    await page.evaluate(() => App.openFieldForm('VNM.012.007')); await page.waitForSelector('#fieldForm', { state: 'visible' });
+    await page.evaluate(() => App.openFieldForm('VNM.019.084')); await page.waitForSelector('#fieldForm', { state: 'visible' });
     await page.selectOption('#fArea', '__pick'); await page.waitForSelector('#picker[open]'); await page.keyboard.press('Escape');
     await page.waitForSelector('#picker[open]', { state: 'detached' });
     assert(await page.locator('#fieldForm').isVisible(), 'Escape in the picker closed the field form too');
