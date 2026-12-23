@@ -105,6 +105,26 @@
   "OX10": {"lat": 10.05891, "lon": 105.56447, "name": "cống Xẻo Xào", "en": "Xẻo Xào sluice"},
   "OX11": {"lat": 10.11338, "lon": 105.62448, "name": "cầu Ô Môn", "en": "Ô Môn bridge"},
   "OX12": {"lat": 9.9816, "lon": 105.6931, "name": "bến đò Vàm Xáng, ngã ba sông Cần Thơ và kênh Xà No", "en": "Vàm Xáng ferry, where the Cần Thơ river meets the Xà No canal"},
-  "OX13": {"lat": 9.77395, "lon": 105.46232, "name": "cầu Đoàn Kết", "en": "Đoàn Kết bridge"}
+  "OX13": {"lat": 9.77395, "lon": 105.46232, "name": "cầu Đoàn Kết", "en": "Đoàn Kết bridge"},
+  "TG01": {"lat": 10.3009, "lon": 106.5485, "name": "cống Vàm Giồng (vị trí gần đúng)", "en": "Vàm Giồng sluice (position approximate)", "report": "Vàm Giồng"},
+  "TG02": {"lat": 10.3853, "lon": 106.6579, "name": "cống Gò Công (vị trí gần đúng)", "en": "Gò Công sluice (position approximate)", "report": "Gò Công"},
+  "TG03": {"lat": 10.3645, "lon": 106.3702, "name": "cống Bảo Định (vị trí gần đúng)", "en": "Bảo Định sluice (position approximate)", "report": "Bảo Định"},
+  "TG04": {"lat": 10.3056, "lon": 106.7055, "name": "cống Long Uông (vị trí gần đúng)", "en": "Long Uông sluice (position approximate)", "report": "Long Uông"},
+  "TG05": {"lat": 10.4369, "lon": 106.6401, "name": "cống Rạch Băng (vị trí gần đúng)", "en": "Rạch Băng sluice (position approximate)", "report": "Rạch Băng"},
+  "TG06": {"lat": 10.3675, "lon": 106.3873, "name": "cống Gò Cát (vị trí gần đúng)", "en": "Gò Cát sluice (position approximate)", "report": "Gò Cát"},
+  "TG07": {"lat": 10.5013, "lon": 106.3462, "name": "cống Cổ Chi (vị trí gần đúng)", "en": "Cổ Chi sluice (position approximate)", "report": "Cổ Chi"},
+  "TG08": {"lat": 10.3147, "lon": 106.7493, "name": "cầu Tân Thành (vị trí gần đúng)", "en": "Tân Thành bridge (position approximate)", "report": "Cầu Tân Thành"},
+  "TG09": {"lat": 10.3919, "lon": 106.4654, "name": "cống Tân Thuận Bình (vị trí gần đúng)", "en": "Tân Thuận Bình sluice (position approximate)", "report": "Tân Thuận Bình"},
+  "TG10": {"lat": 10.4611, "lon": 106.381, "name": "cống Hòa Tịnh (vị trí gần đúng)", "en": "Hòa Tịnh sluice (position approximate)", "report": "Hòa Tịnh"},
+  "TG11": {"lat": 10.4257, "lon": 106.6891, "name": "cống Vàm Tháp (vị trí gần đúng)", "en": "Vàm Tháp sluice (position approximate)", "report": "Vàm Tháp"},
+  "TG12": {"lat": 10.3817, "lon": 106.747, "name": "cống Gia Thuận (vị trí gần đúng)", "en": "Gia Thuận sluice (position approximate)", "report": "Gia Thuận"},
+  "TG13": {"lat": 10.2752937, "lon": 106.7377656, "name": "cống Vàm Kênh (vị trí gần đúng)", "en": "Vàm Kênh sluice (position approximate)", "report": "Vàm Kênh"}
+ },
+ "paper": {
+  "Vũng Liêm": {"lat": 10.0995, "lon": 106.2079, "name": "vàm Vũng Liêm", "en": "the Vũng Liêm river mouth"},
+  "Quới An": {"lat": 10.1609, "lon": 106.1679, "name": "Quới An", "en": "Quới An"},
+  "Măng Thít": {"lat": 10.1609, "lon": 106.1679, "name": "vàm Măng Thít", "en": "the Măng Thít river mouth"},
+  "Trà Ôn": {"lat": 9.9655, "lon": 105.9223, "name": "Trà Ôn", "en": "Trà Ôn"},
+  "Bình Thủy": {"lat": 10.1125, "lon": 106.2263, "name": "vàm Bình Thủy", "en": "the Bình Thủy river mouth"}
  }
 }
