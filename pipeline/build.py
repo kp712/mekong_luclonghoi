@@ -647,7 +647,7 @@ def with_local_calendar(rot, site):
     here = rot.get("local", {}).get(site)
     if not here or "months" not in here:
         return rot
-    return dict(rot, months=here["months"], calendar=here["calendar"],
+    return dict(rot, months=here["months"], calendar=here["calendar"], official=here.get("official", False),
                 why=rot["why"] + [sourced(line(here["line"]["en"], here["line"]["vi"]), here["sources"])])
 
 
@@ -890,6 +890,8 @@ def finish(c, rot, s, why, risks, gaps, benefits, level, not_here):
              plan={code: {"name": line(*PLAN_NAME[key]), "res": RES_OF[key]} for code, key in rot["profit"].items()},
              upland=rot.get("upland", False), needs_brackish=rot.get("needs_brackish", False),
              cal_src=cite(rot["calendar_sources"]), src=cite(rot["sources"]))  # src: the rotation's own text (why, benefits, risks)
+    if rot.get("official"):
+        c["official"] = True
     return c
 
 
@@ -1010,13 +1012,13 @@ def place(f, pr, rotations, chirps, imerg):
 def after_flood(rot, flood, site, salt):
     """The two-crop rice plan in a commune that floods (Ken, 23 Dec 2026): offered to every farmer there, and sown in December
     where the flood lasts into November. In high salt (salt = the commune's level) summer-autumn rice waits for May, or for
-    June where Cà Mau's own calendar says so. A flood into December has no published calendar, so it stays as it is."""
+    June where Cà Mau's own calendar says so. A flood into December has no published calendar, so it stays as it is.
+    Where this season's official notice names the commune ("official_*"), its months win over the flood maps (Ken, 23 Dec)."""
     if rot["id"] != "rice2" or not flood or 12 in flood:
         return rot
     if 11 in flood:
-        key = "after_flood"
-        if salt == "high":
-            key = "after_flood_tran_van_thoi" if site in rot["after_flood_tran_van_thoi"]["communes"] else "after_flood_salt"
+        key = next((k for k in rot if k.startswith("official_") and site in rot[k]["communes"]),
+                   "after_flood_salt" if salt == "high" else "after_flood")
         rot = dict(rot, local={site: rot[key]})
     return dict(rot, kind="alt")
 

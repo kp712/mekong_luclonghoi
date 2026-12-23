@@ -11,3 +11,15 @@ Outcome: December for winter–spring (Đồng Tháp Mười, land without close
 - No crop found that stands both 18‰ salt and deep water; rice–shrimp is the only system built for both, and these are fresh-managed rice areas.
 
 Raw quotes: `data/flood-calendar-quotes.md`. Not found: a 2027 summer–autumn schedule, or observed salt in these communes' own canals.
+
+## This season's Cà Mau calendar (23 Dec 2026)
+
+Ken asked whether to follow Cà Mau's earlier sowing, and chose: move the plan's months, and the official calendar wins over the flood maps.
+
+- Cà Mau notice for winter–spring 2026–27 (read from the signed PDF): wave 1 sow 2–20 Oct (no closed dykes), wave 2 21 Oct–20 Nov (lower, fairly closed dykes), wave 3 21 Nov–25 Dec (after autumn–winter rice). Trần Văn Thời and Khánh Bình are in waves 1–2 only; Khánh Hưng, Phước Long mostly 1–2; Ninh Quới 1–2.
+- The app shows wave 2 (Nov–Feb) for the five flood communes it names and for the Trần Văn Thời point. A commune cannot be split by dyke type.
+- An Giang (1 Nov–31 Dec) and Cần Thơ (Nov–Jan) allow December, so those plans stay.
+- No summer–autumn 2027 calendar found yet. Next winter–spring notices usually come out in early October.
+
+URL: https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/thong-bao-lich-thoi-vu-lua-dong-xuan-02.10.signed.pdf
+
