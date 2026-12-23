@@ -1616,7 +1616,7 @@ def test_salt_card_js():
 
 
 def test_week_forecast():
-    """The institute's weekly forecast: only for a commune with no other salt figure, and the card only from its issue date to its last day."""
+    """The institute's weekly forecast: only for a commune with no station, and the card only from its issue date to its last day, where no current reading speaks."""
     f = json.loads((build.HERE / "siwrr_forecast.json").read_text(encoding="utf-8"))
     communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
     named = [c for p in f["points"] for c in p["communes"]]
@@ -1628,18 +1628,20 @@ def test_week_forecast():
     fake |= {c: dict(communes[c], name={"vi": communes[c]["name"]}) for c in named[1:]}
     none = [None, "no main river within 15 km"]
     picks = {i: none for i in (named[0], "near", "far")}
-    picks |= {"fresh": [None, "fresh: island"], "own": ["An Định", "Tiền, 1 km"], "sampled": none, "read": none}
-    fake |= {i: here for i in ("fresh", "own", "sampled", "read")}
-    got = build.week_forecast(fake, picks, {"samples": {"sampled": {}}, "paper": {"read": {}}})
+    picks |= {"fresh": [None, "fresh: island"], "own": ["An Định", "Tiền, 1 km"]}
+    fake |= {i: here for i in ("fresh", "own")}
+    got = build.week_forecast(fake, picks)
     assert set(got["areas"]) == {named[0], "near"} and got["to"] == f["to"], got
     assert got["areas"][named[0]]["at"] == here["name"] and got["areas"][named[0]]["km"] == 0 and 3 < got["areas"]["near"]["km"] < 4, got
     W = {"issued": "2027-02-11", "from": "2027-02-12", "to": "2027-02-18", "url": "w",
-         "areas": {"c": {"en": "Test canal", "vi": "kênh thử", "at": "Ba", "km": 0, "ppt": 2.5}, "n": {"en": "Test canal", "vi": "kênh thử", "at": "Ba", "km": 3.6, "ppt": 0}}}
+         "areas": {i: {"en": "Test canal", "vi": "kênh thử", "at": "Ba", "km": 3.6 if i == "n" else 0, "ppt": 0 if i == "n" else 2.5} for i in ("c", "n", "was", "live")}}
     js = r"""
-    const J = { ...JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8")), samples: {}, paper: {}, province: [], week: JSON.parse(process.argv[2]) };
+    const s = (by, to, ppt) => ({ by, keep: true, en: "a point", vi: "một điểm", km: 3, from: to, to, ppt, url: "o" });
+    const J = { ...JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8")), paper: {}, province: [], week: JSON.parse(process.argv[2]),
+      samples: { was: s("kg", "2020-03-31", 0.5), live: s("siwrp", "2027-02-05", 0.2) } };
     const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
     const at = (id, d) => ctx.Ahead.now(id, new Date(2027, 1, d));
-    console.log(JSON.stringify({ before: at("c", 10), first: at("c", 11), last: at("c", 18), after: at("c", 19), near: at("n", 12) }));
+    console.log(JSON.stringify({ before: at("c", 10), first: at("c", 11), last: at("c", 18), after: at("c", 19), near: at("n", 12), was: at("was", 12), live: at("live", 12) }));
     """
     r = node_eval(js, json.dumps(W))
     for c in (r["before"], r["after"]):
@@ -1648,6 +1650,8 @@ def test_week_forecast():
     assert first["state"] == "on" and first["v"] == 2.5 and r["last"]["v"] == 2.5 and "forecast" in first["head"]["en"], r
     assert first["title"]["en"] == "Test canal, forecast point in Ba" and r["near"]["title"]["en"] == "Test canal, forecast point in Ba, whose centre is about 3.6 km away", r
     assert [(x["k"]["en"], x["v"]["vi"]) for x in first["rows"]] == [("Highest forecast, 12–18 Feb", "2,5‰")], first
+    # an old reading stays under the forecast; a current sample speaks instead of it
+    assert r["was"]["v"] == 2.5 and "under 1.5‰" in r["was"]["older"][0]["text"]["en"] and r["live"]["v"] == 0.2 and "head" not in r["live"], r
     assert "not a measurement" in first["note"]["en"] and "không phải số đo" in first["share"]["vi"] and first["src"]["url"] == "w", first
 
 
