@@ -21,13 +21,13 @@ const Side = (() => {
   const T = {
     panel: { vi: "Thông tin khu vực", en: "Area information" },
     eyebrow: { vi: "Bờ biển Đồng bằng sông Cửu Long · dữ liệu NASA", en: "Mekong Delta coast · NASA Earth data" },
-    pickH: { vi: "Chọn khu vực của bạn", en: "Choose your area" },
-    pickP: { vi: "Chạm vào một khu vực bên dưới hoặc trên bản đồ để xem lịch luân canh 12 tháng.", en: "Tap an area below or on the map to see a 12-month rotation plan." },
+    pickH: { vi: "Chọn xã của bạn", en: "Pick your commune" },
+    pickP: { vi: "Chạm vào xã của bạn trên bản đồ, hoặc bấm nút bên dưới, để xem lịch luân canh 12 tháng.", en: "Tap your commune on the map, or use the button below, to see a 12-month rotation plan." },
     usual: { vi: "Mặn thường", en: "Salt usually" },
     saltNow: { vi: (m) => m.toLowerCase() + " có mặn", en: (m) => "salty in " + m },
     legendH: { vi: "Mức mặn", en: "Salt level" },
     legendNote: { vi: "Độ mặn: ước tính từ báo cáo trạm đo, không phải vệ tinh", en: "Salinity: estimate from station reports, not satellite" },
-    chosen: { vi: "Khu vực đã chọn", en: "Selected area" },
+    chosen: { vi: "Xã đã chọn", en: "Selected commune" },
     monHint: { vi: "Kéo thanh tháng bên dưới để xem tháng khác", en: "Move the month slider below to see another month" },
     rain: { vi: "Mưa {m}", en: "Rain in {m}" },
     need: { vi: "Cây cần", en: "Crop needs" },
@@ -39,16 +39,17 @@ const Side = (() => {
     crops: { vi: "Số vụ mỗi năm", en: "Crops a year" },
     cropsU: { vi: "vụ/năm", en: "crops/yr" },
     cropsSrc: { vi: "Vệ tinh NASA MODIS ghi nhận", en: "Seen by satellite, NASA MODIS" },
-    open: { vi: "Xem kế hoạch cho khu vực này", en: "Open the plan for this area" },
+    open: { vi: "Xem kế hoạch cho xã này", en: "Open the plan for this commune" },
     more: { vi: "Bấm để xem đầy đủ", en: "Tap for full details" }, less: { vi: "Thu gọn", en: "Collapse" },
-    other: { vi: "Đổi khu vực", en: "Change area" },
-    hint: { vi: "Chạm vào một tỉnh hoặc khu vực trên bản đồ, hoặc gõ tên ở ô tìm kiếm.", en: "Tap a province or area on the map, or type its name in the search box." },
+    other: { vi: "Đổi xã", en: "Change commune" },
+    hint: { vi: "Chạm vào một tỉnh hoặc xã trên bản đồ, hoặc gõ tên ở ô tìm kiếm.", en: "Tap a province or commune on the map, or type a name in the search box." },
+    noSalt: { vi: "Chưa có số liệu", en: "No salt data" },
     full: { vi: "Mở toàn màn hình", en: "Full screen" },
     unfull: { vi: "Thu nhỏ", en: "Exit full screen" }
   };
   const LV = { high: { vi: "Mặn cao", en: "High salt" }, medium: { vi: "Mặn vừa", en: "Medium salt" }, low: { vi: "Mặn thấp", en: "Low salt" } };
-  const lvOf = (s) => (s && LV[s.level] ? s.level : "medium");
-  const lvName = (s) => L((C() && C().UI && C().UI.salt && C().UI.salt[lvOf(s)]) || LV[lvOf(s)]);
+  const lvOf = (s) => (s && LV[s.level] ? s.level : "unknown");
+  const lvName = (s) => L((C() && C().UI && C().UI.salt && C().UI.salt[lvOf(s)]) || LV[lvOf(s)] || T.noSalt);
   const ICO = {
     chev: '<svg class="sd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -93,7 +94,7 @@ const Side = (() => {
       const now = s.salt.includes(m + 1);
       return `<li><button type="button" class="sd-row${now ? " is-now" : ""}" data-site="${esc(s.id)}">
         <span class="sd-dot lv-${lvOf(s)}" aria-hidden="true"></span>
-        <span class="sd-row-t"><b>${esc(c.short(s))}</b><small>${esc(L(T.usual))} ${esc(c.saltRange(s))}</small></span>
+        <span class="sd-row-t"><b>${esc(c.short(s))}</b>${s.salt.length ? `<small>${esc(L(T.usual))} ${esc(c.saltRange(s))}</small>` : ""}</span>
         <span class="sd-chip lv-${lvOf(s)}">${esc(lvName(s))}</span>${ICO.chev}</button></li>`;
     }).join("") + "</ul>";
   }
@@ -115,7 +116,7 @@ const Side = (() => {
           <dd class="sd-say">${esc(L(rain >= need ? T.rainUp : T.rainDown))}</dd>
           <dd class="sd-src">CHIRPS · ERA5</dd></div>
         <div class="sd-stat"><dt>${esc(L(T.salt).replace("{m}", mName))}</dt>
-          <dd${salty ? ' class="risk"' : ""}><b>${esc(L(salty ? T.yes : T.no))}</b>${salty ? `<span>${esc(lvName(r).toLowerCase())}</span>` : ""}</dd>
+          <dd${salty ? ' class="risk"' : ""}><b>${esc(L(lvOf(r) === "unknown" ? T.noSalt : salty ? T.yes : T.no))}</b>${salty ? `<span>${esc(lvName(r).toLowerCase())}</span>` : ""}</dd>
           <dd class="sd-src">${esc(L(T.saltSrc))}</dd></div>
         <div class="sd-stat"><dt>${esc(L(T.crops))}</dt>
           <dd><b>${typeof r.crops === "number" ? "≈ " + nf(r.crops, 0) : "–"}</b><span>${esc(L(T.cropsU))}</span></dd>
@@ -130,7 +131,7 @@ const Side = (() => {
     /* keep keyboard focus across re-renders (the slider re-renders this on every month) */
     const a = document.activeElement, key = a && side.contains(a) && !$("#d5Month", side)?.contains(a)
       ? (a.dataset.site ? `[data-site="${a.dataset.site}"]` : a.dataset.sd ? `[data-sd="${a.dataset.sd}"]` : null) : null;
-    const m = mon(), sites = c.sites(), vn = typeof VnMap !== "undefined" && VnMap.card ? VnMap.card() : "";
+    const m = mon(), ids = Areas.mine().map((x) => x.id), sites = c.sites().filter((x) => ids.includes(x.id)), vn = typeof VnMap !== "undefined" && VnMap.card ? VnMap.card() : "";
     const s = !vn && window.App && App.site ? App.site() : null;   /* a province picked on the country map comes first */
     side.classList.toggle("is-area", !!s || !!vn);
     side.classList.toggle("is-prov", !!vn);
@@ -142,14 +143,14 @@ const Side = (() => {
     } else if (!s) {
       const ex = $("#ex3Btn"), exT = ex ? ex.textContent.trim() : "";
       $("#sdTop").innerHTML = `<p class="sd-eyebrow">${esc(L(T.eyebrow))}</p><h2 class="sd-h">${esc(L(T.pickH))}</h2>
-        <p class="sd-lead">${esc(L(T.pickP))}</p>${rowsHTML(sites, m)}${exT ? `<button type="button" class="sd-ex" data-sd="ex">${ICO.arrow}<span>${esc(exT)}</span></button>` : ""}`;
+        <p class="sd-lead">${esc(L(T.pickP))}</p>${sites.length ? rowsHTML(sites, m) : ""}${Picker.button()}${exT ? `<button type="button" class="sd-ex" data-sd="ex">${ICO.arrow}<span>${esc(exT)}</span></button>` : ""}`;
       $("#sdFoot").innerHTML = legendHTML();
     } else {
       $("#sdTop").innerHTML = areaHTML(s.id, m);
       const open = document.body.classList.contains("drawer-open");
       $("#sdFoot").innerHTML = (open ? "" : `<button type="button" class="sd-open" data-sd="open"><span>${esc(L(T.open))}</span>${ICO.arrow}</button>`) +
         `<div class="sd-other"><p class="sd-k">${esc(L(T.other))}</p><div class="sd-chips">${sites.filter((x) => x.id !== s.id).map((x) =>
-          `<button type="button" data-site="${esc(x.id)}"><i class="sd-dot lv-${lvOf(x)}" aria-hidden="true"></i>${esc(c.short(x))}</button>`).join("")}</div></div>`;
+          `<button type="button" data-site="${esc(x.id)}"><i class="sd-dot lv-${lvOf(x)}" aria-hidden="true"></i>${esc(c.short(x))}</button>`).join("")}${Picker.button()}</div></div>`;
     }
     placeSlider();
     typeof VnMap !== "undefined" && VnMap.mount && !($("#sdFind") || {}).children?.length && VnMap.mount();

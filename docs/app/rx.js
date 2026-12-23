@@ -11,7 +11,7 @@ const Core = (() => {
              soil: { vi: "Tốt cho đất", en: "Better soil" }, income: { vi: "Thu nhập", en: "Income" }, pests: { vi: "Ít sâu bệnh", en: "Fewer pests" } },
     scoreShort: { water: { vi: "Nước", en: "Water" }, salt: { vi: "Mặn", en: "Salt" }, soil: { vi: "Đất", en: "Soil" }, income: { vi: "Thu nhập", en: "Income" }, pests: { vi: "Sâu bệnh", en: "Pests" } },
     levels: [{ vi: "Không quan trọng", en: "Not important" }, { vi: "Hơi quan trọng", en: "A little" }, { vi: "Quan trọng", en: "Important" }, { vi: "Rất quan trọng", en: "Very important" }],
-    salt: { high: { vi: "Mặn cao", en: "High salt" }, medium: { vi: "Mặn vừa", en: "Medium salt" }, low: { vi: "Mặn thấp", en: "Low salt" } },
+    salt: { high: { vi: "Mặn cao", en: "High salt" }, medium: { vi: "Mặn vừa", en: "Medium salt" }, low: { vi: "Mặn thấp", en: "Low salt" }, unknown: { vi: "Chưa có số liệu mặn", en: "No salt data" } },
     conf: { high: { vi: "Tin cậy cao", en: "High confidence" }, medium: { vi: "Tin cậy vừa", en: "Medium confidence" }, low: { vi: "Tin cậy thấp", en: "Low confidence" } },
     est: { vi: "ước tính từ báo cáo công khai, không đo bằng vệ tinh", en: "estimate from public reports, not satellite" },
     disclaimer: { vi: "Công cụ này chỉ để tham khảo, không thay thế kinh nghiệm của bà con hay lời khuyên của cán bộ khuyến nông địa phương.",
@@ -60,10 +60,10 @@ const Core = (() => {
   const saltRange = (s) => { const m = MONTHS[Prefs.lang]; return m[s.salt[0] - 1] + "–" + m[s.salt[s.salt.length - 1] - 1]; };
   /* typical vs El Niño year: El Niño swaps in that year's rain, water need, salt and scores (all from sites.json) */
   let year = "typical";
-  const nino = DATA.sites.map((s) => !s.nino ? s : Object.assign({}, s, { rain: s.nino.rain, et0: s.nino.et0,
+  const toNino = (s) => !s.nino ? s : Object.assign({}, s, { rain: s.nino.rain, et0: s.nino.et0,
     salt: s.nino.salt || s.salt, level: s.nino.level || s.level,
-    cards: s.cards.map((c) => Object.assign({}, c, { scores: s.nino.scores[c.id] || c.scores })) }));
-  const sites = () => (year === "elnino" ? nino : DATA.sites);
+    cards: s.cards.map((c) => Object.assign({}, c, { scores: s.nino.scores[c.id] || c.scores })) });
+  const sites = () => (year === "elnino" ? DATA.sites.map(toNino) : DATA.sites);   /* communes join DATA.sites as they load (load.js Areas) */
   const site = (id) => sites().find((x) => x.id === id) || sites()[0];
   const setYear = (y) => { year = y; };
   const YEAR = { typical: { vi: "Năm bình thường", en: "Typical year" }, elnino: { vi: "Năm El Niño", en: "El Niño year" } };
@@ -155,7 +155,7 @@ const Model = (() => {
   }
   function predict(card, siteId) {
     const t = DATA.sites.find((s) => s.id === siteId), n = t.nino || t;
-    const fresh = ans.fresh === "yes" || t.level === "low";
+    const fresh = ans.fresh === "yes" || (t.level === "low" && !t.borrowed);
     const cal = ans.fresh === "no" ? { k: 1, from: null } : kFor(t), k = cal.k;   /* no fresh water: the field may take river water as it is */
     const pt = profile(t.salt, t.peak, fresh).map((g) => g * k), pn = profile(n.salt || t.salt, n.peak || t.peak, fresh).map((g) => g * k);
     const crops = C.blocks(card.months).filter((b) => b.code[0] === "R" || b.code[0] === "U").map((b) => {
@@ -177,13 +177,15 @@ const Model = (() => {
     if (!fresh && k < 1) why.push({ vi: "hiệu chỉnh theo số vụ vệ tinh thấy giả định vụ đó không bị thiệt hại năm bình thường", en: "the satellite calibration assumes the crops it sees lose nothing in a typical year" });
     if ((t.lastYear || 2024) < 2024) why.push({ vi: "trạm đo có ít số liệu gần đây (" + t.lastYear + ")", en: "few recent station readings (" + t.lastYear + ")" });
     c = Math.max(0, c - why.length);
-    return { crops, typ: avg("typ"), nino: avg("nino"), blend: avg("blend"), checks, possible: checks.every((x) => x.ok), conf: lv[c], why, fresh, peak: t.peak, peakN: n.peak, k, kFrom: cal.from, crops0: t.crops };
+    return { unk: t.level === "unknown", crops, typ: avg("typ"), nino: avg("nino"), blend: avg("blend"), checks, possible: checks.every((x) => x.ok), conf: lv[c], why, fresh, inland: t.inland && ans.fresh !== "yes", peak: t.peak, peakN: n.peak, k, kFrom: cal.from, crops0: t.crops };
   }
   const pct = (v) => Math.round(v) + "%";
   const T = {
     h: { vi: "Dự báo thiệt hại do mặn", en: "Predicted salt loss" },
     nino: { vi: "Năm El Niño", en: "El Niño year" }, typ: { vi: "Năm bình thường", en: "Typical year" },
+    unk: { vi: "Chưa có số liệu mặn ở đây, nên không ước tính được thiệt hại do mặn.", en: "No salt data here, so salt losses cannot be estimated." },
     none: { vi: "Kế hoạch này không trồng lúa hay cây màu trong tháng mặn.", en: "This plan grows no rice or upland crop in salt months." },
+    inland: { vi: "Chưa ghi nhận mặn vào xa đến đây trên sông nên được tính là không mặn.", en: "No salt has been reported this far up the river, so it counts as fresh." },
     fresh: { vi: "Ruộng có nước ngọt từ cống hoặc kênh nên được tính là không mặn.", en: "Fresh water from a sluice or canal reaches the field, so it counts as fresh." },
     cal: { vi: "Đã hiệu chỉnh theo vệ tinh: NASA MODIS thấy {n} vụ/năm ở đây, nên nước trong ruộng được tính mặn bằng khoảng {k} so với trạm đo trên sông.", en: "Calibrated with satellite data: NASA MODIS sees {n} crops a year here, so field water is taken as about {k} as salty as the river station." },
     raw: { vi: "Ruộng không có nước ngọt mùa khô: tính theo độ mặn của sông, chưa hiệu chỉnh.", en: "No fresh water in the dry season: uses the river's salt as it is, without calibration." },
@@ -212,7 +214,7 @@ const Model = (() => {
       <p class="pz-h">${L(T.h)}</p>
       ${r.possible ? "" : `<p class="pz-no">${L(T.no)}</p>`}
       ${r.checks.length ? `<ul class="pz-checks">${r.checks.map((x) => `<li class="${x.ok ? "ok" : "no"}">${L(x.t)}</li>`).join("")}</ul>` : ""}
-      ${r.fresh ? `<p class="pz-note">${L(T.fresh)}</p>` : r.crops.some((c) => c.nino > 0 || c.typ > 0) ? `<p class="pz-note">${L(T.lead)}</p>${rows}` : `<p class="pz-note">${L(T.none)}</p>`}
+      ${r.fresh ? `<p class="pz-note">${L(r.inland ? T.inland : T.fresh)}</p>` : r.crops.some((c) => c.nino > 0 || c.typ > 0) ? `<p class="pz-note">${L(T.lead)}</p>${rows}` : `<p class="pz-note">${L(r.unk ? T.unk : T.none)}</p>`}
       ${!r.fresh && r.k < 1 ? `<p class="pz-cal">${L(T.cal).replace("{n}", C.fmt(r.crops0)).replace("{k}", Math.round(r.k * 100) + "%")}</p>` : ""}
       ${!r.fresh && Model.ans.fresh === "no" ? `<p class="pz-cal">${L(T.raw)}</p>` : ""}
       <p class="pz-conf ${confCls}"><b>${L(T.conf)}: ${L(T.lv[r.conf])}</b> — ${L(T.because)} ${r.why.map(L).join("; ")}.</p>
@@ -223,7 +225,7 @@ const Model = (() => {
   function summary(card, siteId) {
     const r = predict(card, siteId), s = DATA.sites.find((x) => x.id === siteId), m = C.months();
     const lines = [C.short(s) + " — " + L(card.name), L(card.cal)];
-    r.crops.forEach((c) => lines.push(`${c.res ? L(c.res.name) : ""} ${m[c.b.from]}–${m[c.b.to]}: ${L(T.nino)} ${pct(c.nino)}, ${L(T.typ)} ${pct(c.typ)}`));
+    if (r.unk) lines.push(L(T.unk)); else r.crops.forEach((c) => lines.push(`${c.res ? L(c.res.name) : ""} ${m[c.b.from]}–${m[c.b.to]}: ${L(T.nino)} ${pct(c.nino)}, ${L(T.typ)} ${pct(c.typ)}`));
     r.checks.forEach((x) => lines.push((x.ok ? "✓ " : "✗ ") + L(x.t)));
     lines.push(L(T.conf) + ": " + L(T.lv[r.conf]), L(T.how));
     return lines.join("\n");
@@ -270,7 +272,7 @@ const Model = (() => {
     const t = DATA.sites.find((s) => s.id === siteId); if (!t) return null;
     const n = nino ? (t.nino || t) : t;
     if (!field) return profile(n.salt || t.salt, n.peak || t.peak, false)[m];
-    return profile(n.salt || t.salt, n.peak || t.peak, t.level === "low")[m] * kFor(t).k;
+    return profile(n.salt || t.salt, n.peak || t.peak, t.level === "low" && !t.borrowed)[m] * kFor(t).k;
   }
   return { saltAt, kFor, predict, profile, html, askHTML, summary, onChange: (f) => subs.push(f), get ans() { return ans; }, set, P_NINO };
 })();

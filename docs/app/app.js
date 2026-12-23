@@ -11,14 +11,14 @@ Object.assign(STR.vi, {
 bn_home: "Đã bật chế độ Ở nhà. Mọi thứ lại chuyển động mượt mà.", bn_wet: "Đã bật chế độ Ngoài ruộng. Nút lớn, chỉ cần chạm.", bn_one: "Đã bật chế độ Một tay. Các nút nằm ở cuối màn hình."
 });
 Object.assign(STR.en, {
-cfTitle: "Is this your area?", cfYes: "Yes, this is my area. Continue", cfNo: "Exit, back to the map",
+cfTitle: "Is this your commune?", cfYes: "Yes, this is my commune. Continue", cfNo: "Exit, back to the map",
 ppEye: "Your 12-month plan", ppScore: "Plan score", ppOf: "out of 100", ppGrade: "Grade",
 ppGradeA: "Very good fit for this area and what matters to you.", ppGradeB: "Good fit. A few months could be better.", ppGradeC: "It works, with clear risks. Try a change.", ppGradeD: "Risky here. Try changing the plan.",
 ppKeep: "Keep this plan", ppChange: "Change this plan", ppHint: "Change the months yourself, and the score updates as you go.",
 ppRev: "See my plan's score, or change it", ppNoScore: "No score for this area yet.",
 ppK: { income: "Income", salt: "Weather & salt", water: "Water", soil: "Soil", pests: "Pests" }, ppLeg: { R: "Rice", T: "Salt-tolerant rice", S: "Shrimp", U: "Upland crop", "-": "Rest" },
 plGuideBtn: "How to use this page", gdOf: (a, b) => `Step ${a} of ${b}`, gdNext: "Next", gdBack: "Back", gdDone: "Got it", gdSkip: "Skip",
-gd: [["Pick your area", "Tap the area where your field is. The label under each name shows how salty it gets."],
+gd: [["Pick your commune", "Tap the commune where your field is. The label under each name shows how salty it gets."],
 ["Choose how to start", "Start from an empty year, or from one of our plans for this area, then change it."],
 ["Pick what to plant", "Tap a crop button: rice, salt-tolerant rice, shrimp, upland crop, or rest."],
 ["Fill in the months", "Tap a month to put that crop there. Gold marks months when salty water comes in."],
@@ -27,14 +27,14 @@ gd: [["Pick your area", "Tap the area where your field is. The label under each 
 ["Try a better idea", "Tap a suggestion to change your plan in one step. Undo puts it back."]]
 });
 Object.assign(STR.vi, {
-cfTitle: "Đây có phải khu vực của bạn?", cfYes: "Đúng, đây là khu vực của tôi. Tiếp tục", cfNo: "Thoát, quay lại bản đồ",
+cfTitle: "Đây có phải xã của bạn?", cfYes: "Đúng, đây là xã của tôi. Tiếp tục", cfNo: "Thoát, quay lại bản đồ",
 ppEye: "Kế hoạch 12 tháng của bạn", ppScore: "Điểm kế hoạch", ppOf: "trên 100", ppGrade: "Hạng",
 ppGradeA: "Rất hợp với khu vực này và điều bạn quan tâm.", ppGradeB: "Khá hợp. Vài tháng có thể tốt hơn.", ppGradeC: "Làm được, nhưng có rủi ro rõ. Hãy thử thay đổi.", ppGradeD: "Rủi ro ở đây. Hãy thử đổi kế hoạch.",
 ppKeep: "Giữ kế hoạch này", ppChange: "Thay đổi kế hoạch này", ppHint: "Tự đổi các tháng, điểm sẽ cập nhật ngay.",
 ppRev: "Xem điểm kế hoạch, hoặc thay đổi", ppNoScore: "Chưa có điểm cho khu vực này.",
 ppK: { income: "Thu nhập", salt: "Thời tiết & mặn", water: "Nước", soil: "Đất", pests: "Sâu bệnh" }, ppLeg: { R: "Lúa", T: "Lúa chịu mặn", S: "Tôm", U: "Cây màu", "-": "Nghỉ" },
 plGuideBtn: "Cách dùng trang này", gdOf: (a, b) => `Bước ${a} / ${b}`, gdNext: "Tiếp", gdBack: "Quay lại", gdDone: "Đã hiểu", gdSkip: "Bỏ qua",
-gd: [["Chọn khu vực", "Bấm vào khu vực có ruộng của bạn. Nhãn dưới mỗi tên cho biết mức mặn."],
+gd: [["Chọn xã", "Bấm vào xã có ruộng của bạn. Nhãn dưới mỗi tên cho biết mức mặn."],
 ["Chọn cách bắt đầu", "Bắt đầu từ một năm trống, hoặc từ một kế hoạch của chúng tôi cho khu vực này, rồi sửa lại."],
 ["Chọn cây trồng", "Bấm một nút: lúa, lúa chịu mặn, tôm, cây màu, hoặc nghỉ."],
 ["Điền các tháng", "Bấm vào một tháng để đặt cây đó vào. Màu vàng là tháng nước mặn vào."],
@@ -43,14 +43,14 @@ gd: [["Chọn khu vực", "Bấm vào khu vực có ruộng của bạn. Nhãn d
 ["Thử ý tốt hơn", "Bấm một gợi ý để đổi kế hoạch một bước. Nút Hoàn tác sẽ trả lại."]]
 });
 Object.assign(STR.en, {
-st12: "Start", st12s: "Choose your area on the map", st12w: "3 short steps: your area, what matters to you, your plan",
-nx1: a => `OK, ${a} is my area. Next`, nx1wait: "Tap your area on the map above first",
+st12: "Start", st12s: "Pick your commune on the map", st12w: "3 short steps: your commune, what matters to you, your plan",
+nx1: a => `OK, ${a} is my commune. Next`, nx1wait: "Tap your commune on the map above first",
 nx3: "OK, show my best plans", nx4: n => `OK, see the plan: ${n}`, nx4s: "OK, see the best plan", nx5top: "Done. Back to the top", nx5lab: "Edit in Plan Lab",
 nxL1: "OK, next: how to start", nxL2: "OK, next: fill in the months", nxL3: "OK, see my score"
 });
 Object.assign(STR.vi, {
-st12: "Bắt đầu", st12s: "Chọn khu vực của bạn trên bản đồ", st12w: "3 bước ngắn: khu vực, điều bạn quan tâm, kế hoạch",
-nx1: a => `Đồng ý, ${a} là khu vực của tôi. Tiếp`, nx1wait: "Hãy bấm vào khu vực của bạn trên bản đồ trước",
+st12: "Bắt đầu", st12s: "Chọn xã của bạn trên bản đồ", st12w: "3 bước ngắn: xã của bạn, điều bạn quan tâm, kế hoạch",
+nx1: a => `Đồng ý, ${a} là xã của tôi. Tiếp`, nx1wait: "Hãy bấm vào xã của bạn trên bản đồ trước",
 nx3: "Đồng ý, xem phương án hợp nhất", nx4: n => `Đồng ý, xem kế hoạch: ${n}`, nx4s: "Đồng ý, xem kế hoạch tốt nhất", nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong Tự xếp lịch",
 nxL1: "Đồng ý, tiếp: cách bắt đầu", nxL2: "Đồng ý, tiếp: điền các tháng", nxL3: "Đồng ý, xem điểm"
 });
@@ -73,14 +73,14 @@ Object.assign(STR.vi, { more15: n => `Xem thêm ${n} cách trồng`, less15: "�
 Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", T: "Rice", S: "Shrimp", U: "Upland crop", "-": "Rest" }, ic15salt: "Salt" });
 Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn" });
 Object.assign(STR.en, {
-step1hintTap: "Tap an area on the map to see its typical year and open everything about it.",
+step1hintTap: "Tap your commune on the map, or use the button below.",
 planAuto: "Choose this plan", s4Temp: "Estimate", srcFind: "Filter sources (name, year, place)", srcG: ["Data and methods", "Studies and papers", "Government and news"], dlgDetails: "Details", skipTo: "Skip to content", alArea: "Area", alYear: "Year", alRot: "Rotations", alPlan12: "12-month plan", alPlanView: "Plan view", alLab: "Plan Lab", alClose: "Close", docTitle: "Mekong Rotation Explorer", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
 curDefault: "Guessed from satellite. Tap to change",
 wDefault: "Starting point: all five count the same. Tap a goal or change a level to set your own.",
 congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figures divided by 10."
 });
 Object.assign(STR.vi, {
-step1hintTap: "Chạm vào một khu vực trên bản đồ để xem một năm điển hình và mở mọi thông tin của khu vực đó.",
+step1hintTap: "Chạm vào xã của bạn trên bản đồ, hoặc bấm nút bên dưới.",
 planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", srcFind: "Lọc nguồn (tên, năm, nơi)", srcG: ["Dữ liệu và phương pháp", "Nghiên cứu và bài báo khoa học", "Cơ quan nhà nước và báo chí"], dlgDetails: "Chi tiết", skipTo: "Chuyển đến nội dung", alArea: "Khu vực", alYear: "Năm", alRot: "Luân canh", alPlan12: "Kế hoạch 12 tháng", alPlanView: "Cách xem kế hoạch", alLab: "Tự xếp lịch", alClose: "Đóng", docTitle: "Mekong Rotation Explorer: chọn luân canh lúa", poLow: "Độ tin cậy thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng độ tin cậy thấp",
 curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
 wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
@@ -93,8 +93,8 @@ whA3: (a, b) => `from ${a} to ${b} mm depending on the year`,
 greenTyp3: "(typical year)",
 scale3: "Rain is CHIRPS v3.0 (about 5 km, satellite and rain-gauge estimate). Heat days are ERA5-Land (about 10 km) and crop water need is ERA5 (about 25 km), so neighbouring areas can show the same values. Greenness is NASA MODIS (250 m, for each area).",
 scale3s: "Crop water need comes from a coarse NASA grid (about 50 km), so nearby areas show the same value.",
-ex3Btn: n => `Try an example: ${n}`,
-ex3Ban: n => `Showing the ${n} example. Pick your own area on the map.`,
+ex3Btn: "Try an example commune",
+ex3Ban: n => `Showing ${n} as an example. Pick your own commune on the map.`,
 ex3Back: "Back to the map",
 lab3: "Arrange your own calendar and see its score"
 });
@@ -105,8 +105,8 @@ whA3: (a, b) => `tùy năm từ ${a} đến ${b} mm`,
 greenTyp3: "(năm điển hình)",
 scale3: "Mưa lấy từ CHIRPS v3.0 (ô khoảng 5 km, ước tính từ vệ tinh và trạm đo mưa). Số ngày nắng nóng lấy từ ERA5-Land (ô khoảng 10 km) và nhu cầu nước của cây từ ERA5 (ô khoảng 25 km), nên các khu vực gần nhau có thể có số giống nhau. Độ xanh của ruộng lấy từ NASA MODIS (250 m, riêng từng khu vực).",
 scale3s: "Nhu cầu nước của cây tính theo ô lớn của NASA (khoảng 50 km), nên các khu vực gần nhau có số giống nhau.",
-ex3Btn: n => `Xem thử ví dụ: ${n}`,
-ex3Ban: n => `Đang xem ví dụ ${n}. Chọn khu vực của bạn trên bản đồ.`,
+ex3Btn: "Xem thử một xã",
+ex3Ban: n => `Đang xem ví dụ ${n}. Chọn xã của bạn trên bản đồ.`,
 ex3Back: "Về bản đồ",
 lab3: "Tự xếp lịch của bạn và xem điểm"
 });
@@ -152,6 +152,8 @@ const shortName = s => { const m = lang === "vi" ? s.name.vi.match(/Khu vực (.
 const ranges = ids => { const n = [...new Set(ids.map(i => i + 1))].sort((a, b) => a - b), out = [];
 n.forEach(x => { const r = out[out.length - 1]; if (r && x === r[1] + 1) r[1] = x; else out.push([x, x]) });
 return out.map(([a, b]) => a === b ? a : b === a + 1 ? `${a},${b}` : `${a}–${b}`).join(",") };
+/* "–" where the reports show no 4‰ months; "none reported" past the farthest salt (no station); "no data" where nothing speaks for the place */
+const saltRuns = v => v.salt.length ? runsText(v.salt.map(m => m - 1)) : v.inland ? t("saltNone") : v.level === "unknown" ? t("noSaltData") : "–";
 const cite = ids => ids && ids.length ? `<a class="cite" href="#src-${ids[0] + 1}" data-src="${ids[0] + 1}">[${ranges(ids)}]</a>` : "";
 const siteById = id => DATA.sites.find(s => s.id === id);
 
@@ -304,7 +306,7 @@ if (has("#v4") && !$("#v4").querySelector(".disclaimer")) $("#v4").insertAdjacen
 /* step 1 modes, step 2 add-field button, hero picks */
 if (has("#modeSeg") && !$("#modeSeg").querySelector("[data-mode]")) $("#modeSeg").innerHTML = `<button type="button" data-mode="typical"></button><button type="button" data-mode="latest"></button><button type="button" data-mode="elnino"></button>`;
 label("#modeSeg [data-mode=typical]", "modeTypical"); label("#modeSeg [data-mode=latest]", "modeLatest"); label("#modeSeg [data-mode=elnino]", "modeElnino");
-if (has("#heroCta") && !has("#ex3Btn") && siteById(EX_ID)) $("#heroCta").insertAdjacentHTML("afterend", `<button type="button" class="ex3-btn" id="ex3Btn">${ico("arrow")}<span></span></button>`);
+if (has("#heroCta") && !has("#ex3Btn")) $("#heroCta").insertAdjacentHTML("afterend", `<button type="button" class="ex3-btn" id="ex3Btn">${ico("arrow")}<span></span></button>`);
 [["#heroEyebrow", "heroEyebrow"], ["#heroH", "heroH"], ["#heroP", "heroP"], ["#heroCta", "heroCta"], ["#aboutLink", "aboutLink"]].forEach(([s, k]) => { const el = document.querySelector(s); if (el && !el.matches("[data-t]") && !el.querySelector("[data-t]")) el.dataset.t = k });
 /* live regions, as in Draft 3 */
 ["#year", "#bestNow", "#compare", "#areaMore", "#tkArea"].forEach(s => { const el = document.querySelector(s); if (el && !el.hasAttribute("aria-live")) el.setAttribute("aria-live", "polite") });
@@ -340,9 +342,11 @@ ${L3 ? `<div class="yr3" aria-hidden="true"><span style="grid-column:1/${st3 ? 1
 }
 
 /* ---------- step 1: the area panel (year, modes, outlook, fresh/salt strip, fit, months, confirm) ---------- */
-const newFormer = (s, i) => !i || DATA.sites[i - 1].former !== s.former;   // the list is grouped by the former province farmers name themselves by
-const areaOptions = () => DATA.sites.map((s, i) => (newFormer(s, i) ? (i ? "</optgroup>" : "") + `<optgroup label="${esc(pick(s.former_name))}">` : "") + `<option value="${s.id}">${esc(pick(s.name))}</option>`).join("") + "</optgroup>";
-function areaButtons(cls) { return `<div class="area-list ${cls || ""}" role="group" aria-label="${esc(t("step1"))}">${DATA.sites.map((s, i) => (newFormer(s, i) ? `<p class="area-group">${esc(pick(s.former_name))}</p>` : "") + `<button type="button" data-site="${s.id}" aria-pressed="${!!site && site.id === s.id}"><b>${esc(shortName(s))}</b><small>${t("salt")}: ${V(s).salt.length ? esc(runsText(V(s).salt.map(m => m - 1))) : "–"}</small></button>`).join("")}</div>` }
+/* lists offer the farmer's communes (and the chosen place), grouped by province; any other commune comes through the picker */
+const listed = () => { const m = Areas.mine(); if (site && !m.includes(site)) m.push(site); return m.sort((a, b) => pick(a.former_name).localeCompare(pick(b.former_name), "vi")) };
+const newFormer = (s, i, list) => !i || list[i - 1].former !== s.former;
+const areaOptions = sel => { const l = listed(); return (l.length ? "" : `<option value="">${esc(t("step1"))}</option>`) + l.map((s, i) => (newFormer(s, i, l) ? (i ? "</optgroup>" : "") + `<optgroup label="${esc(pick(s.former_name))}">` : "") + `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(pick(s.name))}</option>`).join("") + (l.length ? "</optgroup>" : "") + `<option value="__pick">＋ ${esc(t("pickOther"))}</option>` };
+function areaButtons(cls) { const l = listed(); return `<div class="area-list ${cls || ""}" role="group" aria-label="${esc(t("step1"))}">${l.map((s, i) => (newFormer(s, i, l) ? `<p class="area-group">${esc(pick(s.former_name))}</p>` : "") + `<button type="button" data-site="${s.id}" aria-pressed="${!!site && site.id === s.id}"><b>${esc(shortName(s))}</b><small>${t("salt")}: ${esc(saltRuns(V(s)))}</small></button>`).join("")}${Picker.button()}</div>` }
 function renderArea() {
 const o = DATA.outlook;
 if (!site) {
@@ -366,8 +370,8 @@ return `<div class="fs ${c}" title="${ML[i]}: ${t(c === "salt" ? "lgSalt" : c ==
 const pri = KEYS.map(k => `<span><b>${t("scoreNames")[k]}</b> ${t("levels")[Math.round(w[k])]}</span>`).join("");
 const top = ranked().slice(0, 3);
 $("#areaMore").innerHTML = `<section class="s8"><h4>${t("shFresh")}</h4>
-<div class="fsbar" role="img" aria-label="${esc(v.rain.map((r, i) => `${ML[i]}: ${v.salt.includes(i + 1) ? t("lgSalt") : r >= v.et0[i] ? t("lgWet") : t("lgDry")}`).join(", "))}">${cells}</div>
-<div class="fskey"><span><i class="wet"></i>${t("lgWet")}</span><span><i class="dry"></i>${t("lgDry")}</span><span><i class="salt"></i>${t("lgSalt")}</span></div></section>
+${v.level === "unknown" ? `<p>${t("saltUnk")}</p>` : `<div class="fsbar" role="img" aria-label="${esc(v.rain.map((r, i) => `${ML[i]}: ${v.salt.includes(i + 1) ? t("lgSalt") : r >= v.et0[i] ? t("lgWet") : t("lgDry")}`).join(", "))}">${cells}</div>
+<div class="fskey"><span><i class="wet"></i>${t("lgWet")}</span><span><i class="dry"></i>${t("lgDry")}</span><span><i class="salt"></i>${t("lgSalt")}</span></div>`}</section>
 <section class="s8"><h4>${t("shFit")}</h4><p class="pri"><span class="pri-l">${t("shPri")}</span>${pri}</p>
 <ol class="fit8">${top.map(({ c, s }, i) => `<li${c.not_here ? ' class="nothere"' : ""}>${ring(Math.max(0, s), "sm")}
 <span class="f8-t"><b>#${i + 1} ${esc(pick(c.name))}</b><small>${esc(pick(c.calendar))}</small></span>
@@ -437,8 +441,10 @@ function seasonChecks(s, sz) {
   if (!s) return [];
   const vi = lang === "vi", S = t("seasons"), salt = (V(s).salt || s.salt || []), out = [], area = shortName(s);
   const mm = (a) => a.map(m => (vi ? "T" + m : t("monthsLong")[m - 1])).join(", ");
-  const sluice = s.level === "low";
+  const sluice = s.level === "low" && !s.borrowed && !s.inland, noData = s.level === "unknown";
+  if (noData && sz.some(c => c !== "-")) out.push({ ok: false, t: t("saltUnk") });
   sz.forEach((c, i) => {
+    if (noData) return;   /* nothing to say about salt months: never "usually fresh" */
     const hit = SZ_MONTHS[i].filter(m => salt.includes(m)), nm = S[i][0];
     if (c === "R" || c === "U") {
       const crop = c === "R" ? (vi ? "lúa" : "rice") : (vi ? "cây màu" : "the other crop");
@@ -539,7 +545,7 @@ function renderHover(s) {
 const v = V(s), max = Math.max(...v.rain, ...v.et0), ML = t("monthsLong");
 const bars = v.rain.map((r, i) => { const cls = v.salt.includes(i + 1) ? "salt" : r >= v.et0[i] ? "wet" : "dry";
 return `<span class="hb ${cls}"><i class="r" style="height:${Math.max(4, r / max * 100).toFixed(1)}%"></i><i class="e" style="bottom:${(v.et0[i] / max * 100).toFixed(1)}%"></i></span>` }).join("");
-const salt = v.salt.length ? runsText(v.salt.map(m => m - 1)) : "–";
+const salt = saltRuns(v);
 return `<div class="hc-ey">${esc(mode === "latest" && EXTRA.latest[s.id] ? t("modeLatest") : t(mode === "elnino" ? "modeElnino" : "modeTypical"))}</div>
 <b class="hc-name">${esc(pick(s.name))}</b>
 <div class="hc-bars" role="img" aria-label="${esc(v.rain.map((r, i) => `${ML[i]} ${r} mm`).join(", "))}">${bars}</div>
@@ -561,6 +567,10 @@ x = Math.max(10, Math.min(innerWidth - bw - 10, x)); y = Math.max(10, Math.min(i
 hc.style.left = x + "px"; hc.style.top = y + "px";
 }
 function onSelect(id) { const s = id && siteById(id); if (!s) return; onHover(null); choose(s) }
+
+/* a commune that has just loaded (picker, map tap): onto the map, chosen, and into the lists */
+function chooseId(id) { const s = siteById(id); if (!s) return; mv("add", s); choose(s); applyAll() }
+function onTap(lat, lon) { Picker.at(lat, lon).then(id => id && Areas.pick(id).then(chooseId)).catch(e => console.warn("tap", e)) }
 
 /* ---------- choosing an area (Draft 3 choose, with the parts that wrapped it) ---------- */
 function choose(s, quiet) {
@@ -640,7 +650,20 @@ function ranked() {
 if (!site) return [];
 let cs = cardsOf(V(site)).filter(c => c.kind === "alt" || c.id === cur || cur === "rice_shrimp");
 if (chk("#noBrackish")) cs = cs.filter(c => !c.needs_brackish || c.id === cur);
-return cs.map(c => ({ c, s: scoreOf(c) })).sort((a, b) => (a.c.not_here - b.c.not_here) || (b.s - a.s));
+const d = isDyked();
+return cs.map(c => ({ c, s: scoreOf(c), fl: floodHit(site, c, d) })).sort((a, b) => (a.c.not_here - b.c.not_here) || (!!a.fl.length - !!b.fl.length) || (b.s - a.s));
+}
+/* dyked: kept on the open field; with no field it holds for the commune it was ticked on */
+const dykedField = () => fieldId && site ? fields().find(x => x.id === fieldId && x.site === site.id) : null;
+const isDyked = () => { const f = dykedField(); return f ? !!f.dyked : $("#floodBox").dataset.site === site.id && chk("#dyked") };
+const floodText = fl => runsText(fl.map(m => m - 1));
+function floodBox() {
+const box = $("#floodBox"), fl = site.flood, f = dykedField(), key = site.id + (f ? " " + f.id + " " + !!f.dyked : "");
+/* set the tick only when the commune or field changes: a redraw between the tap and its "change" event must not undo it */
+if (box.dataset.key !== key) { $("#dyked").checked = isDyked(); box.dataset.key = key; box.dataset.site = site.id }
+box.hidden = fl === undefined || !!(fl && !fl.length);   // undefined: not a commune
+$("#dykedL").hidden = !fl;
+$("#floodTx").textContent = fl && fl.length ? t("floodLine")(floodText(fl)) : t("floodNone");
 }
 const dots = v => `<span class="dots">${num(v.toFixed(1))} ${[1, 2, 3, 4, 5].map(i => `<i class="${v >= i - .5 ? "on" : ""}"></i>`).join("")}</span>`;
 /* score ring: the plain fit word and x/5 (part 15) */
@@ -657,7 +680,7 @@ if (by.S.length) out.push(t("wS")(runsText(by.S)));
 if (by["-"].length) out.push(t("wRest")(runsText(by["-"])));
 if (by.R.length) out.push(t("wR")(runsText(by.R)));
 if (by.U.length) out.push(t("wU")(runsText(by.U)));
-} else out.push(t("wNoSalt"));
+} else out.push(t(v.level === "unknown" ? "saltUnk" : v.inland ? "wInland" : "wNoSalt"));
 const rice = c.months.map((m, i) => m[0] === "R" ? i : -1).filter(i => i >= 0);
 if (rice.length) out.push(t("wRain")(rice.filter(i => v.rain[i] >= v.et0[i]).length, rice.length));
 const wt = waterOf(c); if (wt) out.push(t("wWater")(wt[0].toLocaleString(lang === "vi" ? "vi-VN" : "en-US"), Math.round(wt[1] * 100)));
@@ -705,7 +728,8 @@ requestAnimationFrame(stepF);
 function footCard() { const r = ranked(); return r.find(k => k.c.id === planId) || r[0] }   /* the chosen plan, else the best one: the footer no longer follows the scroll (critique 7 F7) */
 function planName() { const x = footCard(); return x ? pick(x.c.name) : "" }
 function renderCards(fresh) {
-if (!site) { $("#cards").innerHTML = ""; $("#common").hidden = true; $("#bestNow").innerHTML = ""; return }
+if (!site) { $("#cards").innerHTML = ""; $("#common").hidden = $("#floodBox").hidden = true; $("#bestNow").innerHTML = ""; return }
+floodBox();
 const v = V(site), vw = mode === "latest" ? site : v;
 const cards = ranked();
 if (!cards.length) return;
@@ -717,13 +741,13 @@ const before = {};
 if (!fresh && !calm()) $$("#cards .card").forEach(el => before[el.dataset.id] = el.getBoundingClientRect());
 const li = xs => xs.map(x => `<li>${esc(pick(x))}${cite(x.src)}</li>`).join("");
 const labour = labourPen() > 0;
-$("#cards").innerHTML = cards.map(({ c, s }, i) => {
+$("#cards").innerHTML = cards.map(({ c, s, fl: wet }, i) => {
 const pickCrop = c.choices && c.choices.length > 1 ? `<div class="crop-pick" role="group" aria-label="${t("cropPick")}"><span>${t("cropPick")}</span>${c.choices.map(x => `<button type="button" data-crop="${x}" aria-pressed="${x === c.crop}">${esc(pick(DATA.resources[x].name))}</button>`).join("")}</div>` : "";
 const risks = c.risks.concat(c.gaps).filter(x => !common.includes(pick(x)));
 const fl = fieldLine(c), sc = Math.max(0, s);
 const face = c.risks.filter(x => !common.includes(pick(x))).slice(0, 3), before = c.id === plan.id && face.length;   // the plan card shows up to 3 plain risks on its face; gaps and the rest stay in the fold
 return `<article data-plan="${c.id}" class="card ${i === 0 && !c.not_here ? "best" : ""} ${c.id === plan.id ? "isplan" : ""} ${c.id === cur ? "isnow" : ""} ${c.not_here ? "nothere" : ""}" data-id="${c.id}">
-<div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon${c.confidence === "low" ? " low" : ""}">${t(c.confidence === "low" ? "bestLow" : "best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}</span></div>
+<div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon${c.confidence === "low" ? " low" : ""}">${t(c.confidence === "low" ? "bestLow" : "best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}${wet.length ? `<span class="tag warn flood">${t("floodTag")(floodText(wet))}</span>` : ""}</span></div>
 <h3>${esc(pick(c.name))}</h3>
 <button type="button" class="listen-btn" data-listen="${c.id}" aria-pressed="${speaking === c.id}">${ico("listen")}<span>${t(speaking === c.id ? "listenStop" : "listen")}</span></button>
 ${curPicked ? "" : vsNow(c, cards)}
@@ -772,6 +796,7 @@ const ks = KEYS.filter(k => c.scores[k] != null).sort((a, b) => (w[b] * c.scores
 const why = ks.map(k => `<b>${t("scoreNames")[k]}</b>`).join(` ${t("and")} `);
 const n = V(site).salt.length, rec = [];
 if (n >= 4 && w.salt < 2) rec.push(t("recSalt")(n));
+if (top.fl.length) rec.push(t("floodTag")(floodText(top.fl)));
 if (c.id !== cur) rec.push(t("recTalk"));
 el.innerHTML = `<div class="bn-head">${ring(Math.max(0, top.s), "lg")}
 <div><span class="bn-badge">${t("bestNow")}</span><h3>${esc(pick(c.name))}</h3>${strip15(c.months)}</div></div>
@@ -1021,7 +1046,7 @@ if (inShell("#fieldForm")) {
 const fm0 = $("#fieldForm"); if (fm0.reset) fm0.reset();
 const h = fm0.querySelector("h2"); if (h) { h.id = h.id || "fH"; h.removeAttribute("data-t"); h.setAttribute("tabindex", "-1"); h.textContent = t(edit ? "fEdit" : "addField") }
 fm0.querySelectorAll("label > span[data-t]").forEach(x => x.textContent = t(x.dataset.t));
-$("#fArea").innerHTML = areaOptions();
+$("#fArea").innerHTML = areaOptions(preset);
 { const fn = $("#fNow"), host = fm0.querySelector(".f-seasons") || (fn && fn.closest("label")), keep = $("#fSize").closest("label"); if (host && host.contains(keep)) host.before(keep); if (host) host.outerHTML = seasonsHTML() }   /* the size label lives inside the fieldset after the first open: take it out before the fieldset is rebuilt */
 { const lb = $("#fSize").closest("label"), d = fm0.querySelector(".f-seasons > details");   /* size right under the crop, above the fold of the other two seasons (critique 7 F3) */
   if (lb && d) d.before(lb); if (lb && !fm0.querySelector("#fParsed")) lb.insertAdjacentHTML("afterend", `<p class="f-parsed" id="fParsed" aria-live="polite"></p>`) }
@@ -1040,7 +1065,7 @@ setTimeout(() => $("#fName").focus({ preventScroll: true }), 40);
 return }
 openModal(`<form class="f-form" id="fieldForm"><h2 id="fH" tabindex="-1">${esc(t(edit ? "fEdit" : "addField"))}</h2>
 <label><span>${t("fName")}</span><input id="fName" maxlength="40" autocomplete="off" autofocus></label>
-<label><span>${t("fArea")}</span><select id="fArea">${areaOptions()}</select></label>
+<label><span>${t("fArea")}</span><select id="fArea">${areaOptions(preset)}</select></label>
 ${seasonsHTML().replace("<details", `<label><span>${t("fSize")}</span><input id="fSize" type="text" inputmode="decimal" autocomplete="off" placeholder="${esc(t("fSizeEg"))}"></label><p class="f-parsed" id="fParsed" aria-live="polite"></p><details`)}
 <p class="f-cong">${esc(t("congNote"))}</p>${fchk()}
 <div class="f-actions"><button type="submit" class="go-btn">${t(edit ? "fUpdate" : "fSave")}</button><button type="button" class="ghost-btn" id="fTry" hidden>${t("fTry")}</button><button type="button" class="ghost-btn" id="fCancel">${t("fCancel")}</button></div>
@@ -1049,7 +1074,11 @@ if (preset) $("#fArea").value = preset;
 if (edit) { $("#fName").value = edit.name; $("#fArea").value = edit.site; $("#fSize").value = edit.size || "" }
 [0, 1, 2].forEach(i => { const el = document.querySelector("#fS" + i); if (el) el.value = ((edit && (edit.seasons || SEAS_OF[edit.cur])) || seasons)[i] }); formChecks(true);
 }
+/* "another commune" in the form's list: the picker, then the list again with it chosen */
+function pickForForm() { const sel = $("#fArea"), before = sel.dataset.was || sel.options[0].value; sel.value = before; Picker.open(id => { sel.innerHTML = areaOptions(id); sel.value = id; sel.dataset.was = id; const s = siteById(id); mv("add", s); formChecks() }) }
+document.addEventListener("change", e => { if (e.target.id !== "fArea") return; if (e.target.value === "__pick") pickForForm(); else e.target.dataset.was = e.target.value });
 function submitField() {
+if (!siteById($("#fArea").value)) { pickForForm(); return }
 const ha = parseHa($("#fSize").value);
 if (String($("#fSize").value).trim() && !(ha > 0)) { fErr(t("needSize")); $("#fSize").setAttribute("aria-invalid", "true"); $("#fSize").focus(); return }
 if (ha >= MAX_HA) { fErr(t("needSizeMax")); $("#fSize").setAttribute("aria-invalid", "true"); $("#fSize").focus(); return }
@@ -1058,7 +1087,8 @@ const old = editId && fields().find(x => x.id === editId);
 const f = { id: old ? old.id : Date.now().toString(36), name: String($("#fName").value || "").trim() || (old ? old.name : defaultName($("#fArea").value)), site: $("#fArea").value, seasons: [0, 1, 2].map(i => (document.querySelector("#fS" + i) || {}).value || "R"), size: ha > 0 ? Math.round(ha * 10) / 10 : null };
 f.cur = curFrom(f.seasons);
 { const n = +($("#fWk") || {}).value, k = f.seasons[curSeas()]; if (n > 0 && ["R", "S", "U"].includes(k)) f.now = { k, weeks: n, choice: "keep", at: Date.now() } }   /* the farmer said what grows and how long is left: Today starts from it */
-if (old) { if (old.site !== f.site) delete old.rot; Object.assign(old, f) } else Farm.st.fields.push(f);   /* in place: the dashboard's plan for this field stays */
+if (!old && $("#floodBox").dataset.site === f.site) f.dyked = chk("#dyked");
+if (old) { if (old.site !== f.site) { delete old.rot; delete old.dyked } Object.assign(old, f) } else Farm.st.fields.push(f);   /* in place: the dashboard's plan for this field stays */
 try { typeof Dash !== "undefined" && Dash.syncField && Dash.syncField() } catch (e) {}
 const goOn = pendingNext;
 trySite = null; adding = false; saveFields(); closeModal(false); openField(f.id); toast(t("fSaved"));   /* the field is saved here; step 3 is only the plan (critique 7 F9) */
@@ -1357,12 +1387,12 @@ const b = document.body;
 b.classList.toggle("lang-vi", lang === "vi");
 fillT();
 $("#lEn").setAttribute("aria-pressed", lang === "en"); $("#lVi").setAttribute("aria-pressed", lang === "vi");
-if (has("#ex3Btn")) setTxt($("#ex3Btn"), t("ex3Btn")(exName()));
+if (has("#ex3Btn")) setTxt($("#ex3Btn"), t("ex3Btn"));
 $$(".ex3-ban").forEach(x => { x.hidden = !exOn; x.querySelector("span").textContent = t("ex3Ban")(exName()); x.querySelector("button").textContent = t("ex3Back") });
 { let dock = document.querySelector("#areaDock");  // phones: one-tap area buttons above the bottom strip (map pins are small there)
   if (!dock) { dock = document.createElement("nav"); dock.id = "areaDock"; document.body.appendChild(dock) }
   dock.setAttribute("aria-label", t("step1"));
-  dock.innerHTML = document.body.classList.contains("no-map") ? areaButtons() : [...new Set(DATA.sites.map(s => s.former))].map(f => `<button type="button" data-former="${f}">${esc(pick(DATA.sites.find(s => s.former === f).former_name))}</button>`).join("") + `<button type="button" data-otherprov>${esc(t("otherProv"))}</button>` }
+  dock.innerHTML = document.body.classList.contains("no-map") ? areaButtons() : listed().map(s => `<button type="button" data-site="${s.id}" aria-pressed="${!!site && site.id === s.id}">${esc(shortName(s))}</button>`).join("") + Picker.button() }
 if (has("#heroAreas")) $("#heroAreas").outerHTML = areaButtons("hero-areas").replace('class="area-list hero-areas"', 'class="area-list hero-areas" id="heroAreas"');
 if (!site) $("#readL").textContent = t("readPlan"); else if (!(ss && ss.speaking) && !ttsOn) $("#readL").textContent = t("readPlan");
 mv("labels", lang);
@@ -1375,7 +1405,9 @@ if (gi >= 0) setTimeout(() => guide(gi), 60);
 if (step === "lab") { const L = PL(); if (L && L.refresh) { try { L.refresh() } catch (e) {} } }
 walk(document.querySelector("#drawer")); walk(document.querySelector("#ticker"));
 }
-const EX_ID = "tran_de", exName = () => { const x = siteById(EX_ID); return x ? shortName(x) : "" };
+/* the example is the commune the old Trần Đề pin sits in (sites.json "moved") */
+let exId = "tran_de";
+const exName = () => { const x = siteById(exId); return x ? shortName(x) : "" };
 
 /* ---------- one click handler for the whole page ---------- */
 document.addEventListener("click", e => {
@@ -1410,10 +1442,9 @@ if ((b = c("[data-gd]"))) { guide(b.dataset.gd === "x" ? -1 : +b.dataset.gd); re
 if (c("#lEn")) return Prefs.setLang("en"); if (c("#lVi")) return Prefs.setLang("vi");
 /* hero */
 if (c("#heroCta") || c("[data-pickarea]")) { if (c("[data-pickarea]")) closePanel(); pulsePins(); const m = document.querySelector("#map"); if (m) { if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }) } return }
-if (c("#ex3Btn")) { exGo = true; try { choose(siteById(EX_ID), true) } finally { exGo = false } exOn = true; mv("focus", EX_ID); applyAll(); go(3); return }
+if (c("#ex3Btn")) { Areas.resolve("tran_de").then(id => { exId = id; const s = siteById(id); mv("add", s); exGo = true; try { choose(s, true) } finally { exGo = false } exOn = true; mv("focus", id); applyAll(); go(3) }); return }
 if (c("[data-ex3back]")) { exOn = false; closePanel(); pulsePins(); applyAll(); return }
-if ((b = c("[data-former]"))) { MV().group(b.dataset.former); return }
-if (c("[data-otherprov]")) { typeof VnMap !== "undefined" && VnMap.country(true); return }   /* the nine provinces without an area pin: the Delta map, search open */
+if (c("[data-picker]")) { Picker.open(); return }
 if ((b = c("[data-site]"))) { const s = siteById(b.dataset.site); if (s) choose(s); return }
 /* drawer and steps */
 if (c("#dClose")) return closePanel();
@@ -1452,6 +1483,7 @@ if (c("#ppRev")) { const a = document.querySelector("#cards .card.isplan"); if (
 /* step 2: your fields */
 });
 document.addEventListener("change", e => {
+if (e.target.matches && e.target.matches("#dyked")) { const f = dykedField(); if (f) { f.dyked = e.target.checked; Farm.save() } renderAll() }
 if (e.target.matches && e.target.matches("#noBrackish")) renderAll();
 if (e.target.closest && e.target.closest("#fieldForm")) formChecks();
 });
@@ -1470,6 +1502,7 @@ else if (!e.shiftKey && (on === last || !document.querySelector("#setPanel").con
 });
 document.addEventListener("keydown", e => {
 if (e.key === "Escape") {
+if (document.querySelector("#picker[open]")) return;   // the dialog closes itself
 if (modalOpen()) { e.preventDefault(); return closeModal() }
 if (setOpen()) { toggleSettings(false); const g = document.querySelector("#gearBtn"); g && g.focus(); return }
 if (gi >= 0) return guide(-1);
@@ -1484,7 +1517,7 @@ if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() 
 });
 
 /* ---------- start ---------- */
-window.App = { openLab: () => openLab(), refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, guide, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
+window.App = { choose: id => chooseId(id), openLab: () => openLab(), refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, guide, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
   fields: () => fields(), removeField, planDoc: () => planDocHTML(), openField: id => openField(id), openFieldForm: (siteId, edit) => openFieldForm(siteId, edit), startAdd: on => { adding = on; if (on) fieldId = null } };
 function start() {
 buildExtras();
@@ -1499,7 +1532,7 @@ const mo = load("mre-motion"); setCalm(mo ? mo === "lite" : still, false);
 setFm(fm, false); setPv(pv);
 /* the map; without Leaflet or MapView the hero offers plain area buttons so the app still works */
 let mapOk = false;
-if (MV() && window.L) { try { MV().init(document.querySelector("#map"), DATA.sites, { onHover, onSelect }); mapOk = true } catch (e) { console.warn("MapView.init", e) } }
+if (MV() && window.L) { try { MV().init(document.querySelector("#map"), Areas.mine(), { onHover, onSelect, onTap }, DATA.sites.filter(s => !Areas.isCommune(s.id))); mapOk = true } catch (e) { console.warn("MapView.init", e) } }
 if (mapOk) {  // re-fit once fonts and the phone area row have their real size, and after rotating the phone
   const refit = () => { if (!site && !document.body.classList.contains("drawer-open")) MV().home() };
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(refit, 60));

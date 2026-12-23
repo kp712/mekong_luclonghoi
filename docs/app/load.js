@@ -14,10 +14,10 @@ const SiteData = (() => {
   const card = (c) => (c.variants ? { id: c.id, kind: c.kind, variants: map(c.variants, card), crop_default: c.crop_default } : pick(c, CARD_KEYS));
   const line = (x) => ({ en: x.plain ? x.plain.en : x.en, vi: x.plain ? x.plain.vi : x.vi, full: { en: x.en, vi: x.vi }, salt: !!x.salt, src: x.src });
   const view = (v, base) => ({ rain: v.climate.rain_mm, climate: pick(v.climate, ["rain_min_mm", "rain_max_mm"]), et0: v.climate.et0_mm, ndvi: v.ndvi && v.ndvi.monthly,
-    crops: (v.ndvi && v.ndvi.crops_per_year) ?? (base && base.ndvi && base.ndvi.crops_per_year),   /* El Niño view: the satellite crop count of the area */ salt: v.salinity.months, saltNote: v.salinity.note, summary: (v.summary || []).map(line), cards: (v.cards || []).map(card) });
+    crops: (v.ndvi && v.ndvi.crops_per_year) ?? (base && base.ndvi && base.ndvi.crops_per_year),   /* El Niño view: the satellite crop count of the area */ salt: v.salinity.months, level: v.salinity.level, inland: v.salinity.inland, borrowed: v.salinity.borrowed, saltNote: v.salinity.note, summary: (v.summary || []).map(line), cards: (v.cards || []).map(card) });
   function app(J) {
     return {
-      sites: J.sites.map((s) => Object.assign({ id: s.id, lat: s.lat, lon: s.lon, name: s.name, former: s.former, former_name: s.former_name, stn: s.salinity.station ? { name: s.salinity.station, km: s.salinity.km, far: !!s.salinity.far_km } : null }, view(s), s.elnino ? { el: view(s.elnino, s) } : {})),
+      sites: J.sites.map((s) => Object.assign({ id: s.id, lat: s.lat, lon: s.lon, name: s.name, former: s.former, former_name: s.former_name, stn: s.salinity.station ? { name: s.salinity.station, km: s.salinity.km, far: !!s.salinity.far_km, borrowed: !!s.salinity.borrowed } : null, flood: s.flood_months, outline: s.outline }, view(s), s.elnino ? { el: view(s.elnino, s) } : {})),
       resources: map(J.resources, (r) => pick(r, ["name", "seed", "fertiliser", "steps"])),
       sources: J.sources, outlook: J.outlook, chart_src: J.chart_src, hlsvi: J.hlsvi, salt_src: J.salt_src, elnino_src: J.elnino_src
     };
@@ -36,8 +36,8 @@ const SiteData = (() => {
       outlook: tx(J.outlook.text),
       sites: J.sites.map((s) => {
         const sal = s.salinity;
-        return { id: s.id, lat: s.lat, lon: s.lon, name: tx(s.name), salt: sal.months, level: sal.level, saltNote: tx(sal.note || {}),
-          rain: s.climate.rain_mm, et0: s.climate.et0_mm, crops: s.ndvi.crops_per_year, clay: s.soil.clay_pct,
+        return { id: s.id, lat: s.lat, lon: s.lon, name: tx(s.name), salt: sal.months, level: sal.level, inland: sal.inland, borrowed: sal.borrowed, saltNote: tx(sal.note || {}),
+          rain: s.climate.rain_mm, et0: s.climate.et0_mm, crops: s.ndvi && s.ndvi.crops_per_year, clay: s.soil && s.soil.clay_pct,
           cards: s.cards.map(one).filter((c) => c.scores).map((c) => ({ id: c.id, kind: c.kind, name: tx(c.name), cal: tx(c.calendar || {}), months: c.months, scores: c.scores,
             conf: c.confidence, pros: (c.benefits || []).slice(0, 2).map(tx), cons: (c.risks || []).slice(0, 2).map(tx), water: c.water_mm })),
           nino: nino(s), peak: sal.station_ppt, lastYear: sal.last_year };
@@ -47,6 +47,8 @@ const SiteData = (() => {
   }
   return { get, app, rx };
 })();
+/* a card's rice or upland months that fall in the site's usual flood months (1-12); none for a dyked field */
+const floodHit = (s, c, dyked) => (dyked || !s || !s.flood ? [] : s.flood.filter((m) => /^[RTU]/.test(c.months[m - 1])));
 let SITES_JSON, DATA, COSTS, RESEARCH, SALT_NOW, SALT_READY;
 /* esc: the one HTML escape for every script (they all load after this file); a missing value gives "" */
 const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -82,6 +84,51 @@ const AppReady = (() => {
   return { on, flush, waiting: () => !open };
 })();
 AppReady.on(() => Folds.apply());
+/* Areas: the new communes. Each has its own file (data/communes/<id>.json); a loaded one joins the same lists as the areas in
+   sites.json (SITES_JSON, DATA, RX.DATA, the Plan Lab's BUILDER), so every screen reads it like any area. */
+const Areas = (() => {
+  const isCommune = (id) => String(id).startsWith("VNM.");
+  /* also keep the file ourselves: a fetch made before sw.js took control is in no cache, and boot() needs it offline */
+  const keep = (url, j) => { if (window.caches) caches.open("mre-communes-1").then((c) => c.match(url).then((hit) => hit || c.put(url, new Response(JSON.stringify(j), { headers: { "Content-Type": "application/json" } })))).catch(() => {}) };
+  const get = (id) => { const url = "data/communes/" + encodeURIComponent(id) + ".json"; return SiteData.get(url).then((j) => { keep(url, j); return j.place }) };
+  const picked = () => Prefs.getJson("mre-communes", []);
+  const forLab = (s) => { if (typeof BUILDER === "undefined") return;
+    const view = (c, sal) => ({ rain: c.rain_mm, et0: c.et0_mm, hot: c.hot_days, salt: sal.months, ppt: sal.station_ppt, max_ppt: sal.max_ppt, level: sal.level, borrowed: sal.borrowed });
+    BUILDER.sites[s.id] = { typical: view(s.climate, s.salinity), elnino: view(s.elnino.climate, s.elnino.salinity) };
+  };
+  function add(place) {
+    if (SITES_JSON.sites.some((s) => s.id === place.id)) return;
+    SITES_JSON.sites.push(place);
+    const one = Object.assign({}, SITES_JSON, { sites: [place] });
+    DATA.sites.push(SiteData.app(one).sites[0]);
+    if (typeof RX !== "undefined") RX.DATA.sites.push(SiteData.rx(one).sites[0]);
+    forLab(place);
+  }
+  /* load one without remembering it (the example) */
+  const show = (id) => get(id).then((place) => { add(place); return id });
+  /* a link or a saved field may name an old area: its commune if that loads, else the area as it is */
+  const resolve = (id) => { const to = (SITES_JSON.moved || {})[id] || id; return isCommune(to) ? show(to).catch(() => id) : Promise.resolve(id) };
+  /* load one, remember it (the six newest), and hand back its id */
+  const pick = (id) => get(id).then((place) => { add(place); Prefs.setJson("mre-communes", [id, ...picked().filter((x) => x !== id)].slice(0, 6)); return id });
+  /* at start: the communes of the saved fields and the picked ones. A field saved on an old area moves to the commune its pin sits in,
+     but only once that commune has loaded: offline, it keeps the old area, which sites.json still has. A field already on a commune
+     must load it (sw.js keeps every commune it has fetched). */
+  function boot(J) {
+    const moved = J.moved || {}, mine = Farm.st.fields.map((f) => f.site), need = new Set(mine.filter(isCommune));
+    const want = [...new Set([...need, ...mine.map((id) => moved[id]).filter(Boolean), ...picked()])];
+    return Promise.all(want.map((id) => get(id).catch((e) => { if (need.has(id) && !/\(404\)/.test(e.message)) throw e; return null }))).then((places) => {
+      const got = places.filter(Boolean), ids = new Set(got.map((p) => p.id));
+      let changed = false;
+      Farm.st.fields.forEach((f) => { if (ids.has(moved[f.site])) { f.site = moved[f.site]; changed = true } });
+      if (changed) Farm.save();
+      J.sites.push(...got);
+    });
+  }
+  /* the communes the farmer has: saved fields first, then picked ones. Lists show these, not every area in the data. */
+  const mine = () => [...new Set([...Farm.st.fields.filter((f) => !f.demo).map((f) => f.site), ...picked()])].map((id) => DATA.sites.find((s) => s.id === id)).filter(Boolean);
+  return { isCommune, add, show, resolve, pick, boot, mine, forLab };
+})();
+AppReady.on(() => SITES_JSON.sites.filter((s) => Areas.isCommune(s.id)).forEach(Areas.forLab));
 (function boot() {
   /* a calm loading line while the data travels (slow phone connections), replaced by the app */
   const wait = document.createElement("p");
@@ -115,7 +162,7 @@ AppReady.on(() => Folds.apply());
   /* the salt card: never waited for (sw.js asks the network first, seconds on a weak signal); dash.js redraws when it lands */
   SALT_READY = SiteData.get("data/salt_now.json").catch(() => null).then((n) => { SALT_NOW = n });
   Promise.all([SiteData.get("data/sites.json"), SiteData.get("app/costs.json"), SiteData.get("app/research.json")])
-    .then(([j, c, r]) => { SITES_JSON = j; DATA = SiteData.app(j); COSTS = c; RESEARCH = r; start() })
+    .then(([j, c, r]) => Areas.boot(j).then(() => { SITES_JSON = j; DATA = SiteData.app(j); COSTS = c; RESEARCH = r; start() }))
     .catch(fail);
 })();
 /* offline copy and home-screen install (sw.js); not available when the page is opened from disk (file://). Registered only once the app is up: saving

@@ -8,15 +8,16 @@ import pathlib
 import re
 import statistics
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 
 import hls
+import floods
 import limits
 import match_salt
 import ndvi
 import salt_cells
 import salt_model
-from make_outlines import SRC as OUTLINE_SRC
+from make_outlines import SRC as OUTLINE_SRC, inside, ring_pts
 import salinity
 from salinity import SALT_EST_KM, SALT_KM, UNKNOWN
 from text import MONTHS, km_text, line, month_names, vi_num, whole
@@ -32,6 +33,7 @@ BUILDER_OUT = ROOT / "docs" / "app" / "builder.js"  # the Plan Lab's constants (
 PROV_OUT = ROOT / "docs" / "data" / "provinces.json"  # the 6 provinces and their 14 province points (the map)
 MODEL_OUT = ROOT / "docs" / "data" / "salt_model.json"  # the salt map's model fill (pipeline/salt_model.py), read by vn.js
 CELLS_OUT = ROOT / "docs" / "data" / "salt_cells.json"  # the salt map's cell states (pipeline/salt_cells.py), read by vn.js
+COMMUNE_DIR = ROOT / "docs" / "data" / "communes"  # one place record per commune, loaded when a farmer picks it
 NOW_OUT = ROOT / "docs" / "data" / "salt_now.json"  # the salt card's small file (salt_now), served network-first by sw.js
 
 # Canal water of a rotation (FAO Manual 3 section 4.4, month by month): crop water use (FAO-56 Table 12 crop factor x ET0),
@@ -601,7 +603,7 @@ def summary(clim, nd, sal, elnino=False):
     # bracket is the project-rule label (estimate, not satellite), so its plain text is the full text.
     water = line(f"Winter–spring rice ({MONTHS['en'][a]}–{MONTHS['en'][b]}) needs ≈ {need} mm of canal water, field losses included",
                  f"Lúa Đông Xuân ({MONTHS['vi'][a]}–{MONTHS['vi'][b]}) cần ≈ {need} mm nước tưới từ kênh, kể cả thất thoát trên ruộng")
-    if lvl == UNKNOWN:
+    if lvl == UNKNOWN or sal.get("inland"):
         salt = sal.get("reason") or line("Salt: no estimate for this area yet (salinity is never measured by satellite; no public report checked here).",
                     "Mặn: chưa có ước tính cho khu vực này (độ mặn không đo bằng vệ tinh; chưa kiểm tra báo cáo công khai nào ở đây).")
     else:
@@ -609,8 +611,8 @@ def summary(clim, nd, sal, elnino=False):
         at = (f" at {sal['station']} {kind[0]}, {km_text(sal['km'])} km away", f" tại {kind[1]} {sal['station']}, cách {vi_num(km_text(sal['km']))} km") if "station" in sal else ("", "")
         when = (f"Salt usually {month_names(sal['months'], 'en')}", f"Mặn thường vào {month_names(sal['months'], 'vi')}") if sal["months"] else ("Salt", "Mặn")
         far = sal.get("far_km")  # 25-50 km from its station: say so in the line, not only in the note
-        salt = line(f"{when[0]}: {lvl}{at[0]} ({'distant estimate, low confidence; ' if far else 'estimate '}from public reports, not satellite).",
-                    f"{when[1]}, mức {LEVEL_VI[lvl]}{at[1]} ({'ước tính từ trạm xa, độ tin cậy thấp; ' if far else 'ước tính '}từ báo cáo công khai, không đo bằng vệ tinh).")
+        salt = line(f"{when[0]}: {lvl}{at[0]} ({'borrowed from the nearest station, low confidence; ' if sal.get('borrowed') else 'distant estimate, low confidence; ' if far else 'estimate '}from public reports, not satellite).",
+                    f"{when[1]}, mức {LEVEL_VI[lvl]}{at[1]} ({'mượn từ trạm gần nhất, độ tin cậy thấp; ' if sal.get('borrowed') else 'ước tính từ trạm xa, độ tin cậy thấp; ' if far else 'ước tính '}từ báo cáo công khai, không đo bằng vệ tinh).")
         if sal.get("caveat"):
             salt = line(salt["en"] + sal["caveat"]["en"], salt["vi"] + sal["caveat"]["vi"])
     out = [dict(sourced(line(f"{water['en']} (ERA5 + CHIRPS{', El Niño average' if elnino else ''}; FAO method).",
@@ -710,15 +712,22 @@ def confidence(rot, nd, sal, not_here, elnino=False):
         why.append(line(f"Income rests on few or widely spread published figures for {en}.", f"Thu nhập của {vi} dựa trên ít số liệu đã công bố, hoặc các số liệu chênh lệch nhau nhiều."))
     if nd is None:
         conf -= 1
-        why.append(line("Satellite greenness (NDVI) is not loaded for this site.", "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."))
+        why.append(line("No satellite greenness (NDVI) record for this place yet.", "Chưa có dữ liệu độ xanh vệ tinh (NDVI) cho điểm này."))
     elif (set(nd["bare_months"]) | set(nd.get("hls_bare_months", ()))) & {2, 3, 4} and rot["id"] in ("rice_upland", "salt_tolerant"):
         conf += 1  # team rule: the dry-season gap this option needs already exists (bare in MODIS or in 30 m HLS)
-    if sal.get("far_km"):  # a point 25-50 km from its station: an estimate, never above Low (Ken, 6 Dec 2026)
+    if sal.get("borrowed"):
+        why.append(line(f"The salt station is borrowed, {km_text(sal['km'])} km away and not on this place's water, so confidence is low.",
+                        f"Trạm đo mặn là trạm mượn, cách {vi_num(km_text(sal['km']))} km và không nằm trên nguồn nước ở đây, nên độ tin cậy thấp."))
+    elif sal.get("far_km"):  # a point 25-50 km from its station: an estimate, never above Low (Ken, 6 Dec 2026)
         why.append(line(f"The salinity estimate comes from a station {km_text(sal['far_km'])} km away, so confidence is low.", f"Ước tính độ mặn lấy từ trạm cách {vi_num(km_text(sal['far_km']))} km nên độ tin cậy thấp."))
     if sal["level"] == UNKNOWN:
         conf -= 1
         why.append(line("No salinity estimate for this area: weather & salt is not scored, salt-month profit losses are not counted and shrimp's brackish-water need is not checked.",
                         "Chưa có ước tính độ mặn cho khu vực này: chưa chấm điểm Thời tiết & mặn, chưa tính thiệt hại lợi nhuận trong tháng mặn và chưa kiểm tra nguồn nước lợ cho tôm."))
+    elif sal.get("inland"):
+        conf -= 1
+        why.append(sourced(line("No salt station here: counted as fresh water because no salt of 4‰ or more has been reported this far up the river.",
+                                "Ở đây không có trạm đo mặn: được tính là nước ngọt vì chưa ghi nhận mặn từ 4‰ trở lên vào xa đến đây trên sông."), salinity.sources_of(sal)))
     elif sal["seasons"] < 5 or sal["last_year"] <= 2022:
         conf -= 1
         why.append(sourced(line(f"The salinity station has few recent readings (last: {sal['last_year']}).", f"Trạm đo mặn có ít số liệu gần đây (gần nhất: năm {sal['last_year']})."), salinity.sources_of(sal)))
@@ -830,10 +839,13 @@ def make_card(rot, clim, nd, sal, elnino=False):
 
     # Salinity: local estimate, never satellite
     risk = sal["level"]  # the El Niño view passes the El Niño seasons' salinity
-    not_here = risk == "low" and rot.get("needs_brackish", False)
+    not_here = risk == "low" and rot.get("needs_brackish", False) and not sal.get("borrowed")  # a borrowed station is no proof of fresh water
     if risk == UNKNOWN and rot.get("needs_brackish"):
         risks.insert(0, line("No salinity estimate here: check that brackish water reaches your field before stocking shrimp.",
                              "Chưa có ước tính độ mặn ở đây: hãy kiểm tra nước lợ có vào được ruộng của bạn không trước khi thả tôm."))
+    if sal.get("borrowed") and rot.get("needs_brackish"):
+        risks.insert(0, line("The salt figure is borrowed from another water: check that brackish water reaches your field before stocking shrimp.",
+                             "Số liệu mặn mượn từ nguồn nước khác: hãy kiểm tra nước lợ có vào được ruộng của bạn không trước khi thả tôm."))
     if risk == "high" and rot.get("needs_brackish"):
         why.append(sourced(line("High salinity estimate here: this option is designed for salty dry seasons.",
                                 "Độ mặn ước tính ở đây cao: phương án này dành cho vùng có mùa khô nhiễm mặn."), salinity.sources_of(sal)))
@@ -993,34 +1005,46 @@ def place(f, pr, rotations, chirps, imerg):
 def commune_places(rotations):
     """{pcode: a record shaped like place()'s} for the new communes (docs/data/communes.json): grid-cell weather, CHIRPS rain,
     SoilGrids soil, salt from its station in commune_salt.json (Ken approved the list, 23 Dec 2026) or none. No satellite greenness,
-    no IMERG rain check. Where no salt has been reported to reach (match_salt.FRESH_WHY), no rotation that needs brackish water.
-    Not written to docs/data yet: the picker will, one file per commune."""
-    communes = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    no IMERG rain check. Where no salt has been reported to reach (match_salt.FRESH_WHY), the water counts as fresh (level low,
+    no salt months, "inland": Ken, 23 Dec) and no rotation that needs brackish water is offered.
+    "flood_months": the months a quarter of its rice land is usually under water (None: too little rice to judge).
+    build() writes each to COMMUNE_DIR."""
+    outlines = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))
+    communes, arcs = outlines["communes"], outlines["arcs"]
     cells = json.loads(gzip.decompress((RAW / "cell_weather.json.gz").read_bytes()))
     land = json.loads(gzip.decompress((RAW / "commune_land.json.gz").read_bytes()))
     region = {p["id"]: p["region"] for p in PROVINCES}
+    province_name = {p["id"]: p["name"] for p in PROVINCES}
     picks = json.loads((HERE / "commune_salt.json").read_text(encoding="utf-8"))["communes"]
+    shares = json.loads((RAW / "floods.json").read_text(encoding="utf-8"))["communes"]
     db = salinity.newspaper_db(salinity.DATA)
-    upriver = line("no salt of 4‰ or more has been reported this far from the sea", "chưa ghi nhận mặn từ 4‰ trở lên vào xa đến đây")
-    fresh_sal = dict(salinity.unknown(),
-                     note=line(f"No salinity estimate here: {upriver['en']}. Salinity is never measured by satellite; check local salinity reports before planting in the dry season.",
-                               f"Chưa có ước tính độ mặn ở đây: {upriver['vi']}. Độ mặn không đo bằng vệ tinh; hãy xem bản tin độ mặn địa phương trước khi xuống giống mùa khô."),
-                     reason=line(f"Salt: no estimate here: {upriver['en']}.", f"Mặn: chưa có ước tính ở đây: {upriver['vi']}."))
+    fc = (salinity.DATA.get("forecast") or {}).get("stations", {})
+    upriver = line("no salt of 4‰ or more has been reported this far up the river", "chưa ghi nhận mặn từ 4‰ trở lên vào xa đến đây trên sông")
+    fresh_sal = dict(salinity.unknown(), level="low", inland=True,
+                     note=line(f"No salinity station here. Counted as fresh water: {upriver['en']}. Salinity is never measured by satellite; check local salinity reports in a dry year.",
+                               f"Ở đây không có trạm đo mặn. Được tính là nước ngọt: {upriver['vi']}. Độ mặn không đo bằng vệ tinh; năm hạn hãy xem bản tin độ mặn địa phương."),
+                     reason=line(f"Salt: none reported ({upriver['en']}; no station here).", f"Mặn: chưa ghi nhận ({upriver['vi']}; ở đây không có trạm đo)."))
     out = {}
     for i, c in communes.items():
         rain = dict(zip(land["months"], land["rain"][i]))
         clim, clim_e = cell_climate(cells, i, typical_year, rain), cell_climate(cells, i, in_elnino, rain)
         soil, (station, why) = land["soil"][i], picks[i]
         fresh = why.startswith(match_salt.FRESH_WHY)
+        water = forecast = None
         if station:
-            sal, sal_e = salinity.kttv_salinity(db, c["lat"], c["lon"], station)
+            borrowed = match_salt.BORROWED in why
+            sal, sal_e = salinity.kttv_salinity(db, c["lat"], c["lon"], station, borrowed=borrowed)
+            river = db["stations"][station].get("river", "").split(" (")[0]
+            water = {"station": station, "km": sal["km"], "en": f"{river} River", "vi": f"sông {river}", **({"borrowed": True} if borrowed else {})}
+            forecast = {"station": station, "km": sal["km"], "ppt": fc[station]} if station in fc else None
         else:
             sal = sal_e = fresh_sal if fresh else salinity.unknown()
         here = [r for r in rotations if not (fresh and r.get("needs_brackish"))]
         cards = [card(r, clim, None, sal, soil=soil, site=i) for r in here]
         cards_e = [card(r, clim_e, None, sal_e, elnino=True, soil=soil, site=i) for r in here]
         out[i] = dict(id=i, name=line(c["name"], c["name"]), lat=c["lat"], lon=c["lon"], province=c["province"], region=region[c["province"]],
-                      own=False, climate=clim, ndvi=None, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
+                      own=False, former=c["province"], former_name=province_name[c["province"]], water=water, salt_forecast=forecast,
+                      flood_months=floods.flood_months(shares[i]), outline=[ring_pts(arcs, r) for r in c["rings"]], climate=clim, ndvi=None, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
                       summary=summary(clim, None, sal), rain_check=None,
                       elnino={"climate": clim_e, "salinity": sal_e, "cards": cards_e, "summary": summary(clim_e, None, sal_e, elnino=True)})
     return out
@@ -1046,16 +1070,88 @@ def salt_wet():
     return {k: rule[k] for k in ("months", "km", "source")}
 
 
+SAMPLE_KM = 15  # a commune with no station of its own water shows the sample from a canal point this near (Ken, 23 Dec 2026)
+PAST_KM = 10  # where nothing newer exists, an older map, notice or survey reading this near (Ken, 23 Dec 2026)
+PAST_READINGS = (("salinity_namb_maps.json", "maps", "namb"), ("salinity_camau_notices.json", "notices", "camau"),
+                 ("salinity_kg_survey_2020.json", "surveys", "kg"))
+
+
+def past_readings():
+    """{station: the highest reading of its newest year} over the Nam Bộ maps, Cà Mau notices and the Kiên Giang survey."""
+    best = {}
+    for file, key, by in PAST_READINGS:
+        for m in json.loads((RAW / file).read_text(encoding="utf-8"))[key].values():
+            for name, v in m["readings"].items():
+                r = {"by": by, "from": m["period"][0], "to": m["period"][1], "ppt": v, "url": m["urls"][0]}
+                if name not in best or (r["to"][:4], v) > (best[name]["to"][:4], best[name]["ppt"]):
+                    best[name] = r
+    return best
+
+
 def salt_samples(sites, areas, rounds):
-    """Each listed area's newest water sample at its irrigation-institute point (salt_stations.json "institute")."""
+    """Each listed area's newest water sample at its canal point (salt_stations.json). by: who sampled, absent for Viện Kỹ thuật
+    Biển; keep: show it as an older reading once it is too old to count as current."""
     out = {}
     for s in sites:
         a = areas.get(s["id"])
         r = a and max((r for r in rounds if a["point"] in r["ppt"]), key=lambda r: r["to"], default=None)
         if r:
             out[s["id"]] = {"en": a["en"], "vi": a["vi"], "km": round(salinity.km_between(s["lat"], s["lon"], a["lat"], a["lon"]), 1),
-                            "from": r["from"], "to": r["to"], "ppt": r["ppt"][a["point"]], "url": f"https://marinemekong.com/forecast-bulletins/{r['bulletin']}/download"}
+                            "from": r["from"], "to": r["to"], "ppt": r["ppt"][a["point"]],
+                            "url": r.get("url") or f"https://marinemekong.com/forecast-bulletins/{r['bulletin']}/download",
+                            **{k: v for k, v in (("by", r.get("by")), ("keep", a.get("keep"))) if v}}
     return out
+
+
+def moved_to(sites, communes):
+    """{old area id: the commune its pin sits in}: where a field saved on that area moves."""
+    ringed = {i: [ring_pts(communes["arcs"], r) for r in c["rings"]] for i, c in communes["communes"].items()}
+    return {s["id"]: next(i for i, rings in ringed.items() if inside(s["lon"], s["lat"], rings)) for s in sites}
+
+
+def for_communes(now, communes, picks):
+    """salt_now's water samples and province forecasts are listed per old area: the communes of a district matched to it get them too
+    (commune_salt.json "why"), a sample with its distance to the commune. A commune with no station on its own water (none, or
+    a borrowed one) and no district sample gets the sample of the nearest measured canal point within SAMPLE_KM. A commune with no
+    station and not fresh gets, where no current sample exists, the newest year's reading: that sample, or a map, notice or survey
+    reading within PAST_KM."""
+    areas = {i: why.split(": ")[1].split(";")[0] for i, (_, why) in picks.items() if why.startswith("district already matched: ")}
+    listed = json.loads((HERE / "salt_stations.json").read_text(encoding="utf-8"))
+    point, points = listed["institute"], listed["points"]
+    for i, a in areas.items():
+        if a in now["samples"]:
+            now["samples"][i] = dict(now["samples"][a], km=round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], point[a]["lat"], point[a]["lon"]), 1),
+                                     **({} if picks[i][0] else {"keep": True}))
+    rounds = [r for f in ("institute_water.json", "siwrp_water.json") for r in json.loads((RAW / f).read_text(encoding="utf-8"))["rounds"]]
+    newest = {p: max(r["to"] for r in rounds if p in r["ppt"]) for p in points if any(p in r["ppt"] for r in rounds)}
+    lately = str(date.fromisoformat(max(newest.values())) - timedelta(days=30))  # the app counts older samples as not current
+    past = past_readings()
+    stations = json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
+    past = {n: r for n, r in past.items() if stations.get(n, {}).get("from") in salinity.WINDOW_FROM}
+    near, older = {}, {}
+    for i, (station, why) in picks.items():
+        if i in now["samples"] or (station and match_salt.BORROWED not in why):
+            continue
+        at = communes[i]
+        dist = lambda p: salinity.km_between(at["lat"], at["lon"], p["lat"], p["lon"])
+        keep = not station and not why.startswith(match_salt.FRESH_WHY)
+        stale = lambda p: newest[p] < lately
+        canal = min(((stale(p), -int(newest[p][:4]) if stale(p) else 0, dist(points[p]), p) for p in newest if dist(points[p]) <= SAMPLE_KM), default=None)
+        seen = min(((-int(past[n]["to"][:4]), dist(stations[n]), n) for n in past if dist(stations[n]) <= PAST_KM), default=None) if keep else None
+        if seen and (not canal or (canal[0] and seen[:2] < canal[1:3])):
+            _, km, n = seen
+            name = n.split(" (")[0]
+            en, vi = {"namb": (f"{name} measuring point", f"điểm đo {name}"), "camau": (f"shrimp-farming water point {name}", f"điểm lấy nước nuôi tôm {name}"),
+                      "kg": ("a survey point", "một điểm khảo sát")}[past[n]["by"]]
+            older[i] = dict(past[n], en=en, vi=vi, km=round(km, 1), keep=True)
+        elif canal:
+            p = canal[3]
+            a = points[p]
+            near[i] = {"point": p, "lat": a["lat"], "lon": a["lon"], "en": f"sampling point at {a['en']}", "vi": f"điểm lấy mẫu {a['name']}", "keep": keep}
+    now["samples"].update(salt_samples([dict(communes[i], id=i) for i in near], near, rounds))
+    now["samples"].update(older)
+    now["province"] = [dict(p, areas=p["areas"] + [i for i, a in areas.items() if a in p["areas"]]) for p in now["province"]]
+    return now
 
 
 def salt_now(db, sites, province_items):
@@ -1069,6 +1165,7 @@ def salt_now(db, sites, province_items):
         return out
     readings = db["bulletins"].get(fc["issued"], {}).get("readings", {})
     out.update(issued=fc["issued"], url=fc.get("url"), measured=fc.get("measured"), forecast={k: fc[k] for k in ("from", "to", "risk")})
+    out["stations"] = {n: {"max": readings.get(n), "next": fc["stations"].get(n)} for n in sorted({*readings, *fc["stations"]})}
     for s in sites:
         m, f = db["areas"].get(s["id"]), salinity.forecast_at(s, db)
         st = m and db["stations"][m["station"]]  # the distance stands even when the bulletin has no forecast for the station
@@ -1199,10 +1296,12 @@ def build():
                           hls_check=hls_result,
                           elnino={"climate": clim_e, "ndvi": nd_e, "salinity": sal_e, "cards": cards_e,
                                   "summary": summary(clim_e, nd, sal_e, elnino=True), "seed_check": seed_check(clim_e, sal_e)}))
+    communes = commune_places(rotations)  # before sites.json is written: their sources join its numbered list
     soil_help = [dict({k: v for k, v in h.items() if k != "sources"}, src=cite(h["sources"])) for h in rot_file["soil_help"]]
     resources = {k: dict({a: b for a, b in r.items() if a != "sources"}, src=cite(r["sources"])) for k, r in RESOURCES.items()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    write_dated(OUT, {"license": SHARE_ALIKE, "fx": {k: fx[k] for k in ("usd_vnd", "date", "source")} if fx else None,  # Money (docs/app/money.js): English shows dollars at this dated rate, dong without it
+    outlines = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))
+    write_dated(OUT, {"license": SHARE_ALIKE, "moved": moved_to(SITES, outlines), "fx": {k: fx[k] for k in ("usd_vnd", "date", "source")} if fx else None,  # Money (docs/app/money.js): English shows dollars at this dated rate, dong without it
                       "rice_price": price,  # Ahead.price (docs/app/ahead.js) shows it beside the profit figures, which it does not move
                       "seasonal": {k: seasonal[k] for k in ("issued", "model")} if seasonal else None,  # per-pin 3-month rain outlook is in each site's outlook3 (pipeline/fetch_seasonal.py)
                       "bounds": area_bounds(salinity.DATA["area"]), "soil_help": soil_help,
@@ -1212,6 +1311,13 @@ def build():
                       "outlook": dict({k: OUTLOOK[k] for k in ("elnino", "pct", "text")}, src=outlook_src), "resources": resources, "pest_rule": pest_rule,
                       **area, "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "sites": sites})
     print("wrote", OUT, len(sites), "sites")
+    COMMUNE_DIR.mkdir(exist_ok=True)
+    for old in COMMUNE_DIR.glob("*.json"):
+        if old.stem not in communes:
+            old.unlink()
+    for i, record in communes.items():
+        write_dated(COMMUNE_DIR / f"{i}.json", {"license": SHARE_ALIKE, "place": record})
+    print("wrote", COMMUNE_DIR, len(communes), "communes")
     write_builder(rot_file, sites, chirps)
     # The provinces go to their own file with its own numbered source list, so the file every phone downloads stays small
     SOURCES.clear()
@@ -1230,7 +1336,8 @@ def build():
                            "sources": [v for _, v in sorted(SOURCES.values(), key=lambda x: x[0])], "provinces": provinces,
                            "places": places, "pins": pins, "stations": salinity.stations(), "salt_km": salinity.SALT_KM, "salt_est_km": salinity.SALT_EST_KM, "salt_fresh": salt_fresh(), "salt_wet": salt_wet()})
     print("wrote", PROV_OUT, len(provinces), "provinces,", len(places), "province points")
-    write_dated(NOW_OUT, salt_now(salinity.DATA, sites, json.loads((HERE / "province_forecast.json").read_text(encoding="utf-8"))))
+    now = salt_now(salinity.DATA, sites, json.loads((HERE / "province_forecast.json").read_text(encoding="utf-8")))
+    write_dated(NOW_OUT, for_communes(now, communes, json.loads((HERE / "commune_salt.json").read_text(encoding="utf-8"))["communes"]))
     print("wrote", NOW_OUT)
     fill = salt_model.export(salt_model.model(salinity.DATA))
     write_dated(MODEL_OUT, {"license": SHARE_ALIKE, **fill})

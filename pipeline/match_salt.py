@@ -10,7 +10,9 @@ Rule, first that applies:
  4. Past the farthest 4‰ reach reported on that river (REACH): none. Straight-line distance to the mouth never exceeds the
     distance along the river, so salt has not been reported that far up. Without this a commune far inland would take the
     months of a station much nearer the sea.
- 5. The nearest station on that river, within salinity.SALT_EST_KM; else none."""
+ 5. The nearest station on that river, within salinity.SALT_EST_KM; else none.
+ 6. A commune still without a station, and not past the salt (rules 2 and 4), borrows the nearest station in a straight line
+    within salinity.SALT_KM. Marked low confidence (Ken, 23 Dec 2026)."""
 import json
 import math
 import pathlib
@@ -41,6 +43,7 @@ REACH = {"Hậu": (["Hậu"], ["Định An (Hậu)", "Trần Đề"]), "Tiền":
 LABEL = {"Cửa Tiểu": "Tiền", "Cửa Đại": "Tiền", "Sông Đốc": "Ông Đốc", "K. Như Gia": "Nhu Gia"}
 # the "why" of a commune no salt has been reported to reach: build.py gives it no rotation that needs brackish water
 FRESH_WHY = ("fresh:", "past the farthest salt")
+BORROWED = "borrowed:"  # rule 6, in the "why"
 
 
 def stations(db=salinity.DATA):
@@ -101,6 +104,22 @@ def match(lat, lon, segments, by_river, districts, areas, reach, mouths, by_reac
     return name, f"{river}, {round(d)} km from the river, station {round(km)} km away"
 
 
+def borrow(lat, lon, pick, by_river):
+    """Rule 6 on one [station, why] of rules 1-5. The reason keeps the old one first (build.for_communes reads it)."""
+    station, why = pick
+    if station or why.startswith(FRESH_WHY):
+        return list(pick)
+    km, name = min((salinity.km_between(lat, lon, *at), n) for v in by_river.values() for n, at in v.items())
+    return [name, f"{why}; {BORROWED} nearest station, {round(km)} km away"] if km <= salinity.SALT_KM else list(pick)
+
+
+def write(out):
+    rows = ",\n".join(f"  {json.dumps(i)}: {json.dumps(v, ensure_ascii=False)}" for i, v in sorted(out.items()))
+    OUT.write_text('{\n "_readme": "Written by pipeline/match_salt.py: [station, why] per commune. Approved by Ken, 23 Dec 2026, '
+                   'with borrowed stations (rule 6) the same day. River lines © OpenStreetMap contributors, ODbL.",\n "communes": {\n'
+                   + rows + "\n }\n}\n", encoding="utf-8")
+
+
 def read_segments(path):
     """{river system: [(a, b)]} from the HDX GeoJSON, which holds one feature per line."""
     wanted = {n: [r for r in RIVERS if n in RIVERS[r]] for names in RIVERS.values() for n in names}
@@ -130,10 +149,8 @@ def main(path):
     db = salinity.DATA
     communes = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
     args = (read_segments(path), stations(db), districts(), db["areas"], salinity.max_reach(db), limits.mouths(db["stations"]), river_reach(db))
-    out = {i: list(match(c["lat"], c["lon"], *args)) for i, c in communes.items()}
-    rows = ",\n".join(f"  {json.dumps(i)}: {json.dumps(v, ensure_ascii=False)}" for i, v in sorted(out.items()))
-    OUT.write_text('{\n "_readme": "Written by pipeline/match_salt.py: [station, why] per commune. Approved by Ken, 23 Dec 2026. '
-                   'River lines © OpenStreetMap contributors, ODbL.",\n "communes": {\n' + rows + "\n }\n}\n", encoding="utf-8")
+    out = {i: borrow(c["lat"], c["lon"], match(c["lat"], c["lon"], *args), args[1]) for i, c in communes.items()}
+    write(out)
     print(sum(v[0] is not None for v in out.values()), "of", len(out), "communes have a station")
 
 

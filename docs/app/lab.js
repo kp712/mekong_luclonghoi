@@ -39,7 +39,7 @@ plSugFallow: (c, r) => `Rest the field in ${r} instead of ${c}`, plSugShrimp: (c
 plSugShift: (s, d) => `Start ${s} one month ${d < 0 ? "earlier" : "later"}`, plSugTol: s => `Use salt-tolerant rice for ${s}`,
 plSugCrop: (a, b) => `Grow ${b} instead of ${a}`, plSugShrimpSeason: r => `Raise one shrimp season in ${r}, over the salt months`,
 plPrio: "Scored with the priorities you set under “Change what matters to you” when choosing a rotation:", plK: { water: "Water", income: "Income", soil: "Soil", salt: "Weather & salt", pests: "Pests" },
-plShowing: "Showing: ", plView: { typical: "Typical year", elnino: "Dry, salty year (El Niño)" }, plLevel: { low: "Salt: low", medium: "Salt: medium", high: "Salt: high" },
+plShowing: "Showing: ", plView: { typical: "Typical year", elnino: "Dry, salty year (El Niño)" }, plLevel: { low: "Salt: low", medium: "Salt: medium", high: "Salt: high", unknown: "Salt: no data" },
 plHowH: "How this score works",
 plHow: [
 "The five scores are the app's published card rules (the same formulas as the rotation cards), applied to the calendar you paint. Your plan score is their average, weighted by your priorities, turned into 0–100 as (score − 1) ÷ 4 × 100. Grades: A from 80, B from 65, C from 50, D below 50.",
@@ -81,7 +81,7 @@ plSugFallow: (c, r) => `Cho ruộng nghỉ vào ${r} thay vì ${c}`, plSugShrimp
 plSugShift: (s, d) => `Xuống giống ${s} ${d < 0 ? "sớm" : "muộn"} hơn một tháng`, plSugTol: s => `Dùng lúa chịu mặn cho ${s}`,
 plSugCrop: (a, b) => `Trồng ${b} thay vì ${a}`, plSugShrimpSeason: r => `Nuôi một vụ tôm vào ${r}, trùm qua các tháng mặn`,
 plPrio: "Chấm điểm theo ưu tiên bạn đặt ở mục “Đổi điều bạn coi trọng” khi chọn cách trồng:", plK: { water: "Nước", income: "Thu nhập", soil: "Đất", salt: "Thời tiết & mặn", pests: "Sâu bệnh" },
-plShowing: "Đang xem: ", plView: { typical: "Năm bình thường", elnino: "Năm hạn mặn (El Niño)" }, plLevel: { low: "Mặn: thấp", medium: "Mặn: trung bình", high: "Mặn: cao" },
+plShowing: "Đang xem: ", plView: { typical: "Năm bình thường", elnino: "Năm hạn mặn (El Niño)" }, plLevel: { low: "Mặn: thấp", medium: "Mặn: trung bình", high: "Mặn: cao", unknown: "Mặn: chưa có số liệu" },
 plHowH: "Cách tính điểm này",
 plHow: [
 "Năm điểm số dùng đúng quy tắc chấm thẻ đã công bố của ứng dụng (cùng công thức với các thẻ luân canh), áp dụng cho lịch bạn tô. Điểm kế hoạch là trung bình của năm điểm, có trọng số theo ưu tiên của bạn, đổi sang thang 0–100 bằng (điểm − 1) ÷ 4 × 100. Hạng: A từ 80, B từ 65, C từ 50, D dưới 50.",
@@ -273,8 +273,8 @@ if (!root || !st.site) return;
 skeleton();
 const v = st.view;
 const lowAll = s => s.cards.filter(c => c.confidence).every(c => c.confidence === "low");   // every card Low: a distant or stale salt record
-$("#plSites").innerHTML = st.fixed ? `<p class="pl-fixed"><b>${esc(shortName(siteObj(st.site)))}</b> <button type="button" class="pl-btn ghost" data-change-area>${esc(t("plChange"))}</button></p>` : sites().map((s, i, a) => (!i || a[i - 1].former !== s.former ? `<p class="area-group">${esc(pick(s.former_name))}</p>` : "") + `<button type="button" class="pl-chip" data-site="${s.id}" aria-pressed="${s.id === st.site}">
-<b>${esc(shortName(s))}</b><small class="lvl-${B.sites[s.id][v].level}">${esc(t("plLevel")[B.sites[s.id][v].level])}</small>${lowAll(s) ? `<small class="pl-low">${esc(t("plConfLow"))}</small>` : ""}</button>`).join("");
+$("#plSites").innerHTML = st.fixed ? `<p class="pl-fixed"><b>${esc(shortName(siteObj(st.site)))}</b> <button type="button" class="pl-btn ghost" data-change-area>${esc(t("plChange"))}</button></p>` : sites().filter(s => s.id === st.site || Areas.mine().includes(s)).map((s, i, a) => (!i || a[i - 1].former !== s.former ? `<p class="area-group">${esc(pick(s.former_name))}</p>` : "") + `<button type="button" class="pl-chip" data-site="${s.id}" aria-pressed="${s.id === st.site}">
+<b>${esc(shortName(s))}</b><small class="lvl-${B.sites[s.id][v].level}">${esc(t("plLevel")[B.sites[s.id][v].level])}</small>${lowAll(s) ? `<small class="pl-low">${esc(t("plConfLow"))}</small>` : ""}</button>`).join("") + Picker.button();
 $("#plViewNote").textContent = t("plShowing") + t("plView")[v];
 const cards = ranked(siteObj(st.site));
 $("#plStart").innerHTML = `<button type="button" class="pl-opt" data-start="blank" aria-pressed="${st.startId === "blank"}">${ic("fallow")}<span>${esc(t("plBlank"))}</span></button>
@@ -336,7 +336,7 @@ $("#plScore").innerHTML = `<div class="pl-duo">
 <ul class="pl-stats">
 <li>${ic("coin")}<span>${ev.profit == null ? esc(T("plProfitNA", t("plCrop")[ev.missing] || ev.missing)) : esc(profitTxt(num(ev.profit)))}</span></li>
 <li>${ic("drop")}<span>${esc(T("plWater", ev.water_mm))}</span></li>
-<li>${ic("salt")}<span>${esc(T("plSaltMonths", ev.exposed.length))}</span></li></ul>
+<li>${ic("salt")}<span>${esc(B.sites[st.site][st.view].level === "unknown" ? t("plLevel").unknown : T("plSaltMonths", ev.exposed.length))}</span></li></ul>
 <p class="pl-prio">${esc(t("plPrio"))} ${prio}</p>`;
 const Lc = 2 * Math.PI * 52, arc = $("#plArc");
 requestAnimationFrame(() => { arc.style.strokeDashoffset = (Lc * (1 - p / 100)).toFixed(1) });
@@ -350,7 +350,7 @@ if (s.short) out.push(T("plWarnShort", word, rangeText(s.idx, L()), T("plMonthsN
 if ((isRice(s.code) || s.kind === "U") && s.salty.length) {
 const r = rangeText(s.salty, L()), ppt = num(v.ppt);
 out.push((v.max_ppt == null ? T("plWarnSaltLow", word, r, ppt) : T("plWarnSalt", word, r, ppt)) + (s.kind === "T" ? t("plWarnTol") : ""));
-if (s.kind === "U" && v.level !== "low") out.push(T("plWarnUpland", r));
+if (s.kind === "U" && v.level !== "low" && v.level !== "unknown") out.push(T("plWarnUpland", r));
 }
 }
 if (ev.notHere) out.push(t("plWarnShrimp"));
@@ -400,6 +400,7 @@ if ((b = g(".pl-tile"))) { if (skipClick) { skipClick = false; return } const i 
 if ((b = g("[data-brush]"))) { st.brush = b.dataset.brush; $$("#plBrushes [data-brush]").forEach(x => x.setAttribute("aria-checked", x === b)); return }
 if ((b = g("[data-crop]"))) { commit(st.months, b.dataset.crop, st.months.map((c, i) => c[0] === "U" ? i : -1).filter(i => i >= 0)); return }
 if (g("[data-change-area]")) { st.fixed = false; renderAll(); return }
+if (g("[data-picker]")) { e.stopPropagation(); Picker.open(id => chooseSite(id)); return }
 if ((b = g("[data-site]"))) { chooseSite(b.dataset.site); return }
 if ((b = g("[data-start]"))) { st.startId = b.dataset.start; chooseSite(st.site); return }
 if ((b = g("[data-sug]"))) { const x = sugg[+b.dataset.sug]; if (x) commit(x.months, x.crop, x.changed); return }
