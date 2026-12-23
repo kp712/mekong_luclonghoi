@@ -647,7 +647,7 @@ def with_local_calendar(rot, site):
     here = rot.get("local", {}).get(site)
     if not here or "months" not in here:
         return rot
-    return dict(rot, months=here["months"], calendar=here["calendar"],
+    return dict(rot, months=here["months"], calendar=here["calendar"], official=here.get("official", False),
                 why=rot["why"] + [sourced(line(here["line"]["en"], here["line"]["vi"]), here["sources"])])
 
 
@@ -890,6 +890,8 @@ def finish(c, rot, s, why, risks, gaps, benefits, level, not_here):
              plan={code: {"name": line(*PLAN_NAME[key]), "res": RES_OF[key]} for code, key in rot["profit"].items()},
              upland=rot.get("upland", False), needs_brackish=rot.get("needs_brackish", False),
              cal_src=cite(rot["calendar_sources"]), src=cite(rot["sources"]))  # src: the rotation's own text (why, benefits, risks)
+    if rot.get("official"):
+        c["official"] = True
     return c
 
 
@@ -1010,13 +1012,13 @@ def place(f, pr, rotations, chirps, imerg):
 def after_flood(rot, flood, site, salt):
     """The two-crop rice plan in a commune that floods (Ken, 23 Dec 2026): offered to every farmer there, and sown in December
     where the flood lasts into November. In high salt (salt = the commune's level) summer-autumn rice waits for May, or for
-    June where Cà Mau's own calendar says so. A flood into December has no published calendar, so it stays as it is."""
+    June where Cà Mau's own calendar says so. A flood into December has no published calendar, so it stays as it is.
+    Where this season's official notice names the commune ("official_*"), its months win over the flood maps (Ken, 23 Dec)."""
     if rot["id"] != "rice2" or not flood or 12 in flood:
         return rot
     if 11 in flood:
-        key = "after_flood"
-        if salt == "high":
-            key = "after_flood_tran_van_thoi" if site in rot["after_flood_tran_van_thoi"]["communes"] else "after_flood_salt"
+        key = next((k for k in rot if k.startswith("official_") and site in rot[k]["communes"]),
+                   "after_flood_salt" if salt == "high" else "after_flood")
         rot = dict(rot, local={site: rot[key]})
     return dict(rot, kind="alt")
 
@@ -1240,19 +1242,20 @@ def for_communes(now, communes, picks):
     now["samples"].update(salt_samples([dict(communes[i], id=i) for i in near], near, rounds))
     now["samples"].update(older)
     now["paper"] = paper_readings(communes, listed["paper"])
-    now["week"] = week_forecast(communes, picks, now)
+    now["week"] = week_forecast(communes, picks)
     now["province"] = [dict(p, areas=p["areas"] + [i for i, a in areas.items() if a in p["areas"]]) for p in now["province"]]
     return now
 
 
-def week_forecast(communes, picks, now):
-    """The institute's weekly forecast (siwrr_forecast.json) for the communes with no other salt figure: the nearest point whose named commune
-    is within SAMPLE_KM (km 0: the bulletin names this commune). The app sets their level from it, from its issue date to its last day."""
+def week_forecast(communes, picks):
+    """The institute's weekly forecast (siwrr_forecast.json) for the communes with no station: the nearest point whose named commune is within
+    SAMPLE_KM (km 0: the bulletin names this commune). The app sets their level from it, from its issue date to its last day, unless a current
+    reading speaks."""
     f = json.loads((HERE / "siwrr_forecast.json").read_text(encoding="utf-8"))
     named = [(c, p) for p in f["points"] for c in p["communes"] if c in communes]
     areas = {}
     for i, (station, why) in picks.items():
-        if station or why.startswith(match_salt.FRESH_WHY) or i in now["samples"] or i in now["paper"]:
+        if station or why.startswith(match_salt.FRESH_WHY):
             continue
         at = communes[i]
         km, c, p = min(((salinity.km_between(at["lat"], at["lon"], communes[c]["lat"], communes[c]["lon"]), c, p) for c, p in named), key=lambda x: x[0], default=(None, None, None))

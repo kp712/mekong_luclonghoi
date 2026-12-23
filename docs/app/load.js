@@ -10,7 +10,7 @@ const SiteData = (() => {
   const tx = (x) => (x && typeof x === "object" ? { en: x.en || "", vi: x.vi || "" } : x);
 
   /* DATA: same shape the explorer (app.js) and the dashboard read */
-  const CARD_KEYS = ["id", "kind", "name", "calendar", "months", "scores", "confidence", "not_here", "plan", "upland", "needs_brackish", "crop", "src", "benefits", "risks", "gaps", "why", "profit_range"];
+  const CARD_KEYS = ["id", "kind", "name", "calendar", "months", "scores", "confidence", "not_here", "plan", "upland", "needs_brackish", "official", "crop", "src", "benefits", "risks", "gaps", "why", "profit_range"];
   const card = (c) => (c.variants ? { id: c.id, kind: c.kind, variants: map(c.variants, card), crop_default: c.crop_default } : pick(c, CARD_KEYS));
   const line = (x) => ({ en: x.plain ? x.plain.en : x.en, vi: x.plain ? x.plain.vi : x.vi, full: { en: x.en, vi: x.vi }, salt: !!x.salt, src: x.src });
   const view = (v, base) => ({ rain: v.climate.rain_mm, climate: pick(v.climate, ["rain_min_mm", "rain_max_mm"]), et0: v.climate.et0_mm, ndvi: v.ndvi && v.ndvi.monthly,
@@ -48,7 +48,9 @@ const SiteData = (() => {
   return { get, app, rx };
 })();
 /* a card's rice or upland months that fall in the site's usual flood months (1-12); none for a dyked field */
-const floodHit = (s, c, dyked) => (dyked || !s || !s.flood ? [] : s.flood.filter((m) => /^[RTU]/.test(c.months[m - 1])));
+const floodHit = (s, c, dyked) => (dyked || !s || !s.flood ? [] : s.flood.filter((m) => /^[RTU]/.test(c.months[m - 1]) && !floodSown(s, c).includes(m)));
+/* winter–spring months an official calendar sows into water the maps show: noted, not marked */
+const floodSown = (s, c, dyked) => (dyked || !s || !s.flood || !c.official ? [] : s.flood.filter((m) => c.months[m - 1] === "R1"));
 let SITES_JSON, DATA, COSTS, RESEARCH, SALT_NOW, SALT_READY;
 /* esc: the one HTML escape for every script (they all load after this file); a missing value gives "" */
 const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

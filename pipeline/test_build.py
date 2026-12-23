@@ -570,7 +570,7 @@ def test_sites_json_contract():
     refs = [i for m in re.finditer(r'"(?:src|cal_src|chart_src|salt_src|soil_src|elnino_src)":\s*\[([^\]]*)\]', "".join(f.read_text(encoding="utf-8") for f in [build.OUT, *build.COMMUNE_DIR.glob("*.json")])) for i in json.loads("[" + m.group(1) + "]")]
     assert refs and all(0 <= i < len(S) for i in refs) and set(refs) == set(range(len(S))), "every source cited, every citation real"
     rot_file = json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))
-    inputs = [x for r in rot_file["rotations"] for x in r["sources"] + r["calendar_sources"]] + [x for r in rot_file["rotations"] for v in [*r.get("local", {}).values(), *(v for k, v in r.items() if k.startswith("after_flood"))] for x in v["sources"]] + [x for h in rot_file["soil_help"] for x in h["sources"]] \
+    inputs = [x for r in rot_file["rotations"] for x in r["sources"] + r["calendar_sources"]] + [x for r in rot_file["rotations"] for v in [*r.get("local", {}).values(), *(v for k, v in r.items() if k.startswith(("after_flood", "official_")))] for x in v["sources"]] + [x for h in rot_file["soil_help"] for x in h["sources"]] \
         + [x for r in build.RESOURCES.values() for x in r["sources"]] + salinity.SOURCES + [build.PESTS["rice"]["source"]] + build.PESTS["shrimp"]["sources"] + [v["source"] for v in build.PESTS["upland"].values()] \
         + [build.ERA5_SRC, build.CHIRPS_SRC, build.MODIS_SRC, build.HEAT_SRC, build.SOIL_SRC, build.RONI_SRC, build.OUTLOOK["source"], build.FAO29_SRC, build.FAO48_SRC]
     assert {x["title"] for x in inputs} <= set(titles), {x["title"] for x in inputs} - set(titles)
@@ -1074,15 +1074,17 @@ def test_flood_plan():
     """In a commune that floods, the two-crop rice plan is offered to everyone and keeps its rice out of the flood months;
     elsewhere, and for a flood lasting into December (no published calendar fits), rotations stay as they are."""
     rots = {r["id"]: r for r in json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))["rotations"]}
-    ca_mau = rots["rice2"]["after_flood_tran_van_thoi"]["communes"]
+    ca_mau = rots["rice2"]["official_tran_van_thoi"]["communes"]
     for flood in ([8], [9, 10], [8, 9, 10], [11], [10, 11], [9, 11], [8, 9, 10, 11]):
         # the high-salt calendars have rice to August or September (no such commune floods that early today; test_commune_places would catch one)
         high = [] if {8, 9} & set(flood) else [("c", "high"), (ca_mau[0], "high")]
         for site, salt in [("c", "medium"), *high]:
             got = build.after_flood(rots["rice2"], flood, site, salt)
             months = build.with_local_calendar(got, site)["months"]
+            rot = build.with_local_calendar(got, site)
             assert got["kind"] == "alt" and months.count("R1") == months.count("R2") == 4, (flood, site, months)
-            assert not [m for m in flood if months[m - 1] != "-"], (flood, site, months)
+            # only an official calendar may put rice in a flood month, and only winter-spring rice
+            assert not [m for m in flood if months[m - 1] != "-" and not (rot.get("official") and months[m - 1] == "R1")], (flood, site, months)
     start = lambda site, salt: build.with_local_calendar(build.after_flood(rots["rice2"], [10, 11], site, salt), site)["months"].index("R2") + 1
     # high salt: summer-autumn rice waits for May (An Giang), or June where Cà Mau's own calendar says so
     assert (start("c", "medium"), start("c", "high"), start(ca_mau[0], "high")) == (4, 5, 6)
@@ -1616,7 +1618,7 @@ def test_salt_card_js():
 
 
 def test_week_forecast():
-    """The institute's weekly forecast: only for a commune with no other salt figure, and the card only from its issue date to its last day."""
+    """The institute's weekly forecast: only for a commune with no station, and the card only from its issue date to its last day, where no current reading speaks."""
     f = json.loads((build.HERE / "siwrr_forecast.json").read_text(encoding="utf-8"))
     communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
     named = [c for p in f["points"] for c in p["communes"]]
@@ -1628,18 +1630,20 @@ def test_week_forecast():
     fake |= {c: dict(communes[c], name={"vi": communes[c]["name"]}) for c in named[1:]}
     none = [None, "no main river within 15 km"]
     picks = {i: none for i in (named[0], "near", "far")}
-    picks |= {"fresh": [None, "fresh: island"], "own": ["An Định", "Tiền, 1 km"], "sampled": none, "read": none}
-    fake |= {i: here for i in ("fresh", "own", "sampled", "read")}
-    got = build.week_forecast(fake, picks, {"samples": {"sampled": {}}, "paper": {"read": {}}})
+    picks |= {"fresh": [None, "fresh: island"], "own": ["An Định", "Tiền, 1 km"]}
+    fake |= {i: here for i in ("fresh", "own")}
+    got = build.week_forecast(fake, picks)
     assert set(got["areas"]) == {named[0], "near"} and got["to"] == f["to"], got
     assert got["areas"][named[0]]["at"] == here["name"] and got["areas"][named[0]]["km"] == 0 and 3 < got["areas"]["near"]["km"] < 4, got
     W = {"issued": "2027-02-11", "from": "2027-02-12", "to": "2027-02-18", "url": "w",
-         "areas": {"c": {"en": "Test canal", "vi": "kênh thử", "at": "Ba", "km": 0, "ppt": 2.5}, "n": {"en": "Test canal", "vi": "kênh thử", "at": "Ba", "km": 3.6, "ppt": 0}}}
+         "areas": {i: {"en": "Test canal", "vi": "kênh thử", "at": "Ba", "km": 3.6 if i == "n" else 0, "ppt": 0 if i == "n" else 2.5} for i in ("c", "n", "was", "live")}}
     js = r"""
-    const J = { ...JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8")), samples: {}, paper: {}, province: [], week: JSON.parse(process.argv[2]) };
+    const s = (by, to, ppt) => ({ by, keep: true, en: "a point", vi: "một điểm", km: 3, from: to, to, ppt, url: "o" });
+    const J = { ...JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8")), paper: {}, province: [], week: JSON.parse(process.argv[2]),
+      samples: { was: s("kg", "2020-03-31", 0.5), live: s("siwrp", "2027-02-05", 0.2) } };
     const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
     const at = (id, d) => ctx.Ahead.now(id, new Date(2027, 1, d));
-    console.log(JSON.stringify({ before: at("c", 10), first: at("c", 11), last: at("c", 18), after: at("c", 19), near: at("n", 12) }));
+    console.log(JSON.stringify({ before: at("c", 10), first: at("c", 11), last: at("c", 18), after: at("c", 19), near: at("n", 12), was: at("was", 12), live: at("live", 12) }));
     """
     r = node_eval(js, json.dumps(W))
     for c in (r["before"], r["after"]):
@@ -1648,6 +1652,8 @@ def test_week_forecast():
     assert first["state"] == "on" and first["v"] == 2.5 and r["last"]["v"] == 2.5 and "forecast" in first["head"]["en"], r
     assert first["title"]["en"] == "Test canal, forecast point in Ba" and r["near"]["title"]["en"] == "Test canal, forecast point in Ba, whose centre is about 3.6 km away", r
     assert [(x["k"]["en"], x["v"]["vi"]) for x in first["rows"]] == [("Highest forecast, 12–18 Feb", "2,5‰")], first
+    # an old reading stays under the forecast; a current sample speaks instead of it
+    assert r["was"]["v"] == 2.5 and "under 1.5‰" in r["was"]["older"][0]["text"]["en"] and r["live"]["v"] == 0.2 and "head" not in r["live"], r
     assert "not a measurement" in first["note"]["en"] and "không phải số đo" in first["share"]["vi"] and first["src"]["url"] == "w", first
 
 
@@ -1779,8 +1785,10 @@ def test_commune_places():
     communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
     assert set(recs) == set(communes) and len(recs) == 555
     assert "None‰" not in json.dumps(recs, ensure_ascii=False), "a fresh-water commune has no station reading to quote"
+    # an official calendar's winter-spring rice counts as clear (the app notes the water instead of marking it)
+    clear = lambda c, m: c["months"][m - 1] == "-" or (c.get("official") and c["months"][m - 1] == "R1")
     stuck = [r["name"]["en"] for r in recs.values() if r["flood_months"] and not any(
-        all((c.get("variants", {}).get(c.get("crop_default")) or c)["months"][m - 1] == "-" for m in r["flood_months"]) for c in r["cards"])]
+        all(clear(c.get("variants", {}).get(c.get("crop_default")) or c, m) for m in r["flood_months"]) for c in r["cards"])]
     assert not stuck, ("every commune that floods has a plan clear of the flood months", stuck)
     point = json.loads(build.PROV_OUT.read_text(encoding="utf-8"))["places"][0]
     picks = json.loads(match_salt.OUT.read_text(encoding="utf-8"))["communes"]

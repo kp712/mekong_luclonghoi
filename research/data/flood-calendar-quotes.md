@@ -12,3 +12,12 @@ Read 23 Dec 2026.
   "Đợt 3: Từ ngày 24/05/2026-30/05/2026"
 - Báo Nông nghiệp và Môi trường, 7 Oct 2026 (Cà Mau; fetch tool). https://nongnghiepmoitruong.vn/ca-mau-gan-93000-ha-lua-dong-xuan-xuong-giong-theo-3-dot-d834657.html
   "Đợt 1 xuống giống từ ngày 2/10 đến 20/10/2026"; "Đợt 2 xuống giống từ ngày 21/10 đến 20/11/2026"
+
+## Cà Mau, Thông báo lịch thời vụ lúa Đông Xuân 2026-2027 (signed PDF, read 23 Dec 2026)
+
+> "1.1. Xuống giống đợt 1: Thời gian xuống giống: Bắt đầu từ ngày 02/10/2026 dương lịch (dl) đến ngày 20/10/2026 (dl); thu hoạch vào 05/01/2027 dl đến 30/01/2027 dl."
+
+> "1.2. Xuống giống đợt 2: Thời gian xuống giống: Bắt đầu từ ngày 21/10/2026 dl đến ngày 20/11/2026 dl; thu hoạch vào 25/01/2027 dl đến 25/02/2027 dl. Vùng gieo sạ là các vùng đất địa hình từ trung bình - trũng thấp, có hệ thống đê bao tương đối khép kín."
+
+> "Do đó các địa phương phải chủ động bố trí xuống giống sớm lúa Đông Xuân khi đủ điều kiện nhằm để giảm áp lực nguồn nước trong các tháng mùa khô."
+
