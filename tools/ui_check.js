@@ -597,6 +597,48 @@ const CHECKS = [
     await page.reload(); await page.waitForSelector('.t-page .s-salt');
     assert(await page.locator('.t-page .s-nobul, .t-page .s-bul').count() === 0, 'a broken salt file should leave the plain usual card');
   } },
+  // Water check: the farmer's own salt-pen reading sits beside the rice limits on the salt card, kept for the day only.
+  { name: 'water', async run({ page, url }) {
+    const J = { issued: '2027-02-10', url: 'https://example.invalid/b', measured: { from: '2027-02-01', to: '2027-02-10' }, forecast: { from: '2027-02-11', to: '2027-02-20', risk: 2 }, province: [],
+      areas: {}, stations: { 'Trần Đề': { max: 3.2, next: 4.5 } } };
+    await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: J }));
+    await page.clock.setFixedTime(new Date(2027, 1, 12, 9));
+    await home(page, url);
+    await page.evaluate(() => localStorage.setItem('mre-farm', JSON.stringify({ fields: [{ id: 'f1', name: 'Ruộng thử', site: 'tran_de', size: 1.5, seasons: ['R', 'R', 'R'], rot: 'rice3', now: { k: 'R', weeks: 6, choice: 'keep', at: Date.now() }, startAt: Date.now(), savedAt: Date.now() }], sel: 'f1' })));
+    await page.reload(); await page.waitForSelector('.t-page .s-bul');
+    const box = page.locator('.t-page .s-salt .s-water'), input = box.locator('input'), out = box.locator('[data-wc-out]');
+    assert((await input.boundingBox()).height >= 44, 'the reading box is under 44 px');
+    for (const [v, words] of [['0,5', ['0,5‰', 'dưới giới hạn 1‰', 'an toàn']], ['1', ['chưa nên xuống giống', 'bắt đầu yếu']], ['2', ['chưa nên xuống giống', 'giảm năng suất']], ['1.4', ['1,4‰', 'chưa nên xuống giống']]]) {
+      await input.fill(v); const t = await out.innerText();
+      words.forEach((w) => assert(t.includes(w), `reading ${v} lacks "${w}": ${t}`));
+    }
+    await input.fill(''); await input.pressSequentially('1400');
+    let t = await out.innerText();
+    assert(t.includes('Kiểm tra đơn vị') && !t.includes('xuống giống'), '1400 should ask about the unit: ' + t);
+    await page.reload(); await input.waitFor(); assert(await input.inputValue() === '', 'a wrong-unit number was kept');
+    await input.fill('1,4'); await page.reload(); await input.waitFor();
+    assert(await input.inputValue() === '1,4' && (await out.innerText()).includes('chưa nên xuống giống'), 'the reading is lost on reload');
+    await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d } });
+    await box.locator('[data-dv=watershare]').click();
+    const sh = await page.evaluate(() => window.__shared && window.__shared.text);
+    assert(sh && sh.includes('1,4‰') && sh.includes('12/2/2027') && sh.endsWith('#s=' + MOVED.tran_de), 'water share text: ' + sh);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll');
+    // a phone that refuses to save: the message carries the number on screen, never an older saved one
+    await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('blocked') }; window.__shared = null });
+    await input.fill('0,8'); await box.locator('[data-dv=watershare]').click();
+    const sh2 = await page.evaluate(() => window.__shared && window.__shared.text);
+    assert(sh2 && sh2.includes('0,8‰'), 'a blocked save shared another number: ' + sh2);
+    // the same area's box in a sheet over Today writes to both, so Today never keeps a different number
+    const area = await input.getAttribute('data-wc'); await page.goto('about:blank'); await page.goto(url + '#s=' + area);
+    await page.locator('#dvSheet .s-water input').fill('2');
+    assert(await input.inputValue() === '2' && (await out.innerText()).includes('giảm năng suất'), 'Today kept another reading than the sheet: ' + await input.inputValue());
+    await page.locator('#dvSheet .dv-shx').click();
+    await page.evaluate(() => Prefs.setLang('en')); await page.reload(); await input.waitFor();
+    assert((await out.innerText()).includes('do not sow yet'), 'English meaning missing: ' + await out.innerText());
+    await page.clock.setFixedTime(new Date(2027, 2, 7, 9)); await page.reload(); await page.waitForSelector('.t-page .s-nobul');   // another day, no current bulletin
+    assert(await input.inputValue() === '' && (await out.innerText()).trim() === '', 'an old reading still shows');
+    await page.goto('about:blank'); await page.goto(url + '#s=tran_de'); await page.locator('#dvSheet:not([hidden]) .s-water input').waitFor();   // behind a shared link too
+  } },
   { name: 'layers', async run({ page, url }) {
     // 5 Jun 2026: inside the KTTV forecast period, the planting window, the SEAS5 run and the price month. 15 days after the forecast period the forecast must be gone.
     await page.clock.setFixedTime(new Date(2026, 5, 5, 9));
