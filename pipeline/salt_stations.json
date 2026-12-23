@@ -122,8 +122,8 @@
  },
  "paper": {
   "Vũng Liêm": {"lat": 10.0995, "lon": 106.2079, "name": "vàm Vũng Liêm", "en": "the Vũng Liêm river mouth"},
-  "Quới An": {"lat": 10.1609, "lon": 106.1679, "name": "Quới An", "en": "Quới An"},
-  "Măng Thít": {"lat": 10.1609, "lon": 106.1679, "name": "vàm Măng Thít", "en": "the Măng Thít river mouth"},
+  "Quới An": {"lat": 10.1609, "lon": 106.1679, "name": "vàm Măng Thít (Quới An)", "en": "the Măng Thít river mouth (Quới An)"},
+  "Măng Thít": {"lat": 10.1609, "lon": 106.1679, "name": "vàm Măng Thít (Quới An)", "en": "the Măng Thít river mouth (Quới An)"},
   "Trà Ôn": {"lat": 9.9655, "lon": 105.9223, "name": "Trà Ôn", "en": "Trà Ôn"},
   "Bình Thủy": {"lat": 10.1125, "lon": 106.2263, "name": "vàm Bình Thủy", "en": "the Bình Thủy river mouth"}
  }

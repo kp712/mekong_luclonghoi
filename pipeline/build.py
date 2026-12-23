@@ -1089,6 +1089,15 @@ def past_readings():
     return best
 
 
+# The company's sluices hold canal water on the old Tiền Giang side: not for communes across the Tiền or Vàm Cỏ (other province
+# codes), nor for the two river-island communes (Tân Phú Đông, Tân Thới).
+TG_PROVINCE, TG_ISLANDS = "VNM.019.", {"VNM.019.083", "VNM.019.088"}
+
+
+def tg_reaches(commune, point):
+    return "report" not in point or (commune.startswith(TG_PROVINCE) and commune not in TG_ISLANDS)
+
+
 def tiengiang_rounds(points):
     """The Tiền Giang company's daily canal readings as sampling rounds, for the points that name a row of its report ("report").
     A row prints the value at the sluice and 200 m from it: the higher one counts."""
@@ -1100,12 +1109,15 @@ def tiengiang_rounds(points):
 
 def paper_readings(at, places):
     """{commune: the Vĩnh Long newspaper's highest reading of the newest year at the nearest of its points within PAST_KM}.
-    Month and season figures carry no day and are left out."""
-    best = {}
+    Month and season figures carry no day and are left out. Names at one position (two names of a river mouth) are one point."""
+    best, spot = {}, {}
     for r in csv.DictReader(salinity.NEWSPAPER_CSV.read_text(encoding="utf-8").splitlines()):
         name, day, v = r["station"], r["date"], float(r["permille"])
-        if name in places and len(day) == 10 and (name not in best or (day[:4], v) > (best[name]["to"][:4], best[name]["ppt"])):
-            best[name] = {"by": "paper", "from": day, "to": day, "ppt": v, "url": r["source"]}
+        if name not in places or len(day) != 10:
+            continue
+        key = spot.setdefault((places[name]["lat"], places[name]["lon"]), name)
+        if key not in best or (day[:4], v) > (best[key]["to"][:4], best[key]["ppt"]):
+            best[key] = {"by": "paper", "from": day, "to": day, "ppt": v, "url": r["source"]}
     out = {}
     for i, c in at.items():
         near = min(((-int(best[n]["to"][:4]), salinity.km_between(c["lat"], c["lon"], places[n]["lat"], places[n]["lon"]), n) for n in best
@@ -1167,7 +1179,7 @@ def for_communes(now, communes, picks):
         keep = not station and not why.startswith(match_salt.FRESH_WHY)
         stale = lambda p: newest[p] < lately
         canal = min(((stale(p), -int(newest[p][:4]) if stale(p) else 0, dist(points[p]), p) for p in newest
-                     if dist(points[p]) <= SAMPLE_KM and not (own and stale(p))), default=None)
+                     if dist(points[p]) <= SAMPLE_KM and tg_reaches(i, points[p]) and not (own and stale(p))), default=None)
         seen = min(((-int(past[n]["to"][:4]), dist(stations[n]), n) for n in past if dist(stations[n]) <= PAST_KM), default=None) if keep else None
         if seen and (not canal or (canal[0] and seen[:2] < canal[1:3])):
             _, km, n = seen

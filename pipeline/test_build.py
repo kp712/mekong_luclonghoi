@@ -2457,6 +2457,13 @@ def test_tiengiang_and_paper():
     assert not missing, missing  # every placed sluice still matches a row of the report
     places = {"Quới An": {"lat": 10.0, "lon": 106.0, "name": "Quới An", "en": "Quới An"}}
     got = build.paper_readings({"near": {"lat": 10.0, "lon": 106.01}, "far": {"lat": 11.0, "lon": 106.0}}, places)
+    # two names at one river mouth are one point: the higher reading of the newest year shows
+    spot = {"lat": 10.0, "lon": 106.0}
+    one = build.paper_readings({"near": spot}, {n: dict(spot, name=n, en=n) for n in ("Măng Thít", "Quới An")})["near"]
+    assert one["ppt"] == max(build.paper_readings({"near": spot}, {n: dict(spot, name=n, en=n)})["near"]["ppt"] for n in ("Măng Thít", "Quới An")), one
+    # a Tiền Giang sluice never speaks for a commune across a river
+    sluice = points[tg]
+    assert build.tg_reaches("VNM.019.046", sluice) and not build.tg_reaches("VNM.034.082", sluice) and not build.tg_reaches("VNM.019.083", sluice), sluice
     assert set(got) == {"near"} and got["near"]["by"] == "paper" and len(got["near"]["to"]) == 10 and got["near"]["url"].startswith("https://baovinhlong.com.vn/"), got
 
 
