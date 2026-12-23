@@ -641,7 +641,7 @@ body.calm #modal::backdrop { -webkit-backdrop-filter: none; backdrop-filter: non
     border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel-solid) 88%, transparent); color: var(--ink); font: 600 .9375rem/1 var(--font); cursor: pointer; white-space: nowrap }
   #areaDock > button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--on-gold); background: var(--gold) }
   #areaDock > button:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
-  body.drawer-open #areaDock, body.field-mode.drawer-open #areaDock, body.has-site #areaDock, body.vn-country #areaDock { display: none }   /* in the Delta view the month box sits over it */
+  body.drawer-open #areaDock, body.field-mode.drawer-open #areaDock, body.vn-country #areaDock { display: none }   /* in the Delta view the month box sits over it */
   body.no-map #areaDock { display: block; top: calc(var(--top-h, 56px) + 72px); bottom: 12px; overflow-y: auto }   /* no map: the grouped list of all 11 areas is the picker */
 }
 #hoverCard { pointer-events: none }
@@ -1025,7 +1025,7 @@ body:not(.more15) #cards > .card:nth-child(n+4):not(.isplan):not(.isnow) { displ
   transition: background .2s, border-color .2s, color .2s;
 }
 .go-btn { background: var(--gold); border: 1px solid var(--gold-ink); color: var(--on-gold) }
-.go-btn:hover { background: var(--ink); border-color: var(--ink) }
+.go-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg) }
 .ghost-btn { border: 2px solid var(--ink); color: var(--ink); background: transparent }
 .ghost-btn:hover { border-color: var(--gold-ink); background: var(--gold-soft) }
 body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-size: 1rem }
@@ -2121,9 +2121,6 @@ body.drawer-full #steps, body.drawer-full .d-prog, body.drawer-full #dNum { disp
 
 /* ---------- phone and map clean-up ---------- */
 /* the phone area row now holds one chip per former province (the first view cannot show all 11 pins); it hides with the drawer and the dashboard */
-@media (max-width: 760px) {
-  #d5Month, body.has-site #d5Month { bottom: calc(12px + env(safe-area-inset-bottom, 0px)) }
-}
 /* Settings open: nothing floats over it, and its last rows clear the phone's home bar */
 body:has(#gearBtn[aria-expanded="true"]) :is(#d5Month, #dvBack, #mapKey, #side) { visibility: hidden !important }
 #setPanel { padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain }

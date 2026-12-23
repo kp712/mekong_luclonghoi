@@ -75,6 +75,7 @@ const VnMap = (() => {
     sAvg: ["Average {a} mm · wettest {n} {m} mm", "Trung bình {a} mm · mưa nhiều nhất {n} {m} mm"],
     sBal: ["{n} of {t} places get more rain than crops need", "{n}/{t} nơi có mưa nhiều hơn cây cần"],
     sSalt: ["{n} of {t} places are estimated to reach 4‰ (grams of salt per litre)", "{n}/{t} nơi ước tính mặn từ 4‰ (gam muối mỗi lít) trở lên"],
+    sSaltMap: ["Colours show estimated salt this month", "Màu là độ mặn ước tính của tháng này"],
     srcRain: ["Rain: CHIRPS", "Mưa: CHIRPS"], srcBal: ["Rain: CHIRPS · water need: ERA5 (FAO-56)", "Mưa: CHIRPS · nhu cầu nước: ERA5 (FAO-56)"]
   };
   const t = (k, sub) => { let s = (sub ? T[k][sub] : T[k])[lang === "vi" ? 1 : 0]; return s; };
@@ -241,7 +242,7 @@ const VnMap = (() => {
   function saltCount(m) {
     if (!D || !countryOn) return null;
     const vs = D.places.map((x) => salMon(x, m)).filter((v) => v != null);
-    return fill(t("sSalt"), { n: vs.filter((v) => v >= 4).length, t: vs.length });
+    return vs.length ? fill(t("sSalt"), { n: vs.filter((v) => v >= 4).length, t: vs.length }) : t("sSaltMap");   /* "0/0 places" says nothing */
   }
   /* the month slider asks what to write under the month in the rain layers (null in salt: it keeps its own text) */
   function sliderInfo(m) {

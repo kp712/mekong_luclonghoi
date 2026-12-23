@@ -10,14 +10,14 @@ const D5 = (() => {
   const T = {
     month: { vi: "Mặn theo tháng", en: "Salt by month" },
     count: { vi: (n, t) => `${n}/${t} khu vực có mặn`, en: (n, t) => `${n} of ${t} areas salty` },
-    none: { vi: "Không khu vực nào có mặn", en: "No area is salty" },
+    none: { vi: "Không khu vực nào mặn từ 4‰", en: "No area reaches 4‰" },
     est: { vi: "Ước tính từ báo cáo trạm đo, không phải vệ tinh", en: "Estimate from station reports, not satellite" },
     play: { vi: "Chạy 12 tháng", en: "Play 12 months" }, stop: { vi: "Dừng", en: "Stop" },
     wheel: { vi: "Vòng 12 tháng · chạm vào một tháng", en: "12-month wheel · tap a month" },
     best: { vi: "Luân canh hợp nhất", en: "Best-fit rotation" },
     rice: { vi: "Lúa", en: "Rice" }, upland: { vi: "Màu", en: "Upland" }, shrimp: { vi: "Tôm", en: "Shrimp" }, rest: { vi: "Nghỉ", en: "Rest" },
     saltK: { vi: "Mặn", en: "Salt" }, rainK: { vi: "Mưa", en: "Rain" },
-    grow: { vi: "Trồng", en: "Growing" }, salty: { vi: "Mặn", en: "Salt" }, yes: { vi: "Có", en: "Yes" }, no: { vi: "Không", en: "No" },
+    grow: { vi: "Trồng", en: "Growing" }, salty: { vi: "Mặn", en: "Salt" }, yes: { vi: "Có", en: "Yes" }, no: { vi: "Dưới 4‰", en: "Under 4‰" },
     rain: { vi: "Mưa", en: "Rain" }, need: { vi: "cây cần", en: "crop needs" },
     pred: { vi: "Dự báo cho ruộng của bạn", en: "Forecast for your field" },
     theme: { vi: "Đổi nền sáng / tối", en: "Switch light / dark" }, light: { vi: "Nền sáng", en: "Light" }, dark: { vi: "Nền tối", en: "Dark" }

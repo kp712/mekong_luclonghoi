@@ -220,6 +220,11 @@ const CHECKS = [
     const plans = await page.locator('#cards .plan-btn').evaluateAll(b => b.map(x => x.dataset.plan));
     for (const id of plans) { await page.locator(`#cards .plan-btn[data-plan="${id}"]`).click(); await page.waitForSelector('#v4.on', { timeout: 5000 }); await page.evaluate(() => App.go(3)); await page.waitForSelector('#v3.on'); }
   } },
+  { name: 'second-field', async run({ page, url }) {   // adding another field on a phone must offer the commune search, not only the map
+    await toCards(page, url); await page.goto(url + '?x=1'); await page.waitForSelector('.t-page', { state: 'attached', timeout: 30000 });
+    await page.locator('[data-dvnav=more]:visible').click(); await page.locator('[data-dv=fields]:visible').first().click(); await page.locator('[data-dv=add]:visible').first().click();
+    await page.waitForSelector('[data-picker]:visible', { timeout: 10000 });
+  } },
   { name: 'create', async run({ page, url }) {
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
     const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(120); };   // the form moves focus to the name 40 ms after opening: a fill that lands in that gap goes to the wrong box
@@ -402,7 +407,7 @@ const CHECKS = [
     // sample field (Mỹ Xuyên): November is outside the salt months, so the model gives 0: show "< 4‰", never "0,0‰"
     const check = async (where) => { const txt = await page.evaluate(() => document.body.innerText);
       assert(!/(^|[^\d])0[,.]0\s*‰/.test(txt), 'a 0,0‰ reading on ' + where);
-      assert(txt.includes('< 4‰') || /dưới 4‰/.test(txt), 'no "< 4‰" or "dưới 4‰" on ' + where);   // Today now says "Chưa thấy mặn, dưới 4‰" (critique 7 F2)
+      assert(txt.includes('< 4‰') || /[Dd]ưới 4‰/.test(txt), 'no "< 4‰" or "dưới 4‰" on ' + where);   // Today says "Dưới 4‰", a data floor (critique 7 F2)
       if (where === 'Today') assert(!/Ngọt/.test(await page.locator('.s-salt .s-word').innerText()), 'Today calls a data floor "Ngọt"'); };
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
     await check('Today');

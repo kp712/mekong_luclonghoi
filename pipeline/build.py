@@ -862,6 +862,8 @@ def make_card(rot, clim, nd, sal, elnino=False):
                                      f"Nước kênh ở đây vào {month_names(upl, 'vi')} thường mặn hơn nhiều so với mức cây màu chịu được (FAO: bắp giảm năng suất khi nước mặn trên khoảng 0,7‰; dưa hấu và đậu xanh không chịu mặn hơn): chỉ nên trồng khi có nước ngọt trữ sẵn."),
                                 salinity.sources_of(sal), FAO29_SRC, FAO48_SRC))
         risks = [r for r in risks if not r["en"].startswith("Upland crops are also hurt")]  # the flag above says it with numbers
+    if sal.get("inland"):  # counted as fresh there: no generic saltwater warning under a "no salt recorded" banner
+        risks = [r for r in risks if "salt" not in r["en"].lower()]
 
     # Income: medians of published profit figures (profits.json), compared with 3 rice crops at the same pin and view
     p, p3 = yearly_profit(rot, sal, elnino, not_here), yearly_profit(BASE_ROT, sal, elnino, False)
