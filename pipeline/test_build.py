@@ -993,6 +993,33 @@ def test_communes():
         assert sum(make_outlines.inside(s["lon"], s["lat"], r) for r in rings.values()) == 1, s["id"]
 
 
+def test_basemap():
+    """docs/data/basemap.json (pipeline/make_basemap.py): the lines and town names under the commune picker's map."""
+    data = json.loads((build.ROOT / "docs" / "data" / "basemap.json").read_text(encoding="utf-8"))
+    assert "OpenStreetMap" in data["src"]["title"]
+    assert set(data["lines"]) == {"road", "river", "canal"}
+    for kind, lines in data["lines"].items():
+        assert len(lines) > 500, kind
+        assert all(len(l) > 1 and all(103.1 <= x <= 107.2 and 8.3 <= y <= 11.3 for x, y in l) for l in lines), kind
+    names = {t[0] for t in data["towns"]}
+    assert len(names) == len(data["towns"]) > 100
+    assert any("Cà Mau" in n for n in names) and any("Sóc Trăng" in n for n in names)
+
+
+def test_oldnames():
+    """docs/data/oldnames.json (pipeline/make_oldnames.py): pre-July-2025 names of the Delta communes."""
+    data = json.loads((build.ROOT / "docs" / "data" / "oldnames.json").read_text(encoding="utf-8"))
+    com = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    assert set(data["communes"]) == set(com)
+    for i, c in data["communes"].items():
+        assert c["in"] and all(n in data["districts"] for n in c["in"]), com[i]["name"]
+    assert sum("old" not in c for c in data["communes"].values()) == 19  # the communes the resolutions left as they were
+    tran_de = next(c for i, c in data["communes"].items() if com[i]["name"] == "Trần Đề")
+    assert tran_de == {"old": ["Thị trấn Trần Đề", "Xã Đại Ân 2", "Xã Trung Bình"], "in": ["Huyện Trần Đề"]}
+    former = {f["id"] for p in build.PROVINCES for f in p["former"]} - {"tay_ninh"}
+    assert set(data["districts"].values()) == former  # the 13 former Delta provinces
+
+
 def test_floods():
     """data/raw/floods.json (pipeline/floods.py): every commune has Aug-Dec flood shares or none, and the quarter cut-off
     gives the months seen on the map it was chosen from."""

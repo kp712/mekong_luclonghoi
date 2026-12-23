@@ -17,16 +17,22 @@ const home = (page, url) => page.goto(url).then(() => page.waitForSelector('.dv-
 const AREAS = JSON.parse(fs.readFileSync(path.join(root, 'data', 'sites.json'), 'utf8')).sites.map(s => s.id);
 const chooseArea = (page, n = 1) => page.evaluate(id => App.choose(id), AREAS[n]);
 const MOVED = JSON.parse(fs.readFileSync(path.join(root, 'data', 'sites.json'), 'utf8')).moved;   // old area -> the commune of its pin; saved fields and links move there
+// "add field" opens the commune picker: hand it an old sample area as if it had been picked (`picker` and `commune` check the picker itself).
+async function picked(page, n = 1) {
+  await page.waitForSelector('#picker[open]');
+  await page.evaluate(id => { document.querySelector('#picker').close(); Dash.newField(id); }, AREAS[n]);
+  await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+}
 // Home -> a new field on Trần Đề -> step 3 (the steps are area, rotations, plan).
 async function toCards(page, url) {
   await home(page, url);
   await page.locator('.dv-welcome [data-dv=add]').click();
-  await chooseArea(page);
+  await picked(page);
   await saveField(page);
 }
 // Step 1 -> the field form -> step 3.
 async function saveField(page) {
-  await page.locator('#dNext').click();   // step 1 "this is my area" opens the field form when the area has no field
+  if (!(await page.locator('#fieldForm').isVisible())) await page.locator('#dNext').click();   // step 1 "this is my area" opens the field form when the area has no field
   await page.waitForSelector('#fieldForm', { state: 'visible' });
   // The form can re-draw between two fills and send text to the wrong input: fill until both values stick.
   for (let i = 0; i < 5; i++) {
@@ -180,15 +186,17 @@ const CHECKS = [
   { name: 'commune', async run({ page, url }) {
     for (const w of [320, 390]) {
       await page.setViewportSize({ width: w, height: 740 }); await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-      await page.locator('#areaDock [data-picker]').click(); await page.waitForSelector('#picker[open]');
+      await page.waitForSelector('#picker[open]');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll with the picker open at ' + w);
-      await page.keyboard.press('Escape');
+      await page.keyboard.press('Escape'); await page.waitForSelector('#picker', { state: 'detached' });
     }
-    await page.locator('#areaDock [data-picker]').click(); await page.locator('#picker input[type=search]').fill('phu cuong');
-    await page.locator('#picker').getByRole('button', { name: /Phú Cường/ }).first().click();
-    await page.waitForSelector('#v1.on'); assert(await page.evaluate(() => App.site().id) === 'VNM.019.084', 'picked another commune');
-    assert(/chưa có (số liệu|ước tính)/i.test(await page.locator('#v1').textContent()), 'unknown salt not said');
+    await page.locator('.dv-welcome [data-dv=add]').click(); await page.locator('#picker input[type=search]').fill('phu cuong');
+    await page.locator('#picker .pk-list').getByRole('button', { name: /Phú Cường/ }).first().click();
+    await page.locator('#picker .pk-yes').click();
+    await page.waitForSelector('#fieldForm', { state: 'visible' });
     await saveField(page);
+    assert(await page.evaluate(() => App.site().id) === 'VNM.019.084', 'picked another commune');
+    assert(/chưa có (số liệu|ước tính)/i.test(await page.locator('#v1').textContent()), 'unknown salt not said');
     assert(/Thường ngập vào T9–T11/.test(await page.locator('#floodTx').textContent()), 'flood months not said');
     assert(await page.locator('#cards .tag.flood').count() > 0, 'no card marked as flooded');
     await page.locator('#dyked').check();
@@ -198,6 +206,39 @@ const CHECKS = [
     await page.selectOption('#fArea', '__pick'); await page.waitForSelector('#picker[open]'); await page.keyboard.press('Escape');
     await page.waitForSelector('#picker[open]', { state: 'detached' });
     assert(await page.locator('#fieldForm').isVisible(), 'Escape in the picker closed the field form too');
+  } },
+  { name: 'picker', async run({ page, url }) {   // the three ways in, old names, and the Delta map's search
+    const com = JSON.parse(fs.readFileSync(path.join(root, 'data', 'communes.json'), 'utf8')).communes;
+    const [id, tranDe] = Object.entries(com).find(([, c]) => c.name === 'Trần Đề');
+    await page.setViewportSize({ width: 390, height: 844 }); await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
+    const box = page.locator('#picker input[type=search]'), list = page.locator('#picker .pk-list');
+    await box.fill('dai an 2'); await list.getByRole('button', { name: /Trần Đề.*trước đây là Xã Đại Ân 2/ }).waitFor();
+    await box.fill('huyen tran de'); await list.locator('.pk-head', { hasText: 'Huyện Trần Đề (cũ)' }).waitFor();
+    assert(await list.locator('[data-commune]').count() === 5, 'old district: ' + await list.locator('[data-commune]').count() + ' communes');
+    await box.fill('soc trang'); await list.getByRole('button', { name: /Tỉnh Sóc Trăng \(cũ\)/ }).click();
+    await page.waitForSelector('#picker[data-view=map] .pk-lbl-commune'); assert(await page.locator('#picker .pk-lbl-commune').count() > 3, 'no commune names on the old province map');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the picker map');
+    await page.locator('#picker .pk-back').click(); await box.fill(''); await page.locator('#picker .pk-tomap').click();
+    const map = page.locator('#picker .pk-map'), r = await map.boundingBox();
+    await page.waitForSelector('#picker .pk-lbl-prov'); await map.click({ position: { x: r.width / 2, y: r.height / 2 } });   // zoomed out: a tap zooms in
+    await page.waitForSelector('#picker .pk-lbl-commune'); await page.waitForTimeout(400);
+    await map.click({ position: { x: r.width / 2 + 30, y: r.height / 2 + 30 } });
+    await page.waitForSelector('#picker[data-view=confirm] .pk-yes'); assert((await page.locator('#picker .pk-name b').textContent()).trim(), 'tapped commune has no name');
+    await page.locator('#picker .pk-back').click(); await page.waitForSelector('#picker[data-view=map]');
+    await page.locator('#picker .pk-back').click();
+    await page.context().grantPermissions(['geolocation']); await page.context().setGeolocation({ latitude: tranDe.lat, longitude: tranDe.lon });
+    await page.locator('#picker .pk-loc').click(); await page.waitForSelector('#picker[data-view=confirm]');
+    assert((await page.locator('#picker .pk-name b').textContent()) === 'Trần Đề', 'location picked ' + await page.locator('#picker .pk-name').textContent());
+    await page.locator('#picker .pk-yes').click(); await page.waitForSelector('#fieldForm', { state: 'visible' });
+    assert(await page.inputValue('#fArea') === id, 'form on another commune');
+    await page.locator('#fCancel').click(); await page.waitForSelector('#fieldForm', { state: 'hidden' });
+    assert(await page.locator('body.dv-on').count() === 1, 'cancelling the form left the dashboard');
+    await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('[data-dvnav=more]:visible');
+    await page.locator('[data-dvnav=more]').click(); await page.locator('[data-dv=areamap]:visible').first().click();
+    await page.waitForSelector('#vnFind, .vn-pill', { state: 'attached' });
+    if (!(await page.locator('#vnFind').isVisible())) await page.locator('.vn-pill').click();
+    await page.locator('#vnFind').fill('dai an 2'); await page.locator('#vnFindList [role=option]', { hasText: 'Trần Đề' }).first().click();
+    await page.waitForFunction(id => App.site() && App.site().id === id, id, { timeout: 8000 });
   } },
   // A field saved on one of the old areas opens on the commune that holds its pin.
   { name: 'commune-moved', async run({ page, url }) {
@@ -223,7 +264,7 @@ const CHECKS = [
   { name: 'second-field', async run({ page, url }) {   // adding another field on a phone must offer the commune search, not only the map
     await toCards(page, url); await page.goto(url + '?x=1'); await page.waitForSelector('.t-page', { state: 'attached', timeout: 30000 });
     await page.locator('[data-dvnav=more]:visible').click(); await page.locator('[data-dv=fields]:visible').first().click(); await page.locator('[data-dv=add]:visible').first().click();
-    await page.waitForSelector('[data-picker]:visible', { timeout: 10000 });
+    await page.waitForSelector('#picker[open] input[type=search]', { timeout: 10000 });
   } },
   { name: 'harvest-past', async run({ page, url }) {   // the plan starts from the crop in the field; after its harvest date the app asks instead of listing the harvest
     await page.clock.setFixedTime(new Date(2026, 11, 23, 9)); await home(page, url + '#a=VNM.034.009'); await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(150);
@@ -249,8 +290,7 @@ const CHECKS = [
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
     const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(120); };   // the form moves focus to the name 40 ms after opening: a fill that lands in that gap goes to the wrong box
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await chooseArea(page); await page.waitForSelector('#v1.on');
-    await page.locator('#dNext').click();
+    await picked(page);
     await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
     assert(await page.locator('#needField').count() === 0, 'step 2 gate box still there');
     assert(await page.getAttribute('#fName', 'placeholder') === 'Ruộng Trần Đề', 'placeholder: ' + await page.getAttribute('#fName', 'placeholder'));
@@ -284,16 +324,14 @@ const CHECKS = [
   } },
   { name: 'create-en', async run({ page, url }) {
     await home(page, url); await page.locator('#lEn').click(); await page.locator('.dv-welcome [data-dv=add]').click();
-    await chooseArea(page); await page.waitForSelector('#v1.on');
-    await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+    await picked(page);
     assert(await page.getAttribute('#fName', 'placeholder') === 'Field Trần Đề', 'EN placeholder: ' + await page.getAttribute('#fName', 'placeholder'));
     assert((await page.locator('#fTry').textContent()).trim() === "Just look, don't save", 'EN Xem thử label');
   } },
   { name: 'form-320', async run({ page, url }) {
     await page.setViewportSize({ width: 320, height: 640 });
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await chooseArea(page, 1); await page.waitForSelector('#v1.on');
-    await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+    await picked(page);
     for (const b of await page.locator('#fieldForm .f-actions button:visible').all()) {
       const r = await b.boundingBox(); assert(r && r.x >= 0 && r.x + r.width <= 320, 'off screen at 320 px: ' + (await b.textContent()).trim());
       assert(r.y + r.height <= 640, 'below the screen at 320x640 (Save must stay in view): ' + (await b.textContent()).trim());
@@ -314,9 +352,9 @@ const CHECKS = [
     await page.locator('#ob [data-ob=skip]').click(); assert(await page.locator('#ob').isHidden(), 'tour did not close');
   } },
   { name: 'plan-demo', async run({ page, url }) {
-    // the sample field is not a saved field: "Kế hoạch +" starts the planner from the map, not an empty form over a sample
+    // the sample field is not a saved field: "Kế hoạch +" asks which commune, not an empty form over a sample
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('[data-dvnav="plan+"]:visible');
-    await page.locator('[data-dvnav="plan+"]').click(); await page.waitForSelector('body.dv-off', { timeout: 5000 });
+    await page.locator('[data-dvnav="plan+"]').click(); await page.waitForSelector('#picker[open]', { timeout: 5000 });
     assert(await page.locator('#fieldForm').isHidden(), 'add-field form opened straight from the sample field');
   } },
   { name: 'delta-strip', async run({ page, url }) {
@@ -375,16 +413,14 @@ const CHECKS = [
   { name: 'size-cong', async run({ page, url }) {
     // "15 công" is 1.5 ha
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await chooseArea(page); await page.waitForSelector('#v1.on');
-    await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+    await picked(page);
     await page.waitForTimeout(150);   // the form can be opened a second time ~60 ms after the first (go() asks again), which clears what was typed; people never type that fast
     await page.fill('#fName', 'Ruộng công'); await page.fill('#fSize', '15 công'); await page.locator('#fieldForm [type=submit]').click();
     await page.waitForFunction(() => Farm.st.fields.some((f) => f.name === 'Ruộng công' && f.size === 1.5), null, { timeout: 3000 });
   } },
   { name: 'weeks-form', async run({ page, url }) {   // the form's weeks-left answer means the first Today shows the crop, not a question (critique 7 F8)
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await chooseArea(page); await page.waitForSelector('#v1.on');
-    await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+    await picked(page);
     await page.waitForTimeout(150); await page.selectOption('#fWk', '6'); await page.locator('#fieldForm [type=submit]').click();
     await page.waitForFunction(() => Farm.st.fields.some((f) => f.now && f.now.weeks === 6 && f.now.k === 'R'), null, { timeout: 3000 });
     await home(page, url); await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.s-salt');
@@ -406,13 +442,12 @@ const CHECKS = [
     await page.locator('.fl-it[data-dv=maplab]').click(); await page.waitForSelector('.pl-fixed', { timeout: 6000 });
     assert(await page.locator('#plSites .pl-chip').count() === 0, 'Plan Lab shows its area picker when opened from a field');
     await page.locator('[data-change-area]').click(); assert(await page.locator('#plSites .pl-chip').count() >= 1 && await page.locator('#plSites [data-picker]').count() === 1, 'Change area does not bring the chips and the picker back');
-    await page.locator('#plSites [data-picker]').click(); await page.locator('#picker input[type=search]').fill('vinh phong'); await page.locator('#picker [data-commune]').first().click();
+    await page.locator('#plSites [data-picker]').click(); await page.locator('#picker input[type=search]').fill('vinh phong'); await page.locator('#picker [data-commune]').first().click(); await page.locator('#picker .pk-yes').click();
     await page.waitForFunction(() => /Vĩnh Phong/.test(document.querySelector('#plSites [aria-pressed=true]').textContent));
   } },
   { name: 'try', async run({ page, url }) {
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await chooseArea(page); await page.waitForSelector('#v1.on');
-    await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+    await picked(page);
     await page.locator('#fTry').click();
     await page.waitForSelector('#v3.on');
     assert(await page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields.length) === 0, 'Xem thử saved a field');
@@ -442,8 +477,7 @@ const CHECKS = [
     await toCards(page, url); await toSave();
     const before = (await farm())[0];
     await toMore(page, 'fields'); await page.locator('[data-dv=add]:visible').first().click();   // More > Fields: Thêm ruộng
-    await chooseArea(page, 1); await page.waitForSelector('#v1.on');
-    await page.locator('#dNext').click();
+    await picked(page);
     await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });   // asks for the new field, not the old one
     await page.locator('#fieldForm [type=submit]').click(); await page.waitForSelector('#v3.on');
     await toSave();
@@ -617,9 +651,7 @@ const CHECKS = [
   } },
   { name: 'folds-no-storage', async run({ page, url, errs }) {
     await page.addInitScript(() => { const boom = () => { throw new Error('blocked') }; Storage.prototype.getItem = boom; Storage.prototype.setItem = boom; });
-    await home(page, url);
-    await page.locator('.dv-welcome [data-dv=add]').click();
-    await chooseArea(page);
+    await home(page, url + '?s=1#a=' + AREAS[1]);   // a shared link still lands on "is this your area?"
     await page.waitForSelector('#v1.on');
     const f = page.locator('#v1 details.fold[data-fold="area"]');
     assert(await f.count() === 1 && !(await f.evaluate(d => d.open)), 'area fold missing or open');

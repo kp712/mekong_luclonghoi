@@ -570,7 +570,7 @@ function onSelect(id) { const s = id && siteById(id); if (!s) return; onHover(nu
 
 /* a commune that has just loaded (picker, map tap): onto the map, chosen, and into the lists */
 function chooseId(id) { const s = siteById(id); if (!s) return; mv("add", s); choose(s); applyAll() }
-function onTap(lat, lon) { Picker.at(lat, lon).then(id => id && Areas.pick(id).then(chooseId)).catch(e => console.warn("tap", e)) }
+function onTap(lat, lon) { Picker.at(lat, lon).then(id => id && Picker.open(null, id)).catch(e => console.warn("tap", e)) }   /* the picker asks "this one?" first */
 
 /* ---------- choosing an area (Draft 3 choose, with the parts that wrapped it) ---------- */
 function choose(s, quiet) {
@@ -1042,7 +1042,7 @@ const row = i => `<label class="f-seas"><span>${esc(S[i][0])} <small>${esc(S[i][
 const wk = `<label class="f-wk" id="fWkL"><span>${esc(t("fWk"))}</span><select id="fWk"><option value="">${esc(t("fWkNo"))}</option>${[2, 4, 6, 8, 10, 12].map(n => `<option value="${n}">${n} ${esc(t("fWkU"))}</option>`).join("")}</select></label>`;   /* so the first Today shows the crop, not a question (critique 7 F8) */
 return `<fieldset class="f-seasons"><legend>${esc(t("fNowS"))}</legend>${row(k)}${wk}<details class="fold"${Folds.attrs("seasons")}><summary>${esc(t("fOther"))}</summary>${[0, 1, 2].filter(i => i !== k).map(row).join("")}</details></fieldset>` };
 function openFieldForm(preset, edit) {
-editId = edit ? edit.id : null; pendingNext = false;
+editId = edit ? edit.id : null; pendingNext = false; onSaved = null;
 document.querySelectorAll("#fieldForm [aria-invalid]").forEach(x => x.removeAttribute("aria-invalid")); fErr("");
 if (inShell("#fieldForm")) {
 const fm0 = $("#fieldForm"); if (fm0.reset) fm0.reset();
@@ -1093,6 +1093,7 @@ if (!old && $("#floodBox").dataset.site === f.site) f.dyked = chk("#dyked");
 if (old) { if (old.site !== f.site) { delete old.rot; delete old.dyked } Object.assign(old, f) } else Farm.st.fields.push(f);   /* in place: the dashboard's plan for this field stays */
 try { typeof Dash !== "undefined" && Dash.syncField && Dash.syncField() } catch (e) {}
 const goOn = pendingNext;
+if (onSaved) { onSaved(); onSaved = null }
 trySite = null; adding = false; saveFields(); closeModal(false); openField(f.id); toast(t("fSaved"));   /* the field is saved here; step 3 is only the plan (critique 7 F9) */
 if (goOn) { pendingNext = false; setTimeout(() => go(3), 80) }
 }
@@ -1185,7 +1186,14 @@ if (!p) { p = document.createElement("p"); p.className = "f-err"; p.setAttribute
 p.textContent = msg || ""; p.hidden = !msg;
 if (msg) p.scrollIntoView({ block: "center" });   /* the sticky Save row must not cover it */
 }
-function askField() { openFieldForm(site && site.id); pendingNext = true; const ft = document.querySelector("#fTry"); if (ft) ft.hidden = false }
+function askField(id) { openFieldForm(id || (site && site.id)); pendingNext = true; const ft = document.querySelector("#fTry"); if (ft) ft.hidden = false }
+/* "add field" from the dashboard: the picker has chosen the commune, so only the form is left. `shown` runs when the field is
+   saved or tried, so that cancelling leaves the farmer where they were. */
+let onSaved = null;
+function addField(id, shown) {
+fieldId = null; const s = siteById(id); if (s) { mv("add", s); choose(s, true) }   /* the form's seasons and dyke default come from the chosen commune */
+askField(id); onSaved = shown
+}
 /* delete a field from the planner list; quiet = the dashboard asked, so don't call it back */
 function removeField(id, quiet) {
 const f = fields().find(x => x.id === id); if (!f) return;
@@ -1434,7 +1442,7 @@ if (T === modal()) return closeModal();
 if (c("#ppKeep")) { closeModal(false); go(4); return }
 if (c("#ppChange")) { const pc = ppCard, s = site; closeModal(false); const L = PL(); if (L && L.open && s) L.open(s.id, pc); else go("lab"); return }
 if (c("#fCancel")) { pendingNext = false; return closeModal() }
-if (c("#fTry")) { trySite = site && site.id; pendingNext = false; closeModal(); setTimeout(() => go(3), 80); return }
+if (c("#fTry")) { const s = siteById($("#fArea").value) || site; pendingNext = false; closeModal(); if (onSaved) { onSaved(); onSaved = null; mv("add", s); choose(s, true); mv("focus", s.id) } trySite = s && s.id; setTimeout(() => go(3), 80); return }
 /* settings */
 if (c("#gearBtn")) { toggleSettings(!setOpen()); return }
 if (c("#setClose")) { toggleSettings(false); const g = document.querySelector("#gearBtn"); g && g.focus(); return }
@@ -1526,7 +1534,7 @@ if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() 
 
 /* ---------- start ---------- */
 window.App = { choose: id => chooseId(id), openLab: () => openLab(), refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, guide, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
-  fields: () => fields(), removeField, planDoc: () => planDocHTML(), openField: id => openField(id), openFieldForm: (siteId, edit) => openFieldForm(siteId, edit), startAdd: on => { adding = on; if (on) fieldId = null } };
+  fields: () => fields(), removeField, planDoc: () => planDocHTML(), openField: id => openField(id), openFieldForm: (siteId, edit) => openFieldForm(siteId, edit), addField: (id, shown) => addField(id, shown), startAdd: on => { adding = on; if (on) fieldId = null } };
 function start() {
 buildExtras();
 (document.querySelector("#brand") || document.body).appendChild(offChip);

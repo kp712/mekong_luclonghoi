@@ -62,8 +62,9 @@ const VnMap = (() => {
     saltNino: ["El Niño year. The 5 Sóc Trăng areas show a typical year.", "Năm El Niño. 5 khu vực Sóc Trăng hiển thị năm thường."],
     lvlSalt: { low: ["Low salt", "Mặn thấp"], medium: ["Medium salt", "Mặn vừa"], high: ["High salt", "Mặn cao"] },
     rainNote: ["One scale all year. Colour between data points is an estimate, not a measurement.", "Một thang màu cả năm. Màu giữa các điểm số liệu là ước tính, không phải số đo."],
-    find: ["Find your area", "Tìm khu vực của bạn"], findPh: ["Province, district or town", "Tỉnh, huyện hoặc thị trấn"],
+    find: ["Find your area", "Tìm khu vực của bạn"], findPh: ["Province, district or commune, new or old", "Tỉnh, huyện, xã (mới hoặc cũ)"],
     loc: ["Use my location", "Dùng vị trí của tôi"], kProv: ["Province", "Tỉnh"], kFormer: ["former province", "tỉnh cũ"], kArea: ["your commune", "xã của bạn"],
+    loadFail: ["Could not load it. Check your connection and try again.", "Không tải được. Kiểm tra kết nối rồi thử lại."],
     search: ["Search the map for “{q}”", "Tìm “{q}” trên bản đồ"], searching: ["Searching…", "Đang tìm…"],
     notFound: ["No place found. Try a province or district name.", "Không tìm thấy. Thử tên tỉnh hoặc huyện."],
     near: ["Nearest data: {n}, {k} km from {q}.", "Số liệu gần nhất: {n}, cách {q} {k} km."], inArea: ["{q} is in {n}.", "{q} thuộc {n}."],
@@ -325,6 +326,15 @@ const VnMap = (() => {
     if (!f) return Object.keys(D.regions).flatMap((r) => [{ k: "head", name: nm(D.regions[r]) }].concat(all.filter((o) => o.k === "prov" && o.region === r)));
     const score = (o) => { const ks = o.keys.filter(Boolean).map(fold); return ks.some((k) => k === f) ? 0 : ks.some((k) => k.startsWith(f)) ? 1 : ks.some((k) => k.split(/\s+/).some((w) => w.startsWith(f))) ? 2 : ks.some((k) => k.includes(f)) ? 3 : 9; };
     const hits = all.map((o) => [score(o), o]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || (a[1].k === "prov" ? -1 : 1)).slice(0, 8).map(([, o]) => o);
+    /* communes by their new or old name, and what an old district is part of now (picker.js); old provinces are the rows above */
+    let head = null, n = 0;
+    Picker.find(q).forEach((r) => {
+      if (r.k === "head") head = r;
+      else if (r.k === "commune" && n < 12 && !hits.some((o) => o.id === r.id)) {
+        if (head) { hits.push({ k: "head", name: head.name }); head = null; }
+        n++; hits.push({ k: "commune", id: r.id, name: r.name, region: "mekong_delta", sub: r.was ? `${r.prov} · ${lang === "vi" ? "trước đây là" : "formerly"} ${r.was}` : r.prov });
+      }
+    });
     if (f.length >= 3) hits.push({ k: "geo", name: fill(t("search"), { q: q.trim() }), q: q.trim() });
     return hits;
   }
@@ -354,6 +364,7 @@ const VnMap = (() => {
     const inp = $("#vnFind");
     if (o.k === "geo") { geocode(o.q); return; }
     inp.value = o.name; mark(null);
+    if (o.k === "commune") { msg(t("searching")); Areas.pick(o.id).then((id) => { msg(""); choose(null); App.choose(id); try { MapView.focus(id); } catch (er) {} }, () => msg(t("loadFail"))); return; }
     goTo(o);
   }
   function goTo(o) {
@@ -396,7 +407,7 @@ const VnMap = (() => {
   }
   function wireFind() {
     const inp = findEl.querySelector("#vnFind"), ul = findEl.querySelector("#vnFindList");
-    inp.addEventListener("focus", () => showList(inp.value));
+    inp.addEventListener("focus", () => { showList(inp.value); Picker.load().then(() => { if (document.activeElement === inp) showList(inp.value); }, () => {}); });
     inp.addEventListener("input", () => { msg(""); showList(inp.value); });
     inp.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (ul.hidden) showList(inp.value); move(e.key === "ArrowDown" ? 1 : -1); }

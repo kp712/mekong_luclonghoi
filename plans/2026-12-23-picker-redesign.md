@@ -1,6 +1,6 @@
 # Commune picker redesign (design, 23 Dec 2026)
 
-Status: waiting for Ken's approval. Mockups: project files `area-picker-redesign/` (`today.png`, `approaches.png`, option C).
+Status: approved by Ken, 23 Dec 2026, keeping the Delta map's old search. Mockups: project files `area-picker-redesign/` (`today.png`, `approaches.png`, option C).
 
 ## Why
 Ken: picking an area from the map is very unintuitive. A farmer should identify and choose their commune as fast as possible.
@@ -21,7 +21,7 @@ find a commune by name or location.
 ## Ken's decisions
 1. Farmers know their field by the new commune name.
 2. They are usually in or near that commune when they first pick.
-3. All commune-picking screens become one picker.
+3. All commune-picking screens become one picker (except the Delta map's own search, kept at approval).
 4. Location is asked only after a tap on "Use my location".
 5. A found or tapped commune shows its name and needs one tap to confirm; tapping a neighbour switches.
 6. The picking map shows commune lines and names, plus roads, rivers and town names.
@@ -53,8 +53,7 @@ One full-screen dialog, Vietnamese and English, replacing today's `picker.js` wi
   today. Closing the picker or the form returns to where the farmer was.
 - **Add-field form and planner "choose another":** same picker (already the case).
 - **Plan Lab:** same picker (already the case).
-- **Delta map:** the "Province, district or town" search box is replaced by a button that opens the picker; after
-  "yes" the map selects that commune. A province's average is still one tap on the province.
+- **Delta map:** its "Province, district or town" search stays as it is (Ken, 23 Dec).
 - **Tapping the planner or Delta map** on a commune opens the confirm view instead of taking it blind. The Delta map
   keeps today's split: zoomed out a tap is a province, zoomed in a commune. Pins and name plates stay direct.
 - Unchanged: editing a saved field, shared links (`#a=`), saved data, the salt map and its colours.
@@ -81,4 +80,20 @@ One full-screen dialog, Vietnamese and English, replacing today's `picker.js` wi
 Line colours and widths, label placement, zoom levels, file format of `basemap.json`, code split between files.
 
 ## Left out
-Recent-communes shortcuts on the start screen, search by old names, search by town or canal name, address search.
+Recent-communes shortcuts on the start screen, search by town or canal name, address search.
+
+## Old names (added by Ken, 23 Dec, after approval)
+Searching an old name brings up the new commune or province, in the picker and in the Delta map's search.
+- Old communes, wards, townships, districts and provinces all count.
+- An old district lists its new communes; an old province opens the map on its area.
+- The confirm screen shows no old names (the search result says which one matched).
+- Data: `docs/data/oldnames.json` from `pipeline/make_oldnames.py` (sources in `SOURCES.md`).
+
+## Build steps
+1. `pipeline/make_basemap.py` -> `docs/data/basemap.json` = `{src, lines: {river, canal, road}, towns: [[name, lon, lat]]}`
+   from the HDX PMTiles; `test_basemap` in `pipeline/test_build.py`; `sw.js` keeps the file across versions.
+2. `picker.js` rewritten (start, map, confirm), same API plus `Picker.open(cb, communeId)` for the confirm view;
+   styles in `style.css`; a `picker` check in `tools/ui_check.js`.
+3. Wiring: `Dash.addField(id)` + `App.addField(id, onCancel)` for new fields (also the plan tab over the sample field);
+   `onTap` opens the confirm view; update the checks that went through the old add flow.
+4. `SOURCES.md`, `notes/file-map.md`, `tools/check.sh`, `node tools/ui_check.js`, screenshots.
