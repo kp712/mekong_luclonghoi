@@ -794,6 +794,9 @@ def make_card(rot, clim, nd, sal, elnino=False):
     if x is None:
         why.append(sourced(line(f"Weather & salt not scored: no salinity estimate for this area yet. {whole(w['hot_days'])} days at or above 35 °C while crops grow ({pw['en']}).",
                                 f"Chưa chấm điểm Thời tiết & mặn: chưa có ước tính độ mặn cho khu vực này. {vi_num(whole(w['hot_days']))} ngày từ 35 °C trở lên khi cây đang sinh trưởng ({pw['vi']})."), ERA5_SRC, HEAT_SRC))
+    elif sal.get("inland"):  # a commune past the farthest salt: no station to quote
+        why.append(sourced(line(f"Weather & salt {x}: no salt months here (no salt of 4‰ or more has been reported this far up the river; no station here); {whole(w['hot_days'])} days at or above 35 °C while crops grow ({pw['en']}).",
+                                f"Thời tiết & mặn {vi_num(x)}: ở đây không có tháng mặn (chưa ghi nhận mặn từ 4‰ trở lên vào xa đến đây trên sông; không có trạm đo); {vi_num(whole(w['hot_days']))} ngày từ 35 °C trở lên khi cây đang sinh trưởng ({pw['vi']})."), salinity.sources_of(sal), ERA5_SRC, HEAT_SRC))
     else:
         if "station" in sal:  # a province point: its nearest KTTV station
             found = ("newspaper reports", "bài báo") if sal["station"] in salinity.NEWSPAPER else ("bulletins", "bản tin")
@@ -1004,6 +1007,16 @@ def place(f, pr, rotations, chirps, imerg):
                 elnino={"climate": clim_e, "salinity": sal_e, "cards": cards_e, "summary": place_summary(clim_e, use, sal_e, scored, elnino=True)})
 
 
+def after_flood(rot, flood, site):
+    """The two-crop rice plan in a commune that floods (Ken, 23 Dec 2026): offered to every farmer there, and sown in December
+    where the flood lasts into November. Into December (4 communes) no published calendar fits, so it stays as it is."""
+    if rot["id"] != "rice2" or not flood or 12 in flood:
+        return rot
+    if 11 in flood:
+        rot = dict(rot, local={site: rot["after_flood"]})
+    return dict(rot, kind="alt")
+
+
 def commune_places(rotations):
     """{pcode: a record shaped like place()'s} for the new communes (docs/data/communes.json): grid-cell weather, CHIRPS rain,
     SoilGrids soil, salt from its station in commune_salt.json (Ken approved the list, 23 Dec 2026) or none. No satellite greenness,
@@ -1041,12 +1054,13 @@ def commune_places(rotations):
             forecast = {"station": station, "km": sal["km"], "ppt": fc[station]} if station in fc else None
         else:
             sal = sal_e = fresh_sal if fresh else salinity.unknown()
-        here = [r for r in rotations if not (fresh and r.get("needs_brackish"))]
+        flood = floods.flood_months(shares[i])
+        here = [after_flood(r, flood, i) for r in rotations if not (fresh and r.get("needs_brackish"))]
         cards = [card(r, clim, None, sal, soil=soil, site=i) for r in here]
         cards_e = [card(r, clim_e, None, sal_e, elnino=True, soil=soil, site=i) for r in here]
         out[i] = dict(id=i, name=line(c["name"], c["name"]), lat=c["lat"], lon=c["lon"], province=c["province"], region=region[c["province"]],
                       own=False, former=c["province"], former_name=province_name[c["province"]], water=water, salt_forecast=forecast,
-                      flood_months=floods.flood_months(shares[i]), outline=[ring_pts(arcs, r) for r in c["rings"]], climate=clim, ndvi=None, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
+                      flood_months=flood, outline=[ring_pts(arcs, r) for r in c["rings"]], climate=clim, ndvi=None, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
                       summary=summary(clim, None, sal), rain_check=None,
                       elnino={"climate": clim_e, "salinity": sal_e, "cards": cards_e, "summary": summary(clim_e, None, sal_e, elnino=True)})
     return out
