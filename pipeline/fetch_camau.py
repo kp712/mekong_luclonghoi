@@ -47,7 +47,7 @@ def parse_measured(text, tables):
     for table in tables:
         head = [unicodedata.normalize("NFC", " ".join((c or "").split())) for c in (table[0] if table else [])]
         rows = table
-        if len(head) != width or not head[0].isdigit():  # else the last measured table goes on, its header not repeated
+        if not head or len(head) != width or not head[0].isdigit():  # else the last measured table goes on, its header not repeated
             salt = next((j for j, c in enumerate(head) if "mặn" in c), None)
             place = next((j for j, c in enumerate(head) if c.startswith("Xã")), None)
             width, rows = 0, table[1:]
