@@ -34,7 +34,7 @@ const Side = (() => {
     rainUp: { vi: "Mưa nhiều hơn nhu cầu nước của cây", en: "Rain is above the crop's water need" },
     rainDown: { vi: "Mưa ít hơn nhu cầu nước của cây", en: "Rain is below the crop's water need" },
     salt: { vi: "Mặn {m}", en: "Salt in {m}" },
-    yes: { vi: "Có", en: "Yes" }, no: { vi: "Không", en: "No" },
+    yes: { vi: "Có", en: "Yes" }, no: { vi: "Dưới 4‰", en: "Under 4‰" },
     saltSrc: { vi: "Ước tính từ báo cáo trạm đo, không phải vệ tinh", en: "Estimate from station reports, not satellite" },
     crops: { vi: "Số vụ mỗi năm", en: "Crops a year" },
     cropsU: { vi: "vụ/năm", en: "crops/yr" },
