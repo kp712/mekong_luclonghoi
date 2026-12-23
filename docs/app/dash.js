@@ -1177,7 +1177,7 @@ const Dash = (() => {
   function paintMap(f) {
     const box = $("#ckMap"); if (!box) return; const a0 = Season.absOf(Season.real()), n = 12 * hz(), key = `${f.id}|${f.rot}|${JSON.stringify(f.now || null)}|${n}|${lang()}|${a0}|${f.year}|${f.crop}`;
     if (key === mapKey) return; mapKey = key;
-    const nino0 = f.year ? f.year === "elnino" : true;
+    const nino0 = isNino(f);
     const ws = [...Array(hz())].map((_, y) => Season.windowOf(cardOf(f, y || !nino0 ? "typical" : "elnino"), f.now, Season.mStart(a0 + 12 * y), undefined, sowBlock(f.site, f.dyked, y ? false : nino0)));
     const sp = Season.span(hz()), t0 = +sp.from, t1 = +sp.to;
     const pos = (d) => Math.min(100, Math.max(0, ((+d - t0) / (t1 - t0)) * 100));
@@ -1698,6 +1698,6 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   syncInert();
   /* step out of the dashboard to the map, like "add" (the Việt Nam button, vnbtn.js / vn.js) */
   function showMap() { if (on) { toMap(null); deltaMap = true; backLabel() } }   /* only VnMap.country() calls this: the strip names the Delta map */
-  return { init, render, unlink, syncField, nowBlock, showMap, flowNow: () => flowNow, sowBlock, formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
+  return { init, render, unlink, syncField, nowBlock, showMap, flowNow: () => flowNow, stepBlock: (id, dyked, fieldId) => sowBlock(id, dyked, isNino(st.fields.find((x) => x.id === fieldId) || {})), formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
 })();
 if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(() => setTimeout(Dash.init, 0)); else setTimeout(Dash.init, 0);

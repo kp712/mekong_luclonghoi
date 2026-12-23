@@ -810,7 +810,7 @@ lastBest = v;
 function renderPlan(c0) {
 const now = new Date(), m0 = now.getMonth();
 /* the plan starts this month, from the crop in the field now (asked in step 2; season.js) */
-const c = typeof Season !== "undefined" ? Season.windowOf(c0, typeof Dash !== "undefined" && Dash.flowNow ? Dash.flowNow() : null, now, undefined, typeof Dash !== "undefined" && Dash.sowBlock ? Dash.sowBlock(site.id, isDyked(), mode === "elnino") : undefined) : c0;
+const c = typeof Season !== "undefined" ? Season.windowOf(c0, typeof Dash !== "undefined" && Dash.flowNow ? Dash.flowNow() : null, now, undefined, typeof Dash !== "undefined" && Dash.stepBlock ? Dash.stepBlock(site.id, isDyked(), fieldId) : undefined) : c0;
 const waitKey = (r, k) => { const x = c.cells && c.cells[r.from]; return x && x.why ? (x.why === "salt" ? "s4WaitSalt" : "s4WaitFlood") : k };
 const isWait = r => !!(c.cells && c.cells[r.from] && c.cells[r.from].src === "wait"), isLate = r => !!(c.cells && c.cells[r.from] && c.cells[r.from].late);
 const lab = i => { const d = new Date(now.getFullYear(), m0 + i); return lang === "vi" ? `T${d.getMonth() + 1}/${d.getFullYear()}` : d.toLocaleString("en", { month: "short", year: "numeric" }) };
@@ -830,7 +830,8 @@ $("#strip").innerHTML = Array.from({ length: 12 }, (_, i) => { const m = code(i)
 return `<div><i class="m-${m}${isSalt(i) ? " salt" : ""}"></i><span class="${yr ? "yr" : ""}">${t("monthsLong")[d.getMonth()]}${yr ? `<br>${d.getFullYear()}` : ""}</span></div>` }).join("");
 $("#stripKey").innerHTML = t("stripKey").map((x, i) => `<span><i class="sk-${["R", "U", "S", "F", "salt"][i]}"></i>${esc(x)}</span>`).join("");
 const runs = [];
-for (let i = 0; i < 12; i++) { if (i && code(i) === code(i - 1)) runs[runs.length - 1].to = i; else runs.push({ code: code(i), from: i, to: i }) }
+const whyAt = i => c.cells && c.cells[i].why;   /* a plain rest and a wait for salt or flood are separate rows */
+for (let i = 0; i < 12; i++) { if (i && code(i) === code(i - 1) && whyAt(i) === whyAt(i - 1)) runs[runs.length - 1].to = i; else runs.push({ code: code(i), from: i, to: i }) }
 const items = runs.map((r, n) => {
 const sm = []; for (let i = r.from; i <= r.to; i++) if (isSalt(i)) { if (sm.length && sm[sm.length - 1][1] === i - 1) sm[sm.length - 1][1] = i; else sm.push([i, i]) }
 const saltLine = sm.length ? `<span class="salt-badge">${t("planSalt")}: ${sm.map(([a, b]) => span(a, b)).join(", ")}</span>` : "";

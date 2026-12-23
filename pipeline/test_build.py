@@ -2172,19 +2172,29 @@ def test_next_crop():
     const a = win(noon(2026, 12), bad([1, 2, 3, 4]));
     out.moved = [sow(a), codes(a), a.runs.filter((r) => r.code === "R2").map((r) => [r.sow.getMonth() + 1, r.har.getMonth() + 1])];
     out.may = sow(win(noon(2027, 5), bad([1, 2, 3, 4])));
+    const aug = win(noon(2027, 8), bad([1, 2, 3, 4]));   // the moved crop is in the ground now
+    out.later = [codes(aug).slice(0, 3), aug.runs[0].code, aug.runs[0].sow.getMonth() + 1, aug.runs[0].har.getMonth() + 1, sow(aug)[0]];
+    const past = win(noon(2027, 9), bad([4, 5, 6, 7, 8, 9]));
+    out.pastNone = codes(win(noon(2027, 6), bad([4, 5, 6, 7, 8, 9]))).slice(0, 2).concat(past.runs.filter((r) => r.code === "R2").map((r) => r.sow.getFullYear()));
     out.safe = [sow(win(noon(2026, 12), bad([]))), codes(win(noon(2026, 12), bad([]))).join() === codes(win(noon(2026, 12))).join()];
     out.flood = sow(win(noon(2026, 12), bad([], [4])));
     const n = win(noon(2026, 12), bad([4, 5, 6, 7, 8, 9]));
     out.none = [sow(n), codes(n).slice(4, 8)];
     out.shrimp = S.windowOf({ months: ["S", "S", "S", "-", "-", "-", "-", "R1", "R1", "R1", "-", "-"] }, null, noon(2026, 12), undefined, bad([1, 2, 3])).sow;
     out.busy = sow(win(noon(2027, 3), bad([1, 2, 3, 4]), { k: "R", weeks: 8, at: +noon(2027, 3) }));
+    const late = { months: ["R1", "R1", "R1", "-", "R2", "R2", "R2", "R2", "-", "-", "-", "R1"] };   // rice May-Aug, then December
+    const both = S.windowOf(late, null, noon(2027, 3), undefined, bad([1, 2, 3, 4, 5], [10, 11]));
+    out.both = [sow(both), both.sow && both.sow.latest - idx(2027, 1)];
     console.log(JSON.stringify(out));
     """
     r = node_eval(js)
+    assert r["both"] == [["R2", 4, 5, 5, "salt", True, False], 5], r["both"]  # June only: a July sowing would still be out in October's flood
     assert r["moved"][0] == ["R2", 3, 4, 5, "salt", True, False], r["moved"]  # planned April, salty to April: May to June
     assert r["moved"][1] == ["R1", "R1", "R1", "-", "-w", "R2", "R2", "R2", "R2", "-", "-", "R1"], r["moved"]
     assert r["moved"][2] == [[5, 8]], r["moved"]
     assert r["may"] == r["moved"][0], r["may"]  # seen again in May: the same advice
+    assert r["later"] == [["R2", "-", "-"], "R2", 5, 8, "R1"], r["later"]  # in August it is still the May-August crop; the card moves on to the next
+    assert r["pastNone"] == ["-w", "-w"], r["pastNone"]  # a season with no safe month never turns into a crop in the ground
     assert r["safe"] == [["R2", 3, 3, 4, "", False, False], True], r["safe"]  # nothing unsafe: the plan as it is
     assert r["flood"] == ["R2", 3, 4, 5, "flood", False, False], r["flood"]
     assert r["none"] == [["R2", 3, None, None, "salt", False, False], ["-w", "-w", "-w", "-w"]], r["none"]  # latest start is August, salty to September
