@@ -158,6 +158,9 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .s-sub { font-size:1rem; color:var(--ink-2) }
 .s-card small { font-size:.875rem; color:var(--ink-3) }
 .s-salt .s-stn { display:block; margin-top:4px }
+.s-water { display:grid; gap:8px; padding-top:12px; border-top:1px solid var(--line-2) } .s-water label { display:grid; gap:6px; font-weight:600 }
+.s-water input { width:100%; min-height:48px; padding:0 14px; font:inherit; font-size:1.25rem; color:var(--ink); background:var(--panel-solid); border:1px solid var(--line-2); border-radius:var(--r) }
+.s-water [data-wc-out] { display:grid; gap:8px } .s-water [data-wc-out]:empty { display:none }
 .s-salt .s-nobul { margin:0; color:var(--ink); font-weight:600 } .s-salt p { margin:0 }
 .s-job { border-width:2px; border-color:var(--gold-ink); background:color-mix(in srgb, var(--straw) var(--sel-p), var(--panel-solid)) }
 .s-light { display:flex; gap:8px } .s-light i { width:22px; height:22px; border-radius:50%; background:var(--line-2); opacity:.5 }
