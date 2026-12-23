@@ -2,7 +2,7 @@
 
 The project's own words. Use them in code, docs and reviews.
 
-- **Area (pin):** one of the 5 preset places in former Sóc Trăng that the planner shows (`sites.SITES`, `docs/data/sites.json`). Each sits on rice at 30 m.
+- **Area (pin):** one of the 11 preset planning places (`sites.SITES`, `docs/data/sites.json`), each on rice at 30 m. Farmers now pick a **commune** (555, `docs/data/communes/`); an old pin id opens its commune.
 - **Province:** one of the new provinces since July 2025 that the map covers (`sites.PROVINCES`). Its numbers are averages of its province points; its salt is always "unknown".
 - **Former province / province point:** a pre-2025 province inside a Province, with one data point at its former capital (`places` in `provinces.json`).
 - **Scored:** a point that gets rotation cards (the Mekong Delta's former provinces and former Long An). The others show weather only.
