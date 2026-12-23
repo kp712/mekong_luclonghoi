@@ -17,7 +17,7 @@ const Sheet = (() => {
     fresh: ["counted as fresh: no salt of 4‰ or more has been reported this far.", "được tính là nước ngọt: chưa ghi nhận mặn từ 4‰ trở lên vào xa đến đây."],
     offH: ["Official sowing dates:", "Lịch xuống giống chính thức:"],
     noOff: ["not published yet for summer–autumn 2027. The months below are estimates until then.", "chưa công bố cho vụ Hè Thu 2027. Khi chưa có, các tháng dưới đây là ước tính."],
-    sa: ["Summer–autumn 2027", "Hè Thu 2027"],
+    sa: ["Summer–autumn 2027", "Hè Thu 2027"], next: ["Next sowing", "Lần xuống giống tới"],
     sowR: ["Sow rice:", "Sạ lúa:"], sowS: ["Stock shrimp:", "Thả tôm:"], sowU: ["Sow the upland crop:", "Xuống giống cây màu:"],
     shrimpUntil: ["Shrimp stays until {0}.", "Tôm còn nuôi đến {0}."],
     whySalt: ["Not {0}: the water is estimated salty.", "Không sạ {0}: ước tính nước còn mặn."], whyFlood: ["Not {0}: the land usually floods.", "Không sạ {0}: ruộng thường còn ngập."],
@@ -88,7 +88,7 @@ const Sheet = (() => {
       return `<div class="m${salty[i] ? " salt" : ""}"><i class="k-${k === "-" ? "rest" : k}">${k === "-" ? "–" : esc(t(k === "T" ? "R" : k))}</i><small>${vi() ? c.m + 1 : EN[c.m][0]}</small></div>` }).join("");
     const m = money(card, w);
     return `<section class="c${first ? " now" : ""}"><p class="k">${esc(kicker)}</p><h2>${esc(L(card.name))}</h2>
-<div class="row"><p class="lab">${esc(t("sa"))}</p>${lines.join("")}</div>
+<div class="row"><p class="lab">${esc(t(sow && sow.planned - w.a0 >= 4 ? "next" : "sa"))}</p>${lines.join("")}</div>
 <div class="row"><p class="lab">${esc(t("year"))}</p><div class="strip">${strip}</div></div>
 <div class="row"><p class="lab">${esc(t("riskH"))}</p><p>${esc(risk)}</p></div>
 <div class="row"><p class="lab">${esc(t("cost"))}</p><p class="num">${esc(Cost.money(m.cost))}</p>${m.partial ? `<p>${esc(t("partial"))}</p>` : ""}</div>
@@ -144,10 +144,10 @@ h1{margin:0;font-size:22px}.sub{margin:2px 0 8px;color:#444}.top{border:2px soli
   function open(id, picks = []) {
     Dash.loadQR().then(() => {
       const ranked = options(id), ids = ranked.filter((x) => !x.no).map((x) => x.c.id);
-      const now = ids.includes(picks[0]) ? picks[0] : ids.includes("rice2") ? "rice2" : ids[0];
-      const rest = ids.filter((x) => x !== now);
-      const a = ids.includes(picks[1]) ? picks[1] : rest[0], b = ids.includes(picks[2]) ? picks[2] : rest.find((x) => x !== a);
-      cur = { id, picks: [now, a, b] };
+      /* keep what still works here, then fill the gaps with rotations no other column shows */
+      const keep = [0, 1, 2].map((i) => (ids.includes(picks[i]) ? picks[i] : null));
+      keep.forEach((x, i) => { if (!x) keep[i] = [i ? null : "rice2", ...ids].find((y) => ids.includes(y) && !keep.includes(y)) });
+      cur = { id, picks: keep };
       show();
     });
   }

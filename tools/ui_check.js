@@ -762,11 +762,13 @@ const CHECKS = [
     const sheet = async () => { await page.locator('.paper-frame').waitFor({ state: 'visible' }); const f = page.frameLocator('.paper-frame'); await f.locator('section.c').nth(2).waitFor(); return f };
     const cols = async () => (await (await sheet()).locator('section.c').allInnerTexts()).map(x => x.replace(/\u00a0/g, ' ').replace(/\s+/g, ' '));
     await page.setViewportSize({ width: 360, height: 780 });
+    await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+07:00'));   // the More row hides after July 2027
     await home(page, `${url}#ht=${salty}~rice3~rice2~rice_shrimp`);
     let c = await cols(), body = await (await sheet()).locator('body').innerText();
-    assert(/Trần Đề/.test(body) && /chưa công bố/.test(body) && /Độ tin cậy thấp/.test(body), 'heading, official dates or confidence missing: ' + body.slice(0, 300));
+    assert(/Trần Đề/.test(body) && /Lịch xuống giống chính thức/.test(body) && /Độ tin cậy thấp/.test(body), 'heading, official dates or confidence missing: ' + body.slice(0, 300));
     assert(/Không có tháng an toàn để sạ lúa Hè Thu/.test(c[0]) && !/92,9/.test(c[0]), 'the dropped summer–autumn crop is still counted: ' + c[0]);
     assert(/Sạ lúa: tháng/.test(c[1]) && /ước tính nước còn mặn/.test(c[1]), 'no moved sowing month: ' + c[1]);
+    assert(/LẦN XUỐNG GIỐNG TỚI|Lần xuống giống tới/.test(c[2]), 'September rice shown as summer–autumn: ' + c[2]);
     assert(/Tôm còn nuôi đến tháng 6/.test(c[2]) && c.every(x => /triệu đồng/.test(x)), 'shrimp or money missing: ' + c[2]);
     assert(await page.evaluate(() => { const d = document.querySelector('.paper-frame').contentDocument; return d.documentElement.scrollWidth <= d.documentElement.clientWidth && document.documentElement.scrollWidth <= innerWidth }), 'sideways scroll at 360');
     await page.selectOption('[data-htsel="1"]', 'salt_tolerant');
@@ -789,6 +791,7 @@ const CHECKS = [
     await page.goto('about:blank'); await home(page, `${url}#ht=VNM.019.005~rice2~rice_shrimp`);   // fresh water: rice and shrimp is not possible here
     await sheet();
     assert(await page.evaluate(() => [...document.querySelectorAll('[data-htsel]')].every(s => s.value !== 'rice_shrimp' && s.querySelector('[value=rice_shrimp]').disabled)), 'rice and shrimp offered where it is not grown');
+    assert(await page.evaluate(() => new Set([...document.querySelectorAll('[data-htsel]')].map(s => s.value)).size === 3), 'two columns show the same rotation');
   } },
   // The one check that lets sw.js run (all others block it): the worker registers, then the app reopens offline from the saved copy.
   { name: 'offline', sw: true, async run({ page, url, errs }) {
