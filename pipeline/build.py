@@ -1009,12 +1009,15 @@ def place(f, pr, rotations, chirps, imerg):
 
 def after_flood(rot, flood, site, salt):
     """The two-crop rice plan in a commune that floods (Ken, 23 Dec 2026): offered to every farmer there, and sown in December
-    where the flood lasts into November. It stays as it is where no published calendar fits (flood into December, 4 communes)
-    and where December sowing would leave rice out in high salt (salt = the commune's level; Ken, 23 Dec)."""
-    if rot["id"] != "rice2" or not flood or 12 in flood or (11 in flood and salt == "high"):
+    where the flood lasts into November. In high salt (salt = the commune's level) summer-autumn rice waits for May, or for
+    June where Cà Mau's own calendar says so. A flood into December has no published calendar, so it stays as it is."""
+    if rot["id"] != "rice2" or not flood or 12 in flood:
         return rot
     if 11 in flood:
-        rot = dict(rot, local={site: rot["after_flood"]})
+        key = "after_flood"
+        if salt == "high":
+            key = "after_flood_tran_van_thoi" if site in rot["after_flood_tran_van_thoi"]["communes"] else "after_flood_salt"
+        rot = dict(rot, local={site: rot[key]})
     return dict(rot, kind="alt")
 
 
@@ -1023,7 +1026,7 @@ def commune_places(rotations):
     SoilGrids soil, salt from its station in commune_salt.json (Ken approved the list, 23 Dec 2026) or none. No satellite greenness,
     no IMERG rain check. Where no salt has been reported to reach (match_salt.FRESH_WHY), the water counts as fresh (level low,
     no salt months, "inland": Ken, 23 Dec) and no rotation that needs brackish water is offered.
-    "flood_months": the months a quarter of its rice land is usually under water (None: too little rice to judge).
+    "flood_months": the months a quarter of its rice land is usually under water (None: the maps cannot judge, floods.py).
     build() writes each to COMMUNE_DIR."""
     outlines = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))
     communes, arcs = outlines["communes"], outlines["arcs"]
