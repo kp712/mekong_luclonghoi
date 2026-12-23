@@ -2547,6 +2547,12 @@ def test_camau_water():
         asked.append(fc.number(url))
         return f"<title>\n {titles.get(asked[-1], 'Văn bản - TRUNG TÂM')}</title>".encode()
     assert fc.unlisted(0, get) == (["http://khuyennongcamau.vn/van-ban/x-3"], 4) and asked[-1] == 4 + fc.GAP, asked
+    try:
+        fc.unlisted(0, lambda url: b"<html>busy</html>")
+    except OSError:
+        pass
+    else:
+        raise AssertionError("a page with no title was walked past")
     table = [["STT", "Điểm quan trắc", "Xã/\nphường", "pH", "Độ\nmặn\n(‰)"], ["1", "Sông A", "Xã Đất Mũi", "7,5", "2,5"], ["2", "Sông A", "Xã Đất Mũi", "7", "1"]]
     got = fc.parse_measured("đợt 13 (ngày 29 và 30/11/2026)", [table, [["TT", "AWQI"], ["1", "88"]]])
     assert got == {"from": "2026-11-29", "to": "2026-11-30", "ppt": {"Sông A|Xã Đất Mũi": 2.5}}, got

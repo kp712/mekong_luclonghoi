@@ -44,7 +44,9 @@ def unlisted(after, get):
         url = f"{INDEX}/x-{n}"
         t = re.search(r"<title>\s*([^<]*)", get(url).decode("utf-8-sig", "replace"))
         t = " ".join(unicodedata.normalize("NFC", html.unescape(t[1])).split()) if t else ""
-        if not t or t.startswith("Văn bản -"):  # no such document
+        if not t:  # an error page served as a success: stop, so the walk does not pass a number it has not read
+            raise OSError(f"no title at {url}")
+        if t.startswith("Văn bản -"):  # no such document
             continue
         last = n
         year = re.search(r"năm (\d{4})", t)
@@ -107,7 +109,8 @@ def main():
         found, walked = unlisted(walked, fetch)
     except OSError as e:
         found, failed = [], [f"the notice numbers after {walked}: {e}"]
-    for n, url in sorted(({number(u): u for u in found} | {number(u): u for u in listed}).items()):
+    unread = []  # tried again next run, without holding the walk back
+    for n, url in sorted({number(u): u for u in [*data.get("unread", []), *found, *listed]}.items()):
         if n in rounds:
             continue
         try:
@@ -116,10 +119,10 @@ def main():
                 got = parse_measured("\n".join(p.extract_text() or "" for p in pdf.pages), [t for p in pdf.pages for t in p.extract_tables()])
         except Exception as e:  # kept unread, so the next run tries it again
             failed.append(f"{url}: {e}")
-            walked = min(walked, n - 1)
+            unread.append(url)
             continue
         rounds[n] = {"by": "cm", "url": url, **got}
-    data["walked"] = walked
+    data["walked"], data["unread"] = walked, unread
     data["rounds"] = sorted(rounds.values(), key=lambda r: (r["to"], r["url"]))
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(data['rounds'])} sampling rounds on file")
