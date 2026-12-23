@@ -1006,7 +1006,7 @@ const Dash = (() => {
   const usualSalt = (s, g, txt, n) => `<div class="s-card s-salt lv-${lvCls(level(g), g)}"><span class="s-k">${ic("drop", 18)}${esc(T("waterNow"))}</span>
         ${n ? `${n.note ? `<p class="s-sub s-nobul">${esc(L(n.note))}</p>` : ""}${olderLines(n)}${provLine(n.province)}` : ""}${saltFace(g, false, s.inland)}
         <span class="s-sub">${esc(txt)}</span><small>${esc(T("est"))}</small>${stnNote(s) ? `<small class="s-stn">${esc(stnNote(s))}</small>` : ""}</div>`;
-  const bulletinSalt = (id, n) => `<div class="s-card s-salt s-bul lv-${level(n.v)}"><span class="s-k">${ic("drop", 18)}${esc(T("saltH"))}</span>
+  const bulletinSalt = (id, n) => `<div class="s-card s-salt s-bul lv-${level(n.v)}"><span class="s-k">${ic("drop", 18)}${esc(n.head ? L(n.head) : T("saltH"))}</span>
         <span class="s-sub">${esc(L(n.title))}</span>${saltFace(n.v, true)}${n.rows.length > 1 ? `<small>${esc(T("saltHigher"))}</small>` : ""}
         ${n.rows.map((r) => `<span class="s-sub s-val">${esc(L(r.k))}: <b>${esc(L(r.v))}</b></span>`).join("")}
         <small>${esc(L(n.note))}</small>${n.src ? `<small><a href="${esc(n.src.url)}" target="_blank" rel="noopener">${esc(n.src.name)}</a></small>` : ""}${olderLines(n)}${provLine(n.province)}

@@ -1240,8 +1240,25 @@ def for_communes(now, communes, picks):
     now["samples"].update(salt_samples([dict(communes[i], id=i) for i in near], near, rounds))
     now["samples"].update(older)
     now["paper"] = paper_readings(communes, listed["paper"])
+    now["week"] = week_forecast(communes, picks, now)
     now["province"] = [dict(p, areas=p["areas"] + [i for i, a in areas.items() if a in p["areas"]]) for p in now["province"]]
     return now
+
+
+def week_forecast(communes, picks, now):
+    """The institute's weekly forecast (siwrr_forecast.json) for the communes with no other salt figure: the nearest point whose named commune
+    is within SAMPLE_KM (km 0: the bulletin names this commune). The app sets their level from it, from its issue date to its last day."""
+    f = json.loads((HERE / "siwrr_forecast.json").read_text(encoding="utf-8"))
+    named = [(c, p) for p in f["points"] for c in p["communes"] if c in communes]
+    areas = {}
+    for i, (station, why) in picks.items():
+        if station or why.startswith(match_salt.FRESH_WHY) or i in now["samples"] or i in now["paper"]:
+            continue
+        at = communes[i]
+        km, c, p = min(((salinity.km_between(at["lat"], at["lon"], communes[c]["lat"], communes[c]["lon"]), c, p) for c, p in named), key=lambda x: x[0], default=(None, None, None))
+        if p and km <= SAMPLE_KM:
+            areas[i] = {"en": p["en"], "vi": p["vi"], "at": communes[c]["name"]["vi"], "km": round(km, 1), "ppt": p["ppt"]}
+    return dict({k: f[k] for k in ("issued", "from", "to", "url")}, areas=areas)
 
 
 def salt_now(db, sites, province_items):

@@ -1615,6 +1615,42 @@ def test_salt_card_js():
     assert "3.1‰" not in on["share"]["en"] and r["summer"]["state"] == "older", r
 
 
+def test_week_forecast():
+    """The institute's weekly forecast: only for a commune with no other salt figure, and the card only from its issue date to its last day."""
+    f = json.loads((build.HERE / "siwrr_forecast.json").read_text(encoding="utf-8"))
+    communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    named = [c for p in f["points"] for c in p["communes"]]
+    assert set(named) <= set(communes) and f["issued"] <= f["from"] <= f["to"] and f["url"].startswith("https://www.siwrr.org.vn/")
+    assert all(type(p["ppt"]) in (int, float) and 0 <= p["ppt"] <= 40 for p in f["points"]), f["points"]  # typed by hand each week
+    here = communes[named[0]]
+    fake = dict(communes, near=dict(here, lat=here["lat"] + 0.03), far=dict(here, lat=13.0))
+    fake[named[0]] = dict(here, name={"en": here["name"], "vi": here["name"]})  # build's records name a commune in both languages
+    fake |= {c: dict(communes[c], name={"vi": communes[c]["name"]}) for c in named[1:]}
+    none = [None, "no main river within 15 km"]
+    picks = {i: none for i in (named[0], "near", "far")}
+    picks |= {"fresh": [None, "fresh: island"], "own": ["An Định", "Tiền, 1 km"], "sampled": none, "read": none}
+    fake |= {i: here for i in ("fresh", "own", "sampled", "read")}
+    got = build.week_forecast(fake, picks, {"samples": {"sampled": {}}, "paper": {"read": {}}})
+    assert set(got["areas"]) == {named[0], "near"} and got["to"] == f["to"], got
+    assert got["areas"][named[0]]["at"] == here["name"] and got["areas"][named[0]]["km"] == 0 and 3 < got["areas"]["near"]["km"] < 4, got
+    W = {"issued": "2027-02-11", "from": "2027-02-12", "to": "2027-02-18", "url": "w",
+         "areas": {"c": {"en": "Test canal", "vi": "kênh thử", "at": "Ba", "km": 0, "ppt": 2.5}, "n": {"en": "Test canal", "vi": "kênh thử", "at": "Ba", "km": 3.6, "ppt": 0}}}
+    js = r"""
+    const J = { ...JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8")), samples: {}, paper: {}, province: [], week: JSON.parse(process.argv[2]) };
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
+    const at = (id, d) => ctx.Ahead.now(id, new Date(2027, 1, d));
+    console.log(JSON.stringify({ before: at("c", 10), first: at("c", 11), last: at("c", 18), after: at("c", 19), near: at("n", 12) }));
+    """
+    r = node_eval(js, json.dumps(W))
+    for c in (r["before"], r["after"]):
+        assert not c or "v" not in c, c
+    first = r["first"]
+    assert first["state"] == "on" and first["v"] == 2.5 and r["last"]["v"] == 2.5 and "forecast" in first["head"]["en"], r
+    assert first["title"]["en"] == "Test canal, forecast point in Ba" and r["near"]["title"]["en"] == "Test canal, forecast point in Ba, whose centre is about 3.6 km away", r
+    assert [(x["k"]["en"], x["v"]["vi"]) for x in first["rows"]] == [("Highest forecast, 12–18 Feb", "2,5‰")], first
+    assert "not a measurement" in first["note"]["en"] and "không phải số đo" in first["share"]["vi"] and first["src"]["url"] == "w", first
+
+
 def test_planting_window_stale():
     """Ahead.planting shows the official planting windows until finish_by (10 Jan 2027) and hides them the day after."""
     js = r"""
