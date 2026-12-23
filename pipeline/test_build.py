@@ -2460,6 +2460,8 @@ def test_camau_water():
                        ("ngày 15/12/2026, 5 điểm", ("2026-12-15", "2026-12-15"))):
         got = fc.parse_measured(text, [table])
         assert (got["from"], got["to"]) == days, (text, got)
+    more = fc.parse_measured("ngày 30/11/2026", [[], table, [["3", "Sông B", "Xã Đất Mũi", "7", "4"]]])["ppt"]
+    assert more["Sông B|Xã Đất Mũi"] == 4, "a table going on to the next page without its header"
     ids = {"phú mỹ": "a", "tân thành": "b"}
     assert fc.commune("Xã Phú Mỹ", ids) == ("a", False) and fc.commune("Phường Tân Thành – 2", ids) == ("b", True) and not fc.commune("Xã Tân Phú Mỹ", ids)[0]
     rounds, points = build.camau_rounds()
