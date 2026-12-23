@@ -1544,13 +1544,15 @@ def test_salt_card_js():
     S.sites.push({ id: "lent", water: { station: "Trần Đề", en: "Hậu River", vi: "sông Hậu", km: 12, borrowed: true }, salinity: {} });
     S.sites.push({ ...S.sites.at(-1), id: "lent2" });
     J.stations = { "Trần Đề": { max: 20, next: 21 } };
+    J.samples.nga_nam = { by: "kg", keep: true, en: "a survey point", vi: "một điểm khảo sát", km: 3, from: "2020-03-01", to: "2020-03-31", ppt: 0.5, url: "k" };
+    J.samples.ox = { by: "siwrp", en: "sampling point at X", vi: "điểm lấy mẫu X", km: 4, from: "2027-02-05", to: "2027-02-05", ppt: 0.2, url: "s" };
     J.samples.lent = { en: "sampling point at Test canal", vi: "điểm lấy mẫu kênh thử", km: 5, from: "2027-02-02", to: "2027-02-04", ppt: 0.1, url: "u" };
     const ctx = load(["money.js", "ahead.js"], { SITES_JSON: S, SALT_NOW: J });
     const at = (id, y, m, d) => ctx.Ahead.now(id, new Date(y, m - 1, d));
     console.log(JSON.stringify({ on: at("tran_de", 2027, 2, 12), last: at("tran_de", 2027, 3, 6), old: at("tran_de", 2027, 3, 7), summer: at("tran_de", 2027, 7, 1),
       none: at("nga_nam", 2027, 2, 12), gap: at("long_phu", 2027, 2, 12), prov: at("ba_tri", 2027, 3, 30), provOld: at("ba_tri", 2027, 3, 31), provOther: at("tran_de", 2027, 3, 30),
       sample: at("vinh_loi", 2027, 3, 6), sampleGone: at("vinh_loi", 2027, 3, 7), sampleEarly: at("vinh_loi", 2027, 2, 3), sampleRiver: at("gia_rai", 2027, 3, 7),
-      lent: at("lent", 2027, 2, 12), lentOnly: at("lent2", 2027, 2, 12) }));
+      lent: at("lent", 2027, 2, 12), lentOnly: at("lent2", 2027, 2, 12), olderSummer: at("nga_nam", 2027, 7, 1), ox: at("ox", 2027, 2, 12), oxGone: at("ox", 2027, 3, 12) }));
     """
     r = node_eval(js)
     on = r["on"]
@@ -1571,6 +1573,13 @@ def test_salt_card_js():
     # a borrowed station: a local sample is the card on its own, and the station's own card and shared text say it is borrowed
     assert r["lent"]["v"] == 0.1 and r["lent"]["title"]["en"] == "Sampling point at Test canal, 5.0 km away" and len(r["lent"]["rows"]) == 1, r["lent"]
     assert r["lentOnly"]["v"] == 21 and "borrowed" in r["lentOnly"]["share"]["en"] and "borrowed" in r["lentOnly"]["note"]["en"], r["lentOnly"]
+    # an older reading is a dated line under the card, never a level: no v, so no coloured salt face and no share
+    for c in (r["none"], r["olderSummer"]):
+        assert c["state"] == "nostation" and "v" not in c and "under 1.5‰" in c["older"]["en"] and "dưới 1,5‰" in c["older"]["vi"], c
+        assert "Read off a map" in c["older"]["en"] and "31 Mar 2020" in c["older"]["en"] and c["src"]["url"] == "k", c
+    assert r["none"]["note"]["en"].startswith("The latest bulletin has no station") and "note" not in r["olderSummer"], r["none"]
+    assert r["ox"]["v"] == 0.2 and r["ox"]["src"]["name"].startswith("Viện Quy hoạch") and "Water Resources Planning" in r["ox"]["share"]["en"], r["ox"]
+    assert r["oxGone"] is None or "v" not in r["oxGone"], r["oxGone"]  # without keep, an old sample is dropped
 
 
 def test_planting_window_stale():
@@ -2414,7 +2423,45 @@ def test_commune_samples():
     communes = {"c": {"lat": 9.55, "lon": 105.59}, "far": {"lat": 11.5, "lon": 106.0}, "own": {"lat": 9.55, "lon": 105.59}}
     picks = {"c": [None, "no main river within 15 km"], "far": [None, "no main river within 15 km"], "own": ["An Định", "Tiền, 1 km"]}
     got = build.for_communes({"samples": {}, "province": []}, communes, picks)["samples"]
-    assert set(got) == {"c"} and got["c"]["km"] <= build.SAMPLE_KM and got["c"]["en"].startswith("sampling point ") and got["c"]["url"].endswith("/download"), got
+    assert set(got) == {"c"} and got["c"]["km"] <= build.SAMPLE_KM and got["c"]["en"].startswith("sampling point ") and got["c"]["url"].endswith("/download") and got["c"]["keep"], got
+
+    # where no canal point reaches, the newest year's highest map, notice or survey reading within PAST_KM; never for a fresh commune
+    at = json.loads((build.RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
+    past = build.past_readings()
+    points = json.loads((build.HERE / "salt_stations.json").read_text(encoding="utf-8"))["points"]
+    name = next(n for n in past if at.get(n, {}).get("from") == "camau_notice"
+                and all(salinity.km_between(at[n]["lat"], at[n]["lon"], p["lat"], p["lon"]) > build.SAMPLE_KM for p in points.values()))
+    here = {"lat": at[name]["lat"], "lon": at[name]["lon"]}
+    got = build.for_communes({"samples": {}, "province": []}, {"o": here, "f": here},
+                             {"o": [None, "no main river within 15 km"], "f": [None, match_salt.FRESH_WHY[0] + " reach"]})["samples"]
+    assert set(got) == {"o"} and got["o"]["by"] == "camau" and got["o"]["keep"] and got["o"]["km"] == 0 and got["o"]["to"].startswith("2026"), got
+
+
+def test_past_readings():
+    """The highest reading of each station's newest year, with where it came from."""
+    past = build.past_readings()
+    notices = json.loads((build.RAW / "salinity_camau_notices.json").read_text(encoding="utf-8"))["notices"]
+    assert past["Hiệp Thành"]["ppt"] == max(m["readings"].get("Hiệp Thành", 0) for m in notices.values()) and past["Hiệp Thành"]["by"] == "camau"
+    assert past["KG2020-02"]["by"] == "kg" and past["KG2020-02"]["to"].startswith("2020")
+
+
+def test_siwrp_water():
+    """The planning institute's bulletins: 2026 monitoring issues only, and only the measured table (g/L) with its day."""
+    import fetch_siwrp as fs
+    base = "https://siwrp.org.vn/admin/upload/"
+    page = "".join(f'href="{base}{n}.pdf"' for n in ("07-BT_OMXN_tuan_07_2026_gsdb_signed", "08-BT_OMXN_tuan_08_2026_db_signed",
+                                                    "07-BT_NMT_tuan_07_2026_gsdb_signed", "07-BT_OMXN_tuan_07_2025_gsdb"))
+    assert fs.parse_index(page) == [base + "07-BT_OMXN_tuan_07_2026_gsdb_signed.pdf"]
+    measured = [["TT", "Ký hiệu", "pH", "Nhiệt độ", "Độ mặn"], ["", "", "", "℃", "g/L"], ["1", "OX1 (Cống KH8-Đ)", "7,10", "32,3", "0,20"]]
+    forecast = [["TT", "Ký hiệu", "DO"], ["1", "OX1", "9,99", "9,99", "9,99"]]
+    got = fs.parse_measured("Đợt đo ngày 02/5/2026", [measured, forecast])
+    assert got == {"from": "2026-05-02", "to": "2026-05-02", "ppt": {"OX01": 0.2}}, got
+    try:
+        fs.parse_measured("Đợt đo ngày 02/5/2026", [forecast])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a bulletin without a measured table must not read as a round")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,88 @@
+{
+ "rounds": [
+  {
+   "by": "siwrp",
+   "url": "https://siwrp.org.vn/admin/upload/01-BT_OMXN_tuan_01_2026_gsdb_signed.pdf",
+   "from": "2026-03-19",
+   "to": "2026-03-19",
+   "ppt": {
+    "OX01": 0.1,
+    "OX02": 0.1,
+    "OX03": 0.1,
+    "OX04": 0.1,
+    "OX05": 0.1,
+    "OX06": 0.1,
+    "OX07": 0.1,
+    "OX08": 0.1,
+    "OX09": 0.1,
+    "OX10": 0.1,
+    "OX11": 0.1,
+    "OX12": 0.1,
+    "OX13": 0.1
+   }
+  },
+  {
+   "by": "siwrp",
+   "url": "https://siwrp.org.vn/admin/upload/03-BT_OMXN_tuan_03_2026_gsdb_signed.pdf",
+   "from": "2026-04-01",
+   "to": "2026-04-01",
+   "ppt": {
+    "OX01": 0.2,
+    "OX02": 0.2,
+    "OX03": 0.2,
+    "OX04": 0.2,
+    "OX05": 0.2,
+    "OX06": 0.2,
+    "OX07": 0.2,
+    "OX08": 0.2,
+    "OX09": 0.2,
+    "OX10": 0.2,
+    "OX11": 0.1,
+    "OX12": 0.1,
+    "OX13": 0.2
+   }
+  },
+  {
+   "by": "siwrp",
+   "url": "https://siwrp.org.vn/admin/upload/05-BT_OMXN_tuan_05_2026_gsdb_signed.pdf",
+   "from": "2026-04-16",
+   "to": "2026-04-16",
+   "ppt": {
+    "OX01": 0.2,
+    "OX02": 0.2,
+    "OX03": 0.2,
+    "OX04": 0.2,
+    "OX05": 0.2,
+    "OX06": 0.2,
+    "OX07": 0.2,
+    "OX08": 0.2,
+    "OX09": 0.2,
+    "OX10": 0.2,
+    "OX11": 0.1,
+    "OX12": 0.2,
+    "OX13": 0.2
+   }
+  },
+  {
+   "by": "siwrp",
+   "url": "https://siwrp.org.vn/admin/upload/07-BT_OMXN_tuan_07_2026_gsdb_signed.pdf",
+   "from": "2026-05-02",
+   "to": "2026-05-02",
+   "ppt": {
+    "OX01": 0.2,
+    "OX02": 0.2,
+    "OX03": 0.2,
+    "OX04": 0.2,
+    "OX05": 0.2,
+    "OX06": 0.2,
+    "OX07": 0.3,
+    "OX08": 0.3,
+    "OX09": 0.2,
+    "OX10": 0.2,
+    "OX11": 0.2,
+    "OX12": 0.2,
+    "OX13": 0.2
+   }
+  }
+ ]
+}

@@ -11,6 +11,7 @@ const Ahead = (() => {
   /* "1–10 Jun" / "28 May–3 Jun"; Vietnamese "1–10/6" / "28/5–3/6" */
   const span = (a, b, vi) => {
     const [, m1, d1] = ymd(a), [, m2, d2] = ymd(b);
+    if (a === b) return vi ? `${d1}/${m1}` : `${d1} ${MON[m1 - 1]}`;
     if (vi) return m1 === m2 ? `${d1}–${d2}/${m2}` : `${d1}/${m1}–${d2}/${m2}`;
     return m1 === m2 ? `${d1}–${d2} ${MON[m2 - 1]}` : `${d1} ${MON[m1 - 1]}–${d2} ${MON[m2 - 1]}`;
   };
@@ -102,25 +103,46 @@ const Ahead = (() => {
   const utc = (today) => Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   /* the newest still-valid province forecast for this area */
   const provFor = (J, id, t) => { const age = (p) => t - Date.parse(p.date); return (J.province || []).filter((p) => p.areas.includes(id) && age(p) >= 0 && age(p) <= PROV_DAYS * 864e5).sort((a, b) => age(a) - age(b))[0] || null };
-  /* A water sample taken in the last SAMPLE_DAYS (J.samples, the irrigation institute) joins the bulletin card, or is the card where there is no current bulletin reading. */
+  /* who measured a J.samples entry (its "by"; none is Viện Kỹ thuật Biển). canal: sampled again and again, so a recent one is current water. */
+  const BY = {
+    icoe: { canal: true, name: "Viện Kỹ thuật Biển", en: "Institute of Coastal and Offshore Engineering" },
+    siwrp: { canal: true, name: "Viện Quy hoạch Thủy lợi miền Nam", en: "Southern Institute of Water Resources Planning" },
+    namb: { name: "Đài Khí tượng Thủy văn Nam Bộ", en: "Southern Regional Hydro-Meteorological Station" },
+    camau: { name: "Chi cục Thủy sản Cà Mau", en: "Cà Mau Fisheries Sub-department" },
+    kg: { name: "Sustainable Environment Research (2022)", en: "a published 2020 survey" }
+  };
+  const whose = (by, vi) => (vi ? (by === BY.kg ? "một khảo sát năm 2020 đã công bố" : by.name) : by === BY.kg ? by.en : `the ${by.en}`);
+  /* A reading that is not current water (an old sample, or a map, notice or survey): a dated line under the card, never a level or a score. */
+  function older(card, s, by, province) {
+    const val = both((vi) => (s.by === "kg" && s.ppt <= 1.5 ? (vi ? "dưới 1,5‰" : "under 1.5‰") : num(s.ppt, vi) + "‰"));
+    const text = both((vi) => { const v = val[vi ? "vi" : "en"], when = span(s.from, s.to, vi) + (vi ? "/" : " ") + s.to.slice(0, 4), rough = s.by !== "kg" ? "" : vi ? " Đọc từ bản đồ, sai khoảng 2‰." : " Read off a map, about 2‰ either way.";
+      const away = s.km < 1 ? (vi ? "gần đây" : "nearby") : vi ? `cách khoảng ${num(s.km, true)} km` : `about ${num(s.km)} km away`;  // a commune-centre position can sit on the commune's own
+      return vi
+        ? `${by.canal ? "Mẫu nước cũ" : `Số đo cũ, cao nhất còn lưu của năm ${s.to.slice(0, 4)}`}: ${v}, ${s.vi}, ${away}, ${when}, của ${whose(by, true)}.${rough} Đo tại điểm đó, không phải ruộng của bạn.`
+        : `${by.canal ? "Older sample" : `Older reading, the highest on file for ${s.to.slice(0, 4)}`}: ${v}, ${s.en}, ${away}, ${when}, by ${whose(by, false)}.${rough} It is from that point, not your field.` });
+    return { ...(card || { state: "nostation", province }), src: { url: s.url, name: by.name }, older: text };
+  }
+  /* A canal sample taken in the last SAMPLE_DAYS (J.samples) joins the bulletin card, or is the card where there is no current bulletin reading. */
   function now(id, today = new Date()) {
     const J = typeof SALT_NOW !== "undefined" && SALT_NOW, card = bulletin(id, today);
     const s = J && (J.samples || {})[id], t = utc(today), age = s ? t - Date.parse(s.to) : -1;
-    if (age < 0 || age > SAMPLE_DAYS * 864e5) return card;
-    const val = both((vi) => num(s.ppt, vi) + "‰"), when = both((vi) => span(s.from, s.to, vi)), src = { url: s.url, name: "Viện Kỹ thuật Biển" };
-    const by = both((vi) => vi ? "Mẫu nước của Viện Kỹ thuật Biển, vài tuần mới lấy một lần." : "Water sample by the Institute of Coastal and Offshore Engineering, taken every few weeks.");
+    if (age < 0) return card;
+    const by = BY[s.by || "icoe"];
+    if (!by.canal || age > SAMPLE_DAYS * 864e5) return s.keep && !(card && card.state === "on") ? older(card, s, by, provFor(J, id, t)) : card;
+    const val = both((vi) => num(s.ppt, vi) + "‰"), when = both((vi) => span(s.from, s.to, vi)), src = { url: s.url, name: by.name };
+    const who = both((vi) => vi ? `Mẫu nước của ${by.name}, vài tuần mới lấy một lần.` : `Water sample by the ${by.en}, taken every few weeks.`);
     if (card && card.state === "on" && !(card.a && card.a.borrowed)) {  // a local sample replaces a borrowed station's figure
       const k = both((vi) => vi ? `Đo tại ${s.vi}, cách ${num(s.km, true)} km, ${when.vi}` : `Measured at ${s.en}, ${num(s.km)} km away, ${when.en}`);
       return { ...card, v: Math.max(card.v, s.ppt), rows: [...card.rows, { k, v: val }], src,
-        note: both((vi) => `${card.note[vi ? "vi" : "en"]} ${by[vi ? "vi" : "en"]}`),
+        note: both((vi) => `${card.note[vi ? "vi" : "en"]} ${who[vi ? "vi" : "en"]}`),
         share: both((vi) => `${card.share[vi ? "vi" : "en"]} ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}.`) };
     }
     const k = both((vi) => (vi ? `Đo ngày ${when.vi}` : `Measured, ${when.en}`));
     return { state: "on", province: provFor(J, id, t), v: s.ppt, src, rows: [{ k, v: val }],
       title: both((vi) => (vi ? `${s.vi[0].toUpperCase() + s.vi.slice(1)}, cách ${num(s.km, true)} km` : `${s.en[0].toUpperCase() + s.en.slice(1)}, ${num(s.km)} km away`)),
       note: both((vi) => { const gone = card && card.state === "old" && J.areas[id] ? card.note[vi ? "vi" : "en"] + " " : "";  // a river station is matched here too: say its bulletin is not current
-        return `${gone}${by[vi ? "vi" : "en"]} ${vi ? "Đây là nước tại điểm lấy mẫu, không phải ruộng của bạn." : "This is the water at the sampling point, not your field."}` }),
-      share: both((vi) => `${vi ? "Độ mặn tại" : "Salt at"} ${vi ? s.vi : s.en}. ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}. ${vi ? "Mẫu nước của Viện Kỹ thuật Biển." : "Sample by the Institute of Coastal and Offshore Engineering."}`) };
+        return `${gone}${who[vi ? "vi" : "en"]} ${vi ? "Đây là nước tại điểm lấy mẫu, không phải ruộng của bạn." : "This is the water at the sampling point, not your field."}` }),
+      share: both((vi) => `${vi ? "Độ mặn tại" : "Salt at"} ${vi ? s.vi : s.en}. ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}. ${vi ? `Mẫu nước của ${by.name}.` : `Sample by the ${by.en}.`}`) };
   }
   function bulletin(id, today) {
     const J = typeof SALT_NOW !== "undefined" && SALT_NOW;

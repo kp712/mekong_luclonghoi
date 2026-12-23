@@ -1070,18 +1070,36 @@ def salt_wet():
     return {k: rule[k] for k in ("months", "km", "source")}
 
 
-SAMPLE_KM = 10  # a commune with no station of its own water shows the sample from a point this near (Ken, 23 Dec 2026)
+SAMPLE_KM = 15  # a commune with no station of its own water shows the sample from a canal point this near (Ken, 23 Dec 2026)
+PAST_KM = 10  # where nothing newer exists, an older map, notice or survey reading this near (Ken, 23 Dec 2026)
+PAST_READINGS = (("salinity_namb_maps.json", "maps", "namb"), ("salinity_camau_notices.json", "notices", "camau"),
+                 ("salinity_kg_survey_2020.json", "surveys", "kg"))
+
+
+def past_readings():
+    """{station: the highest reading of its newest year} over the Nam Bộ maps, Cà Mau notices and the Kiên Giang survey."""
+    best = {}
+    for file, key, by in PAST_READINGS:
+        for m in json.loads((RAW / file).read_text(encoding="utf-8"))[key].values():
+            for name, v in m["readings"].items():
+                r = {"by": by, "from": m["period"][0], "to": m["period"][1], "ppt": v, "url": m["urls"][0]}
+                if name not in best or (r["to"][:4], v) > (best[name]["to"][:4], best[name]["ppt"]):
+                    best[name] = r
+    return best
 
 
 def salt_samples(sites, areas, rounds):
-    """Each listed area's newest water sample at its irrigation-institute point (salt_stations.json "institute")."""
+    """Each listed area's newest water sample at its canal point (salt_stations.json). by: who sampled, absent for Viện Kỹ thuật
+    Biển; keep: show it as an older reading once it is too old to count as current."""
     out = {}
     for s in sites:
         a = areas.get(s["id"])
         r = a and max((r for r in rounds if a["point"] in r["ppt"]), key=lambda r: r["to"], default=None)
         if r:
             out[s["id"]] = {"en": a["en"], "vi": a["vi"], "km": round(salinity.km_between(s["lat"], s["lon"], a["lat"], a["lon"]), 1),
-                            "from": r["from"], "to": r["to"], "ppt": r["ppt"][a["point"]], "url": f"https://marinemekong.com/forecast-bulletins/{r['bulletin']}/download"}
+                            "from": r["from"], "to": r["to"], "ppt": r["ppt"][a["point"]],
+                            "url": r.get("url") or f"https://marinemekong.com/forecast-bulletins/{r['bulletin']}/download",
+                            **{k: v for k, v in (("by", r.get("by")), ("keep", a.get("keep"))) if v}}
     return out
 
 
@@ -1094,28 +1112,43 @@ def moved_to(sites, communes):
 def for_communes(now, communes, picks):
     """salt_now's water samples and province forecasts are listed per old area: the communes of a district matched to it get them too
     (commune_salt.json "why"), a sample with its distance to the commune. A commune with no station on its own water (none, or
-    a borrowed one) and no district sample gets the sample of the nearest measured institute point within SAMPLE_KM."""
+    a borrowed one) and no district sample gets the sample of the nearest measured canal point within SAMPLE_KM. A commune with no
+    station and not fresh gets, where no current sample exists, the newest year's reading: that sample, or a map, notice or survey
+    reading within PAST_KM."""
     areas = {i: why.split(": ")[1].split(";")[0] for i, (_, why) in picks.items() if why.startswith("district already matched: ")}
-    point = json.loads((HERE / "salt_stations.json").read_text(encoding="utf-8"))["institute"]
+    listed = json.loads((HERE / "salt_stations.json").read_text(encoding="utf-8"))
+    point, points = listed["institute"], listed["points"]
     for i, a in areas.items():
         if a in now["samples"]:
-            now["samples"][i] = dict(now["samples"][a], km=round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], point[a]["lat"], point[a]["lon"]), 1))
-    rounds = json.loads((RAW / "institute_water.json").read_text(encoding="utf-8"))["rounds"]
-    points = json.loads((HERE / "salt_stations.json").read_text(encoding="utf-8"))["points"]
+            now["samples"][i] = dict(now["samples"][a], km=round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], point[a]["lat"], point[a]["lon"]), 1),
+                                     **({} if picks[i][0] else {"keep": True}))
+    rounds = [r for f in ("institute_water.json", "siwrp_water.json") for r in json.loads((RAW / f).read_text(encoding="utf-8"))["rounds"]]
     newest = {p: max(r["to"] for r in rounds if p in r["ppt"]) for p in points if any(p in r["ppt"] for r in rounds)}
-    lately = str(date.fromisoformat(max(newest.values())) - timedelta(days=30))  # the app hides older samples
-    near = {}
+    lately = str(date.fromisoformat(max(newest.values())) - timedelta(days=30))  # the app counts older samples as not current
+    past = past_readings()
+    stations = json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
+    past = {n: r for n, r in past.items() if stations.get(n, {}).get("from") in salinity.WINDOW_FROM}
+    near, older = {}, {}
     for i, (station, why) in picks.items():
         if i in now["samples"] or (station and match_salt.BORROWED not in why):
             continue
         at = communes[i]
-        close = [(newest[p] < lately, salinity.km_between(at["lat"], at["lon"], points[p]["lat"], points[p]["lon"]), p) for p in newest]
-        close = [x for x in close if x[1] <= SAMPLE_KM]
-        if close:
-            p = min(close)[2]
+        dist = lambda p: salinity.km_between(at["lat"], at["lon"], p["lat"], p["lon"])
+        keep = not station and not why.startswith(match_salt.FRESH_WHY)
+        canal = min(((newest[p] < lately, dist(points[p]), p) for p in newest if dist(points[p]) <= SAMPLE_KM), default=None)
+        seen = min(((-int(past[n]["to"][:4]), dist(stations[n]), n) for n in past if dist(stations[n]) <= PAST_KM), default=None) if keep else None
+        if seen and (not canal or (canal[0] and seen[:2] < (-int(newest[canal[2]][:4]), canal[1]))):
+            _, km, n = seen
+            name = n.split(" (")[0]
+            en, vi = {"namb": (f"{name} measuring point", f"điểm đo {name}"), "camau": (f"shrimp-farming water point {name}", f"điểm lấy nước nuôi tôm {name}"),
+                      "kg": ("a survey point", "một điểm khảo sát")}[past[n]["by"]]
+            older[i] = dict(past[n], en=en, vi=vi, km=round(km, 1), keep=True)
+        elif canal:
+            p = canal[2]
             a = points[p]
-            near[i] = {"point": p, "lat": a["lat"], "lon": a["lon"], "en": f"sampling point at {a['en']}", "vi": f"điểm lấy mẫu {a['name']}"}
+            near[i] = {"point": p, "lat": a["lat"], "lon": a["lon"], "en": f"sampling point at {a['en']}", "vi": f"điểm lấy mẫu {a['name']}", "keep": keep}
     now["samples"].update(salt_samples([dict(communes[i], id=i) for i in near], near, rounds))
+    now["samples"].update(older)
     now["province"] = [dict(p, areas=p["areas"] + [i for i, a in areas.items() if a in p["areas"]]) for p in now["province"]]
     return now
 
