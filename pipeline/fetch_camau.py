@@ -43,14 +43,18 @@ def parse_measured(text, tables):
     join = r"\s*(?:và|,|-|–)\s*(?:ngày\s+)?"  # "29 và 30/11/2026" or, across months, "30/11 và 01/12/2026"
     day = re.search(rf"ngày\s+(\d{{1,2}})(?:/(\d{{1,2}})(?:/\d{{4}})?(?={join}))?(?:{join}(\d{{1,2}}))?/(\d{{1,2}})/(\d{{4}})",
                     unicodedata.normalize("NFC", text))
-    ppt = {}
+    ppt, salt, place, width = {}, None, None, 0
     for table in tables:
         head = [unicodedata.normalize("NFC", " ".join((c or "").split())) for c in (table[0] if table else [])]
-        salt = next((j for j, c in enumerate(head) if "mặn" in c), None)
-        place = next((j for j, c in enumerate(head) if c.startswith("Xã")), None)
-        if salt is None or place is None:  # the advice tables carry no salinity
-            continue
-        for row in table[1:]:
+        rows = table
+        if len(head) != width or not head[0].isdigit():  # else the last measured table goes on, its header not repeated
+            salt = next((j for j, c in enumerate(head) if "mặn" in c), None)
+            place = next((j for j, c in enumerate(head) if c.startswith("Xã")), None)
+            width, rows = 0, table[1:]
+            if salt is None or place is None:  # the advice tables carry no salinity
+                continue
+            width = len(head)
+        for row in rows:
             cells = [" ".join((c or "").split()) for c in row]
             if len(cells) > salt and cells[0].isdigit():  # read by the header's column, so a blank cell raises here
                 key = unicodedata.normalize("NFC", f"{cells[1]}|{cells[place]}")
