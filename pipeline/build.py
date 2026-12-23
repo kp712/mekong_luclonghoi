@@ -1026,7 +1026,7 @@ def commune_places(rotations):
     SoilGrids soil, salt from its station in commune_salt.json (Ken approved the list, 23 Dec 2026) or none. No satellite greenness,
     no IMERG rain check. Where no salt has been reported to reach (match_salt.FRESH_WHY), the water counts as fresh (level low,
     no salt months, "inland": Ken, 23 Dec) and no rotation that needs brackish water is offered.
-    "flood_months": the months a quarter of its rice land is usually under water (None: too little rice to judge).
+    "flood_months": the months a quarter of its rice land is usually under water (None: the maps cannot judge, floods.py).
     build() writes each to COMMUNE_DIR."""
     outlines = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))
     communes, arcs = outlines["communes"], outlines["arcs"]
