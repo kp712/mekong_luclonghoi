@@ -13,7 +13,7 @@ Plan doc: https://claude.ai/artifact/7GK4FrjVSczebJ9JxJoxFR . One PR per stage, 
 Plan doc: https://claude.ai/artifact/E4nE45QDwA2igPYkCJ2XGW (approved). In this order:
 1. Salt card (done: `plans/2026-12-22-salt-card.md`). Open: weekly province forecast, drafted by Claude and approved by Ken before it goes live (`pipeline/province_forecast.json`, empty so far).
 2. Every Mekong Delta commune on the map, aimed for February: flood months fitted into crop plans first (done: the two-crop plan in flood communes, `research/flood-calendar.md`; high-salt communes have their own calendars; year-round water gets no flood advice). Build plan: `plans/2026-12-22-commune-map.md` (waiting on the flood cut-off).
-3. Next crop and sowing date, early March.
+3. Next crop and sowing date (done: a card on Season and a line on Today, `plans/2026-12-23-next-crop.md`; add summer-autumn 2027 official dates to `pipeline/planting_windows.json` once published).
 
 ## Salt station records (22 Dec)
 - `research/salt-stations.md` lists the networks and where their records are. The irrigation institute's samples are in (Ngã Năm, Vĩnh Lợi, Giá Rai; `pipeline/fetch_institute.py`). Not yet seen: the daily GitHub run reaching marinemekong.com (first run 23 Dec). The Tiền Giang company's daily report is collected (`data/raw/tiengiang_water.json`, shown nowhere until Tiền Giang places are in the app; first GitHub run not yet seen). The other networks are not in the app.

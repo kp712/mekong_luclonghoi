@@ -573,6 +573,17 @@ const CHECKS = [
     await toMore(page, 'data'); await page.waitForSelector('[data-zoom=ahead]'); await gone('the data page');
     await toStep(page, 1); await gone('step 1');
   } },
+  { name: 'nextcrop', async run({ page, url }) {
+    await page.clock.setFixedTime(new Date(2027, 5, 10, 9));   // June: Trần Đề is salty into June, so the April rice moves to July, under 30 days away
+    await toCards(page, url); await page.reload(); await page.waitForSelector('body.dv-on');
+    const line = await page.locator('.t-nxl').innerText(); assert(/Gieo sạ|Thả giống|đo độ mặn|an toàn/.test(line), 'Today line: ' + line);
+    await page.locator('.t-nxl').click(); await page.waitForSelector('.t-next');
+    let t = await page.locator('.t-next').innerText(); assert(t.includes('Vụ tới') && /1‰/.test(t), 'card (vi): ' + t);
+    await page.locator('#lEn').click(); await page.waitForFunction(() => /Next crop/.test((document.querySelector('.t-next') || {}).textContent || ''), null, { timeout: 8000 });
+    t = await page.locator('.t-next').innerText(); assert(t.includes('Next crop') && /below 1‰/.test(t) && /Sow:/.test(t), 'card (en): ' + t);
+    await page.setViewportSize({ width: 320, height: 640 }); await page.waitForTimeout(300);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Season screen at 320 px');
+  } },
   { name: 'folds-no-storage', async run({ page, url, errs }) {
     await page.addInitScript(() => { const boom = () => { throw new Error('blocked') }; Storage.prototype.getItem = boom; Storage.prototype.setItem = boom; });
     await home(page, url);
