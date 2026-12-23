@@ -234,6 +234,17 @@ const CHECKS = [
     assert((await page.locator('.t-page').innerText()).includes('Đã gặt chưa?'), 'no "harvested yet?" question');
     assert(!/Thu hoạch lúa/.test(await page.locator('.t-todo').innerText()), 'a past harvest is still listed');
   } },
+  { name: 'flood-today', async run({ page, url }) {   // Today's flood warning reads the same shifted months as the month table
+    await page.clock.setFixedTime(new Date(2026, 11, 23, 9));
+    const warning = async (id) => {
+      await home(page, url + '?f=' + id); await page.evaluate((id) => { localStorage.clear(); localStorage.setItem('mre-farm', JSON.stringify({ fields: [{ id: 'x', name: 'x', site: id, rot: 'rice3', size: 1 }], sel: 'x' })) }, id);
+      await page.reload(); await page.waitForSelector('.t-page', { state: 'attached', timeout: 30000 }); await page.waitForTimeout(800);
+      return page.locator('.t-page .dv-flood').allInnerTexts();
+    };
+    assert.deepStrictEqual(await warning('VNM.012.002'), [], 'warns although the plan waits for the flood');
+    const w = (await warning('VNM.012.009')).join(' ');
+    assert(/ngập vào T10,/.test(w), 'wrong months in the warning: ' + w);
+  } },
   { name: 'create', async run({ page, url }) {
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
     const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(120); };   // the form moves focus to the name 40 ms after opening: a fill that lands in that gap goes to the wrong box
