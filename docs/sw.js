@@ -1,12 +1,13 @@
 /* sw.js: the app works with no signal in the field.
    - On the first visit it saves the app and its data (PRECACHE, about 0.9 MB compressed).
-   - A commune's file (data/communes/) is saved when the farmer first picks it, and kept across app versions.
+   - A commune's file (data/communes/) is saved when the farmer first picks it, the picker map's (data/basemap.json) when the map is
+     first opened; both are kept across app versions.
    - App files and data are served from that saved copy at once and refreshed in the background, so a new version
      shows the next time the app is opened, with no prompt. The salt readings (data/salt_now.json) ask the network first.
    - Map tiles (the saved Sóc Trăng tiles and the online imagery) are kept as the farmer views them, up to TILE_MAX.
    - Anything else (place search, live weather) goes to the network as before.
    pipeline/test_build.py checks that PRECACHE lists every local file index.html loads, and that each one exists. */
-const CACHE = "mre-app-60", TILES = "mre-tiles-1", COMMUNES = "mre-communes-1", TILE_MAX = 1500;
+const CACHE = "mre-app-61", TILES = "mre-tiles-1", COMMUNES = "mre-communes-1", TILE_MAX = 1500;
 const PRECACHE = [
   "./",
   "app/app.js",
@@ -49,6 +50,7 @@ const PRECACHE = [
   "app/vn_geo.js",
   "app/vnbtn.js",
   "data/communes.json",
+  "data/oldnames.json",
   "data/provinces.json",
   "data/salt_model.json",
   "data/salt_cells.json",
@@ -86,8 +88,8 @@ self.addEventListener("fetch", (e) => {
   // the saved copy at once (a page address opens the saved app), refreshed in the background for the next open
   const root = new URL("./", self.location).pathname;  // only the app page shares the "./" key; other pages keep their own
   const key = r.mode === "navigate" && (u.pathname === root || u.pathname === root + "index.html") ? "./" : r;
-  // a commune's file stays across app versions (an update must not strand a saved field offline)
-  const store = u.pathname.includes("/data/communes/") ? COMMUNES : CACHE;
+  // a commune's file stays across app versions (an update must not strand a saved field offline), as does the picker map's
+  const store = /\/data\/(communes\/|basemap\.json)/.test(u.pathname) ? COMMUNES : CACHE;
   e.respondWith(caches.open(store).then((c) => c.match(key, { ignoreSearch: key === "./" }).then((hit) => {
     const net = fetch(r).then((res) => { if (res.ok || res.type === "opaque") c.put(key, res.clone()); return res; });  // opaque: the Google Fonts stylesheet is a no-cors request
     if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
