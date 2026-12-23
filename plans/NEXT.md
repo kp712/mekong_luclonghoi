@@ -12,7 +12,7 @@ Plan doc: https://claude.ai/artifact/7GK4FrjVSczebJ9JxJoxFR . One PR per stage, 
 ## Salt now, communes, next crop (Ken, 22 Dec 2026)
 Plan doc: https://claude.ai/artifact/E4nE45QDwA2igPYkCJ2XGW (approved). In this order:
 1. Salt card (done: `plans/2026-12-22-salt-card.md`). Open: weekly province forecast, drafted by Claude and approved by Ken before it goes live (`pipeline/province_forecast.json`, empty so far).
-2. Every Mekong Delta commune on the map, aimed for February: flood months fitted into crop plans first. Build plan: `plans/2026-12-22-commune-map.md` (waiting on the flood cut-off).
+2. Every Mekong Delta commune on the map, aimed for February: flood months fitted into crop plans first (done: the two-crop plan in flood communes, `research/flood-calendar.md`; not done, on purpose: the 4 communes flooded into December, and the high-salt communes flooded into November). Build plan: `plans/2026-12-22-commune-map.md` (waiting on the flood cut-off).
 3. Next crop and sowing date, early March.
 
 ## Salt station records (22 Dec)
