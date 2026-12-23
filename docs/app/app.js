@@ -154,7 +154,7 @@ n.forEach(x => { const r = out[out.length - 1]; if (r && x === r[1] + 1) r[1] = 
 return out.map(([a, b]) => a === b ? a : b === a + 1 ? `${a},${b}` : `${a}–${b}`).join(",") };
 /* "–" where the reports show no 4‰ months; "none reported" past the farthest salt (no station); "no data" where nothing speaks for the place */
 const saltRuns = v => v.salt.length ? runsText(v.salt.map(m => m - 1)) : v.inland ? t("saltNone") : v.level === "unknown" ? t("noSaltData") : "–";
-const cite = ids => ids && ids.length ? `<a class="cite" href="#src-${ids[0] + 1}" data-src="${ids[0] + 1}">[${ranges(ids)}]</a>` : "";
+const cite = ids => ids && ids.length ? `<a class="cite" href="#src-${ids[0] + 1}" data-src="${ids[0] + 1}" data-all="${ids.map(i => i + 1)}">[${ranges(ids)}]</a>` : "";
 const siteById = id => DATA.sites.find(s => s.id === id);
 
 /* line icons (the illustrated Draft 3 sprites are dropped) */
@@ -400,7 +400,7 @@ Object.assign(STR.en, {
   wfFewMach: "Few people but machines: rice can be done by machine; melon and chilli still need picking by hand.",
   wfPen: (p) => p > 0 ? `Other crops (melon, maize, chilli) need much hand work, so their scores drop by ${p.toFixed(1)} point (team estimate).` : "Enough hands for other crops: no score is taken off.",
   fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "The other two seasons (optional)", fSaved: "Field saved. Now pick a rotation.", fWk: "Weeks until harvest (optional)", fWkNo: "Not sure", fWkU: "weeks", fNowS: "What are you growing now?", setT: "Settings", mapRegion: "Map of the Mekong Delta coast", langG: "Language", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
-  s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4WaitSalt: "Wait for fresher water before sowing", s4WaitFlood: "Wait for the flood to pass", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], savedPlan: "Plan saved as a text file. Send it on Zalo or keep it.", savedPrint: "Plan saved. Open the file: it asks to print or save as PDF."
+  s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4WaitSalt: "Wait for fresher water before sowing", s4WaitFlood: "Wait for the flood to pass", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", s4Full: "Money is for a full year of the plan; your first year has fewer crops.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], savedPlan: "Plan saved as a text file. Send it on Zalo or keep it.", savedPrint: "Plan saved. Open the file: it asks to print or save as PDF."
 });
 Object.assign(STR.vi, {
   riceUpland: "Lúa + cây màu", seasH: "Bạn đang trồng gì? Chạm chọn cho từng vụ",
@@ -414,7 +414,7 @@ Object.assign(STR.vi, {
   wfFewMach: "Ít người nhưng có máy: lúa làm bằng máy được; dưa, ớt vẫn phải hái tay.",
   wfPen: (p) => p > 0 ? `Cây màu (dưa, bắp, ớt) cần nhiều công tay, nên điểm cây màu bị trừ ${p.toFixed(1).replace(".", ",")} điểm (ước tính của nhóm).` : "Đủ sức làm cây màu: không trừ điểm.",
   fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fSaved: "Đã lưu ruộng. Giờ chọn luân canh.", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
-  s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4WaitSalt: "Chờ nước bớt mặn rồi mới gieo", s4WaitFlood: "Chờ lũ rút", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
+  s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4WaitSalt: "Chờ nước bớt mặn rồi mới gieo", s4WaitFlood: "Chờ lũ rút", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", s4Full: "Tiền tính cho một năm đủ các vụ; năm đầu của bạn ít vụ hơn.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
 });
 const SEAS_OPTS = ["R", "S", "U", "-"];
 const SEAS_OF = { rice3: ["R", "R", "R"], rice2: ["R", "R", "-"], rice_shrimp: ["S", "S", "R"], rice_upland: ["R", "U", "R"] };
@@ -467,7 +467,7 @@ const checksHTML = (xs) => xs.length ? `<ul class="sz-checks">${xs.map(x => `<li
 /* a size typed in ha, or with "công" (1 công = 1/10 ha) */
 /* "1,5 ha 20 công" adds up to 3,5 ha (it used to read 0,15); a bare number is ha */
 const parseHa = (v) => { const m = [...String(v || "").toLowerCase().replace(/,/g, ".").matchAll(/(\d+(?:\.\d+)?|\.\d+)\s*(ha|c[oô]ng)?/g)]; if (!m.length) return NaN; return m.reduce((a, [, n, u]) => a + (u && u[0] === "c" ? +n / 10 : +n), 0) };
-const sizeEcho = ha => { const vi = lang === "vi"; return ha > 0 ? `= ${num(Math.round(ha * 1000) / 1000)} ha = ${num(Math.round(ha * 100) / 10)} công` : vi ? "Bỏ trống: số tiền sẽ hiện theo công (1/10 ha)." : "Left empty: money shows per công (1/10 ha)." };
+const sizeEcho = ha => { const vi = lang === "vi"; return ha > 0 ? `= ${num(Math.round(ha * 1000) / 1000)} ha = ${num(Math.round(ha * 100) / 10)} công` : vi ? "Bỏ trống: số tiền sẽ tính cho 1 ha." : "Left empty: money is shown for 1 ha." };
 function sizeCheck(ha) {
   const vi = lang === "vi";
   if (!(ha > 0)) return null;
@@ -734,7 +734,7 @@ const v = V(site), vw = mode === "latest" ? site : v;
 const cards = ranked();
 if (!cards.length) return;
 const plan = (cards.find(x => x.c.id === planId) || cards[0]).c;
-const all = ({ c }) => c.risks.concat(c.gaps).map(pick);
+const all = ({ c }) => c.risks.concat(c.gaps).filter(x => !/\(NDVI\)/.test(x.en || "")).map(pick);   /* a data note stays in the card, not in the warning box on top */
 const common = cards.length > 1 ? all(cards[0]).filter(x => cards.every(k => all(k).includes(x))) : [];
 $("#common").hidden = !common.length; $("#common").textContent = common.length ? `${t("allOptions")} ${common.join(" ")}` : "";
 const before = {};
@@ -745,7 +745,7 @@ $("#cards").innerHTML = cards.map(({ c, s, fl: wet }, i) => {
 const pickCrop = c.choices && c.choices.length > 1 ? `<div class="crop-pick" role="group" aria-label="${t("cropPick")}"><span>${t("cropPick")}</span>${c.choices.map(x => `<button type="button" data-crop="${x}" aria-pressed="${x === c.crop}">${esc(pick(DATA.resources[x].name))}</button>`).join("")}</div>` : "";
 const risks = c.risks.concat(c.gaps).filter(x => !common.includes(pick(x)));
 const fl = fieldLine(c), sc = Math.max(0, s);
-const face = c.risks.filter(x => !common.includes(pick(x))).slice(0, 3), before = c.id === plan.id && face.length;   // the plan card shows up to 3 plain risks on its face; gaps and the rest stay in the fold
+const face = c.risks.filter(x => !common.includes(pick(x)) && !/\(NDVI\)/.test(x.en || "")).slice(0, 3), before = c.id === plan.id && face.length;   // the plan card shows up to 3 plain risks on its face; gaps and the rest stay in the fold
 return `<article data-plan="${c.id}" class="card ${i === 0 && !c.not_here ? "best" : ""} ${c.id === plan.id ? "isplan" : ""} ${c.id === cur ? "isnow" : ""} ${c.not_here ? "nothere" : ""}" data-id="${c.id}">
 <div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon${c.confidence === "low" ? " low" : ""}">${t(c.confidence === "low" ? "bestLow" : "best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}${wet.length ? `<span class="tag warn flood">${t("floodTag")(floodText(wet))}</span>` : ""}${floodSown(site, c, isDyked()).length ? `<span class="tag">${t("floodSown")(floodText(floodSown(site, c, isDyked())))}</span>` : ""}</span></div>
 <h3>${esc(pick(c.name))}</h3>
@@ -811,7 +811,7 @@ const waitKey = (c, r, k) => { const x = c.cells && c.cells[r.from]; return x &&
 function renderPlan(c0) {
 const now = new Date(), m0 = now.getMonth();
 /* the plan starts this month, from the crop in the field now (asked in step 2; season.js) */
-const c = typeof Season !== "undefined" ? Season.windowOf(c0, typeof Dash !== "undefined" && Dash.flowNow ? Dash.flowNow() : null, now, undefined, typeof Dash !== "undefined" && Dash.stepBlock ? Dash.stepBlock(site.id, isDyked(), fieldId) : undefined) : c0;
+const c = typeof Season !== "undefined" ? Season.windowOf(c0, typeof Dash !== "undefined" && Dash.flowNow ? Dash.flowNow(fieldId) : null, now, undefined, typeof Dash !== "undefined" && Dash.stepBlock ? Dash.stepBlock(site.id, isDyked(), fieldId) : undefined) : c0;
 const isWait = r => !!(c.cells && c.cells[r.from] && c.cells[r.from].src === "wait"), isLate = r => !!(c.cells && c.cells[r.from] && c.cells[r.from].late);
 const lab = i => { const d = new Date(now.getFullYear(), m0 + i); return lang === "vi" ? `T${d.getMonth() + 1}/${d.getFullYear()}` : d.toLocaleString("en", { month: "short", year: "numeric" }) };
 const span = (a, b) => a === b ? lab(a) : `${lab(a)} – ${lab(b)}`;
@@ -900,7 +900,7 @@ const need = keys.map(x => `<li><b>${esc(pick(DATA.resources[x] ? DATA.resources
 let money = "";
 if (typeof Cost !== "undefined" && Cost.calc) { const r = Cost.calc(c0 || c), h = Cost.ha ? Cost.ha() : null, k = h || 1;
   if (r.cost || r.profit != null) money = `<div class="s4-money">${r.cost ? `<div class="c"><span>${esc(t("s4Cost"))}</span><b>${esc(Cost.money(r.cost * k))}</b></div>` : ""}${r.profit != null ? `<div class="p"><span>${esc(t("s4Profit"))}</span><b>${esc(Cost.money(r.profit * k))}</b></div>` : ""}
-    ${priceNote("s4-est")}<p class="s4-est">${esc(t("s4Year")(h ? num(h) : null))} · ${esc(t("s4Est"))} ${esc(Cost.machNote ? Cost.machNote() : "")}</p></div>` }
+    ${priceNote("s4-est")}<p class="s4-est">${esc(t("s4Year")(h ? num(h) : null))} · ${esc(t("s4Est"))} ${esc(Cost.machNote ? Cost.machNote() : "")}${c.cells && c.cells.some(x => x.src === "wait" && !x.why) ? " " + esc(t("s4Full")) : ""}</p></div>` }
 el.innerHTML = `<h3 id="s4H" class="s4-h">${esc(t("s4H"))}</h3><ol class="s4-path">${rows}</ol>`;
 /* money and "what to get ready" sit in their own block: under the path, or in the right column on a full screen (side.js) */
 let m4 = document.getElementById("s4m");
@@ -1279,6 +1279,11 @@ const copyB64 = (document.querySelector("#selfCopy") || {}).textContent || "";
 if (window.claude && claude.use) { try { claude.use("downloads").then(d => { dlApi = d }).catch(() => {}) } catch (e) {} }
 /* "Print or save as PDF": a clean copy of the plan as the farmer sees it (Simple or Advanced), light colours,
    one column, no buttons, printed from a hidden frame so the drawer's scroll boxes and columns never cut it. */
+/* the list behind the [n] marks of a printout */
+function printSources(html) {
+  const ns = [...new Set([...html.matchAll(/data-all="([\d,]+)"/g)].flatMap(m => m[1].split(",").map(Number)))].sort((a, b) => a - b);
+  return ns.length ? `<ul class="pd-src">${ns.map(n => { const x = DATA.sources[n - 1]; return `<li>[${n}] ${esc(x.title)}${x.url ? ` · ${esc(x.url)}` : ""}</li>` }).join("")}</ul>` : "";
+}
 function planDocHTML() {
   const v = document.querySelector("#v4"); if (!v) return "";
   const shown = el => !!el && !el.hidden && (el.offsetHeight > 0 || !!el.closest("details.fold"));
@@ -1289,7 +1294,7 @@ function planDocHTML() {
     c.querySelectorAll("details").forEach(d => { const box = document.createElement("div"); box.className = d.className; const sm = d.querySelector(":scope > summary");
       if (sm) { const h = document.createElement("p"); h.className = "pd-sub"; h.textContent = sm.textContent.trim(); box.appendChild(h); sm.remove() }
       while (d.firstChild) box.appendChild(d.firstChild); d.replaceWith(box) });
-    c.querySelectorAll("button, .po-act, input, [data-cost-ha], .cs-ha").forEach(x => x.remove());
+    c.querySelectorAll("button, .po-act, input, [data-cost-ha], .cs-ha, .pz-ask").forEach(x => x.remove());
     return c.outerHTML; }).join("\n");
   const f = fieldId && !exOn ? fields().find(x => x.id === fieldId) : null;
   const sub = [site ? pick(site.name) : "", f ? f.name + (f.size ? ` · ${num(f.size)} ha` : "") : "", new Date().toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB")].filter(Boolean).map(esc).join(" · ");
@@ -1309,10 +1314,11 @@ body { margin: 0; padding: 0; font-family: "Be Vietnam Pro", system-ui, sans-ser
 .pd .calendar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
 .pd #planWarn[hidden] { display: none }
 .pd .pd-sub { margin: 8px 0 6px; font-weight: 700; font-size: 11pt }
+.pd-src { margin: 8px 0 0; padding: 0; list-style: none; font-size: 8.5pt; overflow-wrap: anywhere }
 .print-doc .pd .cite, .print-doc .pd .src, .print-doc .pd .s-src { display: revert !important }   /* sources show in the printed copy */
 .pd .disclaimer, .pd .copy4 { font-size: 8.5pt; color: #44564F }
 </style></head><body class="${document.body.className.split(" ").filter(c => /^lang-/.test(c)).join(" ")} print-doc">
-<header class="pd-head"><h1>${esc(t("step5"))}</h1><p>${sub}</p></header><main id="v4" class="view on pd">${parts}</main></body></html>`;
+<header class="pd-head"><h1>${esc(t("step5"))}</h1><p>${sub}</p></header><main id="v4" class="view on pd">${parts}${printSources(parts)}</main></body></html>`;
 }
 function printPlanDoc() {
   const html = planDocHTML(); if (!html) { window.print(); return }
@@ -1541,6 +1547,7 @@ if (mapOk) {  // re-fit once fonts and the phone area row have their real size, 
   let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(refit, 250) });
 }
 if (!mapOk && has("#hero") && !has("#heroAreas")) { $("#hero").insertAdjacentHTML("beforeend", areaButtons("hero-areas").replace('class="area-list hero-areas"', 'class="area-list hero-areas" id="heroAreas"')); document.body.classList.add("no-map") }
+if (DATA.outlook && DATA.outlook.elnino) mode = "elnino";   /* same default year as the dashboard: El Niño when NOAA's outlook says so */
 applyAll(); restoreField();
 new MutationObserver(ms => ms.forEach(x => x.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true });
 const hash = () => { const h = location.hash; if (h === "#plan-lab") go("lab"); else if (h === "#about") openAbout(); else if (h === "#sources") openSources() };

@@ -650,6 +650,7 @@ body.lang-vi .s-cal .rb .mo, body.lang-vi .z-panel .rb:not(.sm) .mo { font-size:
 .rb-key .rb-kh { flex-basis:100%; font-weight:600; color:var(--ink) }
 .s-cal .rb-key { font-size:.875rem; gap:6px 14px }
 .s-sub.s-yr { display:block }
+p.s-sub { display:block }   /* a sentence with a bold label: flex squeezed the label into a one-word column */
 .s-acts .btn:last-child:nth-child(odd) { grid-column:1 / -1 }
 .dv-s > .s-ask { font-size:1rem; color:var(--ink) }
 .dv-delrow { justify-self:start; min-height:48px; gap:8px; padding:0 16px; color:var(--risk); background:transparent; border-color:color-mix(in srgb, var(--risk) 40%, var(--line-2)) }

@@ -1594,7 +1594,7 @@ def test_salt_card_js():
     assert on["title"]["en"] == "Trần Đề station, Hậu River, 11.6 km away" and on["title"]["vi"] == "Trạm Trần Đề, sông Hậu, cách 11,6 km"
     assert [(x["k"]["en"], x["v"]["en"]) for x in on["rows"]] == [("Highest, 1–10 Feb", "3.2‰"), ("Forecast, 11–20 Feb", "4.5‰"), ("Measured at Test sluice, 2.0 km away, 2–4 Feb", "6.0‰")]
     assert on["note"]["en"].startswith("Official KTTV bulletin of 10 Feb 2027. This is the river or canal at the station, not your field. Water sample by")
-    assert on["share"]["vi"] == "Độ mặn tại trạm Trần Đề (sông Hậu). Cao nhất 1–10/2: 3,2‰. Dự báo 11–20/2: 4,5‰. Bản tin KTTV ngày 10/2/2027. Đo tại cống thử, cách 2,0 km, 2–4/2: 6,0‰."
+    assert on["share"]["vi"] == "Độ mặn tại trạm Trần Đề (sông Hậu). Cao nhất 1–10/2: 3,2‰. Dự báo 11–20/2: 4,5‰. Bản tin KTTV ngày 10/2/2027. Đo tại cống thử, cách 2,0 km, 2–4/2/2027: 6,0‰."
     assert r["old"]["state"] == "old" and "10 Feb 2027" in r["old"]["note"]["en"], r
     assert r["none"]["state"] == "nostation" and r["gap"]["state"] == "nostation", r  # no matched station, or none of its values in the bulletin
     assert r["prov"]["province"] and not r["provOld"]["province"] and not r["provOther"]["province"], r  # 10 days, listed areas only

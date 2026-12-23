@@ -148,7 +148,7 @@ const Cost = (() => {
   function srcList(crops) {
     const fs = []; crops.forEach((x) => x.cost && x.cost.figs.forEach((f) => { if (!fs.includes(f)) fs.push(f) }));
     if (!fs.length) return "";
-    return `<p class="cs-src-h">${esc(L(T.src))}</p><ol class="cs-src">${fs.map((f) => `<li>${esc(words(f.key))}: ${esc(dong(f.cost))}/ha${f.unit === "year" ? "/" + esc(L(T.perYear)) : ""} · ${esc(f.place || "")} ${f.year || ""} · ${esc(L(T.machL))}: ${esc(L(T.mach[f.machines || "not_stated"]))}, ${esc(L(T.labL))}: ${esc(L(T.lab[f.labour || "not_stated"]))}. <a href="${esc(f.source.url)}" target="_blank" rel="noopener">${esc(f.source.title)}</a>${f.source.quote ? ` <q lang="vi">${esc(f.source.quote)}</q>` : ""}</li>`).join("")}</ol>`;
+    return `<p class="cs-src-h">${esc(L(T.src))}</p><ol class="cs-src">${fs.map((f) => `<li>${esc(words(f.key))}: ${esc(dong(f.cost))}/ha${f.unit === "year" ? "/" + esc(L(T.perYear)) : ""} · ${esc(f.place || "")} ${f.year || ""} · ${esc(L(T.machL))}: ${esc(L(T.mach[f.machines || "not_stated"]))}, ${esc(L(T.labL))}: ${esc(L(T.lab[f.labour || "not_stated"]))}. <a href="${esc(f.source.url)}" target="_blank" rel="noopener">${esc(f.source.title)}</a>${f.source.quote ? ` <q lang="vi">${esc(f.source.quote)}</q>` : ""}${f.unit_note ? ` <b>${esc(L(f.unit_note))}</b>` : ""}</li>`).join("")}</ol>`;
   }
   function cards() {
     const host = $("#cards"); if (!host || typeof App === "undefined" || !App.ranked) return;

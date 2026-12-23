@@ -99,6 +99,7 @@ const Ahead = (() => {
   const PROV_DAYS = 10, SALT_MONTHS = [12, 1, 2, 3, 4, 5];
   const day = (iso, vi) => { const [y, m, d] = ymd(iso); return vi ? `${d}/${m}/${y}` : `${d} ${MON[m - 1]} ${y}` };
   const both = (f) => ({ en: f(false), vi: f(true) });
+  const spanY = (a, b, vi) => span(a, b, vi) + (vi ? "/" : " ") + b.slice(0, 4);   /* for shared text, which is read weeks later */
   const SAMPLE_DAYS = 30;
   const utc = (today) => Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   /* the newest still-valid province forecast for this area */
@@ -142,7 +143,7 @@ const Ahead = (() => {
     return { older: card && card.older, state: "on", head: both((vi) => (vi ? "Dự báo mặn tuần này" : "This week's salt forecast")), province: provFor(J, id, t), v: a.ppt, src: { url: W.url, name }, title, rows: [{ k, v: val }],
       note: both((vi) => vi ? `Dự báo tuần của ${name}, ban hành ngày ${day(W.issued, true)}. Đây là dự báo, không phải số đo, và không phải ruộng của bạn.`
         : `Weekly forecast by the ${en}, issued ${day(W.issued)}. A forecast, not a measurement, and not your field.`),
-      share: both((vi) => `${vi ? "Dự báo độ mặn" : "Salt forecast"}: ${title[vi ? "vi" : "en"]}. ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}. ${vi ? `Dự báo của ${name}, không phải số đo.` : `By the ${en}; not a measurement.`}`) };
+      share: both((vi) => `${vi ? "Dự báo độ mặn" : "Salt forecast"}: ${title[vi ? "vi" : "en"]}. ${vi ? "Cao nhất dự báo," : "Highest forecast,"} ${spanY(W.from, W.to, vi)}: ${val[vi ? "vi" : "en"]}. ${vi ? `Dự báo của ${name}, không phải số đo.` : `By the ${en}; not a measurement.`}`) };
   }
   /* A canal sample taken in the last SAMPLE_DAYS (J.samples) joins the bulletin card, or is the card where there is no current bulletin reading. */
   function now(id, today = new Date()) {
@@ -163,14 +164,14 @@ const Ahead = (() => {
       const k = both((vi) => vi ? `Đo tại ${s.vi}, ${kmAway(s.km, true)}${when.vi}` : `Measured at ${s.en}, ${kmAway(s.km)}${when.en}`);
       return { ...card, v: Math.max(card.v, s.ppt), rows: [...card.rows, { k, v: val }], src,
         note: both((vi) => `${card.note[vi ? "vi" : "en"]} ${who[vi ? "vi" : "en"]}`),
-        share: both((vi) => `${card.share[vi ? "vi" : "en"]} ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}.`) };
+        share: both((vi) => `${card.share[vi ? "vi" : "en"]} ${vi ? `Đo tại ${s.vi}, ${kmAway(s.km, true)}` : `Measured at ${s.en}, ${kmAway(s.km)}`}${spanY(s.from, s.to, vi)}: ${val[vi ? "vi" : "en"]}.`) };
     }
     const k = both((vi) => (vi ? `Đo ngày ${when.vi}` : `Measured, ${when.en}`));
     return { state: "on", province: provFor(J, id, t), v: s.ppt, src, rows: [{ k, v: val }],
       title: both((vi) => { const n = vi ? s.vi : s.en; return (n[0].toUpperCase() + n.slice(1) + ", " + kmAway(s.km, vi)).replace(/, $/, ""); }),
       note: both((vi) => { const gone = card && card.state === "old" && (J.areas[id] || SITES_JSON.sites.some((w) => w.id === id && w.water)) ? card.note[vi ? "vi" : "en"] + " " : "";  // a river station is matched here too: say its bulletin is not current
         return `${gone}${who[vi ? "vi" : "en"]} ${vi ? "Đây là nước tại điểm lấy mẫu, không phải ruộng của bạn." : "This is the water at the sampling point, not your field."}` }),
-      share: both((vi) => `${vi ? "Độ mặn tại" : "Salt at"} ${vi ? s.vi : s.en}. ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}. ${vi ? `${by.daily ? "Số đo" : "Mẫu nước"} của ${by.name}.` : `${by.daily ? "Reading" : "Sample"} by the ${by.en}.`}`) };
+      share: both((vi) => `${vi ? "Độ mặn tại" : "Salt at"} ${vi ? s.vi : s.en}. ${vi ? "Đo ngày" : "Measured,"} ${spanY(s.from, s.to, vi)}: ${val[vi ? "vi" : "en"]}. ${vi ? `${by.daily ? "Số đo" : "Mẫu nước"} của ${by.name}.` : `${by.daily ? "Reading" : "Sample"} by the ${by.en}.`}`) };
   }
   function bulletin(id, today) {
     const J = typeof SALT_NOW !== "undefined" && SALT_NOW;
