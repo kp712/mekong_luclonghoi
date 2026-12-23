@@ -2464,6 +2464,8 @@ def test_tiengiang_and_paper():
     # a Tiền Giang sluice never speaks for a commune across a river
     sluice = points[tg]
     assert build.tg_reaches("VNM.019.046", sluice) and not build.tg_reaches("VNM.034.082", sluice) and not build.tg_reaches("VNM.019.083", sluice), sluice
+    island = next(p for p in points.values() if p.get("island"))
+    assert build.tg_reaches("VNM.019.083", island) and not build.tg_reaches("VNM.019.046", island), island
     assert set(got) == {"near"} and got["near"]["by"] == "paper" and len(got["near"]["to"]) == 10 and got["near"]["url"].startswith("https://baovinhlong.com.vn/"), got
 
 

@@ -1090,12 +1090,12 @@ def past_readings():
 
 
 # The company's sluices hold canal water on the old Tiền Giang side: not for communes across the Tiền or Vàm Cỏ (other province
-# codes), nor for the two river-island communes (Tân Phú Đông, Tân Thới).
+# codes). The two river-island communes (Tân Phú Đông, Tân Thới) read only a sluice on their island, which reads for no one else.
 TG_PROVINCE, TG_ISLANDS = "VNM.019.", {"VNM.019.083", "VNM.019.088"}
 
 
 def tg_reaches(commune, point):
-    return "report" not in point or (commune.startswith(TG_PROVINCE) and commune not in TG_ISLANDS)
+    return "report" not in point or (commune.startswith(TG_PROVINCE) and (commune in TG_ISLANDS) == point.get("island", False))
 
 
 def tiengiang_rounds(points):
