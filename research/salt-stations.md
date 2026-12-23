@@ -9,12 +9,12 @@ The list is `data/salt-stations.csv`. **It is not complete**: several networks p
 | Network | Entries in the CSV | Readings | Last evidence | In the app |
 |---|---|---|---|---|
 | National hydro-met (KTTV) points | 81 | 69 in bulletins, 3 on old maps only, 2 in a 2021–22 file, 2 in newspaper reports, 5 none found | mostly 2026 | 46 |
-| Tiền Giang irrigation company | 34 (10 river, 24 canal) | public web, daily | 22 Dec 2026 | none (some names match KTTV) |
+| Tiền Giang irrigation company | 34 (10 river, 24 canal) | public web, daily | 22 Dec 2026 | commune salt cards (23 Dec) |
 | Trà Vinh irrigation company, daily notices | 16 | public web, stopped | 9 Jan 2025 | none |
 | Trà Vinh provincial list (company automatic, environment dept) | 28 | none found | 2023 list | none |
 | Hậu Giang automatic | 2 | none found | Feb 2024 | none |
-| Viện Kỹ thuật Biển irrigation monitoring | 42, with coordinates | public PDF bulletins | 21 Dec 2026 | QL09, QL01, QL03 (PR 128) |
-| Viện Quy hoạch Thủy lợi miền Nam (SIWRP) | 26, VN-2000 X/Y | public PDF bulletins | May 2026 | none |
+| Viện Kỹ thuật Biển irrigation monitoring | 42, with coordinates | public PDF bulletins | 21 Dec 2026 | station cards (PR 128) and commune salt cards (23 Dec) |
+| Viện Quy hoạch Thủy lợi miền Nam (SIWRP) | 26, VN-2000 X/Y | public PDF bulletins | May 2026 | commune salt cards (23 Dec) |
 | Cà Mau fisheries sampling | 17 | public PDF notices | Aug 2026 | 17 |
 
 Rows are entries, not unique sites: one place can appear under two networks.
@@ -29,7 +29,7 @@ Count only, no names yet (last 8 rows of the CSV): Rynan 149 (private app, login
 ## Where the missing records are
 
 1. **Vĩnh Long weekly bulletin**: 43 measured points with last year's value. Four 2026 issues parsed before (`provincial-salinity-bulletins.md`). The portal returned 403 to the cloud on 22 Dec, and there is no index page.
-2. **Tiền Giang company**, `thuyloitiengiang.vn`: daily highest salinity at 10 river points and readings at 24 canal points; readable from the cloud. Collected daily since 22 Dec 2026 (`pipeline/fetch_tiengiang.py`, Ken's choice), not shown in the app. The home page links only the last few reports; older ones were not found as a list.
+2. **Tiền Giang company**, `thuyloitiengiang.vn`: daily highest salinity at 10 river points and readings at 24 canal points; readable from the cloud. Collected daily since 22 Dec 2026 (`pipeline/fetch_tiengiang.py`, Ken's choice), shown on commune salt cards since 23 Dec. The home page links only the last few reports; older ones were not found as a list.
 3. **Viện Kỹ thuật Biển**, `marinemekong.com/forecast-bulletins`: periodic samples at 42 delta points. The point list is JSON at `/admin/api/water/station` (undocumented).
 4. **Bến Tre company**, `ctythuyloibentre.com/?cat=17`: season files 2016 to 2020 linked on Google Drive (not opened).
 5. **SIWRP** PDFs: Nam Măng Thít and Ô Môn–Xà No sampling.
