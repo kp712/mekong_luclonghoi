@@ -70,8 +70,8 @@ const Ahead = (() => {
     if (!left.length) return null;
     const each = (vi) => left.map((x) => `${vi ? "tháng " + ymd(x.month)[1] : MON[ymd(x.month)[1] - 1]} ${(vi ? OUT_VI : OUT_EN)[x.label]}`).join("; ");
     return {
-      en: `Rain outlook, ${each()}. ECMWF SEAS5 via Open-Meteo, not bias-corrected, run of ${id} ${MON[im - 1]} ${iy}, the start of the first forecast month. A forecast, not a measurement: wetter or drier means more than 20% above or below the model's own normal for that month (our choice of threshold). Sóc Trăng areas only.`,
-      vi: `Dự báo mưa: ${each(true)}. ECMWF SEAS5 qua Open-Meteo, chưa hiệu chỉnh sai lệch, lần chạy ngày ${id}/${im}/${iy}, đầu tháng dự báo đầu tiên. Đây là dự báo, không phải số đo: "nhiều hơn" hoặc "ít hơn" là lệch trên 20% so với mức thường lệ của chính mô hình cho tháng đó (ngưỡng do nhóm chọn). Chỉ có cho các vùng Sóc Trăng.`
+      en: `Rain outlook, ${each()}. ECMWF SEAS5 via Open-Meteo, not bias-corrected, run of ${id} ${MON[im - 1]} ${iy}, the start of the first forecast month. A forecast, not a measurement: wetter or drier means more than 20% above or below the model's own normal for that month (our choice of threshold). The model's cells are about 30 km wide, so neighbouring places often share one forecast.`,
+      vi: `Dự báo mưa: ${each(true)}. ECMWF SEAS5 qua Open-Meteo, chưa hiệu chỉnh sai lệch, lần chạy ngày ${id}/${im}/${iy}, đầu tháng dự báo đầu tiên. Đây là dự báo, không phải số đo: "nhiều hơn" hoặc "ít hơn" là lệch trên 20% so với mức thường lệ của chính mô hình cho tháng đó (ngưỡng do nhóm chọn). Mô hình tính theo ô rộng khoảng 30 km, nên các nơi gần nhau thường chung một dự báo.`
     };
   }
   /* Rice price (build.py rice_price, from pipeline/fetch_prices.py): FAO FPMA Bạc Liêu wholesale rice, 5% broken, VND/kg, latest month against its 2020-26 median.

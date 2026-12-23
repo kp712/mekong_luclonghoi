@@ -1415,7 +1415,7 @@ def build():
     outlines = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))
     write_dated(OUT, {"license": SHARE_ALIKE, "moved": moved_to(SITES, outlines), "fx": {k: fx[k] for k in ("usd_vnd", "date", "source")} if fx else None,  # Money (docs/app/money.js): English shows dollars at this dated rate, dong without it
                       "rice_price": price,  # Ahead.price (docs/app/ahead.js) shows it beside the profit figures, which it does not move
-                      "seasonal": {k: seasonal[k] for k in ("issued", "model")} if seasonal else None,  # per-pin 3-month rain outlook is in each site's outlook3 (pipeline/fetch_seasonal.py)
+                      "seasonal": {k: seasonal[k] for k in ("issued", "model", "cells", "communes")} if seasonal else None,  # 3-month rain outlook (fetch_seasonal.py): a pin's is in its site's outlook3, a commune's is cells[communes[id]] (load.js)
                       "bounds": area_bounds(salinity.DATA["area"]), "soil_help": soil_help,
                       "salt_forecast": {k: v for k, v in (salinity.DATA["forecast"] or {}).items() if k != "stations"} or None,  # per-point values are in each site's salt_forecast
                       "advice": json.loads((ROOT / "pipeline" / "season_advice.json").read_text(encoding="utf-8")),  # hand-kept dated advice; each item hides itself after its own `until` (Ahead.advice)
