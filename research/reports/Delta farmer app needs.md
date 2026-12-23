@@ -43,7 +43,7 @@ The coverage that does exist is fragile. It rests partly on a weekly institute f
 
 **Not done.** I found no other product comparing rotations for Delta farmers. That absence cuts both ways: a review of rotation tools worldwide found farmer use "very limited" and no user studies ([Smart Agricultural Technology](https://www.sciencedirect.com/science/article/pii/S277237552200051X)). The best counter-case is a Mozambique trial where one extension visit with crop-mix advice raised crop profit 66%; this comes from a press release, and the paper was not read ([EurekAlert](https://www.eurekalert.org/news-releases/1155546)). In a Delta study of 1,176 farmers, early winter-spring planting went with about 8.7 million đồng/ha more that season, without randomisation ([Ferrer et al.](https://ideas.repec.org/a/eee/ecanpo/v73y2022icp639-652.html)).
 
-**Build on it.** Add one page an officer can print or forward: the current rotation beside two realistic options, with sowing window, salt risk, cost and profit. The existing print covers one chosen plan. This keeps the NASA challenge's requirement (at least three rotations, supporting local expertise) without making a farmer operate an explorer.
+**Build on it.** Add one page an officer can print or forward: the current rotation beside two realistic options, with sowing window, salt risk, cost and profit. The existing print covers one chosen plan. This keeps rotation comparison and supports local officers, without making a farmer operate an explorer.
 
 ### 3. Offer check
 
