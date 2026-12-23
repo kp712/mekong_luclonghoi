@@ -619,15 +619,24 @@ const CHECKS = [
     await input.fill('1,4'); await page.reload(); await input.waitFor();
     assert(await input.inputValue() === '1,4' && (await out.innerText()).includes('chưa nên xuống giống'), 'the reading is lost on reload');
     await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d } });
-    await box.locator('[data-dv=watershare]').click();
+    // sent the next morning from a page left open: the day and hour are those of typing, not of sending
+    await page.clock.setFixedTime(new Date(2027, 1, 13, 7)); await box.locator('[data-dv=watershare]').click();
     const sh = await page.evaluate(() => window.__shared && window.__shared.text);
-    assert(sh && sh.includes('1,4‰') && sh.includes('12/2/2027') && sh.endsWith('#s=' + MOVED.tran_de), 'water share text: ' + sh);
+    assert(sh && sh.includes('12/2/2027 lúc 9:00: 1,4‰') && sh.endsWith('#s=' + MOVED.tran_de), 'water share text: ' + sh);
+    await page.clock.setFixedTime(new Date(2027, 1, 12, 11, 5));
+    // a reading saved before the hour was kept: no hour is made up
+    await page.evaluate(() => { const all = JSON.parse(localStorage.getItem('mre-water')); Object.values(all).forEach((r) => delete r.t); localStorage.setItem('mre-water', JSON.stringify(all)) });
+    await page.reload(); await input.waitFor();
+    await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d } });
+    await box.locator('[data-dv=watershare]').click();
+    const sh0 = await page.evaluate(() => window.__shared && window.__shared.text);
+    assert(sh0 && sh0.includes('12/2/2027: 1,4‰'), 'an old saved reading shared: ' + sh0);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll');
     // a phone that refuses to save: the message carries the number on screen, never an older saved one
     await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('blocked') }; window.__shared = null });
     await input.fill('0,8'); await box.locator('[data-dv=watershare]').click();
     const sh2 = await page.evaluate(() => window.__shared && window.__shared.text);
-    assert(sh2 && sh2.includes('0,8‰'), 'a blocked save shared another number: ' + sh2);
+    assert(sh2 && sh2.includes('lúc 11:05: 0,8‰'), 'a blocked save shared another number: ' + sh2);
     // the same area's box in a sheet over Today writes to both, so Today never keeps a different number
     const area = await input.getAttribute('data-wc'); await page.goto('about:blank'); await page.goto(url + '#s=' + area);
     await page.locator('#dvSheet .s-water input').fill('2');
