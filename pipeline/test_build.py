@@ -994,16 +994,11 @@ def test_communes():
 
 
 def test_basemap():
-    """docs/data/basemap.json (pipeline/make_basemap.py): the lines and town names under the commune picker's map."""
+    """docs/data/basemap.json (pipeline/make_basemap.py): the rivers under the commune picker's map."""
     data = json.loads((build.ROOT / "docs" / "data" / "basemap.json").read_text(encoding="utf-8"))
     assert "OpenStreetMap" in data["src"]["title"]
-    assert set(data["lines"]) == {"road", "river", "canal"}
-    for kind, lines in data["lines"].items():
-        assert len(lines) > 500, kind
-        assert all(len(l) > 1 and all(103.1 <= x <= 107.2 and 8.3 <= y <= 11.3 for x, y in l) for l in lines), kind
-    names = {t[0] for t in data["towns"]}
-    assert len(names) == len(data["towns"]) > 100
-    assert any("Cà Mau" in n for n in names) and any("Sóc Trăng" in n for n in names)
+    assert len(data["rivers"]) > 500
+    assert all(len(l) > 1 and all(103.1 <= x <= 107.2 and 8.3 <= y <= 11.3 for x, y in l) for l in data["rivers"])
 
 
 def test_oldnames():

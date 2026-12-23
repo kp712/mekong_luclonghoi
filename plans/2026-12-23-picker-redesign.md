@@ -89,6 +89,10 @@ Searching an old name brings up the new commune or province, in the picker and i
 - The confirm screen shows no old names (the search result says which one matched).
 - Data: `docs/data/oldnames.json` from `pipeline/make_oldnames.py` (sources in `SOURCES.md`).
 
+## Simpler map (Ken, 23 Dec, after seeing screenshots)
+The picker map keeps only borders, commune and province names and rivers. Canals, roads and town names were removed
+(they made the zoomed-in map cluttered); this replaces the lines above that list them.
+
 ## Build steps
 1. `pipeline/make_basemap.py` -> `docs/data/basemap.json` = `{src, lines: {river, canal, road}, towns: [[name, lon, lat]]}`
    from the HDX PMTiles; `test_basemap` in `pipeline/test_build.py`; `sw.js` keeps the file across versions.

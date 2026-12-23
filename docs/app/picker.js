@@ -1,5 +1,5 @@
 /* picker.js: pick a commune, three ways: the phone's location, a name (new or old, no accents needed) or a map of commune
-   borders with roads, rivers and towns. Every way ends on the same screen: the commune, and one button to take it.
+   borders and rivers. Every way ends on the same screen: the commune, and one button to take it.
    Data, loaded on first use: data/communes.json (names and outlines), data/provinces.json, data/oldnames.json (names from
    before July 2025) and, only for the map, data/basemap.json. The Delta map's search (vn.js) uses find() too.
    Globals used: SiteData, Areas, App, Prefs, esc, L (Leaflet; without it the map stays hidden). */
@@ -93,8 +93,8 @@ const Picker = (() => {
     map.attributionControl.setPrefix(false).addAttribution("© OpenStreetMap contributors");
     map.createPane("pkBase").style.zIndex = 350;
     map.getPane("pkBase").style.pointerEvents = "none";
-    layers = { ink: v("--ink"), water: v("--water"), pick: v("--gold"), area: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map), sel: null, me: null, towns: [], river: null, depth: null, near: L.layerGroup() };
-    /* zoomed out: province borders and rivers; close enough to pick: commune borders, canals and roads too */
+    layers = { ink: v("--ink"), water: v("--water"), pick: v("--gold"), area: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map), sel: null, me: null, river: null, depth: null, near: L.layerGroup() };
+    /* zoomed out: province borders and rivers; close enough to pick: commune borders too */
     L.polyline(D.edges.map(flip), { color: layers.ink, weight: 1.5, opacity: .7, interactive: false }).addTo(map);
     L.polyline(D.arcs.map(flip), { color: layers.ink, weight: 1.25, opacity: .7, interactive: false }).addTo(layers.near);
     map.fitBounds(D.main);
@@ -115,23 +115,17 @@ const Picker = (() => {
     (base || (base = SiteData.get("data/basemap.json"))).then((B) => {
       if (map !== m) return;
       const renderer = L.canvas({ pane: "pkBase" });
-      const fine = L.canvas({ pane: "pkBase" });
-      const draw = (lines, to, style) => L.polyline(lines.map(flip), { renderer, interactive: false, ...style }).addTo(to);
-      layers.river = draw(B.lines.river, m, { color: layers.water, weight: 4, opacity: .5 });
+      layers.river = L.polyline(B.rivers.map(flip), { renderer, interactive: false, color: layers.water, weight: 4, opacity: .5 }).addTo(m);
       layers.depth();
-      draw(B.lines.canal, layers.near, { renderer: fine, color: layers.water, weight: 1, opacity: .4 });
-      draw(B.lines.road, layers.near, { renderer: fine, color: "#C77F3A", weight: 2, opacity: .6 });
-      layers.towns = B.towns;
-      labels();
     }).catch(() => { base = null; });   // no connection yet: the map still has borders and names
     return true;
   }
-  /* names that fit without covering each other: the picked commune first, then the larger ones, then towns */
+  /* names that fit without covering each other: the picked commune first, then the larger ones */
   const pen = document.createElement("canvas").getContext("2d");
   function labels() {
     if (!map) return;
     layers.labels.clearLayers();
-    const z = map.getZoom(), size = map.getSize(), placed = new Set();
+    const z = map.getZoom(), size = map.getSize();
     const taken = [{ x: 28, y: 48, w: 56, h: 96 }, { x: size.x - 95, y: size.y - 9, w: 190, h: 18 }];   // the zoom buttons and the credit
     const font = getComputedStyle(dlg).fontFamily;
     const put = (spot, text, cls, px) => {
@@ -139,7 +133,7 @@ const Picker = (() => {
       const p = map.latLngToContainerPoint(spot), w = pen.measureText(text).width + 6, h = px * 1.3;
       if (p.x - w / 2 < 0 || p.x + w / 2 > size.x || p.y - h / 2 < 0 || p.y + h / 2 > size.y) return;
       if (taken.some((q) => Math.abs(q.x - p.x) < (q.w + w) / 2 && Math.abs(q.y - p.y) < (q.h + h) / 2)) return;
-      taken.push({ x: p.x, y: p.y, w, h }); placed.add(text);
+      taken.push({ x: p.x, y: p.y, w, h });
       L.marker(spot, { interactive: false, keyboard: false, icon: L.divIcon({ className: "pk-lbl " + cls, html: esc(text), iconSize: [w, h] }) }).addTo(layers.labels);
     };
     const area = (c) => (c.box[1][0] - c.box[0][0]) * (c.box[1][1] - c.box[0][1]);
@@ -152,7 +146,6 @@ const Picker = (() => {
     }
     if (sel) put([sel.lat, sel.lon], sel.name, "pk-lbl-sel", 16);
     D.list.filter((c) => c !== sel).sort((a, b) => area(b) - area(a)).forEach((c) => put([c.lat, c.lon], c.name, "pk-lbl-commune", 14));
-    layers.towns.forEach(([name, lon, lat]) => { if (!placed.has(name)) put([lat, lon], name, "pk-lbl-town", 14); });
   }
   function mark(c) {
     if (layers.sel) { layers.sel.remove(); layers.sel = null; }
