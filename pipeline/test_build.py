@@ -1071,13 +1071,16 @@ def test_flood_plan():
     elsewhere, and for a flood lasting into December (no published calendar fits), rotations stay as they are."""
     rots = {r["id"]: r for r in json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))["rotations"]}
     for flood in ([8], [9, 10], [8, 9, 10], [11], [10, 11], [9, 11], [8, 9, 10, 11]):
-        got = build.after_flood(rots["rice2"], flood, "c")
+        got = build.after_flood(rots["rice2"], flood, "c", "medium")
         months = build.with_local_calendar(got, "c")["months"]
         assert got["kind"] == "alt" and months.count("R1") == months.count("R2") == 4, (flood, months)
         assert not [m for m in flood if months[m - 1] != "-"], (flood, months)
     for flood in (None, [], [8, 9, 10, 11, 12]):
-        assert build.after_flood(rots["rice2"], flood, "c") is rots["rice2"]
-    assert build.after_flood(rots["rice3"], [11], "c") is rots["rice3"]
+        assert build.after_flood(rots["rice2"], flood, "c", "low") is rots["rice2"]
+    assert build.after_flood(rots["rice3"], [11], "c", "low") is rots["rice3"]
+    # high salt: no December sowing (Ken, 23 Dec 2026); a flood over by October needs no shift, so the plan is still offered
+    assert build.after_flood(rots["rice2"], [10, 11], "c", "high") is rots["rice2"]
+    assert build.after_flood(rots["rice2"], [10], "c", "high")["kind"] == "alt"
 
 
 def test_commune_land():

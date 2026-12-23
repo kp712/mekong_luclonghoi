@@ -1007,10 +1007,11 @@ def place(f, pr, rotations, chirps, imerg):
                 elnino={"climate": clim_e, "salinity": sal_e, "cards": cards_e, "summary": place_summary(clim_e, use, sal_e, scored, elnino=True)})
 
 
-def after_flood(rot, flood, site):
+def after_flood(rot, flood, site, salt):
     """The two-crop rice plan in a commune that floods (Ken, 23 Dec 2026): offered to every farmer there, and sown in December
-    where the flood lasts into November. Into December (4 communes) no published calendar fits, so it stays as it is."""
-    if rot["id"] != "rice2" or not flood or 12 in flood:
+    where the flood lasts into November. It stays as it is where no published calendar fits (flood into December, 4 communes)
+    and where December sowing would leave rice out in high salt (salt = the commune's level; Ken, 23 Dec)."""
+    if rot["id"] != "rice2" or not flood or 12 in flood or (11 in flood and salt == "high"):
         return rot
     if 11 in flood:
         rot = dict(rot, local={site: rot["after_flood"]})
@@ -1055,7 +1056,7 @@ def commune_places(rotations):
         else:
             sal = sal_e = fresh_sal if fresh else salinity.unknown()
         flood = floods.flood_months(shares[i])
-        here = [after_flood(r, flood, i) for r in rotations if not (fresh and r.get("needs_brackish"))]
+        here = [after_flood(r, flood, i, sal["level"]) for r in rotations if not (fresh and r.get("needs_brackish"))]
         cards = [card(r, clim, None, sal, soil=soil, site=i) for r in here]
         cards_e = [card(r, clim_e, None, sal_e, elnino=True, soil=soil, site=i) for r in here]
         out[i] = dict(id=i, name=line(c["name"], c["name"]), lat=c["lat"], lon=c["lon"], province=c["province"], region=region[c["province"]],
