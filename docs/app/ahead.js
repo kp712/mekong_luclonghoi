@@ -130,7 +130,7 @@ const Ahead = (() => {
         : `${by.canal ? "Older sample" : by.spot ? "Older reading" : s.by === "paper" ? `Newspaper reading, the highest reported for ${s.to.slice(0, 4)}` : `Older reading, the highest on file for ${s.to.slice(0, 4)}`}: ${v}, ${s.en}, ${away}, ${when}, by ${whose(by, false)}.${rough} It is from that point, not your field.` });
     return { ...(card || { state: "older", province }), older: [...((card && card.older) || []), { text, src: { url: s.url, name: by.name } }] };
   }
-  /* The institute's weekly forecast (J.week) is only for communes build.py found no other salt figure for: it sets their level from its issue date to its last day. */
+  /* The institute's weekly forecast (J.week, communes with no station): where no current reading speaks, it sets the level from its issue date to its last day. Older readings stay under it. */
   function week(id, today, card) {
     const J = typeof SALT_NOW !== "undefined" && SALT_NOW, W = J && J.week, a = W && W.areas[id], t = utc(today);
     if (!a || (card && card.state === "on") || t < Date.parse(W.issued) || t > Date.parse(W.to)) return card;
@@ -139,7 +139,7 @@ const Ahead = (() => {
       : vi ? `điểm dự báo ở ${a.at}, trung tâm nơi này cách khoảng ${num(a.km, true)} km` : `forecast point in ${a.at}, whose centre is about ${num(a.km)} km away`;
       return `${n[0].toUpperCase()}${n.slice(1)}, ${at}`; });
     const k = both((vi) => `${vi ? "Cao nhất dự báo," : "Highest forecast,"} ${span(W.from, W.to, vi)}`), val = both((vi) => num(a.ppt, vi) + "‰");
-    return { state: "on", head: both((vi) => (vi ? "Dự báo mặn tuần này" : "This week's salt forecast")), province: provFor(J, id, t), v: a.ppt, src: { url: W.url, name }, title, rows: [{ k, v: val }],
+    return { older: card && card.older, state: "on", head: both((vi) => (vi ? "Dự báo mặn tuần này" : "This week's salt forecast")), province: provFor(J, id, t), v: a.ppt, src: { url: W.url, name }, title, rows: [{ k, v: val }],
       note: both((vi) => vi ? `Dự báo tuần của ${name}, ban hành ngày ${day(W.issued, true)}. Đây là dự báo, không phải số đo, và không phải ruộng của bạn.`
         : `Weekly forecast by the ${en}, issued ${day(W.issued)}. A forecast, not a measurement, and not your field.`),
       share: both((vi) => `${vi ? "Dự báo độ mặn" : "Salt forecast"}: ${title[vi ? "vi" : "en"]}. ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}. ${vi ? `Dự báo của ${name}, không phải số đo.` : `By the ${en}; not a measurement.`}`) };
