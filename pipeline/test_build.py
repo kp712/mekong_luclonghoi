@@ -2437,13 +2437,33 @@ def test_commune_samples():
     # where no canal point reaches, the newest year's highest map, notice or survey reading within PAST_KM; never for a fresh commune
     at = json.loads((build.RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
     past = build.past_readings()
-    points = json.loads((build.HERE / "salt_stations.json").read_text(encoding="utf-8"))["points"]
-    name = next(n for n in past if at.get(n, {}).get("from") == "camau_notice"
+    points = {**json.loads((build.HERE / "salt_stations.json").read_text(encoding="utf-8"))["points"], **build.camau_rounds()[1]}
+    name = next(n for n in past if at.get(n, {}).get("from") in salinity.WINDOW_FROM
                 and all(salinity.km_between(at[n]["lat"], at[n]["lon"], p["lat"], p["lon"]) > build.SAMPLE_KM for p in points.values()))
     here = {"lat": at[name]["lat"], "lon": at[name]["lon"]}
     got = build.for_communes({"samples": {}, "province": []}, {"o": here, "f": here},
                              {"o": [None, "no main river within 15 km"], "f": [None, match_salt.FRESH_WHY[0] + " reach"]})["samples"]
-    assert set(got) == {"o"} and got["o"]["by"] == "camau" and got["o"]["keep"] and got["o"]["km"] == 0 and got["o"]["to"].startswith("2026"), got
+    assert set(got) == {"o"} and got["o"]["by"] == past[name]["by"] and got["o"]["keep"] and got["o"]["km"] == 0 and got["o"]["to"] == past[name]["to"], got
+
+
+def test_camau_water():
+    """Cà Mau's notices: the salinity column by its header, both days (also across months), a doubled point's higher value, whole names only.
+    Names in the fetched file are not asserted: a new one the map lacks must not hold back the data refresh."""
+    import fetch_camau as fc
+    page = ('href="/van-ban/thong-bao-ket-qua-quan-trac-va-canh-bao-moi-truong-nuoc-x-dot-13-nam-2026-1" '
+            'href="/van-ban/thong-bao-ket-qua-quan-trac-va-canh-bao-moi-truong-nuoc-x-dot-2-nam-2025-2" href="/van-ban/khac-3"')
+    assert fc.parse_index(page) == ["http://khuyennongcamau.vn/van-ban/thong-bao-ket-qua-quan-trac-va-canh-bao-moi-truong-nuoc-x-dot-13-nam-2026-1"]
+    table = [["STT", "Điểm quan trắc", "Xã/\nphường", "pH", "Độ\nmặn\n(‰)"], ["1", "Sông A", "Xã Đất Mũi", "7,5", "2,5"], ["2", "Sông A", "Xã Đất Mũi", "7", "1"]]
+    got = fc.parse_measured("đợt 13 (ngày 29 và 30/11/2026)", [table, [["TT", "AWQI"], ["1", "88"]]])
+    assert got == {"from": "2026-11-29", "to": "2026-11-30", "ppt": {"Sông A|Xã Đất Mũi": 2.5}}, got
+    for text, days in (("ngày 30/11 và 01/12/2026", ("2026-11-30", "2026-12-01")), ("ngày 31/12/2026 và ngày 01/01/2027", ("2026-12-31", "2027-01-01")),
+                       ("ngày 15/12/2026, 5 điểm", ("2026-12-15", "2026-12-15"))):
+        got = fc.parse_measured(text, [table])
+        assert (got["from"], got["to"]) == days, (text, got)
+    ids = {"phú mỹ": "a", "tân thành": "b"}
+    assert fc.commune("Xã Phú Mỹ", ids) == ("a", False) and fc.commune("Phường Tân Thành – 2", ids) == ("b", True) and not fc.commune("Xã Tân Phú Mỹ", ids)[0]
+    rounds, points = build.camau_rounds()
+    assert rounds and points
 
 
 def test_tiengiang_and_paper():
@@ -2464,6 +2484,8 @@ def test_tiengiang_and_paper():
     # a Tiền Giang sluice never speaks for a commune across a river
     sluice = points[tg]
     assert build.tg_reaches("VNM.019.046", sluice) and not build.tg_reaches("VNM.034.082", sluice) and not build.tg_reaches("VNM.019.083", sluice), sluice
+    island = next(p for p in points.values() if p.get("island"))
+    assert build.tg_reaches("VNM.019.083", island) and not build.tg_reaches("VNM.019.046", island), island
     assert set(got) == {"near"} and got["near"]["by"] == "paper" and len(got["near"]["to"]) == 10 and got["near"]["url"].startswith("https://baovinhlong.com.vn/"), got
 
 

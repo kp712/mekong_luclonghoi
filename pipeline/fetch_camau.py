@@ -1,0 +1,98 @@
+"""Read the salinity in the water-monitoring notices of Chi cục Thủy sản Cà Mau (khuyennongcamau.vn) -> data/raw/camau_water.json.
+Each notice measures rivers and canals named by commune. Only notices not read before are downloaded; the list page shows the
+latest few. The site states no reuse licence.
+
+Run: py pipeline/fetch_camau.py
+"""
+import io
+import json
+import re
+import sys
+import unicodedata
+import urllib.request
+
+import pdfplumber
+
+from fetch_salinity_vietnam import RAW, urlopen_retry
+
+OUT = RAW / "camau_water.json"
+INDEX = "http://khuyennongcamau.vn/van-ban"
+
+
+def parse_index(page):
+    """Addresses of the water-monitoring notices from 2026 on."""
+    found = re.findall(r'href="(?:http://khuyennongcamau\.vn)?(/van-ban/thong-bao-ket-qua-quan-trac-va-canh-bao-moi-truong-nuoc[^"]*'
+                       r'-nam-(\d{4})-\d+)"', page)
+    return sorted({"http://khuyennongcamau.vn" + path for path, year in found if year >= "2026"})
+
+
+def commune_ids():
+    """{casefolded name: id} of Cà Mau's communes on the map."""
+    communes = json.loads((RAW.parent.parent / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    return {unicodedata.normalize("NFC", c["name"]).casefold(): i for i, c in communes.items() if c["province"] == "ca_mau"}
+
+
+def commune(label, ids):
+    """(id or None when the map has no such name, is a ward) of a notice's "Xã Name" or "Phường Name – second point"."""
+    kind, name = re.match(r"(Xã|Phường)?\s*(.*)", label, re.I).groups()
+    return ids.get(name.split(" – ")[0].strip().casefold()), (kind or "").casefold() == "phường"
+
+
+def parse_measured(text, tables):
+    """{from, to, ppt: {"river|Xã name": ‰}} from a notice's text and tables; a point listed twice keeps its higher value."""
+    join = r"\s*(?:và|,|-|–)\s*(?:ngày\s+)?"  # "29 và 30/11/2026" or, across months, "30/11 và 01/12/2026"
+    day = re.search(rf"ngày\s+(\d{{1,2}})(?:/(\d{{1,2}})(?:/\d{{4}})?(?={join}))?(?:{join}(\d{{1,2}}))?/(\d{{1,2}})/(\d{{4}})",
+                    unicodedata.normalize("NFC", text))
+    ppt = {}
+    for table in tables:
+        head = [unicodedata.normalize("NFC", " ".join((c or "").split())) for c in (table[0] if table else [])]
+        salt = next((j for j, c in enumerate(head) if "mặn" in c), None)
+        place = next((j for j, c in enumerate(head) if c.startswith("Xã")), None)
+        if salt is None or place is None:  # the advice tables carry no salinity
+            continue
+        for row in table[1:]:
+            cells = [" ".join((c or "").split()) for c in row]
+            if len(cells) > salt and cells[0].isdigit():  # read by the header's column, so a blank cell raises here
+                key = unicodedata.normalize("NFC", f"{cells[1]}|{cells[place]}")
+                ppt[key] = max(ppt.get(key, 0), float(cells[salt].replace(",", ".")))
+    if not day or not ppt or max(ppt.values()) > 40:
+        raise ValueError("measured table in a layout this parser does not know")
+    first, last, year = int(day[2] or day[4]), int(day[4]), int(day[5])
+    return {"from": f"{year - (first > last)}-{first:02d}-{int(day[1]):02d}", "to": f"{year}-{last:02d}-{int(day[3] or day[1]):02d}", "ppt": ppt}
+
+
+def fetch(url):
+    return urlopen_retry(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), 120).read()
+
+
+def main():
+    data = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"rounds": []}
+    listed = parse_index(fetch(INDEX).decode("utf-8-sig"))
+    if not listed:
+        raise SystemExit("no monitoring notices on the list page: the page changed")
+    rounds = {r["url"]: r for r in data["rounds"]}
+    failed = []
+    for url in listed:
+        if url in rounds:
+            continue
+        try:
+            doc = re.search(r'href="(https://storage-vnportal\.vnpt\.vn/[^"]+\.pdf)"', fetch(url).decode("utf-8-sig"))[1]
+            with pdfplumber.open(io.BytesIO(fetch(doc))) as pdf:
+                got = parse_measured("\n".join(p.extract_text() or "" for p in pdf.pages), [t for p in pdf.pages for t in p.extract_tables()])
+        except Exception as e:  # kept unread, so the next run tries it again
+            failed.append(f"{url}: {e}")
+            continue
+        rounds[url] = {"by": "cm", "url": url, **got}
+    data["rounds"] = sorted(rounds.values(), key=lambda r: (r["to"], r["url"]))
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(data['rounds'])} sampling rounds on file")
+    ids = commune_ids()
+    failed += [f"not on the map, so not shown: {n}" for n in sorted({k.split("|")[1] for r in data["rounds"] for k in r["ppt"]}) if not commune(n, ids)[0]]
+    if failed:
+        raise SystemExit("not read: " + "; ".join(failed))
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+    main()
