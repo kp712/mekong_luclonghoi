@@ -745,6 +745,40 @@ const CHECKS = [
     await page.locator('#countBtn').click(); await page.evaluate(() => Prefs.count('share'));
     assert((await page.evaluate(() => window.__hits)).length === 1, 'counted after switching off');
   } },
+  { name: 'sheet', async run({ page, url }) {   // the officer's season sheet: menu, link, swap, both languages, 360 px
+    const com = JSON.parse(fs.readFileSync(path.join(root, 'data', 'communes.json'), 'utf8')).communes;
+    const salty = Object.entries(com).find(([, c]) => c.name === 'Trần Đề')[0], fresh = Object.entries(com).find(([, c]) => c.name === 'Long Phú' && c.province === 'an_giang')[0];
+    const sheet = async () => { await page.locator('.paper-frame').waitFor({ state: 'visible' }); const f = page.frameLocator('.paper-frame'); await f.locator('section.c').nth(2).waitFor(); return f };
+    const cols = async () => (await (await sheet()).locator('section.c').allInnerTexts()).map(x => x.replace(/\u00a0/g, ' ').replace(/\s+/g, ' '));
+    await page.setViewportSize({ width: 360, height: 780 });
+    await home(page, `${url}#ht=${salty}~rice3~rice2~rice_shrimp`);
+    let c = await cols(), body = await (await sheet()).locator('body').innerText();
+    assert(/Trần Đề/.test(body) && /chưa công bố/.test(body) && /Độ tin cậy thấp/.test(body), 'heading, official dates or confidence missing: ' + body.slice(0, 300));
+    assert(/Không có tháng an toàn để sạ lúa Hè Thu/.test(c[0]) && !/92,9/.test(c[0]), 'the dropped summer–autumn crop is still counted: ' + c[0]);
+    assert(/Sạ lúa: tháng/.test(c[1]) && /ước tính nước còn mặn/.test(c[1]), 'no moved sowing month: ' + c[1]);
+    assert(/Tôm còn nuôi đến tháng 6/.test(c[2]) && c.every(x => /triệu đồng/.test(x)), 'shrimp or money missing: ' + c[2]);
+    assert(await page.evaluate(() => { const d = document.querySelector('.paper-frame').contentDocument; return d.documentElement.scrollWidth <= d.documentElement.clientWidth && document.documentElement.scrollWidth <= innerWidth }), 'sideways scroll at 360');
+    await page.selectOption('[data-htsel="1"]', 'salt_tolerant');
+    await page.waitForFunction(() => /chịu mặn/i.test(document.querySelector('.paper-frame').contentDocument?.querySelectorAll('section.c')[1]?.textContent || ''));
+    await page.evaluate(() => { navigator.share = (d) => { window.__shared = d.url; return Promise.resolve() } });
+    await page.locator('[data-ht=link]').click();
+    assert((await page.evaluate(() => window.__shared)).endsWith(`#ht=${salty}~rice3~salt_tolerant~rice_shrimp`), 'wrong link ' + await page.evaluate(() => window.__shared));
+    await page.locator('[data-ht=print]').click();
+    await page.evaluate(() => Prefs.setLang('en')); await page.goto('about:blank'); await home(page, `${url}#ht=${fresh}~nonsense`);
+    c = await cols();
+    assert(c.every(x => /\$\d/.test(x) && !/triệu|₫/.test(x)) && c.every(x => /No salt reported here/.test(x)), 'fresh commune in English: ' + c.join(' | '));
+    await page.evaluate(() => Prefs.setLang('vi'));
+    await page.goto('about:blank'); await home(page, `${url}#ht=VNM.019.084`);   // no salt estimate for this commune
+    c = await cols();
+    assert(c.every(x => /Chưa có ước tính mặn/.test(x)), 'unknown salt not said: ' + c[0]);
+    await page.goto('about:blank'); await home(page, url);
+    await toMore(page, 'officer'); await page.waitForSelector('#picker[open]');
+    await page.locator('#picker input[type=search]').fill('phu cuong'); await page.locator('#picker .pk-list').getByRole('button', { name: /Phú Cường/ }).first().click();
+    await page.locator('#picker .pk-yes').click(); await sheet();
+    await page.goto('about:blank'); await home(page, `${url}#ht=VNM.019.005~rice2~rice_shrimp`);   // fresh water: rice and shrimp is not possible here
+    await sheet();
+    assert(await page.evaluate(() => [...document.querySelectorAll('[data-htsel]')].every(s => s.value !== 'rice_shrimp' && s.querySelector('[value=rice_shrimp]').disabled)), 'rice and shrimp offered where it is not grown');
+  } },
   // The one check that lets sw.js run (all others block it): the worker registers, then the app reopens offline from the saved copy.
   { name: 'offline', sw: true, async run({ page, url, errs }) {
     await home(page, url);

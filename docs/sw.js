@@ -7,7 +7,7 @@
    - Map tiles (the saved Sóc Trăng tiles and the online imagery) are kept as the farmer views them, up to TILE_MAX.
    - Anything else (place search, live weather) goes to the network as before.
    pipeline/test_build.py checks that PRECACHE lists every local file index.html loads, and that each one exists. */
-const CACHE = "mre-app-62", TILES = "mre-tiles-1", COMMUNES = "mre-communes-1", TILE_MAX = 1500;
+const CACHE = "mre-app-63", TILES = "mre-tiles-1", COMMUNES = "mre-communes-1", TILE_MAX = 1500;
 const PRECACHE = [
   "./",
   "app/app.js",
@@ -16,6 +16,7 @@ const PRECACHE = [
   "app/ahead.js",
   "app/prefs.js",
   "app/qr.js",
+  "app/sheet.js",
   "app/money.js",
   "app/cells.js",
   "app/cost.js",
