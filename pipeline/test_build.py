@@ -1545,6 +1545,7 @@ def test_salt_card_js():
     S.sites.push({ ...S.sites.at(-1), id: "lent2" });
     J.stations = { "Trần Đề": { max: 20, next: 21 } };
     J.samples.nga_nam = { by: "kg", keep: true, en: "a survey point", vi: "một điểm khảo sát", km: 3, from: "2020-03-01", to: "2020-03-31", ppt: 0.5, url: "k" };
+    J.paper = { tran_de: { by: "paper", en: "Point", vi: "điểm", km: 2, from: "2026-01-15", to: "2026-01-15", ppt: 3.1, url: "p" } };
     J.samples.ox = { by: "siwrp", en: "sampling point at X", vi: "điểm lấy mẫu X", km: 4, from: "2027-02-05", to: "2027-02-05", ppt: 0.2, url: "s" };
     J.samples.lent = { en: "sampling point at Test canal", vi: "điểm lấy mẫu kênh thử", km: 5, from: "2027-02-02", to: "2027-02-04", ppt: 0.1, url: "u" };
     const ctx = load(["money.js", "ahead.js"], { SITES_JSON: S, SALT_NOW: J });
@@ -1567,7 +1568,7 @@ def test_salt_card_js():
     assert [(x["k"]["en"], x["v"]["en"]) for x in on["rows"]] == [("Highest, 1–10 Feb", "3.2‰"), ("Forecast, 11–20 Feb", "4.5‰"), ("Measured at Test sluice, 2.0 km away, 2–4 Feb", "6.0‰")]
     assert on["note"]["en"].startswith("Official KTTV bulletin of 10 Feb 2027. This is the river or canal at the station, not your field. Water sample by")
     assert on["share"]["vi"] == "Độ mặn tại trạm Trần Đề (sông Hậu). Cao nhất 1–10/2: 3,2‰. Dự báo 11–20/2: 4,5‰. Bản tin KTTV ngày 10/2/2027. Đo tại cống thử, cách 2,0 km, 2–4/2: 6,0‰."
-    assert r["old"]["state"] == "old" and "10 Feb 2027" in r["old"]["note"]["en"] and r["summer"] is None, r
+    assert r["old"]["state"] == "old" and "10 Feb 2027" in r["old"]["note"]["en"], r
     assert r["none"]["state"] == "nostation" and r["gap"]["state"] == "nostation", r  # no matched station, or none of its values in the bulletin
     assert r["prov"]["province"] and not r["provOld"]["province"] and not r["provOther"]["province"], r  # 10 days, listed areas only
     # a borrowed station: a local sample is the card on its own, and the station's own card and shared text say it is borrowed
@@ -1576,12 +1577,17 @@ def test_salt_card_js():
     # an older reading is a dated line under the card, never a level: no v, so no coloured salt face and no share
     assert r["none"]["state"] == "nostation" and r["olderSummer"]["state"] == "older", r  # out of season it keeps the salt card's usual place
     for c in (r["none"], r["olderSummer"]):
-        assert "v" not in c and "under 1.5‰" in c["older"]["en"] and "dưới 1,5‰" in c["older"]["vi"], c
-        assert "Read off a map" in c["older"]["en"] and "31 Mar 2020" in c["older"]["en"] and c["src"]["url"] == "k", c
+        text, src = c["older"][0]["text"], c["older"][0]["src"]
+        assert "v" not in c and "under 1.5‰" in text["en"] and "dưới 1,5‰" in text["vi"], c
+        assert "Read off a map" in text["en"] and "31 Mar 2020" in text["en"] and src["url"] == "k", c
     assert r["none"]["note"]["en"].startswith("The latest bulletin has no station"), r["none"]
     assert "note" not in r["olderSummer"], r["olderSummer"]
     assert r["ox"]["v"] == 0.2 and r["ox"]["src"]["name"].startswith("Viện Quy hoạch") and "Water Resources Planning" in r["ox"]["share"]["en"], r["ox"]
     assert r["oxGone"] is None or "v" not in r["oxGone"], r["oxGone"]  # without keep, an old sample is dropped
+    # a newspaper reading is a dated line beside the live card: it moves neither the level nor the shared text
+    line = on["older"][0]
+    assert on["v"] == 6 and line["text"]["en"].startswith("Newspaper reading, the highest reported for 2026: 3.1‰") and line["src"] == {"url": "p", "name": "Báo Vĩnh Long"}, on
+    assert "3.1‰" not in on["share"]["en"] and r["summer"]["state"] == "older", r
 
 
 def test_planting_window_stale():
@@ -2425,7 +2431,8 @@ def test_commune_samples():
     communes = {"c": {"lat": 9.55, "lon": 105.59}, "far": {"lat": 11.5, "lon": 106.0}, "own": {"lat": 9.55, "lon": 105.59}}
     picks = {"c": [None, "no main river within 15 km"], "far": [None, "no main river within 15 km"], "own": ["An Định", "Tiền, 1 km"]}
     got = build.for_communes({"samples": {}, "province": []}, communes, picks)["samples"]
-    assert set(got) == {"c"} and got["c"]["km"] <= build.SAMPLE_KM and got["c"]["en"].startswith("sampling point ") and got["c"]["url"].endswith("/download") and got["c"]["keep"], got
+    # its own river station does not stop a current canal sample joining it, and that one is not kept once old
+    assert set(got) == {"c", "own"} and got["c"]["km"] <= build.SAMPLE_KM and got["c"]["keep"] and "keep" not in got["own"], got
 
     # where no canal point reaches, the newest year's highest map, notice or survey reading within PAST_KM; never for a fresh commune
     at = json.loads((build.RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
@@ -2437,6 +2444,27 @@ def test_commune_samples():
     got = build.for_communes({"samples": {}, "province": []}, {"o": here, "f": here},
                              {"o": [None, "no main river within 15 km"], "f": [None, match_salt.FRESH_WHY[0] + " reach"]})["samples"]
     assert set(got) == {"o"} and got["o"]["by"] == "camau" and got["o"]["keep"] and got["o"]["km"] == 0 and got["o"]["to"].startswith("2026"), got
+
+
+def test_tiengiang_and_paper():
+    """A sluice's reading is the higher of its two, only for placed points; the newspaper's is the highest of each point's newest year."""
+    points = json.loads((build.HERE / "salt_stations.json").read_text(encoding="utf-8"))["points"]
+    rounds = build.tiengiang_rounds(points)
+    days = json.loads((build.RAW / "tiengiang_water.json").read_text(encoding="utf-8"))["days"]
+    tg = next(i for i, p in points.items() if p.get("report") == "Long Uông")
+    assert all(r["by"] == "tg" and r["ppt"][tg] == max(x for x in days[r["to"]]["canal"]["Long Uông"] if x is not None) for r in rounds)
+    missing = {p["report"] for p in points.values() if "report" in p} - {n for d in days.values() for n in d["canal"]}
+    assert not missing, missing  # every placed sluice still matches a row of the report
+    places = {"Quới An": {"lat": 10.0, "lon": 106.0, "name": "Quới An", "en": "Quới An"}}
+    got = build.paper_readings({"near": {"lat": 10.0, "lon": 106.01}, "far": {"lat": 11.0, "lon": 106.0}}, places)
+    # two names at one river mouth are one point: the higher reading of the newest year shows
+    spot = {"lat": 10.0, "lon": 106.0}
+    one = build.paper_readings({"near": spot}, {n: dict(spot, name=n, en=n) for n in ("Măng Thít", "Quới An")})["near"]
+    assert one["ppt"] == max(build.paper_readings({"near": spot}, {n: dict(spot, name=n, en=n)})["near"]["ppt"] for n in ("Măng Thít", "Quới An")), one
+    # a Tiền Giang sluice never speaks for a commune across a river
+    sluice = points[tg]
+    assert build.tg_reaches("VNM.019.046", sluice) and not build.tg_reaches("VNM.034.082", sluice) and not build.tg_reaches("VNM.019.083", sluice), sluice
+    assert set(got) == {"near"} and got["near"]["by"] == "paper" and len(got["near"]["to"]) == 10 and got["near"]["url"].startswith("https://baovinhlong.com.vn/"), got
 
 
 def test_past_readings():

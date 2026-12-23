@@ -1,5 +1,5 @@
 """Read the Tiền Giang irrigation company's daily salinity report (thuyloitiengiang.vn) -> data/raw/tiengiang_water.json.
-Kept as a record; the app shows none of it yet. The home page links only the last few reports, so only those can be read:
+build.py shows the canal points placed in salt_stations.json; the rest is kept as a record. The home page links only the last few reports, so only those can be read:
 a day is kept once read, and days missed for longer than that are lost. The site has no HTTPS and states no reuse licence.
 
 Run: py pipeline/fetch_tiengiang.py
