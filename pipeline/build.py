@@ -1175,7 +1175,7 @@ def for_communes(now, communes, picks):
     (commune_salt.json "why"), a sample with its distance to the commune. Every other commune gets the current sample of the nearest
     measured canal point within SAMPLE_KM; one with no station on its own water (none, or a borrowed one) gets an older sample too.
     A commune with no station and not fresh gets, where no current sample exists, the newest year's reading: that sample, or a map,
-    notice or survey reading within PAST_KM. "paper" holds the Vĩnh Long newspaper's dated reading for the communes near its points."""
+    notice, survey or single spot reading (salinity_spot_readings.json) within PAST_KM. "paper" holds the Vĩnh Long newspaper's dated reading for the communes near its points."""
     areas = {i: why.split(": ")[1].split(";")[0] for i, (_, why) in picks.items() if why.startswith("district already matched: ")}
     listed = json.loads((HERE / "salt_stations.json").read_text(encoding="utf-8"))
     point, points = listed["institute"], listed["points"]
@@ -1189,9 +1189,16 @@ def for_communes(now, communes, picks):
         if a in now["samples"] and newest.get("CM:" + i, "") < lately:  # a commune a Cà Mau notice names keeps its own current reading
             now["samples"][i] = dict(now["samples"][a], km=round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], point[a]["lat"], point[a]["lon"]), 1),
                                      **({} if picks[i][0] else {"keep": True}))
-    past = past_readings()
     stations = json.loads((RAW / "kttv_stations.json").read_text(encoding="utf-8"))["stations"]
-    past = {n: r for n, r in past.items() if stations.get(n, {}).get("from") in salinity.WINDOW_FROM}
+    marks = {}  # every dated older reading with a position and a name
+    for n, r in past_readings().items():
+        if stations.get(n, {}).get("from") not in salinity.WINDOW_FROM:
+            continue
+        name = n.split(" (")[0]
+        en, vi = {"namb": (f"{name} measuring point", f"điểm đo {name}"), "camau": (f"shrimp-farming water point {name}", f"điểm lấy nước nuôi tôm {name}"),
+                  "kg": ("a survey point", "một điểm khảo sát")}[r["by"]]
+        marks[n] = dict(r, en=en, vi=vi, lat=stations[n]["lat"], lon=stations[n]["lon"])
+    marks |= {s["en"]: s for s in json.loads((RAW / "salinity_spot_readings.json").read_text(encoding="utf-8"))["points"]}
     near, older = {}, {}
     for i, (station, why) in picks.items():
         if i in now["samples"]:
@@ -1203,13 +1210,10 @@ def for_communes(now, communes, picks):
         stale = lambda p: newest[p] < lately
         canal = min(((stale(p), -int(newest[p][:4]) if stale(p) else 0, dist(points[p]), p) for p in newest
                      if dist(points[p]) <= SAMPLE_KM and tg_reaches(i, points[p]) and not (own and stale(p))), default=None)
-        seen = min(((-int(past[n]["to"][:4]), dist(stations[n]), n) for n in past if dist(stations[n]) <= PAST_KM), default=None) if keep else None
+        seen = min(((-int(m["to"][:4]), dist(m), n) for n, m in marks.items() if dist(m) <= PAST_KM), default=None) if keep else None
         if seen and (not canal or (canal[0] and seen[:2] < canal[1:3])):
             _, km, n = seen
-            name = n.split(" (")[0]
-            en, vi = {"namb": (f"{name} measuring point", f"điểm đo {name}"), "camau": (f"shrimp-farming water point {name}", f"điểm lấy nước nuôi tôm {name}"),
-                      "kg": ("a survey point", "một điểm khảo sát")}[past[n]["by"]]
-            older[i] = dict(past[n], en=en, vi=vi, km=round(km, 1), keep=True)
+            older[i] = dict({k: v for k, v in marks[n].items() if k not in ("lat", "lon")}, km=round(km, 1), keep=True)
         elif canal:
             p = canal[3]
             a = points[p]

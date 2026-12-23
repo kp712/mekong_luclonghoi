@@ -112,7 +112,10 @@ const Ahead = (() => {
     namb: { name: "Đài Khí tượng Thủy văn Nam Bộ", en: "Southern Regional Hydro-Meteorological Station" },
     camau: { name: "Chi cục Thủy sản Cà Mau", en: "Cà Mau Fisheries Sub-department" },
     kg: { name: "Sustainable Environment Research (2022)", en: "a published 2020 survey" },
-    paper: { name: "Báo Vĩnh Long", en: "Vĩnh Long newspaper" }
+    paper: { name: "Báo Vĩnh Long", en: "Vĩnh Long newspaper" },
+    dt: { spot: true, report: true, name: "Chi cục Chăn nuôi, Thú y và Thủy sản Đồng Tháp (www.dongthapxanh.vn)", en: "Đồng Tháp livestock and fisheries sub-department (www.dongthapxanh.vn)" },
+    bct: { spot: true, name: "Báo Cần Thơ", en: "Cần Thơ newspaper" },
+    vov: { spot: true, name: "Phòng Kinh tế thị xã Cai Lậy (theo VOV)", en: "Cai Lậy town economic office (reported by VOV)" }
   };
   const whose = (by, vi) => (vi ? (by === BY.kg ? "một khảo sát năm 2020 đã công bố" : by.name) : by === BY.kg ? by.en : `the ${by.en}`);
   /* "6.3 km away, "; nothing under 1 km, where a commune-centre position would read as "0.0 km". */
@@ -120,11 +123,11 @@ const Ahead = (() => {
   /* A reading that is not current water (an old sample, or a map, notice or survey): a dated line under the card, never a level or a score. */
   function older(card, s, by, province) {
     const val = both((vi) => (s.by === "kg" && s.ppt <= 1.5 ? (vi ? "dưới 1,5‰" : "under 1.5‰") : num(s.ppt, vi) + "‰"));
-    const text = both((vi) => { const v = val[vi ? "vi" : "en"], when = span(s.from, s.to, vi) + (vi ? "/" : " ") + s.to.slice(0, 4), rough = s.by !== "kg" ? "" : vi ? " Đọc từ bản đồ, sai khoảng 2‰." : " Read off a map, about 2‰ either way.";
+    const text = both((vi) => { const v = val[vi ? "vi" : "en"], when = (by.report ? (vi ? "báo cáo ngày " : "report of ") : "") + span(s.from, s.to, vi) + (vi ? "/" : " ") + s.to.slice(0, 4), rough = s.by !== "kg" ? "" : vi ? " Đọc từ bản đồ, sai khoảng 2‰." : " Read off a map, about 2‰ either way.";
       const away = s.km < 1 ? (vi ? "gần đây" : "nearby") : vi ? `cách khoảng ${num(s.km, true)} km` : `about ${num(s.km)} km away`;  // a commune-centre position can sit on the commune's own
       return vi
-        ? `${by.canal ? "Mẫu nước cũ" : s.by === "paper" ? `Số đo báo đăng, cao nhất của năm ${s.to.slice(0, 4)}` : `Số đo cũ, cao nhất còn lưu của năm ${s.to.slice(0, 4)}`}: ${v}, ${s.vi}, ${away}, ${when}, của ${whose(by, true)}.${rough} Đo tại điểm đó, không phải ruộng của bạn.`
-        : `${by.canal ? "Older sample" : s.by === "paper" ? `Newspaper reading, the highest reported for ${s.to.slice(0, 4)}` : `Older reading, the highest on file for ${s.to.slice(0, 4)}`}: ${v}, ${s.en}, ${away}, ${when}, by ${whose(by, false)}.${rough} It is from that point, not your field.` });
+        ? `${by.canal ? "Mẫu nước cũ" : by.spot ? "Số đo cũ" : s.by === "paper" ? `Số đo báo đăng, cao nhất của năm ${s.to.slice(0, 4)}` : `Số đo cũ, cao nhất còn lưu của năm ${s.to.slice(0, 4)}`}: ${v}, ${s.vi}, ${away}, ${when}, của ${whose(by, true)}.${rough} Đo tại điểm đó, không phải ruộng của bạn.`
+        : `${by.canal ? "Older sample" : by.spot ? "Older reading" : s.by === "paper" ? `Newspaper reading, the highest reported for ${s.to.slice(0, 4)}` : `Older reading, the highest on file for ${s.to.slice(0, 4)}`}: ${v}, ${s.en}, ${away}, ${when}, by ${whose(by, false)}.${rough} It is from that point, not your field.` });
     return { ...(card || { state: "older", province }), older: [...((card && card.older) || []), { text, src: { url: s.url, name: by.name } }] };
   }
   /* A canal sample taken in the last SAMPLE_DAYS (J.samples) joins the bulletin card, or is the card where there is no current bulletin reading. */

@@ -2445,6 +2445,14 @@ def test_commune_samples():
                              {"o": [None, "no main river within 15 km"], "f": [None, match_salt.FRESH_WHY[0] + " reach"]})["samples"]
     assert set(got) == {"o"} and got["o"]["by"] == past[name]["by"] and got["o"]["keep"] and got["o"]["km"] == 0 and got["o"]["to"] == past[name]["to"], got
 
+    # a hand-typed spot reading shows the same way, and every source in the file has a name on the card
+    spots = json.loads((build.RAW / "salinity_spot_readings.json").read_text(encoding="utf-8"))["points"]
+    card = (build.ROOT / "docs" / "app" / "ahead.js").read_text(encoding="utf-8")
+    assert all(f"    {s['by']}: {{ spot: true" in card and s["from"] <= s["to"] and 0 <= s["ppt"] <= 40 and s["url"].startswith("https://") for s in spots), spots
+    one = next(s for s in spots if s["by"] == "bct")
+    got = build.for_communes({"samples": {}, "province": []}, {"o": {"lat": one["lat"], "lon": one["lon"]}}, {"o": [None, "no main river within 15 km"]})["samples"]["o"]
+    assert got["by"] == "bct" and got["keep"] and got["km"] == 0 and "lat" not in got, got
+
 
 def test_camau_water():
     """Cà Mau's notices: the salinity column by its header, both days (also across months), a doubled point's higher value, whole names only.

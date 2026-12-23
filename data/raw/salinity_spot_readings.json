@@ -1,0 +1,17 @@
+{
+ "_readme": "Single dated readings typed by hand (Ken, 23 Dec 2026), shown only as older lines within PAST_KM of a commune with no salt figure. 'by' names the source in docs/app/ahead.js. See SOURCES.md.",
+ "points": [
+  {"by": "dt", "en": "Tân Công Sính 1 canal (Tam Nông)", "vi": "kênh Tân Công Sính 1 (Tam Nông)", "lat": 10.78639, "lon": 105.5883,
+   "from": "2025-03-18", "to": "2025-03-18", "ppt": 0.14,
+   "url": "https://dongthapxanh.vn/bai-viet/quan-trac-nguon-nuoc/ket-qua-quan-trac-chat-luong-nuoc-phuc-vu-nuoi-thuy-san-dot-3-nam-2025.html"},
+  {"by": "dt", "en": "Đồng Tiến canal (Phú Thọ)", "vi": "kênh Đồng Tiến (Phú Thọ)", "lat": 10.67139, "lon": 105.5867,
+   "from": "2025-03-18", "to": "2025-03-18", "ppt": 0.12,
+   "url": "https://dongthapxanh.vn/bai-viet/quan-trac-nguon-nuoc/ket-qua-quan-trac-chat-luong-nuoc-phuc-vu-nuoi-thuy-san-dot-3-nam-2025.html"},
+  {"by": "bct", "en": "Mang Cá canal, Ngã Bảy (position approximate)", "vi": "kênh Mang Cá, Ngã Bảy (vị trí gần đúng)", "lat": 9.805, "lon": 105.839,
+   "from": "2020-02-11", "to": "2020-02-20", "ppt": 2.0,
+   "url": "https://baocantho.com.vn/chu-dong-ung-pho-truoc-nhung-dien-bien-phuc-tap-a118310.html"},
+  {"by": "vov", "en": "the Ba Rài river in front of the Thanh Hòa commune office (position approximate)", "vi": "sông Ba Rài trước trụ sở xã Thanh Hòa (vị trí gần đúng)", "lat": 10.421, "lon": 106.109,
+   "from": "2024-05-30", "to": "2024-05-31", "ppt": 0.22,
+   "url": "https://vov.vn/xa-hoi/kenh-muong-vung-ngot-o-tien-giang-bong-dung-bi-nhiem-man-post1099005.vov"}
+ ]
+}
