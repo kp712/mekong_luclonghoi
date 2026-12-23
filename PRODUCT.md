@@ -8,9 +8,11 @@ web
 
 ## Users
 
-Rice farmers in Vietnam's Mekong Delta, Sóc Trăng first, on their own phones, often cheap ones, read outdoors, in Vietnamese. Farmers come first.
+Rice farmers in Vietnam's Mekong Delta, first along the whole coast that salt reaches, on their own phones, often cheap ones, read outdoors, in Vietnamese. Farmers come first.
 
 Extension officers bring the app to them and pass answers on, mostly over Zalo. Local officials and researchers read the sources and data behind it.
+
+Fruit growers are the next audience, later: nothing is built for them until there are sourced salt limits for their crops.
 
 ## Product Purpose
 
@@ -18,7 +20,7 @@ The main job, all year: **"Can I take water now?"** Show the latest salt figure 
 
 The second job, ahead of each new sowing: **"What do I grow next, and when?"** Compare what the farmer grows now with the local alternatives and turn the chosen one into a plan.
 
-Success is real use by farmers and officers. A first trial is possible from February 2027.
+The aim is real use by farmers and officers. The first trial, from February 2027, succeeds if a few of them try it and say honestly what to fix.
 
 ## Positioning
 
@@ -36,7 +38,7 @@ It compares the farmer's own crop with local options for their own field, in mon
 - A static site (GitHub Pages) with no login and no server. Fields stay on that phone.
 - Bilingual, Vietnamese first. Money is đồng in Vietnamese and US dollars in English, per hectare.
 - Salt is never measured by satellite here. Figures are labelled as measured, forecast, model or estimate, and old or missing ones are said to be so.
-- Water check (agreed 23 December 2026): no "take" or "don't take" verdict. Rice is the only crop with a sourced sowing limit so far; for others, ask the officer.
+- Water check, on the salt card: the farmer types their own salt reading and sees it beside the rice limits, with no "take" or "don't take" verdict. An officer or agronomist has yet to confirm what it says each result means. Rice is the only crop with a sourced sowing limit so far; for others, ask the officer.
 - Terms: `CONTEXT.md`. Sources and methods: `SOURCES.md`.
 - Code is MIT, content CC BY 4.0, calculated data CC BY-SA 4.0.
 - Not part of any NASA or hackathon challenge. NASA datasets are data sources, not the framing.
