@@ -214,6 +214,12 @@ const CHECKS = [
     await home(page, url); await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.s-salt .s-stn', { state: 'attached' });
     assert(/An Ninh/.test(await page.locator('.s-salt .s-stn').textContent()) && /thấp/.test(await page.locator('.s-salt .s-stn').textContent()), 'Hòa Hưng salt card names the far station and Low confidence');
   } },
+  { name: 'plan-wait', async run({ page, url }) {   // a coastal commune whose plans have waiting months: every plan button must still open step 3
+    await home(page, url + '#a=VNM.034.009'); await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(150);
+    await page.fill('#fName', 'Ruộng thử'); await page.locator('#fieldForm [type=submit]').click(); await page.waitForSelector('#v3.on', { timeout: 20000 });
+    const plans = await page.locator('#cards .plan-btn').evaluateAll(b => b.map(x => x.dataset.plan));
+    for (const id of plans) { await page.locator(`#cards .plan-btn[data-plan="${id}"]`).click(); await page.waitForSelector('#v4.on', { timeout: 5000 }); await page.evaluate(() => App.go(3)); await page.waitForSelector('#v3.on'); }
+  } },
   { name: 'create', async run({ page, url }) {
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
     const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(120); };   // the form moves focus to the name 40 ms after opening: a fill that lands in that gap goes to the wrong box

@@ -807,11 +807,11 @@ if (bx && !calm() && lastBest != null && Math.abs(v - lastBest) >= .1) countUp(b
 lastBest = v;
 }
 /* ---------- step 4: the 12-month plan (same month logic as docs/app.js) ---------- */
+const waitKey = (c, r, k) => { const x = c.cells && c.cells[r.from]; return x && x.why ? (x.why === "salt" ? "s4WaitSalt" : "s4WaitFlood") : k };
 function renderPlan(c0) {
 const now = new Date(), m0 = now.getMonth();
 /* the plan starts this month, from the crop in the field now (asked in step 2; season.js) */
 const c = typeof Season !== "undefined" ? Season.windowOf(c0, typeof Dash !== "undefined" && Dash.flowNow ? Dash.flowNow() : null, now, undefined, typeof Dash !== "undefined" && Dash.stepBlock ? Dash.stepBlock(site.id, isDyked(), fieldId) : undefined) : c0;
-const waitKey = (r, k) => { const x = c.cells && c.cells[r.from]; return x && x.why ? (x.why === "salt" ? "s4WaitSalt" : "s4WaitFlood") : k };
 const isWait = r => !!(c.cells && c.cells[r.from] && c.cells[r.from].src === "wait"), isLate = r => !!(c.cells && c.cells[r.from] && c.cells[r.from].late);
 const lab = i => { const d = new Date(now.getFullYear(), m0 + i); return lang === "vi" ? `T${d.getMonth() + 1}/${d.getFullYear()}` : d.toLocaleString("en", { month: "short", year: "numeric" }) };
 const span = (a, b) => a === b ? lab(a) : `${lab(a)} – ${lab(b)}`;
@@ -835,7 +835,7 @@ for (let i = 0; i < 12; i++) { if (i && code(i) === code(i - 1) && whyAt(i) === 
 const items = runs.map((r, n) => {
 const sm = []; for (let i = r.from; i <= r.to; i++) if (isSalt(i)) { if (sm.length && sm[sm.length - 1][1] === i - 1) sm[sm.length - 1][1] = i; else sm.push([i, i]) }
 const saltLine = sm.length ? `<span class="salt-badge">${t("planSalt")}: ${sm.map(([a, b]) => span(a, b)).join(", ")}</span>` : "";
-if (r.code === "-") return `<li class="rest"><b>${span(r.from, r.to)}</b>${t(isWait(r) ? waitKey(r, "s4Wait") : "planRest")}<br>${saltLine}</li>`;
+if (r.code === "-") return `<li class="rest"><b>${span(r.from, r.to)}</b>${t(isWait(r) ? waitKey(c, r, "s4Wait") : "planRest")}<br>${saltLine}</li>`;
 const p = c.plan[r.code], started = r.from === 0 && code(-1) === r.code, ends = code(r.to + 1) !== r.code;
 const marks = [started ? t("planCont") : `${t(r.code === "S" ? "planStock" : "planSow")}: ${lab(r.from)}${isLate(r) ? ` (${t("s4Late")})` : ""}`, ends ? `${t("planHarvest")}: ${lab(r.to)}` : ""].filter(Boolean);
 const name = pick(p.name);
@@ -844,7 +844,7 @@ return `<li class="${r.code[0]}"><b>${span(r.from, r.to)}</b>${esc(name[0].toUpp
 planText = runs.map(r => {
   const sm = []; for (let i = r.from; i <= r.to; i++) if (isSalt(i)) { if (sm.length && sm[sm.length - 1][1] === i - 1) sm[sm.length - 1][1] = i; else sm.push([i, i]) }
   const salt = sm.length ? ` (${t("planSalt")}: ${sm.map(([a, b]) => span(a, b)).join(", ")})` : "";
-  if (r.code === "-") return `${span(r.from, r.to)}: ${t(isWait(r) ? waitKey(r, "s4Wait") : "planRest")}.${salt}`;
+  if (r.code === "-") return `${span(r.from, r.to)}: ${t(isWait(r) ? waitKey(c, r, "s4Wait") : "planRest")}.${salt}`;
   const nm = pick(c.plan[r.code].name), started = r.from === 0 && code(-1) === r.code, ends = code(r.to + 1) !== r.code;
   const marks = [started ? t("planCont") : `${t(r.code === "S" ? "planStock" : "planSow")}: ${lab(r.from)}`, ends ? `${t("planHarvest")}: ${lab(r.to)}` : ""].filter(Boolean).join(", ");
   return `${span(r.from, r.to)}: ${nm[0].toUpperCase() + nm.slice(1)}. ${marks[0].toUpperCase() + marks.slice(1)}.${salt}`;
@@ -883,7 +883,7 @@ const rows = runs.map((r, n) => {
   const sm = []; for (let i = r.from; i <= r.to; i++) if (isSalt(i)) { if (sm.length && sm[sm.length - 1][1] === i - 1) sm[sm.length - 1][1] = i; else sm.push([i, i]) }
   const k = r.code === "-" ? "F" : r.code[0], kind = { R: "rice", S: "shrimp", U: "upland" }[k] || "fallow";
   let what, act = "";
-  if (r.code === "-") what = t(isWait && isWait(r) ? waitKey(r, "s4Wait") : "s4Rest");
+  if (r.code === "-") what = t(isWait && isWait(r) ? waitKey(c, r, "s4Wait") : "s4Rest");
   else { const nm = pick(c.plan[r.code].name), started = r.from === 0 && code(-1) === r.code, ends = code(r.to + 1) !== r.code;
     what = r.code[1] === "0" || !(k !== "U" && t("sCropL")[k]) ? nm[0].toUpperCase() + nm.slice(1) : t("sCropL")[k];   /* today's crop keeps its "now in the field" name */   /* rice and shrimp: one short word; an upland crop keeps its own name */
     act = [started ? (ends ? "" : t("planCont")) : `${t(k === "S" ? "planStock" : "planSow")} ${mo(r.from)}${isLate && isLate(r) ? ` (${t("s4Late")})` : ""}`, ends ? `${t("planHarvest")} ${mo(r.to)}` : ""].filter(Boolean).join(" · ");
