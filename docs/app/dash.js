@@ -1081,10 +1081,10 @@ const Dash = (() => {
     if (!shrimp && w.from != null && !unk) {
       const a = Season.mStart(w.from), b = Season.mEnd(w.to), reg = siteOf(f.site).region || "mekong_delta", day = (x) => new Date(x + "T12:00:00");
       const off = (SITES_JSON.planting || []).some((p) => p.region === reg && p.windows.some((x) => day(x.from) <= b && day(x.to) >= a)) ? Ahead.planting(reg, a) : null;
-      body += line(off ? L(off) : T("nxOff"), "t-note");
+      body += line(off ? L(off) : c.official && w.code === "R1" ? L(c.calendar) : T("nxOff"), "t-note");
       const o = (SITES_JSON.sites.find((x) => x.id === f.site) || {}).outlook3, ro = o && o.some((x) => { const [y, m] = x.month.split("-").map(Number), i = y * 12 + m - 1; return i >= w.from && i <= w.to }) && Ahead.outlook(f.site);
       if (ro) body += line(L(ro), "t-note");
-      body += line(T("nxEst"), "t-note") + (inl ? "" : `<p class="t-note">${esc(T("nxSrc"))} ${SOW_SRC.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>`);
+      body += (c.official && w.code === "R1" && w.from === w.planned ? "" : line(T("nxEst"), "t-note")) + (inl ? "" : `<p class="t-note">${esc(T("nxSrc"))} ${SOW_SRC.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>`);
     }
     return `<section class="t-card t-next" aria-labelledby="nxH"><h3 class="t-k" id="nxH">${ic(KI[w.k], 18)}<span>${esc(T("nxK"))}: ${esc(nextName(c, w))}</span></h3>${body}</section>`;
   }

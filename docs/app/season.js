@@ -71,17 +71,19 @@ const Season = (() => {
   function shiftOf(card, end, k, unsafe) {
     const code = baseAt(card, k), i0 = runStart(card, k), last = runEnd(card, k);
     if (end && i0 <= end.idx && (code[0] !== "R" || last - end.idx < LATE_MONTHS)) return null;   /* missed: cell() makes it wait */
+    /* an official calendar's winter–spring sows once the field has drained: the maps' flood does not move it */
+    const bad = (m) => { const u = unsafe(m); return u === "flood" && card.official && code === "R1" ? "" : u };
     let next = last + 1; while (next < last + 12 && baseAt(card, next) === "-") next++;
     const planned = end ? Math.max(i0, end.idx + 1) : i0, shrimp = code[0] === "S";
-    const wet = (i) => !shrimp && i > planned && [...Array(Math.max(0, Math.min(last - i0 + 1, next - i)))].some((_, j) => unsafe(mOf(i + j)) === "flood");
+    const wet = (i) => !shrimp && i > planned && [...Array(Math.max(0, Math.min(last - i0 + 1, next - i)))].some((_, j) => bad(mOf(i + j)) === "flood");
     let latest = Math.max(planned, next - LATE_MONTHS), from = null;
     while (latest > planned && wet(latest)) latest--;
-    for (let i = planned; i <= latest && from == null; i++) if (shrimp || (!unsafe(mOf(i)) && !wet(i))) from = i;
+    for (let i = planned; i <= latest && from == null; i++) if (shrimp || (!bad(mOf(i)) && !wet(i))) from = i;
     const e = from == null || from === planned ? last : Math.min(from + last - i0, next - 1);
-    const salty = (a, b) => !shrimp && [...Array(Math.max(0, b - a + 1))].some((_, i) => unsafe(mOf(a + i)) === "salt");
+    const salty = (a, b) => !shrimp && [...Array(Math.max(0, b - a + 1))].some((_, i) => bad(mOf(a + i)) === "salt");
     const at = from == null ? planned : from;
-    const to = from == null ? null : !shrimp && from < latest && !unsafe(mOf(from + 1)) && !wet(from + 1) ? from + 1 : from;
-    return { code, k: code[0], planned, from, to, latest, e, end: last, next, why: shrimp ? "" : unsafe(mOf(planned)), before: salty(at - 3, at - 1), during: from != null && salty(from, e) };
+    const to = from == null ? null : !shrimp && !(card.official && code === "R1") && from < latest && !bad(mOf(from + 1)) && !wet(from + 1) ? from + 1 : from;
+    return { code, k: code[0], planned, from, to, latest, e, end: last, next, why: shrimp ? "" : bad(mOf(planned)), before: salty(at - 3, at - 1), during: from != null && salty(from, e) };
   }
   /* the next crop of the plan not sown yet (an earlier one is taken as sown) */
   function nextSow(card, end, a0, unsafe) {
