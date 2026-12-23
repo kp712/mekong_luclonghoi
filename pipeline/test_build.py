@@ -570,7 +570,7 @@ def test_sites_json_contract():
     refs = [i for m in re.finditer(r'"(?:src|cal_src|chart_src|salt_src|soil_src|elnino_src)":\s*\[([^\]]*)\]', "".join(f.read_text(encoding="utf-8") for f in [build.OUT, *build.COMMUNE_DIR.glob("*.json")])) for i in json.loads("[" + m.group(1) + "]")]
     assert refs and all(0 <= i < len(S) for i in refs) and set(refs) == set(range(len(S))), "every source cited, every citation real"
     rot_file = json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))
-    inputs = [x for r in rot_file["rotations"] for x in r["sources"] + r["calendar_sources"]] + [x for r in rot_file["rotations"] for v in [*r.get("local", {}).values(), *(v for k, v in r.items() if k.startswith("after_flood"))] for x in v["sources"]] + [x for h in rot_file["soil_help"] for x in h["sources"]] \
+    inputs = [x for r in rot_file["rotations"] for x in r["sources"] + r["calendar_sources"]] + [x for r in rot_file["rotations"] for v in [*r.get("local", {}).values(), *(v for k, v in r.items() if k.startswith(("after_flood", "official_")))] for x in v["sources"]] + [x for h in rot_file["soil_help"] for x in h["sources"]] \
         + [x for r in build.RESOURCES.values() for x in r["sources"]] + salinity.SOURCES + [build.PESTS["rice"]["source"]] + build.PESTS["shrimp"]["sources"] + [v["source"] for v in build.PESTS["upland"].values()] \
         + [build.ERA5_SRC, build.CHIRPS_SRC, build.MODIS_SRC, build.HEAT_SRC, build.SOIL_SRC, build.RONI_SRC, build.OUTLOOK["source"], build.FAO29_SRC, build.FAO48_SRC]
     assert {x["title"] for x in inputs} <= set(titles), {x["title"] for x in inputs} - set(titles)
@@ -1074,15 +1074,17 @@ def test_flood_plan():
     """In a commune that floods, the two-crop rice plan is offered to everyone and keeps its rice out of the flood months;
     elsewhere, and for a flood lasting into December (no published calendar fits), rotations stay as they are."""
     rots = {r["id"]: r for r in json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))["rotations"]}
-    ca_mau = rots["rice2"]["after_flood_tran_van_thoi"]["communes"]
+    ca_mau = rots["rice2"]["official_tran_van_thoi"]["communes"]
     for flood in ([8], [9, 10], [8, 9, 10], [11], [10, 11], [9, 11], [8, 9, 10, 11]):
         # the high-salt calendars have rice to August or September (no such commune floods that early today; test_commune_places would catch one)
         high = [] if {8, 9} & set(flood) else [("c", "high"), (ca_mau[0], "high")]
         for site, salt in [("c", "medium"), *high]:
             got = build.after_flood(rots["rice2"], flood, site, salt)
             months = build.with_local_calendar(got, site)["months"]
+            rot = build.with_local_calendar(got, site)
             assert got["kind"] == "alt" and months.count("R1") == months.count("R2") == 4, (flood, site, months)
-            assert not [m for m in flood if months[m - 1] != "-"], (flood, site, months)
+            # only an official calendar may put rice in a flood month, and only winter-spring rice
+            assert not [m for m in flood if months[m - 1] != "-" and not (rot.get("official") and months[m - 1] == "R1")], (flood, site, months)
     start = lambda site, salt: build.with_local_calendar(build.after_flood(rots["rice2"], [10, 11], site, salt), site)["months"].index("R2") + 1
     # high salt: summer-autumn rice waits for May (An Giang), or June where Cà Mau's own calendar says so
     assert (start("c", "medium"), start("c", "high"), start(ca_mau[0], "high")) == (4, 5, 6)
@@ -1783,8 +1785,10 @@ def test_commune_places():
     communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
     assert set(recs) == set(communes) and len(recs) == 555
     assert "None‰" not in json.dumps(recs, ensure_ascii=False), "a fresh-water commune has no station reading to quote"
+    # an official calendar's winter-spring rice counts as clear (the app notes the water instead of marking it)
+    clear = lambda c, m: c["months"][m - 1] == "-" or (c.get("official") and c["months"][m - 1] == "R1")
     stuck = [r["name"]["en"] for r in recs.values() if r["flood_months"] and not any(
-        all((c.get("variants", {}).get(c.get("crop_default")) or c)["months"][m - 1] == "-" for m in r["flood_months"]) for c in r["cards"])]
+        all(clear(c.get("variants", {}).get(c.get("crop_default")) or c, m) for m in r["flood_months"]) for c in r["cards"])]
     assert not stuck, ("every commune that floods has a plan clear of the flood months", stuck)
     point = json.loads(build.PROV_OUT.read_text(encoding="utf-8"))["places"][0]
     picks = json.loads(match_salt.OUT.read_text(encoding="utf-8"))["communes"]
