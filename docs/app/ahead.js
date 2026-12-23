@@ -130,9 +130,23 @@ const Ahead = (() => {
         : `${by.canal ? "Older sample" : by.spot ? "Older reading" : s.by === "paper" ? `Newspaper reading, the highest reported for ${s.to.slice(0, 4)}` : `Older reading, the highest on file for ${s.to.slice(0, 4)}`}: ${v}, ${s.en}, ${away}, ${when}, by ${whose(by, false)}.${rough} It is from that point, not your field.` });
     return { ...(card || { state: "older", province }), older: [...((card && card.older) || []), { text, src: { url: s.url, name: by.name } }] };
   }
+  /* The institute's weekly forecast (J.week) is only for communes build.py found no other salt figure for: it sets their level from its issue date to its last day. */
+  function week(id, today, card) {
+    const J = typeof SALT_NOW !== "undefined" && SALT_NOW, W = J && J.week, a = W && W.areas[id], t = utc(today);
+    if (!a || (card && card.state === "on") || t < Date.parse(W.issued) || t > Date.parse(W.to)) return card;
+    const name = "Viện Khoa học Thủy lợi Miền Nam", en = "Southern Institute of Water Resources Research";
+    const title = both((vi) => { const n = vi ? a.vi : a.en, at = !a.km ? (vi ? `điểm dự báo tại ${a.at}` : `forecast point in ${a.at}`)
+      : vi ? `điểm dự báo ở ${a.at}, cách khoảng ${num(a.km, true)} km` : `forecast point at ${a.at}, about ${num(a.km)} km away`;
+      return `${n[0].toUpperCase()}${n.slice(1)}, ${at}`; });
+    const k = both((vi) => `${vi ? "Cao nhất dự báo," : "Highest forecast,"} ${span(W.from, W.to, vi)}`), val = both((vi) => num(a.ppt, vi) + "‰");
+    return { state: "on", head: both((vi) => (vi ? "Dự báo mặn tuần này" : "This week's salt forecast")), province: provFor(J, id, t), v: a.ppt, src: { url: W.url, name }, title, rows: [{ k, v: val }],
+      note: both((vi) => vi ? `Dự báo tuần của ${name}, ban hành ngày ${day(W.issued, true)}. Đây là dự báo, không phải số đo, và không phải ruộng của bạn.`
+        : `Weekly forecast by the ${en}, issued ${day(W.issued)}. A forecast, not a measurement, and not your field.`),
+      share: both((vi) => `${vi ? "Dự báo độ mặn" : "Salt forecast"}: ${title[vi ? "vi" : "en"]}. ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}. ${vi ? `Dự báo của ${name}, không phải số đo.` : `By the ${en}; not a measurement.`}`) };
+  }
   /* A canal sample taken in the last SAMPLE_DAYS (J.samples) joins the bulletin card, or is the card where there is no current bulletin reading. */
   function now(id, today = new Date()) {
-    const J = typeof SALT_NOW !== "undefined" && SALT_NOW, card = current(id, today);
+    const J = typeof SALT_NOW !== "undefined" && SALT_NOW, card = week(id, today, current(id, today));
     const s = J && (J.paper || {})[id];
     return s && utc(today) >= Date.parse(s.to) ? older(card, s, BY.paper, provFor(J, id, utc(today))) : card;
   }
