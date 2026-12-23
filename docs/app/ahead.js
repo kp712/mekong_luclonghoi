@@ -136,7 +136,7 @@ const Ahead = (() => {
     if (!a || (card && card.state === "on") || t < Date.parse(W.issued) || t > Date.parse(W.to)) return card;
     const name = "Viện Khoa học Thủy lợi Miền Nam", en = "Southern Institute of Water Resources Research";
     const title = both((vi) => { const n = vi ? a.vi : a.en, at = !a.km ? (vi ? `điểm dự báo tại ${a.at}` : `forecast point in ${a.at}`)
-      : vi ? `điểm dự báo ở ${a.at}, cách khoảng ${num(a.km, true)} km` : `forecast point at ${a.at}, about ${num(a.km)} km away`;
+      : vi ? `điểm dự báo ở ${a.at}, trung tâm nơi này cách khoảng ${num(a.km, true)} km` : `forecast point in ${a.at}, whose centre is about ${num(a.km)} km away`;
       return `${n[0].toUpperCase()}${n.slice(1)}, ${at}`; });
     const k = both((vi) => `${vi ? "Cao nhất dự báo," : "Highest forecast,"} ${span(W.from, W.to, vi)}`), val = both((vi) => num(a.ppt, vi) + "‰");
     return { state: "on", head: both((vi) => (vi ? "Dự báo mặn tuần này" : "This week's salt forecast")), province: provFor(J, id, t), v: a.ppt, src: { url: W.url, name }, title, rows: [{ k, v: val }],
