@@ -196,6 +196,7 @@ const CHECKS = [
     await page.waitForSelector('#fieldForm', { state: 'visible' });
     await saveField(page);
     assert(await page.evaluate(() => App.site().id) === 'VNM.019.084', 'picked another commune');
+    assert(await page.evaluate(() => !!Ahead.outlook(App.site().id, new Date(SITES_JSON.seasonal.issued))), 'no rain outlook for a picked commune');
     assert(/chưa có (số liệu|ước tính)/i.test(await page.locator('#v1').textContent()), 'unknown salt not said');
     assert(/Thường ngập vào T9–T11/.test(await page.locator('#floodTx').textContent()), 'flood months not said');
     assert(await page.locator('#cards .tag.flood').count() > 0, 'no card marked as flooded');
@@ -245,6 +246,7 @@ const CHECKS = [
     await page.addInitScript(() => { if (!localStorage.getItem('mre-farm')) localStorage.setItem('mre-farm', JSON.stringify({ sel: 'f1', fields: [{ id: 'f1', name: 'Ruộng cũ', site: 'tran_de', size: 1, seasons: ['R', 'R', 'R'], rot: 'rice3', savedAt: 1, startAt: 1 }] })) });
     await home(page, url);
     assert((await page.evaluate(() => Farm.st.fields[0].site)).startsWith('VNM.'), 'field not moved to a commune');
+    assert(await page.evaluate(() => !!Ahead.outlook(Farm.st.fields[0].site, new Date(SITES_JSON.seasonal.issued))), 'no rain outlook for a commune loaded at start');
   } },
   { name: 'money-wrap', async run({ page, url }) {   // the money unit stays whole in the two-column tiles (critique 6 F5), and Today names the salt station when it is far (F4)
     await page.setViewportSize({ width: 390, height: 844 }); await toCards(page, url);

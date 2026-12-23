@@ -94,13 +94,15 @@ const Areas = (() => {
   const keep = (url, j) => { if (window.caches) caches.open("mre-communes-1").then((c) => c.match(url).then((hit) => hit || c.put(url, new Response(JSON.stringify(j), { headers: { "Content-Type": "application/json" } })))).catch(() => {}) };
   const get = (id) => { const url = "data/communes/" + encodeURIComponent(id) + ".json"; return SiteData.get(url).then((j) => { keep(url, j); return j.place }) };
   const picked = () => Prefs.getJson("mre-communes", []);
+  /* a commune's rain outlook is kept in sites.json (it changes monthly; the commune files do not) */
+  const rain = (J, p) => { const m = J.seasonal, o = m?.cells?.[m.communes[p.id]]; if (o) p.outlook3 = o; return p };   // ?. : sw.js can serve an older sites.json than the script
   const forLab = (s) => { if (typeof BUILDER === "undefined") return;
     const view = (c, sal) => ({ rain: c.rain_mm, et0: c.et0_mm, hot: c.hot_days, salt: sal.months, ppt: sal.station_ppt, max_ppt: sal.max_ppt, level: sal.level, borrowed: sal.borrowed });
     BUILDER.sites[s.id] = { typical: view(s.climate, s.salinity), elnino: view(s.elnino.climate, s.elnino.salinity) };
   };
   function add(place) {
     if (SITES_JSON.sites.some((s) => s.id === place.id)) return;
-    SITES_JSON.sites.push(place);
+    SITES_JSON.sites.push(rain(SITES_JSON, place));
     const one = Object.assign({}, SITES_JSON, { sites: [place] });
     DATA.sites.push(SiteData.app(one).sites[0]);
     if (typeof RX !== "undefined") RX.DATA.sites.push(SiteData.rx(one).sites[0]);
@@ -123,7 +125,7 @@ const Areas = (() => {
       let changed = false;
       Farm.st.fields.forEach((f) => { if (ids.has(moved[f.site])) { f.site = moved[f.site]; changed = true } });
       if (changed) Farm.save();
-      J.sites.push(...got);
+      J.sites.push(...got.map((p) => rain(J, p)));
     });
   }
   /* the communes the farmer has: saved fields first, then picked ones. Lists show these, not every area in the data. */

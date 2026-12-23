@@ -1739,7 +1739,10 @@ def test_seasonal_outlook():
     build.build()
     d = json.loads(build.OUT.read_text(encoding="utf-8"))
     sea = json.loads((build.RAW / "seasonal.json").read_text(encoding="utf-8"))
-    assert d["seasonal"] == {"issued": sea["issued"], "model": sea["model"]} and all(s["outlook3"] == sea["points"][s["id"]] for s in d["sites"])
+    assert d["seasonal"] == {k: sea[k] for k in ("issued", "model", "cells", "communes")} and all(s["outlook3"] == sea["points"][s["id"]] for s in d["sites"])
+    communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    assert set(sea["communes"]) == set(communes) and all(len(sea["cells"][k]) == 3 for k in sea["communes"].values()), "every commune has a 3-month outlook"
+    assert fetch_seasonal.shared({"a": [1], "b": [2], "c": [1]}) == ([[1], [2]], {"a": 0, "b": 1, "c": 0})
     js = r"""
     const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites() });
     const S = ctx.SITES_JSON; S.seasonal = { issued: "2026-11-01", model: "x" };
