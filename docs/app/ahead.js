@@ -108,12 +108,15 @@ const Ahead = (() => {
     icoe: { canal: true, name: "Viện Kỹ thuật Biển", en: "Institute of Coastal and Offshore Engineering" },
     tg: { canal: true, daily: true, name: "Công ty Thủy lợi Tiền Giang", en: "Tiền Giang irrigation company" },
     siwrp: { canal: true, name: "Viện Quy hoạch Thủy lợi miền Nam", en: "Southern Institute of Water Resources Planning" },
+    cm: { canal: true, name: "Chi cục Thủy sản Cà Mau", en: "Cà Mau Fisheries Sub-department" },
     namb: { name: "Đài Khí tượng Thủy văn Nam Bộ", en: "Southern Regional Hydro-Meteorological Station" },
     camau: { name: "Chi cục Thủy sản Cà Mau", en: "Cà Mau Fisheries Sub-department" },
     kg: { name: "Sustainable Environment Research (2022)", en: "a published 2020 survey" },
     paper: { name: "Báo Vĩnh Long", en: "Vĩnh Long newspaper" }
   };
   const whose = (by, vi) => (vi ? (by === BY.kg ? "một khảo sát năm 2020 đã công bố" : by.name) : by === BY.kg ? by.en : `the ${by.en}`);
+  /* "6.3 km away, "; nothing under 1 km, where a commune-centre position would read as "0.0 km". */
+  const kmAway = (km, vi) => (km < 1 ? "" : vi ? `cách ${num(km, true)} km, ` : `${num(km)} km away, `);
   /* A reading that is not current water (an old sample, or a map, notice or survey): a dated line under the card, never a level or a score. */
   function older(card, s, by, province) {
     const val = both((vi) => (s.by === "kg" && s.ppt <= 1.5 ? (vi ? "dưới 1,5‰" : "under 1.5‰") : num(s.ppt, vi) + "‰"));
@@ -140,14 +143,14 @@ const Ahead = (() => {
     const who = both((vi) => by.daily ? (vi ? `Số đo trên kênh của ${by.name}, từ báo cáo mặn hằng ngày.` : `Canal reading by the ${by.en}, from its daily salinity report.`)
       : vi ? `Mẫu nước của ${by.name}, vài tuần mới lấy một lần.` : `Water sample by the ${by.en}, taken every few weeks.`);
     if (card && card.state === "on" && !(card.a && card.a.borrowed)) {  // a local sample replaces a borrowed station's figure
-      const k = both((vi) => vi ? `Đo tại ${s.vi}, cách ${num(s.km, true)} km, ${when.vi}` : `Measured at ${s.en}, ${num(s.km)} km away, ${when.en}`);
+      const k = both((vi) => vi ? `Đo tại ${s.vi}, ${kmAway(s.km, true)}${when.vi}` : `Measured at ${s.en}, ${kmAway(s.km)}${when.en}`);
       return { ...card, v: Math.max(card.v, s.ppt), rows: [...card.rows, { k, v: val }], src,
         note: both((vi) => `${card.note[vi ? "vi" : "en"]} ${who[vi ? "vi" : "en"]}`),
         share: both((vi) => `${card.share[vi ? "vi" : "en"]} ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}.`) };
     }
     const k = both((vi) => (vi ? `Đo ngày ${when.vi}` : `Measured, ${when.en}`));
     return { state: "on", province: provFor(J, id, t), v: s.ppt, src, rows: [{ k, v: val }],
-      title: both((vi) => (vi ? `${s.vi[0].toUpperCase() + s.vi.slice(1)}, cách ${num(s.km, true)} km` : `${s.en[0].toUpperCase() + s.en.slice(1)}, ${num(s.km)} km away`)),
+      title: both((vi) => { const n = vi ? s.vi : s.en; return (n[0].toUpperCase() + n.slice(1) + ", " + kmAway(s.km, vi)).replace(/, $/, ""); }),
       note: both((vi) => { const gone = card && card.state === "old" && (J.areas[id] || SITES_JSON.sites.some((w) => w.id === id && w.water)) ? card.note[vi ? "vi" : "en"] + " " : "";  // a river station is matched here too: say its bulletin is not current
         return `${gone}${who[vi ? "vi" : "en"]} ${vi ? "Đây là nước tại điểm lấy mẫu, không phải ruộng của bạn." : "This is the water at the sampling point, not your field."}` }),
       share: both((vi) => `${vi ? "Độ mặn tại" : "Salt at"} ${vi ? s.vi : s.en}. ${k[vi ? "vi" : "en"]}: ${val[vi ? "vi" : "en"]}. ${vi ? `${by.daily ? "Số đo" : "Mẫu nước"} của ${by.name}.` : `${by.daily ? "Reading" : "Sample"} by the ${by.en}.`}`) };

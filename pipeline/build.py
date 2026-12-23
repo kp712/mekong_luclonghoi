@@ -8,6 +8,7 @@ import math
 import pathlib
 import re
 import statistics
+import unicodedata
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -1107,6 +1108,27 @@ def tiengiang_rounds(points):
              "ppt": {ids[n]: max(x for x in v if x is not None) for n, v in day["canal"].items() if n in ids}} for d, day in days.items()]
 
 
+def camau_rounds():
+    """(rounds, points) of the Cà Mau Fisheries Sub-department's notices: one point per commune they name, at the commune's centre,
+    holding the highest of its rivers and canals that day. A name not on the map is left out (test_camau_water lists none)."""
+    communes = json.loads((ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    ids = {unicodedata.normalize("NFC", c["name"]).casefold(): i for i, c in communes.items() if c["province"] == "ca_mau"}
+    rounds, points = [], {}
+    for r in json.loads((RAW / "camau_water.json").read_text(encoding="utf-8"))["rounds"]:
+        ppt = {}
+        for key, v in r["ppt"].items():
+            kind, name = re.match(r"(Xã|Phường)?\s*(.*)", key.split("|")[1], re.I).groups()
+            i = ids.get(name.split(" – ")[0].strip().casefold())
+            if not i:
+                continue
+            c, ward = communes[i], (kind or "").casefold() == "phường"
+            points["CM:" + i] = {"lat": c["lat"], "lon": c["lon"], "name": f"{'phường' if ward else 'xã'} {c['name']} (vị trí gần đúng)",
+                                 "en": f"{c['name']} {'ward' if ward else 'commune'} (position approximate)"}
+            ppt["CM:" + i] = max(v, ppt.get("CM:" + i, 0))
+        rounds.append(dict(r, ppt=ppt))
+    return rounds, points
+
+
 def paper_readings(at, places):
     """{commune: the Vĩnh Long newspaper's highest reading of the newest year at the nearest of its points within PAST_KM}.
     Month and season figures carry no day and are left out. Names at one position (two names of a river mouth) are one point."""
@@ -1164,6 +1186,8 @@ def for_communes(now, communes, picks):
                                      **({} if picks[i][0] else {"keep": True}))
     rounds = [r for f in ("institute_water.json", "siwrp_water.json") for r in json.loads((RAW / f).read_text(encoding="utf-8"))["rounds"]]
     rounds += tiengiang_rounds(points)
+    cm_rounds, cm_points = camau_rounds()
+    rounds, points = rounds + cm_rounds, {**points, **cm_points}
     newest = {p: max(r["to"] for r in rounds if p in r["ppt"]) for p in points if any(p in r["ppt"] for r in rounds)}
     lately = str(date.fromisoformat(max(newest.values())) - timedelta(days=30))  # the app counts older samples as not current
     past = past_readings()

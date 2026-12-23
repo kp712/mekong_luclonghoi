@@ -36,10 +36,11 @@ jobs:
             python3 pipeline/fetch_institute.py || { echo "::warning::fetch_institute failed"; echo fetch_institute >> failed.txt; }
             python3 pipeline/fetch_siwrp.py || { echo "::warning::fetch_siwrp failed"; echo fetch_siwrp >> failed.txt; }
             python3 pipeline/fetch_tiengiang.py || { echo "::warning::fetch_tiengiang failed"; echo fetch_tiengiang >> failed.txt; }
+            python3 pipeline/fetch_camau.py || { echo "::warning::fetch_camau failed"; echo fetch_camau >> failed.txt; }
             exit 0
           fi
           run() { echo "::group::$1"; python3 "pipeline/$1.py" || echo "$1" >> failed.txt; echo "::endgroup::"; }
-          for f in fetch_chirps fetch_era5 fetch_enso fetch_salinity_vietnam fetch_institute fetch_siwrp fetch_tiengiang fetch_seasonal fetch_prices fetch_fx; do run "$f"; done
+          for f in fetch_chirps fetch_era5 fetch_enso fetch_salinity_vietnam fetch_institute fetch_siwrp fetch_tiengiang fetch_camau fetch_seasonal fetch_prices fetch_fx; do run "$f"; done
           if [ -n "$EARTHDATA_USERNAME" ]; then run fetch_hlsvi; run fetch_gpm; else echo "no Earthdata secrets: HLS-VI and IMERG skipped" >> failed.txt; fi
       - run: python3 pipeline/build.py
       - run: python3 pipeline/test_build.py
