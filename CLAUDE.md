@@ -1,6 +1,6 @@
 # Mekong Rotation Explorer: notes for Claude
 
-A static PWA for Mekong Delta rice farmers and extension officers (started at NASA Space Apps 2026). Sóc Trăng farmers first; readers are farmers, extension officers, officials and researchers. This repo replaces `luclonghoi_jsc`. `CONTEXT.md` is the domain glossary: use its words.
+A static PWA for Mekong Delta rice farmers and extension officers (started at NASA Space Apps 2026). Farmers on the salt-hit coast first, fruit growers later; readers are farmers, extension officers, officials and researchers. This repo replaces `luclonghoi_jsc`. `CONTEXT.md` is the domain glossary: use its words.
 
 ## Read on demand (not up front)
 - Open work: `plans/NEXT.md` (short). Finished plans and old handoffs: `archive/`, only if a task names them.
