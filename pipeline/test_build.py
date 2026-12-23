@@ -2452,6 +2452,14 @@ def test_commune_samples():
     one = next(s for s in spots if s["by"] == "bct")
     got = build.for_communes({"samples": {}, "province": []}, {"o": {"lat": one["lat"], "lon": one["lon"]}}, {"o": [None, "no main river within 15 km"]})["samples"]["o"]
     assert got["by"] == "bct" and got["keep"] and got["km"] == 0 and "lat" not in got, got
+    # ...and only fills a gap: with every reading in reach, a spot reading is never the one picked
+    far, reach = salinity.km_between, build.SAMPLE_KM
+    build.SAMPLE_KM, salinity.km_between = -1, lambda *a: 0
+    try:
+        got = build.for_communes({"samples": {}, "province": []}, {"o": here}, {"o": [None, "no main river within 15 km"]})["samples"]["o"]
+    finally:
+        build.SAMPLE_KM, salinity.km_between = reach, far
+    assert got["by"] not in {s["by"] for s in spots}, got
 
 
 def test_camau_water():

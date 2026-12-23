@@ -1198,7 +1198,8 @@ def for_communes(now, communes, picks):
         en, vi = {"namb": (f"{name} measuring point", f"điểm đo {name}"), "camau": (f"shrimp-farming water point {name}", f"điểm lấy nước nuôi tôm {name}"),
                   "kg": ("a survey point", "một điểm khảo sát")}[r["by"]]
         marks[n] = dict(r, en=en, vi=vi, lat=stations[n]["lat"], lon=stations[n]["lon"])
-    marks |= {s["en"]: s for s in json.loads((RAW / "salinity_spot_readings.json").read_text(encoding="utf-8"))["points"]}
+    spots = {s["en"]: s for s in json.loads((RAW / "salinity_spot_readings.json").read_text(encoding="utf-8"))["points"]}
+    marks |= spots  # these only fill a gap: any other reading, even an older one, comes first
     near, older = {}, {}
     for i, (station, why) in picks.items():
         if i in now["samples"]:
@@ -1210,9 +1211,9 @@ def for_communes(now, communes, picks):
         stale = lambda p: newest[p] < lately
         canal = min(((stale(p), -int(newest[p][:4]) if stale(p) else 0, dist(points[p]), p) for p in newest
                      if dist(points[p]) <= SAMPLE_KM and tg_reaches(i, points[p]) and not (own and stale(p))), default=None)
-        seen = min(((-int(m["to"][:4]), dist(m), n) for n, m in marks.items() if dist(m) <= PAST_KM), default=None) if keep else None
-        if seen and (not canal or (canal[0] and seen[:2] < canal[1:3])):
-            _, km, n = seen
+        seen = min(((n in spots, -int(m["to"][:4]), dist(m), n) for n, m in marks.items() if dist(m) <= PAST_KM), default=None) if keep else None
+        if seen and (not canal or (canal[0] and not seen[0] and seen[1:3] < canal[1:3])):
+            *_, km, n = seen
             older[i] = dict({k: v for k, v in marks[n].items() if k not in ("lat", "lon")}, km=round(km, 1), keep=True)
         elif canal:
             p = canal[3]
