@@ -137,7 +137,7 @@ const Model = (() => {
   const calib = {};
   function kFor(t) {
     if (t.id in calib) return calib[t.id];
-    const n = Math.max(0, Math.ceil((t.crops || 0) - 0.25)), prof = profile(t.salt, t.peak, false);
+    const n = t.nocal ? 0 : Math.max(0, Math.ceil((t.crops || 0) - 0.25)), prof = profile(t.salt, t.peak, false);   /* nocal: a commune's crop count never lowers its salt figure (Ken, 23 Dec 2026) */
     let best = 0, from = null;
     if (!n || !t.peak) { calib[t.id] = { k: 1, from: null }; return calib[t.id]; }
     t.cards.forEach((card) => {
