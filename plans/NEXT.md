@@ -18,6 +18,9 @@ Plan doc: https://claude.ai/artifact/E4nE45QDwA2igPYkCJ2XGW (approved). In this 
 ## Water check (Ken, 23 Dec)
 The salt card takes the farmer's own salt-pen reading and shows it beside the rice limits (no take / don't-take verdict). Research: `research/reports/Delta farmer app needs.md`. Open: an officer or agronomist confirms the three meanings in the February test, and reviews the Tools loss estimate (it shows no loss at 1‰).
 
+## Season sheet for officers (Ken, 23 Dec)
+Design: https://claude.ai/artifact/RRp6XVgXc6pryBsKnaaaFm (layout picked: current rotation beside two options, April 2027 to March 2028). Not built; building needs Ken's go-ahead. Aim: ready by early March 2027. Trap: sum money from the crops in the sheet's own calendar, not the card's yearly profit (the sowing rule can drop summer-autumn rice).
+
 ## Salt station records (22 Dec)
 - `research/salt-stations.md` lists the networks and where their records are. The irrigation institute's samples are in (Ngã Năm, Vĩnh Lợi, Giá Rai; `pipeline/fetch_institute.py`). Not yet seen: the daily GitHub run reaching marinemekong.com (first run 23 Dec). The Tiền Giang company's daily report is collected (`data/raw/tiengiang_water.json`, shown nowhere until Tiền Giang places are in the app; first GitHub run not yet seen). The other networks are not in the app.
 
