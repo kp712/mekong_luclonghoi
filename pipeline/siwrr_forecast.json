@@ -12,6 +12,16 @@
   {"code": "Cai Lậy", "vi": "sông Ba Rài", "en": "Ba Rài River", "communes": ["VNM.019.005", "VNM.019.010"], "ppt": 0.0},
   {"code": "3G", "vi": "kênh Thốt Nốt", "en": "Thốt Nốt canal", "communes": ["VNM.015.065"], "ppt": 0.0},
   {"code": "4G", "vi": "kênh Tân Lập", "en": "Tân Lập canal", "communes": ["VNM.015.076", "VNM.015.075"], "ppt": 0.0},
-  {"code": "6G", "vi": "kênh Trà Ngoa", "en": "Trà Ngoa canal", "communes": ["VNM.034.018", "VNM.034.034"], "ppt": 0.0}
+  {"code": "6G", "vi": "kênh Trà Ngoa", "en": "Trà Ngoa canal", "communes": ["VNM.034.018", "VNM.034.034"], "ppt": 0.0},
+  {"code": "3T", "vi": "kênh Đồng Tiến", "en": "Đồng Tiến canal", "communes": ["VNM.019.004"], "ppt": 0.0},
+  {"code": "7T", "vi": "kênh Vĩnh Tế", "en": "Vĩnh Tế canal", "communes": ["VNM.012.039"], "ppt": 0.0},
+  {"code": "8T", "vi": "kênh Tri Tôn", "en": "Tri Tôn canal", "communes": ["VNM.012.066", "VNM.012.099"], "ppt": 0.0},
+  {"code": "9T", "vi": "kênh Núi Chắc – Năng Gù", "en": "Núi Chắc – Năng Gù canal", "communes": ["VNM.012.072", "VNM.012.059"], "ppt": 0.0},
+  {"code": "Tân Hiệp", "vi": "kênh Cái Sắn", "en": "Cái Sắn canal", "communes": ["VNM.012.100"], "ppt": 0.0},
+  {"code": "Tri Tôn", "vi": "kênh Tri Tôn", "en": "Tri Tôn canal", "communes": ["VNM.012.019"], "ppt": 0.0},
+  {"code": "Xuân Tô", "vi": "kênh Vĩnh Tế", "en": "Vĩnh Tế canal", "communes": ["VNM.012.042"], "ppt": 0.0},
+  {"code": "2G", "vi": "kênh Ô Môn", "en": "Ô Môn canal", "communes": ["VNM.015.021"], "ppt": 0.0},
+  {"code": "5G", "vi": "kênh Ngã Năm – Xẻo Chít", "en": "Ngã Năm – Xẻo Chít canal", "communes": ["VNM.015.042"], "ppt": 0.0},
+  {"code": "Phụng Hiệp", "vi": "kênh Quản Lộ – Phụng Hiệp", "en": "Quản Lộ – Phụng Hiệp canal", "communes": ["VNM.015.007"], "ppt": 0.0}
  ]
 }
