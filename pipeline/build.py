@@ -1340,7 +1340,7 @@ def write_builder(rot_file, sites, chirps):
                    "BRACKISH_SOIL": BRACKISH_SOIL, "SOIL_W": SOIL_W, "SOIL_DRY_MONTHS": SOIL_DRY_MONTHS, "WS_W": WS_W,
                    "SALT_FULL": SALT_FULL, "OVERRIDE_SEVERITY": OVERRIDE_SEVERITY},
          "base": BASE, "base_profit": BASE_ROT["profit"],
-         "median": {k: median_profit(k) for k in keys}, "figures_n": {k: len(used_figures(k)) for k in keys},
+         "median": {k: median_profit(k) for k in keys}, "low": {k: low_profit(k) for k in keys}, "high": {k: high_profit(k) for k in keys}, "figures_n": {k: len(used_figures(k)) for k in keys},
          "loss": [{k: l[k] for k in ("key", "view", "share", "applies", "estimate")} for l in PROFITS["loss"]], "rot_profit": {r["id"]: {"months": r["months"], "profit": r["profit"]} for r in rots},
          "tolerant_ids": [r["id"] for r in rots if r.get("rice_class") == "tolerant"],
          "cover_ids": [r["id"] for r in rots if r.get("cover_optional")], "upland_crops": list(KC_U), "legume": list(LEGUME_UPLAND),
