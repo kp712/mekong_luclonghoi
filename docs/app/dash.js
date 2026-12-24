@@ -69,7 +69,7 @@ const Dash = (() => {
       goal: "Điều quan trọng nhất", year: "Tính theo", size: "Diện tích (ha)", name: "Tên ruộng",
       del: "Xoá ruộng", fieldN: (i) => `Ruộng ${i}`,
       swH: (n) => `Đổi cách trồng của ruộng sang ${n}?`, swP: (n) => `Ruộng đang ghi: ${n}. Đổi thì việc cần làm và lịch mùa vụ sẽ theo cách trồng mới.`, swYes: "Đổi", swNo: (n) => `Giữ ${n}`,
-      saveSalt: "Lưu xã này", linkFail: "Không tải được nơi trong liên kết. Mở lại liên kết khi có mạng.", riverNote: "Nước sông gần bạn có thể mặn hơn số ở trên: đo trước khi bơm.", copyH: "Chép tin nhắn này", copyP: "Nhấn giữ vào chữ, chọn Sao chép, rồi dán vào Zalo.", keepTip: "iPhone: nếu 7 ngày dùng Safari mà không mở trang này, ruộng đã lưu có thể bị xóa. Bấm Chia sẻ, chọn “Thêm vào MH chính”, rồi lưu lại ruộng trong ứng dụng mở từ biểu tượng đó.", savedSalt: "Đã lưu xã. Đang tạm ghi 3 vụ lúa mỗi năm; sửa ở Khác, Ruộng của tôi.",
+      saveSalt: "Lưu xã này", linkFail: "Không tải được nơi trong liên kết. Mở lại liên kết khi có mạng.", riverNote: "Nước sông gần bạn có thể mặn hơn số ở trên: đo trước khi bơm.", copyH: "Chép tin nhắn này", copyP: "Nhấn giữ vào chữ, chọn Sao chép, rồi dán vào Zalo.", keepTip: "iPhone: nếu 7 ngày dùng Safari mà không mở trang này, ruộng đã lưu có thể bị xóa. Bấm Chia sẻ, chọn “Thêm vào MH chính”: ruộng sẽ theo sang ứng dụng mở từ biểu tượng đó. Nếu không thấy, hãy lưu lại ở đó.", savedSalt: "Đã lưu xã. Đang tạm ghi 3 vụ lúa mỗi năm; sửa ở Khác, Ruộng của tôi.",
       saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào xã có ruộng của bạn", mapDelta: "Bản đồ độ mặn ĐBSCL: chạm một xã", mapEdit: "Đang sửa: {n}",
       field: "Trong ruộng (ước tính)",
       rain: (n) => `Mưa cả năm khoảng ${n} mm (CHIRPS)`, 
@@ -123,7 +123,7 @@ const Dash = (() => {
       goal: "What matters most", year: "Based on", size: "Size (ha)", name: "Field name",
       del: "Delete field", fieldN: (i) => `Field ${i}`,
       swH: (n) => `Switch this field to ${n}?`, swP: (n) => `The field is set to ${n}. If you switch, the to-dos and season calendar follow the new one.`, swYes: "Switch", swNo: (n) => `Keep ${n}`,
-      saveSalt: "Save this commune", linkFail: "Could not load the place in this link. Open the link again when you have signal.", riverNote: "River water near you may be saltier than the figure above: measure before you pump.", copyH: "Copy this message", copyP: "Press and hold the text, choose Copy, then paste it into Zalo.", keepTip: "iPhone: if you use Safari for 7 days without opening this page, your saved field can be deleted. Tap Share, choose “Add to Home Screen”, then save the field again in the app that opens from that icon.", savedSalt: "Commune saved. It is set to 3 rice crops a year for now; change it in More, My fields.",
+      saveSalt: "Save this commune", linkFail: "Could not load the place in this link. Open the link again when you have signal.", riverNote: "River water near you may be saltier than the figure above: measure before you pump.", copyH: "Copy this message", copyP: "Press and hold the text, choose Copy, then paste it into Zalo.", keepTip: "iPhone: if you use Safari for 7 days without opening this page, your saved field can be deleted. Tap Share, choose “Add to Home Screen”: your field comes along to the app that opens from that icon. If it is not there, save it again there.", savedSalt: "Commune saved. It is set to 3 rice crops a year for now; change it in More, My fields.",
       saveField: "Use this plan for my field", updField: "Use this plan for my field", savedT: "Saved to My fields", toDash: "My fields", mapHint: "Tap the commune where your field is", mapDelta: "Delta salinity map: tap an area", mapEdit: "Editing: {n}",
       field: "In the field (estimate)",
       rain: (n) => `Rain about ${n} mm a year (CHIRPS)`, 
@@ -593,7 +593,13 @@ const Dash = (() => {
   const reapedCard = (f) => (reaped(f.now) ? `<section class="t-card t-ask" aria-labelledby="tRpH"><span class="t-aki" aria-hidden="true">${ic("basket", 28)}</span><div><h3 id="tRpH">${esc(T("reapedH"))}</h3><p>${esc(T("reapedP")(fD(Season.harvestOf(f.now))))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>` : "");
   /* 12: Safari clears a site's storage after 7 days of use without a visit; a Home Screen app is spared but starts empty */
-  const keepTip = () => (/iP(hone|ad|od)/.test(navigator.userAgent) && !navigator.standalone && !get("mre-keeptip", 0) && st.fields.some((x) => !x.demo)
+  /* keeps the fields in the address, for Add to Home Screen (Farm, load.js); a shared link there is left alone */
+  function carry() {
+    if (!Farm.ios || navigator.standalone || (location.hash && !location.hash.startsWith("#keep="))) return;
+    const to = location.pathname + location.search + Farm.address();
+    if (to !== location.pathname + location.search + location.hash) try { history.replaceState(history.state, "", to) } catch (e) {}
+  }
+  const keepTip = () => (Farm.ios && !navigator.standalone && !get("mre-keeptip", 0) && st.fields.some((x) => !x.demo)
     ? `<div class="t-keep"><p>${esc(T("keepTip"))}</p><button type="button" class="dv-shx" data-dv="keepok" aria-label="${esc(T("close"))}">${ic("x", 22)}</button></div>` : "");
   function waterPage(f) {
     const x = facts(f), { c } = x, n = Ahead.now(f.site);
@@ -1024,6 +1030,7 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
   function render() {
     if (!$("#dv")) return;
     importPlanner();   /* a field from the planner's form gets its plan before anything draws it */
+    carry();
     const p = $("#dvPanel"), y = p.scrollTop;
     const f = fieldSel();
     if (!f && view !== "fields" && view !== "more") view = "dash";

@@ -66,7 +66,20 @@ const Farm = (() => {
   const said = (msg) => !lost ? msg : Prefs.lang === "en" ? "Not saved: this browser is blocking storage, or the phone is full. Closing the page loses the field."
     : "Chưa lưu được: trình duyệt đang chặn lưu, hoặc máy đã đầy. Đóng trang là mất ruộng.";
   const hold = (gone) => { const out = st.fields.filter(gone); if (out.length) { held.push(...out); st.fields = st.fields.filter((f) => !gone(f)); if (!st.fields.some((f) => f.id === st.sel)) st.sel = st.fields[0] ? st.fields[0].id : null } return out.length };
-  return { st, save, said, hold };
+  /* iOS gives a Home Screen app its own, empty storage. With no manifest on iOS the icon opens the address it was added from, so the
+     address carries the fields (after "#keep=", which never reaches a server) and the icon's first launch takes them over. */
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
+  if (ios && typeof document !== "undefined") document.querySelector('link[rel="manifest"]')?.remove();   // its start_url would win over the address
+  /* only what the app itself writes: ids and codes are plain words; the name is the one free text, escaped wherever it is shown */
+  const plain = (v, k) => typeof v === "string" ? k === "name" || /^[\w.-]{0,40}$/.test(v) : !v || typeof v !== "object" || Object.entries(v).every(([k, x]) => plain(x, k));
+  const mine = (f) => !!f && !f.demo && typeof f.site === "string" && typeof f.id === "string" && plain(f);
+  const address = () => { const fields = st.fields.concat(held).filter(mine); return fields.length ? "#keep=" + encodeURIComponent(JSON.stringify({ lang: Prefs.lang, sel: st.sel, fields })) : "" };
+  const carried = navigator.standalone && !st.fields.length && !Prefs.get("mre-kept") && /^#keep=(.+)/.exec(location.hash);
+  if (carried) try {
+    const j = JSON.parse(decodeURIComponent(carried[1])), fields = j.fields.filter(mine);
+    if (fields.length) { st.fields = fields; st.sel = j.sel; Prefs.setLang(j.lang); save(); Prefs.set("mre-kept", "1") }   // once: a field deleted here stays deleted
+  } catch (e) {}
+  return { st, save, said, hold, ios, address };
 })();
 /* a pull down on a sheet's grab handle closes it, as its X does */
 let pull = null;
