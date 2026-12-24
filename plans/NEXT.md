@@ -22,7 +22,7 @@ The salt card takes the farmer's own salt-pen reading and shows it beside the ri
 Design: https://claude.ai/artifact/RRp6XVgXc6pryBsKnaaaFm (layout picked: current rotation beside two options, April 2027 to March 2028). Built (`docs/app/sheet.js`, More → the sheet row, link `#ht=`). Open: put official summer–autumn 2027 dates into `planting` in the data when published; ask an officer to try printing and the Zalo link on a phone. The row in More hides after July 2027.
 
 ## Salt station records (22 Dec)
-- `research/salt-stations.md` lists the networks and where their records are. The irrigation institute's samples are in (Ngã Năm, Vĩnh Lợi, Giá Rai; `pipeline/fetch_institute.py`). Not yet seen: the daily GitHub run reaching marinemekong.com (first run 23 Dec). The Tiền Giang company's daily report is collected (`data/raw/tiengiang_water.json`, shown nowhere until Tiền Giang places are in the app; first GitHub run not yet seen). The other networks are not in the app.
+- `research/salt-stations.md` lists the networks and where their records are. The irrigation institute's samples are in (Ngã Năm, Vĩnh Lợi, Giá Rai; `pipeline/fetch_institute.py`). The daily GitHub run reaches marinemekong.com and the Tiền Giang company (first run 23 Dec). The Tiền Giang report (`data/raw/tiengiang_water.json`) and the planning institute's samples (SIWRP, `pipeline/fetch_siwrp.py`) feed the commune salt cards. SIWRP's fetch failed on that first run: its index page came back to GitHub without the bulletin links it shows elsewhere (its newest samples are from May 2026).
 
 ## Critique 7 leftovers
 - B7: English descriptors inside Vietnamese evidence lines (not located yet).
