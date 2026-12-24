@@ -17,8 +17,7 @@ const Onboard = (() => {
   };
   const P1 = [
     { t: { vi: "Chào bà con!", en: "Welcome!" }, d: { vi: "Chỉ 3 bước: chọn khu vực, so sánh các cách trồng, rồi xem kế hoạch 12 tháng. Hướng dẫn này mất chưa đến 1 phút.", en: "Just 3 steps: pick your area, compare rotations, then read your 12-month plan. This guide takes under a minute." }, i: "hi" },
-    { sel: ["#dvNav"], t: { vi: "Bốn nút phía dưới", en: "The four buttons below" }, d: { vi: "Hôm nay: việc cần làm. Mùa vụ: lịch 12 tháng. Kế hoạch: chọn khu vực, thêm ruộng hoặc đổi cách trồng. Khác: số liệu, bản đồ, cài đặt.", en: "Today: what to do. Season: your 12-month calendar. Plan: pick an area, add a field or change your rotation. More: data, the map, settings." }, i: "pin" },
-    { sel: ["#dvClock"], t: { vi: "Xem trước các tuần tới", en: "Look weeks ahead" }, d: { vi: "Kéo thanh này để xem thử ngày gặt và độ mặn trong 1 đến 3 năm tới. Không lưu gì cả.", en: "Drag this bar to preview harvest days and salt for 1 to 3 years ahead. Nothing is saved." }, i: "cal" }
+    { sel: ["#dvNav"], t: { vi: "Ba nút phía dưới", en: "The three buttons below" }, d: { vi: "Nước: nước ruộng và việc cần làm. Mùa vụ: lịch 12 tháng, so sánh cách trồng. Khác: ruộng, bản đồ, cài đặt.", en: "Water: your water and what to do. Season: your 12 months and other ways to grow. More: fields, the map, settings." }, i: "pin" }
   ];
   const P2 = [
     { sel: [".d-head"], t: { vi: "Đi từng bước", en: "One step at a time" }, d: { vi: "Thanh màu cho biết bạn đang ở bước nào: khu vực, các cách luân canh, rồi lịch 12 tháng.", en: "The bars show which step you are on: area, rotations, then your 12-month plan." }, i: "steps" },

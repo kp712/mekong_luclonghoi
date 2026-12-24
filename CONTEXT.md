@@ -8,7 +8,7 @@ The project's own words. Use them in code, docs and reviews.
 - **Scored:** a point that gets rotation cards (the Mekong Delta's former provinces and former Long An). The others show weather only.
 - **Rotation:** one of the 5 cropping patterns in `pipeline/rotations.json` (3 rice crops, 2 rice crops, rice–shrimp, rice + upland crop, salt-tolerant rice).
 - **Card:** a rotation scored for one place and one view: five scores, confidence, profit, water and the evidence behind them.
-- **Plan:** a 12-month calendar of crop codes: `R` rice, `T` salt-tolerant rice, `S` shrimp, `U` upland crop, `-` rest. A card's plan is its `months`; the Plan Lab lets users paint their own.
+- **Plan:** a 12-month calendar of crop codes: `R` rice, `T` salt-tolerant rice, `S` shrimp, `U` upland crop, `-` rest. A card's plan is its `months`.
 - **Scores:** water, weather & salt (`salt`), soil, pests and income, each 1–5 (higher is better). `build.py` is the source of record; `docs/app/score.js` gives the same results in the browser (`test_score_parity`).
 - **Confidence:** High / Medium / Low for a card, from the evidence behind it (`build.confidence`).
 - **View:** typical year or El Niño year (Dec–Feb RONI of 0.5 or more (NOAA's Relative Oceanic Niño Index)).

@@ -42,14 +42,15 @@ async function saveField(page) {
   await page.locator('#fieldForm [type=submit]').click();
   await toPlan(page);
 }
-// A field added from the dashboard lands on Today and "+ Plan" opens step 3; inside the planner step 3 opens by itself.
-// Never click #dNext here: under load the click landed after step 3 had opened and ran on to step 4 and the Plan Lab.
+// A field added from the dashboard lands on Water and Season's "compare" button opens step 3; inside the planner step 3 opens by itself.
+// Never click #dNext here: under load the click landed after step 3 had opened and ran on to step 4.
 async function toPlan(page) {
   await page.waitForFunction(() => !!document.querySelector('body.dv-off #v3.on, body.dv-on .t-page'), null, { timeout: 20000 });
-  if (await page.locator('body.dv-on').count()) await page.locator('[data-dvnav="plan+"]').click();
+  if (await page.locator('body.dv-on').count()) await compare(page);
   await page.waitForSelector('#v3.on', { timeout: 20000 });
 }
-// More tab -> one of its rows (data, fields, areamap, tools, settings)
+const compare = async (page) => { await page.locator('[data-dvnav=season]').click(); await page.locator('[data-dv=compare]').click(); };
+// More tab -> one of its rows (fields, areamap, officer, settings, feedback)
 const toMore = async (page, row) => { await page.locator('[data-dvnav=more]').click(); await page.locator(`[data-dv=${row}]:visible`).first().click(); };
 const toStep = async (page, n) => {
   if (await page.locator('body.dv-on').count()) { await toMore(page, 'fields'); await page.locator('[data-dv=editmap]').first().click(); } // after a reload the dashboard shows: "edit on the map" opens the planner
@@ -120,9 +121,8 @@ const CHECKS = [
     assert(await page.locator('#planOk .po-where, #planOk .po-cal, #planOk .po-next').count() === 0, 'po-where/cal/next still rendered');
     const mf = page.locator('#season details.fold[data-fold="month"]');
     assert(await mf.count() === 1 && await mf.locator('#wk').count() === 1, '#wk not in the month fold');
-    await page.locator('#ppRev').click(); await page.waitForSelector('.pp-score');
-    assert(await page.locator('.pp-score .pp-num').evaluate(e => !!e.closest('details.fold')), '.pp-num not in a fold');
-    assert(await page.locator('.pp-word').isVisible() && await page.locator('.pp-say').isVisible(), 'pp-word / pp-say hidden');
+    await page.locator('#ppRev').click(); await page.waitForSelector('#ppKeep');
+    assert(await page.locator('.pp-months').isVisible() && await page.locator('.pp-score').count() === 0, 'the plan popup is the months and Keep');
   } },
   { name: 'width', async run({ page, url }) {
     await toCards(page, url);
@@ -149,24 +149,17 @@ const CHECKS = [
     assert(list.includes('id="timeline"') && list.includes('id="strip"') && list.includes('id="stripKey"') && !list.includes('id="calendar"'), 'list view should print the strip, its key and the list, not the calendar');
   } },
   { name: 'dash', async run({ page, url }) {
-    await toCards(page, url); await page.reload(); await page.waitForSelector('body.dv-on');
-    await page.waitForSelector('#hubBtn', { state: 'attached', timeout: 5000 });   // mentor.js adds it after load; it stays hidden, More opens the same dialog
-    assert(await page.locator('#topbar #hubBtn, #topbar #vnBtn, #topbar #gearBtn, #topbar #d5Theme').evaluateAll(els => els.length >= 3 && els.every(e => getComputedStyle(e).display === 'none')), 'top bar must hold only the wordmark and the language switch');
-    assert(await page.locator('#langSeg').isVisible(), 'language switch hidden');
-    assert(await page.locator('.dv-nav .nv-b').count() === 4, 'bottom bar should have 4 buttons');
-    assert(await page.locator('#dvClock').isVisible(), 'clock bar missing on Today');
-    await page.locator('[data-dvnav=more]').click(); await page.waitForSelector('.fl-it[data-dv=tools]');
-    assert(!(await page.locator('#dvClock').isVisible()), 'clock bar still on More');
-    for (const a of ['data', 'fields', 'areamap', 'maplab', 'tools', 'settings']) assert(await page.locator(`.fl-it[data-dv=${a}]`).count() === 1, 'More row missing: ' + a);
-    await page.locator('.fl-it[data-dv=tools]').click(); await page.waitForSelector('#hub[open]'); await page.locator('#hbClose').click();
-    await page.locator('.fl-it[data-dv=settings]').click(); await page.waitForSelector('#setPanel', { state: 'visible' });
-    await page.keyboard.press('Escape');
-    await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.t-moref');
-    const mf = page.locator('details.t-moref');
-    assert(await mf.count() === 1 && !(await mf.evaluate(d => d.open)), 'Today details fold missing or open');
-    for (const s of ['.s-todo, .t-todo', '.s-salt']) assert(await page.locator(s).first().isVisible(), s + ' must stay on Today');
-    for (const s of ['.s-cal', '.t-pest', '.dv-rm']) { const n = page.locator(s); if (await n.count()) assert(!(await n.first().isVisible()), s + ' should sit in the closed details fold'); }
+    await toCards(page, url); await page.reload(); await page.waitForSelector('body.dv-on .t-page');
+    assert(await page.locator('#brand, #langSeg').evaluateAll(els => els.every(e => !e.offsetParent)), 'a top bar on Water');
+    assert(await page.locator('.dv-nav .nv-b').count() === 3, 'bottom bar should have 3 buttons');
+    assert(await page.locator('#dvClock, .t-moref, .vn-key:visible').count() === 0, 'clock bar, details fold or map legend on Water');
+    for (const s of ['.t-fline', '.s-salt', '.t-todo']) assert(await page.locator(s).first().isVisible(), s + ' must be on Water');
     assert(/‰/.test(await page.locator('.s-word').first().textContent()), 'no small ‰ next to the salt word');
+    await page.locator('[data-dvnav=more]').click(); await page.waitForSelector('.fl-it[data-dv=settings]');
+    for (const a of ['fields', 'areamap', 'settings', 'feedback']) assert(await page.locator(`.fl-it[data-dv=${a}]`).count() === 1, 'More row missing: ' + a);
+    assert(await page.locator('.fl-it:is([data-dv=data], [data-dv=maplab], [data-dv=tools])').count() === 0, 'a removed page still has its row');
+    await page.locator('.fl-it[data-dv=settings]').click(); await page.waitForSelector('#setPanel', { state: 'visible' });
+    await page.locator('#setBody [data-dvlang=en]').click(); await page.waitForFunction(() => /Water/.test(document.querySelector('[data-dvnav=dash]').textContent), null, { timeout: 5000 });
     assert(await page.locator('[data-dvmode], #uiSeg, #uSimple, #uiPick').count() === 0, 'mode switch still there');
   } },
   { name: 'old-data', async run({ page, url, errs }) {
@@ -281,8 +274,9 @@ const CHECKS = [
     await page.locator('#cards .plan-btn').first().click(); await page.waitForSelector('#v4.on');
     assert(/Lúa đang trồng/.test(await page.locator('.s4-st.now').innerText()), 'the plan does not start from the crop in the field');
     await page.clock.setFixedTime(new Date(2027, 1, 15, 9)); await page.goto(url + '?x=1'); await page.waitForSelector('.t-page', { state: 'attached', timeout: 30000 });
-    assert((await page.locator('.t-page').innerText()).includes('Đã gặt chưa?'), 'no "harvested yet?" question');
     assert(!/Thu hoạch lúa/.test(await page.locator('.t-todo').innerText()), 'a past harvest is still listed');
+    await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
+    assert((await page.locator('.t-page').innerText()).includes('Đã gặt chưa?'), 'no "harvested yet?" question');
   } },
   { name: 'flood-today', async run({ page, url }) {   // Today's flood warning reads the same shifted months as the month table
     await page.clock.setFixedTime(new Date(2026, 11, 23, 9));
@@ -349,9 +343,8 @@ const CHECKS = [
     for (const i of await page.locator('#fieldForm input:visible, #fieldForm select:visible').all()) { const r = await i.boundingBox(); assert(r.x + r.width <= box.x + box.width + 1, 'input wider than the form at 320 px: ' + await i.getAttribute('id')); }
   } },
   { name: 'plan-tab', async run({ page, url }) {
-    // with a field saved, the "Kế hoạch +" tab goes straight to the rotation cards, not back to "is this your area?"
-    await toCards(page, url); await home(page, url); await page.waitForSelector('[data-dvnav="plan+"]:visible');   // the saved field shows Today after a reload
-    await page.locator('[data-dvnav="plan+"]').click(); await page.waitForSelector('#v3.on', { timeout: 5000 });
+    // with a field saved, Season's "compare" button goes straight to the rotation cards, not back to "is this your area?"
+    await toCards(page, url); await home(page, url); await compare(page); await page.waitForSelector('#v3.on', { timeout: 5000 });
   } },
   { name: 'tour', async run({ page, url }) {
     // the tour overlay was hidden on every dashboard screen, so "How to use the app" did nothing
@@ -361,9 +354,9 @@ const CHECKS = [
     await page.locator('#ob [data-ob=skip]').click(); assert(await page.locator('#ob').isHidden(), 'tour did not close');
   } },
   { name: 'plan-demo', async run({ page, url }) {
-    // the sample field is not a saved field: "Kế hoạch +" asks which commune, not an empty form over a sample
-    await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('[data-dvnav="plan+"]:visible');
-    await page.locator('[data-dvnav="plan+"]').click(); await page.waitForSelector('#picker[open]', { timeout: 5000 });
+    // the sample field is not a saved field: "compare" asks which commune, not an empty form over a sample
+    await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
+    await compare(page); await page.waitForSelector('#picker[open]', { timeout: 5000 });
     assert(await page.locator('#fieldForm').isHidden(), 'add-field form opened straight from the sample field');
   } },
   { name: 'delta-strip', async run({ page, url }) {
@@ -371,27 +364,6 @@ const CHECKS = [
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('[data-dvnav=more]:visible');
     await page.locator('[data-dvnav=more]').click(); await page.locator('[data-dv=areamap]:visible').first().click(); await page.waitForSelector('body.dv-off', { timeout: 8000 });
     await page.waitForFunction(() => /ĐBSCL/.test((document.querySelector('#dvBack .bm-h') || {}).textContent || ''), null, { timeout: 8000 });
-  } },
-  { name: 'clock-360', async run({ page, url }) {
-    // the Delta-map legend once floated over the clock bar at 320-360 px and hid the arrow and year buttons
-    for (const w of [320, 360]) {
-      await page.setViewportSize({ width: w, height: 740 });
-      await home(page, url); if (await page.locator('.dv-welcome [data-dv=demo]').count()) await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
-      assert(!(await page.locator('.vn-key').isVisible()), 'map legend shown on Today at ' + w);
-      for (const b of await page.locator('#dvClock button:visible').all()) {
-        const r = await b.boundingBox(); const hit = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return !!e && !!e.closest('#dvClock button'); }, [r.x + r.width / 2, r.y + r.height / 2]);
-        assert(hit, 'a clock button is covered at ' + w + ': ' + (await b.textContent()).trim());
-      }
-    }
-    // the bar is one line until "Xem trước" opens it; a preview keeps it open and "Về hôm nay" shuts it
-    assert((await page.locator('#dvClock').boundingBox()).height < 90, 'clock bar is not one line');
-    assert(!(await page.locator('#ckHz').isVisible()) && !(await page.locator('#ckRange').isVisible()), 'clock controls shown while the bar is closed');
-    await page.locator('#ckOpen').click();
-    assert(await page.locator('#ckHz').isVisible() && await page.locator('#ckRange').isVisible() && (await page.getAttribute('#ckOpen', 'aria-expanded')) === 'true', 'bar did not open');
-    await page.locator('#ckNext').click();
-    assert(!(await page.locator('#ckOpen').isVisible()) && await page.locator('#ckReset').isVisible(), 'a preview should hide the open button and show "Về hôm nay"');
-    await page.locator('#ckReset').click();
-    assert(await page.locator('#ckOpen').isVisible(), 'open button missing after "Về hôm nay"');
   } },
   { name: 'season-needs-field', async run({ page, url }) {
     // with no field the Season tab is dimmed but still answers: a toast says why, and Today stays
@@ -401,22 +373,14 @@ const CHECKS = [
     await page.waitForFunction(() => /Tạo ruộng trước/.test(document.body.innerText), null, { timeout: 3000 });
     assert((await page.getAttribute('[data-dvnav=dash]', 'aria-current')) === 'page', 'left Today without a field');
   } },
-  { name: 'clock-away-320', async run({ page, url }) {
-    // on a short phone the clock bar scrolls away with the page and comes back at the top
-    await page.setViewportSize({ width: 320, height: 640 });
-    await home(page, url); if (await page.locator('.dv-welcome [data-dv=demo]').count()) await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
-    await page.evaluate(() => { const p = document.querySelector('#dvPanel'); p.scrollTop = 400; p.dispatchEvent(new Event('scroll')); });
-    await page.waitForFunction(() => !document.querySelector('#dvClock').offsetHeight, null, { timeout: 2000 });
-    await page.evaluate(() => { const p = document.querySelector('#dvPanel'); p.scrollTop = 0; p.dispatchEvent(new Event('scroll')); });
-    await page.waitForFunction(() => document.querySelector('#dvClock').offsetHeight > 0, null, { timeout: 2000 });
-  } },
   { name: 'ask-crop', async run({ page, url }) {
-    // a field whose form said "rice now" but has no weeks-left answer: Today asks only for the weeks and names the crop
+    // a field whose form said "rice now" but has no weeks-left answer: Season asks only for the weeks and names the crop
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
     await page.evaluate(() => { const f = Farm.st.fields[0]; f.now = null; f.seasons = ['R', 'R', 'R']; Farm.save(); });
-    await page.reload(); await page.waitForSelector('.t-ask');
-    assert(/lúa/i.test(await page.innerText('.t-ask')) && /Còn bao lâu/.test(await page.innerText('.t-ask')), 'ask card does not name the crop');
-    await page.locator('.t-ask [data-dv=nownow]').click(); await page.waitForSelector('.nw-sheet [aria-pressed=true]');
+    await page.reload(); await page.waitForSelector('.t-page'); await page.locator('[data-dvnav=season]').click();
+    const ask = page.locator('.t-page [data-dv=nownow]');
+    assert(/Còn bao lâu/.test(await ask.innerText()), 'Season does not ask for the weeks: ' + await ask.innerText());
+    await ask.click(); await page.waitForSelector('.nw-sheet [aria-pressed=true]');
     assert(/Lúa/.test(await page.innerText('.nw-sheet .nk-R[aria-pressed=true]')), 'sheet did not preselect rice');
   } },
   { name: 'size-cong', async run({ page, url }) {
@@ -432,27 +396,19 @@ const CHECKS = [
     await picked(page);
     await page.waitForTimeout(150); await page.selectOption('#fWk', '6'); await page.locator('#fieldForm [type=submit]').click();
     await page.waitForFunction(() => Farm.st.fields.some((f) => f.now && f.now.weeks === 6 && f.now.k === 'R'), null, { timeout: 3000 });
-    await home(page, url); await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.s-salt');
-    assert(await page.locator('.t-ask').count() === 0, 'Today still asks after the form had the weeks');
+    await home(page, url); await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
+    assert(await page.locator('.t-page [data-dv=nownow]').count() === 0, 'Season still asks after the form had the weeks');
   } },
-  { name: 'leftovers', async run({ page, url }) {   // critique 7 leftovers: Data jump row, Sources groups, Plan Lab keeps its area, Settings closes with the same X
+  { name: 'leftovers', async run({ page, url }) {   // critique 7 leftovers: Sources groups, Settings closes with the same X
     await page.setViewportSize({ width: 390, height: 844 }); await toCards(page, url); await page.reload(); await page.waitForSelector('body.dv-on');
-    await page.locator('[data-dvnav=more]').click(); await page.locator('.fl-it[data-dv=data]').click(); await page.waitForSelector('.a-jump');
-    await page.locator('[data-dvjump=rank]').click(); await page.waitForTimeout(300);
-    assert(await page.locator('.a-t[data-zoom=rank]').isVisible(), 'jump to "other plans" must show the tile even when the phone hides it');
-    await page.locator('.a-acts [data-open=sources]').click(); await page.waitForSelector('#sourceList .src-h');
-    const g = await page.evaluate(() => ({ h: document.querySelectorAll('#sourceList .src-h').length, n: document.querySelectorAll('#sourceList li[id^=src-]').length, first: document.querySelector('#sourceList .src-h + li').textContent }));
+    await toMore(page, 'settings'); await page.waitForSelector('#setPanel', { state: 'visible' });
+    const x = await page.locator('#setClose').boundingBox(); assert(x && x.width >= 44 && !(await page.locator('#setClose').textContent()).trim(), 'Settings close is not the 44 px X');
+    await page.locator('#setClose').click(); await page.waitForSelector('#setPanel', { state: 'hidden' });
+    await toMore(page, 'settings'); await page.locator('#setPanel [data-open=sources]').click(); await page.waitForSelector('#sourceList .src-h');
+    const g = await page.evaluate(() => ({ h: document.querySelectorAll('#sourceList .src-h').length, n: document.querySelectorAll('#sourceList li[id^=src-]').length }));
     assert(g.h === 3 && g.n === DATA_SOURCES(), 'sources: ' + JSON.stringify(g));
     await page.fill('#srcFind', 'zzzzqq'); assert(await page.locator('#sourceList .src-h:visible').count() === 0, 'a group heading stays with no source under it');
     await page.locator('#mClose').click();
-    await page.locator('[data-dvnav=more]').click(); await page.locator('.fl-it[data-dv=settings]').click(); await page.waitForSelector('#setPanel', { state: 'visible' });
-    const x = await page.locator('#setClose').boundingBox(); assert(x && x.width >= 44 && !(await page.locator('#setClose').textContent()).trim(), 'Settings close is not the 44 px X');
-    await page.locator('#setClose').click(); await page.waitForSelector('#setPanel', { state: 'hidden' });
-    await page.locator('.fl-it[data-dv=maplab]').click(); await page.waitForSelector('.pl-fixed', { timeout: 6000 });
-    assert(await page.locator('#plSites .pl-chip').count() === 0, 'Plan Lab shows its area picker when opened from a field');
-    await page.locator('[data-change-area]').click(); assert(await page.locator('#plSites .pl-chip').count() >= 1 && await page.locator('#plSites [data-picker]').count() === 1, 'Change area does not bring the chips and the picker back');
-    await page.locator('#plSites [data-picker]').click(); await page.locator('#picker input[type=search]').fill('vinh phong'); await page.locator('#picker [data-commune]').first().click(); await page.locator('#picker .pk-yes').click();
-    await page.waitForFunction(() => /Vĩnh Phong/.test(document.querySelector('#plSites [aria-pressed=true]').textContent));
   } },
   { name: 'try', async run({ page, url }) {
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
@@ -472,11 +428,11 @@ const CHECKS = [
     const check = async (where) => { const txt = await page.evaluate(() => document.body.innerText);
       assert(!/(^|[^\d])0[,.]0\s*‰/.test(txt), 'a 0,0‰ reading on ' + where);
       assert(txt.includes('< 4‰') || /[Dd]ưới 4‰/.test(txt), 'no "< 4‰" or "dưới 4‰" on ' + where);   // Today says "Dưới 4‰", a data floor (critique 7 F2)
-      if (where === 'Today') assert(!/Ngọt/.test(await page.locator('.s-salt .s-word').innerText()), 'Today calls a data floor "Ngọt"'); };
+      if (where === 'Water') assert(!/Ngọt/.test(await page.locator('.s-salt .s-word').innerText()), 'Water calls a data floor "Ngọt"'); };
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
-    await check('Today');
-    await toMore(page, 'data'); await page.locator('[data-zoomb="salt"]').first().click();
-    await page.waitForSelector('#dvZoom:not([hidden])'); await check('the salt detail');
+    await check('Water');
+    await page.locator('[data-dvnav=season]').click(); await page.locator('.ss-card').first().click(); await page.waitForSelector('#dvSheet .dv-salt');
+    assert(!/(^|[^\d])0[,.]0\s*‰/.test(await page.locator('#dvSheet').innerText()), 'a 0,0‰ reading in the month sheet');
   } },
   { name: 'add-existing', async run({ page, url }) {
     // a second "Thêm ruộng" on an area that already has a field makes a new field and leaves the first untouched
@@ -587,8 +543,8 @@ const CHECKS = [
     const t = await card.innerText();
     ['Trạm Trần Đề', 'cách 13,4 km', '3,2‰', '4,5‰', 'ngày 10/2/2027'].forEach((w) => assert(t.includes(w), 'salt card lacks "' + w + '": ' + t));
     assert(await page.locator('.t-page .s-salt').count() === 1 && await page.locator('.t-stat').count() === 0, 'the estimate card or water chip still shows beside the bulletin');
-    const above = () => page.evaluate(() => { const [a, b] = ['.t-page .s-salt', '.t-page .hx'].map((q) => document.querySelector(q)); return !!(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) });
-    assert(await above(), 'salt card is not above the crop card');
+    const above = () => page.evaluate(() => { const [a, b] = ['.t-page .s-salt', '.t-page .t-todo'].map((q) => document.querySelector(q)); return !!(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) });
+    assert(await above(), 'salt card is not above the jobs');
     assert(await card.locator('.s-word').evaluate((e) => parseFloat(getComputedStyle(e).fontSize)) >= 28, 'the salt level is not drawn large');
     await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d } });
     await card.locator('[data-dv=saltshare]').click();
@@ -682,7 +638,7 @@ const CHECKS = [
     // critique 24 Dec F2 F5 F6 F19 F23 F41: a new field lands on Today, the planner keeps the current crop and asks before switching, X and Back return
     const rot = () => page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].rot);
     const today = () => page.waitForSelector('body.dv-on .t-page');
-    const plan = async () => { await page.locator('[data-dvnav="plan+"]').click(); await page.waitForSelector('#v3.on'); await page.waitForTimeout(500); };
+    const plan = async () => { await compare(page); await page.waitForSelector('#v3.on'); await page.waitForTimeout(500); };
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await page.waitForTimeout(150);
     assert(/Cả năm đang ghi: .*Vụ Hè Thu: lúa/.test(await page.locator('#fYear').textContent()), 'year line: ' + await page.locator('#fYear').textContent());
     await page.locator('#fieldForm [type=submit]').click(); await today();
@@ -749,35 +705,27 @@ const CHECKS = [
     await go(1);
     has(await page.locator('#outlook').textContent(), ['Official planting windows', 'Rain outlook'], 'step 1 #outlook');
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.reload(); await page.waitForSelector('.s-ahead', { state: 'attached' });
-    await page.locator('details.t-moref > summary').click(); await page.waitForSelector('.s-ahead', { state: 'visible' });   // the card sits in Today's details fold
-    has(await page.locator('.s-ahead').innerText(), ['KTTV forecast', 'Official planting windows'], 'Today card');   // communes have no 3-month rain outlook yet
-    await toMore(page, 'data'); await page.waitForSelector('[data-zoom=ahead]');
-    has(await page.locator('[data-zoom=ahead]').innerText(), ['KTTV forecast', 'Official planting windows'], 'ahead tile');
-    const ex = page.locator('details[data-fold=extras]');   // reminders, progress and tips share one closed fold at the bottom of Data
-    assert(await ex.count() === 1 && !(await ex.evaluate(d => d.open)) && !(await page.locator('.dv-rm').first().isVisible()), 'Data extras fold missing or open');
-    await ex.locator('summary').click(); assert(await page.locator('.dv-rm, .dv-prog, .dv-sug').evaluateAll(n => n.length === 3 && n.every(e => e.offsetParent)), 'extras fold lacks reminders, progress or tips');
-    const box = k => page.locator(`[data-zoom=${k}]`).boundingBox();
-    const a = await box('ahead'), n = await page.locator('[data-zoom=nino]').count() ? await box('nino') : null;   // the nino tile exists only while DATA.outlook.elnino
-    assert(a && (!n || a.x + a.width <= n.x + 1 || n.x + n.width <= a.x + 1 || a.y + a.height <= n.y + 1 || n.y + n.height <= a.y + 1), 'ahead and nino tiles overlap: ' + JSON.stringify([a, n]));
+    const season = async () => { await page.reload(); await page.waitForSelector('.t-page'); await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl'); };
+    await season(); await page.locator('details.s-ahead > summary').click();
+    has(await page.locator('.s-ahead').innerText(), ['KTTV forecast', 'Official planting windows'], 'Season fold');   // communes have no 3-month rain outlook yet
     await page.setViewportSize({ width: 320, height: 640 }); await page.waitForTimeout(300);
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the data page at 320 px');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on Season at 320 px');
     const to = await page.evaluate(() => SITES_JSON.salt_forecast.to), [ty, tm, td] = to.split('-').map(Number);
-    await page.clock.setFixedTime(new Date(ty, tm - 1, td + 15, 9)); await page.reload(); await page.waitForSelector('.nv-b');
+    await page.clock.setFixedTime(new Date(ty, tm - 1, td + 15, 9));
     const gone = async (where) => { const t = await page.evaluate(() => document.body.textContent); assert(!/KTTV forecast/.test(t), 'a past salt forecast shows as current on ' + where); };
-    await gone('Today');
-    await toMore(page, 'data'); await page.waitForSelector('[data-zoom=ahead]'); await gone('the data page');
+    await page.reload(); await page.waitForSelector('.t-page'); await gone('Water');
+    await season(); await gone('Season');
     await toStep(page, 1); await gone('step 1');
   } },
   { name: 'nextcrop', async run({ page, url }) {
     await page.clock.setFixedTime(new Date(2027, 5, 10, 9));   // June: Trần Đề is salty into June, so the April rice moves to July, under 30 days away
     await toCards(page, url); await page.reload(); await page.waitForSelector('body.dv-on');
-    const line = await page.locator('.t-nxl').innerText(); assert(/Gieo sạ|Thả giống|đo độ mặn|an toàn/.test(line), 'Today line: ' + line);
-    await page.locator('.t-nxl').click(); await page.waitForSelector('.t-next');
+    const line = await page.locator('.t-nxl').innerText(); assert(/Gieo sạ|Thả giống|đo độ mặn|an toàn/.test(line), 'Water line: ' + line);
+    await page.locator('.t-nxl').click(); await page.waitForSelector('#dvSheet .t-next');
     let t = await page.locator('.t-next').innerText(); assert(t.includes('Vụ tới') && /1‰/.test(t), 'card (vi): ' + t);
-    await page.locator('#lEn').click(); await page.waitForFunction(() => /Next crop/.test((document.querySelector('.t-next') || {}).textContent || ''), null, { timeout: 8000 });
+    await page.evaluate(() => Prefs.setLang('en')); await page.reload(); await page.locator('.t-nxl').click(); await page.waitForSelector('#dvSheet .t-next');
     t = await page.locator('.t-next').innerText(); assert(t.includes('Next crop') && /below 1‰/.test(t) && /Sow:/.test(t), 'card (en): ' + t);
-    await page.setViewportSize({ width: 320, height: 640 }); await page.waitForTimeout(300);
+    await page.locator('#dvSheet .dv-shx').click(); await page.setViewportSize({ width: 320, height: 640 }); await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.t-sow');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Season screen at 320 px');
   } },
   { name: 'folds-no-storage', async run({ page, url, errs }) {
@@ -798,8 +746,8 @@ const CHECKS = [
     await page.locator('#sharePlan').click(); await page.waitForFunction(() => window.__shared);
     assert(/#a=tran_de\b/.test(await page.evaluate(() => window.__shared.text)), 'shared plan text has no link to the area');
     await home(page, url);   // the field made above is saved, so home is its Today
-    await page.locator('[data-dvnav=season]').click(); await page.waitForTimeout(300);
-    await page.locator('[data-dv=paper]').first().click(); await page.waitForSelector('.paper-frame', { timeout: 10000 });
+    await toMore(page, 'fields');
+    await page.locator('[data-dv=paper]').click(); await page.waitForSelector('.paper-frame', { timeout: 10000 });
     const doc = await page.locator('.paper-frame').getAttribute('srcdoc');
     assert(doc.includes('class="qr"') && /<svg[^>]*class=|<svg[^>]*viewBox/.test(doc) && /#a=[\w.]+/.test(doc), 'printed sheet has no QR');
   } },

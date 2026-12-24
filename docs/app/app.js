@@ -126,7 +126,6 @@ const chk = s => !!(document.querySelector(s) || {}).checked;
 const load = Prefs.get, save = Prefs.set, drop = Prefs.drop;
 const MV = () => (typeof MapView !== "undefined" ? MapView : window.MapView) || null;
 const mv = (fn, ...a) => { const m = MV(); if (m && typeof m[fn] === "function") { try { return m[fn](...a) } catch (e) { console.warn("MapView." + fn, e) } } };
-const PL = () => (typeof Lab !== "undefined" ? Lab : null) || window.PlanLab || null;
 
 /* ---------- state (same names and defaults as Draft 3) ---------- */
 let lang = Prefs.lang, mode = "typical", site = null, cur = "rice3", planId = null, upCrop = null;
@@ -294,7 +293,6 @@ $(id).insertAdjacentHTML("afterbegin", `<div class="pick-first"><p class="pf-t" 
 <div class="ex3-ban" role="status" hidden><span></span><button type="button" data-ex3back></button></div>`) });
 /* step 3: show-all button (Simple) and the way into the builder */
 if (has("#cards") && !has("#more15")) $("#cards").insertAdjacentHTML("afterend", `<button type="button" class="more15-btn" id="more15" aria-expanded="false"></button>`);
-if (has("#more15") && !has("#lab3")) $("#more15").insertAdjacentHTML("afterend", `<button type="button" class="lab3" id="lab3" data-golab>${ico("tools")}<span data-t="lab3"></span></button>`);
 /* step 4: tool labels, plan views, plan score link, per-công note, disclaimer */
 label("#printPlan", "printPlan", "print"); label("#sharePlan", "sharePlan", "share");
 if (has("#readPlan") && !has("#readL")) $("#readPlan").innerHTML = ico("listen") + `<span id="readL"></span>`;
@@ -988,27 +986,19 @@ m.classList.remove("open", "show"); if (typeof m.close === "function" && m.open)
 document.body.classList.remove("modal-open"); mKind = null;
 if (back && mFrom && mFrom.focus && document.contains(mFrom)) mFrom.focus({ preventScroll: true });
 }
-/* 3. plan popup: the 12 months and the plan's score, with Keep or Change (part 11) */
+/* 3. plan popup: the 12 months, with Keep (part 11) */
 function showPlan(id) {
 const c = site && cardsOf(V(site)).find(x => x.id === id); if (!c) return;
 ppCard = c;
-const L = PL(), ok = !!(L && L.has && L.has(site.id)); let r = null;
-if (ok) { try { r = L.score(site.id, c) } catch (e) { console.warn(e) } }
-const months = r ? r.months : c.months, v = V(site), ML = t("monthsLong"), MS = t("months");
+const months = c.months, v = V(site), ML = t("monthsLong"), MS = t("months");
 const used = [...new Set(months.map(m => m[0]))];
-const bar = k => { const x = r && r.ev.scores[k]; return `<li><span>${esc(t("ppK")[k])}</span><span class="pp-bar"><i style="width:${x == null ? 0 : (x / 5 * 100).toFixed(0)}%"></i></span><b>${x == null ? "–" : num(x.toFixed(1))}</b></li>` };
 openModal(`<div class="pp">
 <span class="pp-eye">${ico("check", 14)}${esc(t("ppEye"))}</span>
 <h2 id="ppH" tabindex="-1">${esc(pick(c.name))}</h2><p class="pp-where">${esc(pick(site.name))} · ${esc(pick(c.calendar))}</p>
 <div class="pp-months" role="img" aria-label="${esc(months.map((m, i) => `${ML[i]}: ${t("ppLeg")[m[0]] || ""}`).join(", "))}">${months.map((m, i) =>
 `<div class="pp-m k-${m[0] === "-" ? "F" : m[0]}${v.salt.includes(i + 1) ? " salt" : ""}"><i></i><span>${MS[i]}</span></div>`).join("")}</div>
 <div class="pp-key">${used.map(k => `<span><i class="k-${k === "-" ? "F" : k}"></i>${esc(t("ppLeg")[k] || "")}</span>`).join("")}<span><i class="salt"></i>${esc(t("lgSalt"))}</span></div>
-${r ? `<div class="pp-score g-${r.g}"><b class="pp-word">${esc(t("ppW" + r.g))}</b><p class="pp-say">${esc(t("ppGrade" + r.g))}</p>
-<details class="fold"${Folds.attrs("score")}><summary>${esc(t("foldScore"))}</summary><div class="pp-nums"><div class="pp-num"><small>${esc(t("ppScore"))}</small><b>${r.p}</b><small>${esc(t("ppOf"))}</small></div>
-<div class="pp-grade"><span>${esc(t("ppGrade"))}</span><b>${r.g}</b></div></div>
-<ul class="pp-bars">${KEYS.map(bar).join("")}</ul></details></div>` : `<p class="pp-say">${esc(t("ppNoScore"))}</p>`}
-<p class="pp-hint">${esc(t("ppHint"))}</p>
-<div class="pp-act"><button type="button" class="go-btn" id="ppKeep">${esc(t("ppKeep"))}</button>${ok ? `<button type="button" class="ghost-btn" id="ppChange">${ico("tools")}<span>${esc(t("ppChange"))}</span></button>` : ""}</div></div>`, "plan", "ppH");
+<div class="pp-act"><button type="button" class="go-btn" id="ppKeep">${esc(t("ppKeep"))}</button></div></div>`, "plan", "ppH");
 }
 const aboutInner = () => `${nasaBadges()}${ABOUT[lang].map(([h, p]) => `<div class="about-item"><h3>${h}</h3><p>${p}</p></div>`).join("")}
 <button type="button" class="ghost-btn" data-open="sources">${esc(t("sourcesTitle")(DATA.sources.length))}</button>
@@ -1115,13 +1105,12 @@ ${top ? `<span class="tk-best">${esc(t("tbBest")(pick(top.c.name), num(Math.max(
 }
 
 /* ---------- drawer and steps ---------- */
-const VIEW = { 1: "v1", 3: "v3", 4: "v4", lab: "vLab" };
-const NAV = { 1: "navArea", 3: "navCards", 4: "navPlan", lab: "navLab" };
+const VIEW = { 1: "v1", 3: "v3", 4: "v4" };
+const NAV = { 1: "navArea", 3: "navCards", 4: "navPlan" };
 function drawerOpen() { return document.body.classList.contains("drawer-open") }
 function openPanel(s) { go(s == null ? step : s) }
 function closePanel() {
 if (!drawerOpen()) return;
-if (gi >= 0) guide(-1);  // the Lab guide belongs to the drawer: close it too
 document.body.classList.remove("drawer-open");
 const d = document.querySelector("#drawer"); if (d) d.inert = true;
 setTimeout(() => mv("resize"), 460);
@@ -1130,32 +1119,27 @@ const m = document.querySelector("#map"); if (document.querySelector("#drawer") 
 /* the X and Esc: past the area step, closing the planner returns to the screen it was opened from (critique 24 Dec F6) */
 function shutPanel() { const deep = step !== 1; closePanel(); if (deep && typeof Dash !== "undefined") Dash.drawerShut() }
 function go(sv, opts = {}) {
-sv = sv === "lab" ? "lab" : Math.max(1, Math.min(4, parseInt(sv, 10) || 1));
+sv = Math.max(1, Math.min(4, parseInt(sv, 10) || 1));
 if (sv === 2) sv = 3;   /* the steps are area, rotations, plan */
 if ((sv === 3 || sv === 4) && site && !hasField()) { sv = 1; setTimeout(askField, 60) }
 const wasOpen = drawerOpen(), changed = sv !== step;
-if (sv !== "lab" && gi >= 0) guide(-1);
 step = sv;
 $$("section.view").forEach(v => { const on = v.id === VIEW[sv]; v.classList.toggle("on", on); v.toggleAttribute("inert", !on) });
 const d = document.querySelector("#drawer"); if (d) { d.inert = false; d.hidden = false }
 document.body.classList.add("drawer-open");
 renderHead();
-if (sv === "lab") {
-try { history.replaceState(history.state, "", "#plan-lab") } catch (e) {}
-const L = PL(); if (L && typeof L.render === "function") { try { L.render(document.querySelector("#planLab")) } catch (e) { console.warn("Lab.render", e) } }
-} else if (location.hash === "#plan-lab") { try { history.replaceState(history.state, "", location.pathname + location.search) } catch (e) {} }
-if (sv !== 1 && sv !== "lab" && !site) mv("home");
+if (sv !== 1 && !site) mv("home");
 const view = document.querySelector("#" + VIEW[sv]);
 if (view && changed) { view.scrollTop = 0; const sc = view.parentElement; if (sc && sc.scrollHeight > sc.clientHeight) sc.scrollTop = 0 }
 if (!wasOpen) setTimeout(() => mv("resize"), 460);
 if (!opts.noFocus) { const t1 = document.querySelector("#dTitle"); if (t1) setTimeout(() => t1.focus({ preventScroll: true }), wasOpen ? 0 : 60) }
 }
 function renderHead() {
-const sv = step, need = sv !== 1 && sv !== "lab" && !site;
+const sv = step, need = sv !== 1 && !site;
 if (has("#dNum")) $("#dNum").textContent = "";  // draft5: no step numbers
-$("#dTitle").textContent = sv === 1 ? (site ? pick(site.name) : t("step1")) : sv === 3 ? t("step4") : sv === 4 ? t("step5") : t("navLab");
+$("#dTitle").textContent = sv === 1 ? (site ? pick(site.name) : t("step1")) : sv === 3 ? t("step4") : t("step5");
 const sub = need ? t("lockedSub") : sv === 1 ? (site ? t("step1ask") : t(coarse.matches ? "step1hintTap" : "step1hint"))
-: sv === 3 ? t("openSub4") : sv === 4 ? t("openSub5") : t("lab3"), sn = { 1: 1, 3: 2, 4: 3 }[sv];   /* the three progress bars are steps 1 to 3 */
+: sv === 3 ? t("openSub4") : t("openSub5"), sn = { 1: 1, 3: 2, 4: 3 }[sv];   /* the three progress bars are steps 1 to 3 */
 $("#dSub").textContent = sn && !need ? `${t("stepWord")} ${sn}/3${sv !== 1 && matchMedia("(max-width: 760px)").matches ? "" : " · " + sub}` : sub;   /* phone: the step alone keeps the caption to one line */
 $$("[data-go]").forEach(b => { if (b.closest("#drawer section.view, #tkArea, #home")) return; const on = String(b.dataset.go) === String(sv); b.classList.toggle("active", on); if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current") });
 /* draft5: the side rail and its step numbers are gone */
@@ -1164,8 +1148,8 @@ $$("[data-go]").forEach(b => { if (b.closest("#drawer section.view, #tkArea, #ho
 const prev = document.querySelector("#dPrev"), next = document.querySelector("#dNext");
 if (prev) { prev.hidden = sv === 1; setTxt(prev, t("drawerPrev")) }
 if (next) {
-next.hidden = sv === "lab"; next.classList.toggle("wait", sv === 1 && (!site || exOn));
-setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 3 ? (planId || (site && mineCard(ranked())) ? t("nx4")(planName()) : t("nx4s")) : t("nx5lab"));
+next.hidden = sv === 4; next.classList.toggle("wait", sv === 1 && (!site || exOn));
+setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 3 ? (planId || (site && mineCard(ranked())) ? t("nx4")(planName()) : t("nx4s")) : "");
 }
 const dc = document.querySelector("#dClose"); if (dc) { dc.setAttribute("aria-label", t("drawerClose")); if (!dc.textContent.trim() && !dc.querySelector("svg")) dc.innerHTML = ico("x", 18) }
 }
@@ -1208,13 +1192,6 @@ function nextStep() {
 if (step === 1) { if (site && !exOn) { if (!hasField()) return askField(); go(3) } else { closePanel(); pulsePins() } return }
 if (!site) { closePanel(); pulsePins(); return }
 if (step === 3) { const p = footCard(); if (p) { planId = p.c.id; renderCards(false); setTimeout(() => go(4), 120) } else go(4); return }
-if (step === 4) return openLab();
-}
-function openLab() {
-const L = PL(), fx = fields().find(f => f.id === fieldId), fc = footCard(),   /* the plan on screen, else the field's own rotation, else the best one: never a blank grid with a red warning (critique 7 F10) */
-  c = site && cardsOf(V(site)).find(x => x.id === (((document.querySelector("#cards .card.isplan") || {}).dataset || {}).id || (fx && fx.rot) || (fc && fc.c.id)));
-if (L && site && typeof L.open === "function") { try { L.open(site.id, c); if (step !== "lab") go("lab"); return } catch (e) { console.warn(e) } }
-go("lab");
 }
 function pulsePins() { mv("home"); const m = document.querySelector("#map"); if (m) m.classList.add("pulse-pins"); setTimeout(() => m && m.classList.remove("pulse-pins"), 2400) }
 
@@ -1255,25 +1232,6 @@ $$("[data-size]").forEach(x => x.setAttribute("aria-pressed", x.dataset.size ===
 function setCalm(lite, keep) {
 document.body.classList.toggle("calm", lite); if (keep) save("mre-motion", lite ? "lite" : "anim");
 $$("[data-motion]").forEach(b => b.setAttribute("aria-pressed", (b.dataset.motion === "lite") === lite));
-}
-
-/* ---------- plan lab guide: one step at a time (part 11) ---------- */
-const GD = ["#plCard1", "#plCard2", "#plBrushes", "#plMonths", "#plScore", "#plWarn", "#plSugg"];
-let gi = -1;
-function guide(i) {
-$$(".gd-on").forEach(x => x.classList.remove("gd-on"));
-gi = i; let box = document.querySelector("#gd");
-if (!box) { document.body.insertAdjacentHTML("beforeend", `<div class="gd" id="gd" role="dialog" aria-modal="false" aria-labelledby="gdH" hidden></div>`); box = $("#gd") }
-document.body.classList.toggle("gd-open", i >= 0 && i < GD.length);
-if (i < 0 || i >= GD.length) { box.hidden = true; gi = -1; save("mre-labguide", "1"); return }
-const el = document.querySelector(GD[i]);
-if (el) { el.classList.add("gd-on"); el.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }) }
-const [h, p] = t("gd")[i], last = i === GD.length - 1;
-box.innerHTML = `<div class="gd-top"><span class="gd-n">${esc(t("gdOf")(i + 1, GD.length))}</span><button type="button" class="gd-skip" data-gd="x">${esc(t("gdSkip"))}</button></div>
-<h3 id="gdH">${esc(h)}</h3><p>${esc(p)}</p>
-<div class="gd-dots" aria-hidden="true">${GD.map((_, k) => `<i class="${k === i ? "on" : k < i ? "done" : ""}"></i>`).join("")}</div>
-<div class="gd-act">${i ? `<button type="button" class="ghost-btn" data-gd="${i - 1}">${esc(t("gdBack"))}</button>` : ""}<button type="button" class="go-btn gd-next" data-gd="${last ? "x" : i + 1}">${esc(t(last ? "gdDone" : "gdNext"))}</button></div>`;
-box.hidden = false; box.querySelector(".gd-next").focus({ preventScroll: true });
 }
 
 /* ---------- toast, offline note, save a copy ---------- */
@@ -1385,7 +1343,7 @@ return `${usd(a, 1)}${vs ? ` ${vs} ${usd(b, 1)}` : ""}/ha${yr || ""}`;
 });
 return txt;
 }
-const SKIP = "script, style, svg, #sourceList, .cite, a, q, blockquote, textarea, input, select, #map, #planLab .pl-cong";
+const SKIP = "script, style, svg, #sourceList, .cite, a, q, blockquote, textarea, input, select, #map";
 function walk(n) {
 if (!n) return;
 if (n.nodeType === 3) { const p = n.parentElement; if (p && !p.closest(SKIP)) { const v = cong(n.data); if (v !== n.data) n.data = v } return }
@@ -1398,7 +1356,6 @@ list.forEach(walk);
 /* ---------- language, detail level, everything at once ---------- */
 function renderAll() {
 renderArea(); renderCards(true); renderTicker(); renderHead();
-if (step === "lab" && drawerOpen()) { const L = PL(); if (L && L.refresh) { try { L.refresh() } catch (e) { console.warn("Lab.refresh", e) } } }
 $$("#heroAreas [data-site], #areaHead [data-site]").forEach(b => b.setAttribute("aria-pressed", !!site && site.id === b.dataset.site));
 }
 function applyAll() {
@@ -1421,8 +1378,6 @@ $("#mClose").setAttribute("aria-label", t("closeBig")); $("#dClose").setAttribut
 netState(); renderSettings(); if (setOpen()) { const f = document.querySelector("#setBody button"); f && f.focus({ preventScroll: true }) }
 renderAll(); priTexts(); markListen();
 if (mKind === "plan" && ppCard) showPlan(ppCard.id); else if (mKind === "about") openAbout(); else if (mKind === "sources") openSources();
-if (gi >= 0) setTimeout(() => guide(gi), 60);
-if (step === "lab") { const L = PL(); if (L && L.refresh) { try { L.refresh() } catch (e) {} } }
 walk(document.querySelector("#drawer")); walk(document.querySelector("#ticker"));
 }
 /* the example is the commune the old Trần Đề pin sits in (sites.json "moved") */
@@ -1444,7 +1399,6 @@ if (c(".skip-link")) { e.preventDefault(); const m = document.querySelector("#dv
 if (c("#mClose")) return closeModal();
 if (T === modal()) return closeModal();
 if (c("#ppKeep")) { closeModal(false); go(4); return }
-if (c("#ppChange")) { const pc = ppCard, s = site; closeModal(false); const L = PL(); if (L && L.open && s) L.open(s.id, pc); else go("lab"); return }
 if (c("#fCancel")) { pendingNext = false; return closeModal() }
 if (c("#fTry")) { const s = siteById($("#fArea").value) || site; pendingNext = false; closeModal(); if (onSaved) { onSaved(); onSaved = null; mv("add", s); choose(s, true); mv("focus", s.id) } trySite = s && s.id; setTimeout(() => go(3), 80); return }
 /* settings */
@@ -1457,7 +1411,6 @@ if ((b = c("[data-size]"))) { setSize(b.dataset.size); return }
 if ((b = c("[data-motion]"))) { setCalm(b.dataset.motion === "lite", true); return }
 if ((b = c("[data-thm]"))) { const v = b.dataset.thm;   /* not data-theme: <html> carries that one */ if (v === "auto") { delete root.dataset.theme; drop("mre-theme") } else { root.dataset.theme = v; save("mre-theme", v) } renderSettings(); return }
 if (c("#saveCopy")) { saveCopy(); return }
-if ((b = c("[data-gd]"))) { guide(b.dataset.gd === "x" ? -1 : +b.dataset.gd); return }
 /* top bar */
 if (c("#lEn")) return Prefs.setLang("en"); if (c("#lVi")) return Prefs.setLang("vi");
 /* hero */
@@ -1468,13 +1421,12 @@ if (c("[data-picker]")) { Picker.open(); return }
 if ((b = c("[data-site]"))) { const s = siteById(b.dataset.site); if (s) choose(s); return }
 /* drawer and steps */
 if (c("#dClose")) return shutPanel();
-if (c("#dPrev")) return go(step === "lab" ? 4 : step === 3 ? 1 : step - 1);
+if (c("#dPrev")) return go(step === 3 ? 1 : step - 1);
 if (c("#dNext")) return nextStep();
-if (c("[data-golab]")) return openLab();
 if ((b = c("[data-go]"))) { const g = b.dataset.go;
 if (g === "field") { openFieldForm(site && site.id, fieldId && fields().find(f => f.id === fieldId)); return }
 if (g === "prio") { go(3); $("#prio").open = true; return }
-go(g === "lab" ? "lab" : +g); return }
+go(+g); return }
 /* step 1 */
 if ((b = c("#modeSeg [data-mode], #year [data-mode]"))) { mode = b.dataset.mode; renderAll(); return }
 if ((b = c("[data-month]"))) { month = +b.dataset.month; renderSeason(); const f = document.querySelector(`#season [data-month="${month}"]`); f && f.focus(); return }
@@ -1525,7 +1477,6 @@ if (e.key === "Escape") {
 if (document.querySelector("#picker[open]")) return;   // the dialog closes itself
 if (modalOpen()) { e.preventDefault(); return closeModal() }
 if (setOpen()) { toggleSettings(false); const g = document.querySelector("#gearBtn"); g && g.focus(); return }
-if (gi >= 0) return guide(-1);
 if (drawerOpen()) return shutPanel();
 return;
 }
@@ -1537,7 +1488,7 @@ if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() 
 });
 
 /* ---------- start ---------- */
-window.App = { choose: id => chooseId(id), openLab: () => openLab(), refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, guide, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
+window.App = { choose: id => chooseId(id), refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
   fields: () => fields(), removeField, planDoc: () => planDocHTML(), openField: id => openField(id), openFieldForm: (siteId, edit) => openFieldForm(siteId, edit), addField: (id, shown) => addField(id, shown), startAdd: on => { adding = on; if (on) fieldId = null } };
 function start() {
 buildExtras();
@@ -1562,7 +1513,7 @@ if (!mapOk && has("#hero") && !has("#heroAreas")) { $("#hero").insertAdjacentHTM
 if (DATA.outlook && DATA.outlook.elnino) mode = "elnino";   /* same default year as the dashboard: El Niño when NOAA's outlook says so */
 applyAll(); restoreField();
 new MutationObserver(ms => ms.forEach(x => x.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true });
-const hash = () => { const h = location.hash; if (h === "#plan-lab") go("lab"); else if (h === "#about") openAbout(); else if (h === "#sources") openSources() };
+const hash = () => { const h = location.hash; if (h === "#about") openAbout(); else if (h === "#sources") openSources() };
 addEventListener("hashchange", hash); hash();
 let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { const hc = document.querySelector("#hoverCard"); if (hc) hc.classList.remove("show") }, 120) });
 }
