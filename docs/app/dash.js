@@ -71,6 +71,8 @@ const Dash = (() => {
       people: "Người làm trong nhà", machines: "Máy móc", pv: ["Ít", "Vừa", "Nhiều"], mv: ["Không có", "Thuê được", "Có sẵn"], dyked: "Ruộng có đê bao (không ngập)", floodW: (m) => `Thường ngập vào ${m}, mà cách làm này có lúa hoặc màu trong tháng đó.`, floodT: (m) => `Ngập: ${m}`, floodSown: (m) => `Còn nước ${m}: chờ rút mới sạ`, floodNone: "Bản đồ không đánh giá được lũ ở đây (đất lúa quá ít, hoặc có nước quanh năm).", brack: "Ruộng không lấy được nước lợ",
       goal: "Điều quan trọng nhất", goals: { salt: "Tránh mặn", profit: "Lãi nhiều", water: "Ít nước" }, year: "Tính theo", size: "Diện tích (ha)", name: "Tên ruộng",
       better: (n) => `Với câu trả lời mới, cách trồng hợp hơn: ${n}`, del: "Xoá ruộng", delQ: "Xoá ruộng này?", fieldN: (i) => `Ruộng ${i}`,
+      swH: (n) => `Đổi cách trồng của ruộng sang ${n}?`, swP: (n) => `Ruộng đang ghi: ${n}. Đổi thì việc cần làm và lịch mùa vụ sẽ theo cách trồng mới.`, swYes: "Đổi", swNo: (n) => `Giữ ${n}`,
+      saveSalt: "Lưu xã này", savedSalt: "Đã lưu xã. Đang tạm ghi 3 vụ lúa mỗi năm; sửa ở Khác, Ruộng của tôi.",
       saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào xã có ruộng của bạn", mapDelta: "Bản đồ độ mặn ĐBSCL: chạm một khu vực", mapEdit: "Đang sửa: {n}",
       tabs: { salt: "Mặn", money: "Tiền", soil: "Đất & nước" }, river: "Sông (ước tính)", field: "Trong ruộng (ước tính)",
       seen: (n) => `Vệ tinh NASA MODIS thấy khoảng ${n} vụ/năm`, rain: (n) => `Mưa cả năm khoảng ${n} mm (CHIRPS)`, clay: "Đất sét", range: (a, b, c) => `${a}–${c} triệu đồng/ha (giữa ${b})`,
@@ -130,6 +132,8 @@ const Dash = (() => {
       people: "People at home", machines: "Machines", pv: ["Few", "Some", "Many"], mv: ["None", "Can hire", "Own"], brack: "No brackish water reaches the field", dyked: "My field is dyked (no floods)", floodW: (m) => `Usually flooded in ${m}, and this plan has rice or an upland crop then.`, floodT: (m) => `Floods: ${m}`, floodSown: (m) => `Water in ${m}: sow once drained`, floodNone: "The flood maps cannot judge floods here (too little rice land, or water there all year).",
       goal: "What matters most", goals: { salt: "Avoid salt", profit: "More profit", water: "Less water" }, year: "Based on", size: "Size (ha)", name: "Field name",
       better: (n) => `With your new answers, a better fit: ${n}`, del: "Delete field", delQ: "Delete this field?", fieldN: (i) => `Field ${i}`,
+      swH: (n) => `Switch this field to ${n}?`, swP: (n) => `The field is set to ${n}. If you switch, the to-dos and season calendar follow the new one.`, swYes: "Switch", swNo: (n) => `Keep ${n}`,
+      saveSalt: "Save this commune", savedSalt: "Commune saved. It is set to 3 rice crops a year for now; change it in More, My fields.",
       saveField: "Use this plan for my field", updField: "Use this plan for my field", savedT: "Saved to My fields", toDash: "My fields", mapHint: "Tap the commune where your field is", mapDelta: "Delta salinity map: tap an area", mapEdit: "Editing: {n}",
       tabs: { salt: "Salt", money: "Money", soil: "Soil & water" }, river: "River (estimate)", field: "In the field (estimate)",
       seen: (n) => `NASA MODIS sees about ${n} crops a year`, rain: (n) => `Rain about ${n} mm a year (CHIRPS)`, clay: "Clay", range: (a, b, c) => `${a}–${c} per ha (middle ${b})`,
@@ -1117,7 +1121,14 @@ const Dash = (() => {
   function saltSheet(id) {
     const f = { site: id }, s = siteOf(id), n = Ahead.now(id);
     sheet(`<div class="dv-sheethead"><h2>${esc(L(s.name))}</h2><button type="button" class="dv-shx" data-dv="close" aria-label="${esc(T("close"))}">${ic("x", 22)}</button></div>
-      ${n && n.state === "on" ? bulletinSalt(id, n, isNino(f)) : usualSalt(s, isNino(f), saltLine(f).txt, n)}`);
+      ${n && n.state === "on" ? bulletinSalt(id, n, isNino(f)) : usualSalt(s, isNino(f), saltLine(f).txt, n)}
+      ${st.fields.some((x) => x.site === id && !x.demo) ? "" : `<div class="dv-acts"><button type="button" class="btn gold" data-dv="keepsite" data-id="${id}">${ic("plus", 16)}<span>${esc(T("saveSalt"))}</span></button></div>`}`);
+  }
+  function keepSite(id) {
+    if (!sites().some((s) => s.id === id)) return;
+    const f = { id: "f" + Date.now(), name: L(siteOf(id).name), site: id, seasons: ["R", "R", "R"], size: null };
+    st.fields.push(f); st.sel = f.id; importPlanner(); save(); backToDash();
+    try { App.toast(T("savedSalt")) } catch (e) {}
   }
   const reapedCard = (f) => (reaped(f.now) ? `<section class="t-card t-ask" aria-labelledby="tRpH"><span class="t-aki" aria-hidden="true">${ic("basket", 28)}</span><div><h3 id="tRpH">${esc(T("reapedH"))}</h3><p>${esc(T("reapedP")(fD(Season.harvestOf(f.now))))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>` : "");
@@ -1540,20 +1551,30 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   const addField = () => Picker.open(newField);
   function toMap(field, toCards) {
     try { zoomClose() } catch (e) {}
+    if (on) from = view;
     Sim.reset(); editing = field ? field.id : null; on = false; deltaMap = false;
     try { window.App && App.startAdd && App.startAdd(!field) } catch (e) {}
     flowNow = nowAt(field);
     closeSheet(); document.body.classList.remove("dv-on"); document.body.classList.add("dv-off"); lastSite = null;
     $("#dvBack").hidden = false; backLabel();
     try { if (typeof MapView !== "undefined" && MapView.resize) setTimeout(() => MapView.resize(), 60) } catch (e) {}
-    if (field) setTimeout(() => { App.choose(field.site); if (toCards) setTimeout(() => { try { App.go(3) } catch (e) {} }, 150) }, 200)   /* the "Kế hoạch +" tab skips "is this your area?" for a field the farmer already has */
+    if (field) setTimeout(() => { App.choose(field.site); App.openField(field.id); if (toCards) setTimeout(() => { try { App.go(3) } catch (e) {} }, 150) }, 200)   /* the "Kế hoạch +" tab skips "is this your area?" for a field the farmer already has */
     else { try { MapView.select(null); MapView.home() } catch (e) {} }
   }
-  function backToDash() {
+  let from = "dash";
+  const showField = (id) => { st.sel = id; save(); backToDash() };
+  const drawerShut = () => { if (!on && !deltaMap) backToDash(from) };
+  function backToDash(to) {
     on = true; editing = null; lastSite = null; deltaMap = false; try { window.App && App.startAdd && App.startAdd(false) } catch (e) {} $("#dvBack").hidden = true; document.body.classList.add("dv-on"); document.body.classList.remove("dv-off");
-    try { if (window.App && App.closePanel) App.closePanel() } catch (e) {} view = "dash"; mapKey = "";
-    if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search) } catch (e) {} }
+    try { if (window.App && App.closePanel) App.closePanel() } catch (e) {} view = to || "dash"; from = "dash"; mapKey = "";
+    if (location.hash) { try { history.replaceState(history.state, "", location.pathname + location.search) } catch (e) {} }
     render();
+  }
+  const nameOf = (f, id) => { const c = cardsFor(siteOf(f.site), "typical", null).find((x) => x.id === id); return c ? L(c.name) : id };
+  function askUse(id) {
+    const f = fieldSel(); if (!f || !id || id === f.rot) return;
+    sheet(`<div class="dv-delq"><h2>${esc(T("swH")(nameOf(f, id)))}</h2><p class="sd-note">${esc(T("swP")(nameOf(f, f.rot)))}</p>
+      <div class="dv-acts"><button type="button" class="btn" data-dv="useyes" data-id="${id}"><span>${esc(T("swYes"))}</span></button><button type="button" class="btn gold" data-dv="close"><span>${esc(T("swNo")(nameOf(f, f.rot)))}</span></button></div></div>`);
   }
   function saveFromMap() {
     const A = window.App; if (!A || !A.site || !A.site()) return;
@@ -1561,15 +1582,19 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     const wf = Prefs.getJson("mre-wf2", null) || { p: 1, m: 0 };
     const base = (editing && st.fields.find((f) => f.id === editing)) || (A.fieldId && st.fields.find((f) => f.id === A.fieldId())) || null;   /* the field open in the planner, if any */
     const f = base || { id: "f" + Date.now(), name: T("fieldN")(st.fields.length + 1), size: null };
-    Object.assign(f, { site: s.id, rot: A.planId ? A.planId() : null, weights: w, goal: null, year: m === "latest" || m === (DATA.outlook && DATA.outlook.elnino ? "elnino" : "typical") ? null : m, crop: A.upCrop ? A.upCrop() : null, seasons: SEAS_OF[cur] || ["R", "R", "R"], wfP: wf.p, wfM: wf.m, savedAt: Date.now() });
+    const picked = A.planId ? A.planId() : null;
+    const seas = f.site === s.id && f.seasons;   /* the season boxes the farmer filled stay as they are */
+    if (f.site !== s.id) delete f.rot;
+    Object.assign(f, { site: s.id, weights: w, goal: null, year: m === "latest" || m === (DATA.outlook && DATA.outlook.elnino ? "elnino" : "typical") ? null : m, crop: A.upCrop ? A.upCrop() : null, seasons: seas || SEAS_OF[cur] || ["R", "R", "R"], wfP: wf.p, wfM: wf.m, savedAt: Date.now() });
     if (!f.startAt) f.startAt = Date.now();
     if (flowNow && flowNow.k) f.now = { k: flowNow.k, weeks: flowNow.k === "-" ? 0 : flowNow.weeks, choice: flowNow.choice || "keep", at: Date.now() };
     const nb = document.getElementById("noBrackish"); f.noBrackish = !!(nb && nb.checked);
     const dk = document.getElementById("dyked"); f.dyked = !!(dk && dk.checked);
-    if (!f.rot) f.rot = rank(f)[0].c.id;
+    if (!f.rot) f.rot = cardsFor(siteOf(s.id), "typical", null).some((c) => c.id === cur) ? cur : rank(f)[0].c.id;   /* what they grow now */
     if (!base) st.fields.push(f); st.sel = f.id; save();
     try { A.toast && A.toast(T("savedT")) } catch (e) {}
     backToDash();
+    askUse(picked);
   }
   /* add the save button to the plan confirmation box of the map flow (#planOk, app.js renderPlan) */
   function hookPlanOk() {
@@ -1667,13 +1692,15 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     const a = e.target.closest("[data-dv],[data-dvf],[data-use],[data-tab],[data-opt],[data-dvm]"); if (!a || a.matches("input")) return;
     const d = a.dataset;
     if (d.dvf) { Sim.reset(); st.sel = d.dvf; save(); view = "dash"; selM = null; render(); $("#dvPanel").scrollTop = 0; return refocus(`[data-dvf="${d.dvf}"]`) }
-    if (d.use) { const f = fieldSel(); f.rot = d.use; f.savedAt = Date.now(); save(); closeSheet(); render(); if (!zoomKey) $("#dvPanel").scrollTop = 0;
-      try { window.App && App.toast && App.toast(T("usedT")(L(cardOf(f).name))) } catch (e) {} if (zoomKey) { const p = $("#dvZP"); p.innerHTML = zoomHTML(f) } return }
+    if (d.use) return askUse(d.use);
     if (d.tab) { tab = d.tab; return render() }
     if (d.opt) { setOpt(d.opt, d.v); render(); return optsSheet() }
     if (d.dvm != null) return monthSheet(+d.dvm);
     switch (d.dv) {
       case "home": return go("dash");
+      case "useyes": { const f = fieldSel(); if (!f) return; f.rot = d.id; f.savedAt = Date.now(); save(); closeSheet(); render(); if (zoomKey) $("#dvZP").innerHTML = zoomHTML(f); else $("#dvPanel").scrollTop = 0;
+        try { App.toast(T("usedT")(L(cardOf(f).name))) } catch (e) {} return }
+      case "keepsite": return keepSite(d.id);
       case "season": return go("season");
       case "fields": return go("fields");
       case "more": return go("more");
@@ -1741,6 +1768,16 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   function refocus(sel) { const n = $(sel); if (!n) return; if (n.matches("h1,h2,h3")) n.tabIndex = -1; try { n.focus({ preventScroll: true }) } catch (e) {} }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-dvlang]"); if (!b) return; const t = document.getElementById(b.dataset.dvlang === "en" ? "lEn" : "lVi"); if (t) t.click() });
   window.addEventListener("keydown", (e) => { const zz = $("#dvZoom"), sh = $("#dvSheet"); if (e.key === "Escape" && zz && !zz.hidden && (!sh || sh.hidden)) { e.preventDefault(); e.stopPropagation(); zoomClose() } }, true);
+  const sheetUp = () => { const s = $("#dvSheet"); return !!s && !s.hidden && s.classList.contains("on") };
+  const zoomUp = () => { const z = $("#dvZoom"); return !!z && !z.hidden };
+  const deeper = () => sheetUp() || zoomUp() || !on || view !== "dash";
+  function arm() { if (!deeper() || (history.state && history.state.mre)) return; history.replaceState({ mreRoot: 1 }, ""); history.pushState({ mre: 1 }, "") }
+  function stepBack() {
+    if (sheetUp()) closeSheet(); else if (zoomUp()) zoomClose(); else if (!on) backToDash(from); else if (view !== "dash") go("dash"); else return false;
+    return true;
+  }
+  document.addEventListener("click", () => setTimeout(arm, 120), true);
+  addEventListener("popstate", (e) => { if (!(e.state && e.state.mreRoot)) return; if (stepBack()) setTimeout(arm, 120); else history.back() });
   function init() {
     shell();
     setTimeout(paintLang, 0); document.addEventListener("click", (e) => { if (e.target.closest("#lEn, #lVi, #gearBtn")) setTimeout(paintLang, 40) });
@@ -1790,6 +1827,6 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   syncInert();
   /* step out of the dashboard to the map, like "add" (the Việt Nam button, vnbtn.js / vn.js) */
   function showMap() { if (on) { toMap(null); deltaMap = true; backLabel() } }   /* only VnMap.country() calls this: the strip names the Delta map */
-  return { rank, block: sowBlock, salt: fieldSalt, sheet, loadQR, init, render, unlink, syncField, nowBlock, showMap, newField, flowNow: (id) => flowNow || nowAt(st.fields.find((x) => x.id === id)), stepBlock: (id, dyked, fieldId) => sowBlock(id, dyked, isNino(st.fields.find((x) => x.id === fieldId) || {})), formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
+  return { showField, drawerShut, rank, block: sowBlock, salt: fieldSalt, sheet, loadQR, init, render, unlink, syncField, nowBlock, showMap, newField, flowNow: (id) => flowNow || nowAt(st.fields.find((x) => x.id === id)), stepBlock: (id, dyked, fieldId) => sowBlock(id, dyked, isNino(st.fields.find((x) => x.id === fieldId) || {})), formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
 })();
 if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(() => setTimeout(Dash.init, 0)); else setTimeout(Dash.init, 0);

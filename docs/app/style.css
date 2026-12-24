@@ -2321,7 +2321,7 @@ body.drawer-open .mk-pill { max-width: 100% }
 body.drawer-open .mk-pill span { white-space: normal; line-height: 1.2; min-width: 0 }
 
 /* Critique 7 F3/F4: the size answer echoed under the box, and a footer that leaves room on a 320 px phone */
-.f-parsed { margin: -.25rem 0 .5rem; font-size: .875rem; color: var(--ink-2) }
+.f-parsed, .f-year { margin: -.25rem 0 .5rem; font-size: .875rem; color: var(--ink-2) }
 #fieldForm .f-actions #fCancel { flex: 0 0 auto; padding-inline: 1.25rem }
 #fieldForm .f-actions #fTry { flex: 1 1 0; white-space: nowrap }
 /* Critique 7 F16: the toast sits above the bottom nav and above the drawer's footer buttons, not on the to-do list or the Next button */

@@ -40,7 +40,13 @@ async function saveField(page) {
     if (await page.inputValue('#fName') === 'Ruộng thử' && await page.inputValue('#fSize') === '1,5') break;
   }
   await page.locator('#fieldForm [type=submit]').click();
-  // The app goes to step 3 itself ~80 ms after the save. Never click #dNext here: under load the click landed after step 3 had opened and ran on to step 4 and the Plan Lab.
+  await toPlan(page);
+}
+// A field added from the dashboard lands on Today and "+ Plan" opens step 3; inside the planner step 3 opens by itself.
+// Never click #dNext here: under load the click landed after step 3 had opened and ran on to step 4 and the Plan Lab.
+async function toPlan(page) {
+  await page.waitForFunction(() => !!document.querySelector('body.dv-off #v3.on, body.dv-on .t-page'), null, { timeout: 20000 });
+  if (await page.locator('body.dv-on').count()) await page.locator('[data-dvnav="plan+"]').click();
   await page.waitForSelector('#v3.on', { timeout: 20000 });
 }
 // More tab -> one of its rows (data, fields, areamap, tools, settings)
@@ -300,7 +306,7 @@ const CHECKS = [
     assert(await page.locator('#fTry').isVisible(), 'no Xem thử button');
     assert(await page.locator('#fieldForm .f-seasons > label.f-seas').count() === 1 && await page.locator('#fieldForm .f-seasons details.fold label.f-seas').count() === 2, 'form: current season first, two others in the fold');
     await page.locator('#fieldForm [type=submit]').click();               // everything empty
-    await page.waitForSelector('#v3.on');
+    await page.waitForSelector('body.dv-on .t-page');
     let fs = await farm();
     assert(fs.length === 1 && fs[0].name === 'Ruộng Trần Đề' && !fs[0].size, 'empty form saved as ' + JSON.stringify(fs));
     for (const bad of ['0', 'abc', '5000']) {
@@ -456,7 +462,7 @@ const CHECKS = [
     assert(await page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields.length) === 0, 'Xem thử saved a field');
     assert(/1 ha/.test(await page.locator('#cards .card:visible .cs-h').first().textContent()), 'cards not per 1 ha');
     assert(await page.locator('#cards .card:visible > .vs-now .vs-ask').count() >= 1, 'no "which crop do you grow" prompt on the card face when no crop is picked');
-    const again = async (n) => { await page.locator('#dClose').click(); await chooseArea(page, n);   // the map zooms to the chosen area, so a pin can be off screen await page.waitForSelector('#v1.on');
+    const again = async (n) => { await page.locator('#dClose').click(); await page.waitForTimeout(300); if (await page.locator('body.dv-on').count()) await page.evaluate(() => Dash.showMap()); await chooseArea(page, n);   // the map zooms to the chosen area, so a pin can be off screen await page.waitForSelector('#v1.on');
       await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 }); await page.locator('#fCancel').click(); };
     await again(2);   // another area asks again
     await again(1);   // and back on the first area too
@@ -482,7 +488,7 @@ const CHECKS = [
     await toMore(page, 'fields'); await page.locator('[data-dv=add]:visible').first().click();   // More > Fields: Thêm ruộng
     await picked(page);
     await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });   // asks for the new field, not the old one
-    await page.locator('#fieldForm [type=submit]').click(); await page.waitForSelector('#v3.on');
+    await page.locator('#fieldForm [type=submit]').click(); await toPlan(page);
     await toSave();
     const fs = await farm();
     assert(fs.length === 2, 'expected 2 fields, got ' + fs.length);
@@ -652,6 +658,33 @@ const CHECKS = [
     await page.goto('about:blank'); await page.goto(url + '#s=tran_de'); await page.locator('#dvSheet:not([hidden]) .s-water input').waitFor();   // behind a shared link too
   } },
   // One water answer (critique 24 Dec F1, F3, F10): Today's card, jobs, chip, Season and My fields agree.
+  { name: 'keep-crop', async run({ page, url }) {
+    // critique 24 Dec F2 F5 F6 F19 F23 F41: a new field lands on Today, the planner keeps the current crop and asks before switching, X and Back return
+    const rot = () => page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].rot);
+    const today = () => page.waitForSelector('body.dv-on .t-page');
+    const plan = async () => { await page.locator('[data-dvnav="plan+"]').click(); await page.waitForSelector('#v3.on'); await page.waitForTimeout(500); };
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await page.waitForTimeout(150);
+    assert(/Cả năm đang ghi: .*Vụ Hè Thu: lúa/.test(await page.locator('#fYear').textContent()), 'year line: ' + await page.locator('#fYear').textContent());
+    await page.locator('#fieldForm [type=submit]').click(); await today();
+    const mine = await rot(), seas = await page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].seasons.join(''));
+    await plan();
+    assert(await page.locator('#cards .ribbon').count() === 0, 'a "best" ribbon over another crop');
+    const next = await page.locator('#dNext').textContent(), name = await page.locator('#cards .card.isnow h3').textContent();
+    assert(next.includes(name.trim()), 'footer button does not name the current crop: ' + next);
+    await page.locator('#dClose').click(); await today();
+    await plan(); await page.goBack(); await today();
+    const save = async () => { await plan(); await page.locator('#cards .card:visible:not(.isnow) .plan-btn').first().click(); await page.waitForSelector('#v4.on'); await page.locator('.dv-savefield').click(); await page.waitForSelector('#dvSheet [data-dv=useyes]'); };
+    await save(); assert(await rot() === mine, 'switched without asking');
+    await page.locator('#dvSheet .btn.gold[data-dv=close]').click(); assert(await rot() === mine, '"keep" switched it');
+    await save(); await page.locator('#dvSheet [data-dv=useyes]').click(); assert(await rot() !== mine, '"switch" did not switch');
+    assert(await page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].seasons.join('')) === seas, 'the season boxes were rewritten');
+  } },
+  { name: 'keep-site', async run({ page, url }) {
+    // critique 24 Dec F13: a shared salt link can be kept without the form
+    await page.goto(url + '#s=VNM.034.009'); await page.locator('#dvSheet [data-dv=keepsite]').click();
+    await page.waitForSelector('body.dv-on .t-page .s-salt');
+    assert(await page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].site) === 'VNM.034.009', 'commune not saved');
+  } },
   { name: 'one-water', async run({ page, url }) {
     const J = { issued: '2027-02-10', url: 'https://example.invalid/b', measured: { from: '2027-02-01', to: '2027-02-10' }, forecast: { from: '2027-02-11', to: '2027-02-20', risk: 2 }, province: [],
       areas: {}, stations: { 'Trần Đề': { max: 9, next: 10 } } };

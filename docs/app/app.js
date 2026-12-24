@@ -45,13 +45,13 @@ gd: [["Chọn xã", "Bấm vào xã có ruộng của bạn. Nhãn dưới mỗi
 Object.assign(STR.en, {
 st12: "Start", st12s: "Pick your commune on the map", st12w: "3 short steps: your commune, what matters to you, your plan",
 nx1: a => `OK, ${a} is my commune. Next`, nx1wait: "Tap your commune on the map above first",
-nx3: "OK, show my best plans", nx4: n => `OK, see the plan: ${n}`, nx4s: "OK, see the best plan", nx5top: "Done. Back to the top", nx5lab: "Edit in Plan Lab",
+nx3: "OK, show my best plans", nx4: n => `See the plan: ${n}`, nx4s: "See the top-scoring plan", nx5top: "Done. Back to the top", nx5lab: "Edit in Plan Lab",
 nxL1: "OK, next: how to start", nxL2: "OK, next: fill in the months", nxL3: "OK, see my score"
 });
 Object.assign(STR.vi, {
 st12: "Bắt đầu", st12s: "Chọn xã của bạn trên bản đồ", st12w: "3 bước ngắn: xã của bạn, điều bạn quan tâm, kế hoạch",
 nx1: a => `Đồng ý, ${a} là xã của tôi. Tiếp`, nx1wait: "Hãy bấm vào xã của bạn trên bản đồ trước",
-nx3: "Đồng ý, xem phương án hợp nhất", nx4: n => `Đồng ý, xem kế hoạch: ${n}`, nx4s: "Đồng ý, xem kế hoạch tốt nhất", nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong Tự xếp lịch",
+nx3: "Đồng ý, xem phương án hợp nhất", nx4: n => `Xem kế hoạch: ${n}`, nx4s: "Xem kế hoạch điểm cao nhất", nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong Tự xếp lịch",
 nxL1: "Đồng ý, tiếp: cách bắt đầu", nxL2: "Đồng ý, tiếp: điền các tháng", nxL3: "Đồng ý, xem điểm"
 });
 Object.assign(STR.en, {
@@ -399,7 +399,7 @@ Object.assign(STR.en, {
   wfML: "Machines (tractor, harvester, pump)", wfM: ["None", "Can hire", "Own machines"],
   wfFewMach: "Few people but machines: rice can be done by machine; melon and chilli still need picking by hand.",
   wfPen: (p) => p > 0 ? `Other crops (melon, maize, chilli) need much hand work, so their scores drop by ${p.toFixed(1)} point (team estimate).` : "Enough hands for other crops: no score is taken off.",
-  fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "The other two seasons (optional)", fSaved: "Field saved. Now pick a rotation.", fWk: "Weeks until harvest (optional)", fWkNo: "Not sure", fWkU: "weeks", fNowS: "What are you growing now?", setT: "Settings", mapRegion: "Map of the Mekong Delta coast", langG: "Language", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
+  fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "The other two seasons (optional)", fYear: x => `Your whole year: ${x}.`, fSaved: "Field saved. Now pick a rotation.", fWk: "Weeks until harvest (optional)", fWkNo: "Not sure", fWkU: "weeks", fNowS: "What are you growing now?", setT: "Settings", mapRegion: "Map of the Mekong Delta coast", langG: "Language", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
   s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4WaitSalt: "Wait for fresher water before sowing", s4WaitFlood: "Wait for the flood to pass", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", s4Full: "Money is for a full year of the plan; your first year has fewer crops.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], savedPlan: "Plan saved as a text file. Send it on Zalo or keep it.", savedPrint: "Plan saved. Open the file: it asks to print or save as PDF."
 });
 Object.assign(STR.vi, {
@@ -413,7 +413,7 @@ Object.assign(STR.vi, {
   wfML: "Máy móc (máy cày, máy gặt, máy bơm)", wfM: ["Không có", "Thuê được", "Có máy"],
   wfFewMach: "Ít người nhưng có máy: lúa làm bằng máy được; dưa, ớt vẫn phải hái tay.",
   wfPen: (p) => p > 0 ? `Cây màu (dưa, bắp, ớt) cần nhiều công tay, nên điểm cây màu bị trừ ${p.toFixed(1).replace(".", ",")} điểm (ước tính của nhóm).` : "Đủ sức làm cây màu: không trừ điểm.",
-  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fSaved: "Đã lưu ruộng. Giờ chọn luân canh.", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
+  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fSaved: "Đã lưu ruộng. Giờ chọn luân canh.", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fYear: x => `Cả năm đang ghi: ${x}.`, fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
   s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4WaitSalt: "Chờ nước bớt mặn rồi mới gieo", s4WaitFlood: "Chờ lũ rút", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", s4Full: "Tiền tính cho một năm đủ các vụ; năm đầu của bạn ít vụ hơn.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
 });
 const SEAS_OPTS = ["R", "S", "U", "-"];
@@ -483,6 +483,7 @@ function formChecks(first) {
   const s = siteById((document.querySelector("#fArea") || {}).value), sz = [0, 1, 2].map(i => (document.querySelector("#fS" + i) || {}).value || "R");
   const ha = parseHa((document.querySelector("#fSize") || {}).value), sc = sizeCheck(ha);
   box.innerHTML = checksHTML((sc ? [sc] : []).concat(seasonChecks(s, sz)));
+  const yl = document.querySelector("#fYear"); if (yl) yl.textContent = t("fYear")(sz.map((v, i) => `${t("seasons")[i][0]}: ${t("sCrop")[v].toLowerCase()}`).join("; "));
   const pe = document.querySelector("#fParsed"); if (pe) pe.textContent = sizeEcho(ha);
   const wl = document.querySelector("#fWkL"), cs = document.querySelector("#fS" + curSeas()); if (wl && cs) wl.hidden = cs.value === "-";
   if (!first && box.querySelector(".no")) box.closest("details").open = true;   /* a warning must not hide in a closed fold once the farmer has typed (this also saves "checks" as open); the first draw of an untouched form stays shut */
@@ -725,7 +726,8 @@ const stepF = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1
 requestAnimationFrame(stepF);
 }
 /* the card in view (else the plan card): the footer button of step 2 commits to it and says so */
-function footCard() { const r = ranked(); return r.find(k => k.c.id === planId) || r[0] }   /* the chosen plan, else the best one: the footer no longer follows the scroll (critique 7 F7) */
+const mineCard = r => curPicked ? r.find(k => k.c.id === cur) : null;   /* what the farmer grows now, once they have said */
+function footCard() { const r = ranked(); return r.find(k => k.c.id === planId) || mineCard(r) || r[0] }   /* the chosen plan, else their current way, else the top score (critique 24 Dec F2) */
 function planName() { const x = footCard(); return x ? pick(x.c.name) : "" }
 function renderCards(fresh) {
 if (!site) { $("#cards").innerHTML = ""; $("#common").hidden = $("#floodBox").hidden = true; $("#bestNow").innerHTML = ""; return }
@@ -733,7 +735,7 @@ floodBox();
 const v = V(site), vw = mode === "latest" ? site : v;
 const cards = ranked();
 if (!cards.length) return;
-const plan = (cards.find(x => x.c.id === planId) || cards[0]).c;
+const mine = mineCard(cards), plan = footCard().c;
 const all = ({ c }) => c.risks.concat(c.gaps).filter(x => !/\(NDVI\)/.test(x.en || "")).map(pick);   /* a data note stays in the card, not in the warning box on top */
 const common = cards.length > 1 ? all(cards[0]).filter(x => cards.every(k => all(k).includes(x))) : [];
 $("#common").hidden = !common.length; $("#common").textContent = common.length ? `${t("allOptions")} ${common.join(" ")}` : "";
@@ -746,8 +748,8 @@ const pickCrop = c.choices && c.choices.length > 1 ? `<div class="crop-pick" rol
 const risks = c.risks.concat(c.gaps).filter(x => !common.includes(pick(x)));
 const fl = fieldLine(c), sc = Math.max(0, s);
 const face = c.risks.filter(x => !common.includes(pick(x)) && !/\(NDVI\)/.test(x.en || "")).slice(0, 3), before = c.id === plan.id && face.length;   // the plan card shows up to 3 plain risks on its face; gaps and the rest stay in the fold
-return `<article data-plan="${c.id}" class="card ${i === 0 && !c.not_here ? "best" : ""} ${c.id === plan.id ? "isplan" : ""} ${c.id === cur ? "isnow" : ""} ${c.not_here ? "nothere" : ""}" data-id="${c.id}">
-<div class="c-top">${i === 0 && !c.not_here ? `<span class="ribbon${c.confidence === "low" ? " low" : ""}">${t(c.confidence === "low" ? "bestLow" : "best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}${wet.length ? `<span class="tag warn flood">${t("floodTag")(floodText(wet))}</span>` : ""}${floodSown(site, c, isDyked()).length ? `<span class="tag">${t("floodSown")(floodText(floodSown(site, c, isDyked())))}</span>` : ""}</span></div>
+return `<article data-plan="${c.id}" class="card ${i === 0 && !c.not_here && !mine ? "best" : ""} ${c.id === plan.id ? "isplan" : ""} ${c.id === cur ? "isnow" : ""} ${c.not_here ? "nothere" : ""}" data-id="${c.id}">
+<div class="c-top">${i === 0 && !c.not_here && !mine ? `<span class="ribbon${c.confidence === "low" ? " low" : ""}">${t(c.confidence === "low" ? "bestLow" : "best")}</span>` : ""}<span class="c-tags">${c.id === cur ? `<span class="tag now">${t("yourNow")}</span>` : ""}${c.not_here ? `<span class="tag warn">${t("notHere")}</span>` : ""}${wet.length ? `<span class="tag warn flood">${t("floodTag")(floodText(wet))}</span>` : ""}${floodSown(site, c, isDyked()).length ? `<span class="tag">${t("floodSown")(floodText(floodSown(site, c, isDyked())))}</span>` : ""}</span></div>
 <h3>${esc(pick(c.name))}</h3>
 <button type="button" class="listen-btn" data-listen="${c.id}" aria-pressed="${speaking === c.id}">${ico("listen")}<span>${t(speaking === c.id ? "listenStop" : "listen")}</span></button>
 ${curPicked ? "" : vsNow(c, cards)}
@@ -791,7 +793,7 @@ priTexts(); renderHead();   /* the footer button names the plan card */
 function renderBest(list) {
 const el = document.querySelector("#bestNow"); if (!el) return;
 if (!site || !list.length) { el.innerHTML = ""; return }
-const top = list.find(x => !x.c.not_here) || list[0], c = top.c;
+const own = mineCard(list), top = own || list.find(x => !x.c.not_here) || list[0], c = top.c;
 const ks = KEYS.filter(k => c.scores[k] != null).sort((a, b) => (w[b] * c.scores[b] - w[a] * c.scores[a]) || (c.scores[b] - c.scores[a])).slice(0, 2);
 const why = ks.map(k => `<b>${t("scoreNames")[k]}</b>`).join(` ${t("and")} `);
 const n = V(site).salt.length, rec = [];
@@ -799,8 +801,8 @@ if (n >= 4 && w.salt < 2) rec.push(t("recSalt")(n));
 if (top.fl.length) rec.push(t("floodTag")(floodText(top.fl)));
 if (c.id !== cur) rec.push(t("recTalk"));
 el.innerHTML = `<div class="bn-head">${ring(Math.max(0, top.s), "lg")}
-<div><span class="bn-badge">${t("bestNow")}</span><h3>${esc(pick(c.name))}</h3>${strip15(c.months)}</div></div>
-<p class="bn-why">${t("bestWhy")(why)}</p>${rec.length ? `<ul class="bn-rec">${rec.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+<div><span class="bn-badge">${t(own ? "yourNow" : "bestNow")}</span><h3>${esc(pick(c.name))}</h3>${strip15(c.months)}</div></div>
+${own ? "" : `<p class="bn-why">${t("bestWhy")(why)}</p>`}${rec.length ? `<ul class="bn-rec">${rec.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
 <div class="bn-act"><button type="button" class="go-btn" data-best="${c.id}">${t("planBtn")}</button><button type="button" class="ghost-btn" data-go="3">${t("seeAll")}</button></div>`;
 const bx = el.querySelector(".ring b"), v = Math.max(0, top.s);
 if (bx && !calm() && lastBest != null && Math.abs(v - lastBest) >= .1) countUp(bx, lastBest, v, 520);
@@ -1040,7 +1042,7 @@ const curSeas = () => [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 0, 0][new Date().getMonth()
 const seasonsHTML = () => { const S = t("seasons"), k = curSeas();
 const row = i => `<label class="f-seas"><span>${esc(S[i][0])} <small>${esc(S[i][1])}</small></span><select id="fS${i}">${SEAS_OPTS.map(o => `<option value="${o}">${esc(t("sCrop")[o])}</option>`).join("")}</select></label>`;
 const wk = `<label class="f-wk" id="fWkL"><span>${esc(t("fWk"))}</span><select id="fWk"><option value="">${esc(t("fWkNo"))}</option>${[2, 4, 6, 8, 10, 12].map(n => `<option value="${n}">${n} ${esc(t("fWkU"))}</option>`).join("")}</select></label>`;   /* so the first Today shows the crop, not a question (critique 7 F8) */
-return `<fieldset class="f-seasons"><legend>${esc(t("fNowS"))}</legend>${row(k)}${wk}<details class="fold"${Folds.attrs("seasons")}><summary>${esc(t("fOther"))}</summary>${[0, 1, 2].filter(i => i !== k).map(row).join("")}</details></fieldset>` };
+return `<fieldset class="f-seasons"><legend>${esc(t("fNowS"))}</legend>${row(k)}${wk}<p class="f-year" id="fYear" aria-live="polite"></p><details class="fold"${Folds.attrs("seasons")}><summary>${esc(t("fOther"))}</summary>${[0, 1, 2].filter(i => i !== k).map(row).join("")}</details></fieldset>` };
 function openFieldForm(preset, edit) {
 editId = edit ? edit.id : null; pendingNext = false; onSaved = null;
 document.querySelectorAll("#fieldForm [aria-invalid]").forEach(x => x.removeAttribute("aria-invalid")); fErr("");
@@ -1092,10 +1094,10 @@ f.cur = curFrom(f.seasons);
 if (!old && $("#floodBox").dataset.site === f.site) f.dyked = chk("#dyked");
 if (old) { if (old.site !== f.site) { delete old.rot; delete old.dyked } Object.assign(old, f) } else Farm.st.fields.push(f);   /* in place: the dashboard's plan for this field stays */
 try { typeof Dash !== "undefined" && Dash.syncField && Dash.syncField() } catch (e) {}
-const goOn = pendingNext;
-if (onSaved) { onSaved(); onSaved = null }
+const fromDash = !!onSaved, goOn = pendingNext && !fromDash;   /* added from the dashboard: land on Today, planning is its own tab (critique 24 Dec F5) */
+onSaved = null; pendingNext = false;
 trySite = null; adding = false; saveFields(); closeModal(false); openField(f.id); toast(t("fSaved"));   /* the field is saved here; step 3 is only the plan (critique 7 F9) */
-if (goOn) { pendingNext = false; setTimeout(() => go(3), 80) }
+if (fromDash) Dash.showField(f.id); else if (goOn) setTimeout(() => go(3), 80);
 }
 const saveFields = () => Farm.save();
 
@@ -1125,6 +1127,8 @@ const d = document.querySelector("#drawer"); if (d) d.inert = true;
 setTimeout(() => mv("resize"), 460);
 const m = document.querySelector("#map"); if (document.querySelector("#drawer") && document.querySelector("#drawer").contains(document.activeElement) && m) { if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }) }
 }
+/* the X and Esc: past the area step, closing the planner returns to the screen it was opened from (critique 24 Dec F6) */
+function shutPanel() { const deep = step !== 1; closePanel(); if (deep && typeof Dash !== "undefined") Dash.drawerShut() }
 function go(sv, opts = {}) {
 sv = sv === "lab" ? "lab" : Math.max(1, Math.min(4, parseInt(sv, 10) || 1));
 if (sv === 2) sv = 3;   /* the steps are area, rotations, plan */
@@ -1137,9 +1141,9 @@ const d = document.querySelector("#drawer"); if (d) { d.inert = false; d.hidden 
 document.body.classList.add("drawer-open");
 renderHead();
 if (sv === "lab") {
-try { history.replaceState(null, "", "#plan-lab") } catch (e) {}
+try { history.replaceState(history.state, "", "#plan-lab") } catch (e) {}
 const L = PL(); if (L && typeof L.render === "function") { try { L.render(document.querySelector("#planLab")) } catch (e) { console.warn("Lab.render", e) } }
-} else if (location.hash === "#plan-lab") { try { history.replaceState(null, "", location.pathname + location.search) } catch (e) {} }
+} else if (location.hash === "#plan-lab") { try { history.replaceState(history.state, "", location.pathname + location.search) } catch (e) {} }
 if (sv !== 1 && sv !== "lab" && !site) mv("home");
 const view = document.querySelector("#" + VIEW[sv]);
 if (view && changed) { view.scrollTop = 0; const sc = view.parentElement; if (sc && sc.scrollHeight > sc.clientHeight) sc.scrollTop = 0 }
@@ -1161,7 +1165,7 @@ const prev = document.querySelector("#dPrev"), next = document.querySelector("#d
 if (prev) { prev.hidden = sv === 1; setTxt(prev, t("drawerPrev")) }
 if (next) {
 next.hidden = sv === "lab"; next.classList.toggle("wait", sv === 1 && (!site || exOn));
-setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 3 ? (planId ? t("nx4")(planName()) : t("nx4s")) : t("nx5lab"));
+setTxt(next, sv === 1 ? (site && !exOn ? t("nx1")(shortName(site)) : t("nx1wait")) : need ? t("heroCta") : sv === 3 ? (planId || (site && mineCard(ranked())) ? t("nx4")(planName()) : t("nx4s")) : t("nx5lab"));
 }
 const dc = document.querySelector("#dClose"); if (dc) { dc.setAttribute("aria-label", t("drawerClose")); if (!dc.textContent.trim() && !dc.querySelector("svg")) dc.innerHTML = ico("x", 18) }
 }
@@ -1463,7 +1467,7 @@ if (c("[data-ex3back]")) { exOn = false; closePanel(); pulsePins(); applyAll(); 
 if (c("[data-picker]")) { Picker.open(); return }
 if ((b = c("[data-site]"))) { const s = siteById(b.dataset.site); if (s) choose(s); return }
 /* drawer and steps */
-if (c("#dClose")) return closePanel();
+if (c("#dClose")) return shutPanel();
 if (c("#dPrev")) return go(step === "lab" ? 4 : step === 3 ? 1 : step - 1);
 if (c("#dNext")) return nextStep();
 if (c("[data-golab]")) return openLab();
@@ -1522,7 +1526,7 @@ if (document.querySelector("#picker[open]")) return;   // the dialog closes itse
 if (modalOpen()) { e.preventDefault(); return closeModal() }
 if (setOpen()) { toggleSettings(false); const g = document.querySelector("#gearBtn"); g && g.focus(); return }
 if (gi >= 0) return guide(-1);
-if (drawerOpen()) return closePanel();
+if (drawerOpen()) return shutPanel();
 return;
 }
 if (e.key === "Tab" && modalOpen()) {   /* keep focus inside the modal (part 11) */
