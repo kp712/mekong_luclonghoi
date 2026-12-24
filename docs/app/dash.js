@@ -315,9 +315,9 @@ const Dash = (() => {
     return parts.map((x) => `<p class="a-mut">${esc(one(x))}</p>`).join("") + (rest.length ? `<details class="fold"${Folds.attrs("ahead")}><summary>${esc(T("aheadHow"))}</summary>${rest.map((x) => `<p class="a-mut">${esc(L(x))}</p>`).join("")}</details>` : "") };
   const aheadSrc = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f); return [...new Set([(sf || sn) && "KTTV", ...sa.map((x) => x.src), ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean))].join(" · ") };
   Object.assign(W.vi, { sgSaltNow: "Nước đang mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltSoon: (m) => `Mặn có thể về từ tháng ${m}: trữ đủ nước ngọt dùng khoảng 15 ngày trong ao, kênh, bồn.`,
-    sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", cwUnit: "Tiền vốn và tiền lời cho 1 ha, mỗi năm.", cwMine: "Cách bạn đang làm", cwProfit: "Tiền lời", cwCost: "Tiền vốn", cwSalt: "Cây gặp mặn", cwN: (n) => `${n} tháng`, cwWhy: "Vì sao & nguồn", cwPick: "Chọn cách trồng này", cwOther: "Các cách khác", cwSrc: "Ước tính từ số liệu đã công bố.", cwSrcH: "Nguồn", navWater: "Nước", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
+    sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", cropQ: "Ruộng đang trồng gì?", cropLater: "Diện tích và các vụ khác hỏi sau, khi cần.", fldSaved: "Đã lưu ruộng. Sửa ở Khác, Ruộng của tôi.", cwUnit: "Tiền vốn và tiền lời cho 1 ha, mỗi năm.", cwMine: "Cách bạn đang làm", cwProfit: "Tiền lời", cwCost: "Tiền vốn", cwSalt: "Cây gặp mặn", cwN: (n) => `${n} tháng`, cwWhy: "Vì sao & nguồn", cwPick: "Chọn cách trồng này", cwOther: "Các cách khác", cwSrc: "Ước tính từ số liệu đã công bố.", cwSrcH: "Nguồn", navWater: "Nước", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
   Object.assign(W.en, { sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltSoon: (m) => `Salt may come from ${MLONG(m - 1)}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
-    sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", cwUnit: "Cost and profit for 1 ha, per year.", cwMine: "What you do now", cwProfit: "Profit", cwCost: "Cost", cwSalt: "Crops in salt", cwN: (n) => `${n} month${n === 1 ? "" : "s"}`, cwWhy: "Why, and sources", cwPick: "Choose this way", cwOther: "Other ways", cwSrc: "Estimated from published figures.", cwSrcH: "Sources", navWater: "Water", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
+    sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", cropQ: "What is in the field now?", cropLater: "Size and the other seasons can wait.", fldSaved: "Field saved. Edit it in More, My fields.", cwUnit: "Cost and profit for 1 ha, per year.", cwMine: "What you do now", cwProfit: "Profit", cwCost: "Cost", cwSalt: "Crops in salt", cwN: (n) => `${n} month${n === 1 ? "" : "s"}`, cwWhy: "Why, and sources", cwPick: "Choose this way", cwOther: "Other ways", cwSrc: "Estimated from published figures.", cwSrcH: "Sources", navWater: "Water", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
   const MNUM = (m) => (lang() === "vi" ? "T" + (m + 1) : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]);
   Object.assign(W.vi, {
     demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở khu vực Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
@@ -595,7 +595,7 @@ const Dash = (() => {
   function keepSite(id) {
     if (!sites().some((s) => s.id === id)) return;
     const f = { id: "f" + Date.now(), name: L(siteOf(id).name), site: id, seasons: ["R", "R", "R"], size: null };
-    st.fields.push(f); st.sel = f.id; importPlanner(); save(); backToDash();
+    st.fields.push(f); st.sel = f.id; importPlanner(); save(); closeSheet(); backToDash();
     try { App.toast(T("savedSalt")) } catch (e) {}
   }
   const reapedCard = (f) => (reaped(f.now) ? `<section class="t-card t-ask" aria-labelledby="tRpH"><span class="t-aki" aria-hidden="true">${ic("basket", 28)}</span><div><h3 id="tRpH">${esc(T("reapedH"))}</h3><p>${esc(T("reapedP")(fD(Season.harvestOf(f.now))))}</p></div>
@@ -911,7 +911,8 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     const hint = deltaMap || document.body.classList.contains("vn-country") ? T("mapDelta") : f ? T("mapEdit").replace("{n}", f.name) : T("mapHint");
     b.innerHTML = `<span class="bm-ic">${ic("back", 18)}</span><span class="bm-tx"><span class="bm-t">${esc(T("toDash"))}</span> <span class="bm-h"><i class="bm-dot" aria-hidden="true"></i><span>${esc(hint)}</span></span></span>` };
   /* a new field: pick the commune, then the form; the planner opens only once the field is saved or tried */
-  const newField = (id) => App.addField(id, () => toMap(null));
+  const newField = (id) => sheet(`<h2>${esc(T("cropQ"))}</h2><p class="sd-note">${esc(L(siteOf(id).name))}. ${esc(T("cropLater"))}</p>
+    <div class="dv-crops">${[["R", "rice"], ["S", "shrimp"], ["U", "upland"], ["-", "fallow"]].map(([k, i]) => `<button type="button" class="btn t-wide" data-dv="cropnew" data-id="${id}" data-k="${k}">${ic(i, 22)}<span>${esc(T("nowK")[k])}</span></button>`).join("")}</div>`);
   const addField = () => Picker.open(newField);
   function toMap(field) {
     if (on) from = view;
@@ -1074,6 +1075,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "say": { const f = fieldSel(); return f && App.speak(d.say, sayWay(f, d.say)) }
       case "sow": { const f = fieldSel(); return f && sheet(nextCard(f, planOf(f))) }
       case "add": return addField();
+      case "cropnew": { const id = App.quickField(d.id, d.k); if (!id) return; closeSheet(); showField(id); try { App.toast(T("fldSaved")) } catch (e) {} return }
       case "editform": { const f = fieldSel(); return f && window.App && App.openFieldForm(f.site, f) }
       case "editmap": return toMap(fieldSel());
       case "paper": Prefs.count("print"); return loadQR().then(paperSheet);

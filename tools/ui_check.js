@@ -21,26 +21,25 @@ const MOVED = JSON.parse(fs.readFileSync(path.join(root, 'data', 'sites.json'), 
 async function picked(page, n = 1) {
   await page.waitForSelector('#picker[open]');
   await page.evaluate(id => { document.querySelector('#picker').close(); Dash.newField(id); }, AREAS[n]);
-  await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
+  await page.waitForSelector('#dvSheet [data-dv=cropnew]', { timeout: 3000 });
+}
+// the one question after the commune: what is in the field now
+const tap = async (page, k = 'R') => { await page.locator(`#dvSheet [data-dv=cropnew][data-k="${k}"]`).click(); await page.waitForSelector('body.dv-on .t-page'); await page.waitForSelector('#dvSheet', { state: 'hidden' }); };
+// More > My fields > edit: the field form
+const editForm = async (page) => { await toMore(page, 'fields'); await page.locator('[data-dv=editform]').click(); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(150); };   // the form moves focus to the name 40 ms after opening
+// the planner's own path (a shared area link, "this is my area"): the form with "Xem thử"
+const mapForm = async (page, url) => { await page.goto('about:blank'); await home(page, url + '#a=' + AREAS[1]);
+  await page.locator('#dNext').click(); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(150); };
+// a saved field with a name and size, on step 3 of the planner
+async function named(page) {
+  await page.evaluate(() => { const f = Farm.st.fields.at(-1); f.name = 'Ruộng thử'; f.size = 1.5; Farm.save(); Dash.render(); });
+  await toPlan(page);
 }
 // Home -> a new field on Trần Đề -> step 3 (the steps are area, rotations, plan).
 async function toCards(page, url) {
   await home(page, url);
   await page.locator('.dv-welcome [data-dv=add]').click();
-  await picked(page);
-  await saveField(page);
-}
-// Step 1 -> the field form -> step 3.
-async function saveField(page) {
-  if (!(await page.locator('#fieldForm').isVisible())) await page.locator('#dNext').click();   // step 1 "this is my area" opens the field form when the area has no field
-  await page.waitForSelector('#fieldForm', { state: 'visible' });
-  // The form can re-draw between two fills and send text to the wrong input: fill until both values stick.
-  for (let i = 0; i < 5; i++) {
-    await page.fill('#fName', 'Ruộng thử'); await page.fill('#fSize', '1,5');
-    if (await page.inputValue('#fName') === 'Ruộng thử' && await page.inputValue('#fSize') === '1,5') break;
-  }
-  await page.locator('#fieldForm [type=submit]').click();
-  await toPlan(page);
+  await picked(page); await tap(page); await named(page);
 }
 // A field added from the dashboard lands on Water; the planner's step 3 is reached through "edit on the map". Inside the planner it opens by itself.
 // Never click #dNext here: under load the click landed after step 3 had opened and ran on to step 4.
@@ -195,8 +194,7 @@ const CHECKS = [
     await page.locator('.dv-welcome [data-dv=add]').click(); await page.locator('#picker input[type=search]').fill('phu cuong');
     await page.locator('#picker .pk-list').getByRole('button', { name: /Phú Cường/ }).first().click();
     await page.locator('#picker .pk-yes').click();
-    await page.waitForSelector('#fieldForm', { state: 'visible' });
-    await saveField(page);
+    await tap(page); await named(page);
     assert(await page.evaluate(() => App.site().id) === 'VNM.019.084', 'picked another commune');
     assert(await page.evaluate(() => !!Ahead.outlook(App.site().id, new Date(SITES_JSON.seasonal.issued))), 'no rain outlook for a picked commune');
     assert(await page.evaluate(() => App.site().riceLand), 'no greenness for a picked commune');
@@ -233,10 +231,10 @@ const CHECKS = [
     await page.context().grantPermissions(['geolocation']); await page.context().setGeolocation({ latitude: tranDe.lat, longitude: tranDe.lon });
     await page.locator('#picker .pk-loc').click(); await page.waitForSelector('#picker[data-view=confirm]');
     assert((await page.locator('#picker .pk-name b').textContent()) === 'Trần Đề', 'location picked ' + await page.locator('#picker .pk-name').textContent());
-    await page.locator('#picker .pk-yes').click(); await page.waitForSelector('#fieldForm', { state: 'visible' });
-    assert(await page.inputValue('#fArea') === id, 'form on another commune');
-    await page.locator('#fCancel').click(); await page.waitForSelector('#fieldForm', { state: 'hidden' });
-    assert(await page.locator('body.dv-on').count() === 1, 'cancelling the form left the dashboard');
+    await page.locator('#picker .pk-yes').click(); await page.waitForSelector('#dvSheet [data-dv=cropnew]');
+    assert(await page.locator('#dvSheet [data-dv=cropnew]').first().getAttribute('data-id') === id, 'question on another commune');
+    await page.locator('#dvSheet .dv-shx').click(); await page.waitForSelector('#dvSheet', { state: 'hidden' });
+    assert(await page.locator('body.dv-on').count() === 1, 'closing the question left the dashboard');
     await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('[data-dvnav=more]:visible');
     await page.locator('[data-dvnav=more]').click(); await page.locator('[data-dv=areamap]:visible').first().click();
     await page.waitForSelector('#vnFind, .vn-pill', { state: 'attached' });
@@ -292,52 +290,50 @@ const CHECKS = [
     const w = (await warning('VNM.012.009')).join(' ');
     assert(/ngập vào T10,/.test(w), 'wrong months in the warning: ' + w);
   } },
-  { name: 'create', async run({ page, url }) {
+  { name: 'create', async run({ page, url }) {   // the commune and one crop tap (Ken, 24 Dec, F22); size and name wait in the edit form
     const farm = () => page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields);
-    const form = async () => { await page.evaluate(() => App.openFieldForm('tran_de')); await page.waitForSelector('#fieldForm', { state: 'visible' }); await page.waitForTimeout(120); };   // the form moves focus to the name 40 ms after opening: a fill that lands in that gap goes to the wrong box
-    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await picked(page);
-    await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });
-    assert(await page.locator('#needField').count() === 0, 'step 2 gate box still there');
-    assert(await page.getAttribute('#fName', 'placeholder') === 'Ruộng Trần Đề', 'placeholder: ' + await page.getAttribute('#fName', 'placeholder'));
-    assert(await page.locator('#fTry').isVisible(), 'no Xem thử button');
-    assert(await page.locator('#fieldForm .f-seasons > label.f-seas').count() === 1 && await page.locator('#fieldForm .f-seasons details.fold label.f-seas').count() === 2, 'form: current season first, two others in the fold');
-    await page.locator('#fieldForm [type=submit]').click();               // everything empty
-    await page.waitForSelector('body.dv-on .t-page');
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page);
+    assert(await page.locator('#dvSheet [data-dv=cropnew]').count() === 4 && await page.locator('#fieldForm').isHidden(), 'want four crops and no form');
+    await page.locator('#dvSheet .dv-shx').click(); await page.waitForSelector('#dvSheet', { state: 'hidden' });
+    assert((await farm()).length === 0, 'closing the question saved a field');
+    await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page, 'S');
     let fs = await farm();
-    assert(fs.length === 1 && fs[0].name === 'Ruộng Trần Đề' && !fs[0].size, 'empty form saved as ' + JSON.stringify(fs));
+    assert(fs.length === 1 && fs[0].name === 'Ruộng Trần Đề' && !fs[0].size && fs[0].cur === 'rice_shrimp' && fs[0].rot === 'rice_shrimp' && fs[0].seasons.includes('S'), 'shrimp now saved as ' + JSON.stringify(fs));
+    await toMore(page, 'fields'); await page.locator('[data-dv=add]:visible').first().click(); await picked(page); await tap(page, '-');
+    fs = await farm(); assert(fs.length === 2 && fs[1].name === 'Ruộng Trần Đề 2' && fs[1].now.k === '-', 'empty field saved as ' + JSON.stringify(fs[1]));
+    await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
+    assert(await page.locator('.t-page [data-dv=nownow]').count() === 0, 'asked again after the farmer said the field is empty');
     for (const bad of ['0', 'abc', '5000']) {
-      await form(); assert(!(await page.locator('#fTry').isVisible()), 'Xem thử in a form opened on purpose');
+      await editForm(page); assert(!(await page.locator('#fTry').isVisible()), 'Xem thử in the edit form');
       await page.fill('#fSize', bad); await page.locator('#fieldForm [type=submit]').click();
       assert(await page.locator('#fieldForm .f-err').isVisible(), 'no error for size ' + bad);
-      assert((await farm()).length === 1, 'saved with size ' + bad);
+      assert(!(await farm())[1].size, 'saved with size ' + bad);
       await page.locator('#fCancel').click(); await page.waitForSelector('#fieldForm', { state: 'hidden' });   // reopening while the dialog still closes can wipe what was typed
     }
     const typeSize = async (v) => { for (let i = 0; i < 5; i++) { await page.fill('#fSize', v); if (await page.inputValue('#fSize') === v) return; await page.waitForTimeout(150); } };   // a fill straight after another can be lost
-    await form(); await typeSize('1,5 ha 20 công');   // mixed units add up (critique 7 F4), and the answer is echoed under the box
+    await editForm(page);
+    assert(await page.locator('#fieldForm .f-seasons > label.f-seas').count() === 1 && await page.locator('#fieldForm .f-seasons details.fold label.f-seas').count() === 2, 'form: current season first, two others in the fold');
+    await typeSize('1,5 ha 20 công');   // mixed units add up (critique 7 F4), and the answer is echoed under the box
     assert(/3,5 ha = 35 công/.test(await page.locator('#fParsed').textContent()), 'mixed size echo: ' + await page.locator('#fParsed').textContent());
-    await typeSize('15 công'); assert(/1,5 ha = 15 công/.test(await page.locator('#fParsed').textContent()), 'công echo: ' + await page.locator('#fParsed').textContent()); await typeSize('');
-    await page.locator('#fieldForm [type=submit]').click();
-    fs = await farm(); assert(fs.length === 2 && fs[1].name === 'Ruộng Trần Đề 2', 'second name ' + JSON.stringify(fs.map(f => f.name)));
-    await page.evaluate(id => { const f = JSON.parse(localStorage.getItem('mre-farm')); f.fields.find(x => x.id === id).size = 1.5; localStorage.setItem('mre-farm', JSON.stringify(f)); Farm.st.fields.find(x => x.id === id).size = 1.5; }, fs[0].id);
-    await page.evaluate(id => App.openField(id), fs[1].id);
+    await typeSize('15 công'); assert(/1,5 ha = 15 công/.test(await page.locator('#fParsed').textContent()), 'công echo: ' + await page.locator('#fParsed').textContent());
+    await page.locator('#fieldForm [type=submit]').click(); await page.waitForSelector('#fieldForm', { state: 'hidden' });
+    fs = await farm(); assert(fs.length === 2 && fs[1].name === 'Ruộng Trần Đề 2' && fs[1].size === 1.5, 'edit: ' + JSON.stringify(fs[1]));
+    await page.evaluate(id => App.openField(id), fs[0].id);
     assert(await page.evaluate(() => Cost.ha()) == null, 'sizeless field borrows another field\'s hectares: ' + await page.evaluate(() => Cost.ha()));
-    await page.evaluate(id => { document.querySelector('#dvBack').click(); Farm.st.sel = id; Dash.render(); }, fs[0].id); await toMore(page, 'fields'); await page.locator('[data-dv=editform]').click();  // edit the first field from More > Fields
-    await page.waitForSelector('#fieldForm', { state: 'visible' });
-    assert(!(await page.locator('#fTry').isVisible()), 'Xem thử shown when editing');
-    await page.locator('#fieldForm [type=submit]').click();
-    fs = await farm(); assert(fs.length === 2 && fs[0].name === 'Ruộng Trần Đề', 'edit changed the name: ' + fs[0].name);
   } },
   { name: 'create-en', async run({ page, url }) {
-    await home(page, url); await page.locator('#lEn').click(); await page.locator('.dv-welcome [data-dv=add]').click();
-    await picked(page);
-    assert(await page.getAttribute('#fName', 'placeholder') === 'Field Trần Đề', 'EN placeholder: ' + await page.getAttribute('#fName', 'placeholder'));
+    await home(page, url); await page.locator('#lEn').click(); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page);
+    const t = await page.locator('#dvSheet').innerText();
+    for (const w of ['What is in the field now?', 'Rice', 'Shrimp', 'Upland crop', 'Empty']) assert(t.includes(w), 'EN crop question lacks "' + w + '": ' + t);
+    await mapForm(page, url);
+    assert(/^Field .*Liêu Tú/.test(await page.getAttribute('#fName', 'placeholder')), 'EN placeholder: ' + await page.getAttribute('#fName', 'placeholder'));
     assert((await page.locator('#fTry').textContent()).trim() === "Just look, don't save", 'EN Xem thử label');
   } },
   { name: 'form-320', async run({ page, url }) {
     await page.setViewportSize({ width: 320, height: 640 });
-    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await picked(page);
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await page.waitForTimeout(400);
+    for (const b of await page.locator('#dvSheet [data-dv=cropnew]').all()) { const r = await b.boundingBox(); assert(r.x >= 0 && r.x + r.width <= 320 && r.y + r.height <= 640 && r.height >= 44, 'crop button off the screen or small at 320x640: ' + await b.innerText()); }
+    await tap(page); await editForm(page);
     for (const b of await page.locator('#fieldForm .f-actions button:visible').all()) {
       const r = await b.boundingBox(); assert(r && r.x >= 0 && r.x + r.width <= 320, 'off screen at 320 px: ' + (await b.textContent()).trim());
       assert(r.y + r.height <= 640, 'below the screen at 320x640 (Save must stay in view): ' + (await b.textContent()).trim());
@@ -405,16 +401,15 @@ const CHECKS = [
   } },
   { name: 'size-cong', async run({ page, url }) {
     // "15 công" is 1.5 ha
-    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await picked(page);
-    await page.waitForTimeout(150);   // the form can be opened a second time ~60 ms after the first (go() asks again), which clears what was typed; people never type that fast
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page); await editForm(page);
     await page.fill('#fName', 'Ruộng công'); await page.fill('#fSize', '15 công'); await page.locator('#fieldForm [type=submit]').click();
     await page.waitForFunction(() => Farm.st.fields.some((f) => f.name === 'Ruộng công' && f.size === 1.5), null, { timeout: 3000 });
   } },
-  { name: 'weeks-form', async run({ page, url }) {   // the form's weeks-left answer means the first Today shows the crop, not a question (critique 7 F8)
-    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await picked(page);
-    await page.waitForTimeout(150); await page.selectOption('#fWk', '6'); await page.locator('#fieldForm [type=submit]').click();
+  { name: 'weeks-form', async run({ page, url }) {   // the form's weeks-left answer means Season shows the crop, not a question (critique 7 F8)
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
+    assert(/Còn bao lâu/.test(await page.locator('.t-page [data-dv=nownow]').innerText()), 'after the tap Season should ask only for the weeks');
+    await editForm(page); await page.selectOption('#fWk', '6'); await page.locator('#fieldForm [type=submit]').click();
     await page.waitForFunction(() => Farm.st.fields.some((f) => f.now && f.now.weeks === 6 && f.now.k === 'R'), null, { timeout: 3000 });
     await home(page, url); await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
     assert(await page.locator('.t-page [data-dv=nownow]').count() === 0, 'Season still asks after the form had the weeks');
@@ -431,8 +426,7 @@ const CHECKS = [
     await page.locator('#mClose').click();
   } },
   { name: 'try', async run({ page, url }) {
-    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
-    await picked(page);
+    await mapForm(page, url);
     await page.locator('#fTry').click();
     await page.waitForSelector('#v3.on');
     assert(await page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields.length) === 0, 'Xem thử saved a field');
@@ -462,9 +456,7 @@ const CHECKS = [
     await toCards(page, url); await toSave();
     const before = (await farm())[0];
     await toMore(page, 'fields'); await page.locator('[data-dv=add]:visible').first().click();   // More > Fields: Thêm ruộng
-    await picked(page);
-    await page.waitForSelector('#fieldForm', { state: 'visible', timeout: 3000 });   // asks for the new field, not the old one
-    await page.locator('#fieldForm [type=submit]').click(); await toPlan(page);
+    await picked(page); await tap(page); await toPlan(page);
     await toSave();
     const fs = await farm();
     assert(fs.length === 2, 'expected 2 fields, got ' + fs.length);
@@ -650,7 +642,7 @@ const CHECKS = [
     const input = page.locator('#dvSheet .s-water input'), out = page.locator('#dvSheet [data-wc-out]');
     await input.fill('abc'); assert((await out.innerText()).includes('Nhập số'), 'bad input not said');
     await input.fill('1,5'); assert((await out.locator('.wc-scale .on').innerText()).includes('1–2‰'), 'level not shown');
-    await page.locator('#dvSheet [data-dv=keepsite]').click(); await page.waitForSelector('body.dv-on .t-page .s-salt');
+    await page.locator('#dvSheet [data-dv=keepsite]').click(); await page.waitForSelector('body.dv-on .t-page .s-salt'); await page.waitForSelector('#dvSheet', { state: 'hidden' });
     assert(await page.evaluate(() => { const s = document.querySelector('.t-page .s-salt'); return [...document.querySelectorAll('.t-page > .t-ask, .t-page .t-cols, .t-page > .dv-flood')].every((e) => s.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) }), 'salt card is not first');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at 320');
   } },
@@ -658,9 +650,7 @@ const CHECKS = [
     // critique 24 Dec F2 F5 F6 F19 F23 F41: a new field lands on Water, comparing keeps the current crop and asks before switching, X and Back return
     const rot = () => page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].rot);
     const today = () => page.waitForSelector('body.dv-on .t-page');
-    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await page.waitForTimeout(150);
-    assert(/Cả năm đang ghi: .*Vụ Hè Thu: lúa/.test(await page.locator('#fYear').textContent()), 'year line: ' + await page.locator('#fYear').textContent());
-    await page.locator('#fieldForm [type=submit]').click(); await today();
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page); await today();
     const mine = await rot(), seas = await page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].seasons.join(''));
     const save = async () => { await compare(page); await page.locator('.cw:not(.mine) > summary').first().click(); await page.locator('.cw[open] [data-use]').click(); await page.waitForSelector('#dvSheet [data-dv=useyes]'); };
     await save(); assert(await rot() === mine, 'switched without asking');

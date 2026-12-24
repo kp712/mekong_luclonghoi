@@ -25,7 +25,7 @@ Design: https://claude.ai/artifact/RRp6XVgXc6pryBsKnaaaFm (layout picked: curren
 - `research/salt-stations.md` lists the networks and where their records are. The irrigation institute's samples are in (Ngã Năm, Vĩnh Lợi, Giá Rai; `pipeline/fetch_institute.py`). The daily GitHub run reaches marinemekong.com and the Tiền Giang company (first run 23 Dec). The Tiền Giang report (`data/raw/tiengiang_water.json`) and the planning institute's samples (SIWRP, `pipeline/fetch_siwrp.py`) feed the commune salt cards. SIWRP's fetch failed on that first run: its index page came back to GitHub without the bulletin links it shows elsewhere (its newest samples are from May 2026).
 
 ## Critique of 24 Dec: all 72 findings (Ken, 24 Dec)
-Plan and stages: `plans/2026-12-24-critique-fixes.md`. Stages 1 (one water answer), 2 (no silent crop switch, Back and close return) and 3 (salt check first and sendable) are done. Ken picked the three-tab cut (mock A) for stage 5: the three tabs (Water, Season, More) and the one-screen crop comparison are done (chooser-only strings in `dash.js` are now unused); next are the commune-only add form and load speed (dead CSS, `builder.js` use), then stage 4.
+Plan and stages: `plans/2026-12-24-critique-fixes.md`. Stages 1 (one water answer), 2 (no silent crop switch, Back and close return) and 3 (salt check first and sendable) are done. Ken picked the three-tab cut (mock A) for stage 5: the three tabs (Water, Season, More) and the one-screen crop comparison are done (chooser-only strings in `dash.js` are now unused); the one-tap add (commune, then one crop) is done; next are load speed (dead CSS, `builder.js` use), then stage 4.
 
 ## Critique 7 leftovers
 - B7: English descriptors inside Vietnamese evidence lines (not located yet).
