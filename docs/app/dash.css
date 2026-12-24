@@ -677,85 +677,24 @@ p.s-sub { display:block }   /* a sentence with a bold label: flex squeezed the l
 .dv-a > .a-warn { grid-template-columns:auto minmax(0, 1fr); align-items:start; padding:14px 16px }
 @media (max-width:760px) { .a-grid .a-g5 { order:0 } }
 /* ======== today.css (merged) ======== */
-/* today.css: the phone-app shell of the dashboard (dash.js): live date bar with the 1–3 year preview, bottom bar,
-   Today / Season / Fields pages and the "what is in the field now" form. Uses only the tokens in style.css.
+/* today.css: the phone-app shell of the dashboard (dash.js): bottom bar,
+   Water / Season / Fields pages and the "what is in the field now" form. Uses only the tokens in style.css.
    One spacing scale (4 · 8 · 12 · 16 · 20 · 24), one card radius (4px), one inner radius (4px), 44px touch targets. */
-:root { --ck-h:0px; --nav-h:68px; --card-r:4px; --in-r:4px; --tap:44px }
+:root { --nav-h:68px; --card-r:4px; --in-r:4px; --tap:44px }
 html { -webkit-tap-highlight-color:transparent }
-#dvClock button, #dvNav button, .t-page button, .nw button { touch-action:manipulation; -webkit-user-select:none; user-select:none }
+#dvNav button, .t-page button, .nw button { touch-action:manipulation; -webkit-user-select:none; user-select:none }
 
 /* ---------- placement ---------- */
-body.dv-nofield .nv-plan .nv-fab { background:var(--bar); color:var(--on-bar); border-color:var(--on-bar) }   /* no field yet: the welcome button is the one cyan "create" */
-body:not(.dv-on) #dvClock, body:not(.dv-on) #dvNav, body.dv-noclock #dvClock, body.ck-away #dvClock { display:none }
-body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(var(--nav-h) + 28px + env(safe-area-inset-bottom, 0px)) }
+body:not(.dv-on) #dvNav { display:none }
+/* no top bar on the dashboard: the language switch lives in Settings (Ken, 24 Dec). The welcome screen keeps it. */
+body.dv-on:not(.dv-nofield) { --top-h:env(safe-area-inset-top, 0px) }
+body.dv-on:not(.dv-nofield) #topbar { height:0; min-height:0; padding:0; border:0; background:none; box-shadow:none }
+body.dv-on:not(.dv-nofield) :is(#brand, #langSeg) { display:none }
+body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px + env(safe-area-inset-bottom, 0px)) }
 .dv-page[data-view="dash"] > *, .dv-page[data-view="season"] > *, .dv-page[data-view="fields"] > * { max-width:720px }
 
-/* ---------- live date bar ---------- */
-.dv-clock { position:fixed; z-index:18; left:0; right:0; top:var(--top-h); background:var(--bg); border-bottom:2px solid var(--ink); color:var(--ink); font-family:var(--font) }
-.dv-clock.open { background:var(--bg-2) }
-.ck-in { max-width:720px; margin:0 auto; padding:8px clamp(16px, 3vw, 24px) 6px; display:grid; gap:4px }
-.dv-clock.sim { box-shadow:inset 0 6px 0 var(--ink) }   /* the leaf's dark binding shows while previewing a future date */
-.dv-clock:not(.open) :is(.ck-play, .ck-hz, .ck-row2, .ck-note) { display:none }
-.ck-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; min-height:var(--tap) }   /* line 1: the date and the look-ahead button; line 2 (open only): play and how far */
-.ck-d { order:1 } .ck-open { order:2 } .ck-row::after { content:""; order:2; flex:0 0 100%; height:0 } .ck-play { order:3 } .ck-hz { order:4; flex:1 1 0 } .ck-hz button { flex:1 1 0 }
-.ck-open { flex:none; display:inline-flex; align-items:center; gap:6px; min-height:var(--tap); padding:0 12px; border:2px solid var(--ink); border-radius:var(--r); background:transparent; color:var(--ink); font-size:.875rem; font-weight:600; white-space:nowrap }
-.ck-open[hidden] { display:none }
-.ck-open .dv-i { color:var(--gold-ink); transition:transform .2s var(--ease) }
-.dv-clock:not(.open) .ck-open .dv-i { transform:rotate(90deg) } .dv-clock.open .ck-open .dv-i { transform:rotate(-90deg) }
-@media (prefers-reduced-motion:reduce) { .ck-open .dv-i { transition:none } }
-.ck-play { flex:none; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 12px; font:700 .9375rem var(--font); min-width:var(--tap); height:var(--tap); border-radius:var(--r); border:2px solid var(--ink); background:var(--gold); color:#14110A; transition:transform .12s var(--ease) }
-.ck-play:active { transform:scale(.94) }
-.ck-play.on { background:var(--ink); color:var(--panel-solid); box-shadow:none }
-.ck-d { flex:1; min-width:0; display:flex; align-items:center; gap:10px }
-.ck-dt { display:grid; gap:1px; min-width:0 }
-.ck-step { flex:none; display:grid; place-items:center; width:var(--tap); height:var(--tap); border:2px solid var(--ink); border-radius:var(--r); color:var(--ink) }
-.ck-step.go { background:var(--gold); color:var(--on-gold) }
-#ckNext svg { transform:scaleX(-1) }
-.ck-step:disabled { opacity:.35 }
-.ck-step:active:not(:disabled) { transform:translateY(2px) }
-.ck-d b { font-size:1.0625rem; font-weight:700; line-height:1.25; font-variant-numeric:tabular-nums }
-.ck-sub { display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; font-size:.875rem; line-height:1.3; color:var(--ink-2); font-variant-numeric:tabular-nums }
-.ck-nw { white-space:nowrap }
-.ck-tag { display:inline-flex; align-items:center; min-height:20px; padding:0 8px; border-radius:var(--r); background:var(--gold); color:#14110A; font-size:.875rem; font-weight:700 }
-.ck-reset { width:100%; justify-content:center; flex:none; display:inline-flex; align-items:center; gap:6px; min-height:var(--tap); padding:0 12px; white-space:nowrap; border-radius:var(--r); border:2px solid var(--ink); background:transparent; font-size:.875rem; font-weight:600; color:var(--ink) }
-.ck-reset .dv-i { color:var(--gold-ink) }
-.ck-row2 { display:flex; align-items:center; gap:8px }
-.dv-clock:not(.open) .ck-reset { display:none }
-.hx-key { margin:6px 0 0; display:flex; align-items:center; gap:8px; font-size:.875rem; color:var(--ink-2) } .hx-key i { flex:none; width:3px; height:16px; background:var(--ink) }
-.hx-sim { flex:none; align-self:flex-start; padding:2px 8px; border:2px solid var(--ink); border-radius:var(--r); font-size:.875rem; font-weight:700; color:var(--ink) }   /* the hero says it is a preview, not today */
-.ck-hz { display:flex; padding:0; gap:0; border-radius:var(--r); border:2px solid var(--ink); background:transparent; overflow:hidden }
-.ck-hz button { min-width:46px; min-height:44px; padding:0 6px; border-radius:0; font-size:.875rem; font-weight:600; color:var(--ink); white-space:nowrap }
-.ck-hz button[aria-pressed="true"] { background:var(--gold); color:#14110A }
-/* the slider sits on the season map: one block per month, coloured by crop, a red line under salty months */
-.ck-track { position:relative; flex:1; min-width:0; height:76px }
-.ck-map { position:absolute; left:0; right:0; top:10px; height:20px; border-radius:2px; overflow:hidden; background:var(--bg) }
-.ck-yrs { position:absolute; left:0; right:0; top:56px; height:16px; pointer-events:none }
-.ck-mon { position:absolute; left:0; right:0; top:32px; height:18px; pointer-events:none }   /* month marks under the strip (critique 6 F14) */
-.ck-mon b { position:absolute; transform:translateX(-50%); font-size:.875rem; font-weight:600; line-height:18px; color:var(--ink-3); font-variant-numeric:tabular-nums }
-.ck-yrs b { position:absolute; top:0; transform:translateX(-50%); font-size:.875rem; font-weight:600; line-height:16px; color:var(--ink-2); font-variant-numeric:tabular-nums }
-.ck-yrs b.first { transform:none }
-.ck-map i { position:absolute; top:0; bottom:0; border-right:1px solid var(--panel-solid) }
-.ck-map i.k-R { background:var(--rice) } .ck-map i.k-S { background:var(--water) } .ck-map i.k-U { background:var(--gold) } .ck-map i.k-rest { background:var(--line-2) }
-.ck-map i.s-man::after { content:""; position:absolute; left:0; right:0; bottom:0; height:7px; background:repeating-linear-gradient(135deg, var(--risk) 0 3px, color-mix(in srgb, var(--risk) 45%, var(--panel-solid)) 3px 6px) }
-.ck-map i.s-lo::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:color-mix(in srgb, var(--risk) 45%, var(--gold)) }
-.ck-map i.yr { border-left:2px solid var(--ink) }
-.ck-map::after { content:""; position:absolute; top:0; bottom:0; left:0; width:var(--p, 0%); background:color-mix(in srgb, var(--panel-solid) 55%, transparent); pointer-events:none }
-.ck-range { position:absolute; inset:0 0 auto; width:100%; height:44px; margin:0; background:transparent; -webkit-appearance:none; appearance:none; cursor:pointer }
-.ck-range::-webkit-slider-runnable-track { height:44px; background:transparent }
-.ck-range::-moz-range-track { height:44px; background:transparent }
-.ck-range::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; margin-top:7px; border-radius:50%; background:var(--panel-solid); border:3px solid var(--gold-ink); box-shadow:none}
-.ck-range::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:var(--panel-solid); border:3px solid var(--gold-ink); box-shadow:none}
-.ck-range:focus-visible { outline:none } .ck-range:focus-visible::-webkit-slider-thumb { outline:3px solid var(--ink); outline-offset:2px }
-.ck-note { margin:0; font-size:.875rem; line-height:1.4; color:var(--ink-2) }
-/* a new event while the year plays: one short line under the bar */
-.ck-flash { position:absolute; left:50%; top:calc(100% + 8px); transform:translate(-50%, -6px); width:max-content; max-width:min(92vw, 560px); display:flex; align-items:center; gap:8px; margin:0;
-  padding:10px 16px; border-radius:var(--r); background:var(--ink); color:var(--panel-solid); font-size:.9375rem; font-weight:600; line-height:1.35; box-shadow:none; opacity:0; pointer-events:none; transition:opacity .2s var(--ease), transform .2s var(--ease) }
-.ck-flash.on { opacity:1; transform:translate(-50%, 0) }
-.ck-flash.warn { background:var(--risk); color:var(--on-status) }
-.ck-flash .dv-i { color:var(--gold-ink); flex:none } .ck-flash.warn .dv-i { color:var(--on-status) } .ck-flash em { font-style:normal; opacity:.7 }
-
 /* ---------- bottom bar ---------- */
-.dv-nav { position:fixed; z-index:18; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); align-items:end;
+.dv-nav { position:fixed; z-index:18; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); align-items:end;
   min-height:calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); padding:0 4px env(safe-area-inset-bottom, 0px); background:var(--bar); color:var(--on-bar); font-family:var(--font) }
 .nv-b { position:relative; display:grid; justify-items:center; align-content:center; gap:3px; min-height:var(--nav-h); padding:6px 2px 8px; color:var(--on-bar) }
 .nv-i { display:grid; place-items:center; width:56px; height:30px }
@@ -763,9 +702,6 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .nv-b[aria-current="page"] { color:var(--straw) } .nv-b[aria-current="page"]::before { content:""; position:absolute; top:0; left:18%; right:18%; height:4px; background:var(--gold) }
 .nv-b[aria-disabled="true"] { opacity:.6 }
 .nv-b:active .nv-i { opacity:.6 }
-.nv-plan .nv-fab { display:grid; place-items:center; width:56px; height:56px; margin-top:-8px; border-radius:var(--r); background:var(--gold); color:var(--on-gold); border:4px solid var(--bar); transition:transform .12s var(--ease) }
-.nv-plan:active .nv-fab { transform:scale(.94) }
-.nv-plan .nv-l { color:var(--on-bar) }
 @media (min-width:760px) {
   .dv-nav { left:50%; right:auto; bottom:16px; width:560px; transform:translateX(-50%); border-radius:var(--r); padding:0 8px; min-height:var(--nav-h) }
   body.dv-on .dv-page { padding-bottom:calc(var(--nav-h) + 48px) }
@@ -777,6 +713,11 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .t-k { display:flex; align-items:center; gap:8px; margin:0; font-size:.9375rem; font-weight:600; line-height:1.3; color:var(--ink-2) }
 .t-k .dv-i { color:var(--gold-ink); flex:none }
 .t-wide { width:100%; min-height:52px; justify-content:center }
+/* Water: whose field this is, in one quiet line (tap for the list) */
+.t-fline { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-height:var(--tap); width:100%; text-align:left; color:var(--ink-2) } .t-fline b { color:var(--ink); overflow-wrap:anywhere }
+#dvShBody .t-next { margin:0; padding:0; border:0; background:none }
+/* the month sheet's facts, stacked so long labels never squeeze the numbers */
+.dv-dl.dv-facts { grid-template-columns:minmax(0, 1fr); gap:2px } .dv-facts dt { display:flex; align-items:center; gap:6px; margin-top:8px } .dv-facts dd { margin:0 } .dv-facts small { display:block } .dv-facts .z-nd { height:44px; margin:6px 0 2px }
 .t-acts { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px }
 .t-acts .btn, .t-wide { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; text-align:center }
 .t-acts.g2 { grid-template-columns:repeat(2, minmax(0, 1fr)) }
@@ -1140,4 +1081,8 @@ h3.s-k { margin:0 }
 .s-how ul { margin:0 0 8px; padding-left:20px }
 .dv-welcome .dv-wbtns { display:grid; gap:10px; justify-content:center }
 @media (max-height:640px) { .dv-welcome { margin-top:0 !important; padding:14px 16px } .dv-welcome .dv-wi { display:none } }
-@media (min-width:761px) { .t-page > .s-salt { width:100%; max-width:720px; margin-inline:auto } }   /* first on the page, at reading width */
+/* the Water tab's card fits one phone screen (mock A, 24 Dec): no drop tile or lamps, quiet source lines, the reading box beside its question */
+.t-page > .s-salt .s-drop, .t-page > .s-salt .s-light { display:none }
+.t-page > .s-salt .s-nobul { margin:0; font-weight:400; color:var(--ink-2) }
+.t-page > .s-salt .s-water label { grid-template-columns:minmax(0, 1fr) 7rem; align-items:center; gap:12px }
+@media (min-width:761px) { .dv-page[data-view="dash"] .t-page > * { width:100%; max-width:720px; margin-inline:auto } }   /* first on the page, at reading width */

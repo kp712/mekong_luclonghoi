@@ -192,7 +192,6 @@ const Dash = (() => {
   const resolve = (c, crop) => { if (!c.variants) return c; const ks = Object.keys(c.variants); return { ...(c.variants[ks.includes(crop) ? crop : c.crop_default] || c.variants[ks[0]]), id: c.id } };
   const cardsFor = (s, year, crop) => ((year === "elnino" && s.el && s.el.cards) ? s.el.cards : s.cards).map((c) => resolve(c, crop));
   const isNino = (f) => (Season.yearOf() >= 1 ? false : f.year ? f.year === "elnino" : !!(DATA.outlook && DATA.outlook.elnino));   /* default: El Niño this season only when NOAA's outlook says so; plan years 2–3 use the typical year (the outlook covers one season) */
-  const ninoPct = () => (DATA.outlook && DATA.outlook.pct ? `<p class="a-num">&gt;${DATA.outlook.pct}<small>%</small></p>` : "");
   const yr = (f) => (isNino(f) ? "elnino" : "typical");
   const cardOf = (f, year) => { const cs = cardsFor(siteOf(f.site), year || yr(f), f.crop); return cs.find((c) => c.id === f.rot) || cs[0] };
   /* the field's 12-month plan from this month: today's crop first, then the rotation (season.js) */
@@ -213,7 +212,6 @@ const Dash = (() => {
   /* null = no station speaks for this commune: every salt word, strip and tile then says "no salt data", never fresh */
   const noSalt = (id) => areaLv(id) === "unknown";
   const fieldSalt = (id, m, nino) => { if (noSalt(id)) return null; try { return RX.Model.saltAt(id, m, nino, true) || 0 } catch (e) { return 0 } };
-  const riverSalt = (id, m, nino) => { if (noSalt(id)) return null; try { return RX.Model.saltAt(id, m, nino, false) || 0 } catch (e) { return 0 } };
   const level = (g) => (g == null ? "unk" : g < 1 ? "ngot" : g < 2 ? "lo" : "man");
   /* g is 0 when no reading reached 4‰: that is a data floor, not a measured fresh (critique 7 F2), so it gets a neutral word */
   const inland = (id) => !!(siteOf(id) || {}).inland;   /* past the farthest salt: no station, so never "under 4‰" */
@@ -231,7 +229,6 @@ const Dash = (() => {
     const g = fieldSalt(id, CM, nino), lv = level(g), far = inland(id);
     return { v: g, lv, cls: far ? "none" : lvCls(lv, g), word: far ? T("lvInland") : lvWord(lv, g), by: "usual" };
   }
-  const stripLv = (g) => lvCls(level(g), g);
   const waterWords = (w) => (w.cls === "none" || w.cls === "unk" ? w.word : T("waterW")(w.word));
   const monthLv = (id, m, nino) => (m === CM ? waterNow(id, nino).lv : level(fieldSalt(id, m, nino)));
   /* a salt figure: the model gives 0 outside the salt months, which reads "< 4‰", never "0,0‰" (as vn.js salTxt); small wraps the unit */
@@ -272,50 +269,20 @@ const Dash = (() => {
   const st = Farm.st;   /* the one saved field list, shared with the planner (load.js) */
   const save = Farm.save;
   const fieldSel = () => st.fields.find((f) => f.id === st.sel) || st.fields[0] || null;
-  let view = "dash", tab = "salt", editing = null, on = false, sizeErr = "";
+  let view = "dash", editing = null, on = false;
 
   /* ---------------- panel ---------------- */
   function shell() {
     if ($("#dv")) return;
     const d = document.createElement("div"); d.id = "dv";
-    d.innerHTML = `<section id="dvClock" class="dv-clock" aria-labelledby="ckDate"><div class="ck-in">
-        <div class="ck-row"><button type="button" id="ckPlay" class="ck-play"></button>
-          <div class="ck-d"><div class="ck-dt"><b id="ckDate"></b><small id="ckSub" class="ck-sub"></small></div></div>
-          <button type="button" id="ckOpen" class="ck-open" aria-expanded="false"><span></span>${ic("chev", 16)}</button>
-          <div id="ckHz" class="ck-hz" role="group"><button type="button" data-hz="1"></button><button type="button" data-hz="3"></button></div></div>
-        <div class="ck-row2"><button type="button" id="ckPrev" class="ck-step">${ic("back", 18)}</button><div class="ck-track"><div id="ckMap" class="ck-map" aria-hidden="true"></div><div id="ckMon" class="ck-mon" aria-hidden="true"></div><div id="ckYrs" class="ck-yrs" aria-hidden="true"></div><input id="ckRange" class="ck-range" type="range" min="0" max="52" step="1" value="0"></div><button type="button" id="ckNext" class="ck-step go">${ic("back", 18)}</button>
-          </div><button type="button" id="ckReset" class="ck-reset" hidden>${ic("back", 16)}<span></span></button>
-        <p id="ckNote" class="ck-note" hidden></p></div><p id="ckFlash" class="ck-flash" role="status" aria-live="polite"></p></section>
-      <main id="dvPanel" class="dv-page" aria-labelledby="dvH"></main>
+    d.innerHTML = `<main id="dvPanel" class="dv-page" aria-labelledby="dvH"></main>
       <nav id="dvNav" class="dv-nav"></nav>
-      <div id="dvSheet" class="dv-sheet" hidden><div class="dv-scrim" data-dv="close"></div><div class="dv-sh" role="dialog" aria-modal="true"><div class="dv-grab" aria-hidden="true"></div><div id="dvShBody"></div></div></div>
-      <div id="dvZoom" class="dv-zoom" hidden><div class="z-scrim" data-dvz="close"></div><div id="dvZP" class="z-panel" role="dialog" aria-modal="true" aria-labelledby="dvZT"></div></div>`;
+      <div id="dvSheet" class="dv-sheet" hidden><div class="dv-scrim" data-dv="close"></div><div class="dv-sh" role="dialog" aria-modal="true"><div class="dv-grab" aria-hidden="true"></div><div id="dvShBody"></div></div></div>`;
     document.body.appendChild(d);
     const b = document.createElement("button"); b.type = "button"; b.id = "dvBack"; b.className = "dv-backmap"; b.hidden = true; document.body.appendChild(b);
   }
-  /* ---------------- dashboard page: tiles ---------------- */
   const MS = () => (lang() === "vi" ? ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
-  function ribbon(f, c, small) {
-    const nino = isNino(f), order = [...Array(12)].map((_, i) => (W0(c) + i) % 12), lvs = order.map((m) => stripLv(fieldSalt(f.site, m, nino)));
-    const crops = ["R", "S", "U", "-"].filter((k) => c.months.some((x) => x[0] === k));
-    /* the big strip (Simple, zoom) shows plain month numbers in Vietnamese, names the bar and marks this month in words */
-    const mo = (m) => (!small && lang() === "vi" ? String(m + 1) : MS()[m]);
-    return `<ol class="rb${small ? " sm" : ""}">${order.map((m, i) => { const code = c.months[m]; return `<li class="${code[0] === "-" ? "rest" : code[0]}${m === CM ? " now" : ""}" title="${esc(cropName(c, code))}">${iconOf(code)}<span class="mo">${mo(m)}</span><i class="sb ${lvs[i]}"></i></li>` }).join("")}</ol>
-      <span class="rb-now">${esc(T("rbNow"))}</span>
-      <span class="rb-key"><span class="rb-kh">${esc(T(small ? "rbKeyA" : "rbKey"))}</span>${crops.map((k) => `<span>${iconOf(k)}${esc(T("crop")[k])}</span>`).join("")}${["none", "ngot", "lo", "man", "unk"].filter((k) => lvs.includes(k)).map((k) => `<span><i class="sb ${k}"></i>${esc(k === "none" ? T("lvNone") : T("lv")[k])}</span>`).join("")}</span>`;
-  }
-  function fieldTabs() {
-    const f0 = fieldSel(); if (st.fields.length < 2) return "";
-    return `<div class="dv-ftabs" role="tablist" aria-label="${esc(T("brand"))}">${st.fields.map((f) => { const sel = !!(f0 && f.id === f0.id), lv = areaLv(f.site);
-      return `<button type="button" role="tab" data-dvf="${f.id}" aria-selected="${sel}"><i class="sd-dot lv-${lv}" aria-hidden="true"></i><b>${esc(f.name)}</b><small>${esc(short(siteOf(f.site)))}</small></button>` }).join("")}</div>`;
-  }
-  /* the page title is the chosen field's own name, big, so a farmer sees at once which field this is */
-  function pageHead() {
-    const f = fieldSel(), eb = f ? T("moreData") : T("eyebrow");   /* the Data page is not "My fields" (that is the Fields page) */
-    const nm = f ? `<span class="dv-nm">${esc(f.name)}</span><small class="dv-area">${ic("pin", 16)}${esc(short(siteOf(f.site)))}</small>` : esc(T("brand"));
-    return `<header class="dv-top${f ? " has-f" : ""}"><div class="dv-tt"><p class="sd-eyebrow">${esc(eb)}</p><h2 id="dvH" class="dv-name" data-k="${f ? esc(f.id) : ""}">${nm}</h2></div>
-      ${f ? `<div class="dv-tr"><button type="button" class="btn dv-addtop" data-dv="add">${ic("plus", 18)}<span>${esc(T("addShort"))}</span></button></div>` : ""}</header>`;
-  }
+  const pageHead = () => `<header class="dv-top"><div class="dv-tt"><p class="sd-eyebrow">${esc(T("eyebrow"))}</p><h2 id="dvH" class="dv-name">${esc(T("brand"))}</h2></div></header>`;
   function welcome() {
     return `<section class="dv-welcome"><div class="dv-wi">${ic("rice", 40)}</div><h3>${esc(T("welcome"))}</h3><p>${esc(T("welcomeP"))}</p>
       <div class="dv-wbtns"><button type="button" class="btn gold dv-addbig" data-dv="add">${ic("plus", 20)}<span>${esc(T("create"))}</span></button><button type="button" class="btn" data-dv="peek">${ic("drop", 20)}<span>${esc(T("peek"))}</span></button></div>
@@ -333,21 +300,11 @@ const Dash = (() => {
   const planNo = (f) => { const id = cardOf(f).id, r = rank(f).find((y) => y.c.id === id); return r && r.no ? `<div class="s-card s-warn dv-planno" role="alert">${ic("warn", 30)}<div><b>${esc(T("planNo"))}</b></div><button type="button" class="btn gold" data-dv="choose">${ic("swap", 18)}<span>${esc(T("change"))}</span></button></div>` : "" };
   const floodMonths = (fl) => fl.map((m) => MNUM(m - 1)).join(", ");
   const floodWarn = (f) => { const c = planOf(f), fl = floodHit(siteOf(f.site), c, f.dyked), wet = floodSown(siteOf(f.site), c, f.dyked); return fl.length ? `<div class="s-card s-warn dv-planno dv-flood">${ic("warn", 30)}<div><b>${esc(T("floodW")(floodMonths(fl)))}</b></div><button type="button" class="btn" data-dv="dyked">${esc(T("dyked"))}</button></div>` : wet.length ? `<p class="sd-note">${esc(T("floodSown")(floodMonths(wet)))}</p>` : "" };
-  /* this year and a normal year side by side, so the figure agrees with the one shown when the plan was chosen */
-  function moneyYears(f, x) {
-    if (!(x.shown && x.pe && x.pt) || nf(x.pe.mid, 1) === nf(x.pt.mid, 1)) return null;
-    const totOf = (m) => (f.size ? " " + T("tot")(haS(f.size), Money.n(m.mid * f.size, 0)) : "");
-    return [T("moneyYr") + totOf(x.shown), T("moneyTyp")(cong(x.pt.mid)) + totOf(x.pt)];
-  }
   function shownMoney(f, x) {
     const m = x.shown; if (!m) return null;
     return { per: cong(m.mid), tot: f.size ? T("tot")(haS(f.size), Money.n(m.mid * f.size, 0)) : "" };
   }
 
-  /* ADVANCED: dark data tiles. One month is "in view" (default: this month); every tile follows it.
-     Tap a month on the chart or the strip to look at it, "Back to this month" to reset; tap a tile to open it large. */
-  let selM = null, zoomKey = null;
-  const mv = () => (selM == null ? CM : selM);
   const MLONG = (m) => (lang() === "vi" ? "Tháng " + (m + 1) : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m]);
   /* the season ahead: the KTTV salt forecast now; the planting window and the rain outlook join it (Ahead, ahead.js). Hidden when nothing is current. */
   const aheadParts = (f) => ({ sf: Ahead.salt(f.site), sn: Ahead.salt(f.site) ? null : Ahead.saltNone(), sa: Ahead.advice(siteOf(f.site).region), ro: Ahead.outlook(f.site), pw: Ahead.planting(siteOf(f.site).region) });
@@ -357,421 +314,15 @@ const Dash = (() => {
     const rest = [sn, ...sa, ro, pw].filter((x) => x && L(x) !== one(x));
     return parts.map((x) => `<p class="a-mut">${esc(one(x))}</p>`).join("") + (rest.length ? `<details class="fold"${Folds.attrs("ahead")}><summary>${esc(T("aheadHow"))}</summary>${rest.map((x) => `<p class="a-mut">${esc(L(x))}</p>`).join("")}</details>` : "") };
   const aheadSrc = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f); return [...new Set([(sf || sn) && "KTTV", ...sa.map((x) => x.src), ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean))].join(" · ") };
-  const priceNote = () => { const p = Ahead.price(); return p ? `<p class="a-mut">${esc(L(p))}</p>` : "" };  // beside the profit figures; they do not move with it
-  let dataMore = false;   /* phones: the Data page shows the main tiles first and the rest on a tap (critique 6 B11) */
-  const aheadTile = (f) => { const b = aheadText(f); return b ? tile("ahead", "a-g10", esc(T("aheadH")), b, aheadSrc(f)) : "" };
-  const aheadCard = (f) => { const b = aheadText(f); return b ? `<section class="s-card s-ahead"><h3 class="s-k">${ic("cal", 18)}${esc(T("aheadH"))}</h3>${b}<small>${esc(aheadSrc(f))}</small></section>` : "" };
-  const tile = (key, cls, head, body, src) => `<section class="a-t ${cls}" data-zoom="${key}">
-    <h3 class="a-h">${head}<button type="button" class="a-exp" data-zoomb="${key}" aria-label="${esc(T("open"))}: ${esc(head.replace(/<[^>]+>/g, ""))}">${ic("expand", 14)}</button></h3>${body}${srcOnce(src) ? `<p class="a-src">${esc(src)}</p>` : ""}</section>`;
-  const srcOnce = (src) => { const s = tile.seen; if (!s || !src) return src; if (s.has(src)) return ""; s.add(src); return src };   /* the Data page says each source line once, not on every tile */
-  function gauge(g, big) {   /* the band is marked, there is no needle: a needle reads as a measured value (critique 7 F13) */
-    const max = 4, lv = level(g), ang = (a) => Math.PI * (1 - a / max), pt = (a, r) => `${(60 + r * Math.cos(ang(a))).toFixed(2)} ${(60 - r * Math.sin(ang(a))).toFixed(2)}`;
-    const arc = (a, b, cls) => `<path class="${cls}" d="M${pt(a, 48)} A48 48 0 0 1 ${pt(b, 48)}"/>`;
-    return `<svg class="a-gauge${big ? " big" : ""}" viewBox="0 -4 120 76" role="img" aria-label="${lvWord(lv, g)} ${ppt(g)}">${arc(0, 1, "z ngot" + (lv === "ngot" ? " on" : ""))}${arc(1, 2, "z lo" + (lv === "lo" ? " on" : ""))}${arc(2, 4, "z man" + (lv === "man" ? " on" : ""))}
-      <text x="8" y="71">0</text><text x="56" y="4">2</text><text x="104" y="71">4‰</text></svg>`;
-  }
-  /* salt (river and field) as lines, rain as bars; each month column is a button that puts that month in view */
-  function lineChart(f, big) {
-    const nino = isNino(f), s = siteOf(f.site), rain = (nino && s.el && s.el.rain) || s.rain || [], W0 = 320, H0 = big ? 170 : 150, pl = 30, pr = 34, pt = 22, pb = 20, m0 = mv();   /* pt leaves room for the unit above the top tick (critique 7 F20) */
-    const rv = [...Array(12)].map((_, m) => riverSalt(f.site, m, nino)), fv = [...Array(12)].map((_, m) => fieldSalt(f.site, m, nino));
-    const mx = Math.max(2, ...rv) * 1.1, rmx = Math.max(100, ...rain) * 1.1, X = (m) => pl + m * (W0 - pl - pr) / 11, Y = (v) => pt + (H0 - pt - pb) * (1 - v / mx), YR = (v) => H0 - pb - (H0 - pt - pb) * v / rmx;
-    const line = (a) => a.map((v, m) => `${m ? "L" : "M"}${X(m).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
-    const cw = (W0 - pl - pr) / 11, bw = cw * .55;
-    return `<svg class="a-line" viewBox="0 0 ${W0} ${H0}" role="group" aria-label="${esc(T("chartL"))}">
-      ${[0, .5, 1].map((k) => `<line class="gr" x1="${pl}" x2="${W0 - pr}" y1="${(pt + (H0 - pt - pb) * k).toFixed(1)}" y2="${(pt + (H0 - pt - pb) * k).toFixed(1)}"/><text class="ax" x="${pl - 4}" y="${(pt + (H0 - pt - pb) * k + 3).toFixed(1)}" text-anchor="end">${nf(mx * (1 - k), 0)}</text><text class="ax r" x="${W0 - pr + 4}" y="${(pt + (H0 - pt - pb) * k + 3).toFixed(1)}">${Math.round(rmx * (1 - k))}</text>`).join("")}
-      <text class="ax" x="${pl - 4}" y="7" text-anchor="end">‰</text><text class="ax r" x="${W0 - pr + 4}" y="7">mm</text>
-      <rect class="selb" x="${(X(m0) - cw / 2).toFixed(1)}" y="${pt - 6}" width="${cw.toFixed(1)}" height="${H0 - pb - pt + 6}" rx="4"/>
-      ${rain.map((v, m) => `<rect class="rn${m === m0 ? " on" : ""}" x="${(X(m) - bw / 2).toFixed(1)}" y="${YR(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(H0 - pb - YR(v)).toFixed(1)}"/>`).join("")}
-      <line class="th" x1="${pl}" x2="${W0 - pr}" y1="${Y(2).toFixed(1)}" y2="${Y(2).toFixed(1)}"/>
-      ${noSalt(f.site) ? "" : `<path class="lr" d="${line(rv)}"/><path class="lf" d="${line(fv)}"/>`}
-      ${(noSalt(f.site) ? [] : fv).map((v, m) => `<circle class="pf ${level(v)}" cx="${X(m).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${m === m0 ? 4.5 : 2.4}"/>`).join("")}
-      <line class="nowl" x1="${X(CM).toFixed(1)}" x2="${X(CM).toFixed(1)}" y1="${pt}" y2="${H0 - pb}"/>
-      ${MS().map((t, m) => `<text class="ax${m === m0 ? " on" : ""}${m % 2 ? " alt" : ""}" x="${X(m).toFixed(1)}" y="${H0 - 6}" text-anchor="middle">${t}</text>`).join("")}
-      ${[...Array(12)].map((_, m) => `<rect class="hit" data-dvsel="${m}" aria-hidden="true" data-l="${esc(MLONG(m))}" x="${(X(m) - cw / 2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H0}"/>`).join("")}</svg>
-      <p class="a-key"><span><i class="k lf"></i>${esc(T("field"))} ‰</span><span><i class="k lr"></i>${esc(T("river"))} ‰</span><span><i class="k rn"></i>${esc(T("rainM"))} mm</span><span><i class="k th"></i>2‰</span></p>`;
-  }
-  function donut(n, of, lab) {
-    const r = 34, C0 = 2 * Math.PI * r, k = of ? n / of : 0;
-    return `<div class="a-donut"><svg viewBox="0 0 90 90" aria-hidden="true"><circle class="bg" cx="45" cy="45" r="${r}"/><circle class="fg" cx="45" cy="45" r="${r}" stroke-dasharray="${(C0 * k).toFixed(1)} ${C0.toFixed(1)}" transform="rotate(-90 45 45)"/></svg>
-      <div class="a-dv"><b>${n}<small>/${of}</small></b></div></div><span class="a-dl">${esc(lab)}</span>`;   /* the label sits under the ring, not inside it (critique 7 F11) */
-  }
-  /* the month strip: 12 buttons coloured by the field's water level, crop icon on top; the one in view is raised */
-  function monthStrip(f, c) {
-    const nino = isNino(f), m0 = mv();
-    return `<div class="a-months"><div class="a-mhead"><span class="a-mut">${esc(T("viewing"))}</span><b>${esc(MLONG(m0))}${m0 === CM ? ` <em>${esc(T("nowTag"))}</em>` : ""}</b>
-        ${m0 !== CM ? `<button type="button" class="a-reset" data-dvsel="now">${ic("back", 14)}<span>${esc(T("resetM"))}</span></button>` : ""}</div>
-      <div class="a-mstrip" role="group" aria-label="${esc(T("pickM"))}">${[...Array(12)].map((_, m) => { const lv = level(fieldSalt(f.site, m, nino)), code = c.months[m];
-        return `<button type="button" class="lv-${lvCls(lv, fieldSalt(f.site, m, nino))}${m === m0 ? " on" : ""}${m === CM ? " now" : ""}" data-dvsel="${m}" aria-pressed="${m === m0}" aria-label="${esc(MLONG(m))}: ${esc(lvWord(lv, fieldSalt(f.site, m, nino)))}, ${esc(cropName(c, code))}">${iconOf(code)}<span>${MS()[m]}</span><i></i></button>` }).join("")}</div>
-      <p class="rb-key a-mkey"><span class="rb-kh">${esc(T("rbKeyA"))}</span>${["none", "ngot", "lo", "man", "unk"].filter((k) => [...Array(12)].some((_, m) => stripLv(fieldSalt(f.site, m, nino)) === k)).map((k) => `<span><i class="sb ${k}"></i>${esc(k === "none" ? T("lvNone") : T("lv")[k])}</span>`).join("")}<span><i class="a-nowdot"></i>${esc(T("rbNow"))}</span></p></div>`;
-  }
-  function advData(f) {
-    const x = facts(f), { c, s, nino } = x, m = mv(), g = fieldSalt(f.site, m, nino), lv = level(g);
-    const crop = c.months.map((code, i) => code[0] === "R" || code[0] === "U" ? i : -1).filter((i) => i >= 0);
-    const safe = crop.filter((i) => level(fieldSalt(f.site, i, nino)) !== "man").length;
-    const t = (() => { try { return RX.DATA.sites.find((y) => y.id === f.site) } catch (e) { return null } })(), k = t ? RX.Model.kFor(t).k : null;
-    const rainA = (nino && s.el && s.el.rain) || s.rain || [], et0A = (nino && s.el && s.el.et0) || s.et0 || [];
-    curSite = f.site; curNino = nino;
-    const job = jobAt(c, m); let nk = 1; while (nk < 12 && jobAt(c, (m + nk) % 12) === job) nk++;
-    return { ...x, m, g, lv, crop, safe, t, k, rainA, et0A, job, nm: (m + nk) % 12, mon: shownMoney(f, x), r: rank(f) };
-  }
-  function advPage(f) {
-    const d = advData(f), { c, s, nino, m } = d, best = d.r.find((y) => !y.no), cur = d.r.find((y) => y.c.id === f.rot), two = d.mon && moneyYears(f, d);
-    const rain = d.rainA.reduce((a, b) => a + b, 0), et0 = d.et0A.reduce((a, b) => a + b, 0), cropM = c.months[m][0] === "R" || c.months[m][0] === "U";
-    return `${(tile.seen = new Set(), "")}<div class="dv-a">
-      <div class="a-bar"><div><span class="a-mut">${esc(T("yourPlan"))}</span><b>${esc(L(c.name))}</b></div><span class="a-bar-r"><span class="a-pill${nino ? " hot" : ""}">${esc(nino ? T("years").elnino : T("years").typical)}</span></span></div>
-      ${planNo(f)}${floodWarn(f)}
-      ${monthStrip(f, c)}
-      ${d.clash.length ? `<div class="s-card s-warn a-warn">${ic("warn", 26)}<div><b>${esc(T("clash")(d.clash))}</b></div></div>` : ""}
-      <nav class="a-jump" aria-label="${esc(T("jumpH"))}">${[["salt", "jSalt"], ["money", "jMoney"], ["chart", "jChart"], ["rank", "jRank"], ["rib", "jRib"], ["yrs", "jYrs"]].map(([k, l]) => `<button type="button" data-dvjump="${k}">${esc(T(l))}</button>`).join("")}</nav>
-      <p class="a-tip">${ic("expand", 14)}${esc(T("tapTile"))}</p>
-      <div class="a-grid${dataMore ? " more" : ""}">
-        ${tile("job", "a-g5", esc(T("monthOn")(m + 1)), `<p class="a-job">${iconOf(c.months[m])}<b>${esc(d.job)}</b></p><p class="a-mut">${esc(T("nextM")(d.nm + 1))}: ${esc(jobAt(c, d.nm))}</p>`, "")}
-        ${tile("salt", "a-g1", `${esc(T("saltA"))} · ${esc(MS()[m])}`, `${gauge(d.g)}<p class="a-num">${ppt(d.g, 1)}</p><p class="a-mut lv-${lvCls(d.lv, d.g)}">${inland(f.site) ? esc(T("saltInland")) : `${esc(lvWord(d.lv, d.g))} · ${esc(d.g > 0 || d.lv !== "ngot" ? T("lvD")[d.lv] : T("lvNoneD"))}`}</p>`, T("est"))}
-        ${tile("chart", "a-g2", esc(T("chartH")), lineChart(f), lang() === "vi" ? "Mặn: trạm đo + ERA5 (ước tính) · Mưa: CHIRPS · chạm một tháng để xem" : "Salt: stations + ERA5 (estimate) · Rain: CHIRPS · tap a month to view it")}
-        ${d.lv === "unk" ? "" : tile("safe", "a-g3", esc(T("safeH")), `${donut(d.safe, d.crop.length, T("safeL"))}<p class="a-mut">${cropM ? esc((level(fieldSalt(f.site, m, nino)) === "man" ? T("mBad") : T("mOk"))(MS()[m])) : esc(T("mRest")(MS()[m]))}</p>`, T("est"))}
-        ${tile("money", "a-g4", esc(T("moneyH")), (d.mon ? `<p class="a-num big">${d.mon.per}<small> ${esc(T("perHaS"))}</small></p>${d.shown ? rangeBar(d.shown) : ""}${two ? two.map((t) => `<p class="a-mut">${esc(t)}</p>`).join("") : d.mon.tot ? `<p class="a-mut">${esc(d.mon.tot)}</p>` : ""}` : `<p class="a-mut">${esc(T("noMoney"))}</p>`) + priceNote(), T("moneySrc"))}
-        ${tile("scores", "a-g6", esc(T("scoreH")), `<div class="a-bars">${SK.map((q) => { const v = c.scores[q]; return `<div><span>${esc(T("sc")[q])}</span><i><b style="width:${v == null ? 0 : (v - 1) / 4 * 100}%"></b></i><em>${v == null ? "–" : nf(v, 1)}</em></div>` }).join("")}</div>${c.confidence ? `<p class="a-mut">${esc(T("conf"))}: ${esc(T("confL")[c.confidence] || c.confidence)}</p>` : ""}`, T("scSrc"))}
-        ${tile("nums", "a-g7", `${esc(T("nums"))} · ${esc(MS()[m])}`, `<dl class="a-kpi"><div><dt>${esc(T("rainMo"))}</dt><dd>${nf(Math.round(d.rainA[m] || 0), 0)}<small> mm</small><small class="a-kn">CHIRPS</small></dd></div>
-          <div><dt>${esc(T("needMo"))}</dt><dd>${nf(Math.round(d.et0A[m] || 0), 0)}<small> mm</small><small class="a-kn">ERA5</small></dd></div>
-          <div><dt>${esc(T("cropsY"))}</dt><dd>${typeof s.crops === "number" ? nf(s.crops, 1) : "–"}<small class="a-kn">NASA MODIS NDVI</small></dd></div>
-          <div><dt>${esc(T("rainY"))}</dt><dd>${nf(Math.round(rain), 0)}<small> mm</small><small class="a-kn">${esc(T("needY"))}: ${nf(Math.round(et0), 0)} mm</small></dd></div></dl>`, "")}
-        ${tile("rank", "a-g8", esc(T("rankH")), `<ol class="a-rank">${d.r.slice(0, 5).map(({ c: y, s: sc, no }) => `<li class="${y.id === f.rot ? "cur" : ""}${no ? " no" : ""}"><span>${esc(L(y.name))}${no ? `<small class="a-no">${esc(T("notHere"))}</small>` : ""}</span><i><b style="width:${((sc - 1) / 4 * 100).toFixed(0)}%"></b></i><em>${nf(sc, 1)}</em></li>`).join("")}</ol>${best && best.c.id !== f.rot && (!cur || nf(best.s, 1) !== nf(cur.s, 1)) ? `<p class="a-mut">${esc(T("bestFor")(L(best.c.name)))}</p>` : ""}`, T("rankSrc"))}
-        ${tile("rib", "a-g9", `${ic("cal", 14)}${esc(T("ribbonH"))}`, `<div class="a-rib">${ribbon(f, c, true)}</div>`, T("est"))}
-        ${aheadTile(f)}
-        ${nino ? tile("nino", "a-g10 hot", esc(T("ninoH")), `${ninoPct()}<p class="a-mut">${esc(T("ninoNote"))}</p>`, "NOAA CPC") : ""}
-      </div>
-      <button type="button" class="btn a-morebtn" data-datamore aria-expanded="${dataMore}">${esc(T(dataMore ? "dataLess" : "dataMore"))}</button>
-      <details class="fold a-yrs-fold" id="dvYrsFold"${Folds.attrs("years")}><summary>${esc(T("yrsH"))}</summary>${yearsBlock(f)}</details>
-      <details class="fold a-yrs-fold"${Folds.attrs("extras")}><summary>${esc(T("extrasH"))}</summary><div class="a-duo">${remindCard(f)}${progressCard(f)}${suggestions(f)}</div></details>
-      <div class="dv-acts a-acts"><button type="button" class="btn gold" data-dv="choose">${ic("swap", 16)}<span>${esc(T("change"))}</span></button><button type="button" class="btn" data-dv="plan">${ic("cal", 16)}<span>${esc(T("tapPlanS"))}</span></button><button type="button" class="btn" data-dv="paper">${ic("print", 16)}<span>${esc(T("print"))}</span></button>
-        <button type="button" class="btn" data-dv="editmap">${ic("map", 16)}<span>${esc(T("editMap"))}</span></button><button type="button" class="btn" data-dv="opts">${ic("edit", 16)}<span>${esc(T("editAns"))}</span></button><button type="button" class="btn" data-open="sources"><span>${esc(T("sources"))}</span></button></div>
-      <p class="a-src">${esc(T("ask"))}</p></div>${(tile.seen = null, "")}`;
-  }
-  /* ---------- advanced: plan over several years (each year its own plan and kind of year) ---------- */
-  function yearsOf(f) {
-    const m = f.multi || {}, n = [1, 3, 5].includes(m.n) ? m.n : 3, ys = Array.isArray(m.yrs) ? m.yrs : [];
-    return { n, yrs: [...Array(n)].map((_, i) => ({ rot: (ys[i] && ys[i].rot) || f.rot, yr: (ys[i] && ys[i].yr) || (i === 0 ? yr(f) : "typical") })) };
-  }
-  function yearCard(f, y) { const cs = cardsFor(siteOf(f.site), y.yr, f.crop); return cs.find((c) => c.id === y.rot) || cs.find((c) => c.id === f.rot) || cs[0] }
-  function yearRibbon(f, c, nino, m0) {
-    return `<ol class="rb sm y-rb">${[...Array(12)].map((_, i) => { const m = (m0 + i) % 12, code = c.months[m]; return `<li class="${code[0] === "-" ? "rest" : code[0]}" title="${esc(cropName(c, code))}">${iconOf(code)}<span class="mo">${MS()[m]}</span><i class="sb ${stripLv(fieldSalt(f.site, m, nino))}"></i></li>` }).join("")}</ol>`;
-  }
-  function yearsBlock(f) {
-    const Y = yearsOf(f), s0 = startOf(f);
-    const mo = (v) => (v == null ? "–" : cong(v)), ut = T("perHaS"), u = ut;
-    let sp = 0, slo = 0, shi = 0, sc = 0, missP = false, missC = false;
-    const cols = Y.yrs.map((y, i) => {
-      const c = yearCard(f, y), nino = y.yr === "elnino", p = profit(c), cc = typeof Cost !== "undefined" && Cost.calc ? Cost.calc(c) : null;
-      const clash = c.months.filter((code, m) => (code[0] === "R" || code[0] === "U") && level(fieldSalt(f.site, m, nino)) === "man").length;
-      if (p) { sp += p.mid; slo += p.lo; shi += p.hi } else missP = true;
-      if (cc && cc.cost) sc += cc.cost; else missC = true;
-      const a = s0.y + i, prev = i ? yearCard(f, Y.yrs[i - 1]) : null;
-      const opts = cardsFor(siteOf(f.site), y.yr, f.crop).map((o) => { const no = !!(o.not_here || (o.needs_brackish && f.noBrackish)); return `<option value="${esc(o.id)}"${o.id === c.id ? " selected" : ""}${no && o.id !== c.id ? " disabled" : ""}>${esc(L(o.name))}</option>` }).join("");
-      return `<div class="y-col${nino ? " hot" : ""}"><div class="y-h"><b>${esc(T("yrN")(i + 1))}</b><small>${esc(MNUM(s0.m))} ${a} – ${esc(MNUM((s0.m + 11) % 12))} ${a + (s0.m ? 1 : 0)}</small></div>
-        <label class="y-sel"><span class="sr">${esc(T("yrPick")(i + 1))}</span><select data-dvyr="${i}" aria-label="${esc(T("yrPick")(i + 1))}">${opts}</select></label>
-        <div class="seg y-seg" role="group" aria-label="${esc(T("yrType")(i + 1))}">${["typical", "elnino"].map((t) => `<button type="button" data-dvyt="${i}:${t}" aria-pressed="${y.yr === t}">${esc(T("years")[t])}</button>`).join("")}</div>
-        ${yearRibbon(f, c, nino, s0.m)}
-        <dl class="y-kpi"><div><dt>${esc(T("yrProfit"))}</dt><dd class="p">${p ? `${mo(p.mid)}<small> ${esc(u)}</small>` : esc(T("yrNoFig"))}</dd></div><div><dt>${esc(T("yrCost"))}</dt><dd class="c">${cc && cc.cost ? `${mo(cc.cost)}${cc.partial ? "*" : ""}<small> ${esc(u)}</small>` : esc(T("yrNoFig"))}</dd></div></dl>
-        ${noSalt(f.site) ? `<p class="y-salt">${esc(T("lv").unk)}</p>` : `<p class="y-salt lv-${clash ? "man" : "ngot"}">${ic(clash ? "warn" : "check", 14)}${esc(clash ? T("yrClash")(clash) : T("yrSafe"))}</p>`}
-        ${prev && prev.id !== c.id ? `<p class="y-sw">${ic("swap", 14)}${esc(T("yrSwitch"))}</p>` : ""}</div>`;
-    }).join("");
-    const unit = T("yrHa"), seg = [1, 3, 5].map((n) => `<button type="button" data-dvyn="${n}" aria-pressed="${Y.n === n}">${esc(T("yrsN")(n))}</button>`).join("");
-    const P = T("pv"), M = T("mv");
-    return `<section class="a-yrs" aria-labelledby="dvYrsH"><header class="y-top"><div><h3 id="dvYrsH">${ic("cal", 16)}${esc(T("yrsH"))}</h3><p class="a-mut">${esc(T("yrsP"))}</p></div><div class="seg" role="group" aria-label="${esc(T("yrsH"))}">${seg}</div></header>
-      <div class="y-track n${Y.n}">${cols}</div>
-      <div class="y-sum"><p class="y-sum-h">${esc(T("yrSum")(Y.n))} · <span>${esc(unit)}</span></p>
-        <dl class="y-kpi big"><div><dt>${esc(T("yrSumP"))}</dt><dd class="p">${missP ? "–" : mo(sp)}<small>${missP ? "" : ` ${esc(ut)} · ${mo(slo)}–${mo(shi)}`}</small></dd></div>
-        <div><dt>${esc(T("yrSumC"))}</dt><dd class="c">${sc ? mo(sc) + (missC ? "*" : "") : "–"}<small>${sc ? esc(ut) : ""}</small></dd></div></dl>
-        <p class="y-mach">${ic("warn", 14)}<span>${esc(typeof Cost !== "undefined" && Cost.machNo ? Cost.machNo() : "")} ${esc(T("yrWho")(P[f.wfP ?? 1], M[f.wfM ?? 0]))}</span></p>
-        <p class="a-src">${esc(T("yrHow"))} ${esc(srcM("moneySrc"))}</p></div></section>`;
-  }
-  function rangeBar(p) {
-    const lo = p.lo, hi = Math.max(p.hi, lo + .1), at = (v) => ((v - lo) / (hi - lo) * 100).toFixed(1);
-    return `<div class="a-range" aria-label="${esc(T("range")(cong(p.lo), cong(p.mid), cong(p.hi)))}"><i><b style="left:${at(p.mid)}%"></b></i><span><em>${cong(p.lo)}</em><em>${cong(p.mid)}</em><em>${cong(p.hi)}</em></span><small>${esc(T("rangeK"))}${p.n ? ` · ${p.n} ${esc(T("figs"))}` : ""}</small></div>`;
-  }
-
-  /* ---------- a tile opened large ---------- */
-  function zoomTitle(key, d) {
-    return { salt: T("saltA"), chart: T("chartH"), safe: T("safeH"), money: T("moneyH"), job: T("monthOn")(d.m + 1), scores: T("scoreH"), nums: T("nums"), rank: T("rankH"), rib: T("ribbonH"), nino: T("ninoH") }[key] || "";
-  }
-  function monthTable(f, d, cols) {
-    return `<div class="z-tw"><table class="z-t"><thead><tr><th>${esc(T("tMonth"))}</th>${cols.map((x) => `<th>${esc(x.h)}</th>`).join("")}</tr></thead><tbody>${[...Array(12)].map((_, i) =>
-      `<tr class="${i === d.m ? "on" : ""}${i === CM ? " now" : ""}" data-dvsel="${i}" tabindex="0"><th scope="row">${MS()[i]}</th>${cols.map((x) => `<td>${x.v(i)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  }
-  function zoomBody(key, f) {
-    const d = advData(f), { c, s, nino, m } = d, lvCell = (i) => { const g = fieldSalt(f.site, i, nino), lv = level(g); return `<span class="z-lv lv-${lvCls(lv, g)}">${esc(lvWord(lv, g))}</span>` };
-    const cropCell = (i) => `<span class="z-crop">${iconOf(c.months[i])}${esc(cropName(c, c.months[i]))}</span>`;
-    switch (key) {
-      case "salt": return `<div class="z-hero">${gauge(d.g, true)}<div><p class="a-num big">${ppt(d.g, 1)}</p><p class="z-lvw lv-${lvCls(d.lv, d.g)}">${esc(inland(f.site) ? T("lvInland") : lvWord(d.lv, d.g))}</p><p class="a-mut">${esc(inland(f.site) ? T("saltInland") : d.g > 0 || d.lv !== "ngot" ? T("lvD")[d.lv] : T("lvNoneD"))}</p></div></div>
-        <ul class="z-scale">${["ngot", "lo", "man"].map((x) => `<li class="lv-${x}"><i></i><b>${esc(T("lv")[x])}</b><span>${esc(T("lvD")[x])}</span></li>`).join("")}</ul>
-        ${monthTable(f, d, [{ h: T("river"), v: (i) => ppt(riverSalt(f.site, i, nino)) }, { h: T("field"), v: (i) => ppt(fieldSalt(f.site, i, nino)) }, { h: T("tSalt"), v: lvCell }, { h: T("cropH"), v: cropCell }])}
-        <p class="a-mut">${lang() === "vi" ? "Trong ruộng = sông × " : "Field = river × "}<b>${d.k == null ? "–" : nf(d.k, 2)}</b> ${esc(s.crops == null || s.riceLand ? T("kNone") : T("kWhy")(nf(s.crops, 1)))}</p><p class="a-src">${esc(T("est"))}</p>`;
-      case "chart": return `${lineChart(f, true)}${monthTable(f, d, [{ h: T("rainM") + " mm", v: (i) => nf(Math.round(d.rainA[i] || 0), 0) }, { h: T("needH") + " mm", v: (i) => nf(Math.round(d.et0A[i] || 0), 0) }, { h: T("river"), v: (i) => ppt(riverSalt(f.site, i, nino)) }, { h: T("field"), v: (i) => ppt(fieldSalt(f.site, i, nino)) }])}
-        <p class="a-src">${lang() === "vi" ? "Mưa: CHIRPS · Cây cần nước: ERA5 (phương pháp FAO) · Mặn: ước tính từ báo cáo trạm đo, không đo bằng vệ tinh" : "Rain: CHIRPS · Crop water need: ERA5 (FAO method) · Salt: estimate from station reports, not satellite"}</p>`;
-      case "safe": return `<div class="z-hero">${donut(d.safe, d.crop.length, T("safeL"))}<p class="a-mut">${esc(T("safeWhy"))}</p></div>
-        <ol class="z-cal">${[...Array(12)].map((_, i) => { const code = c.months[i], grow = code[0] === "R" || code[0] === "U", lv = level(fieldSalt(f.site, i, nino)), bad = grow && lv === "man";
-          return `<li class="${bad ? "bad" : grow ? "ok" : "rest"}${i === m ? " on" : ""}" data-dvsel="${i}"><b>${MS()[i]}</b>${iconOf(code)}<span>${esc(cropName(c, code))}</span><em>${grow ? esc(bad ? T("zBad") : T("zOk")) : esc(T("crop")[code[0] === "S" ? "S" : "-"])}</em></li>` }).join("")}</ol>
-        <p class="a-mut">${esc(d.clash.length ? T("clash")(d.clash) : T("noClash"))}</p><p class="a-src">${esc(T("est"))}</p>`;
-      case "money": { const top = d.r.slice(0, 5).map(({ c: y }) => ({ y, p: profit(y) })).filter((x) => x.p), mx = Math.max(1, ...top.map((x) => x.p.hi));
-        return `${d.mon ? `<div class="z-hero"><p class="a-num big">${d.mon.per}<small> ${esc(T("perHaS"))}</small></p><div>${rangeBar(d.shown)}${d.mon.tot ? `<p class="a-mut">${esc(d.mon.tot)}</p>` : ""}</div></div>` : `<p class="a-mut">${esc(T("noMoney"))}</p>`}
-        ${d.p && d.pe && d.p.mid !== d.pe.mid ? `<p class="a-mut">${esc(T("years").typical)}: <b>${cong(d.p.mid)}</b> · ${esc(T("years").elnino)}: <b>${cong(d.pe.mid)}</b> ${esc(T("perHaS"))}</p>` : ""}
-        <h4 class="z-h">${esc(T("cmpH"))}</h4><ul class="z-bars">${top.map(({ y, p }) => `<li class="${y.id === f.rot ? "cur" : ""}"><span>${esc(L(y.name))}</span><i><b style="left:${(p.lo / mx * 100).toFixed(1)}%;width:${((p.hi - p.lo) / mx * 100).toFixed(1)}%"></b><u style="left:${(p.mid / mx * 100).toFixed(1)}%"></u></i><em>${cong(p.mid)}</em></li>`).join("")}</ul>
-        <p class="a-src">${esc(srcM("moneySrc"))}</p>`; }
-      case "job": { const code = c.months[m], r = code === "-" ? null : DATA.resources[resKey(c, code)];
-        return `<div class="z-hero"><span class="z-big">${ic({ R: "rice", S: "shrimp", U: "upland" }[code[0]] || "fallow", 44)}</span><div><p class="a-job"><b>${esc(d.job)}</b></p><p class="a-mut">${esc(cropName(c, code))}</p></div></div>
-        ${r ? `<dl class="z-dl"><div><dt>${ic("seed", 18)}${esc(T("seed"))}</dt><dd>${esc(L(r.seed))}</dd></div>${r.fertiliser && fertW(r.fertiliser) ? `<div><dt>${ic("drop", 18)}${esc(T("fert"))}</dt><dd>${chem(esc(fertW(r.fertiliser)))}</dd></div>` : ""}</dl>${r.src && r.src.length ? `<p class="a-src">${esc(T("seedSrc"))} ${srcLinks(r.src)}</p>` : ""}
-          <h4 class="z-h">${esc(T("steps"))}</h4><ol class="z-steps">${(r.steps || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>` : ""}
-        <h4 class="z-h">${esc(T("nextM")(d.nm + 1))}</h4><p class="a-job sm">${iconOf(c.months[d.nm])}<span>${esc(jobAt(c, d.nm))}</span></p><p class="a-src">${esc(T("ask"))}</p>`; }
-      case "scores": return `<div class="a-bars z-sc">${SK.map((q) => { const v = c.scores[q]; return `<div><span>${esc(T("sc")[q])}</span><i><b style="width:${v == null ? 0 : (v - 1) / 4 * 100}%"></b></i><em>${v == null ? "–" : nf(v, 1)}</em></div>` }).join("")}</div>
-        <h4 class="z-h">${esc(T("whyScores"))}</h4><ul class="z-why">${(c.why || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ul>${whyFit(c, f)}<p class="a-src">${esc(T("scSrc"))}</p>`;
-      case "nums": { const nd = (nino && s.el && s.el.ndvi) || s.ndvi || [], mr = Math.max(1, ...d.rainA, ...d.et0A);
-        return `<h4 class="z-h">${esc(T("rainNeed"))}</h4><div class="z-rn">${[...Array(12)].map((_, i) => `<button type="button" class="${i === m ? "on" : ""}" data-dvsel="${i}" aria-label="${esc(MLONG(i))}"><i class="r" style="height:${(d.rainA[i] / mr * 100).toFixed(0)}%"></i><i class="n" style="bottom:${(d.et0A[i] / mr * 100).toFixed(0)}%"></i><span>${MS()[i]}</span></button>`).join("")}</div>
-        <p class="a-key"><span><i class="k rn"></i>${esc(T("rainM"))} (CHIRPS)</span><span><i class="k lf"></i>${esc(T("needH"))} (ERA5)</span></p>
-        ${nd.length ? `<h4 class="z-h">${esc(T(s.riceLand ? "ndviHc" : "ndviH"))}</h4><div class="z-nd">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%" title="${MS()[i]}: ${v == null ? "–" : nf(v, 2)}"></i>`).join("")}</div><p class="a-mut">${esc(T("seen")(nf(s.crops, 1)))}</p>` : ""}`; }
-      case "rank": return `<div class="dv-opts-list">${d.r.map(({ c: y, s: sc, no, fl }) => `<div class="dv-optc${y.id === f.rot ? " cur" : ""}${no ? " no" : ""}"><div class="dv-optt"><b>${esc(L(y.name))}</b>${no ? `<small class="a-no">${esc(T("notHere"))}</small>` : ""}${fl.length ? `<small class="a-no">${esc(T("floodT")(floodMonths(fl)))}</small>` : ""}<small>${esc(L(y.calendar))}</small><span class="sd-chip">${esc(T("fit"))} ${nf(sc, 1)}/5</span>${whyFit(y, f)}</div>
-        ${y.id === f.rot ? `<span class="sd-chip lv-low">${esc(T("current"))}</span>` : `<button type="button" class="btn${y.id === (d.r.find((x) => !x.no) || {c: {}}).c.id ? " gold" : ""}" data-use="${y.id}">${esc(T("use"))}</button>`}</div>`).join("")}</div><p class="a-src">${esc(T("rankSrc"))}</p>`;
-      case "rib": return `${ribbon(f, c)}<p class="sd-note">${esc(T("tapMonth"))}</p>${planTable(f, c)}<p class="a-src">${esc(T("est"))}</p>`;
-      case "nino": { const ty = d.t, tr = s.rain || [], er = (s.el && s.el.rain) || [], mr = Math.max(1, ...tr, ...er);
-        return `${ninoPct()}<p class="a-mut">${esc(L(DATA.outlook && DATA.outlook.text))}</p>
-        ${ty && ty.nino ? `<dl class="a-kpi z-kpi"><div><dt>${esc(T("peakH"))} · ${esc(T("years").typical)}</dt><dd>${ppt(ty.peak, 1)}</dd></div><div><dt>${esc(T("peakH"))} · El Niño</dt><dd>${ppt(ty.nino.peak, 1)}</dd></div>
-          <div><dt>${esc(T("saltMs"))} · ${esc(T("years").typical)}</dt><dd class="sm">${(ty.salt || []).map((x) => "T" + x).join(", ") || "–"}</dd></div><div><dt>${esc(T("saltMs"))} · El Niño</dt><dd class="sm">${(ty.nino.salt || []).map((x) => "T" + x).join(", ") || "–"}</dd></div></dl>` : ""}
-        <h4 class="z-h">${esc(T("rainCmp"))}</h4><div class="z-cmp">${MS().map((t, i) => `<div><i class="a" style="height:${((tr[i] || 0) / mr * 100).toFixed(0)}%"></i><i class="b" style="height:${((er[i] || 0) / mr * 100).toFixed(0)}%"></i><span>${t}</span></div>`).join("")}</div>
-        <p class="a-key"><span><i class="k lr"></i>${esc(T("years").typical)}</span><span><i class="k th"></i>${esc(T("years").elnino)}</span></p><p class="a-src">NOAA CPC · CHIRPS · ${esc(T("est"))}</p>`; }
-    }
-    return "";
-  }
-  function zoomHTML(f) {
-    const d = advData(f);
-    return `<div class="z-head"><div><p class="a-mut">${esc(f.name)} · ${esc(short(d.s))} · ${esc(T("viewing"))} ${esc(MLONG(d.m))}</p><h3 id="dvZT">${esc(zoomTitle(zoomKey, d))}</h3></div>
-      <button type="button" class="icon-btn z-x" data-dvz="close" aria-label="${esc(T("close"))}">${ic("x", 20)}</button></div>
-      ${zoomKey === "rank" || zoomKey === "scores" || zoomKey === "money" ? "" : monthStrip(f, d.c)}
-      <div class="z-body">${zoomBody(zoomKey, f)}</div>`;
-  }
-  /* open: the panel grows out of the tile it came from (FLIP), close: it shrinks back into it */
-  function zoomOpen(key, fromEl) {
-    const f = fieldSel(); if (!f) return;
-    zoomKey = key;
-    const z = $("#dvZoom"), p = $("#dvZP");
-    p.innerHTML = zoomHTML(f); z.hidden = false; document.body.classList.add("dv-zoomed");
-    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (fromEl && !reduce && p.animate) {
-      const a = fromEl.getBoundingClientRect(), b = p.getBoundingClientRect();
-      p.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, opacity: .4, borderRadius: "14px" },
-        { transform: "none", opacity: 1, borderRadius: "20px" }], { duration: 320, easing: "cubic-bezier(.22,1,.36,1)" });
-      z.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
-    }
-    zoomFrom = fromEl ? fromEl.dataset.zoom : null;
-    setTimeout(() => { const x = p.querySelector(".z-x"); x && x.focus({ preventScroll: true }) }, 30);
-  }
-  let zoomFrom = null;
-  function zoomClose() {
-    const z = $("#dvZoom"); if (!z || z.hidden) return;
-    const p = $("#dvZP"), t = zoomFrom && document.querySelector(`#dvPanel [data-zoom="${zoomFrom}"]`), reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let fin = false;
-    const done = () => { if (fin) return; fin = true; z.hidden = true; zoomKey = null; document.body.classList.remove("dv-zoomed"); t && t.focus({ preventScroll: true }) };
-    if (t && !reduce && p.animate) {
-      const a = t.getBoundingClientRect(), b = p.getBoundingClientRect();
-      p.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, opacity: .2 }], { duration: 220, easing: "cubic-bezier(.4,0,1,1)" }).onfinish = done;
-      setTimeout(done, 260);   /* never left half-closed if the animation is paused (background tab) */
-      z.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 });
-    } else done();
-  }
-  function setSel(m) {
-    selM = m === "now" ? null : +m;
-    render();
-    const f = fieldSel(), p = $("#dvZP");
-    if (zoomKey && f && p) { const y = p.scrollTop; p.innerHTML = zoomHTML(f); p.scrollTop = y }
-  }
-  /* ---------------- suggestions, month check-off, feedback after the 12 months ---------------- */
-  Object.assign(W.vi, {
-    sgH: "Gợi ý cho bạn", sgWarn: "Cần lưu ý", sgJob: (m, j) => `Tháng ${m}: ${j}`,
-    sgSaltNow: "Nước đang mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.",
-    sgSaltSoon: (m) => `Mặn có thể về từ tháng ${m}: trữ đủ nước ngọt dùng khoảng 15 ngày trong ao, kênh, bồn.`,
-    sgSow: "Chỉ gieo sạ khi có nước ngọt ổn định, theo lịch xuống giống của địa phương.",
-    sgClash: (ms) => `Cây trồng gặp nước mặn vào ${ms}. Xem cách trồng chịu mặn hơn.`, sgBetter: (n) => `Cách trồng hợp hơn với ưu tiên của bạn: ${n}`,
-    sgNino: "Năm El Niño: mặn có thể về sớm và sâu hơn. Theo dõi bản tin độ mặn của tỉnh trên Zalo, đài và loa xã.",
-    sgSize: "Nhập diện tích ruộng để xem tiền vốn và tiền lời cho cả ruộng.", sgSrc: "Theo khuyến cáo của ngành nông nghiệp Sóc Trăng (báo Nhân Dân 20/5/2024; Nông nghiệp và Môi trường 23/2/2024). Độ mặn là ước tính.",
-    sgGo: "Xem", sgOpen: "Đổi cách trồng", sgEdit: "Sửa ruộng", sgPrev: "Gợi ý trước", sgNext: "Gợi ý sau",
-    pgH: "Tiến độ 12 tháng", pgOf: (n) => `${n}/12 tháng xong`, pgD: "Tháng đã qua được đánh dấu tự động. Chạm một tháng để đánh dấu hoặc bỏ đánh dấu.",
-    pgTick: (m) => `Xong việc tháng ${m}`, pgDone: (m) => `Đã xong tháng ${m}`,
-    pgStart: (m, y) => `Bắt đầu: tháng ${m}/${y}`, pgAt: (k) => `Tháng thứ ${k} trong 12 tháng`,
-    yourPlan: "Kế hoạch của bạn", pgLeft: (n) => (n ? `Còn ${n} tháng nữa` : "Đã đi hết 12 tháng"), pgToday: "Hôm nay", pgDoneL: "Đã qua", pgNextL: "Sắp tới",
-    rmH: "Nhắc việc gieo và thu hoạch", rmSow: "Gieo sạ", rmStock: "Thả giống", rmHar: "Thu hoạch",
-    rmNow: "Ngay tháng này!", rmNext: "Tháng sau", rmIn: (n) => `Còn ${n} tháng`, rmNone: "Không có vụ gieo hay thu hoạch trong 12 tháng tới.",
-    rmSalt: "Lúc đó nước có thể mặn: đo độ mặn trước khi lấy nước vào ruộng.",
-    rmCal: "Thêm nhắc nhở vào lịch điện thoại", rmCalD: "Điện thoại sẽ báo trước 3 ngày. Tháng là gần đúng, hãy theo lịch xuống giống của địa phương.",
-    rmCalOk: "Đã tải tệp lịch. Mở tệp để thêm vào lịch điện thoại.", rmFile: "nhac-gieo-thu-hoach.ics",
-    fbAsk: "Đã hết 12 tháng! Kế hoạch có giúp được bạn không? Cho chúng tôi biết nhé.", fbBtn: "Góp ý về kế hoạch", fbEarly: "Góp ý sớm",
-    fbH: "Góp ý về kế hoạch 12 tháng", fbRate: "Kế hoạch giúp bạn thế nào?", fbRates: ["Không giúp", "Ít", "Tạm được", "Tốt", "Rất tốt"],
-    fbCrop: "Mùa vụ năm nay", fbCrops: { good: "Được mùa", ok: "Bình thường", bad: "Mất mùa" },
-    fbSalt: "Mặn có làm hại cây trồng không?", fbYes: "Có", fbNo: "Không", fbNote: "Bạn muốn nói thêm gì? (không bắt buộc)",
-    fbSave: "Gửi góp ý", fbThanks: "Cảm ơn bạn đã góp ý!", fbLocal: "Góp ý được lưu trên máy này. Bạn có thể gửi cho cán bộ khuyến nông.",
-    fbShare: "Chia sẻ góp ý", fbEdit: "Sửa góp ý", fbNew: "Bắt đầu 12 tháng mới", fbNeed: "Hãy chọn mức giúp đỡ (1 đến 5 sao)", fbCopied: "Đã chép góp ý", fbLater: "Để sau", fbNewP: "Dấu tích các tháng và góp ý hiện tại sẽ được cất vào lịch sử, rồi bắt đầu đếm lại từ tháng này.",
-    fbShareT: (n, r, c, sl, note) => `Góp ý kế hoạch 12 tháng (${n}): ${r}/5 sao. Mùa vụ: ${c}. Mặn hại cây: ${sl}.${note ? " " + note : ""}`
-  });
-  Object.assign(W.en, {
-    sgH: "Suggestions for you", sgWarn: "Heads up", sgJob: (m, j) => `${MLONG(m - 1)}: ${j}`,
-    sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.",
-    sgSaltSoon: (m) => `Salt may come from ${MLONG(m - 1)}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
-    sgSow: "Sow only when fresh water is steady, on your local sowing calendar.",
-    sgClash: (ms) => `Your crops meet salty water in ${ms}. Look at a more salt-tolerant plan.`, sgBetter: (n) => `A better fit for your priorities: ${n}`,
-    sgNino: "El Niño year: salt may come earlier and go further inland. Follow the province's salt bulletins on Zalo, radio and commune speakers.",
-    sgSize: "Enter your field size to see cost and profit for the whole field.", sgSrc: "From Sóc Trăng farm-sector advice (Nhân Dân 20 May 2024; Nông nghiệp và Môi trường 23 Feb 2024). Salt is an estimate.",
-    sgGo: "See", sgOpen: "Change plan", sgEdit: "Edit field", sgPrev: "Previous tip", sgNext: "Next tip",
-    pgH: "12-month progress", pgOf: (n) => `${n} of 12 months done`, pgD: "Months that have passed are ticked for you. Tap a month to tick or untick it.",
-    pgTick: (m) => `${MLONG(m - 1)} done`, pgDone: (m) => `${MLONG(m - 1)} is done`,
-    pgStart: (m, y) => `Started: ${m}/${y}`, pgAt: (k) => `Month ${k} of 12`,
-    yourPlan: "Your plan", pgLeft: (n) => (n ? `${n} months to go` : "All 12 months done"), pgToday: "Today", pgDoneL: "Passed", pgNextL: "Coming",
-    rmH: "Sowing and harvest reminders", rmSow: "Sow", rmStock: "Stock", rmHar: "Harvest",
-    rmNow: "This month!", rmNext: "Next month", rmIn: (n) => `In ${n} months`, rmNone: "No sowing or harvest in the next 12 months.",
-    rmSalt: "The water may be salty then: measure salt before letting water in.",
-    rmCal: "Add reminders to my phone calendar", rmCalD: "Your phone will remind you 3 days before. Months are approximate: follow your local sowing calendar.",
-    rmCalOk: "Calendar file downloaded. Open it to add it to your phone calendar.", rmFile: "sow-harvest-reminders.ics",
-    fbAsk: "Your 12 months are over! Did the plan help? Please tell us.", fbBtn: "Give feedback on the plan", fbEarly: "Give feedback now",
-    fbH: "Feedback on your 12-month plan", fbRate: "How much did the plan help?", fbRates: ["Not at all", "A little", "Okay", "Good", "Very good"],
-    fbCrop: "This year's harvest", fbCrops: { good: "Good", ok: "Normal", bad: "Lost" },
-    fbSalt: "Did salt harm your crops?", fbYes: "Yes", fbNo: "No", fbNote: "Anything else? (optional)",
-    fbSave: "Send feedback", fbThanks: "Thank you for your feedback!", fbLocal: "Your feedback is saved on this device. You can send it to your extension officer.",
-    fbShare: "Share feedback", fbEdit: "Edit feedback", fbNew: "Start a new 12 months", fbNeed: "Please pick how much it helped (1 to 5 stars)", fbCopied: "Feedback copied", fbLater: "Later", fbNewP: "This year's ticks and feedback are kept in the history, and counting starts again from this month.",
-    fbShareT: (n, r, c, sl, note) => `12-month plan feedback (${n}): ${r}/5 stars. Harvest: ${c}. Salt harmed crops: ${sl}.${note ? " " + note : ""}`
-  });
+  Object.assign(W.vi, { sgSaltNow: "Nước đang mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltSoon: (m) => `Mặn có thể về từ tháng ${m}: trữ đủ nước ngọt dùng khoảng 15 ngày trong ao, kênh, bồn.`,
+    sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", navWater: "Nước", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
+  Object.assign(W.en, { sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltSoon: (m) => `Salt may come from ${MLONG(m - 1)}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
+    sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", navWater: "Water", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
   const MNUM = (m) => (lang() === "vi" ? "T" + (m + 1) : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]);
-  const startOf = (f) => { const d = new Date(f.startAt || f.savedAt || Date.now()); return { y: d.getFullYear(), m: d.getMonth() } };
-  function months12(f, now = Season.now()) {
-    const s0 = startOf(f), ni = now.getFullYear() * 12 + now.getMonth(), d = f.done || {};
-    return [...Array(12)].map((_, i) => { const idx = s0.y * 12 + s0.m + i, y = Math.floor(idx / 12), m = idx % 12, key = `${y}-${m + 1}`, v = d[key];
-      return { i, y, m, key, past: idx < ni, cur: idx === ni, future: idx > ni, done: v === true || v === "auto" } });
-  }
-  /* sow / harvest moments in the plan: a crop starts (sow or stock) and ends (harvest) */
-  function moments(c) {
-    if (c.cells) { const cur = Season.absOf(Season.now()), out = [];
-      c.cells.forEach((x) => { if (x.code === "-" || x.idx < cur) return; const i = x.idx - cur;
-        if (PV(c, x.m) !== x.code) out.push({ k: "sow", m: x.m, i, y: x.y, code: x.code, late: !!x.late });
-        if (NX(c, x.m) !== x.code && !(x.src === "now" && reaped(c.now))) out.push({ k: "har", m: x.m, i, y: x.y, code: x.code, date: x.src === "now" && c.end ? c.end.date : null }) });
-      return out }
-    const out = [], y0 = new Date().getFullYear();
-    for (let i = 0; i < 12; i++) { const m = (CM + i) % 12, code = c.months[m]; if (code === "-") continue;
-      const y = y0 + Math.floor((CM + i) / 12);
-      if (c.months[(m + 11) % 12] !== code) out.push({ k: "sow", m, i, y, code });
-      if (c.months[(m + 1) % 12] !== code) out.push({ k: "har", m, i, y, code }) }
-    return out;
-  }
-  const momLabel = (x) => (x.k === "har" ? T("rmHar") : x.code[0] === "S" ? T("rmStock") : T("rmSow"));
-  const momWhen = (i) => (i === 0 ? T("rmNow") : i === 1 ? T("rmNext") : T("rmIn")(i));
-  /* "notification" card at the top: the next sowing and the next harvest, with a countdown and a phone-calendar reminder */
-  function remindCard(f) {
-    const c = planOf(f), ms = moments(c), nino = isNino(f), pick = ["sow", "har"].map((k) => ms.find((x) => x.k === k)).filter(Boolean).sort((a, b) => a.i - b.i);
-    if (!pick.length) return `<section class="dv-rm" aria-labelledby="dvRmH"><h3 id="dvRmH">${ic("bell", 18)}${esc(T("rmH"))}</h3><p class="rm-none">${esc(T("rmNone"))}</p></section>`;
-    return `<section class="dv-rm${pick.some((x) => x.i === 0) ? " hot" : ""}" aria-labelledby="dvRmH"><h3 id="dvRmH">${ic("bell", 18)}${esc(T("rmH"))}</h3>
-      <ul class="rm-list">${pick.map((x) => { const salty = x.k === "sow" && x.code[0] !== "S" && level(fieldSalt(f.site, x.m, nino)) === "man";
-        return `<li class="rm-it k-${x.k}${x.i === 0 ? " now" : ""}"><span class="rm-ic" aria-hidden="true">${ic(x.k === "har" ? "basket" : "seed", 26)}</span>
-        <div class="rm-tx"><span class="rm-k">${esc(momLabel(x))}<em class="rm-when">${esc(momWhen(x.i))}</em></span><b>${esc(cropName(c, x.code))}</b><span class="rm-d">${esc(MLONG(x.m))} ${x.y}</span>${salty ? `<span class="rm-salt">${ic("warn", 14)}${esc(T("rmSalt"))}</span>` : ""}</div></li>` }).join("")}</ul>
-      <button type="button" class="btn rm-cal" data-dvrm="ics">${ic("cal", 18)}<span>${esc(T("rmCal"))}</span></button><p class="rm-note">${esc(T("rmCalD"))} ${esc(T("est"))}</p></section>`;
-  }
-  /* a .ics file with every sowing and harvest of the next 12 months; the phone's own calendar does the reminding */
-  function icsDownload() {
-    const f = fieldSel(); if (!f) return; Sim.reset(); const c = planOf(f), p2 = (n) => String(n).padStart(2, "0"), now = new Date();
-    const stamp = `${now.getUTCFullYear()}${p2(now.getUTCMonth() + 1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
-    const escI = (t) => String(t).replace(/[\\;,]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
-    const ev = moments(c).map((x, n) => { const dd = x.date || new Date(x.y, x.m, 1), d0 = `${dd.getFullYear()}${p2(dd.getMonth() + 1)}${p2(dd.getDate())}`, nx = new Date(dd.getFullYear(), dd.getMonth(), dd.getDate() + 1), d1 = `${nx.getFullYear()}${p2(nx.getMonth() + 1)}${p2(nx.getDate())}`, ttl = `${momLabel(x)}: ${cropName(c, x.code)} (${f.name})`;
-      return ["BEGIN:VEVENT", `UID:${f.id}-${x.y}-${x.m}-${x.k}-${n}@mekong-rotation`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d0}`, `DTEND;VALUE=DATE:${d1}`, `SUMMARY:${escI(ttl)}`,
-        `DESCRIPTION:${escI(`${jobAt(c, x.m)}. ${T("sgSow")} ${T("est")}.`)}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${escI(ttl)}`, "TRIGGER:-P3D", "END:VALARM", "END:VEVENT"].join("\r\n") });
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mekong Rotation Explorer//EN", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
-    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" })), a = document.createElement("a");
-    a.href = url; a.download = T("rmFile"); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-    try { window.App && App.toast && App.toast(T("rmCalOk")) } catch (e) {}
-  }
-  function progressCard(f) {
-    /* the season path: 12 months as a road coloured by crop; a marker walks along it to today; seed flags = sowing, basket flags = harvest */
-    const ms = months12(f), past = ms.filter((x) => x.past).length, now = ms.find((x) => x.cur), over = ms[11].past, s0 = startOf(f), c = planOf(f);
-    const d = Season.now(), part = now ? (d.getDate() - 1) / new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() : 0, frac = over ? 1 : Math.min(1, (past + part) / 12);
-    const k = over ? 12 : now ? past + 1 : 0, code0 = now ? c.months[now.m] : "-", deg = (frac * 360).toFixed(1);
-    curSite = f.site; curNino = isNino(f);
-    const fbDone = !!f.feedback;
-    const seg = ms.map((x) => { const code = c.months[x.m], kk = code === "-" ? "rest" : code[0], sow = code !== "-" && PV(c, x.m) !== code, har = code !== "-" && NX(c, x.m) !== code;
-      return `<li class="pg-s pk-${kk}${x.past ? " done" : ""}${x.cur ? " cur" : ""}"${x.cur ? ` style="--p:${Math.max(8, Math.round(part * 100))}%"` : ""} aria-label="${esc(MLONG(x.m))}: ${esc(cropName(c, code))}${sow ? ", " + esc(momLabel({ k: "sow", code })) : ""}${har ? ", " + esc(T("rmHar")) : ""}">
-        <span class="pg-fl" aria-hidden="true">${sow ? `<i class="fl sow">${ic("seed", 13)}</i>` : ""}${har ? `<i class="fl har">${ic("basket", 13)}</i>` : ""}</span><i class="pg-bk"></i><span class="pg-l">${esc(MNUM(x.m))}</span></li>` }).join("");
-    const kinds = ["R", "S", "U", "-"].filter((q) => c.months.some((x) => x[0] === q));
-    return `<section class="dv-prog${over ? " over" : ""}" aria-labelledby="dvPgH">
-      <div class="pg-hd"><div class="pg-ring" style="--deg:${deg}deg" aria-hidden="true"><span><b>${k}</b><small>/12</small></span></div>
-        <div class="pg-ht"><h3 id="dvPgH">${esc(T("pgH"))}</h3><b class="pg-n">${esc(T("pgAt")(k))}</b><span class="pg-left">${esc(T("pgLeft")(12 - k))}</span></div></div>
-      <div class="pg-path" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(frac * 100)}" aria-label="${esc(T("pgH"))}: ${esc(T("pgAt")(k))}">
-        <ol class="pg-segs">${seg}</ol>
-        ${over ? "" : `<span class="pg-walk" style="left:${Math.min(96, Math.max(4, frac * 100)).toFixed(2)}%" aria-hidden="true"><em>${esc(T("pgToday"))}</em><span class="pg-tok">${iconOf(code0)}</span></span>`}
-      </div>
-      <p class="pg-key">${kinds.map((q) => `<span><i class="sw pk-${q === "-" ? "rest" : q}"></i>${esc(T("crop")[q])}</span>`).join("")}<span>${ic("seed", 13)}${esc(T("rmSow"))}</span><span>${ic("basket", 13)}${esc(T("rmHar"))}</span></p>
-      <p class="pg-d">${esc(T("pgStart")(s0.m + 1, s0.y))}${now ? ` · <b>${esc(jobAt(c, now.m))}</b>` : ""}</p>
-      ${over && !fbDone ? `<div class="pg-fb"><p>${esc(T("fbAsk"))}</p><button type="button" class="btn gold" data-dvfb="open">${ic("star", 18)}<span>${esc(T("fbBtn"))}</span></button></div>` : ""}
-      ${fbDone ? `<div class="pg-fb ok"><p><b>${esc(T("fbThanks"))}</b> <span class="pg-stars" aria-label="${f.feedback.rate}/5">${"★".repeat(f.feedback.rate)}${"☆".repeat(5 - f.feedback.rate)}</span></p><div class="pg-fba"><button type="button" class="btn" data-dvfb="open">${esc(T("fbEdit"))}</button>${over ? `<button type="button" class="btn gold" data-dvfb="newask">${esc(T("fbNew"))}</button>` : ""}</div></div>` : ""}
-      ${!over && !fbDone ? `<button type="button" class="dv-link pg-early" data-dvfb="open">${esc(T("fbEarly"))}</button>` : ""}</section>`;
-  }
-  function fbSheet() {
-    const f = fieldSel(); if (!f) return; const fb = f.feedback || {};
-    sheet(`<div class="dv-fbf"><h2>${ic("star", 22)}${esc(T("fbH"))}</h2><p class="sd-note">${esc(f.name)} · ${esc(L(cardOf(f).name))}</p>
-      <fieldset class="fb-q"><legend>${esc(T("fbRate"))}</legend><div class="fb-stars">${[1, 2, 3, 4, 5].map((r) => `<label><input type="radio" name="fbRate" value="${r}" ${fb.rate === r ? "checked" : ""}><span aria-hidden="true">★</span><small>${esc(T("fbRates")[r - 1])}</small></label>`).join("")}</div></fieldset>
-      <fieldset class="fb-q"><legend>${esc(T("fbCrop"))}</legend><div class="fb-chips">${Object.entries(T("fbCrops")).map(([k, v]) => `<label><input type="radio" name="fbCrop" value="${k}" ${fb.crop === k ? "checked" : ""}><span>${esc(v)}</span></label>`).join("")}</div></fieldset>
-      <fieldset class="fb-q"><legend>${esc(T("fbSalt"))}</legend><div class="fb-chips">${[["yes", T("fbYes")], ["no", T("fbNo")]].map(([k, v]) => `<label><input type="radio" name="fbSalt" value="${k}" ${fb.salt === k ? "checked" : ""}><span>${esc(v)}</span></label>`).join("")}</div></fieldset>
-      <label class="fb-note"><span>${esc(T("fbNote"))}</span><textarea id="fbNote" rows="3" maxlength="500">${esc(fb.note || "")}</textarea></label>
-      <p class="fb-err" id="fbErr" role="alert"></p>
-      <div class="dv-acts"><button type="button" class="btn gold" data-dvfb="save">${ic("check", 16)}<span>${esc(T("fbSave"))}</span></button><button type="button" class="btn" data-dv="close"><span>${esc(T("fbLater"))}</span></button></div>
-      <p class="sd-note">${esc(T("fbLocal"))}</p></div>`);
-  }
-  function fbText(f) { const fb = f.feedback; return T("fbShareT")(f.name, fb.rate, fb.crop ? T("fbCrops")[fb.crop] : "–", fb.salt ? (fb.salt === "yes" ? T("fbYes") : T("fbNo")) : "–", fb.note || "") }
-  function fbAction(a) {
-    const f = fieldSel(); if (!f) return;
-    if (a === "open") return fbSheet();
-    if (a === "save") {
-      const v = (n) => { const x = document.querySelector(`#dvShBody input[name="${n}"]:checked`); return x ? x.value : null };
-      const rate = +v("fbRate"); if (!rate) { const e = $("#fbErr"); if (e) e.textContent = T("fbNeed"); return }
-      f.feedback = { rate, crop: v("fbCrop"), salt: v("fbSalt"), note: String(($("#fbNote") || {}).value || "").trim().slice(0, 500), at: Date.now(), rot: f.rot };
-      save(); closeSheet(); render();
-      sheet(`<div class="dv-fbf"><h2>${ic("check", 22)}${esc(T("fbThanks"))}</h2><p class="sd-note">${esc(T("fbLocal"))}</p><div class="dv-acts"><button type="button" class="btn gold" data-dvfb="share">${esc(T("fbShare"))}</button><button type="button" class="btn" data-dv="close">${esc(T("close"))}</button></div></div>`);
-      return;
-    }
-    if (a === "share") { const txt = fbText(f), tst = (m) => { try { window.App && App.toast && App.toast(m) } catch (e) {} };
-      if (navigator.share) { navigator.share({ text: txt }).catch(() => {}) } else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(() => tst(T("fbCopied"))).catch(() => tst(txt)) } else tst(txt); return }
-    if (a === "newask") { sheet(`<div class="dv-fbf"><h2>${ic("cal", 22)}${esc(T("fbNew"))}?</h2><p class="sd-note">${esc(T("fbNewP"))}</p><div class="dv-acts"><button type="button" class="btn gold" data-dvfb="new">${esc(T("fbNew"))}</button><button type="button" class="btn" data-dv="close">${esc(T("fbLater"))}</button></div></div>`); return }
-    if (a === "new") { closeSheet(); (f.history = f.history || []).push({ startAt: f.startAt || f.savedAt, done: f.done, feedback: f.feedback }); f.startAt = Date.now(); f.done = {}; f.feedback = null; save(); render() }
-  }
-  function tickMonth(key) { const f = fieldSel(); if (!f || Season.simOn()) return; f.done = f.done || {}; const x = months12(f, Season.real()).find((y) => y.key === key); if (!x || x.future) return; f.done[key] = x.done ? false : true; save(); render() }
-  let sgOpen = 0;   /* the tip deck always shows one tip; warnings come first */
-  function suggestions(f) {
-    const x = facts(f), { c } = x, out = [], nino = x.nino;
-    out.push({ i: "cal", t: T("sgJob")(CM + 1, x.job) });
-    if (x.lv === "lo" || x.lv === "man") out.push({ i: "drop", t: T("sgSaltNow"), w: 1 });
-    else { for (let k = 1; k <= 2; k++) { const m = (CM + k) % 12; if (["lo", "man"].includes(level(fieldSalt(f.site, m, nino)))) { out.push({ i: "drop", t: T("sgSaltSoon")(m + 1), w: 1 }); break } } }
-    const k0 = NX(c, CM)[0]; if ((k0 === "R" || k0 === "U") && c.months[CM][0] !== k0) out.push({ i: "seed", t: T("sgSow") });
-    const best = rank(f).find((y) => !y.no);
-    if (x.clash.length) out.push({ i: "warn", t: T("sgClash")(x.clash.join(", ")), a: "choose", al: T("sgOpen"), w: 1 });
-    else if (best && best.c.id !== c.id) out.push({ i: "star", t: T("sgBetter")(L(best.c.name)), a: "choose", al: T("sgOpen") });
-    if (nino) out.push({ i: "sun", t: T("sgNino") });
-    if (!f.size) out.push({ i: "coin", t: T("sgSize"), a: "editmap", al: T("sgEdit") });
-    const xs = out.slice(0, 5).map((y, i) => ({ ...y, o: i })).sort((p, q) => (q.w || 0) - (p.w || 0) || p.o - q.o); if (sgOpen >= xs.length || sgOpen < 0) sgOpen = 0;
-    const n = xs.length, prev = (sgOpen + n - 1) % n, next = (sgOpen + 1) % n;
-    /* a deck of tip cards: one tip open as a big card, the rest peek out behind it; icons are tabs, arrows flip */
-    return `<section class="dv-sug deck" aria-labelledby="dvSgH" style="--left:${Math.min(2, n - 1)}"><h3 id="dvSgH">${ic("star", 18)}${esc(T("sgH"))}<span class="sg-n">${sgOpen + 1} / ${n}</span></h3>
-      <div class="sg-stack">${xs.map((y, i) => `<div class="sg-p${y.w ? " warn" : ""}" id="dvSgP${i}" role="tabpanel" aria-live="polite" ${i === sgOpen ? "" : "hidden"}><span class="sg-big" aria-hidden="true">${ic(y.i, 30)}</span>${y.w ? `<span class="sg-flag">${esc(T("sgWarn"))}</span>` : ""}<p class="sg-t">${esc(y.t)}</p>${y.a ? `<button type="button" class="btn sg-a" data-dv="${y.a}">${esc(y.al)}${ic("chev", 14)}</button>` : ""}<p class="a-src">${esc(T("sgSrc"))}</p></div>`).join("")}</div>
-      <div class="sg-nav">${n > 1 ? `<button type="button" class="sg-arr" data-dvsg="${prev}" aria-label="${esc(T("sgPrev"))}">${ic("back", 18)}</button>` : ""}
-        <div class="sg-row" role="tablist" aria-labelledby="dvSgH">${xs.map((y, i) => `<button type="button" role="tab" class="sg-c${y.w ? " warn" : ""}${i === sgOpen ? " on" : ""}" data-dvsg="${i}" aria-selected="${i === sgOpen}" aria-controls="dvSgP${i}" aria-label="${esc(y.t)}" title="${esc(y.t)}">${ic(y.i, 18)}</button>`).join("")}</div>
-        ${n > 1 ? `<button type="button" class="sg-arr nx" data-dvsg="${next}" aria-label="${esc(T("sgNext"))}">${ic("chev", 18)}</button>` : ""}</div></section>`;
-  }
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("#dv")) return;
-    const t = e.target.closest("[data-dvtick]"); if (t) { e.stopPropagation(); return tickMonth(t.dataset.dvtick) }
-    const g = e.target.closest("[data-dvsg]"); if (g) { e.stopPropagation(); const box = g.closest(".dv-sug"), fwd = g.classList.contains("nx") || +g.dataset.dvsg > sgOpen; sgOpen = +g.dataset.dvsg;
-      const ref = document.createElement("div"); ref.innerHTML = suggestions(fieldSel()); const nb = ref.firstElementChild; nb.classList.add(fwd ? "flip-f" : "flip-b"); box.replaceWith(nb);
-      const fc = nb.querySelector(g.classList.contains("sg-arr") ? (g.classList.contains("nx") ? ".sg-arr.nx" : ".sg-arr:not(.nx)") : ".sg-c.on"); fc && fc.focus({ preventScroll: true }); return }
-    const b = e.target.closest("[data-dvfb]"); if (b) { e.stopPropagation(); return fbAction(b.dataset.dvfb) }
-    if (e.target.closest("[data-dvrm]")) { e.stopPropagation(); return icsDownload() }
-  }, true);
-
-  /* ================= app shell: Today, Season, Fields, the crop in the field now, and the year simulation =================
-     Bottom bar: Hôm nay · Mùa vụ · (Kế hoạch: the create-plan flow) · Số liệu · Ruộng. Top date bar: play the 12 months week by week.
-     The simulation only changes the date on show; it never saves, ticks months or writes files (Season.real() is used for those). */
   Object.assign(W.vi, {
     demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở khu vực Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
     navLabel: "Các trang", waterW: (w) => `Nước ${w.toLowerCase()}`, navToday: "Hôm nay", navSeason: "Mùa vụ", navPlan: "Kế hoạch", navData: "Số liệu", navFields: "Ruộng", navMore: "Khác", moreDet: "Chi tiết: mưa, sâu bệnh, tiền lời, nhắc việc",
-    moreG1: "Ruộng của tôi", moreG2: "Lập kế hoạch và bản đồ", moreG3: "Về ứng dụng", moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSheet: "Tờ kế hoạch vụ Hè Thu 2027", moreSheetS: "So ba cách làm cho một xã, để in hoặc gửi", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt", moreSetS: "Cỡ chữ, nền sáng hoặc tối, hướng dẫn", moreFb: "Góp ý, báo lỗi", moreFbS: "Gửi tin nhắn Zalo, hoặc mở trang GitHub",
+    moreG1: "Ruộng của tôi", moreG2: "Lập kế hoạch và bản đồ", moreG3: "Về ứng dụng", moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSheet: "Tờ kế hoạch vụ Hè Thu 2027", moreSheetS: "So ba cách làm cho một xã, để in hoặc gửi", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt và nguồn dữ liệu", moreSetS: "Ngôn ngữ, cỡ chữ, nền sáng hoặc tối, số liệu lấy từ đâu", moreFb: "Góp ý, báo lỗi", moreFbS: "Gửi tin nhắn Zalo, hoặc mở trang GitHub",
     clkToday: "Bây giờ", clkNow: "Bây giờ", clkSim: (y) => `Xem trước năm ${y}`, clkPlayS: "Chạy", clkPauseS: "Dừng", clkPlay: (y) => `Chạy thử ${y} năm tới`, clkPause: "Tạm dừng", clkReset: "Về hôm nay", navNeed: "Tạo ruộng trước, rồi lịch mùa vụ sẽ hiện ở đây.", clkOpen: "Xem trước", clkShut: "Thu gọn", clkPrev: "Lùi một tuần", clkNext: "Lật sang tuần sau", clkSlider: (y) => `Kéo để xem thử một ngày trong ${y} năm tới`,
     hzH: "Xem trước bao xa", hzL: (y) => `${y} năm`,
     clkNote: (y2) => `Đang xem thử: không lưu gì. Mưa, nước và độ mặn là trung bình nhiều năm, không phải dự báo.${y2 ? " Năm 2–3 dùng năm điển hình (dự báo El Niño chỉ cho mùa này)." : ""}`,
@@ -780,7 +331,7 @@ const Dash = (() => {
     afterL: (n, d) => `Sau đó: ${n}, bắt đầu ≈ ${d}`, afterRest: (r) => `nghỉ ${r}`, afterNone: "Sau đó: cho ruộng nghỉ", restFrom: (d) => `nghỉ từ ${d}`,
     heroSrc0: "Ngày là ước tính từ lịch vụ và số tuần bạn nhập.", heroSrc: "Ngày là ước tính từ lịch vụ và số tuần bạn nhập. Lúa 90–100 ngày; bón thúc 7–10, 18–22, 38–42 ngày sau sạ; rút nước 7–15 ngày trước gặt (hướng dẫn kỹ thuật).",
     mk: { top1: "Bón thúc lần 1", top2: "Bón thúc lần 2", top3: "Bón thúc lần 3", drain: "Rút nước trước khi gặt" },
-    todoH: "Việc cần làm", seedSrc: "Nguồn của lượng giống và phân:", flSort: "Xếp theo việc gấp: nước mặn trước, rồi ngày gần nhất.", jumpH: "Đến mục", jSalt: "Độ mặn", jMoney: "Tiền lời", jChart: "Mặn và mưa theo tháng", jRank: "Cách trồng khác", jRib: "Lịch 12 tháng", jYrs: "Nhiều năm", dataMore: "Xem thêm số liệu", dataLess: "Ẩn bớt số liệu", flGuess: "tạm tính", hxSim: "Xem trước", flActH: "Làm gì với ruộng này", hxKey: "Vạch trên thanh: bón thúc, rút nước", todoTemp: "Tạm tính theo lịch chung của khu vực, đến khi bà con cho biết ruộng đang ở đâu.", todoNow: (m) => `Tháng ${m}`, todoNext: (m) => `Tháng ${m}`, planL: "Cách trồng",
+    todoH: "Việc cần làm", seedSrc: "Nguồn của lượng giống và phân:", flSort: "Xếp theo việc gấp: nước mặn trước, rồi ngày gần nhất.", jumpH: "Đến mục", jSalt: "Độ mặn", jMoney: "Tiền lời", jChart: "Mặn và mưa theo tháng", jRank: "Cách trồng khác", jRib: "Lịch 12 tháng", jYrs: "Nhiều năm", dataMore: "Xem thêm số liệu", dataLess: "Ẩn bớt số liệu", flGuess: "tạm tính", hxSim: "Xem trước", flActH: "Làm gì với ruộng này", hxKey: "Vạch trên thanh: bón thúc, rút nước", todoTemp: "Tạm tính theo lịch chung của khu vực. Cho biết ruộng đang có gì ở trang Mùa vụ.", todoNow: (m) => `Tháng ${m}`, todoNext: (m) => `Tháng ${m}`, planL: "Cách trồng",
     pestH: "Sâu bệnh tháng này", pestLv: { lo: "Thấp", mid: "Vừa", hi: "Cao" }, pestWord: (l) => `Áp lực sâu bệnh: ${l}`,
     pestWho: { R: "Rầy nâu trên lúa", S: "Bệnh tôm khi trời nóng", U: "Sâu hại cây màu", "-": "Ruộng nghỉ" },
     pestWhy: { R: (t) => `Nhiệt độ trung bình ${t} °C. Rầy nâu phát triển đủ ở 25–30 °C, không lớn được ở 20 °C và 35 °C.`, S: (h) => `${h} ngày từ 35 °C trở lên trong tháng. Không có ngày nào thì vẫn tính mức nền (ước tính của nhóm).`, U: "Chưa có số liệu sâu cây màu theo nhiệt độ, nên tính ở mức cao.", "-": "Không có lúa trong ruộng: vòng đời rầy nâu bị cắt." },
@@ -800,7 +351,7 @@ const Dash = (() => {
     nextOk: (n, mo) => `Vụ sau: ${n}, ${mo}`, nextLate: (n, mo) => `Vụ sau: ${n} sạ muộn ${mo}`, nextWait: (mo, n) => `Vụ sau: chờ đến ${mo} (${n})`, nextNone: "Vụ sau: cho ruộng nghỉ",
     nowSrc: "Lúa thường 90–100 ngày (hướng dẫn kỹ thuật). Ngày thu là ước tính.", nowSrc2: "Ngày thu là ước tính từ số tuần bạn nhập.", nowFree: "Kế hoạch bắt đầu ngay tháng này.",
     nowSave: "Lưu", nowLater: "Để sau", nowSaved: "Đã lưu. Kế hoạch bắt đầu từ hôm nay.", nowEdit: "Sửa vụ đang trồng", acTable: "Bảng tháng", acPrint: "In / lưu", sayL: "Nghe", sayStop: "Dừng nghe", sayNo: "Thiết bị này chưa cài giọng đọc tiếng Việt. Hãy cài giọng đọc trong cài đặt điện thoại.",
-    nowAskH: "Ruộng đang có gì?", nowAskP: "Trả lời 2 câu để kế hoạch bắt đầu đúng từ hôm nay: đang trồng gì, còn bao lâu nữa thu hoạch.", nowAskB: "Trả lời", nowAskH2: "Còn bao lâu nữa thu hoạch?", nowAskP2: (n) => `Bạn đã nhập ruộng đang có ${n}. Cho biết còn mấy tuần để biết ngày thu hoạch; việc cần làm bên dưới tạm theo lịch chung.`, nowNote: (n) => `Ruộng đang có ${n}, nên kế hoạch dưới đây bắt đầu từ lịch chung. Cho biết còn mấy tuần ở trang Hôm nay để có ngày đúng.`,
+    nowAskH: "Ruộng đang có gì?", nowAskP: "Trả lời 2 câu để kế hoạch bắt đầu đúng từ hôm nay: đang trồng gì, còn bao lâu nữa thu hoạch.", nowAskB: "Trả lời", nowAskH2: "Còn bao lâu nữa thu hoạch?", nowAskP2: (n) => `Bạn đã nhập ruộng đang có ${n}. Cho biết còn mấy tuần để biết ngày thu hoạch; việc cần làm bên dưới tạm theo lịch chung.`, nowNote: (n) => `Ruộng đang có ${n}, nên kế hoạch dưới đây bắt đầu từ lịch chung. Cho biết còn mấy tuần ở trang Mùa vụ để có ngày đúng.`,
     nowFlow: "Chưa trả lời thì kế hoạch giả định ruộng đang theo đúng lịch vụ.",
     waitJob: "Chờ vụ sau: không kịp sạ vụ này", waitJobW: { salt: "Chờ: thời điểm này nước thường còn mặn. Đo mặn trước khi gieo", flood: "Chờ nước lũ rút rồi mới gieo" },
     stWhy: { salt: "Chờ nước bớt mặn", flood: "Chờ lũ rút" }, waitWhyW: { salt: (n) => `Nước thường còn quá mặn để gieo ${n}.`, flood: (n) => `Ruộng thường còn ngập: chưa gieo được ${n}.` },
@@ -818,7 +369,7 @@ const Dash = (() => {
   Object.assign(W.en, {
     demoB: "Try a sample field", tourL: "How to use the app", demoP: "A sample field in the Mỹ Xuyên area, with rice 6 weeks from harvest. You can delete it any time.", demoN: "Sample field",
     navLabel: "Pages", waterW: (w) => `${w} water`, navToday: "Today", navSeason: "Season", navPlan: "Plan", navData: "Data", navFields: "Fields", navMore: "More", moreDet: "Details: rain, pests, profit, reminders",
-    moreG1: "My fields", moreG2: "Planning and maps", moreG3: "About the app", moreData: "Field data", moreDataS: "Rain, salt, crop and profit by month", moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreLab: "Plan Lab", moreLabS: "Paint your own 12-month calendar and see its score", moreTools: "Tools", moreToolsS: "Quick estimate, varieties, sources, colours, feedback", moreSheet: "Summer–autumn 2027 sheet", moreSheetS: "Three options for a commune, to print or send", moreSrc: "Data sources", moreSrcS: "Where the numbers come from", moreSet: "Settings", moreSetS: "Text size, light or dark, the guided tour", moreFb: "Feedback and problems", moreFbS: "Send a Zalo message, or open GitHub",
+    moreG1: "My fields", moreG2: "Planning and maps", moreG3: "About the app", moreData: "Field data", moreDataS: "Rain, salt, crop and profit by month", moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreLab: "Plan Lab", moreLabS: "Paint your own 12-month calendar and see its score", moreTools: "Tools", moreToolsS: "Quick estimate, varieties, sources, colours, feedback", moreSheet: "Summer–autumn 2027 sheet", moreSheetS: "Three options for a commune, to print or send", moreSrc: "Data sources", moreSrcS: "Where the numbers come from", moreSet: "Settings and data sources", moreSetS: "Language, text size, light or dark, where the numbers come from", moreFb: "Feedback and problems", moreFbS: "Send a Zalo message, or open GitHub",
     clkToday: "Now", clkNow: "Now", clkSim: (y) => `Preview · year ${y}`, clkPlayS: "Play", clkPauseS: "Pause", clkPlay: (y) => `Play the next ${y} year${y > 1 ? "s" : ""}`, clkPause: "Pause", clkReset: "Back to today", navNeed: "Create a field first. Then your season plan shows here.", clkOpen: "Look ahead", clkShut: "Close", clkPrev: "Back one week", clkNext: "Flip to next week", clkSlider: (y) => `Drag to preview a day in the next ${y} year${y > 1 ? "s" : ""}`,
     hzH: "How far to preview", hzL: (y) => `${y} yr`,
     clkNote: (y2) => `Preview only: nothing is saved. Rain, water and salt are long-term averages, not a forecast.${y2 ? " Years 2–3 use the typical year (the El Niño outlook covers this season only)." : ""}`,
@@ -827,7 +378,7 @@ const Dash = (() => {
     afterL: (n, d) => `Then: ${n}, starting ≈ ${d}`, afterRest: (r) => `rest ${r}`, afterNone: "Then: the field rests", restFrom: (d) => `rest from ${d}`,
     heroSrc0: "Dates are estimates from the crop calendar and the weeks you entered.", heroSrc: "Dates are estimates from the crop calendar and the weeks you entered. Rice takes 90–100 days; top-dress at 7–10, 18–22 and 38–42 days after sowing; drain 7–15 days before harvest (technical guide).",
     mk: { top1: "First top-dressing", top2: "Second top-dressing", top3: "Third top-dressing", drain: "Drain before harvest" },
-    todoH: "What to do", seedSrc: "Source of the seed and fertiliser amounts:", flSort: "Most urgent first: salty water, then the nearest date.", jumpH: "Jump to", jSalt: "Salt", jMoney: "Profit", jChart: "Salt and rain by month", jRank: "Other plans", jRib: "12-month calendar", jYrs: "Several years", dataMore: "Show more figures", dataLess: "Show fewer figures", flGuess: "rough guess", hxSim: "Preview", flActH: "What to do with this field", hxKey: "Marks on the bar: top-dressing, draining", todoTemp: "A rough guess from the area's usual calendar, until you tell us where the field is now.", todoNow: (m) => MLONG(m - 1), todoNext: (m) => MLONG(m - 1), planL: "Rotation",
+    todoH: "What to do", seedSrc: "Source of the seed and fertiliser amounts:", flSort: "Most urgent first: salty water, then the nearest date.", jumpH: "Jump to", jSalt: "Salt", jMoney: "Profit", jChart: "Salt and rain by month", jRank: "Other plans", jRib: "12-month calendar", jYrs: "Several years", dataMore: "Show more figures", dataLess: "Show fewer figures", flGuess: "rough guess", hxSim: "Preview", flActH: "What to do with this field", hxKey: "Marks on the bar: top-dressing, draining", todoTemp: "A rough guess from the area's usual calendar. Tell us what is in the field on the Season page.", todoNow: (m) => MLONG(m - 1), todoNext: (m) => MLONG(m - 1), planL: "Rotation",
     pestH: "Pests this month", pestLv: { lo: "Low", mid: "Medium", hi: "High" }, pestWord: (l) => `Pest pressure: ${l}`,
     pestWho: { R: "Brown planthopper on rice", S: "Shrimp disease in hot spells", U: "Upland crop pests", "-": "Field resting" },
     pestWhy: { R: (t) => `Mean temperature ${t} °C. Brown planthoppers develop fully at 25–30 °C and fail to grow at 20 °C and 35 °C.`, S: (h) => `${h} days at or above 35 °C this month. With none, a base level still counts (team estimate).`, U: "No temperature data for upland pests yet, so it counts as high.", "-": "No rice in the field: the brown planthopper cycle is broken." },
@@ -847,7 +398,7 @@ const Dash = (() => {
     nextOk: (n, mo) => `Next: ${n}, ${mo}`, nextLate: (n, mo) => `Next: ${n} sown late, ${mo}`, nextWait: (mo, n) => `Next: wait until ${mo} (${n})`, nextNone: "Next: the field rests",
     nowSrc: "Rice usually takes 90–100 days (technical guide). Harvest dates are estimates.", nowSrc2: "Harvest date is an estimate from the weeks you entered.", nowFree: "The plan starts this month.",
     nowSave: "Save", nowLater: "Later", nowSaved: "Saved. The plan now starts today.", nowEdit: "Edit the crop in the field", acTable: "Month table", acPrint: "Print / save", sayL: "Listen", sayStop: "Stop", sayNo: "This device has no voice for this language. Add one in the phone settings.",
-    nowAskH: "What is in your field?", nowAskP: "Answer 2 questions so the plan starts from today: what grows now, and how long until harvest.", nowAskB: "Answer", nowAskH2: "How long until harvest?", nowAskP2: (n) => `You entered ${n} in the field now. Tell us the weeks left to get the harvest date; the to-do list below follows the general calendar for now.`, nowNote: (n) => `The field has ${n} now, so the plan below starts from the general calendar. Tell us the weeks left on Today for exact dates.`,
+    nowAskH: "What is in your field?", nowAskP: "Answer 2 questions so the plan starts from today: what grows now, and how long until harvest.", nowAskB: "Answer", nowAskH2: "How long until harvest?", nowAskP2: (n) => `You entered ${n} in the field now. Tell us the weeks left to get the harvest date; the to-do list below follows the general calendar for now.`, nowNote: (n) => `The field has ${n} now, so the plan below starts from the general calendar. Tell us the weeks left on Season for exact dates.`,
     nowFlow: "If you skip this, the plan assumes the field follows the usual crop calendar.",
     waitJob: "Wait for the next season: too late to sow this one", waitJobW: { salt: "Wait: the water is usually still salty. Test it before sowing", flood: "Wait for the flood to pass before sowing" },
     stWhy: { salt: "Wait for fresher water", flood: "Wait for the flood to pass" }, waitWhyW: { salt: (n) => `The water is usually still too salty to sow ${n}.`, flood: (n) => `The land usually floods: too early for ${n}.` },
@@ -938,91 +489,17 @@ const Dash = (() => {
     if (b.closest("#nowCrop")) { flowNow = nwApply(flowNow, b); paintFlowNow(b.id) }
   });
 
-  /* ---------- Today ---------- */
-  /* a small drawn paddy at the top of the crop card: the sky follows this month's rain (CHIRPS) against crop need (ERA5),
-     the water turns amber in salty months (estimate), and the plants grow with the season (seedling → tillers → panicle → ripe) */
-  function scene(k, frac, wet, salty) {
-    const W = 640, G = 84, n = 18, out = [], fx = (v) => v.toFixed(1);
-    const sky = wet ? `<g class="sc-cloud"><path d="M422 30a12 12 0 0 1 23-4 9 9 0 0 1 15 7h1a7 7 0 0 1 0 14h-38a9 9 0 0 1-1-17z"/>${[0, 1, 2, 3].map((i) => `<path class="sc-drop" style="--d:${i * .35}s" d="M${430 + i * 9} 52l-2 6"/>`).join("")}</g>`
-      : `<g class="sc-sun"><circle cx="440" cy="30" r="11"/>${[...Array(8)].map((_, i) => { const a = (i * Math.PI) / 4; return `<path d="M${fx(440 + 15 * Math.cos(a))} ${fx(30 + 15 * Math.sin(a))}L${fx(440 + 20 * Math.cos(a))} ${fx(30 + 20 * Math.sin(a))}"/>` }).join("")}</g>`;
-    for (let i = 0; i < n; i++) {
-      const x = 14 + i * ((W - 28) / (n - 1)), d = `style="--d:${(i % 4) * .4}s"`, j = (i % 3) - 1;
-      if (k === "R") {
-        /* a rice clump: blades arch outward and droop at the tips; panicles bend over as the grain fills */
-        const g = Math.min(1, frac), h = (10 + g * 40) * (.9 + .1 * ((i * 7) % 3)), ripe = frac >= .8, nb = g < .25 ? 3 : 5, sp = 5 + g * 9, cls = ripe ? "sc-pl ripe" : "sc-pl";
-        let p = ""; for (let b = 0; b < nb; b++) { const t = (b - (nb - 1) / 2) / ((nb - 1) / 2 || 1), dx = t * sp, tip = h * (1 - .28 * Math.abs(t));
-          p += `<path d="M${fx(x)} ${G}C${fx(x + dx * .15)} ${fx(G - h * .55)} ${fx(x + dx * .55)} ${fx(G - h * .95)} ${fx(x + dx)} ${fx(G - tip)}"/>` }
-        if (frac >= .55) { const bend = ripe ? 9 : 5, top = G - h * 1.02; p += `<path class="sc-pan" d="M${fx(x)} ${fx(G - h * .45)}C${fx(x)} ${fx(top)} ${fx(x + bend * .6)} ${fx(top - 3)} ${fx(x + bend)} ${fx(top + (ripe ? 9 : 4))}"/>` }
-        out.push(`<g class="${cls}" ${d}>${p}</g>`);
-      } else if (k === "U") { const r = 3 + Math.min(1, frac) * 9;
-        out.push(`<g class="sc-pl" ${d}><path d="M${fx(x)} ${G}v${fx(-r)}"/><circle class="sc-bush" cx="${fx(x)}" cy="${fx(G - r - r * .6)}" r="${fx(r)}"/>${frac > .7 ? `<circle class="sc-fruit" cx="${fx(x + r * .4)}" cy="${fx(G - r - r * .3)}" r="2.2"/>` : ""}</g>`);
-      } else if (k === "S") { if (i % 2) out.push(`<path class="sc-shrimp" ${d} d="M${fx(x - 6)} ${G - 4 + j * 2}q6 -7 12 0q-4 4 -9 2"/>`) }
-      else out.push(`<path class="sc-stub" d="M${fx(x - 3)} ${G}l1 -5M${fx(x)} ${G}v-6M${fx(x + 3)} ${G}l-1 -5"/>`);
-    }
-    const back = k === "R" ? [...Array(24)].map((_, i) => { const x = 6 + i * 27 + (i % 2) * 6, h = (6 + Math.min(1, frac) * 22) * (.85 + .15 * (i % 3)), sp = 3 + Math.min(1, frac) * 5;
-      return `<path d="M${fx(x)} ${G - 7}c${fx(-sp * .2)} ${fx(-h * .6)} ${fx(-sp * .6)} ${fx(-h * .9)} ${fx(-sp)} ${fx(-h * .85)}M${fx(x)} ${G - 7}c0 ${fx(-h * .6)} 0 ${fx(-h * .9)} 1 ${fx(-h)}M${fx(x)} ${G - 7}c${fx(sp * .2)} ${fx(-h * .6)} ${fx(sp * .6)} ${fx(-h * .9)} ${fx(sp)} ${fx(-h * .85)}"/>` }).join("") : "";
-    const water = k === "R" || k === "S" ? `<path class="sc-water${salty ? " salty" : ""}" d="M0 ${G - (k === "S" ? 16 : 6)}q20 -3 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V${G + 4}H0z"/>` : "";
-    return `<svg class="hx-scene${wet ? " wet" : " dry"}" viewBox="0 0 ${W} 104" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-      <rect class="sc-sky" width="${W}" height="104"/>${sky}<path class="sc-hill" d="M0 70q130 -18 270 -6t370 -10V104H0z"/>${back ? `<g class="sc-back${frac >= .8 ? " ripe" : ""}">${back}</g>` : ""}${water}${k === "S" ? out.join("") : ""}
-      <path class="sc-soil" d="M0 ${G}q160 -3 320 0t320 0V104H0z"/>${k === "S" ? "" : out.join("")}</svg>`;
-  }
-  const sceneFor = (f, c, k, frac) => { const s = siteOf(f.site), nino = isNino(f), m = CM, ra = (nino && s.el && s.el.rain) || s.rain || [], ea = (nino && s.el && s.el.et0) || s.et0 || [];
-    return scene(k, frac, ra[m] != null && ea[m] != null ? ra[m] >= ea[m] : true, level(fieldSalt(f.site, m, nino)) === "man") };
-  let ttsApi = null; if (window.claude && claude.use) { try { claude.use("tts").then((x) => { ttsApi = x }).catch(() => {}) } catch (e) {} }
-  let heroSay = "";   /* what the hero card reads aloud (the "Nghe" button) */
-  const sayBtn = () => `<button type="button" class="btn hx-edit" data-dv="listen">${ic("speaker", 16)}<span>${esc(T("sayL"))}</span></button>`;
-  function hero(f, c) {
-    const d = Season.now(), a = Season.at(c, d);
-    if (a.run) {
-      const r = a.run, k = r.k, n = runName(c, r.code), mk = Season.marks(r), nx = mk.find((x) => +x.date >= +d), pct = (x) => Math.min(100, Math.max(0, x * 100)).toFixed(1);
-      const ticks = mk.map((x) => `<i class="hx-tk${+x.date <= +d ? " past" : ""}" style="left:${pct((x.date - r.sow) / (r.har - r.sow))}%"></i>`).join("");
-      const after = c.runs.find((x) => +x.sow > +r.har), gapA = r.to + 1, gapB = after ? after.from - 1 : 11;
-      const rest = gapB >= gapA ? T("afterRest")(fRg(c.a0 + gapA, c.a0 + gapB)) : "";
-      const then = after ? T("afterL")((rest ? rest + " → " : "") + runName(c, after.code) + (after.late ? ` (${T("lateTag")})` : ""), fDs(after.sow)) : T("afterNone");
-      const known = !(r.cur && k !== "R");   /* shrimp or an upland crop already in the field: we know when it ends, not when it began */
-      return `<section class="hx hk-${k}" aria-labelledby="hxH">${sceneFor(f, c, k, a.frac)}
-        <div class="hx-hd"><h3 id="hxH"><span class="hx-ic" aria-hidden="true">${ic(KI[k], 20)}</span><span>${esc(n)}</span></h3>${Season.simOn() ? `<span class="hx-sim">${esc(T("hxSim"))}</span>` : ""}${known ? `<span class="hx-pill">${esc(T("dayOf")(Math.min(a.day, r.len), r.len))}</span>` : ""}</div>
-        <p class="hx-big"><b>${a.left}</b><span>${esc(T("daysTo")[k])}</span></p>
-        <div class="hx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${r.len}" aria-valuenow="${Math.min(a.day, r.len)}" aria-label="${esc(n)}: ${a.left} ${esc(T("daysTo")[k])}"><span class="hx-fill" style="width:${pct(a.frac)}%"></span>${ticks}<span class="hx-dot" style="left:${pct(a.frac)}%"></span></div>
-        ${mk.length ? `<p class="hx-key"><i aria-hidden="true"></i>${esc(T("hxKey"))}</p>` : ""}
-        <p class="hx-ends"><span>${esc(known ? T(k === "S" ? "stockA" : "sowA")(fDs(r.sow)) : T("enteredA")(fDs(r.sow)))}</span><span>${esc(T("harA")(fDs(r.har)))}</span></p>
-        <p class="hx-row">${ic("chev", 18)}<span><b>${esc(then)}</b></span></p>
-        ${(heroSay = `${n}. ${a.left} ${T("daysTo")[k]}. ${then}`, sayBtn())}${r.cur ? `<button type="button" class="btn hx-edit" data-dv="nownow">${ic("edit", 16)}<span>${esc(T("nowEdit"))}</span></button>` : ""}
-        <p class="hx-src">${esc(T(k === "R" ? "heroSrc" : "heroSrc0"))}</p></section>`;
-    }
-    const nx = a.next, prev = [...c.runs].reverse().find((x) => +x.har < +d), from = prev ? prev.har : Season.mStart(c.a0), to = nx ? nx.sow : Season.mEnd(c.a0 + 11);
-    const frac = Math.min(1, Math.max(0, (d - from) / (to - from || 1))), pct = (frac * 100).toFixed(1);
-    return `<section class="hx hk-rest" aria-labelledby="hxH">${sceneFor(f, c, "-", 0)}
-      <div class="hx-hd"><h3 id="hxH"><span class="hx-ic" aria-hidden="true">${ic("fallow", 20)}</span><span>${esc(T("heroRest"))}</span></h3></div>
-      ${nx ? `<p class="hx-big"><b>${a.wait}</b><span>${esc(T("daysSow")(nx.k, cropName(c, nx.code)))}</span></p>` : `<p class="hx-big sm"><span>${esc(T("restEnd"))}</span></p>`}
-      <div class="hx-bar" aria-hidden="true"><span class="hx-fill" style="width:${pct}%"></span><span class="hx-dot" style="left:${pct}%"></span></div>
-      <p class="hx-ends"><span>${esc(T("restFrom")(fDs(from)))}</span><span>${nx ? esc(T(nx.k === "S" ? "stockA" : "sowA")(fDs(nx.sow))) : ""}</span></p>
-      ${nx && nx.late ? `<p class="hx-row">${ic("seed", 18)}<span><b>${esc(T("lateSow")(runName(c, nx.code)))}</b></span></p>` : ""}
-      ${(heroSay = `${T("heroRest")}. ${nx ? a.wait + " " + T("daysSow")(nx.k, cropName(c, nx.code)) : T("restEnd")}`, sayBtn())}<p class="hx-src">${esc(T("heroSrc0"))}</p></section>`;
-  }
+  /* ---------- Water ---------- */
   function todo(f, x) {
-    const { c } = x, it = [], nino = x.nino, k0 = c.months[CM][0], k1 = c.months[x.nm][0];
-    const run = Season.valid(f.now) && Season.at(c, Season.now()).run, mk = run && Season.marks(run).find((m) => +m.date >= +Season.now());   /* the next dated job comes first: one list, not one in the hero and one here */
-    const ahead = mk ? Season.absOf(mk.date) - Season.absOf(Season.now()) : null;   /* 0 = dated this month */
-    it.push({ i: KI[k0 === "-" ? "-" : k0], when: T("todoNow")(CM + 1), t: x.job, on: ahead === 0 ? 0 : 1 });
-    it.push({ i: KI[k1 === "-" ? "-" : k1], when: T("todoNext")(x.nm + 1), t: jobAt(c, x.nm) });
-    if (mk) it.splice(Math.min(2, ahead), 0, { i: "cal", when: fDs(mk.date), t: T("mk")[mk.k], on: ahead === 0 ? 1 : 0 });
+    const { c } = x, it = [], nino = x.nino, salty = (m) => ["lo", "man"].includes(level(fieldSalt(f.site, m, nino)));
+    const job = (m, key, t) => it.push({ i: KI[c.months[m][0] === "-" ? "-" : c.months[m][0]], when: T(key)(m + 1), t });
+    job(CM, "todoNow", x.job);
+    if (salty(x.nm)) job(x.nm, "todoNext", jobAt(c, x.nm));
     if (x.lv === "lo" || x.lv === "man") it.push({ i: "drop", t: T("sgSaltNow"), w: 1 });
-    else for (let k = 1; k <= 2; k++) { const m = (CM + k) % 12; if (["lo", "man"].includes(level(fieldSalt(f.site, m, nino)))) { it.push({ i: "drop", t: T("sgSaltSoon")(m + 1), w: 1 }); break } }
+    else { const m = [1, 2].map((k) => (CM + k) % 12).find(salty); if (m != null) it.push({ i: "drop", t: T("sgSaltSoon")(m + 1), w: 1 }) }
     if (x.clash.length) it.push({ i: "warn", t: T("clash")(x.clash), w: 1, a: "choose", al: T("sgOpen") });
     return `<section class="t-card t-todo" aria-labelledby="tTdH"><h3 class="t-k" id="tTdH">${ic("check", 18)}<span>${esc(T("todoH"))}</span></h3>
-      <ul class="t-list">${it.map((y) => `<li class="${y.w ? "w" : ""}${y.on ? " on" : ""}"><span class="t-ti" aria-hidden="true">${ic(y.i, 20)}</span><span class="t-tx">${y.when ? `<small>${esc(y.when)}</small>` : ""}<b>${esc(y.t)}</b>${y.a ? `<button type="button" class="dv-link" data-dv="${y.a}">${esc(y.al)}${ic("chev", 14)}</button>` : ""}</span></li>`).join("")}</ul>${Season.valid(f.now) ? "" : `<p class="t-note">${esc(T("todoTemp"))}</p>`}</section>`;
-  }
-  function tiles(f, x) {
-    const { s, nino } = x, m = CM, rainA = (nino && s.el && s.el.rain) || s.rain || [], et0A = (nino && s.el && s.el.et0) || s.et0 || [], nd = (nino && s.el && s.el.ndvi) || s.ndvi || [];
-    const r = rainA[m], e = et0A[m], g = nd[m], short = e != null && r != null ? Math.round(e - r) : null;
-    const meter = (p, cls) => `<span class="t-meter ${cls}" aria-hidden="true"><i style="width:${Math.round(Math.min(1, Math.max(0, p)) * 100)}%"></i></span>`;
-    const tl = (ico, h, v, u, sub, src, cls, mt) => `<div class="t-tile ${cls || ""}"><span class="t-th"><span class="t-tic" aria-hidden="true">${ic(ico, 14)}</span>${esc(h)}</span><b class="t-tv">${v}<small>${esc(u)}</small></b>${mt || ""}<span class="t-ts">${esc(sub)}</span><span class="t-src">${esc(src)}</span></div>`;
-    return `<section class="t-card t-tiles" aria-labelledby="tTlH"><h3 class="t-k" id="tTlH">${ic("drop", 18)}<span>${esc(T("tilesH"))} · ${esc(MLONG(m))}</span></h3>
-      <div class="t-grid">${r != null ? tl("drop", T("tRain"), big(r), "mm", short > 0 ? T("tShort")(short) : T("tOk"), T("tFrom") + T("tSrcR"), short > 0 ? "tc-dry" : "tc-wet", meter(e ? r / e : 1, "m-rain")) : ""}
-        ${e != null ? tl("sun", T("tNeed"), big(e), "mm", T("tEt"), T("tFrom") + T("tSrcE"), "tc-need", meter(1, "m-sun")) : ""}
-        ${g != null ? tl("rice", T("tGreen"), nf(g, 2), "", T("tNd"), T("tFrom") + T(s.riceLand ? "tSrcGc" : "tSrcG"), "tc-green", meter(g, "m-green")) : ""}</div>
-      <p class="t-note">${esc(T("tAvg")(nino))}</p></section>`;
+      <ul class="t-list">${it.map((y) => `<li class="${y.w ? "w" : ""}"><span class="t-ti" aria-hidden="true">${ic(y.i, 20)}</span><span class="t-tx">${y.when ? `<small>${esc(y.when)}</small>` : ""}<b>${esc(y.t)}</b>${y.a ? `<button type="button" class="dv-link" data-dv="${y.a}">${esc(y.al)}${ic("chev", 14)}</button>` : ""}</span></li>`).join("")}</ul>${Season.valid(f.now) ? "" : `<p class="t-note">${esc(T("todoTemp"))}</p>`}</section>`;
   }
   /* pests: Score.monthPest (score.js, checked against build.py), on the plan window, plus the numbers its text names */
   function pestAt(f, k, m) {
@@ -1034,28 +511,6 @@ const Dash = (() => {
     return { p, k: k === "U" ? "U" : "-" };
   }
   const pestLv = (p) => (p >= 0.67 ? "hi" : p >= 0.34 ? "mid" : "lo");
-  function pestCard(f, x) {
-    const { c } = x, cells = c.cells || [], k0 = (c.months[CM] || "-")[0], now = pestAt(f, k0, CM);
-    if (!now) return "";
-    const lv = pestLv(now.p), why = T("pestWhy")[now.k], whyT = typeof why === "function" ? (now.k === "R" ? why(nf(now.t, 1)) : why(nf(now.h))) : why;
-    const bars = cells.map((cl, i) => { const q = pestAt(f, cl.code[0], cl.m) || { p: 0 }, l = pestLv(q.p);
-      return `<span class="pb pl-${cl.code === "-" ? "rest" : l}${i === 0 ? " now" : ""}" title="${esc(MS()[cl.m])}: ${esc(T("pestLv")[l])}"><i style="height:${Math.max(6, Math.round(q.p * 100))}%"></i><small>${esc(MS()[cl.m])}</small></span>` }).join("");
-    const brk = cells.filter((cl) => cl.code === "-" || "SU".includes(cl.code[0])).length, sc = c.scores && c.scores.pests;
-    return `<section class="t-card t-pest pl-${lv}" aria-labelledby="tPsH"><h3 class="t-k" id="tPsH">${ic("bug", 18)}<span>${esc(T("pestH"))} · ${esc(MLONG(CM))}</span></h3>
-      <div class="ps-now"><span class="ps-ic" aria-hidden="true">${ic(KI[now.k] || "bug", 30)}</span><div><b class="ps-lv">${esc(T("pestLv")[lv])}</b><span class="ps-who">${esc(T("pestWho")[now.k])}</span></div>
-        <span class="ps-gauge" role="img" aria-label="${esc(T("pestWord")(T("pestLv")[lv]))}"><i class="g-lo"></i><i class="g-mid"></i><i class="g-hi"></i></span></div>
-      <p class="ps-why">${esc(whyT)}</p>
-      <div class="ps-yr"><span class="ps-yh">${esc(T("pestYr"))}</span><div class="ps-bars" aria-hidden="true">${bars}</div><small class="a-mut">${esc(T("pestThr"))}</small></div>
-      ${sc != null || brk ? `<p class="ps-sc">${sc != null ? `<b>${esc(T("pestScore")(nf(sc, 1)))}</b>` : ""}${brk ? `<span>${esc(T("pestBreak")(brk))}</span>` : ""}</p>` : ""}
-      <p class="t-note">${esc(T(isNino(f) ? "pestSrcN" : "pestSrc"))}</p></section>`;
-  }
-  function moneyCard(f, x) {
-    const mon = shownMoney(f, x), two = mon && moneyYears(f, x);
-    return `<div class="s-card s-money"><h3 class="s-k">${ic("coin", 18)}${esc(T("moneyH"))}</h3>
-      ${mon ? `<div class="s-row"><span class="s-coin" aria-hidden="true">${ic("coin", 46)}</span><div><b class="s-num">${mon.per}</b><span class="s-unit">${esc(T("perHa"))}</span></div></div>${two ? two.map((t) => `<span class="s-sub s-yr">${esc(t)}</span>`).join("") : mon.tot ? `<span class="s-sub">${esc(mon.tot)}</span>` : ""}` : `<span class="s-sub">${esc(T("noMoney"))}</span>`}
-      ${(p => p ? `<span class="s-sub">${esc(L(p))}</span>` : "")(Ahead.price())}
-      <small>${esc(srcM("moneySrcS"))}</small></div>`;
-  }
   /* Salt on Today and behind a shared link. n = Ahead.now(site): a current bulletin gives its own card; otherwise the usual-month estimate, with the reason and any province forecast. */
   const provLine = (p) => p ? `<p class="s-sub"><b>${esc(T("saltProv"))}:</b> ${esc(L(p))}</p><small><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src)}</a></small>` : "";
   const olderLines = (n) => ((n && n.older) || []).map((o) => `<p class="s-sub">${esc(L(o.text))}</p><small><a href="${esc(o.src.url)}" target="_blank" rel="noopener">${esc(o.src.name)}</a></small>`).join("");
@@ -1073,10 +528,8 @@ const Dash = (() => {
       const card = el.closest(".s-salt"), nino = !!el.dataset.nino;
       card.className = card.className.replace(/\blv-\w+/, "lv-" + waterNow(id, nino).cls); el.outerHTML = saltFace(id, nino);
     });
-    const f = fieldSel(), todoEl = $(".t-page .t-todo"), chip = $(".t-page .t-stat"); if (!f || f.site !== id || !todoEl) return;
-    const x = facts(f);
-    if (chip) { chip.className = "t-stat lv-" + x.w.cls; chip.innerHTML = `<i aria-hidden="true"></i>${esc(waterWords(x.w))}` }
-    todoEl.outerHTML = todo(f, x);
+    const f = fieldSel(), todoEl = $(".t-page .t-todo"); if (!f || f.site !== id || !todoEl) return;
+    todoEl.outerHTML = todo(f, facts(f));
   }
   /* the farmer's own salt-pen reading, kept on this phone for the day: shown beside the sourced rice limits, never as a take / don't take verdict */
   const wcNum = (raw) => (/^\d+([.,]\d*)?$/.test(raw.trim()) ? +raw.trim().replace(",", ".") : null);
@@ -1147,20 +600,12 @@ const Dash = (() => {
   }
   const reapedCard = (f) => (reaped(f.now) ? `<section class="t-card t-ask" aria-labelledby="tRpH"><span class="t-aki" aria-hidden="true">${ic("basket", 28)}</span><div><h3 id="tRpH">${esc(T("reapedH"))}</h3><p>${esc(T("reapedP")(fD(Season.harvestOf(f.now))))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>` : "");
-  function todayPage(f) {
-    const x = facts(f), { c } = x;
-    const fk = formKind(f), ask = Season.valid(f.now) ? "" : `<section class="t-card t-ask" aria-labelledby="tAkH"><span class="t-aki" aria-hidden="true">${ic("rice", 28)}</span><div><h3 id="tAkH">${esc(fk ? T("nowAskH2") : T("nowAskH"))}</h3><p>${esc(fk ? T("nowAskP2")(T("nowK")[fk].toLowerCase()) : T("nowAskP"))}</p></div>
-      <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>`;
-    /* salt goes above the crop card while there is a bulletin or it is salt season (n, and not just an older reading), and keeps its old place otherwise */
-    const n = Ahead.now(f.site), on = n && n.state === "on", salt = on ? bulletinSalt(f.site, n, x.nino) : usualSalt(x.s, x.nino, x.sl.txt, n);
-    return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navToday"))}</h2>
-      <div class="t-chips"><button type="button" class="t-field" data-dv="fields" aria-label="${esc(f.name)}, ${esc(f.size ? haS(f.size) + " ha" : short(x.s))}"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
-        ${on ? "" : `<span class="t-stat lv-${x.w.cls}"><i aria-hidden="true"></i>${esc(waterWords(x.w))}</span>`}</div>
-      <p class="t-plan"><span>${esc(T("planL"))}:</span> <b>${esc(L(c.name))}</b></p>
-      ${salt}${planNo(f)}${floodWarn(f)}${ask}${reapedCard(f)}${nextLine(f, c)}<div class="t-cols">${ask ? "" : hero(f, c)}${todo(f, x)}
-      <details class="fold t-moref"${Folds.attrs("today")}><summary>${esc(T("moreDet"))}</summary><div class="t-more">${tiles(f, x)}${aheadCard(f)}${pestCard(f, x)}${remindCard(f)}${moneyCard(f, x)}
-      <button type="button" class="s-card s-cal" data-dv="season"><span class="s-k">${ic("cal", 18)}${esc(T("ribbonH"))}</span>${ribbon(f, c)}<span class="dv-more">${esc(T("tapPlan"))} ${ic("chev", 14)}</span></button></div></details></div>
-      <p class="sd-note s-ask">${esc(T("ask"))}</p></div>`;
+  function waterPage(f) {
+    const x = facts(f), { c } = x, n = Ahead.now(f.site);
+    const salt = n && n.state === "on" ? bulletinSalt(f.site, n, x.nino) : usualSalt(x.s, x.nino, x.sl.txt, n);
+    return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navWater"))}</h2>
+      <button type="button" class="t-fline" data-dv="fields"><b>${esc(f.name)}</b> · ${esc(short(x.s))}${ic("chev", 14)}</button>
+      ${salt}${planNo(f)}${floodWarn(f)}${nextLine(f, c)}${todo(f, x)}</div>`;
   }
 
   /* ---------- the next crop in the farmer's plan: when to sow it, and what if that fails ---------- */
@@ -1192,12 +637,19 @@ const Dash = (() => {
     }
     return `<section class="t-card t-next" aria-labelledby="nxH"><h3 class="t-k" id="nxH">${ic(KI[w.k], 18)}<span>${esc(T("nxK"))}: ${esc(nextName(c, w))}</span></h3>${body}</section>`;
   }
-  /* one line on Today from 30 days before the first sowing month (the planned one when none is safe) until the last one is over */
+  /* when to sow the next crop, in one sentence; the whole card opens from it */
+  function sowText(f, c) {
+    const w = c.sow, n = nextName(c, w), shrimp = w.k === "S";
+    if (w.from == null) return `${cap(n)}: ${T("nxNone")}`;
+    if (noSalt(f.site) && !shrimp) return T("nxLineNoSalt")(n);
+    return `${T(shrimp ? "rmStock" : "rmSow")} ${n}: ${sowRange(w)}${shrimp || inland(f.site) ? "." : T("onlyFresh")}`;
+  }
+  const sowBtn = (f, c, cls) => `<button type="button" class="btn t-wide ${cls}" data-dv="sow">${ic("seed", 18)}<span>${esc(sowText(f, c))}</span></button>`;
+  /* on Water from 30 days before the first sowing month (the planned one when none is safe) until the last one is over */
   function nextLine(f, c) {
     const w = c.sow, d = Season.now();
     if (!w || Season.days(d, Season.mStart(w.from ?? w.planned)) > 30 || d > Season.mEnd(w.to ?? w.latest)) return "";
-    const t = T(w.k === "S" ? "rmStock" : "rmSow"), n = nextName(c, w);
-    return `<button type="button" class="btn t-wide t-nxl" data-dv="season">${ic("seed", 18)}<span>${esc(w.from == null ? `${cap(n)}: ${T("nxNone")}` : noSalt(f.site) && w.k !== "S" ? T("nxLineNoSalt")(n) : `${t} ${n}: ${sowRange(w)}.${w.k === "S" || inland(f.site) ? "" : " " + T("nxTestShort")}`)}</span></button>`;
+    return sowBtn(f, c, "t-nxl");
   }
 
   /* a measured or typed salty reading is said on Season as well, so it never reads calmer than Today */
@@ -1214,21 +666,20 @@ const Dash = (() => {
       const a = c.a0 + g.from, b = c.a0 + g.to, stt = b < ni ? "done" : a <= ni ? "now" : "next", k = g.code === "-" ? "rest" : g.code[0];
       const r = g.code !== "-" && c.runs.find((y) => y.from === g.from), why = c.cells[g.from].why, name = g.code === "-" ? (why ? T("stWhy")[why] : T(g.src === "wait" ? "stWait" : "stRest")) : runName(c, g.code);
       const sm = []; for (let i = g.from; i <= g.to; i++) { const m = c.cells[i].m; if ((k === "R" || k === "U") && level(fieldSalt(f.site, m, nino)) === "man") sm.push(MNUM(m)) }
-      const det = r ? `${esc(T(k === "S" ? "stockA" : "sowA")(fDs(r.sow)))} · ${esc(T("harA")(fDs(r.har)))}` : g.src === "wait" && g.miss ? esc(why ? T("waitWhyW")[why](cropName(c, g.miss)) : T("waitWhy")(cropName(c, g.miss))) : "";
+      const det = !r && g.src === "wait" && g.miss ? esc(why ? T("waitWhyW")[why](cropName(c, g.miss)) : T("waitWhy")(cropName(c, g.miss))) : "";
       return `<li class="ss-st st-${stt} ssk-${k}"><span class="ss-dot" aria-hidden="true">${stt === "done" ? ic("check", 16) : ic(KI[g.code === "-" ? "-" : g.code[0]], 16)}</span>
         <button type="button" class="ss-card" data-dvm="${c.cells[g.from].m}"><span class="ss-l1"><b>${esc(name)}</b>${stt === "next" ? "" : `<span class="ss-tag">${esc(T(stt === "done" ? "stDone" : g.src === "now" && reaped(f.now) ? "reapedH" : "stNow"))}</span>`}</span>
           <span class="ss-when">${esc(fRg(a, b))}</span>${det ? `<span class="ss-det">${det}</span>` : ""}
           ${(r && r.late) || sm.length ? `<span class="ss-tags">${r && r.late ? `<em class="late">${esc(T("lateTag"))}</em>` : ""}${sm.length ? `<em class="salt">${ic("warn", 12)}${esc(T("saltTag")(sm.join(", ")))}</em>` : ""}</span>` : ""}</button></li>`;
     }).join("");
+    const ahead = aheadText(f);
     return `<div class="t-page">
       <header class="ss-hd"><p class="sd-eyebrow">${esc(f.name)} · ${esc(short(siteOf(f.site)))}</p><h2 id="dvH" class="ss-h">${esc(T("seasH"))}</h2><p class="ss-sub"><b>${esc(L(c.name))}</b> · ${esc(fRg(c.a0, c.a0 + 11))}</p></header>
-      ${reapedCard(f)}${seasonSalt(f, c, nino)}${nextCard(f, c)}
-      <p class="sd-note">${esc(T("seasTap"))}</p>
+      ${reapedCard(f)}${seasonSalt(f, c, nino)}${c.sow ? sowBtn(f, c, "t-sow") : ""}
       <ol class="ss-tl">${rows}</ol>
+      <button type="button" class="btn t-wide" data-dv="compare">${ic("swap", 18)}<span>${esc(T("compare"))}</span></button>
       ${Season.valid(f.now) ? "" : `<button type="button" class="btn gold t-wide" data-dv="nownow">${ic("rice", 18)}<span>${esc(formKind(f) ? T("nowAskH2") : T("nowAskH"))}</span></button>`}
-      <div class="t-acts g3"><button type="button" class="btn" data-dv="plan">${ic("cal", 18)}<span>${esc(T("acTable"))}</span></button>
-        <button type="button" class="btn" data-dv="choose">${ic("swap", 18)}<span>${esc(T("change"))}</span></button>
-        <button type="button" class="btn" data-dv="paper">${ic("print", 18)}<span>${esc(T("acPrint"))}</span></button></div>
+      ${ahead ? `<details class="fold s-ahead"${Folds.attrs("season")}><summary>${esc(T("aheadH"))}</summary>${ahead}<small>${esc(aheadSrc(f))}</small></details>` : ""}
       <p class="sd-src">${esc(T("est"))}</p></div>`;
   }
 
@@ -1261,155 +712,52 @@ const Dash = (() => {
   const feedbackUrl = () => { const f = fieldSel(), vi = lang() === "vi",
     body = (vi ? "Bạn muốn nói gì về ứng dụng? (viết tiếng Việt hoặc tiếng Anh đều được)\n\n\n---\nKhu vực: " : "What would you like to tell us? (Vietnamese or English)\n\n\n---\nArea: ") + (f ? f.site : "-") + "\nData: " + (typeof SITES_JSON !== "undefined" && SITES_JSON.generated || "");
     return "https://github.com/kp712/mekong_luclonghoi/issues/new?title=" + encodeURIComponent(vi ? "Góp ý về ứng dụng" : "App feedback") + "&body=" + encodeURIComponent(body) };
-  function morePage(f) {
-    const row = (act, i, k, extra = "") => `<li><button type="button" class="fl-it"${act ? ` data-dv="${act}"` : ""}${extra}>${ic(i, 22)}<span class="fl-tx"><b>${esc(T(k))}</b><small>${esc(T(k + "S"))}</small></span>${ic("chev", 16)}</button></li>`;
+  function morePage() {
+    const row = (act, i, k) => `<li><button type="button" class="fl-it" data-dv="${act}">${ic(i, 22)}<span class="fl-tx"><b>${esc(T(k))}</b><small>${esc(T(k + "S"))}</small></span>${ic("chev", 16)}</button></li>`;
     return `<div class="t-page"><header class="ss-hd"><h2 id="dvH" class="ss-h">${esc(T("navMore"))}</h2></header>
-      <h3 class="ml-g">${esc(T("moreG1"))}</h3><ul class="fl-list">${f ? row("data", "chart", "moreData") : ""}${row("fields", "pin", "moreFields")}</ul>
-      <h3 class="ml-g">${esc(T("moreG2"))}</h3><ul class="fl-list">${row("areamap", "map", "moreMap")}${f ? row("maplab", "edit", "moreLab") : ""}${Sheet.on() ? row("officer", "print", "moreSheet") : ""}${row("tools", "tool", "moreTools")}</ul>
-      <h3 class="ml-g">${esc(T("moreG3"))}</h3><ul class="fl-list">${row("", "doc", "moreSrc", ' data-open="sources"')}${row("settings", "gear", "moreSet")}${row("feedback", "chat", "moreFb")}</ul></div>`;
+      <ul class="fl-list">${row("fields", "pin", "moreFields")}${row("areamap", "map", "moreMap")}${Sheet.on() ? row("officer", "print", "moreSheet") : ""}${row("settings", "gear", "moreSet")}${row("feedback", "chat", "moreFb")}</ul></div>`;
   }
 
-  /* ---------- top date bar + bottom bar (made once; only their text and state change) ---------- */
-  const NAV = [["dash", "navToday", "home"], ["season", "navSeason", "cal"], ["plan+", "navPlan", "plus"], ["more", "navMore", "more"]];
-  const navOf = (v) => (v === "plan" ? "season" : v === "data" || v === "fields" ? "more" : v);
+  /* ---------- bottom bar (made once; only its text and state change) ---------- */
+  const NAV = [["dash", "navWater", "drop"], ["season", "navSeason", "cal"], ["more", "navMore", "more"]];
+  const navOf = (v) => (v === "fields" ? "more" : v);
   function paintNav() {
     const nv = $("#dvNav"); if (!nv) return; nv.setAttribute("aria-label", T("navLabel"));
-    if (!nv.firstChild) nv.innerHTML = NAV.map(([v, , i]) => v === "plan+" ? `<button type="button" class="nv-b nv-plan" data-dvnav="${v}"><span class="nv-fab" aria-hidden="true">${ic(i, 26)}</span><span class="nv-l"></span></button>` : `<button type="button" class="nv-b" data-dvnav="${v}"><span class="nv-i" aria-hidden="true">${ic(i, 22)}</span><span class="nv-l"></span></button>`).join("");
+    if (!nv.firstChild) nv.innerHTML = NAV.map(([v, , i]) => `<button type="button" class="nv-b" data-dvnav="${v}"><span class="nv-i" aria-hidden="true">${ic(i, 22)}</span><span class="nv-l"></span></button>`).join("");
     const cur = navOf(view), has = !!fieldSel();
     NAV.forEach(([v, k]) => { const b = nv.querySelector(`[data-dvnav="${v}"]`); b.querySelector(".nv-l").textContent = T(k); if (v === cur) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); b.setAttribute("aria-disabled", !has && v === "season") });   /* stays tappable: the tap says why */
   }
-  const PLAY = '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>', PAUSE = '<path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/>';
-  const hz = () => (st.hz === 3 ? 3 : 1);   /* 1 or 3 years: the 2-year step was a control too many */
-  const hhmm = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-  const wday = (d) => (lang() === "vi" ? ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"][d.getDay()] : d.toLocaleDateString("en-GB", { weekday: "long" }));
-  /* the slider track is the season map itself: one block per month for the chosen 1–3 years, coloured by crop, salt marked */
-  let mapKey = "";
-  function paintMap(f) {
-    const box = $("#ckMap"); if (!box) return; const a0 = Season.absOf(Season.real()), n = 12 * hz(), key = `${f.id}|${f.rot}|${JSON.stringify(f.now || null)}|${n}|${lang()}|${a0}|${f.year}|${f.crop}`;
-    if (key === mapKey) return; mapKey = key;
-    const nino0 = isNino(f);
-    const ws = [...Array(hz())].map((_, y) => Season.windowOf(cardOf(f, y || !nino0 ? "typical" : "elnino"), f.now, Season.mStart(a0 + 12 * y), undefined, sowBlock(f.site, f.dyked, y ? false : nino0)));
-    const sp = Season.span(hz()), t0 = +sp.from, t1 = +sp.to;
-    const pos = (d) => Math.min(100, Math.max(0, ((+d - t0) / (t1 - t0)) * 100));
-    box.innerHTML = [...Array(n)].map((_, i) => { const y = Math.floor(i / 12), x = ws[y].cells[i % 12], k = x.code === "-" ? "rest" : x.code[0];
-      const s0 = Math.max(t0, +Season.mStart(a0 + i)), s1 = Math.min(t1, +Season.mEnd(a0 + i) + Season.DAY), lv = level(fieldSalt(f.site, x.m, y ? false : nino0));
-      return s1 <= s0 ? "" : `<i class="k-${k} s-${lv}${x.m === 0 ? " yr" : ""}" style="left:${pos(s0).toFixed(2)}%;width:${(pos(s1) - pos(s0)).toFixed(2)}%"></i>` }).join("");
-    /* year labels under the strip: the start year at the left, then each 1 January */
-    const yl = [[t0, new Date(t0).getFullYear()]]; for (let i = 1; i < n; i++) if ((a0 + i) % 12 === 0) yl.push([+Season.mStart(a0 + i), Math.floor((a0 + i) / 12)]);
-    if (yl.length > 1 && pos(yl[1][0]) < 16) yl.shift();   /* the start label would touch the next one */
-    /* month marks every third month (1, 4, 7, 10): every month does not fit at 320 */
-    const mb = $("#ckMon"); if (mb) mb.innerHTML = [...Array(n)].map((_, i) => { const m = (a0 + i) % 12; if (m % 3) return ""; const c = (+Season.mStart(a0 + i) + +Season.mEnd(a0 + i)) / 2; return `<b style="left:${pos(Math.min(t1, Math.max(t0, c))).toFixed(2)}%">${lang() === "vi" ? m + 1 : MS()[m].charAt(0)}</b>` }).join("");
-    const yb = $("#ckYrs"); if (yb) yb.innerHTML = yl.map(([t, y]) => `<b style="left:${pos(t).toFixed(2)}%"${pos(t) < 4 ? ' class="first"' : ""}>${y}</b>`).join("");
-  }
-  let ckOpen = false;   /* the clock bar is one line until the farmer asks to look ahead */
-  function paintClock() {
-    const ck = $("#dvClock"); if (!ck) return; const f = fieldSel(); document.body.classList.toggle("dv-noclock", !f || (view !== "dash" && view !== "season")); document.body.classList.toggle("dv-nofield", !f); if (!f) return;
-    const sp = Season.span(hz()), d = Season.now(), rl = Season.real(), on2 = Season.simOn(), pl = Sim.playing();
-    const pb = $("#ckPlay"); pb.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">${pl ? PAUSE : PLAY}</svg><span>${esc(T(pl ? "clkPauseS" : "clkPlayS"))}</span>`; pb.setAttribute("aria-label", pl ? T("clkPause") : T("clkPlay")(hz())); pb.classList.toggle("on", pl);
-    $("#ckDate").textContent = fD(on2 ? d : rl);
-    const pv = $("#ckPrev"), nx = $("#ckNext"); pv.setAttribute("aria-label", T("clkPrev")); nx.setAttribute("aria-label", T("clkNext")); pv.disabled = Sim.week() <= 0; nx.disabled = Sim.week() >= sp.weeks;
-    $("#ckSub").innerHTML = on2 ? `<span class="ck-tag">${esc(T("clkSim")(Season.yearOf() + 1))}</span>` : `<span class="ck-nw">${esc(wday(rl))} · ${hhmm(rl)}</span>`;
-    const rg = $("#ckRange"); rg.max = sp.weeks; rg.value = Sim.week(); rg.setAttribute("aria-label", T("clkSlider")(hz())); rg.setAttribute("aria-valuetext", fD(d)); ck.style.setProperty("--p", `${((Sim.week() / sp.weeks) * 100).toFixed(2)}%`);
-    const open = ckOpen || on2, ob = $("#ckOpen"); ck.classList.toggle("open", open); ob.setAttribute("aria-expanded", open); ob.querySelector("span").textContent = T(open ? "clkShut" : "clkOpen"); ob.hidden = on2;   /* a preview in progress keeps the bar open: "Về hôm nay" closes it */
-    const rs = $("#ckReset"); rs.hidden = !on2; rs.querySelector("span").textContent = T("clkReset");
-    $$("#ckHz [data-hz]").forEach((b) => { b.setAttribute("aria-pressed", +b.dataset.hz === hz()); b.textContent = T("hzL")(+b.dataset.hz) }); $("#ckHz").setAttribute("aria-label", T("hzH"));
-    $("#ckNote").textContent = on2 ? T("clkNote")(Season.yearOf() >= 1) : ""; $("#ckNote").hidden = !on2;
-    ck.classList.toggle("sim", on2); document.body.classList.toggle("dv-sim", on2); paintMap(f);
-  }
-  /* the real clock keeps running: the minutes update, and a new day or month re-draws the page */
+  /* a new day re-draws the page */
   let lastDay = Season.real().toDateString();
-  setInterval(() => { if (!on) return; try { const r = Season.real(); if (r.toDateString() !== lastDay) { lastDay = r.toDateString(); if (!Season.simOn()) { CM = r.getMonth(); render() } } paintClock() } catch (e) {} }, 15000);
-  /* what happens between two dates of the preview: sow, harvest, rice steps, salt coming and going */
-  function eventsIn(f, w, a, b) {
-    const out = [], inR = (x) => +x > +a && +x <= +b, nino = isNino(f);
-    w.runs.forEach((r) => { const n = runName(w, r.code);
-      if (!r.cur && !r.ongoing && inR(r.sow)) { if (r.k !== "S" && level(fieldSalt(f.site, r.sow.getMonth(), nino)) === "man") out.push({ t: T("evSowSalt")(n), i: "warn", p: 3, warn: 1 });
-        else out.push({ t: T(r.k === "S" ? "evStock" : "evSow")(n) + (r.late ? ` (${T("lateTag")})` : ""), i: "seed", p: 2 }) }
-      Season.marks(r).forEach((x) => { if (inR(x.date)) out.push({ t: `${T("mk")[x.k]}: ${n}`, i: "drop", p: 1 }) });
-      if (inR(r.har)) out.push({ t: T("evHar")(n), i: "basket", p: 2 }) });
-    for (let idx = Season.absOf(a) + 1; idx <= Season.absOf(b); idx++) {
-      const m = idx % 12, l0 = level(fieldSalt(f.site, (m + 11) % 12, nino)), l1 = level(fieldSalt(f.site, m, nino)), code = w.months[m];
-      if (l1 === "man" && l0 !== "man" && (code[0] === "R" || code[0] === "U")) out.push({ t: T("evSaltHit")(runName(w, code)), i: "warn", p: 3, warn: 1 });
-      else if (l1 !== "ngot" && l0 === "ngot") out.push({ t: T("evSaltIn"), i: "drop", p: 2 });
-      else if (l1 === "ngot" && l0 !== "ngot") out.push({ t: T("evSaltOut"), i: "drop", p: 1 });
-    }
-    return out.sort((x, y) => y.p - x.p);
-  }
-  let flT = 0;
-  function flash(ev) {
-    const el = $("#ckFlash"); if (!el || !ev.length) return; clearTimeout(flT);
-    el.innerHTML = `${ic(ev[0].i, 16)}<span>${esc(ev[0].t)}${ev.length > 1 ? ` <em>+${ev.length - 1}</em>` : ""}</span>`; el.className = `ck-flash on${ev[0].warn ? " warn" : ""}`;
-    flT = setTimeout(() => el.classList.remove("on"), ev[0].warn ? 5200 : 2600);
-  }
-  const Sim = (() => {
-    let tm = 0, wk = 0;
-    const slow = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches } catch (e) { return false } };
-    const win = () => { const f = fieldSel(); return f ? planOf(f) : null };
-    function to(k, quiet) {
-      const f = fieldSel(), w = win(); if (!w) return null; const sp = Season.span(hz());
-      k = Math.max(0, Math.min(sp.weeks, Math.round(k))); const a = Season.now(); wk = k;
-      Season.set(k ? new Date(+sp.from + k * Season.WEEK) : null);
-      if (quiet) return [];
-      /* across a plan-year line both years' seasons count; the same event is said once */
-      const w2 = win(), seen = new Set(), ev = eventsIn(f, w, a, Season.now()).concat(w2 && w2.a0 !== w.a0 ? eventsIn(f, w2, a, Season.now()) : []).filter((x) => !seen.has(x.t) && seen.add(x.t)).sort((x, y) => y.p - x.p);
-      flash(ev); return ev;
-    }
-    function tick() { if (!win() || wk >= Season.span(hz()).weeks) return stop(); const ev = to(wk + 1); if (ev && ev.some((x) => x.warn)) stop() }
-    /* one week a step; longer previews step a little faster so 3 years still play in about a minute and a half */
-    function play() { if (!win()) return; if (wk >= Season.span(hz()).weeks) to(0, true); clearInterval(tm); tm = setInterval(tick, slow() ? 1500 : [0, 650, 500, 420][hz()]); paintClock() }
-    function stop() { if (tm) { clearInterval(tm); tm = 0 } paintClock() }
-    function reset() { stop(); if (Season.simOn() || wk) { wk = 0; Season.set(null) } const el = $("#ckFlash"); if (el) el.classList.remove("on") }
-    return { to, play, stop, reset, playing: () => !!tm, week: () => wk };
-  })();
-  Season.on((d) => { CM = d.getMonth(); selM = null; if (on) render(); paintClock() });
+  setInterval(() => { if (!on) return; try { const r = Season.real(); if (r.toDateString() !== lastDay) { lastDay = r.toDateString(); CM = r.getMonth(); render() } } catch (e) {} }, 15000);
+  Season.on((d) => { CM = d.getMonth(); if (on) render() });
   document.addEventListener("click", (e) => {
-    if (!e.target.closest) return;
-    const nb = e.target.closest("[data-dvnav]"); if (nb) { const v = nb.dataset.dvnav; if (nb.getAttribute("aria-disabled") === "true") { try { App.toast(T("navNeed")) } catch (x) {} return } Sim.stop(); if (v === "plan+") { const f = fieldSel(); return !f || f.demo ? addField() : toMap(f, true) }   /* the planner knows only saved fields, not the sample */ return go(v) }
-    if (e.target.closest("[data-datamore]")) { dataMore = !dataMore; return render() }
-    const jb = e.target.closest("[data-dvjump]");   /* the Data page's jump row: scroll to a tile, opening what is hidden on a phone (critique 7 F19) */
-    if (jb) {
-      const k = jb.dataset.dvjump, tl = () => (k === "yrs" ? document.getElementById("dvYrsFold") : document.querySelector(`.a-t[data-zoom="${k}"]`));
-      if (!tl() || !tl().offsetParent) { dataMore = true; render() }
-      const el = tl(); if (!el) return; if (k === "yrs") el.open = true;
-      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); el.tabIndex = -1; el.focus({ preventScroll: true }); return
-    }
-    if (e.target.closest("#ckOpen")) { ckOpen = !ckOpen; if (!ckOpen) Sim.stop(); return paintClock() }
-    if (e.target.closest("#ckPlay")) return Sim.playing() ? Sim.stop() : Sim.play();
-    const fl = e.target.closest("#ckPrev, #ckNext"); if (fl) { Sim.stop(); Sim.to(Sim.week() + (fl.id === "ckNext" ? 1 : -1), false); return }
-    if (e.target.closest("#ckReset")) { Sim.reset(); const p = $("#ckPlay"); p && p.focus(); return }
-    const hb = e.target.closest("#ckHz [data-hz]"); if (hb) { st.hz = +hb.dataset.hz; save(); const w = Sim.week(), mx = Season.span(hz()).weeks; Sim.stop(); if (w > mx) Sim.to(mx, true); paintClock(); return }
+    const nb = e.target.closest && e.target.closest("[data-dvnav]"); if (!nb) return;
+    if (nb.getAttribute("aria-disabled") === "true") { try { App.toast(T("navNeed")) } catch (x) {} return }
+    go(nb.dataset.dvnav);
   });
-  document.addEventListener("input", (e) => { if (e.target.id === "ckRange") { if (Sim.playing()) Sim.stop(); Sim.to(+e.target.value, false) } });
-  /* touching the page pauses the preview, so nothing moves under the farmer's finger */
-  ["pointerdown", "wheel", "keydown"].forEach((t) => document.addEventListener(t, (e) => { if (Sim.playing() && e.target.closest && e.target.closest("#dvPanel, #dvNav, #dvSheet")) Sim.stop() }, { capture: true, passive: true }));
-  document.addEventListener("visibilitychange", () => { if (document.hidden) Sim.stop() });
 
   function panelDash() {
     const f = fieldSel();
     if (!f) return `${pageHead()}${welcome()}`;
-    return todayPage(f);
+    return waterPage(f);
   }
 
-  /* ---------------- plan table (in the panel) ---------------- */
-  function planTable(f, c) {
-    const nino = isNino(f), ML = (i) => (lang() === "vi" ? "Tháng " + (i + 1) : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][i]);
-    curSite = f.site; curNino = nino;
-    return `<table class="dv-table"><thead><tr><th>${esc(T("tMonth"))}</th><th>${esc(T("tJob"))}</th><th>${esc(T("tSalt"))}</th></tr></thead><tbody>${[...Array(12)].map((_, k) => { const m = (W0(c) + k) % 12, code = c.months[m], g = fieldSalt(f.site, m, nino), lv = level(g);
-      return `<tr class="${m === CM ? "now" : ""}" data-dvm="${m}" tabindex="0"><th scope="row">${esc(ML(m))}</th><td><span class="dv-tc">${iconOf(code)}${esc(cropName(c, code))}</span>${esc(jobAt(c, m))}</td><td><span class="sd-dot lv-${LVC[lvCls(lv, g)]}"></span> ${esc(sWord(f.site, lv, g))}${g > 0 ? `<small> ${ppt(g)}</small>` : ""}</td></tr>` }).join("")}</tbody></table>`;
-  }
-  function panelPlan() {
-    const f = fieldSel(), c = planOf(f), s = siteOf(f.site);
-    return `<button type="button" class="dv-link back" data-dv="season">${ic("back", 16)}${esc(T("back"))}</button>
-      <p class="sd-eyebrow">${esc(f.name)} · ${esc(short(s))}</p><h2 class="sd-h">${esc(L(c.name))}</h2><p class="sd-lead">${esc(L(c.calendar))}</p>
-      <p class="sd-note">${esc(T("tapMonth"))}</p>${planTable(f, c)}<p class="sd-src">${esc(T("est"))}</p>
-      <div class="dv-acts"><button type="button" class="btn gold" data-dv="paper">${ic("print", 16)}<span>${esc(T("print"))}</span></button><button type="button" class="btn" data-dv="home">${ic("back", 16)}<span>${esc(T("back"))}</span></button></div>`;
-  }
+  /* ---------------- one crop on the timeline: dates, salt, then rain, pests, greenness, profit; how to grow it behind a fold ---------------- */
   function monthSheet(m) {
-    const f = fieldSel(), c = planOf(f), code = c.months[m], r = code === "-" ? null : DATA.resources[resKey(c, code)], g = fieldSalt(f.site, m, isNino(f)), lv = level(g);
-    curSite = f.site; curNino = isNino(f);
-    sheet(`<h2>${esc(lang() === "vi" ? "Tháng " + (m + 1) : "Month " + (m + 1))}: ${esc(cropName(c, code))}</h2><p class="dv-job sm">${iconOf(code)}<span>${esc(jobAt(c, m))}</span></p>
-      ${r ? `<dl class="dv-dl"><dt>${esc(T("seed"))}</dt><dd>${esc(L(r.seed))}</dd>${r.fertiliser && fertW(r.fertiliser) ? `<dt>${esc(T("fert"))}</dt><dd>${chem(esc(fertW(r.fertiliser)))}</dd>` : ""}</dl><p class="sd-k">${esc(T("steps"))}</p><ol class="dv-steps">${(r.steps || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>` : ""}
-      <div class="dv-salt"><span class="sd-dot lv-${LVC[lvCls(lv, g)]}"></span><div><b>${esc(sWord(f.site, lv, g))}${(code[0] === "R" || code[0] === "U") && sNote(lv, g) ? `: ${esc(sNote(lv, g))}` : ""}</b><small>${esc(T("est"))}</small></div></div>`);
+    const f = fieldSel(), c = planOf(f), s = siteOf(f.site), nino = isNino(f), code = c.months[m], r = code === "-" ? null : DATA.resources[resKey(c, code)], g = fieldSalt(f.site, m, nino), lv = level(g);
+    curSite = f.site; curNino = nino;
+    const cell = c.cells.find((y) => y.m === m), run = cell && c.runs.find((y) => y.from === cell.i);
+    const at = (k) => ((nino && s.el && s.el[k]) || s[k] || []), rain = at("rain")[m], need = at("et0")[m], nd = at("ndvi"), q = pestAt(f, code[0], m), mon = shownMoney(f, facts(f)), price = Ahead.price();
+    const fact = (ico, k, v, src) => `<dt>${ic(ico, 16)}${esc(k)}</dt><dd>${v}${src ? `<small class="a-src">${esc(src)}</small>` : ""}</dd>`;
+    sheet(`<h2>${esc(MLONG(m))}: ${esc(cropName(c, code))}</h2><p class="dv-job sm">${iconOf(code)}<span>${esc(jobAt(c, m))}</span></p>
+      ${run ? `<p class="sd-note">${esc(T(run.k === "S" ? "stockA" : "sowA")(fDs(run.sow)))} · ${esc(T("harA")(fDs(run.har)))}</p>` : ""}
+      <div class="dv-salt"><span class="sd-dot lv-${LVC[lvCls(lv, g)]}"></span><div><b>${esc(sWord(f.site, lv, g))}${(code[0] === "R" || code[0] === "U") && sNote(lv, g) ? `: ${esc(sNote(lv, g))}` : ""}</b><small>${esc(T("est"))}</small></div></div>
+      <dl class="dv-dl dv-facts">${rain != null ? fact("drop", T("tRain"), `${big(rain)} mm${need != null ? ` · ${esc(T("tNeed").toLowerCase())} ${big(need)} mm` : ""}`, T("tFrom") + T("tSrcR") + (need != null ? " · " + T("tSrcE") : "")) : ""}
+        ${q ? fact("bug", T("pestWho")[q.k], esc(T("pestLv")[pestLv(q.p)]), T(nino ? "pestSrcN" : "pestSrc")) : ""}
+        ${nd[m] != null ? fact("rice", T("tGreen"), `${nf(nd[m], 2)}<div class="z-nd" role="img" aria-label="${esc(T("greenYr"))}">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%"></i>`).join("")}</div>`, `${T("greenYr")}. ${T("tFrom")}${T(s.riceLand ? "tSrcGc" : "tSrcG")}`) : ""}
+        ${mon ? fact("coin", T("moneyH"), `<b>${mon.per}</b> ${esc(T("perHa"))}${mon.tot ? `<br>${esc(mon.tot)}` : ""}${price ? `<br>${esc(L(price))}` : ""}`, srcM("moneySrcS")) : ""}</dl>
+      ${r ? `<details class="fold"${Folds.attrs("seed")}><summary>${esc(T("seedFold"))}</summary><dl class="dv-dl"><dt>${esc(T("seed"))}</dt><dd>${esc(L(r.seed))}</dd>${r.fertiliser && fertW(r.fertiliser) ? `<dt>${esc(T("fert"))}</dt><dd>${chem(esc(fertW(r.fertiliser)))}</dd>` : ""}</dl><p class="sd-k">${esc(T("steps"))}</p><ol class="dv-steps">${(r.steps || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>${r.src && r.src.length ? `<p class="a-src">${esc(T("seedSrc"))} ${srcLinks(r.src)}</p>` : ""}</details>` : ""}`);
   }
 
   /* ---------------- print: a 12-month farm calendar on paper, one box per month, icons for every job ---------------- */
@@ -1498,7 +846,6 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   const qrHTML = (id) => { if (!window.qrcode) return ""; try { const q = qrcode(0, "M"); q.addData(shareUrl(id)); q.make();
     return `<div class="qr">${q.createSvgTag({ cellSize: 3, margin: 0, scalable: true })}<p>${esc(lang() === "vi" ? "Quét mã để mở ứng dụng ở khu vực này trên điện thoại" : "Scan to open the app on this area on a phone")}<br><small>${esc(shareUrl(id))}</small></p></div>` } catch (e) { return "" } };
   function paperSheet() {
-    Sim.reset();   /* the printed plan is always from today, never from a preview date */
     const doc = `<!doctype html><html><head><meta charset="utf-8"><style>${PAPER_CSS}</style></head><body>${paperHTML()}</body></html>`;
     sheet(`<h2>${esc(T("preview"))}</h2><p class="sd-note">${esc(T("printHint"))}</p><iframe class="paper-frame" title="${esc(T("preview"))}" srcdoc="${esc(doc)}"></iframe>
       <div class="dv-acts"><button type="button" class="btn gold" data-dv="doprint">${ic("print", 16)}<span>${esc(T("doPrint"))}</span></button><button type="button" class="btn" data-dv="savefile"><span>${esc(T("save"))}</span></button></div><p class="sd-note" id="dvSaveMsg" role="status"></p>`, true);
@@ -1523,38 +870,6 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       <div class="dv-opts-list">${r.map(({ c, s, no }) => `<div class="dv-optc${c.id === f.rot ? " cur" : ""}${no ? " no" : ""}"><div class="dv-optt"><b>${esc(L(c.name))}</b>${no ? `<small class="a-no">${esc(T("notHere"))}</small>` : ""}<small>${esc(L(c.calendar))}</small><span class="sd-chip">${esc(T("fit"))} ${nf(s, 1)}/5</span>${whyFit(c, f)}</div>
         ${c.id === f.rot ? `<span class="sd-chip lv-low">${esc(T("current"))}</span>` : `<button type="button" class="btn${best && c.id === best.c.id ? " gold" : ""}" data-use="${c.id}">${esc(T("use"))}</button>`}</div>`).join("")}</div>`);
   }
-  function optsSheet() {
-    const f = fieldSel(); if (!f) return;
-    const opt = (k, v, cur, txt) => `<button type="button" data-opt="${k}" data-v="${v}" aria-pressed="${cur === v}">${esc(txt)}</button>`, top = rank(f)[0];
-    sheet(`<div class="dv-sheethead"><h2>${esc(T("optsH"))}</h2><button type="button" class="dv-deltop" data-dv="delask" aria-label="${esc(T("del"))}: ${esc(f.name)}" title="${esc(T("del"))}">${ic("trash", 20)}</button></div><div class="dv-opts">
-      <div class="o-g"><span>${esc(T("seasons"))}</span>${[0, 1, 2].map((i) => `<small>${esc(T("sz")[i])}</small><div class="seg o-seg">${["R", "S", "U", "-"].map((v) => opt("sz" + i, v, (f.seasons || [])[i], T("crop")[v])).join("")}</div>`).join("")}</div>
-      <div class="o-g"><span>${esc(T("goal"))}</span><div class="seg o-seg">${Object.keys(GOALS).map((g) => opt("goal", g, f.weights ? "" : f.goal, T("goals")[g])).join("")}</div></div>
-      <div class="o-g"><span>${esc(T("people"))}</span><div class="seg o-seg">${[0, 1, 2].map((v) => opt("wfP", String(v), String(f.wfP ?? 1), T("pv")[v])).join("")}</div></div>
-      <div class="o-g"><span>${esc(T("machines"))}</span><div class="seg o-seg">${[0, 1, 2].map((v) => opt("wfM", String(v), String(f.wfM ?? 0), T("mv")[v])).join("")}</div></div>
-      <label class="o-chk"><input type="checkbox" data-opt="noBrackish" ${f.noBrackish ? "checked" : ""}> ${esc(T("brack"))}</label>
-      ${siteOf(f.site).flood === null ? `<p class="sd-note">${esc(T("floodNone"))}</p>` : (siteOf(f.site).flood || []).length ? `<label class="o-chk"><input type="checkbox" data-opt="dyked" ${f.dyked ? "checked" : ""}> ${esc(T("dyked"))}</label>` : ""}
-      <div class="o-g"><span>${esc(T("year"))}</span><div class="seg o-seg">${["typical", "elnino"].map((y) => opt("year", y, yr(f), T("years")[y])).join("")}</div></div>
-      <label class="o-g"><span>${esc(T("size"))}</span><input type="text" inputmode="decimal" data-opt="size" value="${f.size ? nf(f.size, 2).replace(/[,.]?0+$/, "") : ""}" placeholder="1,5"${sizeErr ? ' aria-invalid="true" aria-describedby="dvSizeErr"' : ""}>${sizeErr ? `<small id="dvSizeErr" class="o-err" role="alert">${esc(sizeErr)}</small>` : ""}</label>
-      <label class="o-g"><span>${esc(T("name"))}</span><input type="text" data-opt="name" maxlength="30" value="${esc(f.name)}"></label>
-      ${top && top.c.id !== f.rot && !top.no ? `<div class="dv-better"><p>${esc(T("better")(L(top.c.name)))}</p><button type="button" class="btn gold" data-use="${top.c.id}">${esc(T("use"))}</button></div>` : ""}</div>`);
-  }
-  /* the cost tables (cost.js) read the field's size: redraw them */
-  function syncSize() { save(); try { if (typeof Cost !== "undefined") Cost.refresh() } catch (e) {} }
-  function setOpt(k, v) {
-    const f = fieldSel(); if (!f) return;
-    if (k.startsWith("sz")) { f.seasons = f.seasons || ["R", "R", "R"]; f.seasons[+k.slice(2)] = v }
-    else if (k === "goal") { f.goal = v; f.weights = null }
-    else if (k === "wfP" || k === "wfM") f[k] = +v;
-    else if (k === "year") f.year = v;
-    else if (k === "noBrackish") f.noBrackish = !!v;
-    else if (k === "dyked") f.dyked = !!v;
-    else if (k === "size") { const raw = String(v).trim(), n = parseFloat(raw.replace(",", "."));
-      if (!raw) { f.size = null; sizeErr = "" } else if (n > 0 && n < 1000) { f.size = n; sizeErr = "" } else { sizeErr = T("sizeErr"); save(); return }   /* keep the old size and say why */
-      syncSize(f) }
-    else if (k === "name") f.name = String(v).trim() || f.name;
-    save();
-  }
-
   /* ---------------- map flow: add / edit a field, save the chosen plan back ---------------- */
   /* phone: a strip under the top bar that says where you are going back to and what to do on the map */
   const backLabel = () => { const b = $("#dvBack"); if (!b) return; const f = editing && st.fields.find((x) => x.id === editing);
@@ -1564,12 +879,11 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   const newField = (id) => App.addField(id, () => toMap(null));
   const addField = () => Picker.open(newField);
   function toMap(field, toCards) {
-    try { zoomClose() } catch (e) {}
     if (on) from = view;
-    Sim.reset(); editing = field ? field.id : null; on = false; deltaMap = false;
+    editing = field ? field.id : null; on = false; deltaMap = false;
     try { window.App && App.startAdd && App.startAdd(!field) } catch (e) {}
     flowNow = nowAt(field);
-    closeSheet(); document.body.classList.remove("dv-on"); document.body.classList.add("dv-off"); lastSite = null;
+    closeSheet(); document.body.classList.remove("dv-on"); document.body.classList.add("dv-off");
     $("#dvBack").hidden = false; backLabel();
     try { if (typeof MapView !== "undefined" && MapView.resize) setTimeout(() => MapView.resize(), 60) } catch (e) {}
     if (field) setTimeout(() => { App.choose(field.site); App.openField(field.id); if (toCards) setTimeout(() => { try { App.go(3) } catch (e) {} }, 150) }, 200)   /* the "Kế hoạch +" tab skips "is this your area?" for a field the farmer already has */
@@ -1579,8 +893,8 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   const showField = (id) => { st.sel = id; save(); backToDash() };
   const drawerShut = () => { if (!on && !deltaMap) backToDash(from) };
   function backToDash(to) {
-    on = true; editing = null; lastSite = null; deltaMap = false; try { window.App && App.startAdd && App.startAdd(false) } catch (e) {} $("#dvBack").hidden = true; document.body.classList.add("dv-on"); document.body.classList.remove("dv-off");
-    try { if (window.App && App.closePanel) App.closePanel() } catch (e) {} view = to || "dash"; from = "dash"; mapKey = "";
+    on = true; editing = null; deltaMap = false; try { window.App && App.startAdd && App.startAdd(false) } catch (e) {} $("#dvBack").hidden = true; document.body.classList.add("dv-on"); document.body.classList.remove("dv-off");
+    try { if (window.App && App.closePanel) App.closePanel() } catch (e) {} view = to || "dash"; from = "dash";
     if (location.hash) { try { history.replaceState(history.state, "", location.pathname + location.search) } catch (e) {} }
     render();
   }
@@ -1632,7 +946,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   let shOpener = null;
   const shFocusables = (root) => [...root.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((e) => !e.disabled && e.offsetParent !== null);
   function sheet(html, wide) {
-    if (Sim.playing()) Sim.stop(); clearTimeout(shT); const sh = $("#dvSheet"), box = sh.querySelector(".dv-sh"), body = $("#dvShBody"), wasOpen = !sh.hidden && sh.classList.contains("on");
+    clearTimeout(shT); const sh = $("#dvSheet"), box = sh.querySelector(".dv-sh"), body = $("#dvShBody"), wasOpen = !sh.hidden && sh.classList.contains("on");
     const a = document.activeElement, inside = !!(a && body.contains(a)), key = inside ? (a.dataset.opt ? `[data-opt="${a.dataset.opt}"]${a.dataset.v != null ? `[data-v="${a.dataset.v}"]` : ""}` : a.id ? `#${a.id}` : a.dataset.dv ? `[data-dv="${a.dataset.dv}"]` : null) : null;
     if (!wasOpen && !inside && a && a !== document.body && !sh.contains(a)) shOpener = a;
     body.innerHTML = html; sh.classList.toggle("wide", !!wide); sh.hidden = false;
@@ -1651,7 +965,6 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     if (!box.contains(a)) { e.preventDefault(); first.focus(); return }
     if (e.shiftKey && (a === first || a === box.querySelector("#dvShH"))) { e.preventDefault(); last.focus() } else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus() }
   });
-  let lastSite = null, lastName = null;
   /* patch: update the panel in place, touching only what changed. Unchanged nodes stay (focus, scroll, typed values and
      running animations such as the swaying rice keep going); changed attributes are set on the same node, so CSS
      transitions (progress bars, colours) glide instead of jumping; a different structure is replaced outright. */
@@ -1679,13 +992,11 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     const p = $("#dvPanel"), y = p.scrollTop;
     const f = fieldSel();
     if (!f && view !== "fields" && view !== "more") view = "dash";
-    setPanel(p, view === "plan" ? panelPlan() : view === "season" ? seasonPage(f) : view === "more" ? morePage(f) : view === "data" ? `${pageHead()}${fieldTabs()}${advPage(f)}` : view === "fields" ? fieldsPage() : panelDash());
-    p.scrollTop = view === "plan" ? 0 : y;
-    paintNav(); paintClock();
+    setPanel(p, view === "season" ? seasonPage(f) : view === "more" ? morePage() : view === "fields" ? fieldsPage() : panelDash());
+    p.scrollTop = y;
+    paintNav();
     document.body.classList.toggle("dv-nofield", !fieldSel());
-    p.classList.toggle("is-adv", view === "data" && !!fieldSel()); p.classList.toggle("is-simple", view !== "data" || !fieldSel()); p.dataset.view = view; document.body.dataset.dvView = view;
-    const hn = p.querySelector("#dvH.dv-name"); if (hn) { if (lastName !== null && hn.dataset.k !== lastName) hn.classList.add("in"); lastName = hn.dataset.k }
-    const tb = p.querySelector('.dv-ftabs [aria-selected="true"]'); if (tb) { const bar = tb.parentNode; bar.scrollLeft = Math.max(0, tb.offsetLeft - (bar.clientWidth - tb.offsetWidth) / 2) }
+    p.classList.add("is-simple"); p.dataset.view = view; document.body.dataset.dvView = view;
   }
   document.addEventListener("change", (e) => { if (e.target.closest && e.target.closest(".dv-fbf")) { const er = document.getElementById("fbErr"); if (er) er.textContent = "" } });
   /* page changes crossfade (View Transitions, where the browser has it and motion is not reduced); otherwise instant */
@@ -1699,20 +1010,14 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     if (e.target.closest("#dvBack")) return backToDash();
     if (e.target.closest(".dv-savefield")) return saveFromMap();
     if (!e.target.closest("#dv")) return;
-    const sel = e.target.closest("[data-dvsel]"); if (sel) return setSel(sel.dataset.dvsel);
-    const zc = e.target.closest("[data-dvz]"); if (zc) return zoomClose();
-    const zb = e.target.closest("[data-zoomb]"); if (zb) return zoomOpen(zb.dataset.zoomb, zb.closest("[data-zoom]"));
-    const zt = e.target.closest("[data-zoom]"); if (zt && !e.target.closest("button, a, input, [data-dvm], [data-use], details")) return zoomOpen(zt.dataset.zoom, zt);
-    const a = e.target.closest("[data-dv],[data-dvf],[data-use],[data-tab],[data-opt],[data-dvm]"); if (!a || a.matches("input")) return;
+    const a = e.target.closest("[data-dv],[data-dvf],[data-use],[data-dvm]"); if (!a || a.matches("input")) return;
     const d = a.dataset;
-    if (d.dvf) { Sim.reset(); st.sel = d.dvf; save(); view = "dash"; selM = null; render(); $("#dvPanel").scrollTop = 0; return refocus(`[data-dvf="${d.dvf}"]`) }
+    if (d.dvf) { st.sel = d.dvf; save(); view = "dash"; render(); $("#dvPanel").scrollTop = 0; return refocus(`[data-dvf="${d.dvf}"]`) }
     if (d.use) return askUse(d.use);
-    if (d.tab) { tab = d.tab; return render() }
-    if (d.opt) { setOpt(d.opt, d.v); render(); return optsSheet() }
     if (d.dvm != null) return monthSheet(+d.dvm);
     switch (d.dv) {
       case "home": return go("dash");
-      case "useyes": { const f = fieldSel(); if (!f) return; f.rot = d.id; f.savedAt = Date.now(); save(); closeSheet(); render(); if (zoomKey) $("#dvZP").innerHTML = zoomHTML(f); else $("#dvPanel").scrollTop = 0;
+      case "useyes": { const f = fieldSel(); if (!f) return; f.rot = d.id; f.savedAt = Date.now(); save(); closeSheet(); render(); $("#dvPanel").scrollTop = 0;
         try { App.toast(T("usedT")(L(cardOf(f).name))) } catch (e) {} return }
       case "keepsite": return keepSite(d.id);
       case "usualshare": return usualShare(d.site);
@@ -1721,53 +1026,36 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "season": return go("season");
       case "fields": return go("fields");
       case "more": return go("more");
-      case "maplab": { const f = fieldSel(); toMap(f); return setTimeout(() => { try { App.openLab() } catch (e) { try { App.go("lab") } catch (e2) {} } }, 600) }   /* the field's own rotation preloaded, not a blank grid (critique 7 F10) */
       case "areamap": { const r = typeof VnMap !== "undefined" && VnMap.country(); backLabel(); return r }
-      case "tools": return typeof Hub !== "undefined" && Hub.open();
       case "feedback": return sheet(`<div class="dv-sheethead"><h2>${esc(T("moreFb"))}</h2><button type="button" class="dv-shx" data-dv="close" aria-label="${esc(T("close"))}">${ic("x", 22)}</button></div>
         <p class="sd-note">${esc(T("fbZaloP"))}</p><div class="dv-acts"><button type="button" class="btn gold" data-dv="fbzalo">${ic("chat", 18)}<span>${esc(T("fbZalo"))}</span></button><a class="btn" href="${esc(feedbackUrl())}" target="_blank" rel="noopener">${esc(T("fbGit"))}</a></div>`);
       case "settings": { const g = $("#gearBtn"); return g && g.click() }
-      case "data": return go("data");
       case "nownow": return nowSheet(true);
-      case "listen": { const ss = window.speechSynthesis, toast = (m) => { try { App.toast(m) } catch (e) {} };
-        if (ss && ss.speaking) return ss.cancel();
-        const v = ss && ss.getVoices().find((x) => x.lang.toLowerCase().startsWith(lang()));
-        if ((!ss || !v) && lang() === "vi" && ttsApi) { try { ttsApi.stop() } catch (e) {} return void ttsApi.speak(heroSay.slice(0, 2000), { language: "vi" }).catch(() => toast(T("sayNo"))) }   /* the cloud voice the planner's cards use, when the phone has no Vietnamese voice */
-        if (!ss || (!v && lang() === "vi")) return toast(T("sayNo"));
-        const u = new SpeechSynthesisUtterance(heroSay); u.lang = lang() === "vi" ? "vi-VN" : "en-US"; if (v) u.voice = v; u.rate = .95; return ss.speak(u) }
       case "demo": { if (!st.fields.some((x) => x.demo)) st.fields.push({ id: "fdemo", demo: true, name: T("demoN"), site: "my_xuyen", size: 1.5, seasons: ["R", "R", "R"], rot: "rice3", now: { k: "R", weeks: 6, choice: "keep", at: Date.now() }, startAt: Date.now(), savedAt: Date.now() });
-        st.sel = (st.fields.find((x) => x.demo) || st.fields[0]).id; save(); mapKey = ""; go("dash"); return }
-      case "nwsave": { const f = fieldSel(); if (!f || !shNow || !shNow.k) return; f.now = { k: shNow.k, weeks: shNow.k === "-" ? 0 : shNow.weeks, choice: shNow.choice || "keep", at: Date.now() }; save(); closeSheet(); mapKey = ""; render(); try { window.App && App.toast && App.toast(T("nowSaved")) } catch (e) {} return }
-      case "plan": return go("plan");
+        st.sel = (st.fields.find((x) => x.demo) || st.fields[0]).id; save(); go("dash"); return }
+      case "nwsave": { const f = fieldSel(); if (!f || !shNow || !shNow.k) return; f.now = { k: shNow.k, weeks: shNow.k === "-" ? 0 : shNow.weeks, choice: shNow.choice || "keep", at: Date.now() }; save(); closeSheet(); render(); try { window.App && App.toast && App.toast(T("nowSaved")) } catch (e) {} return }
+      case "compare": { const f = fieldSel(); return !f || f.demo ? addField() : toMap(f, true) }   /* the planner knows only saved fields, not the sample */
+      case "sow": { const f = fieldSel(); return f && sheet(nextCard(f, planOf(f))) }
       case "add": return addField();
       case "editform": { const f = fieldSel(); return f && window.App && App.openFieldForm(f.site, f) }
       case "editmap": return toMap(fieldSel());
       case "paper": Prefs.count("print"); return loadQR().then(paperSheet);
       case "choose": return chooseSheet();
       case "dyked": { const f = fieldSel(); if (f) { f.dyked = true; save(); render() } return }
-      case "opts": return optsSheet();
       case "close": return closeSheet();
       case "saltshare": return saltShare(d.site);
       case "watershare": return waterShare(d.site, d.v);
       case "savefile": return saveFile();
       case "officer": return Sheet.start(fieldSel() && fieldSel().site);
-      case "doprint": { Sim.reset(); const w = document.createElement("iframe"); w.style.cssText = "position:fixed;width:0;height:0;border:0"; document.body.appendChild(w); w.srcdoc = `<html><head><meta charset="utf-8"><style>${PAPER_CSS}</style></head><body>${paperHTML()}</body></html>`; w.onload = () => { try { w.contentWindow.print() } catch (er) { saveFile() } setTimeout(() => w.remove(), 4000) }; return }
+      case "doprint": { const w = document.createElement("iframe"); w.style.cssText = "position:fixed;width:0;height:0;border:0"; document.body.appendChild(w); w.srcdoc = `<html><head><meta charset="utf-8"><style>${PAPER_CSS}</style></head><body>${paperHTML()}</body></html>`; w.onload = () => { try { w.contentWindow.print() } catch (er) { saveFile() } setTimeout(() => w.remove(), 4000) }; return }
       case "delask": { const f = fieldSel(); if (!f) return; sheet(`<div class="dv-delq"><span class="dv-delico">${ic("trash", 30)}</span><h2>${esc(T("delH")(f.name))}</h2><p class="sd-note">${esc(T("delP"))}</p>
         <div class="dv-acts"><button type="button" class="btn dv-delyes" data-dv="del">${ic("trash", 16)}<span>${esc(T("delYes"))}</span></button><button type="button" class="btn gold" data-dv="close"><span>${esc(T("cancel"))}</span></button></div></div>`); return }
       case "del": { const f = fieldSel(); if (f) { st.fields = st.fields.filter((x) => x.id !== f.id);
-        try { window.App && App.removeField && App.removeField(f.id, true) } catch (e) {}   /* the planner forgets it too */ st.sel = st.fields[0] ? st.fields[0].id : null; selM = null; save(); closeSheet(); try { zoomClose() } catch (e) {} render(); refocus("#dvH"); try { window.App && App.toast && App.toast(T("deleted")) } catch (e) {} } return }
+        try { window.App && App.removeField && App.removeField(f.id, true) } catch (e) {}   /* the planner forgets it too */ st.sel = st.fields[0] ? st.fields[0].id : null; save(); closeSheet(); render(); refocus("#dvH"); try { window.App && App.toast && App.toast(T("deleted")) } catch (e) {} } return }
     }
   });
-  const multiOf = (f) => { const Y = yearsOf(f); f.multi = { n: Y.n, yrs: Y.yrs }; return f.multi };
-  document.addEventListener("change", (e) => { const s = e.target.closest && e.target.closest("#dv [data-dvyr]"); if (!s) return; const f = fieldSel(); if (!f) return; multiOf(f).yrs[+s.dataset.dvyr].rot = s.value; save(); render(); const n = $(`#dv [data-dvyr="${s.dataset.dvyr}"]`); if (n) n.focus({ preventScroll: true }) });
-  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#dv [data-dvyn], #dv [data-dvyt]"); if (!b) return; const f = fieldSel(); if (!f) return; const m = multiOf(f);
-    if (b.dataset.dvyn) { m.n = +b.dataset.dvyn; const Y = yearsOf(f); m.yrs = Y.yrs } else { const [i, t] = b.dataset.dvyt.split(":"); m.yrs[+i].yr = t }
-    save(); render(); const q = b.dataset.dvyn ? `[data-dvyn="${b.dataset.dvyn}"]` : `[data-dvyt="${b.dataset.dvyt}"]`, n = $(`#dv ${q}`); if (n) n.focus({ preventScroll: true }) });
-  document.addEventListener("change", (e) => { const i = e.target.closest("#dv [data-opt]"); if (!i) return; setOpt(i.dataset.opt, i.type === "checkbox" ? i.checked : i.value); render(); optsSheet() });
   document.addEventListener("keydown", (e) => {
     const sh = $("#dvSheet"); if (e.key === "Escape" && sh && !sh.hidden) return closeSheet();
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("#dv [data-zoom], #dv tr[data-dvsel]")) { e.preventDefault(); if (e.target.dataset.zoom) zoomOpen(e.target.dataset.zoom, e.target); else setSel(e.target.dataset.dvsel); return }
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("#dv .dv-hero, #dv tr[data-dvm]")) { e.preventDefault(); e.target.click() }
   });
   /* top-bar language buttons re-draw the panel; the brand (MEKONG) goes back to the dashboard */
   document.addEventListener("click", (e) => { if (e.target.closest("#lEn, #lVi")) setTimeout(() => { render(); backLabel() }, 30) });
@@ -1779,19 +1067,17 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     const back = box ? `.dv-setlang [data-dvlang="${af.dataset.dvlang}"]` : null;
     const sb = document.getElementById("setBody");
     if (sb) { const lg = sb.querySelector(".dv-setlang"), lh = `<div class="dv-setlang"><p class="dv-ml">${esc(T("langH"))}</p><div class="seg" role="group" aria-label="${esc(T("langH"))}"><button type="button" data-dvlang="vi" lang="vi" aria-pressed="${lang() === "vi"}">Tiếng Việt</button><button type="button" data-dvlang="en" lang="en" aria-pressed="${lang() === "en"}">English</button></div></div>`;
-      if (lg) lg.remove() }   /* the top bar already has the language switch: one place, not two */
+      if (lg) lg.outerHTML = lh; else sb.insertAdjacentHTML("afterbegin", lh) }
     if (back) refocus(back);
   }
   /* render() and paintLang() rebuild the clicked control: put keyboard focus back on its new copy (or a heading) */
   function refocus(sel) { const n = $(sel); if (!n) return; if (n.matches("h1,h2,h3")) n.tabIndex = -1; try { n.focus({ preventScroll: true }) } catch (e) {} }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-dvlang]"); if (!b) return; const t = document.getElementById(b.dataset.dvlang === "en" ? "lEn" : "lVi"); if (t) t.click() });
-  window.addEventListener("keydown", (e) => { const zz = $("#dvZoom"), sh = $("#dvSheet"); if (e.key === "Escape" && zz && !zz.hidden && (!sh || sh.hidden)) { e.preventDefault(); e.stopPropagation(); zoomClose() } }, true);
   const sheetUp = () => { const s = $("#dvSheet"); return !!s && !s.hidden && s.classList.contains("on") };
-  const zoomUp = () => { const z = $("#dvZoom"); return !!z && !z.hidden };
-  const deeper = () => sheetUp() || zoomUp() || !on || view !== "dash";
+  const deeper = () => sheetUp() || !on || view !== "dash";
   function arm() { if (!deeper() || (history.state && history.state.mre)) return; history.replaceState({ mreRoot: 1 }, ""); history.pushState({ mre: 1 }, "") }
   function stepBack() {
-    if (sheetUp()) closeSheet(); else if (zoomUp()) zoomClose(); else if (!on) backToDash(from); else if (view !== "dash") go("dash"); else return false;
+    if (sheetUp()) closeSheet(); else if (!on) backToDash(from); else if (view !== "dash") go("dash"); else return false;
     return true;
   }
   document.addEventListener("click", () => setTimeout(arm, 120), true);
@@ -1802,7 +1088,6 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     /* Settings is re-drawn by app.js: put the language switch back whenever it goes missing */
     let mq = 0; new MutationObserver(() => { if (mq) return; mq = setTimeout(() => { mq = 0; const sb = document.getElementById("setBody"); if (sb && !sb.querySelector(".dv-setlang")) paintLang() }, 50) }).observe(document.body, { childList: true, subtree: true });
     let hq = 0; new MutationObserver(() => { if (!hq) hq = setTimeout(() => { hq = 0; hookPlanOk() }, 30) }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
-    if (location.hash === "#plan-lab") { document.body.classList.remove("dv-on"); document.body.classList.add("dv-off"); $("#dvBack").hidden = false; backLabel(); return }
     importPlanner(); on = true; document.body.classList.add("dv-on"); render();
     const shared = /^#a=([\w.]+)$/.exec(location.hash);   /* a link from a shared plan or a printed QR */
     if (shared) Areas.resolve(shared[1]).then((id) => { if (!sites().some((s) => s.id === id)) return; toMap(null); setTimeout(() => App.choose(id), 400) });
@@ -1810,10 +1095,6 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     if (shown) Promise.all([SALT_READY, Areas.resolve(shown[1])]).then(([, id]) => { if (sites().some((s) => s.id === id)) Sheet.open(id, shown[2].split("~").slice(1)) });
     const salted = /^#s=([\w.]+)$/.exec(location.hash);
     Promise.all([SALT_READY, salted ? Areas.resolve(salted[1]) : null]).then(([, id]) => { if (on && view === "dash") render(); if (id && sites().some((s) => s.id === id)) saltSheet(id) });
-    const ck = $("#dvClock"), setH = () => document.documentElement.style.setProperty("--ck-h", `${ck && !document.body.classList.contains("dv-noclock") ? ck.offsetHeight : 0}px`);
-    try { new ResizeObserver(setH).observe(ck) } catch (e) {} setH();
-    /* short phones: the clock bar scrolls away with the page (hides past 80px, returns near the top, stays while open or previewing) */
-    const pn = $("#dvPanel"); if (pn) pn.addEventListener("scroll", () => { const b = document.body.classList; b.toggle("ck-away", innerHeight < 700 && !ck.classList.contains("open") && !ck.classList.contains("sim") && (b.contains("ck-away") ? pn.scrollTop > 10 : pn.scrollTop > 80)) }, { passive: true }); new MutationObserver(setH).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
   /* a field saved in the planner's form (app.js) has no plan yet: its plan is the rotation it grows now (the season boxes)
      until the farmer picks another */
@@ -1830,7 +1111,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     if (n) save();
   }
   /* the planner deleted or edited a field in the shared list: show the change */
-  function unlink() { if (!st.fields.some((f) => f.id === st.sel)) st.sel = st.fields[0] ? st.fields[0].id : null; selM = null; save(); if (on) render() }
+  function unlink() { if (!st.fields.some((f) => f.id === st.sel)) st.sel = st.fields[0] ? st.fields[0].id : null; save(); if (on) render() }
   function syncField() { importPlanner(); if (on) render() }
   /* the create-plan flow (app.js) asks the same "what is in the field now" question and builds its plan from the answer */
   const nowBlock = () => `<section id="nowCrop" class="nw nw-flow" aria-labelledby="nfH">${nowForm(flowNow, flowCtx(), true)}</section>`;

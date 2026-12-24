@@ -195,7 +195,7 @@ A warm paper palette with a cool accent. The warmth is rice and silt; the only c
 - **Headline** (700, 24px, line-height 1.25): card and section headings.
 - **Title** (600, 17px, 1.2): buttons, rows, step names.
 - **Body** (400, 16px, 1.5): all reading text. Never below 16px for farmer-facing sentences.
-- **The 14px floor.** Every word a farmer reads is at least 14px (`.875rem`), on Today, the add-field form, the plan steps, the Delta-map panel and Plan Lab. Three exceptions: the 12-column month strips and rating numerals (12 to 13px), chart and map labels (`chart-label` 12px, `map-label` 13px), and the printed sheet, which sets its own sizes. The browser default for `<small>` (83% of the parent) is overridden to hold the floor. The sizes between 15px and 56px in the front matter are the ones the code uses; add a step here before using a new one.
+- **The 14px floor.** Every word a farmer reads is at least 14px (`.875rem`), on Today, the add-field form, the plan steps and the Delta-map panel. Three exceptions: the 12-column month strips and rating numerals (12 to 13px), chart and map labels (`chart-label` 12px, `map-label` 13px), and the printed sheet, which sets its own sizes. The browser default for `<small>` (83% of the parent) is overridden to hold the floor. The sizes between 15px and 56px in the front matter are the ones the code uses; add a step here before using a new one.
 - **Label** (500 to 600, 14px, no tracking, no uppercase): eyebrows, nav labels, segmented controls, captions. Numbers use `tabular-nums`.
 
 ### Named Rules
