@@ -100,7 +100,7 @@ const Ahead = (() => {
   const day = (iso, vi) => { const [y, m, d] = ymd(iso); return vi ? `${d}/${m}/${y}` : `${d} ${MON[m - 1]} ${y}` };
   const both = (f) => ({ en: f(false), vi: f(true) });
   const spanY = (a, b, vi) => span(a, b, vi) + (vi ? "/" : " ") + b.slice(0, 4);   /* for shared text, which is read weeks later */
-  const SAMPLE_DAYS = 30;
+  const SAMPLE_DAYS = 7, OLDER_DAYS = 30;   /* a canal sample is water now for a week (Ken, 24 Dec 2026), then a dated line until a month */
   const utc = (today) => Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   /* the newest still-valid province forecast for this area */
   const provFor = (J, id, t) => { const age = (p) => t - Date.parse(p.date); return (J.province || []).filter((p) => p.areas.includes(id) && age(p) >= 0 && age(p) <= PROV_DAYS * 864e5).sort((a, b) => age(a) - age(b))[0] || null };
@@ -156,7 +156,7 @@ const Ahead = (() => {
     const s = J && (J.samples || {})[id], t = utc(today), age = s ? t - Date.parse(s.to) : -1;
     if (age < 0) return card;
     const by = BY[s.by || "icoe"];
-    if (!by.canal || age > SAMPLE_DAYS * 864e5) return s.keep && !(card && card.state === "on") ? older(card, s, by, provFor(J, id, t)) : card;
+    if (!by.canal || age > SAMPLE_DAYS * 864e5) return (by.canal && age <= OLDER_DAYS * 864e5) || (s.keep && !(card && card.state === "on")) ? older(card, s, by, provFor(J, id, t)) : card;
     const val = both((vi) => num(s.ppt, vi) + "‰"), when = both((vi) => span(s.from, s.to, vi)), src = { url: s.url, name: by.name };
     const who = both((vi) => by.daily ? (vi ? `Số đo trên kênh của ${by.name}, từ báo cáo mặn hằng ngày.` : `Canal reading by the ${by.en}, from its daily salinity report.`)
       : vi ? `Mẫu nước của ${by.name}, vài tuần mới lấy một lần.` : `Water sample by the ${by.en}, taken every few weeks.`);
