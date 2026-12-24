@@ -516,7 +516,7 @@ h3.s-k { margin:0 }
 /* the Water tab's card fits one phone screen (mock A, 24 Dec): no drop tile or lamps, quiet source lines, the reading box beside its question */
 .t-page > .s-salt .s-drop, .t-page > .s-salt .s-light { display:none }
 .t-page > .s-salt .s-nobul { margin:0; font-weight:400; color:var(--ink-2) }
-.t-page > .s-salt .s-water label { grid-template-columns:minmax(0, 1fr) 7rem; align-items:center; gap:12px }
+.t-page > .s-salt .s-water label { grid-template-columns:repeat(auto-fit, minmax(9rem, 1fr)); align-items:center; gap:12px }
 @media (min-width:761px) { .dv-page[data-view="dash"] .t-page > * { width:100%; max-width:720px; margin-inline:auto } }   /* first on the page, at reading width */
 
 /* Compare: one row per way, figures on the closed row */
@@ -524,8 +524,8 @@ h3.s-k { margin:0 }
 .cw { padding:14px; gap:10px } .cw.mine { border:2px solid var(--ink) }
 .cw > summary { display:grid; gap:6px; justify-items:start; list-style:none; cursor:pointer } .cw > summary::-webkit-details-marker { display:none }
 .cw-n { font-size:1.0625rem }
-.cw-figs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100% }
-.cw-figs small { display:block; color:var(--ink); opacity:.8; font-size:.875rem } .cw-figs b { font-size:1.25rem; overflow-wrap:anywhere }
+.cw-figs { display:grid; grid-template-columns:repeat(auto-fit, minmax(5rem, 1fr)); gap:8px; width:100% }
+.cw-figs small { display:block; color:var(--ink); opacity:.8; font-size:.875rem } .cw-figs b { font-size:1.25rem; overflow-wrap:break-word }
 .cw-rest { display:grid; gap:12px }
 .cw ul { margin:0; padding-left:18px; list-style:disc; display:grid; gap:4px }
 

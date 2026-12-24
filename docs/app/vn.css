@@ -181,6 +181,7 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
   body.vn-country .vn-key { top: calc(var(--top-h) + 72px); bottom: auto; left: auto; right: 16px; justify-items: end }
   body.vn-country .vn-pill { order: -1 }
   body.vn-country .vn-key-pop { max-height: calc(100dvh - var(--top-h) - 72px - 56px - var(--d5-h, 200px) - 48px); overflow-y: auto }  /* ends above the map credits */
+  body.vn-country .vn-key-pop:has(.vn-find-list:not([hidden])) { max-height: calc(100dvh - var(--top-h) - 72px - 72px) }   /* search results need the room the month box has */
 }
 
 /* ---- province hover card (#hoverCard.vn-hc, vn.js cardHTML): the Sóc Trăng year box, plus range, heat and this month ---- */
@@ -214,3 +215,6 @@ body.vn-far .sg-label-wrap:not(.vn-lw) { display: none }
 .vn-mine span { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; padding: 3px 8px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--gold); color: var(--on-gold, #241A11); font: 700 .8125rem/1.2 var(--font); pointer-events: none }
 .vn-how summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600 }
 @media (max-width: 760px) { .sg-label.vn-label-own small, .sg-label.vn-label-former small { display: none } }
+
+/* audit 24 Dec: on a phone the search results push the key down instead of being clipped by it */
+@media (max-width: 760px) { .vn-find-list { position: static; max-height: 40vh } }

@@ -809,6 +809,38 @@ const CHECKS = [
     await page.locator('#countBtn').click(); await page.evaluate(() => Prefs.count('share'));
     assert((await page.evaluate(() => window.__hits)).length === 1, 'counted after switching off');
   } },
+  { name: 'map-search', async run({ page, url }) {   // audit 24 Dec 7: on a phone, a commune picked in the Delta map search shows its salt card
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(url + '#vietnam'); await page.locator('.vn-pill').click(); await page.locator('#vnFind').fill('tran de');
+    const opt = page.locator('#vnFindList [role=option]', { hasText: 'Trần Đề' }).first(); await opt.waitFor({ state: 'attached' });
+    assert(await opt.evaluate((li) => { const r = li.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!e && e.closest('[role=option]') === li; }), 'the search results are cut off');
+    await opt.click();
+    await page.waitForSelector('#dvSheet.on .s-salt', { timeout: 8000 }); await page.waitForTimeout(500);
+    const under = await page.evaluate(() => [...document.querySelectorAll('#dvShBody h2, #dvShBody .s-salt p')].filter((e) => { const r = e.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) return false; const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !(hit && hit.closest('#dvSheet')); }).map((e) => e.textContent.trim().slice(0, 30)));
+    assert(!under.length, 'the map controls cover the salt card: ' + under.join(' | '));
+    assert((await page.locator('#dvShBody h2').innerText()).includes('Trần Đề'), 'the card is not the picked commune: ' + await page.locator('#dvShBody h2').innerText());
+  } },
+  { name: 'rest-shape', async run({ page, url }) {   // audit 24 Dec 10: a rest month differs from a rice month by more than colour
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page); await compare(page);
+    const rest = page.locator('.cw .ic15-m.k-F i').first(); await rest.waitFor({ state: 'attached' });
+    assert(await rest.evaluate((e) => getComputedStyle(e).borderTopStyle) === 'dashed', 'rest months are only a different colour');
+  } },
+  { name: 'big-text', async run({ page, url }) {   // audit 24 Dec 9 (WCAG 1.4.4): the phone's text at 200%
+    const cdp = await page.context().newCDPSession(page); await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 32 } });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    const box = await page.locator('.t-page .s-water input').boundingBox(), label = await page.locator('.t-page .s-water label').boundingBox();
+    assert(box.width > label.width * 0.8, `the salt box squeezes its own label: input ${box.width} of ${label.width}`);
+    await compare(page);
+    assert(await page.locator('.cw-figs > *').first().evaluate((e) => e.clientWidth) >= 150, 'compare figures too narrow for large text');
+    await toPlan(page);
+    const out = await page.evaluate(() => [...document.querySelectorAll('#drawer .d-foot .btn')].filter((b) => b.offsetParent && (b.getBoundingClientRect().right > innerWidth + 1 || b.getBoundingClientRect().left < -1)).map((b) => b.textContent.trim()));
+    assert(!out.length, 'footer buttons run off the screen: ' + out.join(' | '));
+    await page.goto(url + '#vietnam'); await page.reload(); await page.waitForSelector('#d5Month', { state: 'visible' }); await page.waitForTimeout(1500);   // the map's own buttons arrive late
+    const head = await page.evaluate(() => Math.max(...['#topbar', '#dvBack'].map((s) => { const e = document.querySelector(s); return e && e.getClientRects().length ? e.getBoundingClientRect().bottom : 0 })));   // both are fixed, so offsetParent is null
+    const month = await page.locator('#d5Month').boundingBox();
+    assert(month.y >= head - 1, `the month box covers the header: ${month.y} < ${head}`);
+  } },
   { name: 'sheet-zero', async run({ page, url }) {   // audit 24 Dec 6: a month with no reported salt reads under 4‰, never 0‰
     await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+07:00'));
     await home(page, `${url}#ht=VNM.034.011~rice3~rice2~rice_shrimp`); await page.locator('.paper-frame').waitFor({ state: 'visible' });

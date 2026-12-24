@@ -569,7 +569,7 @@ function onSelect(id) { const s = id && siteById(id); if (!s) return; onHover(nu
 
 /* a commune that has just loaded (picker, map tap): onto the map, chosen, and into the lists */
 function chooseId(id) { const s = siteById(id); if (!s) return; mv("add", s); choose(s); applyAll() }
-function onTap(lat, lon) { Picker.at(lat, lon).then(id => id && Picker.open(null, id)).catch(e => console.warn("tap", e)) }   /* the picker asks "this one?" first */
+function onTap(lat, lon) { Picker.at(lat, lon).then(id => id && Picker.open(document.body.classList.contains("vn-country") ? VnMap.picked : null, id)).catch(e => console.warn("tap", e)) }   /* the picker asks "this one?" first */
 
 /* ---------- choosing an area (Draft 3 choose, with the parts that wrapped it) ---------- */
 function choose(s, quiet) {

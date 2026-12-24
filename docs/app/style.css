@@ -511,7 +511,7 @@ body.field-mode .btn { font-size: 1rem; padding-inline: 1.2rem }
 body.field-mode .eyebrow { font-size: .875rem }
 body.field-mode #dTitle { font-size: 1.5rem }
 body.field-mode .d-body { font-size: 1.0625rem }
-.d-foot .btn { white-space: nowrap }
+.d-foot .btn { white-space: normal; min-width: 0 }
 /* the top bar keeps its compact 44px controls so it never wraps */
 body.field-mode #topbar .icon-btn { width: 44px; height: 44px; min-height: 44px }
 body.field-mode #topbar .seg button { min-height: 38px; font-size: .875rem }
@@ -1387,7 +1387,7 @@ body.field-mode .track { display: none }
 .pp-eye { display: inline-flex; align-items: center; gap: .4rem; font: 500 .875rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink) }
 .pp h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15 }
 .pp-where { color: var(--ink-2); font-size: .875rem }
-.pp-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px }
+.pp-months { display: grid; grid-template-columns: repeat(auto-fit, minmax(1.25rem, 1fr)); gap: 3px }
 .pp-m { display: grid; gap: 3px; text-align: center; font: 500 .875rem/1 var(--font); color: var(--ink-2) }
 .pp-m i { display: block; height: 26px; border-radius: 2px}
 .pp-m.k-R, .pp-m.k-T, .pp-m.k-U, .pp-m.k-S, .pp-m.k-F { background: none }
@@ -1558,7 +1558,8 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2
   background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
   transition: right .35s var(--ease), opacity .3s var(--ease);
 }
-#d5Month .row { display: flex; align-items: center; gap: 10px }
+#d5Month { max-height: 55vh; overflow-y: auto }
+#d5Month .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
 #d5Month .row b { display: block; font-size: 1rem; font-weight: 700; color: var(--ink) }
 #d5Month .row span { display: block; font-size: .875rem; color: var(--ink-2) }
 #d5Month .play {
@@ -1567,7 +1568,7 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2
 }
 #d5Month .play[aria-pressed="true"] { background: var(--ink); color: var(--bg) }
 #d5Range { display: block; width: 100%; margin: 10px 0 6px; accent-color: var(--risk); min-height: 44px }
-#d5Month .ticks { position: static; inset: auto; height: auto; margin: 0; display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; font-size: .875rem; font-weight: 600; color: var(--ink-3) }
+#d5Month .ticks { position: static; inset: auto; height: auto; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(1.25rem, 1fr)); text-align: center; font-size: .875rem; font-weight: 600; color: var(--ink-3) }
 #d5Month .ticks .s { color: var(--ink) }   /* the hatch carries 'salt'; red text on the straw month map was 4.29:1 */
 #d5Month .ticks .s::after { content: ""; display: block; height: 3px; margin-top: 2px; background: repeating-linear-gradient(45deg, var(--risk) 0 2px, transparent 2px 4px) }   /* salt months carry the hatch, not only the colour */
 #d5Month .ticks .on { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
@@ -1906,6 +1907,7 @@ body.drawer-full #steps, body.drawer-full .d-prog, body.drawer-full #dNum { disp
 /* the phone area row now holds one chip per former province (the first view cannot show all 11 pins); it hides with the drawer and the dashboard */
 /* Settings open: nothing floats over it, and its last rows clear the phone's home bar */
 body:has(#gearBtn[aria-expanded="true"]) :is(#d5Month, #dvBack, #mapKey, #side) { visibility: hidden !important }
+body:has(#dvSheet.on) :is(#vnKey, #mapKey) { visibility: hidden !important }   /* the map keys sit above the sheet */
 #setPanel { padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain }
 @media (max-width: 760px) {
   #setPanel { z-index: 70; max-height: calc(100dvh - var(--top-h) - 16px - env(safe-area-inset-bottom, 0px)) }
@@ -2070,13 +2072,14 @@ body.drawer-open .mk-pill span { white-space: normal; line-height: 1.2; min-widt
 /* Critique 7 F3/F4: the size answer echoed under the box, and a footer that leaves room on a 320 px phone */
 .f-parsed, .f-year { margin: -.25rem 0 .5rem; font-size: .875rem; color: var(--ink-2) }
 #fieldForm .f-actions #fCancel { flex: 0 0 auto; padding-inline: 1.25rem }
-#fieldForm .f-actions #fTry { flex: 1 1 0; white-space: nowrap }
+#fieldForm .f-actions #fTry { flex: 1 1 0; min-width: 0 }
 /* Critique 7 F16: the toast sits above the bottom nav and above the drawer's footer buttons, not on the to-do list or the Next button */
 body.dv-on #toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) }
 @media (max-width: 760px) { body.drawer-open #toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) } }
 /* Critique 7 F15: crops differ by pattern as well as colour (rice solid, shrimp stripes, upland dots, rest plain grey) */
 .ic15-m.k-S i, .ic15-key .k-S { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 3px, transparent 3px 7px) }
 .ic15-m.k-U i, .ic15-key .k-U { background-image: radial-gradient(rgba(255,255,255,.6) 1.6px, transparent 2.2px); background-size: 6px 6px }
+.ic15-m.k-F i, .ic15-key i.k-F, .pp-m.k-F i, .strip i.k-F { background: transparent; border: 2px dashed var(--ink-3); box-sizing: border-box }
 
 /* Critique 7 B5: the browser's grey placeholder is 4.3:1 on the paper; use the ink-3 token everywhere */
 input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1 }
