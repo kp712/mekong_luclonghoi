@@ -10,7 +10,9 @@ const Sheet = (() => {
     print: ["Print or save as PDF", "In hoặc lưu PDF"], link: ["Send summary", "Gửi tóm tắt"], copied: ["Copied. Paste it into Zalo.", "Đã chép. Dán vào Zalo."],
     made: ["made {0}", "lập ngày {0}"],
     water: ["Water, estimated:", "Nước, ước tính:"],
-    est: ["about {0}‰ salt in April and {1}‰ in May (station {2}, {3} km).", "mặn khoảng {0}‰ trong tháng 4 và {1}‰ trong tháng 5 (trạm {2}, cách {3} km)."],
+    est: ["{0} salt in April and {1} in May (station {2}, {3} km).", "mặn {0} trong tháng 4 và {1} trong tháng 5 (trạm {2}, cách {3} km)."],
+    about: ["about {0}‰", "khoảng {0}‰"], under4: ["under 4‰", "dưới 4‰"],
+    edge: ["First month after the salty season: the water may still be 1–4‰. Measure first.", "Vừa hết mùa mặn: nước có thể còn 1–4‰. Đo rồi mới sạ."],
     far: ["The station is far, so this is rough.", "Trạm ở xa nên số này chỉ là ước chừng."],
     measure: ["Measure the water before you sow. Sow rice only below 1‰.", "Đo mặn trước khi sạ. Chỉ sạ lúa khi mặn dưới 1‰."],
     noEst: ["no salt estimate for this commune.", "chưa có ước tính mặn cho xã này."],
@@ -79,6 +81,7 @@ const Sheet = (() => {
       else {
         lines.push(`<p class="big">${esc(t("sow" + sow.k))} <b>${esc(span(month(sow.from), month(sow.to)))}</b></p>`);
         if (sow.why && sow.from > sow.planned) lines.push(`<p>${esc(t(sow.why === "salt" ? "whySalt" : "whyFlood", mon(month(sow.planned))))}</p>`);
+        if (!s.inland && sow.k !== "S" && Dash.edge(id, month(sow.from), nino(month(sow.from)))) lines.push(`<p>${esc(t("edge"))}</p>`);
       }
     }
     const salty = w.cells.map((c) => unsafe(c.m) === "salt"), hit = w.cells.filter((c, i) => salty[i] && /^[RTU]/.test(c.code));
@@ -114,7 +117,7 @@ h1{margin:0;font-size:22px}.sub{margin:2px 0 8px;color:#444}.top{border:2px soli
 
   /* the whole page, for the preview and for printing */
   function page(id, cards) {
-    const p = place(id), s = p.salinity, at = (m) => Math.round(Dash.salt(id, m, outlook()));
+    const p = place(id), s = p.salinity, at = (m) => { const g = Math.round(Dash.salt(id, m, outlook())); return g > 0 ? t("about", g) : t("under4") };
     const salt = s.level === "unknown" ? t("noEst") : s.inland ? t("fresh") : t("est", at(3), at(4), s.station, Math.round(s.km)) + (s.borrowed || s.km > 25 ? " " + t("far") : "");
     const region = p.region || "mekong_delta";
     const official = (SITES_JSON.planting || []).some((x) => x.region === region && x.windows.some((q) => q.from <= "2027-07-31" && q.to >= "2027-04-01")) ? Ahead.planting(region, FROM()) : null;

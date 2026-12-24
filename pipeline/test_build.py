@@ -1579,6 +1579,16 @@ def test_forecast_stale():
     assert r["on"]["vi"].startswith("D\u1ef1 b\u00e1o KTTV, 1\u201310/6: t\u1ed1i \u0111a 4,8\u2030") and r["on"]["vi"].endswith("(b\u1ea3n tin ng\u00e0y 31/5/2026).")
 
 
+def test_season_slots_match():
+    """The planner (app.js) and the dashboard (dash.js) hold one season order per rotation, and it is the one the calendar uses."""
+    pat = re.compile(r"SEAS_OF = \{(.*?)\};", re.S)
+    a, d = ({k: re.findall(r'"(.)"', v) for k, v in re.findall(r"(\w+): \[(.*?)\]", pat.search((build.ROOT / "docs" / "app" / f).read_text(encoding="utf-8")).group(1))} for f in ("app.js", "dash.js"))
+    assert a == d, (a, d)
+    card = next(c for c in json.loads((build.ROOT / "docs" / "data" / "sites.json").read_text(encoding="utf-8"))["sites"][0]["cards"] if c["id"] == "rice_upland")
+    months = next(iter(card["variants"].values()) if isinstance(card["variants"], dict) else iter(card["variants"]))["months"]
+    assert [months[0][0], months[4][0], months[8][0]] == a["rice_upland"], (months, a["rice_upland"])  # one month from each season slot
+
+
 def test_salt_card_js():
     """Ahead.now: the card's states by date, with fixed made-up dates so a data refresh cannot move them."""
     js = r"""

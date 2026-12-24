@@ -34,13 +34,13 @@ const Dash = (() => {
       usualShare: (a, m, w) => `${a}: nước ${m} thường gặp là ${w}. Đây là ước tính, không phải số đo hôm nay. Lúa chỉ sạ khi nước dưới 1‰, đo nước trước khi bơm.`,
       oldRead: "Số đo từ nhiều năm trước",
       peek: "Chỉ xem nước ở xã tôi", fbZalo: "Gửi qua Zalo", fbZaloP: "Gửi cho người đã chỉ bạn dùng ứng dụng, hoặc cán bộ khuyến nông.", fbGit: "Mở trang GitHub (cần tài khoản)", fbMsg: (a) => `Góp ý về ứng dụng mekong (xã ${a}): `, wcShare: (a, d, t, v) => `Tôi đo nước ở ${a} ngày ${d}${t ? ` lúc ${t}` : ""}: ${v}‰.`,
-      waterNow: "Nước ruộng thường gặp tháng này", saltH: "Độ mặn mới nhất", saltProv: "Dự báo của tỉnh", saltHigher: "Mức trên lấy số cao nhất trong các số dưới đây.", saltShare: "Gửi Zalo", saltCopied: "Đã chép. Dán vào Zalo.", perHa: "triệu đồng mỗi ha mỗi năm", perHaS: "triệu đồng/ha", 
+      waterNow: "Nước ruộng thường gặp tháng này", waterMine: "Nước ở ruộng hôm nay", saltH: "Độ mặn mới nhất", saltProv: "Dự báo của tỉnh", saltHigher: "Mức trên lấy số cao nhất trong các số dưới đây.", saltShare: "Gửi Zalo", saltCopied: "Đã chép. Dán vào Zalo.", perHa: "triệu đồng mỗi ha mỗi năm", perHaS: "triệu đồng/ha", 
 
       aheadH: "Mùa tới", aheadHow: "Cách tính, nguồn và lưu ý",
       eyebrow: "Ven biển Đồng bằng sông Cửu Long · số liệu mưa, mặn và vệ tinh", brand: "Ruộng của tôi", 
       add: "Thêm ruộng trên bản đồ", 
 
-      saltIn: (a, b) => `Nước mặn từ tháng ${a} đến khoảng tháng ${b}`, saltNow: (lv, m) => `Nước đang ${lv}, đến khoảng tháng ${m}`, saltNone: "Chưa thấy mặn từ 4‰ ở ruộng này trong năm", stn: (n, km, low, lent) => `Trạm đo gần nhất: ${n}, cách ${km} km.${lent ? " Trạm mượn, không nằm trên nguồn nước của bạn nên độ tin cậy thấp." : low ? " Xa hơn 25 km nên độ tin cậy thấp." : ""}`,
+      saltIn: (a, b) => `Thường mặn từ tháng ${a} đến khoảng tháng ${b}`, saltNow: (lv, m) => `Thường còn ${lv} đến khoảng tháng ${m}`, saltNone: "Chưa thấy mặn từ 4‰ ở ruộng này trong năm", stn: (n, km, low, lent) => `Trạm đo gần nhất: ${n}, cách ${km} km.${lent ? " Trạm mượn, không nằm trên nguồn nước của bạn nên độ tin cậy thấp." : low ? " Xa hơn 25 km nên độ tin cậy thấp." : ""}`,
       est: "Độ mặn là ước tính từ báo cáo trạm đo, không đo bằng vệ tinh. ‰ là gam muối trong một lít nước", 
       lvInland: "Chưa ghi nhận mặn", saltInland: "Chưa ghi nhận mặn vào xa đến đây trên sông; ở đây không có trạm đo.", sowLimit: "Sạ lúa: nước phải dưới 1‰.", sNow2: (v) => `Nước đo được ${v}. Lúa chỉ sạ khi dưới 1‰.`, youNow: "Bạn đo hôm nay", nextUsual: (m, v) => `${m} thường khoảng ${v}.`, lvNone: "Dưới 4‰", lvNoneS: "chưa biết ngọt hay hơi mặn: đo nước trước khi bơm", 
       lv: { ngot: "Ngọt", lo: "Hơi mặn", man: "Mặn", unk: "Chưa có số liệu mặn" }, lvL: { ngot: "ngọt", lo: "hơi mặn", man: "mặn" },
@@ -88,13 +88,13 @@ const Dash = (() => {
       usualShare: (a, m, w) => `${a}: in ${m} the water is usually: ${w}. This is an estimate, not a reading from today. Sow rice only under 1‰, and measure before pumping.`,
       oldRead: "Readings from years ago",
       peek: "Just check the water in my commune", fbZalo: "Send by Zalo", fbZaloP: "Send it to whoever showed you the app, or your extension officer.", fbGit: "Open GitHub (needs an account)", fbMsg: (a) => `Feedback on the mekong app (area ${a}): `, wcShare: (a, d, t, v) => `I measured the water at ${a} on ${d}${t ? ` at ${t}` : ""}: ${v}‰.`,
-      waterNow: "Usual water in your field this month", saltH: "Latest salt reading", saltProv: "Province forecast", saltHigher: "The level above is the highest of the numbers below.", saltShare: "Share to Zalo", saltCopied: "Copied. Paste it into Zalo.", perHa: "per ha per year", perHaS: "per ha", 
+      waterNow: "Usual water in your field this month", waterMine: "Water in your field today", saltH: "Latest salt reading", saltProv: "Province forecast", saltHigher: "The level above is the highest of the numbers below.", saltShare: "Share to Zalo", saltCopied: "Copied. Paste it into Zalo.", perHa: "per ha per year", perHaS: "per ha", 
 
       aheadH: "The season ahead", aheadHow: "Method, source and notes",
       eyebrow: "Mekong Delta coast · rain, salt and satellite data", brand: "My fields", 
       add: "Add a field on the map", 
 
-      saltIn: (a, b) => `Salty water from ${MLONG(a - 1)} to about ${MLONG(b - 1)}`, saltNow: (lv, m) => `Water is ${lv} now, until about ${MLONG(m - 1)}`, saltNone: "No salt of 4‰ or more seen in this field all year", stn: (n, km, low, lent) => `Nearest salinity station: ${n}, ${km} km away.${lent ? " Borrowed: it is not on your water, so low confidence." : low ? " Over 25 km, so low confidence." : ""}`,
+      saltIn: (a, b) => `Usually salty from ${MLONG(a - 1)} to about ${MLONG(b - 1)}`, saltNow: (lv, m) => `Usually still ${lv} now, until about ${MLONG(m - 1)}`, saltNone: "No salt of 4‰ or more seen in this field all year", stn: (n, km, low, lent) => `Nearest salinity station: ${n}, ${km} km away.${lent ? " Borrowed: it is not on your water, so low confidence." : low ? " Over 25 km, so low confidence." : ""}`,
       est: "Salt is an estimate from station reports, not measured by satellite. ‰ means grams of salt per litre of water", 
       lvInland: "No salt reported", saltInland: "No salt reported this far up the river; there is no station here.", sowLimit: "Rice sowing needs water under 1‰.", sNow2: (v) => `Latest water reading ${v}. Sow rice only under 1‰.`, youNow: "Your reading today", nextUsual: (m, v) => `${m} is usually about ${v}.`, lvNone: "Under 4‰", lvNoneS: "fresh or slightly salty is not known: measure before pumping", 
       lv: { ngot: "Fresh", lo: "Brackish", man: "Salty", unk: "No salt data" }, lvL: { ngot: "fresh", lo: "brackish", man: "salty" },
@@ -178,6 +178,8 @@ const Dash = (() => {
   const cardOf = (f, year) => { const cs = cardsFor(siteOf(f.site), year || yr(f), f.crop); return cs.find((c) => c.id === f.rot) || cs[0] };
   /* the field's 12-month plan from this month: today's crop first, then the rotation (season.js) */
   /* not a month to sow: the field water is usually at 1‰ or more (guidance: sow below 1‰), or the land usually floods */
+  /* the first month after the salt season: the model reads 0 for anything under 4‰, so this water may still be over rice's 1‰ */
+  const saltEdge = (id, m, nino) => fieldSalt(id, m, nino) === 0 && ["lo", "man"].includes(level(fieldSalt(id, (m + 11) % 12, nino)));
   const sowBlock = (id, dyked, nino) => (m) => (["lo", "man"].includes(level(fieldSalt(id, m, nino))) ? "salt" : !dyked && (siteOf(id).flood || []).includes(m + 1) ? "flood" : "");
   const planOf = (f, year) => { const a0 = Season.absOf(Season.real()); return Season.windowOf(cardOf(f, year), f.now, Season.mStart(a0 + 12 * Season.yearOf()), undefined, sowBlock(f.site, f.dyked, year ? year === "elnino" : isNino(f))) };
   const reaped = (nw) => Season.growing(nw) && +Season.harvestOf(nw) + Season.DAY <= +Season.now();   /* the day after the harvest the farmer gave */
@@ -336,7 +338,7 @@ const Dash = (() => {
     nowFlow: "Chưa trả lời thì kế hoạch giả định ruộng đang theo đúng lịch vụ.",
     waitJob: "Chờ vụ sau: không kịp sạ vụ này", waitJobW: { salt: "Chờ: thời điểm này nước thường còn mặn. Đo mặn trước khi gieo", flood: "Chờ nước lũ rút rồi mới gieo" },
     stWhy: { salt: "Chờ nước bớt mặn", flood: "Chờ lũ rút" }, waitWhyW: { salt: (n) => `Nước thường còn quá mặn để gieo ${n}.`, flood: (n) => `Ruộng thường còn ngập: chưa gieo được ${n}.` },
-    nxK: "Vụ tới", nxSalt: (m) => `Ở đây mặn thường kéo dài đến ${m.toLowerCase()}. Nếu đo thấy nước dưới 1‰ sớm hơn, có thể sạ sớm hơn.`, nxFlood: (m) => `Ở đây lũ thường kéo dài đến ${m.toLowerCase()}.`, nxTest: "Trước khi gieo, đo độ mặn của nước. Chỉ gieo sạ khi dưới 1‰, sau khi đã mưa nhiều hoặc chắc chắn có nước ngọt.", 
+    nxK: "Vụ tới", nxSalt: (m) => `Ở đây mặn thường kéo dài đến ${m.toLowerCase()}. Nếu đo thấy nước dưới 1‰ sớm hơn, có thể sạ sớm hơn.`, nxFlood: (m) => `Ở đây lũ thường kéo dài đến ${m.toLowerCase()}.`, nxEdge: "Tháng này vừa hết mùa mặn: nước có thể còn 1–4‰. Đo rồi mới sạ.", nxTest: "Trước khi gieo, đo độ mặn của nước. Chỉ gieo sạ khi dưới 1‰, sau khi đã mưa nhiều hoặc chắc chắn có nước ngọt.", 
     nxNoSalt: "Xã này chưa có ước tính mặn theo tháng, nên lịch bên dưới là lịch chung, chưa tính mặn. Đo độ mặn của nước, chỉ gieo sạ khi dưới 1‰.", nxLineNoSalt: (n) => `Trước khi gieo ${n}, đo độ mặn: chỉ gieo khi dưới 1‰.`,
     nxNone: "Không có tháng nào thường đủ an toàn để gieo trước vụ kế tiếp.", nxNoneDo: (n) => `Đo độ mặn của nước. Nếu vẫn mặn hoặc còn ngập, cho ruộng nghỉ đến ${n.toLowerCase()}.`,
     nxWait: (m, n) => `Nếu nước còn mặn: chờ và đo lại. Nếu đến cuối ${m.toLowerCase()} vẫn mặn, cho ruộng nghỉ đến vụ ${n.toLowerCase()}.`, nxTol: "Mặn thường trở lại trước khi thu hoạch: hãy chọn giống ngắn ngày, chịu mặn.", nxKeep: "Mặn thường trở lại trước khi thu hoạch: chuẩn bị sẵn nước ngọt.",
@@ -379,7 +381,7 @@ const Dash = (() => {
     nowFlow: "If you skip this, the plan assumes the field follows the usual crop calendar.",
     waitJob: "Wait for the next season: too late to sow this one", waitJobW: { salt: "Wait: the water is usually still salty. Test it before sowing", flood: "Wait for the flood to pass before sowing" },
     stWhy: { salt: "Wait for fresher water", flood: "Wait for the flood to pass" }, waitWhyW: { salt: (n) => `The water is usually still too salty to sow ${n}.`, flood: (n) => `The land usually floods: too early for ${n}.` },
-    nxK: "Next crop", nxSalt: (m) => `Salt usually lasts to ${m} here. If your water tests below 1‰ sooner, you can sow sooner.`, nxFlood: (m) => `Floods usually last to ${m} here.`, nxTest: "Before sowing, test your water. Sow only below 1‰, after good rain or with sure fresh water.", 
+    nxK: "Next crop", nxSalt: (m) => `Salt usually lasts to ${m} here. If your water tests below 1‰ sooner, you can sow sooner.`, nxFlood: (m) => `Floods usually last to ${m} here.`, nxEdge: "This is the first month after the salty season: the water may still be 1–4‰. Measure before you sow.", nxTest: "Before sowing, test your water. Sow only below 1‰, after good rain or with sure fresh water.", 
     nxNoSalt: "No monthly salt estimate here, so the calendar below is the usual one and does not allow for salt. Test your water and sow only below 1‰.", nxLineNoSalt: (n) => `Before sowing ${n}, test your water: sow only below 1‰.`,
     nxNone: "No month is usually safe to sow before the following crop.", nxNoneDo: (n) => `Test your water. If it stays salty or flooded, rest the field until ${n}.`,
     nxWait: (m, n) => `If it is still salty: wait and test again. If still salty at the end of ${m}, rest the field until the ${n} crop.`, nxTol: "Salt usually comes back before harvest: sow a short, salt-tolerant variety instead.", nxKeep: "Salt usually comes back before harvest: keep fresh water ready.",
@@ -504,6 +506,7 @@ const Dash = (() => {
     $$("[data-face]").filter((el) => el.dataset.face === id).forEach((el) => {
       const card = el.closest(".s-salt"), nino = !!el.dataset.nino;
       card.className = card.className.replace(/\blv-\w+/, "lv-" + waterNow(id, nino).cls); el.outerHTML = saltFace(id, nino);
+      if (!card.classList.contains("s-bul")) card.querySelector("h3.s-k").innerHTML = usualHead(id, nino);
     });
     const f = fieldSel(), todoEl = $(".t-page .t-todo"); if (!f || f.site !== id || !todoEl) return;
     todoEl.outerHTML = todo(f, facts(f));
@@ -538,7 +541,9 @@ const Dash = (() => {
     const own = st.fields.filter((x) => x.site === id && !x.demo), f = own.find((x) => x.id === st.sel) || own[0];
     send(`${T("wcShare")(L(siteOf(id).name), fD(at), t ? `${at.getHours()}:${String(at.getMinutes()).padStart(2, "0")}` : "", wcShown(raw))} ${f ? T("wcAsk")(f.name, L(planOf(f).name)) : T("wcAsk0")}`, id);
   }
-  const usualSalt = (s, nino, txt, n) => `<div class="s-card s-salt lv-${waterNow(s.id, nino).cls}"><h3 class="s-k">${ic("drop", 18)}${esc(T("waterNow"))}</h3>
+  /* the title over the figure: "usual" only while the figure is the usual one */
+  const usualHead = (id, nino) => ic("drop", 18) + esc(T(waterNow(id, nino).by === "own" ? "waterMine" : "waterNow"));
+  const usualSalt = (s, nino, txt, n) => `<div class="s-card s-salt lv-${waterNow(s.id, nino).cls}"><h3 class="s-k">${usualHead(s.id, nino)}</h3>
         ${saltFace(s.id, nino)}<span class="s-sub">${esc(txt)}</span>
         ${n ? `${olderLines(n)}${provLine(n.province)}${n.note ? `<small class="s-nobul">${esc(L(n.note))}</small>` : ""}` : ""}<small>${esc(T("est"))}</small>${stnNote(s) ? `<small class="s-stn">${esc(stnNote(s))}</small>` : ""}
         <button type="button" class="btn t-wide" data-dv="usualshare" data-site="${esc(s.id)}">${ic("chat", 18)}<span>${esc(T("saltShare"))}</span></button>${wcBox(s.id)}</div>`;
@@ -601,6 +606,7 @@ const Dash = (() => {
       else {
         if (w.why && w.from > w.planned) body += line(T(w.why === "salt" ? "nxSalt" : "nxFlood")(MLONG((w.from - 1) % 12)));
         if (!inl) body += line(T("nxTest"));
+        if (!inl && saltEdge(f.site, w.from % 12, isNino(f))) body += line(T("nxEdge"));
         body += line(w.before ? T("nxWait")(MLONG(w.latest % 12), MLONG(w.next % 12)) : w.during ? T(c.id === "salt_tolerant" ? "nxKeep" : w.k === "R" ? "nxTol" : "nxRest") : T(w.k === "R" ? "nxUpland" : "nxRest"));
       }
     }
@@ -642,7 +648,7 @@ const Dash = (() => {
     const rows = segs.map((g) => {
       const a = c.a0 + g.from, b = c.a0 + g.to, stt = b < ni ? "done" : a <= ni ? "now" : "next", k = g.code === "-" ? "rest" : g.code[0];
       const r = g.code !== "-" && c.runs.find((y) => y.from === g.from), why = c.cells[g.from].why, name = g.code === "-" ? (why ? T("stWhy")[why] : T(g.src === "wait" ? "stWait" : "stRest")) : runName(c, g.code);
-      const sm = []; for (let i = g.from; i <= g.to; i++) { const m = c.cells[i].m; if ((k === "R" || k === "U") && level(fieldSalt(f.site, m, nino)) === "man") sm.push(MNUM(m)) }
+      const sm = []; for (let i = g.from; i <= g.to; i++) { const m = c.cells[i].m; if ((k === "R" || k === "U") && monthLv(f.site, m, nino) === "man") sm.push(MNUM(m)) }
       const det = !r && g.src === "wait" && g.miss ? esc(why ? T("waitWhyW")[why](cropName(c, g.miss)) : T("waitWhy")(cropName(c, g.miss))) : "";
       return `<li class="ss-st st-${stt} ssk-${k}"><span class="ss-dot" aria-hidden="true">${stt === "done" ? ic("check", 16) : ic(KI[g.code === "-" ? "-" : g.code[0]], 16)}</span>
         <button type="button" class="ss-card" data-dvm="${c.cells[g.from].m}"><span class="ss-l1"><b>${esc(name)}</b>${stt === "next" ? "" : `<span class="ss-tag">${esc(T(stt === "done" ? "stDone" : g.src === "now" && reaped(f.now) ? "reapedH" : "stNow"))}</span>`}</span>
@@ -722,14 +728,16 @@ const Dash = (() => {
 
   /* ---------------- one crop on the timeline: dates, salt, then rain, pests, greenness, profit; how to grow it behind a fold ---------------- */
   function monthSheet(m) {
-    const f = fieldSel(), c = planOf(f), s = siteOf(f.site), nino = isNino(f), code = c.months[m], r = code === "-" ? null : DATA.resources[resKey(c, code)], g = fieldSalt(f.site, m, nino), lv = level(g);
+    const f = fieldSel(), c = planOf(f), s = siteOf(f.site), nino = isNino(f), code = c.months[m], r = code === "-" ? null : DATA.resources[resKey(c, code)];
+    const w = m === CM && waterNow(f.site, nino), said = w && w.by !== "usual" ? w : null;   /* this month: what was read, as on Water */
+    const g = said ? said.v : fieldSalt(f.site, m, nino), lv = level(g);
     curSite = f.site; curNino = nino;
     const cell = c.cells.find((y) => y.m === m), run = cell && c.runs.find((y) => y.from === cell.i);
     const at = (k) => ((nino && s.el && s.el[k]) || s[k] || []), rain = at("rain")[m], need = at("et0")[m], nd = at("ndvi"), q = pestAt(f, code[0], m), mon = shownMoney(f, facts(f)), price = Ahead.price();
     const fact = (ico, k, v, src) => `<dt>${ic(ico, 16)}${esc(k)}</dt><dd>${v}${src ? `<small class="a-src">${esc(src)}</small>` : ""}</dd>`;
     sheet(`<h2>${esc(MLONG(m))}: ${esc(cropName(c, code))}</h2><p class="dv-job sm">${iconOf(code)}<span>${esc(jobAt(c, m))}</span></p>
       ${run ? `<p class="sd-note">${esc(T(run.k === "S" ? "stockA" : "sowA")(fDs(run.sow)))} · ${esc(T("harA")(fDs(run.har)))}</p>` : ""}
-      <div class="dv-salt"><span class="sd-dot lv-${LVC[lvCls(lv, g)]}"></span><div><b>${esc(sWord(f.site, lv, g))}${(code[0] === "R" || code[0] === "U") && sNote(lv, g) ? `: ${esc(sNote(lv, g))}` : ""}</b><small>${esc(T("est"))}</small></div></div>
+      <div class="dv-salt"><span class="sd-dot lv-${LVC[lvCls(lv, g)]}"></span><div><b>${esc(said ? `${said.word} ${nf(said.v, 1)}‰` : sWord(f.site, lv, g))}${(code[0] === "R" || code[0] === "U") && sNote(lv, g) ? `: ${esc(sNote(lv, g))}` : ""}</b><small>${esc(T(!said ? "est" : said.by === "own" ? "youNow" : "saltH"))}</small></div></div>
       <dl class="dv-dl dv-facts">${rain != null ? fact("drop", T("tRain"), `${big(rain)} mm${need != null ? ` · ${esc(T("tNeed").toLowerCase())} ${big(need)} mm` : ""}`, "") : ""}
         ${q ? fact("bug", T("pestWho")[q.k], esc(T("pestLv")[pestLv(q.p)]), T(nino ? "pestSrcN" : "pestSrc")) : ""}
         ${nd[m] != null ? fact("rice", T("tGreen"), `${nf(nd[m], 2)}<div class="z-nd" role="img" aria-label="${esc(T("greenYr"))}">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%"></i>`).join("")}</div>`, T("greenYr")) : ""}
@@ -782,7 +790,7 @@ const Dash = (() => {
         <p class="nt">${esc(P.note)}: ________________________________</p></section>`;
     }).join("");
     return `<div class="paper"><header class="ph"><div><p class="pp-k">${esc(T("brand"))} · Mekong Rotation Explorer</p><h1>${esc(P.title)}</h1>
-        <p class="who"><b>${esc(f.name)}</b> · ${esc(L(c.name))}<br>${esc(L(s.name))}${f.size ? ` · ${esc(P.size)} ${nf(f.size, 1)} ha` : ""} · ${esc(P.made)} ${esc(d)}</p></div>
+        <p class="who"><b>${esc(f.name)}</b> · ${esc(L(c.name))}<br>${esc(L(s.name))}${f.size ? ` · ${esc(P.size)} ${haS(f.size)} ha` : ""} · ${esc(P.made)} ${esc(d)}</p></div>
         ${mon ? `<div class="pm">${pic("coin", 22)}<span><small>${esc(P.money)}</small><b>${mon.per}</b> ${esc(T("perHaS"))}${mon.tot ? `<small>${esc(mon.tot)}</small>` : ""}${cost ? `<small>${esc(P.cost)}: ${esc(Cost.money(cost))}/ha</small>` : ""}${full.confidence ? `<small>${esc(T("conf"))}: ${esc(T("confL")[full.confidence])}</small>` : ""}</span></div>` : ""}</header>${stn ? `<p class="who">${esc(stn)}</p>` : ""}
       <h2>${esc(P.year)}</h2><table class="strip"><tr>${strip}</tr></table>
       <p class="legend"><b>${esc(P.legend)}:</b> ${["sow", "tend", "harvest", "rest", "wait"].map((k) => `<span>${pic(k, 14)}${esc(P.k[k])}</span>`).join("")}
@@ -1143,6 +1151,6 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   syncInert();
   /* step out of the dashboard to the map, like "add" (the Việt Nam button, vnbtn.js / vn.js) */
   function showMap() { if (on) { toMap(null); deltaMap = true; backLabel() } }   /* only VnMap.country() calls this: the strip names the Delta map */
-  return { showField, drawerShut, rank, block: sowBlock, salt: fieldSalt, sheet, loadQR, init, render, unlink, syncField, nowBlock, showMap, newField, flowNow: (id) => flowNow || nowAt(st.fields.find((x) => x.id === id)), stepBlock: (id, dyked, fieldId) => sowBlock(id, dyked, isNino(st.fields.find((x) => x.id === fieldId) || {})), formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
+  return { showField, drawerShut, rank, block: sowBlock, edge: saltEdge, salt: fieldSalt, sheet, loadQR, init, render, unlink, syncField, nowBlock, showMap, newField, flowNow: (id) => flowNow || nowAt(st.fields.find((x) => x.id === id)), stepBlock: (id, dyked, fieldId) => sowBlock(id, dyked, isNino(st.fields.find((x) => x.id === fieldId) || {})), formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
 })();
 if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(() => setTimeout(Dash.init, 0)); else setTimeout(Dash.init, 0);
