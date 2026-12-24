@@ -135,7 +135,7 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 .vn-find-l { font-size: .875rem; font-weight: 700; color: var(--ink-2) }
 .vn-find-in { position: relative; display: flex; align-items: center }
 .vn-find-in > svg { position: absolute; left: 12px; width: 18px; height: 18px; fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; pointer-events: none }
-.vn-find input { width: 100%; min-height: 46px; padding: 0 48px 0 40px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--panel-solid); color: var(--ink); font: 500 .9375rem var(--font) }
+.vn-find input { width: 100%; min-height: 46px; padding: 0 48px 0 40px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--panel-solid); color: var(--ink); font: 500 1rem var(--font) }
 .vn-find input::placeholder { color: var(--ink-3) }
 .vn-find input:focus { border-color: var(--gold-ink) }
 .vn-find input::-webkit-search-cancel-button { display: none }

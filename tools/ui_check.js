@@ -699,7 +699,7 @@ const CHECKS = [
     await page.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text } });   // the usual figure is sent, never the farmer's own
     await page.locator('.t-page .s-water input').fill('0,5'); await page.locator('.t-page [data-dv=usualshare]').click();
     const sent = await page.evaluate(() => window.__shared);
-    assert(sent.includes('Dưới 4‰') && !sent.includes('0,5‰'), 'the shared usual water carries the own reading: ' + sent);
+    assert(sent.includes('là dưới 4‰') && !sent.includes('0,5‰'), 'the shared usual water carries the own reading: ' + sent);
     // audit 24 Dec 4: in a salt month a typed fresh reading and the usual figure never contradict each other
     await page.clock.setFixedTime(new Date(2027, 1, 15, 9)); await page.reload(); await page.waitForSelector('.t-page .s-salt');
     await page.locator('.t-page .s-water input').fill('0,3'); await page.reload(); await page.waitForSelector('.t-page .s-salt');
@@ -875,6 +875,8 @@ const CHECKS = [
     await page.goto(url + '#s=VNM.015.023'); await page.locator('#dvSheet.on [data-dv=usualshare]').click();
     const box = page.locator('#dvShBody textarea'); await box.waitFor({ timeout: 4000 });
     assert((await box.inputValue()).includes('#s=VNM.015.023'), 'no link to copy');
+    await page.clock.setFixedTime(new Date(2026, 11, 24, 16)); await page.goto('about:blank'); await page.goto(url + '#s=VNM.015.076'); await page.locator('#dvSheet.on [data-dv=usualshare]').click(); await box.waitFor();
+    assert((await box.inputValue()).includes('là dưới 4‰'), 'a capital letter mid-sentence: ' + await box.inputValue());
   } },
   { name: 'home-screen', async run({ page, url }) {   // audit 24 Dec 12: an iPhone browser is told how to keep the saved field
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
@@ -1033,6 +1035,31 @@ const CHECKS = [
     assert((await page.locator('#toast').innerText()).includes('đã qua'), 'no word that the season is over: ' + await page.locator('#toast').innerText());
     await page.waitForSelector('#dvSheet .dv-salt, #dvSheet .s-salt', { timeout: 10000 });
     assert.strictEqual(await page.locator('#dvSheet .paper-frame').count(), 0, 'last season\'s sheet still opens');
+  } },
+  { name: 'sheet-print', async run({ page, url }) {   // Ken's iPhone, 24 Dec: the officer sheet printed on 3 Letter pages, the first all but empty
+    await page.clock.setFixedTime(new Date(2026, 11, 24, 16));
+    const doc = await page.context().newPage(); await doc.setViewportSize({ width: 593, height: 747 }); await doc.emulateMedia({ media: 'print' });   // the room iOS gives a Letter page
+    for (const hash of ['#ht=VNM.012.009', '#ht=VNM.015.076']) {   // the tallest sheet, and the one from the phone
+      await page.goto('about:blank'); await page.goto(url + hash); await page.waitForSelector('.paper-frame', { state: 'attached', timeout: 20000 });
+      await doc.setContent(await page.locator('.paper-frame').getAttribute('srcdoc'));
+      const h = await doc.evaluate(() => Math.ceil(document.body.getBoundingClientRect().bottom));
+      assert(h <= 735, `${hash}: the sheet is ${h}px tall, one page holds 747`);
+      assert(/lập ngày 24\/12\/2026/.test(await doc.locator('.sub').innerText()), 'the date reads ' + await doc.locator('.sub').innerText());   // iOS writes the long date as "ngày 24 tháng 12"
+    }
+    await page.evaluate(() => localStorage.setItem('mre-lang', 'en')); await page.goto('about:blank'); await page.goto(url + '#ht=VNM.012.009'); await page.waitForSelector('.paper-frame', { state: 'attached', timeout: 20000 });
+    await doc.setContent(await page.locator('.paper-frame').getAttribute('srcdoc'));   // English runs longer
+    const en = await doc.evaluate(() => Math.ceil(document.body.getBoundingClientRect().bottom)); assert(en <= 735, `the English sheet is ${en}px tall`);
+    await doc.close();
+  } },
+  { name: 'no-zoom', async run({ page, url }) {   // iPhones zoom the page on a text box under 16px
+    const small = () => page.evaluate(() => [...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea:not([readonly])')].filter((e) => e.getClientRects().length && parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => (e.id || e.type) + ' ' + getComputedStyle(e).fontSize));
+    await page.goto(url + '#vietnam'); await page.locator('.vn-pill').click(); await page.waitForSelector('#vnFind');
+    assert.deepStrictEqual(await small(), [], 'map search');
+    await page.goto('about:blank'); await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await page.waitForSelector('#picker[open] input');
+    assert.deepStrictEqual(await small(), [], 'commune search');
+    await picked(page); await tap(page); await page.waitForSelector('[data-wc]:visible');
+    assert.deepStrictEqual(await small(), [], 'reading box');
+    await editForm(page); assert.deepStrictEqual(await small(), [], 'field form');
   } },
   { name: 'usual-salt-words', async run({ page, url }) {   // audit 24 Dec 34: an estimate is not told as a fact
     await page.clock.setFixedTime(new Date(2027, 2, 15, 9));
