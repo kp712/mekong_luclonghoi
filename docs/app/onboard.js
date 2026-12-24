@@ -16,11 +16,11 @@ const Onboard = (() => {
     full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'
   };
   const P1 = [
-    { t: { vi: "Chào bà con!", en: "Welcome!" }, d: { vi: "Chỉ 3 bước: chọn khu vực, so sánh các cách trồng, rồi xem kế hoạch 12 tháng. Hướng dẫn này mất chưa đến 1 phút.", en: "Just 3 steps: pick your area, compare rotations, then read your 12-month plan. This guide takes under a minute." }, i: "hi" },
+    { t: { vi: "Chào bà con!", en: "Welcome!" }, d: { vi: "Chỉ 3 bước: chọn xã, so sánh các cách trồng, rồi xem kế hoạch 12 tháng. Hướng dẫn này mất chưa đến 1 phút.", en: "Just 3 steps: pick your area, compare rotations, then read your 12-month plan. This guide takes under a minute." }, i: "hi" },
     { sel: ["#dvNav"], t: { vi: "Ba nút phía dưới", en: "The three buttons below" }, d: { vi: "Nước: nước ruộng và việc cần làm. Mùa vụ: lịch 12 tháng, so sánh cách trồng. Khác: ruộng, bản đồ, cài đặt.", en: "Water: your water and what to do. Season: your 12 months and other ways to grow. More: fields, the map, settings." }, i: "pin" }
   ];
   const P2 = [
-    { sel: [".d-head"], t: { vi: "Đi từng bước", en: "One step at a time" }, d: { vi: "Thanh màu cho biết bạn đang ở bước nào: khu vực, các cách luân canh, rồi lịch 12 tháng.", en: "The bars show which step you are on: area, rotations, then your 12-month plan." }, i: "steps" },
+    { sel: [".d-head"], t: { vi: "Đi từng bước", en: "One step at a time" }, d: { vi: "Thanh màu cho biết bạn đang ở bước nào: xã, các cách trồng, rồi lịch 12 tháng.", en: "The bars show which step you are on: area, rotations, then your 12-month plan." }, i: "steps" },
     { sel: ["#dFull"], t: { vi: "Xem to hơn", en: "See it bigger" }, d: { vi: "Chạm vào đây để mở toàn màn hình cho dễ đọc. Chạm lại để thu nhỏ.", en: "Tap here to fill the screen so it is easier to read. Tap again to go back." }, i: "full" },
     { sel: ["#dNext", ".d-foot"], t: { vi: "Bước tiếp theo", en: "Next step" }, d: { vi: "Khi xong mỗi bước, chạm nút này để đi tiếp.", en: "When a step is done, tap this button to go on." }, i: "next" }
   ];

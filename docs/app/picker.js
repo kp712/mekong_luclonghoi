@@ -9,7 +9,7 @@ const Picker = (() => {
     map: ["Find on map", "Tìm trên bản đồ"], yes: ["Yes, pick this commune", "Đúng, chọn xã này"], back: ["Back", "Quay lại"], close: ["Close", "Đóng"],
     none: ["No commune, district or province has that name.", "Không có xã, huyện hay tỉnh nào tên như vậy."],
     wait: ["Loading…", "Đang tải…"], seek: ["Searching for your location…", "Đang tìm vị trí của bạn…"],
-    out: ["You are outside the Mekong Delta.", "Bạn đang ở ngoài Đồng bằng sông Cửu Long."], noloc: ["Could not read your location.", "Không đọc được vị trí của bạn."],
+    out: ["You are outside the Mekong Delta.", "Bạn đang ở ngoài Đồng bằng sông Cửu Long."], noloc: ["Could not read your location. Type your commune's name, or find it on the map.", "Không đọc được vị trí của bạn. Gõ tên xã, hoặc tìm trên bản đồ."],
     fail: ["Could not load it. Check your connection and try again.", "Không tải được. Kiểm tra kết nối rồi thử lại."],
     tap: ["Tap your commune", "Chạm vào xã của bạn"], mapL: ["Map of communes. Searching by name reaches every commune.", "Bản đồ các xã. Tìm theo tên sẽ tới được mọi xã."],
     was: ["formerly {x}", "trước đây là {x}"], old: ["{x} (old)", "{x} (cũ)"], oldProv: ["{x} (old province)", "Tỉnh {x} (cũ)"], seeMap: ["See it on the map", "Xem trên bản đồ"],

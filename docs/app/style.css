@@ -777,7 +777,7 @@ body.dv-on { overscroll-behavior:none }
 /* ---- Leaflet controls, dark ---- */
 .sg-map .leaflet-bottom { bottom: var(--sg-ticker-h, 64px); }
 .sg-map .leaflet-right { right: 0; }
-body.drawer-open .sg-map .leaflet-bottom.leaflet-right { right: 460px; }
+body.drawer-open .sg-map .leaflet-bottom.leaflet-right { right: 468px; }
 @media (max-width: 760px) {
   body.drawer-open .sg-map .leaflet-bottom { display: none; }
   .sg-map .leaflet-bottom { bottom: max(var(--sg-ticker-h, 64px), calc(var(--d5-h, 0px) + 8px)); }  /* above the month box (extra.js) */
@@ -1275,6 +1275,9 @@ body.field-mode .track { display: none }
 .ic15-m i { display: block; height: 22px; border-radius: 2px}
 .ic15-m b { display: block; height: 4px; border-radius: 2px}                 /* Advanced: rainy or dry month, under its tile */
 .ic15.has-w { row-gap: 8px }
+#setBody .copy4 { overflow-wrap: anywhere }
+.ic15-h { margin: 0 0 4px; font-size: .875rem; color: var(--ink-2) }
+.ic15-m.now { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 2px }
 .ic15-key .sep { width: 1px; height: 12px; background: var(--line-2); align-self: center }
 .ic15-key .sep ~ span i { width: 16px; height: 4px; border-radius: 2px}   /* rain swatches are bars, like the bar under each month, so "Mưa" is not mistaken for "Tôm" */
 .ic15-m.k-R i { background: var(--rice) } .ic15-m.k-U i { background: var(--gold-2) } .ic15-m.k-S i { background: var(--water) } .ic15-m.k-F i { background: var(--line-2) }
@@ -2117,3 +2120,8 @@ input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1 }
 .pick-btn { grid-column: 1 / -1; justify-self: start; min-height: 44px; padding: 0 12px; border: 1px solid var(--gold-ink); border-radius: var(--r); background: none; color: inherit; font: 600 .9375rem/1.3 var(--font); cursor: pointer }
 .sg-dot.sg-lv-unknown, .sd-dot.lv-unknown { background: var(--ink-2) }
 #floodBox { margin-bottom:12px } #floodTx { margin:0 0 6px }
+
+/* a finger-sized hit area on inline source links without moving the lines around them */
+a.cite, a.vn-cite { padding: 14px 5px }
+/* keyboard focus scrolls clear of the bars pinned to the bottom */
+html, #dvPanel, .d-body, #modal * { scroll-padding-bottom: 96px }

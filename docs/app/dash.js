@@ -8,6 +8,10 @@ const Dash = (() => {
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.vi || o.en || "");
   /* N, P2O5 and K2O named in words: "đạm (N) 90–100, lân (P2O5) 30–40, kali (K2O) 30–40 kg/ha" (the data keeps the short form) */
   const fertW = (x) => { const v = L(x), vi = lang() === "vi", W = vi ? ["đạm (N)", "lân (P2O5)", "kali (K2O)"] : ["nitrogen (N)", "phosphate (P2O5)", "potash (K2O)"]; return v.replace(/\bN(?= \d)/g, W[0]).replace(/\bP2O5(?= \d)/g, W[1]).replace(/\bK2O(?= \d)/g, W[2]) };
+  /* sown outside November-January, rice gets less nitrogen: say that first, then the winter-spring rates it is measured from */
+  const fertAt = (r, sown) => (r !== DATA.resources.rice || [10, 11, 0].includes(sown) ? fertW(r.fertiliser)
+    : (lang() === "vi" ? "Vụ này bón đạm ít hơn vụ Đông Xuân 15–20%. Mức Đông Xuân trên đất phù sa: đạm (N) 90–100, lân (P2O5) 30–40, kali (K2O) 30–40 kg/ha"
+      : "This season takes 15–20% less nitrogen than winter–spring. Winter–spring rates on alluvial soil: nitrogen (N) 90–100, phosphate (P2O5) 30–40, potash (K2O) 30–40 kg/ha"));
   const chem = (s) => String(s).replace(/P2O5/g, "P<sub>2</sub>O<sub>5</sub>").replace(/K2O/g, "K<sub>2</sub>O");   /* subscripts, so the O is not read as 0 (critique 7 F30); apply after esc() */
   const srcLinks = (ids) => (ids && ids.length ? ids.map((i) => `<a class="cite" href="#src-${i + 1}" data-src="${i + 1}">[${i + 1}]</a>`).join(" ") : "");
   const nf = (x, d = 0) => { const s = (+x).toFixed(d); return lang() === "vi" ? s.replace(".", ",") : s };
@@ -28,7 +32,8 @@ const Dash = (() => {
       wcBad: "Nhập số, ví dụ 1,5.", wcAsk: (n, c) => `${n} (đang làm ${c}): nước này bơm vào ruộng được không?`, wcAsk0: "Nước này bơm vào ruộng được không?",
       howH: "Đo thế nào?", how: ["Dùng bút đo độ mặn. Bút hiện ppm thì 1000 ppm là 1‰.", "Múc nước ngay chỗ sẽ bơm, đo ngay trước khi bơm vì nước đổi theo con triều.", "Chưa có bút: nhờ cán bộ khuyến nông đo giúp."],
       usualShare: (a, m, w) => `${a}: nước ${m} thường gặp là ${w}. Đây là ước tính, không phải số đo hôm nay. Lúa chỉ sạ khi nước dưới 1‰, đo nước trước khi bơm.`,
-      peek: "Chỉ xem nước ở xã tôi", fbZalo: "Gửi qua Zalo", fbZaloP: "Gửi cho người đã chỉ bạn dùng ứng dụng, hoặc cán bộ khuyến nông.", fbGit: "Mở trang GitHub (cần tài khoản)", fbMsg: (a) => `Góp ý về ứng dụng mekong (khu vực ${a}): `, wcShare: (a, d, t, v) => `Tôi đo nước ở ${a} ngày ${d}${t ? ` lúc ${t}` : ""}: ${v}‰.`,
+      oldRead: "Số đo từ nhiều năm trước",
+      peek: "Chỉ xem nước ở xã tôi", fbZalo: "Gửi qua Zalo", fbZaloP: "Gửi cho người đã chỉ bạn dùng ứng dụng, hoặc cán bộ khuyến nông.", fbGit: "Mở trang GitHub (cần tài khoản)", fbMsg: (a) => `Góp ý về ứng dụng mekong (xã ${a}): `, wcShare: (a, d, t, v) => `Tôi đo nước ở ${a} ngày ${d}${t ? ` lúc ${t}` : ""}: ${v}‰.`,
       waterNow: "Nước ruộng thường gặp tháng này", saltH: "Độ mặn mới nhất", saltProv: "Dự báo của tỉnh", saltHigher: "Mức trên lấy số cao nhất trong các số dưới đây.", saltShare: "Gửi Zalo", saltCopied: "Đã chép. Dán vào Zalo.", perHa: "triệu đồng mỗi ha mỗi năm", perHaS: "triệu đồng/ha", 
 
       aheadH: "Mùa tới", aheadHow: "Cách tính, nguồn và lưu ý",
@@ -65,7 +70,7 @@ const Dash = (() => {
       del: "Xoá ruộng", fieldN: (i) => `Ruộng ${i}`,
       swH: (n) => `Đổi cách trồng của ruộng sang ${n}?`, swP: (n) => `Ruộng đang ghi: ${n}. Đổi thì việc cần làm và lịch mùa vụ sẽ theo cách trồng mới.`, swYes: "Đổi", swNo: (n) => `Giữ ${n}`,
       saveSalt: "Lưu xã này", savedSalt: "Đã lưu xã. Đang tạm ghi 3 vụ lúa mỗi năm; sửa ở Khác, Ruộng của tôi.",
-      saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào xã có ruộng của bạn", mapDelta: "Bản đồ độ mặn ĐBSCL: chạm một khu vực", mapEdit: "Đang sửa: {n}",
+      saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào xã có ruộng của bạn", mapDelta: "Bản đồ độ mặn ĐBSCL: chạm một xã", mapEdit: "Đang sửa: {n}",
       field: "Trong ruộng (ước tính)",
       rain: (n) => `Mưa cả năm khoảng ${n} mm (CHIRPS)`, 
       conf: "Độ tin cậy", confL: { high: "cao", medium: "vừa", low: "thấp" },
@@ -81,6 +86,7 @@ const Dash = (() => {
       wcBad: "Enter a number, for example 1.5.", wcAsk: (n, c) => `${n} (growing ${c}): can I pump this water in?`, wcAsk0: "Can I pump this water in?",
       howH: "How to measure", how: ["Use a salt pen. If it shows ppm, 1000 ppm is 1‰.", "Scoop water where you will pump, and measure just before pumping: it changes with the tide.", "No pen: ask your extension officer to measure for you."],
       usualShare: (a, m, w) => `${a}: in ${m} the water is usually: ${w}. This is an estimate, not a reading from today. Sow rice only under 1‰, and measure before pumping.`,
+      oldRead: "Readings from years ago",
       peek: "Just check the water in my commune", fbZalo: "Send by Zalo", fbZaloP: "Send it to whoever showed you the app, or your extension officer.", fbGit: "Open GitHub (needs an account)", fbMsg: (a) => `Feedback on the mekong app (area ${a}): `, wcShare: (a, d, t, v) => `I measured the water at ${a} on ${d}${t ? ` at ${t}` : ""}: ${v}‰.`,
       waterNow: "Usual water in your field this month", saltH: "Latest salt reading", saltProv: "Province forecast", saltHigher: "The level above is the highest of the numbers below.", saltShare: "Share to Zalo", saltCopied: "Copied. Paste it into Zalo.", perHa: "per ha per year", perHaS: "per ha", 
 
@@ -296,7 +302,7 @@ const Dash = (() => {
     sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", cropQ: "What is in the field now?", cropLater: "Size and the other seasons can wait.", fldSaved: "Field saved. Edit it in More, My fields.", cwUnit: "Cost and profit for 1 ha, per year.", cwMine: "What you do now", cwProfit: "Profit", cwCost: "Cost", cwSalt: "Crops in salt", cwN: (n) => `${n} month${n === 1 ? "" : "s"}`, cwWhy: "Why, and sources", cwPick: "Choose this way", cwOther: "Other ways", cwSrc: "Estimated from published figures.", cwSrcH: "Sources", navWater: "Water", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
   const MNUM = (m) => (lang() === "vi" ? "T" + (m + 1) : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]);
   Object.assign(W.vi, {
-    demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở khu vực Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
+    demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở xã Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
     navLabel: "Các trang", waterW: (w) => `Nước ${w.toLowerCase()}`, navSeason: "Mùa vụ", navMore: "Khác", 
     moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSheet: "Tờ kế hoạch vụ Hè Thu 2027", moreSheetS: "So ba cách làm cho một xã, để in hoặc gửi", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt và nguồn dữ liệu", moreSetS: "Ngôn ngữ, cỡ chữ, nền sáng hoặc tối, số liệu lấy từ đâu", moreFb: "Góp ý, báo lỗi", moreFbS: "Gửi tin nhắn Zalo, hoặc mở trang GitHub",
     navNeed: "Tạo ruộng trước, rồi lịch mùa vụ sẽ hiện ở đây.", 
@@ -304,12 +310,12 @@ const Dash = (() => {
     daysTo: { R: "ngày nữa gặt", S: "ngày nữa thu tôm", U: "ngày nữa thu hoạch" }, daysSow: (k, n) => `ngày nữa ${k === "S" ? "thả" : "sạ"} ${n}`,
     sowA: (d) => `sạ ≈ ${d}`, stockA: (d) => `thả ≈ ${d}`, harA: (d) => `thu ≈ ${d}`, 
 
-    todoH: "Việc cần làm", seedSrc: "Nguồn của lượng giống và phân:", flSort: "Xếp theo việc gấp: nước mặn trước, rồi ngày gần nhất.", flGuess: "tạm tính", flActH: "Làm gì với ruộng này", todoTemp: "Tạm tính theo lịch chung của khu vực. Cho biết ruộng đang có gì ở trang Mùa vụ.", todoNow: (m) => `Tháng ${m}`, todoNext: (m) => `Tháng ${m}`, 
+    todoH: "Việc cần làm", seedSrc: "Nguồn của lượng giống và phân:", flSort: "Xếp theo việc gấp: nước mặn trước, rồi ngày gần nhất.", flGuess: "tạm tính", flActH: "Làm gì với ruộng này", todoTemp: "Tạm tính theo lịch chung của xã. Cho biết ruộng đang có gì ở trang Mùa vụ.", todoNow: (m) => `Tháng ${m}`, todoNext: (m) => `Tháng ${m}`, 
     pestLv: { lo: "Thấp", mid: "Vừa", hi: "Cao" }, 
     pestWho: { R: "Rầy nâu trên lúa", S: "Bệnh tôm khi trời nóng", U: "Sâu hại cây màu", "-": "Ruộng nghỉ" },
 
-    pestSrc: "Ước tính từ nhiệt độ (số liệu ERA5), trung bình nhiều năm, không phải dự báo.", pestSrcN: "Ước tính từ nhiệt độ (số liệu ERA5) của một năm hạn mặn (El Niño).",
-    tRain: "Mưa", tNeed: "Cây cần", tFrom: "Nguồn: ", tSrcR: "CHIRPS (vệ tinh)", tSrcE: "ERA5 (thời tiết)", tSrcG: "vệ tinh NASA (HLS)", tSrcGc: "vệ tinh NASA (MODIS), đất lúa của xã", tGreen: "Độ xanh", 
+    pestSrc: "Ước tính từ nhiệt độ, trung bình nhiều năm, không phải dự báo.", pestSrcN: "Ước tính từ nhiệt độ của một năm hạn mặn (El Niño).",
+    tRain: "Mưa", tNeed: "Cây cần", tGreen: "Độ xanh", 
 
     nowQ: "Ruộng đang có gì bây giờ?", nowWhy: "Kế hoạch 12 tháng bắt đầu từ hôm nay và từ vụ đang có trên ruộng.",
     nowK: { R: "Lúa", S: "Tôm", U: "Cây màu", "-": "Đang trống" }, nowLeft: "Còn bao lâu nữa thì thu hoạch?",
@@ -328,7 +334,7 @@ const Dash = (() => {
     waitJob: "Chờ vụ sau: không kịp sạ vụ này", waitJobW: { salt: "Chờ: thời điểm này nước thường còn mặn. Đo mặn trước khi gieo", flood: "Chờ nước lũ rút rồi mới gieo" },
     stWhy: { salt: "Chờ nước bớt mặn", flood: "Chờ lũ rút" }, waitWhyW: { salt: (n) => `Nước thường còn quá mặn để gieo ${n}.`, flood: (n) => `Ruộng thường còn ngập: chưa gieo được ${n}.` },
     nxK: "Vụ tới", nxSalt: (m) => `Ở đây mặn thường kéo dài đến ${m.toLowerCase()}. Nếu đo thấy nước dưới 1‰ sớm hơn, có thể sạ sớm hơn.`, nxFlood: (m) => `Ở đây lũ thường kéo dài đến ${m.toLowerCase()}.`, nxTest: "Trước khi gieo, đo độ mặn của nước. Chỉ gieo sạ khi dưới 1‰, sau khi đã mưa nhiều hoặc chắc chắn có nước ngọt.", 
-    nxNoSalt: "Khu vực này chưa có ước tính mặn theo tháng, nên lịch bên dưới là lịch chung, chưa tính mặn. Đo độ mặn của nước, chỉ gieo sạ khi dưới 1‰.", nxLineNoSalt: (n) => `Trước khi gieo ${n}, đo độ mặn: chỉ gieo khi dưới 1‰.`,
+    nxNoSalt: "Xã này chưa có ước tính mặn theo tháng, nên lịch bên dưới là lịch chung, chưa tính mặn. Đo độ mặn của nước, chỉ gieo sạ khi dưới 1‰.", nxLineNoSalt: (n) => `Trước khi gieo ${n}, đo độ mặn: chỉ gieo khi dưới 1‰.`,
     nxNone: "Không có tháng nào thường đủ an toàn để gieo trước vụ kế tiếp.", nxNoneDo: (n) => `Đo độ mặn của nước. Nếu vẫn mặn hoặc còn ngập, cho ruộng nghỉ đến ${n.toLowerCase()}.`,
     nxWait: (m, n) => `Nếu nước còn mặn: chờ và đo lại. Nếu đến cuối ${m.toLowerCase()} vẫn mặn, cho ruộng nghỉ đến vụ ${n.toLowerCase()}.`, nxTol: "Mặn thường trở lại trước khi thu hoạch: hãy chọn giống ngắn ngày, chịu mặn.", nxKeep: "Mặn thường trở lại trước khi thu hoạch: chuẩn bị sẵn nước ngọt.",
     nxUpland: "Nếu không chắc có đủ nước ngọt, hãy chuyển sang trồng màu.", nxRest: "Nếu không chắc có đủ nước ngọt, cho ruộng nghỉ.", nxOff: "Chưa có lịch xuống giống chính thức cho vụ này.", nxEst: "Các tháng này dựa trên ước tính mặn và lũ thường lệ của ứng dụng, không phải số đo.", nxSrc: "Ngưỡng 1‰:",
@@ -351,8 +357,8 @@ const Dash = (() => {
     pestLv: { lo: "Low", mid: "Medium", hi: "High" }, 
     pestWho: { R: "Brown planthopper on rice", S: "Shrimp disease in hot spells", U: "Upland crop pests", "-": "Field resting" },
 
-    pestSrc: "Estimated from temperature (ERA5 data), a long-term average, not a forecast.", pestSrcN: "Estimated from temperature (ERA5 data) in a dry, salty (El Niño) year.",
-    tRain: "Rain", tNeed: "Crops need", tFrom: "Source: ", tSrcR: "CHIRPS (satellite)", tSrcE: "ERA5 (weather)", tSrcG: "NASA satellite (HLS)", tSrcGc: "NASA satellite (MODIS), commune's rice land", tGreen: "Greenness", 
+    pestSrc: "Estimated from temperature, a long-term average, not a forecast.", pestSrcN: "Estimated from temperature in a dry, salty (El Niño) year.",
+    tRain: "Rain", tNeed: "Crops need", tGreen: "Greenness", 
 
     nowQ: "What is in the field now?", nowWhy: "The 12-month plan starts today, from the crop in your field now.",
     nowK: { R: "Rice", S: "Shrimp", U: "Upland crop", "-": "Empty" }, nowLeft: "How long until harvest?",
@@ -393,7 +399,7 @@ const Dash = (() => {
   /* what a saved field last said is growing, with the weeks counted down to today */
   const nowAt = (field) => (field && Season.valid(field.now) ? { ...field.now, weeks: Season.growing(field.now) ? Season.weeksLeft(field.now) : 0, at: Date.now() } : null);
   let flowNow = null, shNow = null, deltaMap = false;   /* the Delta map was opened from Khác: its back strip says so before the map has zoomed out */
-  const WK = { R: [2, 4, 6, 8, 10, 12], U: [2, 4, 6, 8, 10, 12], S: [2, 4, 8, 12, 16, 20] }, WMAX = { R: 15, U: 16, S: 26 };
+  const WMAX = { R: 15, U: 16, S: 26 };
   function nowForm(nw, ctx, flow) {
     const d = nw || {}, k = d.k, P = flow ? "nf" : "ns", H = flow ? "h3" : "h2";
     const kinds = ["R", "S", "U", "-"].map((x) => `<button type="button" class="nw-k nk-${x === "-" ? "rest" : x}" id="${P}K${x === "-" ? "F" : x}" data-nw="k" data-v="${x}" aria-pressed="${k === x}"><span class="nw-ki" aria-hidden="true">${ic(KI[x], 26)}</span><span class="nw-kl">${esc(T("nowK")[x])}</span></button>`).join("");
@@ -418,7 +424,6 @@ const Dash = (() => {
         <div class="nw-step" role="group" aria-labelledby="${P}LQ"><button type="button" class="nw-pm" id="${P}M" data-nw="wk" data-v="-1" aria-label="${esc(T("wkLess"))}"${wk <= 0 ? " disabled" : ""}><span aria-hidden="true">−</span></button>
           <output class="nw-wk" aria-live="polite"><b>${esc(T("wk")(wk))}</b><small>${esc(T("wkAbout")(wk))}</small></output>
           <button type="button" class="nw-pm" id="${P}P" data-nw="wk" data-v="1" aria-label="${esc(T("wkMore"))}"${wk >= WMAX[k] ? " disabled" : ""}><span aria-hidden="true">+</span></button></div>
-        <div class="nw-chips" role="group" aria-labelledby="${P}LQ">${WK[k].map((n) => `<button type="button" id="${P}W${n}" data-nw="w" data-v="${n}" aria-pressed="${wk === n}">${esc(T("wk")(n))}</button>`).join("")}</div>
         <p class="nw-q">${esc(T("harvH"))}</p>
         <div class="nw-opts">${opt("keep", hk, false)}${opt("early", he, !eOk)}</div>
         <p class="nw-src">${esc(T(k === "R" ? "nowSrc" : "nowSrc2"))}</p>`;
@@ -481,7 +486,8 @@ const Dash = (() => {
   const pestLv = (p) => (p >= 0.67 ? "hi" : p >= 0.34 ? "mid" : "lo");
   /* Salt on Today and behind a shared link. n = Ahead.now(site): a current bulletin gives its own card; otherwise the usual-month estimate, with the reason and any province forecast. */
   const provLine = (p) => p ? `<p class="s-sub"><b>${esc(T("saltProv"))}:</b> ${esc(L(p))}</p><small><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src)}</a></small>` : "";
-  const olderLines = (n) => ((n && n.older) || []).map((o) => `<p class="s-sub">${esc(L(o.text))}</p><small><a href="${esc(o.src.url)}" target="_blank" rel="noopener">${esc(o.src.name)}</a></small>`).join("");
+  const olderLines = (n) => { const all = (n && n.older) || [], line = (o) => `<p class="s-sub">${esc(L(o.text))}</p><small><a href="${esc(o.src.url)}" target="_blank" rel="noopener">${esc(o.src.name)}</a></small>`, old = all.filter((o) => o.stale);
+    return all.filter((o) => !o.stale).map(line).join("") + (old.length ? `<details class="fold"><summary>${esc(T("oldRead"))}</summary>${old.map(line).join("")}</details>` : ""); };
   const saltFace = (id, nino) => {
     const w = waterNow(id, nino), next = fieldSalt(id, (CM + 1) % 12, nino), blank = w.cls === "none" || w.cls === "unk";
     const fig = w.cls === "unk" ? "" : w.by !== "usual" ? nf(w.v, 1) + "‰" : inland(id) ? "" : w.v > 0 ? ppt(w.v) : esc(T("lvNoneS"));
@@ -678,7 +684,7 @@ const Dash = (() => {
 
   /* ---------- More: everything that is not Today, Season or Plan, one tap away ---------- */
   const feedbackUrl = () => { const f = fieldSel(), vi = lang() === "vi",
-    body = (vi ? "Bạn muốn nói gì về ứng dụng? (viết tiếng Việt hoặc tiếng Anh đều được)\n\n\n---\nKhu vực: " : "What would you like to tell us? (Vietnamese or English)\n\n\n---\nArea: ") + (f ? f.site : "-") + "\nData: " + (typeof SITES_JSON !== "undefined" && SITES_JSON.generated || "");
+    body = (vi ? "Bạn muốn nói gì về ứng dụng? (viết tiếng Việt hoặc tiếng Anh đều được)\n\n\n---\nXã: " : "What would you like to tell us? (Vietnamese or English)\n\n\n---\nArea: ") + (f ? f.site : "-") + "\nData: " + (typeof SITES_JSON !== "undefined" && SITES_JSON.generated || "");
     return "https://github.com/kp712/mekong_luclonghoi/issues/new?title=" + encodeURIComponent(vi ? "Góp ý về ứng dụng" : "App feedback") + "&body=" + encodeURIComponent(body) };
   function morePage() {
     const row = (act, i, k) => `<li><button type="button" class="fl-it" data-dv="${act}">${ic(i, 22)}<span class="fl-tx"><b>${esc(T(k))}</b><small>${esc(T(k + "S"))}</small></span>${ic("chev", 16)}</button></li>`;
@@ -721,11 +727,12 @@ const Dash = (() => {
     sheet(`<h2>${esc(MLONG(m))}: ${esc(cropName(c, code))}</h2><p class="dv-job sm">${iconOf(code)}<span>${esc(jobAt(c, m))}</span></p>
       ${run ? `<p class="sd-note">${esc(T(run.k === "S" ? "stockA" : "sowA")(fDs(run.sow)))} · ${esc(T("harA")(fDs(run.har)))}</p>` : ""}
       <div class="dv-salt"><span class="sd-dot lv-${LVC[lvCls(lv, g)]}"></span><div><b>${esc(sWord(f.site, lv, g))}${(code[0] === "R" || code[0] === "U") && sNote(lv, g) ? `: ${esc(sNote(lv, g))}` : ""}</b><small>${esc(T("est"))}</small></div></div>
-      <dl class="dv-dl dv-facts">${rain != null ? fact("drop", T("tRain"), `${big(rain)} mm${need != null ? ` · ${esc(T("tNeed").toLowerCase())} ${big(need)} mm` : ""}`, T("tFrom") + T("tSrcR") + (need != null ? " · " + T("tSrcE") : "")) : ""}
+      <dl class="dv-dl dv-facts">${rain != null ? fact("drop", T("tRain"), `${big(rain)} mm${need != null ? ` · ${esc(T("tNeed").toLowerCase())} ${big(need)} mm` : ""}`, "") : ""}
         ${q ? fact("bug", T("pestWho")[q.k], esc(T("pestLv")[pestLv(q.p)]), T(nino ? "pestSrcN" : "pestSrc")) : ""}
-        ${nd[m] != null ? fact("rice", T("tGreen"), `${nf(nd[m], 2)}<div class="z-nd" role="img" aria-label="${esc(T("greenYr"))}">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%"></i>`).join("")}</div>`, `${T("greenYr")}. ${T("tFrom")}${T(s.riceLand ? "tSrcGc" : "tSrcG")}`) : ""}
+        ${nd[m] != null ? fact("rice", T("tGreen"), `${nf(nd[m], 2)}<div class="z-nd" role="img" aria-label="${esc(T("greenYr"))}">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%"></i>`).join("")}</div>`, T("greenYr")) : ""}
         ${mon ? fact("coin", T("moneyH"), `<b>${mon.per}</b> ${esc(T("perHa"))}${mon.tot ? `<br>${esc(mon.tot)}` : ""}${price ? `<br>${esc(L(price))}` : ""}`, srcM("moneySrcS")) : ""}</dl>
-      ${r ? `<details class="fold"${Folds.attrs("seed")}><summary>${esc(T("seedFold"))}</summary><dl class="dv-dl"><dt>${esc(T("seed"))}</dt><dd>${esc(L(r.seed))}</dd>${r.fertiliser && fertW(r.fertiliser) ? `<dt>${esc(T("fert"))}</dt><dd>${chem(esc(fertW(r.fertiliser)))}</dd>` : ""}</dl><p class="sd-k">${esc(T("steps"))}</p><ol class="dv-steps">${(r.steps || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>${r.src && r.src.length ? `<p class="a-src">${esc(T("seedSrc"))} ${srcLinks(r.src)}</p>` : ""}</details>` : ""}`);
+      <button type="button" class="btn" data-open="sources">${esc(App.t("sources"))}</button>
+      ${r ? `<details class="fold"${Folds.attrs("seed")}><summary>${esc(T("seedFold"))}</summary><dl class="dv-dl"><dt>${esc(T("seed"))}</dt><dd>${esc(L(r.seed))}</dd>${r.fertiliser && fertW(r.fertiliser) ? `<dt>${esc(T("fert"))}</dt><dd>${chem(esc(fertAt(r, run && run.sow ? run.sow.getMonth() : m)))}</dd>` : ""}</dl><p class="sd-k">${esc(T("steps"))}</p><ol class="dv-steps">${(r.steps || []).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>${r.src && r.src.length ? `<p class="a-src">${esc(T("seedSrc"))} ${srcLinks(r.src)}</p>` : ""}</details>` : ""}`);
   }
 
   /* ---------------- print: a 12-month farm calendar on paper, one box per month, icons for every job ---------------- */
@@ -759,7 +766,7 @@ const Dash = (() => {
     const order = [...Array(12)].map((_, i) => (W0(c) + i) % 12), mon = shownMoney(f, facts(f));
     const full = cardOf(f), cost = typeof Cost !== "undefined" && Cost.calc ? Cost.calc(full).cost : 0, stn = stnNote(s);
     const strip = order.map((m) => { const code = c.months[m], g = fieldSalt(f.site, m, nino), lv = lvCls(level(g), g), k = jobKind(c, m, f.site, nino);
-      return `<td class="c-${code[0] === "-" ? "rest" : code[0]}"><b>${MS()[m]}</b>${pcrop(code, 18)}<span class="w ${lv}">${pic("drop", 12)}</span>${pic(k, 14)}</td>` }).join("");
+      return `<td class="c-${code[0] === "-" ? "rest" : code[0]}"><b>${MS()[m]}</b>${pcrop(code, 18)}<span class="w ${lv}">${pic("drop", 12)}<small>${esc({ ngot: P.fresh, lo: P.brack, man: P.salty }[lv] || "?")}</small></span>${pic(k, 14)}</td>` }).join("");
     const boxes = order.map((m) => {
       const code = c.months[m], g = fieldSalt(f.site, m, nino), lv = level(g), k = jobKind(c, m, f.site, nino), start = PV(c, m) !== code && code !== "-";
       const r = start ? DATA.resources[resKey(c, code)] : null;
@@ -767,7 +774,7 @@ const Dash = (() => {
         <header><span class="mn">${lang() === "vi" ? "Tháng" : "Month"} ${m + 1}</span><span class="cr">${pcrop(code, 20)}${esc(cropName(c, code))}</span><span class="tick">☐ ${esc(P.done)}</span></header>
         <p class="job k-${k}">${pic(k, 26)}<span><small>${esc(P.k[k])}</small><b>${esc(jobAt(c, m))}</b></span></p>
         <p class="wat ${lvCls(lv, g)}">${pic("drop", 16)}<span>${esc(P.water)}: <b>${esc(sWord(f.site, lv, g))}</b>${(code[0] === "R" || code[0] === "U") && lv !== "unk" && !inland(f.site) ? ` · ${esc(sNote(lv, g) || T("lvNoneS"))}` : ""}</span></p>
-        ${r ? `<div class="res"><p class="st">${pic("sow", 14)}${esc(P.start)}</p><p>${pic("seed", 14)}<b>${esc(P.seed)}:</b> ${esc(L(r.seed))}</p>${r.fertiliser && fertW(r.fertiliser) ? `<p>${pic("drop", 14)}<b>${esc(P.fert)}:</b> ${esc(fertW(r.fertiliser))}</p>` : ""}
+        ${r ? `<div class="res"><p class="st">${pic("sow", 14)}${esc(P.start)}</p><p>${pic("seed", 14)}<b>${esc(P.seed)}:</b> ${esc(L(r.seed))}</p>${r.fertiliser && fertW(r.fertiliser) ? `<p>${pic("drop", 14)}<b>${esc(P.fert)}:</b> ${esc(fertAt(r, m))}</p>` : ""}
           ${(r.steps || []).length ? `<ol>${r.steps.map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>` : ""}</div>` : ""}
         <p class="nt">${esc(P.note)}: ________________________________</p></section>`;
     }).join("");
@@ -789,7 +796,7 @@ const Dash = (() => {
 .pm{display:flex;gap:8px;align-items:center;padding:8px 12px;border:2px solid #1a1a1a;border-radius:4px;color:#1a1a1a}.pm small{display:block;font-size:10px;color:#666}.pm b{font-size:20px}
 h2{font-size:13px;letter-spacing:.06em;margin:14px 0 6px;color:#444}
 .strip{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}.strip td{text-align:center;padding:5px 2px;border-radius:4px;border:1px solid #ccc;vertical-align:top}
-.strip td b{display:block;font-size:11px}.strip td .pi{display:block;margin:2px auto}
+.strip td b{display:block;font-size:11px}.strip td small{display:block;font-size:9px}.strip td .w{flex-direction:column;gap:0}.strip td .pi{display:block;margin:2px auto}
 .c-R{background:#eef6e8}.c-S{background:#e8f1f7}.c-U{background:#fbf3e0}.c-rest{background:#f3f3f3}
 .w{display:inline-flex;align-items:center;gap:2px}.w.ngot{color:#1f8a4c}.w.lo{color:#b8860b}.w.man{color:#c0392b}.w.none{color:#666}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;margin:6px 0}.legend span{display:inline-flex;align-items:center;gap:3px}
@@ -812,7 +819,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   const loadQR = () => new Promise((ok) => { if (window.qrcode) return ok(); const s = document.createElement("script"); s.src = "app/qr.js"; s.onload = s.onerror = () => ok(); document.head.appendChild(s) });
   const shareUrl = (id) => location.origin + location.pathname + "#a=" + id;
   const qrHTML = (id) => { if (!window.qrcode) return ""; try { const q = qrcode(0, "M"); q.addData(shareUrl(id)); q.make();
-    return `<div class="qr">${q.createSvgTag({ cellSize: 3, margin: 0, scalable: true })}<p>${esc(lang() === "vi" ? "Quét mã để mở ứng dụng ở khu vực này trên điện thoại" : "Scan to open the app on this area on a phone")}<br><small>${esc(shareUrl(id))}</small></p></div>` } catch (e) { return "" } };
+    return `<div class="qr">${q.createSvgTag({ cellSize: 3, margin: 0, scalable: true })}<p>${esc(lang() === "vi" ? "Quét mã để mở ứng dụng ở xã này trên điện thoại" : "Scan to open the app on this area on a phone")}<br><small>${esc(shareUrl(id))}</small></p></div>` } catch (e) { return "" } };
   function paperSheet() {
     const doc = `<!doctype html><html><head><meta charset="utf-8"><style>${PAPER_CSS}</style></head><body>${paperHTML()}</body></html>`;
     sheet(`<h2>${esc(T("preview"))}</h2><p class="sd-note">${esc(T("printHint"))}</p><iframe class="paper-frame" title="${esc(T("preview"))}" srcdoc="${esc(doc)}"></iframe>
@@ -833,7 +840,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   function strip(f, c, nino) {
     const M = App.t("months"), K = App.t("ic15"), salty = (m) => monthLv(f.site, m, nino) === "man";
     const kinds = [...new Set(c.months.map((x) => (x[0] === "T" ? "R" : x[0])))], any = c.months.some((x, m) => salty(m));
-    return `<div class="ic15" role="img" aria-label="${esc(c.months.map((x, m) => `${MLONG(m)}: ${K[x[0]] || ""}${salty(m) ? ", " + App.t("ic15salt") : ""}`).join("; "))}">${c.months.map((x, m) => `<div class="ic15-m k-${kindOf(x)}${salty(m) ? " salt" : ""}"><span>${M[m]}</span><i></i></div>`).join("")}</div>
+    return `<p class="ic15-h">${esc(App.t("monthH"))}</p><div class="ic15" role="img" aria-label="${esc(c.months.map((x, m) => `${MLONG(m)}: ${K[x[0]] || ""}${salty(m) ? ", " + App.t("ic15salt") : ""}`).join("; "))}">${c.months.map((x, m) => `<div class="ic15-m k-${kindOf(x)}${salty(m) ? " salt" : ""}${m === Season.now().getMonth() ? " now" : ""}"><span>${M[m]}</span><i></i></div>`).join("")}</div>
       <div class="ic15-key" aria-hidden="true">${kinds.map((k) => `<span><i class="k-${k === "-" ? "F" : k}"></i>${esc(K[k] || "")}</span>`).join("")}${any ? `<span><i class="ic15-s"></i>${esc(App.t("ic15salt"))}</span>` : ""}</div>`;
   }
   /* million ₫ without the unit in Vietnamese (the line above the list names it); dollars keep their sign */

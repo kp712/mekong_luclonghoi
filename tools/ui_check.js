@@ -510,7 +510,7 @@ const CHECKS = [
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
   } },
   { name: 'salt-100', async run({ page, url }) {
-    // no grey cell in any of the 12 months, typical or El Niño; the three-band note shows in the months with no reading anywhere; the model has its own key line; no sideways scroll
+    // no grey cell in any of the 12 months, typical or El Niño; the two-band note shows in the months with no reading anywhere; the model has its own key line; no sideways scroll
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(url + '#vietnam'); await page.waitForSelector('.vn-fresh', { state: 'attached' });
     await page.locator('#lEn').click().catch(() => {});
@@ -534,7 +534,7 @@ const CHECKS = [
         assert(c.all > 5000 && c.grey < 50, `${yr} month ${m + 1}: ${JSON.stringify(c)}`);
         const k = await key();
         assert(k.includes('modelled where there is no reading') && !k.includes('Grey: no reading'), `${yr} ${m + 1} key lacks the model line`);
-        assert([9, 10, 11].includes(m) === k.includes('three bands only'), `${yr} ${m + 1} three-band note: ${k.slice(-300)}`);
+        assert([9, 10, 11].includes(m) === k.includes('two bands only'), `${yr} ${m + 1} two-band note: ${k.slice(-300)}`);
       }
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll on the Vietnam map at 320 px');
@@ -769,7 +769,7 @@ const CHECKS = [
     const gitUrl = async () => new URL(await page.locator('#dvSheet a[href*="issues/new"]').getAttribute('href'));
     const u = await gitUrl();
     assert(u.origin + u.pathname === 'https://github.com/kp712/mekong_luclonghoi/issues/new', 'wrong address: ' + u);
-    assert(u.searchParams.get('title') === 'Góp ý về ứng dụng' && /Khu vực/.test(u.searchParams.get('body')), 'Vietnamese note missing');
+    assert(u.searchParams.get('title') === 'Góp ý về ứng dụng' && /Xã: /.test(u.searchParams.get('body')), 'Vietnamese note missing');
     await page.locator('#dvSheet .dv-shx').click(); await page.locator('#lEn').click(); await page.waitForTimeout(200);
     await page.locator('[data-dv=feedback]').click();
     assert((await gitUrl()).searchParams.get('title') === 'App feedback', 'English note missing');

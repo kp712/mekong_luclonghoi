@@ -82,7 +82,7 @@ const Core = (() => {
         <circle cx="${cx}" cy="${cy}" r="${on ? 7 : 5.5}" fill="${col[s.level]}" stroke="var(--card)" stroke-width="2"/>
         <text x="${lx}" y="${cy + 4}" text-anchor="${s.lon > 106.1 ? "end" : "start"}" font-size="12.5" font-weight="${on ? 700 : 500}" fill="var(--ink)" font-family="inherit">${esc(short(s))}</text></g>`;
     }).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" class="amap" role="group" aria-label="${Prefs.lang === "vi" ? "Bản đồ khu vực" : "Area map"}">
+    return `<svg viewBox="0 0 ${W} ${H}" class="amap" role="group" aria-label="${Prefs.lang === "vi" ? "Bản đồ xã" : "Area map"}">
       <rect width="${W}" height="${H}" fill="var(--sea, var(--bg))"/>
       <polygon points="${P(LAND)}" fill="var(--land, var(--card))" stroke="var(--line)" stroke-width="1"/>
       <polyline points="${P(RIVER)}" fill="none" stroke="var(--rain)" stroke-width="3" stroke-linecap="round" opacity=".55"/>

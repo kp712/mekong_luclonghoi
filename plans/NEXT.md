@@ -1,6 +1,9 @@
 # Open work (keep this short; update it in the PR that changes it)
 Last checked 15 Dec 2026 against main after PR #112. Older plans and handoffs are in `archive/plans/`.
 
+## Critique of 24 Dec 2026 (72 findings)
+Fixed in PRs #175 to #182. Not done: first load on a slow link is still about 4.5 s (the data file, stage 4 below); nothing was tried on a real phone.
+
 ## Staged plan (Ken, 15 Dec 2026): get the app into farmers' hands
 Plan doc: https://claude.ai/artifact/7GK4FrjVSczebJ9JxJoxFR . One PR per stage, in this order:
 1. Offline fix and guard (done: `sw.js` parse error, `test_sw_parses`, `ui_check offline`).

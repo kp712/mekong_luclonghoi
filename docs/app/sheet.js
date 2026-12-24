@@ -7,7 +7,7 @@ const Sheet = (() => {
   const T = {
     h: ["Summer–autumn 2027: what to plan", "Vụ Hè Thu 2027: nên tính thế nào"],
     commune: ["Change commune", "Đổi xã"], now: ["Grown now", "Đang trồng"], a: ["Option A", "Phương án A"], b: ["Option B", "Phương án B"],
-    print: ["Print or save as PDF", "In hoặc lưu PDF"], link: ["Send link", "Gửi đường dẫn"], copied: ["Link copied.", "Đã chép đường dẫn."],
+    print: ["Print or save as PDF", "In hoặc lưu PDF"], link: ["Send summary", "Gửi tóm tắt"], copied: ["Copied. Paste it into Zalo.", "Đã chép. Dán vào Zalo."],
     made: ["made {0}", "lập ngày {0}"],
     water: ["Water, estimated:", "Nước, ước tính:"],
     est: ["about {0}‰ salt in April and {1}‰ in May (station {2}, {3} km).", "mặn khoảng {0}‰ trong tháng 4 và {1}‰ trong tháng 5 (trạm {2}, cách {3} km)."],
@@ -136,8 +136,10 @@ h1{margin:0;font-size:22px}.sub{margin:2px 0 8px;color:#444}.top{border:2px soli
     const pick = (i, k) => `<label><span>${esc(t(k))}</span><select data-htsel="${i}">${ranked.map(({ c, no }) => `<option value="${esc(c.id)}"${c.id === cur.picks[i] ? " selected" : ""}${no ? " disabled" : ""}>${esc(L(c.name))}</option>`).join("")}</select></label>`;
     cur.html = page(cur.id, cur.picks.map((id) => cards.find((c) => c.id === id)));
     Dash.sheet(`<h2>${esc(t("h"))}</h2><div class="ht-pick"><button type="button" class="btn" data-ht="commune">${esc(L(place(cur.id).name))} · ${esc(t("commune"))}</button>${pick(0, "now")}${pick(1, "a")}${pick(2, "b")}</div>
-      <iframe class="paper-frame" title="${esc(t("h"))}" srcdoc="${esc(cur.html)}"></iframe>
-      <div class="dv-acts"><button type="button" class="btn gold" data-ht="print">${esc(t("print"))}</button><button type="button" class="btn" data-ht="link">${esc(t("link"))}</button></div><p class="sd-note" id="htMsg" role="status"></p>`, true);
+      <div class="dv-acts"><button type="button" class="btn gold" data-ht="link">${esc(t("link"))}</button><button type="button" class="btn" data-ht="print">${esc(t("print"))}</button></div><p class="sd-note" id="htMsg" role="status"></p>
+      <iframe class="paper-frame" title="${esc(t("h"))}" srcdoc="${esc(cur.html)}"></iframe>`, true);
+    const f = document.querySelector("#dvShBody .paper-frame");   /* as tall as the sheet inside, so only the panel scrolls */
+    if (f) f.onload = () => { f.style.height = f.contentDocument.documentElement.scrollHeight + 2 + "px" };
   }
   /* id: a loaded commune (or old area). picks: rotation ids from a link; missing, unknown or not possible there are filled in: what is grown now
      is 2 rice crops where offered, the options are the best-ranked others. */
@@ -162,11 +164,17 @@ h1{margin:0;font-size:22px}.sub{margin:2px 0 8px;color:#444}.top{border:2px soli
     f.onload = () => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000) };
     f.srcdoc = cur.html; document.body.appendChild(f);
   }
+  /* a few lines a farmer can read in the chat itself, without opening the link */
+  function summary() {
+    const d = document.querySelector("#dvShBody .paper-frame")?.contentDocument; if (!d) return "";
+    const txt = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
+    return [`${t("h")} · ${L(place(cur.id).name)}`, txt(d.querySelector(".top p")), ...[...d.querySelectorAll("section.c")].map((c) => `${txt(c.querySelector(".k"))}: ${txt(c.querySelector("h2"))}. ${[...c.querySelectorAll(".big")].map(txt).join(" ")}`)].join("\n");
+  }
   function send() {
-    const url = link("#ht=" + [cur.id, ...cur.picks].join("~")), say = (s) => { const el = document.getElementById("htMsg"); if (el) el.textContent = s };
+    const text = summary(), url = link("#ht=" + [cur.id, ...cur.picks].join("~")), say = (s) => { const el = document.getElementById("htMsg"); if (el) el.textContent = s };
     Prefs.count("share");
-    if (navigator.share) navigator.share({ title: t("h"), url }).catch(() => {});
-    else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => say(t("copied")), () => say(url));
+    if (navigator.share) navigator.share({ title: t("h"), text, url }).catch(() => {});
+    else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(`${text}\n${url}`).then(() => say(t("copied")), () => say(url));
     else say(url);
   }
   if (typeof document !== "undefined") {

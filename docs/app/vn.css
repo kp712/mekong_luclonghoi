@@ -206,6 +206,11 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 #hoverCard .vn-hc-bars .hb { overflow: hidden }
 
 /* zoomed out to the country: the 5 Sóc Trăng area plates (map.js) would float over other provinces */
-body.vn-far .sg-label-wrap { display: none }
+body.vn-far .sg-label-wrap:not(.vn-lw) { display: none }
 
 @media (max-width: 760px) { body.vn-far .vn-pin-own .sg-p-pulse { display: none } }   /* 14 overlapping pulse rings at the country view (critique 7 B2) */
+
+/* the farmer's own field on the Delta map, and names that fit a phone */
+.vn-mine span { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; padding: 3px 8px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--gold); color: var(--on-gold, #241A11); font: 700 .8125rem/1.2 var(--font); pointer-events: none }
+.vn-how summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600 }
+@media (max-width: 760px) { .sg-label.vn-label-own small, .sg-label.vn-label-former small { display: none } }

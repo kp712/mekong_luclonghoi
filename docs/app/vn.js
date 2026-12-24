@@ -19,6 +19,7 @@ const VnMap = (() => {
     rainH: ["Rain, CHIRPS (mm)", "Lượng mưa, CHIRPS (mm)"],
     balH: ["Rain minus crop water need (ET₀, ERA5 + FAO-56), mm", "Mưa trừ nhu cầu nước của cây (ET₀, ERA5 + FAO-56), mm"],
     dry: ["drier", "khô hơn"], wet: ["wetter", "ẩm hơn"], less: ["less", "ít"], more: ["more", "nhiều"],
+    how: ["How to read the colours", "Cách đọc màu"], mine: ["Your field", "Ruộng của bạn"],
     keyPill: ["Map key", "Chú thích"], hide: ["Hide", "Thu gọn"], close: ["Close", "Đóng"],
     formed: ["Since 1 July 2025, joined from", "Từ 1/7/2025, sáp nhập từ"], kept: ["Since 1 July 2025: unchanged", "Từ 1/7/2025: giữ nguyên"],
     avg: ["Province average", "Trung bình tỉnh"], pt: ["Point", "Điểm"], former: ["former", "cũ"],
@@ -39,7 +40,7 @@ const VnMap = (() => {
     conf: { low: ["Low confidence", "Độ tin cậy thấp"], medium: ["Medium confidence", "Độ tin cậy vừa"], high: ["High confidence", "Độ tin cậy cao"] },
     order: ["Listed in the project's fixed order, not ranked. Scores 1–5, higher is better; — = not scored.", "Xếp theo thứ tự cố định của dự án, không xếp hạng. Điểm 1–5, cao hơn là tốt hơn; — = chưa chấm."],
     why: ["Why these scores", "Vì sao có điểm này"], risks: ["Risks", "Rủi ro"], gaps: ["Check first", "Cần kiểm tra"],
-    open: ["Zoom to the 5 Sóc Trăng areas to plan a field", "Phóng to 5 khu vực Sóc Trăng để lập kế hoạch ruộng"],
+    open: ["Zoom to the 5 Sóc Trăng areas to plan a field", "Phóng to 5 xã Sóc Trăng để lập kế hoạch ruộng"],
     sources: ["Sources", "Nguồn"],
     region: ["Region", "Vùng"],
     saltM: ["Salt", "Độ mặn"], saltH: ["Salt in the water (‰), at river stations", "Độ mặn của nước (‰), tại các trạm trên sông"],
@@ -50,7 +51,7 @@ const VnMap = (() => {
     saltWet: ["Pale in {m}: fresh by the wet-season rule, beyond {k} km of the coast on the Mekong side (Eslami et al. 2021; July readings at Sơn Đốc 1999–2016 all under 4‰). Not near the brackish Cà Mau and Bạc Liêu rivers (7–25‰ in the 2025–26 notices). Colour only.", "Màu nhạt vào {m}: ngọt theo quy tắc mùa mưa, cách bờ biển trên {k} km phía sông Mê Kông (Eslami và cộng sự 2021; số đo tháng 7 tại Sơn Đốc 1999–2016 đều dưới 4‰). Không áp dụng gần các sông nước lợ Cà Mau, Bạc Liêu (7–25‰ trong thông báo 2025–26). Chỉ là màu."],
     saltFresh: ["Pale: beyond the farthest 4‰ reach in KTTV bulletins ({r} km from the river mouth, {y}). Under 4‰ there; colour only, not a reading.", "Màu nhạt: xa hơn ranh mặn 4‰ xa nhất trong bản tin KTTV ({r} km tính từ cửa sông, {y}). Dưới 4‰; chỉ là màu, không phải số đo."],
     saltModel: ["Lighter, dashed edge: modelled where there is no reading, rule or station within 50 km. Fitted to this month's readings (distance to the sea on the Mekong side, the nearest reading on the Gulf side and the islands). Not a reading; the place card gives the range.", "Màu nhạt, viền nét đứt: mô hình, dùng ở nơi chưa có số đo, quy tắc hay trạm trong 50 km. Khớp với số đo của tháng này (khoảng cách tới biển ở phía sông Mê Kông, số đo gần nhất ở phía vịnh và các đảo). Không phải số đo; thẻ địa điểm cho biết khoảng sai số."],
-    saltBand: ["{m}: no station has a reading in this month of the year, so the model shows three bands only: fresh (< 1‰), brackish (1–4‰), salty (4‰ and over).", "{m}: tháng này chưa trạm nào có số đo nên mô hình chỉ cho ba mức: ngọt (< 1‰), lợ (1–4‰), mặn (từ 4‰)."],
+    saltBand: ["{m}: no station has a reading in this month of the year, so the model shows two bands only: fresh (< 1‰) and brackish (1–4‰). No station calls this a salt month.", "{m}: tháng này chưa trạm nào có số đo nên mô hình chỉ cho hai mức: ngọt (< 1‰) và lợ (1–4‰). Không trạm nào coi đây là tháng mặn."],
     modelV: ["≈ {v}‰ (model)", "≈ {v}‰ (mô hình)"], modelN: ["Modelled, not a reading: about ±{e}‰; {h}", "Mô hình, không phải số đo: sai số khoảng ±{e}‰; {h}"],
     howFit: ["fitted to {n} stations that read this month", "khớp với {n} trạm có số đo tháng này"], howFew: ["fitted to only {n} stations", "chỉ khớp với {n} trạm"],
     howNear: ["the nearest of {n} readings", "số đo gần nhất trong {n} số đo"], howNino: ["the typical-year value times the measured El Niño uplift", "giá trị năm thường nhân với mức tăng El Niño đã đo"],
@@ -59,10 +60,10 @@ const VnMap = (() => {
     band: { f: ["Fresh (< 1‰)", "Ngọt (< 1‰)"], b: ["Brackish (1–4‰)", "Lợ (1–4‰)"], s: ["Salty (4‰ and over)", "Mặn (từ 4‰)"] },
     bandNote: ["Modelled band, not a reading: no station reads this month of the year", "Mức theo mô hình, không phải số đo: tháng này chưa trạm nào có số đo"],
     saltNote: ["Colour blends between stations and is an estimate. Full colour: within 25 km of a station that has a reading this month. From station reports, not satellite.", "Màu hòa giữa các trạm và là ước tính. Màu đậm: trong phạm vi 25 km quanh trạm có số liệu trong tháng này. Từ báo cáo trạm đo, không phải vệ tinh."],
-    saltNino: ["El Niño year. The 5 Sóc Trăng areas show a typical year.", "Năm El Niño. 5 khu vực Sóc Trăng hiển thị năm thường."],
+    saltNino: ["El Niño year. The 5 Sóc Trăng areas show a typical year.", "Năm El Niño. 5 xã Sóc Trăng hiển thị năm thường."],
     lvlSalt: { low: ["Low salt", "Mặn thấp"], medium: ["Medium salt", "Mặn vừa"], high: ["High salt", "Mặn cao"] },
     rainNote: ["One scale all year. Colour between data points is an estimate, not a measurement.", "Một thang màu cả năm. Màu giữa các điểm số liệu là ước tính, không phải số đo."],
-    find: ["Find your area", "Tìm khu vực của bạn"], findPh: ["Province, district or commune, new or old", "Tỉnh, huyện, xã (mới hoặc cũ)"],
+    find: ["Find your area", "Tìm xã của bạn"], findPh: ["Province, district or commune, new or old", "Tỉnh, huyện, xã (mới hoặc cũ)"],
     loc: ["Use my location", "Dùng vị trí của tôi"], kProv: ["Province", "Tỉnh"], kFormer: ["former province", "tỉnh cũ"], kArea: ["your commune", "xã của bạn"],
     loadFail: ["Could not load it. Check your connection and try again.", "Không tải được. Kiểm tra kết nối rồi thử lại."],
     search: ["Search the map for “{q}”", "Tìm “{q}” trên bản đồ"], searching: ["Searching…", "Đang tìm…"],
@@ -70,7 +71,7 @@ const VnMap = (() => {
     near: ["Nearest data: {n}, {k} km from {q}.", "Số liệu gần nhất: {n}, cách {q} {k} km."], inArea: ["{q} is in {n}.", "{q} thuộc {n}."],
     you: ["your location", "vị trí của bạn"], locFail: ["Could not get your location.", "Không lấy được vị trí của bạn."],
     osm: ["Place search: OpenStreetMap Nominatim", "Tìm địa điểm: OpenStreetMap Nominatim"],
-    chosen: ["Selected area", "Khu vực đã chọn"], details: ["Full details", "Xem đầy đủ"], hideD: ["Hide details", "Ẩn chi tiết"],
+    chosen: ["Selected area", "Xã đã chọn"], details: ["Full details", "Xem đầy đủ"], hideD: ["Hide details", "Ẩn chi tiết"],
     rainM: ["Rain in {m}", "Mưa {m}"], saltMon: ["Salt in {m}", "Mặn {m}"], noData: ["No data", "Chưa có"], seeF: ["See each former province", "Xem từng tỉnh cũ"],
     stn: ["{n} station, {k} km", "Trạm {n}, {k} km"], ruleTxt: ["Wet-season rule or fresh bound, not a reading", "Theo quy tắc mùa mưa hoặc ranh ngọt, không phải số đo"], cropsY: ["Crops a year", "Số vụ mỗi năm"], pts: ["{n} points", "{n} điểm"],
     sAvg: ["Average {a} mm · wettest {n} {m} mm", "Trung bình {a} mm · mưa nhiều nhất {n} {m} mm"],
@@ -269,7 +270,7 @@ const VnMap = (() => {
 <b class="vn-key-h">${esc(t(mode === "salt" ? "saltH" : mode === "rain" ? "rainH" : "balH"))}</b>
 <i class="vn-ramp" style="background:linear-gradient(90deg,${grad})"></i>
 <div class="vn-ends"><span>${esc(ends[0])}</span><span>${esc(ends[1])}</span></div>
-<p class="vn-note">${esc(t(mode === "salt" ? "saltNote" : "rainNote"))}</p>${mode === "salt" && D && D.salt_fresh ? `<p class="vn-note vn-fresh"><i class="vn-ramp" style="background:rgba(${FRESH_RGB.slice(0, 3)},.9);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltFresh"), { r: D.salt_fresh.reach, y: D.salt_fresh.years }))}</p>` : ""}${mode === "salt" && D && D.salt_est_km > D.salt_km ? `<p class="vn-note"><i class="vn-ramp" style="background:linear-gradient(90deg,rgba(226,179,58,.35),rgba(229,121,58,.35));height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltEst"), { a: D.salt_km, b: D.salt_est_km }))}</p>` : ""}${mode === "salt" && D && D.salt_wet ? `<p class="vn-note vn-fresh"><i class="vn-ramp" style="background:rgba(${FRESH_RGB.slice(0, 3)},.9);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltWet"), { m: wetMonths(), k: D.salt_wet.km }))}</p>` : ""}${mode === "salt" ? (M ? `<p class="vn-note"><i class="vn-ramp" style="background:linear-gradient(90deg,rgba(47,127,208,.35),rgba(226,179,58,.35),rgba(200,55,45,.35));height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px;outline:1px dashed #777"></i>${esc(t("saltModel"))}</p>${M.cls.includes(mon + 1) ? `<p class="vn-note">${esc(fill(t("saltBand"), { m: MONL[lang][mon] }))}</p>` : ""}` : `<p class="vn-note"><i class="vn-ramp" style="background:rgba(${GREY_RGB.slice(0, 3)},.55);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(t("saltGrey"))}</p>`) : ""}${mode === "salt" && D && (D.stations || []).some((s) => s.window) ? `<p class="vn-note">${esc(t("saltWin"))}</p>` : ""}${mode === "salt" && yr === "elnino" ? `<p class="vn-note">${esc(t("saltNino"))}</p>` : ""}`;
+<details class="vn-how"><summary>${esc(t("how"))}</summary><p class="vn-note">${esc(t(mode === "salt" ? "saltNote" : "rainNote"))}</p>${mode === "salt" && D && D.salt_fresh ? `<p class="vn-note vn-fresh"><i class="vn-ramp" style="background:rgba(${FRESH_RGB.slice(0, 3)},.9);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltFresh"), { r: D.salt_fresh.reach, y: D.salt_fresh.years }))}</p>` : ""}${mode === "salt" && D && D.salt_est_km > D.salt_km ? `<p class="vn-note"><i class="vn-ramp" style="background:linear-gradient(90deg,rgba(226,179,58,.35),rgba(229,121,58,.35));height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltEst"), { a: D.salt_km, b: D.salt_est_km }))}</p>` : ""}${mode === "salt" && D && D.salt_wet ? `<p class="vn-note vn-fresh"><i class="vn-ramp" style="background:rgba(${FRESH_RGB.slice(0, 3)},.9);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(fill(t("saltWet"), { m: wetMonths(), k: D.salt_wet.km }))}</p>` : ""}${mode === "salt" ? (M ? `<p class="vn-note"><i class="vn-ramp" style="background:linear-gradient(90deg,rgba(47,127,208,.35),rgba(226,179,58,.35),rgba(200,55,45,.35));height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px;outline:1px dashed #777"></i>${esc(t("saltModel"))}</p>${M.cls.includes(mon + 1) ? `<p class="vn-note">${esc(fill(t("saltBand"), { m: MONL[lang][mon] }))}</p>` : ""}` : `<p class="vn-note"><i class="vn-ramp" style="background:rgba(${GREY_RGB.slice(0, 3)},.55);height:10px;width:28px;display:inline-block;vertical-align:middle;margin-right:6px"></i>${esc(t("saltGrey"))}</p>`) : ""}${mode === "salt" && D && (D.stations || []).some((s) => s.window) ? `<p class="vn-note">${esc(t("saltWin"))}</p>` : ""}${mode === "salt" && yr === "elnino" ? `<p class="vn-note">${esc(t("saltNino"))}</p>` : ""}</details>`;
   }
   function findHTML() {
     return `<div class="vn-find"><label class="vn-find-l" for="vnFind">${esc(t("find"))}</label>
@@ -309,7 +310,7 @@ const VnMap = (() => {
     const b = e.target.closest("[data-key]"); if (!b) return;
     keyOpen = b.dataset.key === "toggle" ? !keyOpen : false; drawKey();
   });
-  document.addEventListener("mre:month", (e) => { mon = e.detail; paint(); if (M && mode === "salt") drawKey(); if (sel) render(); });  // the key names the three-band months
+  document.addEventListener("mre:month", (e) => { mon = e.detail; paint(); if (M && mode === "salt") drawKey(); if (sel) render(); });  // the key names the two-band months
 
   /* ---------- "find your area": provinces, former provinces, the 5 Sóc Trăng areas; else a place search, then the nearest data ---------- */
   const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase().replace(/^(tinh|thanh pho|tp\.?|huyen|thi xa|quan|province|city)\s+/, "").trim();
@@ -502,6 +503,12 @@ ${green}${heat}
   }
 
   /* ---------- outlines and pins ---------- */
+  function nearest(e, own) {
+    if (!e.clientX) return own();   // keyboard
+    let best = null, d = Infinity;
+    Object.values(pins).forEach((p) => { const r = p.btn.getBoundingClientRect(), q = r.width ? Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY) : Infinity; if (q < d) { d = q; best = p; } });
+    return best ? best.go() : own();
+  }
   function drawMap() {
     // under the planner's own panes (grad 404, cells 410, labels 610): its Sóc Trăng areas stay on top and keep their taps
     map.createPane("vn-grad").style.zIndex = 401; map.getPane("vn-grad").style.pointerEvents = "none";
@@ -522,10 +529,12 @@ ${green}${heat}
       const m = L.marker([o.lat, o.lon], { icon: L.divIcon({ className: "sg-pin vn-pin-" + kind, html: `<button type="button" class="sg-pin-btn" aria-label="${esc(label)}"><i class="sg-p-pulse"></i><i class="sg-p-ring"></i><i class="sg-p-core"></i><i class="sg-p-tick sg-t-n"></i><i class="sg-p-tick sg-t-e"></i><i class="sg-p-tick sg-t-s"></i><i class="sg-p-tick sg-t-w"></i></button>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }), keyboard: false, zIndexOffset: kind === "own" ? 300 : kind === "former" ? 200 : 100 }).addTo(map);
       const lm = L.marker([o.lat, o.lon], { pane: "vn-labels", interactive: false, keyboard: false, icon: L.divIcon({ className: "sg-label-wrap vn-lw", html: '<span class="sg-label sg-hide vn-label-' + kind + '"></span>', iconSize: [0, 0] }) }).addTo(map);
       const btn = m.getElement().querySelector("button"), lab = lm.getElement().querySelector(".sg-label");
-      [btn, lab].forEach((x) => { L.DomEvent.disableClickPropagation(x); x.addEventListener("click", (e) => { e.stopPropagation(); onClick(); }); });
+      [btn, lab].forEach((x) => L.DomEvent.disableClickPropagation(x));
+      lab.addEventListener("click", (e) => { e.stopPropagation(); onClick(); });
+      btn.addEventListener("click", (e) => { e.stopPropagation(); nearest(e, onClick); });
       btn.addEventListener("mouseenter", (e) => { hover(o.province); card2(P[o.province], o, e); });
       btn.addEventListener("mouseleave", () => { hover(null); card2(null); });
-      pins[o.id + ":" + kind] = { o, kind, btn, lab, m, lm };
+      pins[o.id + ":" + kind] = { o, kind, btn, lab, m, lm, go: onClick };
     };
     D.places.forEach((x) => add(x, x.own ? "own" : "former", () => choose(x.province, x.id)));
     labels();
@@ -598,12 +607,19 @@ ${green}${heat}
   }
   /* zoomed out (or a province open): colour, pins, plates and key; zoomed in on the planner: only the outlines */
   let countryOn = null;
+  let mineM = null;
+  function markMine(on) {
+    const f = Farm.st.fields.find((x) => x.id === Farm.st.sel) || Farm.st.fields[0], s = on && f && DATA.sites.find((x) => x.id === f.site);
+    if (mineM) { mineM.remove(); mineM = null; }
+    if (s && s.lat) mineM = L.marker([s.lat, s.lon], { pane: "vn-labels", interactive: false, keyboard: false, zIndexOffset: 1000, icon: L.divIcon({ className: "vn-mine", html: `<span>${esc(t("mine"))}</span>`, iconSize: [0, 0] }) }).addTo(map);
+  }
   function country() {
     const on = map.getZoom() < COUNTRY_Z || !!sel;
     document.body.classList.toggle("vn-far", map.getZoom() < COUNTRY_Z);  // the 5 Sóc Trăng plates only when zoomed in (vn.css)
     $("#vnKey").hidden = !on || desktop();
     if (on === countryOn) return;
     countryOn = on;
+    markMine(on);
     map.getPane("vn-labels").style.display = on ? "" : "none";  // the colour layer follows the mode (paint), at every zoom
     Object.values(pins).forEach((p) => { p.m.getElement().style.display = on ? "" : "none"; });
     document.body.classList.toggle("vn-country", on);
@@ -681,12 +697,12 @@ ${green}${heat}
 <header class="vn-ph"><p class="vn-eye">${esc(t("region"))}: ${esc(nm(p.region_name))}${cite(D.region_src)}</p>
 <h2>${esc(nm(p.name))}</h2><button type="button" class="vn-x" data-close aria-label="${esc(t("close"))}">✕</button>
 <p class="vn-sub">${fm ? `${esc(t("formed"))} ${p.former.map((f) => esc(nm(f.name))).join(", ")}` : esc(t("kept"))}</p></header>
+<p class="vn-salt">${esc(nm(sm.find((x) => x.salt) || { en: "", vi: "" }))}</p>
 ${tabs}
 <div class="vn-two vn-yr">${["typical", "elnino"].map((m) => `<button type="button" data-yr="${m}" aria-pressed="${yr === m}">${esc(t(m))}</button>`).join("")}</div>
 <p class="vn-note">${esc(avg && fm ? t("avgNote") : t("ptNote"))}</p>
 <div class="vn-tiles">${tiles}</div>
 ${chart(c)}
-<p class="vn-salt">${esc(nm(sm.find((x) => x.salt) || { en: "", vi: "" }))}</p>
 ${chk && chk.chirps_mm_yr ? `<p class="vn-note">${esc(fill(t("check"), { p: num(chk.chirps_mm_yr), g: num(chk.imerg_mm_yr), d: (chk.diff_pct > 0 ? "+" : "") + num(chk.diff_pct), r: num(chk.monthly_r, 2) }))} (${esc(t("pt"))}: ${esc(nm(PL[chkAt].name))})${cite([...D.chart_src.slice(1, 2), ...D.rain_check_src])}</p>` : ""}
 <h3>${esc(t("summary"))}</h3><ul class="vn-lines">${sm.filter((x) => !x.salt).map(lineHTML).join("")}</ul>
 ${o.scored ? `<h3>${esc(t("cards"))}</h3><p class="vn-note">${esc(t("order"))}</p><ul class="vn-cards">${cards.map(cardHTML).join("")}</ul>` : `<p class="vn-notscored">${esc(nm(o.not_scored))}</p>`}

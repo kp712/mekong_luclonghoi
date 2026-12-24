@@ -143,24 +143,27 @@ AppReady.on(() => SITES_JSON.sites.filter((s) => Areas.isCommune(s.id)).forEach(
   /* the app scripts only run after the data, so they used to start downloading after it; start them beside it. Added once the page is parsed (their tags come after this file), so the first paint is not slowed. */
   const preload = () => document.querySelectorAll('script[type="text/x-after-data"]').forEach((t) => { const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = t.dataset.src; document.head.appendChild(l) });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", preload); else preload();
+  let failed = false;
   const fail = (e) => {
+    console.error(e);
+    if (failed) return;
+    failed = true;
     wait.remove();
     /* no data, no app: cover the page with a two-language message instead of a half-drawn, broken screen */
     const box = document.createElement("div");
     box.setAttribute("role", "alert");
-    box.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;background:#f6f4ec;color:#1f2a1f;font:18px/1.5 system-ui,sans-serif";
+    box.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;background:#F9EDB8;color:#241A11;font:18px/1.5 system-ui,sans-serif";
     box.innerHTML = '<p lang="vi" style="margin:0">Không tải được dữ liệu. Hãy kiểm tra kết nối mạng và tải lại trang.</p>'
       + '<p lang="en" style="margin:0">Couldn\'t load the data. Check your connection and reload the page.</p>'
       + '<button type="button" style="align-self:flex-start;min-height:44px;padding:8px 18px;font:inherit" onclick="location.reload()">Tải lại / Reload</button>';
     document.body.appendChild(box);
-    console.error(e);
   };
   /* the app scripts, in page order; async = false keeps their order while they download in parallel */
   const start = () => {
     const tags = [...document.querySelectorAll('script[type="text/x-after-data"]')];
     let left = tags.length;
     const done = () => { if (--left <= 0) { wait.remove(); AppReady.flush() } };
-    tags.forEach((t) => { const s = document.createElement("script"); s.src = t.dataset.src; s.async = false; s.onload = done; s.onerror = done; t.replaceWith(s) });
+    tags.forEach((t) => { const s = document.createElement("script"); s.src = t.dataset.src; s.async = false; s.onload = done; s.onerror = () => fail(new Error("could not load " + s.src)); t.replaceWith(s) });
     if (!left) { wait.remove(); AppReady.flush() }
   };
   /* the salt card: never waited for (sw.js asks the network first, seconds on a weak signal); dash.js redraws when it lands */
