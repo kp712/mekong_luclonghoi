@@ -1096,3 +1096,6 @@ h3.s-k { margin:0 }
 .cw-figs small { display:block; color:var(--ink); opacity:.8; font-size:.875rem } .cw-figs b { font-size:1.25rem; overflow-wrap:anywhere }
 .cw-rest { display:grid; gap:12px }
 .cw ul { margin:0; padding-left:18px; list-style:disc; display:grid; gap:4px }
+
+/* add a field: the one question after the commune */
+.dv-crops { display:grid; gap:10px } .dv-crops .btn { min-height:56px; font-size:1.125rem }
