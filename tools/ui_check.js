@@ -891,6 +891,14 @@ const CHECKS = [
     assert(said.includes('36 km'), 'no province forecast on the card: ' + said);
     assert(said.includes('Nước sông gần bạn có thể mặn hơn'), 'under 4‰ and 4‰ up the river, with no word on how both hold');
   } },
+  { name: 'map-lazy', async run({ page, url }) {   // audit 24 Dec 18: nothing is drawn or fetched for the map while the dashboard covers it
+    const asked = []; page.on('request', (r) => { if (r.url().includes('open-meteo')) asked.push(r.url()); });
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    asked.length = 0; await page.reload(); await page.waitForSelector('.t-page', { state: 'attached' }); await page.waitForTimeout(1500);
+    assert(await page.locator('.sg-grad').count() === 0, 'the hidden salt layer was painted');
+    assert(!asked.length, 'the hidden month panel asked for weather: ' + asked[0]);
+    await page.goto(url + '?m=1#a=VNM.015.023'); await page.locator('.sg-grad').first().waitFor({ state: 'attached', timeout: 8000 });
+  } },
   { name: 'sheet-zero', async run({ page, url }) {   // audit 24 Dec 6: a month with no reported salt reads under 4‰, never 0‰
     await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+07:00'));
     await home(page, `${url}#ht=VNM.034.011~rice3~rice2~rice_shrimp`); await page.locator('.paper-frame').waitFor({ state: 'visible' });

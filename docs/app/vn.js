@@ -154,7 +154,7 @@ const VnMap = (() => {
   /* a see-through colour image over box B: colour(lat, lon) -> [r, g, b] sampled on a gw-wide grid, smoothed, clipped to rings */
   function clipImage(B, rings, gw, alpha, colour, base = 700, circles = null) {
     const yN = merc(B.n), yS = merc(B.s), xr = (B.e - B.w) * Math.PI / 180;
-    const W = Math.round(base * Math.min(2, window.devicePixelRatio || 1)), H = Math.round(W * (yN - yS) / xr);
+    const W = Math.min(900, Math.round(base * Math.min(2, window.devicePixelRatio || 1))), H = Math.round(W * (yN - yS) / xr);
     const gh = Math.max(2, Math.round(gw * H / W));
     const small = document.createElement("canvas"); small.width = gw; small.height = gh;
     const sx = small.getContext("2d"), img = sx.createImageData(gw, gh);

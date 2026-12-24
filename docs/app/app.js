@@ -519,6 +519,8 @@ loadWeather(s);
 const wkCache = {};
 function loadWeather(s) {
 if (!has("#wk")) return;
+const fold = document.querySelector("#wk").closest("details");
+if (fold && !fold.open) { fold.addEventListener("toggle", () => fold.open && site === s && loadWeather(s), { once: true }); return; }
 const paint = d => {
 const el = document.querySelector("#wk"); if (!el || site !== s) return;
 if (!d) { el.innerHTML = `<h4>${t("wkH")}</h4><p class="wk-off">${t("wkOff")}</p>`; return }

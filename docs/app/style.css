@@ -2128,3 +2128,5 @@ input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1 }
 a.cite, a.vn-cite { padding: 14px 5px }
 /* keyboard focus scrolls clear of the bars pinned to the bottom */
 html, #dvPanel, .d-body, #modal * { scroll-padding-bottom: 96px }
+
+body.dv-on .sg-pulse { animation: none }   /* the pins pulse behind the dashboard, where nobody sees them */
