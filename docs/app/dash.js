@@ -33,7 +33,7 @@ const Dash = (() => {
       howH: "Đo thế nào?", how: ["Dùng bút đo độ mặn. Bút hiện ppm thì 1000 ppm là 1‰.", "Múc nước ngay chỗ sẽ bơm, đo ngay trước khi bơm vì nước đổi theo con triều.", "Chưa có bút: nhờ cán bộ khuyến nông đo giúp."],
       usualShare: (a, m, w) => `${a}: nước ${m} thường gặp là ${w}. Đây là ước tính, không phải số đo hôm nay. Lúa chỉ sạ khi nước dưới 1‰, đo nước trước khi bơm.`,
       oldRead: "Số đo từ nhiều năm trước",
-      peek: "Chỉ xem nước ở xã tôi", fbZalo: "Gửi qua Zalo", fbZaloP: "Gửi cho người đã chỉ bạn dùng ứng dụng, hoặc cán bộ khuyến nông.", fbGit: "Mở trang GitHub (cần tài khoản)", fbMsg: (a) => `Góp ý về ứng dụng mekong (xã ${a}): `, wcShare: (a, d, t, v) => `Tôi đo nước ở ${a} ngày ${d}${t ? ` lúc ${t}` : ""}: ${v}‰.`,
+      htPast: "Tờ đó dành cho vụ Hè Thu 2027, đã qua. Đây là nước ở xã này.", peek: "Chỉ xem nước ở xã tôi", fbZalo: "Gửi qua Zalo", fbZaloP: "Gửi cho người đã chỉ bạn dùng ứng dụng, hoặc cán bộ khuyến nông.", fbGit: "Mở trang GitHub (cần tài khoản)", fbMsg: (a) => `Góp ý về ứng dụng mekong (xã ${a}): `, wcShare: (a, d, t, v) => `Tôi đo nước ở ${a} ngày ${d}${t ? ` lúc ${t}` : ""}: ${v}‰.`,
       waterNow: "Nước ruộng thường gặp tháng này", waterMine: "Nước ở ruộng hôm nay", saltH: "Độ mặn mới nhất", saltProv: "Dự báo của tỉnh", saltHigher: "Mức trên lấy số cao nhất trong các số dưới đây.", saltShare: "Gửi Zalo", saltCopied: "Đã chép. Dán vào Zalo.", perHa: "triệu đồng mỗi ha mỗi năm", perHaS: "triệu đồng/ha", 
 
       aheadH: "Mùa tới", aheadHow: "Cách tính, nguồn và lưu ý",
@@ -87,7 +87,7 @@ const Dash = (() => {
       howH: "How to measure", how: ["Use a salt pen. If it shows ppm, 1000 ppm is 1‰.", "Scoop water where you will pump, and measure just before pumping: it changes with the tide.", "No pen: ask your extension officer to measure for you."],
       usualShare: (a, m, w) => `${a}: in ${m} the water is usually: ${w}. This is an estimate, not a reading from today. Sow rice only under 1‰, and measure before pumping.`,
       oldRead: "Readings from years ago",
-      peek: "Just check the water in my commune", fbZalo: "Send by Zalo", fbZaloP: "Send it to whoever showed you the app, or your extension officer.", fbGit: "Open GitHub (needs an account)", fbMsg: (a) => `Feedback on the mekong app (area ${a}): `, wcShare: (a, d, t, v) => `I measured the water at ${a} on ${d}${t ? ` at ${t}` : ""}: ${v}‰.`,
+      peek: "Just check the water in my commune", htPast: "That sheet was for summer–autumn 2027, which is over. Here is the water in this commune.", fbZalo: "Send by Zalo", fbZaloP: "Send it to whoever showed you the app, or your extension officer.", fbGit: "Open GitHub (needs an account)", fbMsg: (a) => `Feedback on the mekong app (area ${a}): `, wcShare: (a, d, t, v) => `I measured the water at ${a} on ${d}${t ? ` at ${t}` : ""}: ${v}‰.`,
       waterNow: "Usual water in your field this month", waterMine: "Water in your field today", saltH: "Latest salt reading", saltProv: "Province forecast", saltHigher: "The level above is the highest of the numbers below.", saltShare: "Share to Zalo", saltCopied: "Copied. Paste it into Zalo.", perHa: "per ha per year", perHaS: "per ha", 
 
       aheadH: "The season ahead", aheadHow: "Method, source and notes",
@@ -303,9 +303,9 @@ const Dash = (() => {
     const rest = [sn, ...sa, ro, pw].filter((x) => x && L(x) !== one(x));
     return parts.map((x) => `<p class="a-mut">${esc(one(x))}</p>`).join("") + (rest.length ? `<details class="fold"${Folds.attrs("ahead")}><summary>${esc(T("aheadHow"))}</summary>${rest.map((x) => `<p class="a-mut">${esc(L(x))}</p>`).join("")}</details>` : "") };
   const aheadSrc = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f); return [...new Set([(sf || sn) && "KTTV", ...sa.map((x) => x.src), ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean))].join(" · ") };
-  Object.assign(W.vi, { sgSaltNow: "Nước đang mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltSoon: (m) => `Mặn có thể về từ tháng ${m}: trữ đủ nước ngọt dùng khoảng 15 ngày trong ao, kênh, bồn.`,
+  Object.assign(W.vi, { sgSaltUsual: "Tháng này thường mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltNow: "Nước đang mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltSoon: (m) => `Mặn có thể về từ tháng ${m}: trữ đủ nước ngọt dùng khoảng 15 ngày trong ao, kênh, bồn.`,
     sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", cropQ: "Ruộng đang trồng gì?", cropLater: "Diện tích và các vụ khác hỏi sau, khi cần.", fldSaved: "Đã lưu ruộng. Sửa ở Khác, Ruộng của tôi.", cwUnit: "Tiền vốn và tiền lời cho 1 ha, mỗi năm.", cwMine: "Cách bạn đang làm", cwProfit: "Tiền lời", cwCost: "Tiền vốn", cwSalt: "Cây gặp mặn", cwN: (n) => `${n} tháng`, cwWhy: "Vì sao & nguồn", cwPick: "Chọn cách trồng này", cwOther: "Các cách khác", cwSrc: "Ước tính từ số liệu đã công bố.", cwSrcH: "Nguồn", navWater: "Nước", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
-  Object.assign(W.en, { sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltSoon: (m) => `Salt may come from ${MLONG(m - 1)}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
+  Object.assign(W.en, { sgSaltUsual: "This month is usually salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltSoon: (m) => `Salt may come from ${MLONG(m - 1)}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
     sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", cropQ: "What is in the field now?", cropLater: "Size and the other seasons can wait.", fldSaved: "Field saved. Edit it in More, My fields.", cwUnit: "Cost and profit for 1 ha, per year.", cwMine: "What you do now", cwProfit: "Profit", cwCost: "Cost", cwSalt: "Crops in salt", cwN: (n) => `${n} month${n === 1 ? "" : "s"}`, cwWhy: "Why, and sources", cwPick: "Choose this way", cwOther: "Other ways", cwSrc: "Estimated from published figures.", cwSrcH: "Sources", navWater: "Water", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
   const MNUM = (m) => (lang() === "vi" ? "T" + (m + 1) : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]);
   Object.assign(W.vi, {
@@ -475,7 +475,7 @@ const Dash = (() => {
     const job = (m, key, t) => it.push({ i: KI[c.months[m][0] === "-" ? "-" : c.months[m][0]], when: T(key)(m + 1), t });
     job(CM, "todoNow", x.job);
     if (salty(x.nm)) job(x.nm, "todoNext", jobAt(c, x.nm));
-    if (x.lv === "lo" || x.lv === "man") it.push({ i: "drop", t: T("sgSaltNow"), w: 1 });
+    if (x.lv === "lo" || x.lv === "man") it.push({ i: "drop", t: T(waterNow(f.site, nino).by === "usual" ? "sgSaltUsual" : "sgSaltNow"), w: 1 });
     else { const m = [1, 2].map((k) => (CM + k) % 12).find(salty); if (m != null) it.push({ i: "drop", t: T("sgSaltSoon")(m + 1), w: 1 }) }
     if (x.clash.length) it.push({ i: "warn", t: T("clash")(x.clash), w: 1, a: "choose", al: T("sgOpen") });
     return `<section class="t-card t-todo" aria-labelledby="tTdH"><h3 class="t-k" id="tTdH">${ic("check", 18)}<span>${esc(T("todoH"))}</span></h3>
@@ -851,12 +851,10 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     sheet(`<h2>${esc(T("preview"))}</h2><p class="sd-note">${esc(T("printHint"))}</p><iframe class="paper-frame" title="${esc(T("preview"))}" srcdoc="${esc(doc)}"></iframe>
       <div class="dv-acts"><button type="button" class="btn gold" data-dv="doprint">${ic("print", 16)}<span>${esc(T("doPrint"))}</span></button><button type="button" class="btn" data-dv="savefile"><span>${esc(T("save"))}</span></button></div><p class="sd-note" id="dvSaveMsg" role="status"></p>`, true);
   }
-  let dl = null; try { if (window.claude && claude.use) claude.use("downloads").then((x) => (dl = x)).catch(() => {}) } catch (e) {}
   async function saveFile() {
     const f = fieldSel(), name = (f.name || "ruong").replace(/[^\p{L}\p{N}]+/gu, "-") + "-ke-hoach.html";
     const html = `<!doctype html><html lang="${lang()}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(f.name)}</title><style>${PAPER_CSS}</style></head><body>${paperHTML()}<script>setTimeout(function(){try{print()}catch(e){}},700)<\/script></body></html>`;
     const msg = $("#dvSaveMsg");
-    if (dl) { try { await dl.save({ filename: name, data: html }); if (msg) msg.textContent = T("saved"); return } catch (e) { if (e && e.code === "declined") return } }
     try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); if (msg) msg.textContent = T("saved") } catch (e) {}
   }
 
@@ -1134,7 +1132,7 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     const linkFail = () => App.toast(T("linkFail"));
     if (shared) Areas.resolve(shared[1]).then((id) => { if (!sites().some((s) => s.id === id)) return linkFail(); toMap(null); setTimeout(() => App.choose(id), 400) });
     const shown = /^#ht=([\w.]+)((?:~\w*)*)$/.exec(location.hash);   /* a link to the officer's season sheet (sheet.js) */
-    if (shown) Promise.all([SALT_READY, Areas.resolve(shown[1])]).then(([, id]) => { if (sites().some((s) => s.id === id)) Sheet.open(id, shown[2].split("~").slice(1)); else linkFail() });
+    if (shown) Promise.all([SALT_READY, Areas.resolve(shown[1])]).then(([, id]) => { if (!sites().some((s) => s.id === id)) return linkFail(); if (Sheet.on()) return Sheet.open(id, shown[2].split("~").slice(1)); App.toast(T("htPast")); saltSheet(id) });
     const salted = /^#s=([\w.]+)$/.exec(location.hash);
     Promise.all([SALT_READY, salted ? Areas.resolve(salted[1]) : null]).then(([, id]) => { if (on && view === "dash") render(); if (id && sites().some((s) => s.id === id)) saltSheet(id); else if (salted) linkFail() });
   }
@@ -1166,7 +1164,7 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
   }
   new MutationObserver(syncInert).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   syncInert();
-  /* step out of the dashboard to the map, like "add" (the Việt Nam button, vnbtn.js / vn.js) */
+  /* step out of the dashboard to the map, like "add" (vn.js) */
   function showMap() { if (on) { toMap(null); deltaMap = true; backLabel() } }   /* only VnMap.country() calls this: the strip names the Delta map */
   return { showField, saltSheet, drawerShut, rank, block: sowBlock, edge: saltEdge, salt: fieldSalt, sheet, loadQR, init, render, unlink, syncField, nowBlock, showMap, newField, flowNow: (id) => flowNow || nowAt(st.fields.find((x) => x.id === id)), stepBlock: (id, dyked, fieldId) => sowBlock(id, dyked, isNino(st.fields.find((x) => x.id === fieldId) || {})), formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
 })();

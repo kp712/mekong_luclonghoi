@@ -1,15 +1,11 @@
-/* vn.css: the whole-country layer on the planner's map (vn.js, vnbtn.js). Uses style.css tokens and map.css's pin, plate and outline look. */
+/* vn.css: the whole-country layer on the planner's map (vn.js). Uses style.css tokens and map.css's pin, plate and outline look. */
 /* pins: the province's own point full size, former provinces smaller, the Sóc Trăng areas smallest */
 .vn-pin-former .sg-pin-btn { width: 32px; height: 32px; }
 /* the drawn pins stay small; the button grows a transparent tap area (44px for provinces, 36px for the closer-set areas) */
 .vn-pin-former .sg-pin-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50% }
-.vn-pin-area .sg-pin-btn::before { content: ""; position: absolute; inset: -10px; border-radius: 50% }   /* 44 px to tap (critique 6 B8) */
 .vn-pin-former .sg-p-core { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
 .vn-pin-former .sg-p-ring, .vn-pin-former .sg-p-pulse { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
-.vn-pin-former .sg-p-pulse, .vn-pin-area .sg-p-pulse { display: none; }
-.vn-pin-area .sg-pin-btn { width: 24px; height: 24px; }
-.vn-pin-area .sg-p-core { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; }
-.vn-pin-area .sg-p-ring { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-color: #fff; }
+.vn-pin-former .sg-p-pulse { display: none; }
 .vn-pin-former .sg-t-n, .vn-pin-former .sg-t-s { height: 5px; } .vn-pin-former .sg-t-e, .vn-pin-former .sg-t-w { width: 5px; }
 .vn-pin-former .sg-t-n { margin-top: -15px; } .vn-pin-former .sg-t-s { margin-top: 10px; }
 .vn-pin-former .sg-t-w { margin-left: -15px; } .vn-pin-former .sg-t-e { margin-left: 10px; }
@@ -97,7 +93,7 @@
 .vn-scores b { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
 .vn-card summary { min-height: 36px; display: flex; align-items: center; font-size: .875rem; font-weight: 600; color: var(--gold-ink); cursor: pointer; }
 .vn-card details ul { display: grid; gap: 6px; font-size: .875rem; line-height: 1.45; padding-left: 16px; list-style: disc; }
-.vn-golink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 0 16px; border-radius: var(--r); background: var(--gold); color: #1B1406; font-weight: 600; text-decoration: none; }
+.vn-golink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 0 16px; border-radius: var(--r); background: var(--gold); color: var(--on-gold); font-weight: 600; text-decoration: none; }
 .vn-src { display: grid; gap: 6px; padding-left: 20px; list-style: decimal; font-size: .875rem; line-height: 1.4; color: var(--ink-2); }
 .vn-src a { color: var(--ink-2); }
 .vn-src a:hover { color: var(--gold-ink); }
@@ -114,13 +110,10 @@ body:not(.vn-country) .sg-map path.vn-prov { pointer-events: none }   /* zoomed 
 body.vn-country #mapKey { display: none; }  /* zoomed out: the country key replaces the salt key */
 
 .vn-golink { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
-#vnBtn { pointer-events: auto; }
-#vnBtn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-@media (max-width: 760px) { #vnBtn span { display: none; } #vnBtn { min-width: 44px; padding: 0 .6rem; } #vnBtn svg { width: 20px; height: 20px; } }
 /* two-way switches in the key and the panel */
 .vn-two { display: flex; padding: 3px; gap: 3px; border-radius: var(--r); background: var(--bg-2); border: 1px solid var(--line); }
 .vn-two button { flex: 1; min-height: 38px; padding: 0 12px; border-radius: var(--r); font-weight: 600; font-size: 14px; color: var(--ink-2); }
-.vn-two button[aria-pressed="true"] { background: var(--gold); color: #1B1406; }
+.vn-two button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
 .vn-two button:focus-visible{ outline: 2px solid var(--gold-ink); outline-offset: 2px; }
 
 /* ---- one box (desktop: the left panel #side; phones: the key pop-up): find, map colour, month ---- */
@@ -132,7 +125,7 @@ body.vn-rainlayer #mapKey { display: none }   /* rain layers: the salt key does 
 .vn-two { grid-template-columns: 1fr 1fr }
 .vn-three button, .vn-two button { min-height: 44px; padding: 4px 6px; border-radius: var(--r); font: 600 .875rem/1.2 var(--font); color: var(--ink-2); text-wrap: balance }
 .vn-three button:hover, .vn-two button:hover { color: var(--ink); background: var(--gold-soft) }
-.vn-three button[aria-pressed="true"], .vn-two button[aria-pressed="true"] { background: var(--gold); color: #1d1a12 }
+.vn-three button[aria-pressed="true"], .vn-two button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold) }
 .vn-yrs button { min-height: 44px }
 .vn-lay .vn-note { margin: 0; font-size: .875rem; color: var(--ink-3) }
 .vn-lay button:focus-visible, .vn-find input:focus-visible, .vn-loc:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }

@@ -7,7 +7,7 @@
    - Map tiles (the saved Sóc Trăng tiles and the online imagery) are kept as the farmer views them, up to TILE_MAX.
    - Anything else (place search, live weather) goes to the network as before.
    pipeline/test_build.py checks that PRECACHE lists every local file index.html loads, and that each one exists. */
-const CACHE = "mre-app-79", TILES = "mre-tiles-1", COMMUNES = "mre-communes-1", TILE_MAX = 1500;
+const CACHE = "mre-app-80", TILES = "mre-tiles-1", COMMUNES = "mre-communes-1", TILE_MAX = 1500;
 const PRECACHE = [
   "./",
   "app/app.js",
@@ -47,7 +47,6 @@ const PRECACHE = [
   "app/vn.css",
   "app/vn.js",
   "app/vn_geo.js",
-  "app/vnbtn.js",
   "data/communes.json",
   "data/oldnames.json",
   "data/provinces.json",
@@ -65,7 +64,7 @@ self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== TILES && k !== COMMUNES).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 
 const isTile = (u) => u.pathname.includes("/app/tiles/") || /arcgisonline\.com$/.test(u.hostname);
-const isApp = (u) => u.origin === self.location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+const isApp = (u) => u.origin === self.location.origin;
 
 self.addEventListener("fetch", (e) => {
   const r = e.request, u = new URL(r.url);
@@ -90,7 +89,7 @@ self.addEventListener("fetch", (e) => {
   // a commune's file stays across app versions (an update must not strand a saved field offline), as does the picker map's
   const store = /\/data\/(communes\/|basemap\.json)/.test(u.pathname) ? COMMUNES : CACHE;
   e.respondWith(caches.open(store).then((c) => c.match(key, { ignoreSearch: key === "./" }).then((hit) => {
-    const net = fetch(r).then((res) => { if (res.ok || res.type === "opaque") c.put(key, res.clone()); return res; });  // opaque: the Google Fonts stylesheet is a no-cors request
+    const net = fetch(r).then((res) => { if (res.ok) c.put(key, res.clone()); return res; });
     if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
     return net;
   })));

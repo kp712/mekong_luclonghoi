@@ -2,12 +2,14 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' https://api.open-meteo.com https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F9EDB8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#241A11">
 <meta name="color-scheme" content="light dark">
 <title>Mekong Rotation Explorer: chọn luân canh lúa</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app/icons/icon-192.png">
 <link rel="apple-touch-icon" href="app/icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Mekong">
 <meta name="description" content="Chọn cách luân canh lúa hợp với ruộng của bạn: độ mặn, mưa, nắng nóng và thu nhập, có lịch 12 tháng. Miễn phí, dùng được khi không có mạng. Crop rotation and salt planning for Mekong Delta farmers.">
@@ -76,11 +78,7 @@
 </section>
 
 <!-- Hover readout (position set by map/app via left/top) -->
-<div id="hoverCard" class="glass brk" role="status" aria-live="polite">
-  <p class="eyebrow">Area</p><p class="hc-name">Long Phú</p>
-  <div class="hc-bars" aria-hidden="true"><i style="height:30%"></i><i style="height:22%"></i><i style="height:18%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:76%"></i><i style="height:84%"></i><i style="height:92%"></i><i style="height:88%"></i><i style="height:54%"></i><i style="height:36%"></i></div>
-  <p class="hc-line"><span class="k">Salt</span> Feb–May · <span class="k">NDVI</span> 0.71</p>
-</div>
+<div id="hoverCard" class="glass brk" role="status" aria-live="polite"></div>
 
 <!-- ============ Drawer (side panel / bottom sheet) ============ -->
 <aside id="drawer" class="glass" aria-labelledby="dTitle">
@@ -88,7 +86,7 @@
   <header class="d-head">
     <span id="dNum" aria-hidden="true">/01</span>
     <div class="d-titles">
-      <p id="dSub" class="eyebrow">Area · Long Phú</p>
+      <p id="dSub" class="eyebrow"></p>
       <h2 id="dTitle" data-t="navArea">Area</h2>
     </div>
     <button type="button" class="icon-btn" id="dClose" aria-label="Close" data-al="alClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -97,7 +95,7 @@
 
   <div class="d-body" tabindex="0" role="region" aria-labelledby="dTitle">
     <section class="view on" id="v1" aria-label="Area" data-al="alArea">
-      <div id="areaHead"><p class="eyebrow">Selected area</p><p class="ph-big">Long Phú</p></div>
+      <div id="areaHead"></div>
       <details class="fold" data-fold="area" id="areaFold"><summary data-t="foldArea">See the area's numbers</summary>
         <div class="seg" id="modeSeg" role="group" aria-label="Year" data-al="alYear">
           <button type="button" data-mode="typical" aria-pressed="true" data-t="modeTypical">Typical year</button>
@@ -128,7 +126,7 @@
     </section>
 
     <section class="view" id="v4" aria-label="12-month plan" data-pv="cal" data-al="alPlan12">
-      <p id="planFor" class="eyebrow">Plan for · Long Phú</p>
+      <p id="planFor" class="eyebrow"></p>
       <div class="plan-tools">
         <button type="button" class="btn" id="printPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/></svg><span data-t="printPlan">Print or save as PDF</span></button>
         <button type="button" class="btn" id="sharePlan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="sharePlan">Share plan</span></button>
@@ -214,7 +212,6 @@
 <script type="text/x-after-data" data-src="app/learn.js"></script>
 <script type="text/x-after-data" data-src="app/cells.js"></script>
 <script type="text/x-after-data" data-src="app/vn.js"></script>
-<script type="text/x-after-data" data-src="app/vnbtn.js"></script>
 <script type="text/x-after-data" data-src="app/sheet.js"></script>
 <script type="text/x-after-data" data-src="app/dash.js"></script>
 </body>

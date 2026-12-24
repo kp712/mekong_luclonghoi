@@ -5,10 +5,8 @@ Object.assign(STR.en, { needSizeMax: "That is too big for one field. Enter less 
 Object.assign(STR.vi, { needSizeMax: "Số này quá lớn cho một ruộng. Hãy nhập dưới 1.000 ha (1 ha = 10 công).", needFieldB: "Nhập ruộng của tôi", needSize: "Hãy nhập diện tích, ví dụ 1,5 ha hoặc 15 công", fieldReady: f => `Ruộng của bạn: ${f}` });
 /* ---- Draft 3 text from later parts, copied verbatim (part 10, 11, 12, 15, 17, app fixes, draft 3, copy note) ---- */
 Object.assign(STR.en, {
-bn_home: "At home mode is on. Everything moves smoothly again.", bn_wet: "In the field mode is on. Big buttons, just tap.", bn_one: "One hand mode is on. Your controls are at the bottom."
 });
 Object.assign(STR.vi, {
-bn_home: "Đã bật chế độ Ở nhà. Mọi thứ lại chuyển động mượt mà.", bn_wet: "Đã bật chế độ Ngoài ruộng. Nút lớn, chỉ cần chạm.", bn_one: "Đã bật chế độ Một tay. Các nút nằm ở cuối màn hình."
 });
 Object.assign(STR.en, {
 cfTitle: "Is this your commune?", cfYes: "Yes, this is my commune. Continue", cfNo: "Exit, back to the map",
@@ -55,17 +53,13 @@ nx3: "Đồng ý, xem phương án hợp nhất", nx4: n => `Xem kế hoạch: $
 nxL1: "Đồng ý, tiếp: cách bắt đầu", nxL2: "Đồng ý, tiếp: điền các tháng", nxL3: "Đồng ý, xem điểm"
 });
 Object.assign(STR.en, {
-fmWet: "In the field", fmWetD: "Out in the field? Big buttons you just tap. No dragging, so wet or muddy fingers won't slip.",
-bn_wet: "In the field mode is on. Big buttons, just tap.", h_fm: "At home, or in the field with big buttons you just tap.",
-q15: "Quick choice", q15d: "Tap one, or set each one below.", lvTap: "Tap how much each one matters:"
+q15: "Quick choice", q15d: "Tap one, or set each one below.", 
 });
 Object.assign(STR.vi, {
-fmWet: "Ngoài ruộng", fmWetD: "Đang ở ngoài ruộng? Nút lớn, chỉ cần chạm. Không cần kéo, ngón tay ướt hay dính bùn cũng không trượt.",
-bn_wet: "Đã bật chế độ Ngoài ruộng. Nút lớn, chỉ cần chạm.", h_fm: "Ở nhà, hoặc ngoài ruộng với nút lớn chỉ cần chạm.",
-q15: "Chọn nhanh", q15d: "Chạm một nút, hoặc chỉnh từng mục bên dưới.", lvTap: "Chạm để chọn mức quan trọng:"
+q15: "Chọn nhanh", q15d: "Chạm một nút, hoặc chỉnh từng mục bên dưới.", 
 });
-Object.assign(STR.en, { howTap: "Tap how much each one matters. The options below re-order straight away, and the best match is shown at the end of this step.", sub3Tap: "Tell us what you grow, your workforce and what matters most. The options below re-rank as you go." });
-Object.assign(STR.vi, { howTap: "Chạm để chọn mức quan trọng của từng mục. Các phương án bên dưới xếp lại ngay, và phương án hợp nhất hiện ở cuối bước này.", sub3Tap: "Cho biết bạn trồng gì, sức làm và điều bạn coi trọng. Các phương án bên dưới xếp lại ngay." });
+Object.assign(STR.en, { });
+Object.assign(STR.vi, { });
 Object.assign(STR.en, { fit4: "Very good", fit3: "Good", fit2: "Fair", fit1: "Poor", ppWA: "Very good fit", ppWB: "Good fit", ppWC: "Fair fit", ppWD: "Risky here" });
 Object.assign(STR.vi, { fit4: "Rất hợp", fit3: "Hợp", fit2: "Tạm được", fit1: "Kém", ppWA: "Rất hợp", ppWB: "Hợp", ppWC: "Tạm được", ppWD: "Rủi ro ở đây" });
 Object.assign(STR.en, { more15: n => `Show ${n} more option${n > 1 ? "s" : ""}`, less15: "Show fewer options" });
@@ -136,7 +130,6 @@ let step = 1, exOn = false, exGo = false, curPicked = false, wPicked = false;
 const fields = () => Farm.st.fields.filter(f => !f.demo && DATA.sites.some(s => s.id === f.site));
 let fieldId = null, editId = null, month = new Date().getMonth(), planText = [];
 let pv = load("mre-pv") === "list" ? "list" : "cal";
-let fm = "home";   /* one mode only: at home (field mode removed) */
 
 const ymText = ym => { const [y, m] = ym.split("-"); return `${STR[lang].monthsLong[+m - 1]} ${y}` };
 window.ymText = ymText;   // strings.js (yearEyebrowLt) calls it
@@ -285,8 +278,7 @@ function buildExtras() {
 /* step 2: what you grow now, quick goals, default note, sliders with tap buttons, limits */
 if (has("#sliders") && !has("#howText")) $("#sliders").insertAdjacentHTML("beforebegin", `<p class="how" id="howText"></p>
 <div class="goals15" role="group" aria-labelledby="q15T"><p class="q15-h"><b id="q15T" data-t="q15"></b> <span data-t="q15d"></span></p>
-<div class="q15-row">${Object.keys(GOALS).map(g => `<button type="button" data-goal15="${g}" aria-pressed="false">${ico(GI[g], 18)}<span data-t="g${g[0].toUpperCase() + g.slice(1)}"></span></button>`).join("")}</div>
-<p class="q15-tap" data-t="lvTap"></p></div><p class="def-note" id="wDef"></p>`);
+<div class="q15-row">${Object.keys(GOALS).map(g => `<button type="button" data-goal15="${g}" aria-pressed="false">${ico(GI[g], 18)}<span data-t="g${g[0].toUpperCase() + g.slice(1)}"></span></button>`).join("")}</div></div><p class="def-note" id="wDef"></p>`);
 /* example banner and "pick an area first" box on steps 3-4 */
 ["#v3", "#v4"].forEach(id => { if (!has(id) || $(id).querySelector(".pick-first")) return;
 $(id).insertAdjacentHTML("afterbegin", `<div class="pick-first"><p class="pf-t" data-t="lockedSub"></p><button type="button" class="go-btn" data-pickarea>${ico("pin")}<span data-t="heroCta"></span></button></div>
@@ -307,7 +299,7 @@ label("#modeSeg [data-mode=typical]", "modeTypical"); label("#modeSeg [data-mode
 if (has("#heroCta") && !has("#ex3Btn")) $("#heroCta").insertAdjacentHTML("afterend", `<button type="button" class="ex3-btn" id="ex3Btn">${ico("arrow")}<span></span></button>`);
 [["#heroEyebrow", "heroEyebrow"], ["#heroH", "heroH"], ["#heroP", "heroP"], ["#heroCta", "heroCta"], ["#aboutLink", "aboutLink"]].forEach(([s, k]) => { const el = document.querySelector(s); if (el && !el.matches("[data-t]") && !el.querySelector("[data-t]")) el.dataset.t = k });
 /* live regions, as in Draft 3 */
-["#year", "#bestNow", "#compare", "#areaMore", "#tkArea"].forEach(s => { const el = document.querySelector(s); if (el && !el.hasAttribute("aria-live")) el.setAttribute("aria-live", "polite") });
+["#year", "#bestNow", "#compare", "#areaMore"].forEach(s => { const el = document.querySelector(s); if (el && !el.hasAttribute("aria-live")) el.setAttribute("aria-live", "polite") });
 const dt = document.querySelector("#dTitle"); if (dt && !dt.hasAttribute("tabindex")) dt.setAttribute("tabindex", "-1");
 ["#dTitle", "#dNext [data-t]", "#dPrev [data-t]", "#readL", "#sourcesH", "#fieldForm h2", "#fieldForm [type=submit]"].forEach(s => $$(s).forEach(el => el.removeAttribute("data-t")));
 const hc = document.querySelector("#hoverCard"); if (hc) { hc.style.margin = "0"; hc.classList.remove("show"); hc.innerHTML = "" }
@@ -398,7 +390,7 @@ Object.assign(STR.en, {
   wfFewMach: "Few people but machines: rice can be done by machine; melon and chilli still need picking by hand.",
   wfPen: (p) => p > 0 ? `Other crops (melon, maize, chilli) need much hand work, so their scores drop by ${p.toFixed(1)} point (team estimate).` : "Enough hands for other crops: no score is taken off.",
   fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "The other two seasons (optional)", fYear: x => `Your whole year: ${x}.`, fSaved: "Field saved. Now pick a rotation.", fWk: "Weeks until harvest (optional)", fWkNo: "Not sure", fWkU: "weeks", fNowS: "What are you growing now?", setT: "Settings", mapRegion: "Map of the Mekong Delta coast", langG: "Language", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
-  s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4WaitSalt: "Wait for fresher water before sowing", s4WaitFlood: "Wait for the flood to pass", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", s4Full: "Money is for a full year of the plan; your first year has fewer crops.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], savedPlan: "Plan saved as a text file. Send it on Zalo or keep it.", savedPrint: "Plan saved. Open the file: it asks to print or save as PDF."
+  s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4WaitSalt: "Wait for fresher water before sowing", s4WaitFlood: "Wait for the flood to pass", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", s4Full: "Money is for a full year of the plan; your first year has fewer crops.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], 
 });
 Object.assign(STR.vi, {
   riceUpland: "Lúa + cây màu", seasH: "Bạn đang trồng gì? Chạm chọn cho từng vụ",
@@ -412,7 +404,7 @@ Object.assign(STR.vi, {
   wfFewMach: "Ít người nhưng có máy: lúa làm bằng máy được; dưa, ớt vẫn phải hái tay.",
   wfPen: (p) => p > 0 ? `Cây màu (dưa, bắp, ớt) cần nhiều công tay, nên điểm cây màu bị trừ ${p.toFixed(1).replace(".", ",")} điểm (ước tính của nhóm).` : "Đủ sức làm cây màu: không trừ điểm.",
   fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fSaved: "Đã lưu ruộng. Giờ chọn cách trồng.", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fYear: x => `Cả năm đang ghi: ${x}.`, fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
-  s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4WaitSalt: "Chờ nước bớt mặn rồi mới gieo", s4WaitFlood: "Chờ lũ rút", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", s4Full: "Tiền tính cho một năm đủ các vụ; năm đầu của bạn ít vụ hơn.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
+  s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4WaitSalt: "Chờ nước bớt mặn rồi mới gieo", s4WaitFlood: "Chờ lũ rút", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", s4Full: "Tiền tính cho một năm đủ các vụ; năm đầu của bạn ít vụ hơn.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], 
 });
 const SEAS_OPTS = ["R", "S", "U", "-"];
 const SEAS_OF = { rice3: ["R", "R", "R"], rice2: ["R", "R", "-"], rice_shrimp: ["S", "S", "R"], rice_upland: ["U", "R", "R"] };
@@ -438,7 +430,7 @@ const SZ_MONTHS = [[11, 12, 1, 2], [4, 5, 6, 7], [8, 9, 10]];
 function seasonChecks(s, sz) {
   if (!s) return [];
   const vi = lang === "vi", S = t("seasons"), salt = (V(s).salt || s.salt || []), out = [], area = shortName(s);
-  const mm = (a) => a.map(m => (vi ? "T" + m : t("monthsLong")[m - 1])).join(", ");
+  const mm = (a) => (vi ? "tháng " : "") + a.map(m => (vi ? m : t("monthsLong")[m - 1])).join(", ");
   const sluice = s.level === "low" && !s.borrowed && !s.inland, noData = s.level === "unknown";
   if (noData && sz.some(c => c !== "-")) out.push({ ok: false, t: t("saltUnk") });
   sz.forEach((c, i) => {
@@ -602,37 +594,25 @@ if (!has("#sliders")) return;
 $("#sliders").innerHTML = KEYS.map(k => `<div class="sl" id="sl_${k}">
 <div class="sl-top"><label for="w_${k}" data-t="w_${k}"></label><span class="lvl" id="lv_${k}"></span></div>
 <p class="sl-why" data-t="why_${k}"></p>
-<div class="track" style="--p:${w[k] / 3 * 100}%"><input type="range" id="w_${k}" min="0" max="3" step="0.01" value="${w[k]}"><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-<div class="tapset" role="group" aria-labelledby="lv_${k}">
-<button type="button" class="tp-pm" data-tk="${k}" data-d="-1" aria-label="−">−</button>
-${[0, 1, 2, 3].map(i => `<button type="button" class="tp-lv" data-tk="${k}" data-v="${i}"></button>`).join("")}
-<button type="button" class="tp-pm" data-tk="${k}" data-d="1" aria-label="+">+</button></div></div>`).join("");
+<div class="track" style="--p:${w[k] / 3 * 100}%"><input type="range" id="w_${k}" min="0" max="3" step="0.01" value="${w[k]}"><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>`).join("");
 KEYS.forEach(k => {
 const inp = $("#w_" + k), track = inp.parentElement;
 const set = v => { w[k] = v; track.style.setProperty("--p", v / 3 * 100 + "%"); const l = Math.round(v); $("#lv_" + k).textContent = t("levels")[l]; $("#lv_" + k).dataset.l = l };
 inp.addEventListener("input", () => { set(+inp.value); queueCards() });
-const snap = () => { const r = Math.round(+inp.value); inp.value = r; set(r); queueCards(); syncTaps() };
+const snap = () => { const r = Math.round(+inp.value); inp.value = r; set(r); queueCards() };
 inp.addEventListener("change", snap); inp.addEventListener("pointerup", snap);
 set(w[k]);
 });
-syncTaps();
 }
 let q = 0;
 function queueCards() { if (q) return; q = requestAnimationFrame(() => { q = 0; renderCards(false); if (step === 1) renderArea() }) }
 const setW = (k, v) => { v = Math.max(0, Math.min(3, v)); const inp = document.querySelector("#w_" + k); if (!inp) { w[k] = v; return } inp.value = v;
-inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); syncTaps() };
-function syncTaps() {
-KEYS.forEach(k => { const l = Math.round(w[k]);
-$$(`[data-tk="${k}"][data-v]`).forEach(b => { b.setAttribute("aria-pressed", +b.dataset.v === l); b.textContent = t("levels")[+b.dataset.v] });
-$$(`.tapset [data-tk="${k}"][data-d]`).forEach(b => b.disabled = (+b.dataset.d < 0 && l === 0) || (+b.dataset.d > 0 && l === 3)) });
-}
+inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })) };
 function priTexts() {
-const f = fm === "wet";
-const how = document.querySelector("#howText"); if (how) how.textContent = t(f ? "howTap" : "howSliders");
+const how = document.querySelector("#howText"); if (how) how.textContent = t("howSliders");
 KEYS.forEach(k => { const l = Math.round(w[k]), el = document.querySelector("#lv_" + k); if (el) el.textContent = t("levels")[l] });
 renderWorkforce();
 const n = document.querySelector("#wDef"); if (n) { n.hidden = wPicked; n.textContent = t("wDefault") }
-syncTaps();
 }
 
 /* ---------- step 3: cards (same scoring and ranking as docs/app.js) ---------- */
@@ -775,7 +755,7 @@ ${before ? `<details class="before8"${c.confidence === "low" ? " open" : ""}><su
 $$("#cards .card").forEach(el => {
 const id = el.dataset.id, b = before[id], bx = el.querySelector(".ring b");
 const target = bx ? parseFloat(bx.textContent.replace(",", ".")) : null, from = prevScore[id];
-if (bx && fm === "home" && !calm() && from != null && Math.abs(from - target) >= .1) countUp(bx, from, target);
+if (bx && !calm() && from != null && Math.abs(from - target) >= .1) countUp(bx, from, target);
 prevScore[id] = target;
 if (!b) return; const a = el.getBoundingClientRect(); if (!a.width) return;
 el.style.transition = "none"; el.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px)`;
@@ -921,33 +901,24 @@ async function sharePlan() {
 const text = planLines().join("\n"), msg = $("#shareMsg"); Prefs.count("share");
 try { if (navigator.share) { await navigator.share({ title: t("shareTitle"), text }); return } await navigator.clipboard.writeText(text); msg.textContent = t("copied") }
 catch (err) { if (err && err.name === "AbortError") return;
-if (dlApi) { try { await dlApi.save({ filename: (lang === "vi" ? "ke-hoach-12-thang" : "12-month-plan") + ".txt", data: text }); msg.textContent = t("savedPlan") } catch (e2) { if (!e2 || e2.code !== "declined") window.prompt(t("shareTitle"), text) } setTimeout(() => msg.textContent = "", 5000); return }
 window.prompt(t("shareTitle"), text); return }
 setTimeout(() => msg.textContent = "", 4000);
 }
 const ss = window.speechSynthesis; try { ss && ss.getVoices(); ss && ss.addEventListener && ss.addEventListener("voiceschanged", () => ss.getVoices()) } catch (e) {}
-let ttsApi = null, ttsOn = false;
-if (window.claude && claude.use) { try { claude.use("tts").then(x => ttsApi = x).catch(() => {}) } catch (e) {} }
 const setRead = on => { $("#readPlan").setAttribute("aria-pressed", on); $("#readL").textContent = t(on ? "readStop" : "readPlan") };
 function readPlan() {
 const msg = $("#shareMsg");
-if (!ss && !ttsApi) { msg.textContent = t("noVoice"); return }
-if (ttsOn) { ttsApi && ttsApi.stop(); ttsOn = false; setRead(false); return }
+if (!ss) { msg.textContent = t("noVoice"); return }
 if (ss && ss.speaking) { ss.cancel(); setRead(false); return }
-const v = ss ? ss.getVoices().find(x => x.lang.toLowerCase().startsWith(lang)) : null;
-if (!v && lang === "vi" && ttsApi) {
-const text = planLines().filter(Boolean).map(x => x.replace(/^• /, "")).join(". ").slice(0, 2000);
-ttsOn = true; setRead(true);
-ttsApi.speak(text, { language: "vi" }).catch(() => { msg.textContent = t("noVoice"); setTimeout(() => msg.textContent = "", 6000) }).finally(() => { ttsOn = false; setRead(false) });
-return }
-if (!ss || (!v && lang === "vi")) { msg.textContent = t("noVoice"); setTimeout(() => msg.textContent = "", 6000); return }
+const v = ss.getVoices().find(x => x.lang.toLowerCase().startsWith(lang));
+if (!v && lang === "vi") { msg.textContent = t("noVoice"); setTimeout(() => msg.textContent = "", 6000); return }
 const u = new SpeechSynthesisUtterance(planLines().filter(Boolean).map(x => x.replace(/^• /, "")).join(". "));
 u.lang = lang === "vi" ? "vi-VN" : "en-US"; if (v) u.voice = v; u.rate = .95;
 u.onend = u.onerror = () => setRead(false); ss.speak(u); setRead(true);
 }
 /* listen aloud, card by card (part 8) */
 const markListen = () => $$("[data-listen],[data-say]").forEach(b => { const on = (b.dataset.listen || b.dataset.say) === speaking; b.setAttribute("aria-pressed", on); const sp = b.querySelector("span"); if (sp) sp.textContent = t(on ? "listenStop" : "listen") });
-function stopSpeak() { try { ss && ss.cancel() } catch (e) {} try { ttsApi && ttsApi.stop() } catch (e) {} speaking = null; markListen() }
+function stopSpeak() { try { ss && ss.cancel() } catch (e) {} speaking = null; markListen() }
 function listen(id) {
 const c = cardsOf(V(site)).find(x => x.id === id), sc = ranked().find(x => x.c.id === id); if (!c) return;
 const text = [pick(c.name), pick(c.calendar), sc ? `${t("match")} ${num(Math.max(0, sc.s).toFixed(1))} ${t("of5")}` : "", ...whyLines(c)].filter(Boolean).join(". ");
@@ -959,8 +930,6 @@ if (speaking === id) return stopSpeak();
 stopSpeak();
 const voice = ss && ss.getVoices().find(x => x.lang.toLowerCase().startsWith(lang));
 speaking = id; markListen();
-if (!voice && lang === "vi" && ttsApi) {
-ttsApi.speak(text.slice(0, 2000), { language: "vi" }).catch(() => {}).finally(() => { if (speaking === id) { speaking = null; markListen() } }); return }
 if (!ss || (!voice && lang === "vi")) { speaking = null; markListen(); $("#shareMsg").textContent = t("noVoice"); toast(t("noVoice")); return }
 const u = new SpeechSynthesisUtterance(text); u.lang = lang === "vi" ? "vi-VN" : "en-US"; if (voice) u.voice = voice; u.rate = .95;
 u.onend = u.onerror = () => { if (speaking === id) { speaking = null; markListen() } };
@@ -1097,19 +1066,6 @@ if (goOn) setTimeout(() => go(3), 80);
 }
 const saveFields = () => Farm.save();
 
-/* ---------- ticker: outlook, your fields, selected area ---------- */
-function renderTicker() {
-const o = DATA.outlook;
-if (has("#tkOutlook")) $("#tkOutlook").innerHTML = `<p class="tk-t${o.elnino ? " risk" : ""}">${esc(pick(o.text))}</p>`;
-if (has("#tkArea")) {
-if (!site) { $("#tkArea").innerHTML = `<p class="tk-t tk-empty">${esc(t("tbPick"))}</p>`; return }
-const v = V(site), top = ranked().find(x => !x.c.not_here);
-$("#tkArea").innerHTML = `<div class="tk-row"><b class="tk-name">${esc(shortName(site))}</b>${monthChip(site, cur, new Date().getMonth())}
-${top ? `<span class="tk-best">${esc(t("tbBest")(pick(top.c.name), num(Math.max(0, top.s).toFixed(1))))}</span>` : ""}
-<button type="button" class="tk-open" data-go="4">${esc(t("openPlan"))} ${ico("arrow", 14)}</button></div>`;
-}
-}
-
 /* ---------- drawer and steps ---------- */
 const VIEW = { 1: "v1", 3: "v3", 4: "v4" };
 const NAV = { 1: "navArea", 3: "navCards", 4: "navPlan" };
@@ -1147,7 +1103,7 @@ $("#dTitle").textContent = sv === 1 ? (site ? pick(site.name) : t("step1")) : sv
 const sub = need ? t("lockedSub") : sv === 1 ? (site ? t("step1ask") : t(coarse.matches ? "step1hintTap" : "step1hint"))
 : sv === 3 ? t("openSub4") : t("openSub5"), sn = { 1: 1, 3: 2, 4: 3 }[sv];   /* the three progress bars are steps 1 to 3 */
 $("#dSub").textContent = sn && !need ? `${t("stepWord")} ${sn}/3${sv !== 1 && matchMedia("(max-width: 760px)").matches ? "" : " · " + sub}` : sub;   /* phone: the step alone keeps the caption to one line */
-$$("[data-go]").forEach(b => { if (b.closest("#drawer section.view, #tkArea, #home")) return; const on = String(b.dataset.go) === String(sv); b.classList.toggle("active", on); if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current") });
+$$("[data-go]").forEach(b => { if (b.closest("#drawer section.view, #home")) return; const on = String(b.dataset.go) === String(sv); b.classList.toggle("active", on); if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current") });
 /* draft5: the side rail and its step numbers are gone */
 ["#v3", "#v4"].forEach(id => { if (has(id)) $(id).classList.toggle("locked", !site) });
 /* footer: Back, and the "OK, next" words of part 12 */
@@ -1229,17 +1185,9 @@ $("#setBody").innerHTML = `<button type="button" class="icon-btn" id="setClose" 
 ${Prefs.countUrl ? `<div class="set-row"><button type="button" class="ghost-btn" id="countBtn" role="switch" aria-checked="${Prefs.countOn()}">${esc(t("cntL"))}: ${Prefs.countOn() ? "✓" : "–"}</button><small class="set-hint">${esc(t("cntH"))}</small></div>` : ""}
 <button type="button" class="set-guide" id="tourBtn">${ico("guide", 20)}<span><b>${esc(t("guideB"))}</b><small>${esc(t("guideS"))}</small></span></button>
 <div class="set-links"><button type="button" class="ghost-btn" data-open="about">${esc(t("about"))}</button><button type="button" class="ghost-btn" data-open="sources">${esc(t("sources"))}</button></div>
-${dlApi && copyB64.length > 100 ? `<button type="button" class="ghost-btn" id="saveCopy">${esc(t("saveCopy"))}</button><span class="share-msg" id="saveMsg" role="status"></span>` : ""}
 <p class="copy4">${esc(t("copy4"))}</p>`;
 }
 Prefs.onLang(l => { lang = l; applyAll() });
-function setFm(m, banner) {
-fm = m; save("mre-fm", m); document.body.classList.toggle("field-mode", m === "wet");
-$$("[data-fm]").forEach(b => b.setAttribute("aria-pressed", b.dataset.fm === m));
-const d = document.querySelector("#fmDesc"); if (d) d.textContent = t(m === "wet" ? "fmWetD" : "fmHomeD");
-if (banner) toast(t("bn_" + m));
-priTexts(); renderHead();
-}
 function setSize(z) {
 root.classList.toggle("big", z === "big"); root.classList.toggle("small", z === "small"); save("mre-text", z);
 $$("[data-size]").forEach(x => x.setAttribute("aria-pressed", x.dataset.size === z)); setTimeout(() => mv("resize"), 50);
@@ -1259,9 +1207,6 @@ clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), Mat
 }
 const offChip = document.createElement("div"); offChip.className = "offline-chip"; offChip.setAttribute("role", "status");
 const netState = () => { offChip.hidden = navigator.onLine; const day = typeof SITES_JSON !== "undefined" && SITES_JSON && SITES_JSON.generated; offChip.textContent = t("offline") + (day ? " " + new Date(day).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "numeric" }) : "") };
-let dlApi = null;
-const copyB64 = (document.querySelector("#selfCopy") || {}).textContent || "";
-if (window.claude && claude.use) { try { claude.use("downloads").then(d => { dlApi = d }).catch(() => {}) } catch (e) {} }
 /* "Print or save as PDF": a clean copy of the plan as the farmer sees it (Simple or Advanced), light colours,
    one column, no buttons, printed from a hidden frame so the drawer's scroll boxes and columns never cut it. */
 /* the list behind the [n] marks of a printout */
@@ -1314,26 +1259,6 @@ function printPlanDoc() {
     (w.document.fonts && w.document.fonts.ready ? w.document.fonts.ready : Promise.resolve()).then(() => setTimeout(go, 150)) };
   fr.srcdoc = html;
 }
-/* Printable copy of the plan as its own page: opens in the browser and asks to print (save as PDF there). */
-async function printFile() {
-  const msg = $("#shareMsg"), L = planLines(), e = x => String(x).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
-  const body = L.map((x, i) => i === 0 ? `<h1>${e(x)}</h1>` : x === "" ? "" : x.startsWith("•") ? `<li>${e(x.slice(1).trim())}</li>` : `<p>${e(x)}</p>`).join("\n").replace(/(<li>[\s\S]*?<\/li>)(?![\s\S]*<li>)/, "$1</ul>").replace(/<li>/, "<ul><li>");
-  const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(L[0])}</title>
-<style>body{font:16px/1.55 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#2B2016;background:#fff}h1{font-size:24px}li{margin:6px 0}</style></head>
-<body>${body}<script>addEventListener("load",function(){setTimeout(function(){print()},300)})<\/script></body></html>`;
-  try { await dlApi.save({ filename: (lang === "vi" ? "ke-hoach-12-thang" : "12-month-plan") + ".html", data: html }); msg.textContent = t("savedPrint") }
-  catch (err) { if (err && err.code === "declined") return; try { window.print() } catch (e2) {} }
-  setTimeout(() => msg.textContent = "", 6000);
-}
-async function saveCopy() {
-const msg = $("#saveMsg");
-try {
-const bin = Uint8Array.from(atob(copyB64.trim()), c => c.charCodeAt(0));
-const html = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
-await dlApi.save({ filename: "mekong-rotation-explorer.html", data: html }); msg.textContent = t("saved");
-} catch (err) { if (err && err.code === "declined") return; msg.textContent = t("saveNo") }
-setTimeout(() => msg.textContent = "", 4000);
-}
 
 /* ---------- per-công next to every per-ha money, seed and fertiliser figure (app fixes 17) ---------- */
 const N = x => { x = x.trim().replace(/[.,]$/, ""); return lang === "vi" ? +x.replace(/\./g, "").replace(",", ".") : +x.replace(/,/g, "") };
@@ -1370,7 +1295,7 @@ list.forEach(walk);
 
 /* ---------- language, detail level, everything at once ---------- */
 function renderAll() {
-renderArea(); renderCards(true); renderTicker(); renderHead();
+renderArea(); renderCards(true); renderHead();
 $$("#heroAreas [data-site], #areaHead [data-site]").forEach(b => b.setAttribute("aria-pressed", !!site && site.id === b.dataset.site));
 }
 function applyAll() {
@@ -1386,14 +1311,14 @@ $$(".ex3-ban").forEach(x => { x.hidden = !exOn; x.querySelector("span").textCont
   dock.setAttribute("aria-label", t("step1"));
   dock.innerHTML = document.body.classList.contains("no-map") ? areaButtons() : listed().map(s => `<button type="button" data-site="${s.id}" aria-pressed="${!!site && site.id === s.id}">${esc(shortName(s))}</button>`).join("") + Picker.button() }
 if (has("#heroAreas")) $("#heroAreas").outerHTML = areaButtons("hero-areas").replace('class="area-list hero-areas"', 'class="area-list hero-areas" id="heroAreas"');
-if (!site) $("#readL").textContent = t("readPlan"); else if (!(ss && ss.speaking) && !ttsOn) $("#readL").textContent = t("readPlan");
+if (!site) $("#readL").textContent = t("readPlan"); else if (!(ss && ss.speaking)) $("#readL").textContent = t("readPlan");
 mv("labels", lang);
 $("#gearBtn").setAttribute("aria-label", tt("settings")); $("#setPanel").setAttribute("aria-label", tt("settings"));
 $("#mClose").setAttribute("aria-label", t("closeBig")); $("#dClose").setAttribute("aria-label", t("drawerClose"));
 netState(); renderSettings(); if (setOpen()) { const f = document.querySelector("#setBody button"); f && f.focus({ preventScroll: true }) }
 renderAll(); priTexts(); markListen();
 if (mKind === "plan" && ppCard) showPlan(ppCard.id); else if (mKind === "about") openAbout(); else if (mKind === "sources") openSources();
-walk(document.querySelector("#drawer")); walk(document.querySelector("#ticker"));
+walk(document.querySelector("#drawer"));
 }
 /* the example is the commune the old Trần Đề pin sits in (sites.json "moved") */
 let exId = "tran_de";
@@ -1420,12 +1345,10 @@ if (c("#fTry")) { const s = siteById($("#fArea").value) || site; pendingNext = f
 if (c("#gearBtn")) { toggleSettings(!setOpen()); return }
 if (c("#setClose")) { toggleSettings(false); const g = document.querySelector("#gearBtn"); g && g.focus(); return }
 if (setOpen() && !c("#setPanel")) toggleSettings(false);
-if ((b = c("[data-fm]"))) { setFm(b.dataset.fm, true); return }
 if (c("#countBtn")) { Prefs.setCount(!Prefs.countOn()); renderSettings(); const f = document.querySelector("#countBtn"); f && f.focus({ preventScroll: true }); return }
 if ((b = c("[data-size]"))) { setSize(b.dataset.size); return }
 if ((b = c("[data-motion]"))) { setCalm(b.dataset.motion === "lite", true); return }
 if ((b = c("[data-thm]"))) { const v = b.dataset.thm;   /* not data-theme: <html> carries that one */ if (v === "auto") { delete root.dataset.theme; drop("mre-theme") } else { root.dataset.theme = v; save("mre-theme", v) } renderSettings(); return }
-if (c("#saveCopy")) { saveCopy(); return }
 /* top bar */
 if (c("#lEn")) return Prefs.setLang("en"); if (c("#lVi")) return Prefs.setLang("vi");
 /* hero */
@@ -1453,7 +1376,6 @@ if ((b = c("[data-sheetplan]"))) { planId = b.dataset.sheetplan; renderCards(fal
 if ((b = c("[data-wf]"))) { if (b.dataset.wf === "p") wfP = +b.dataset.v; else wfM = +b.dataset.v; save("mre-wf2", JSON.stringify({ p: wfP, m: wfM }));
 if (typeof RX !== "undefined" && RX.Model && RX.Model.set) RX.Model.set("labour", labourPen() >= 0.3 ? "short" : "enough"); renderAll(); renderWorkforce(); return }
 if ((b = c("[data-goal15]"))) { wPicked = true; Object.entries(GOALS[b.dataset.goal15]).forEach(([k, v]) => setW(k, v)); $$("[data-goal15]").forEach(x => x.setAttribute("aria-pressed", x === b)); priTexts(); return }
-if ((b = c("[data-tk]"))) { wPicked = true; const k = b.dataset.tk; setW(k, b.dataset.v != null ? +b.dataset.v : Math.round(w[k]) + +b.dataset.d); $$("[data-goal15]").forEach(x => x.setAttribute("aria-pressed", "false")); priTexts(); return }
 if ((b = c("[data-best]"))) { planId = b.dataset.best; renderCards(false); setTimeout(() => go(4), 120); return }
 /* step 3 */
 if ((b = c("[data-listen]"))) { e.preventDefault(); listen(b.dataset.listen); return }
@@ -1462,7 +1384,7 @@ if (c("#more15")) { document.body.classList.toggle("more15"); renderCards(false)
 if ((b = c("#cards .plan-btn"))) { planId = b.dataset.plan; renderCards(false); setTimeout(() => go(4), 120); return }
 if (!c("details, a, .cite, button") && (b = c("#cards [data-plan]"))) { planId = b.dataset.plan; renderCards(false); setTimeout(() => go(4), 120); return }
 /* step 4 */
-if (c("#printPlan")) { if (dlApi) { printFile(); return } printPlanDoc(); return }
+if (c("#printPlan")) { printPlanDoc(); return }
 if (c("#sharePlan")) { sharePlan(); return }
 if (c("#readPlan")) { readPlan(); return }
 if ((b = c("#planView [data-pv]"))) { setPv(b.dataset.pv); return }
@@ -1515,7 +1437,7 @@ if (coarse.addEventListener) coarse.addEventListener("change", () => { renderHea
 initSliders();
 let sz = load("mre-text"); setSize(sz === "big" || sz === "small" ? sz : "n");
 const mo = load("mre-motion"); setCalm(mo ? mo === "lite" : still, false);
-setFm(fm, false); setPv(pv);
+priTexts(); renderHead(); setPv(pv);
 /* the map; without Leaflet or MapView the hero offers plain area buttons so the app still works */
 let mapOk = false;
 if (MV() && window.L) { try { MV().init(document.querySelector("#map"), Areas.mine(), { onHover, onSelect, onTap }, DATA.sites.filter(s => !Areas.isCommune(s.id))); mapOk = true } catch (e) { console.warn("MapView.init", e) } }

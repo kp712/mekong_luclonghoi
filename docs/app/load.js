@@ -58,7 +58,7 @@ const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&":
    Both change the same field objects: {id, name, site, size (ha), seasons, cur, rot, ...the dashboard's plan}. */
 const Farm = (() => {
   const st = Prefs.getJson("mre-farm", null) || { fields: [], sel: null };
-  if (!Array.isArray(st.fields)) st.fields = [];
+  st.fields = Array.isArray(st.fields) ? st.fields.filter((f) => f && typeof f.site === "string") : [];   // a broken entry must not stop the app
   const held = [];   // fields whose commune did not load: kept on the phone, not shown
   let lost = false;
   const save = () => { lost = Prefs.setJson("mre-farm", held.length ? { ...st, fields: [...st.fields, ...held] } : st) === null };
@@ -68,6 +68,13 @@ const Farm = (() => {
   const hold = (gone) => { const out = st.fields.filter(gone); if (out.length) { held.push(...out); st.fields = st.fields.filter((f) => !gone(f)); if (!st.fields.some((f) => f.id === st.sel)) st.sel = st.fields[0] ? st.fields[0].id : null } return out.length };
   return { st, save, said, hold };
 })();
+/* a pull down on a sheet's grab handle closes it, as its X does */
+let pull = null;
+document.addEventListener("pointerdown", (e) => { const g = e.target.closest && e.target.closest("#grab, .dv-grab"); pull = g && { g, y: e.clientY }; });
+document.addEventListener("pointerup", (e) => {
+  if (pull && e.clientY - pull.y > 60) (pull.g.id === "grab" ? document.querySelector("#dClose") : pull.g.parentElement.querySelector(".dv-shx"))?.click();
+  pull = null;
+});
 /* Folds: every <details class="fold" data-fold="TYPE"> remembers open/closed per TYPE in "mre-folds" ({type: bool}).
    Dynamic HTML adds Folds.attrs(type); static folds are set by Folds.apply(). Storage may throw: folds then start closed. */
 const Folds = (() => {
@@ -99,7 +106,7 @@ const Areas = (() => {
   /* also keep the file ourselves: a fetch made before sw.js took control is in no cache, and boot() needs it offline */
   const keep = (url, j) => { if (window.caches) caches.open("mre-communes-1").then((c) => c.match(url).then((hit) => hit || c.put(url, new Response(JSON.stringify(j), { headers: { "Content-Type": "application/json" } })))).catch(() => {}) };
   const get = (id) => { const url = "data/communes/" + encodeURIComponent(id) + ".json"; return SiteData.get(url).then((j) => { keep(url, j); return j.place }) };
-  const picked = () => Prefs.getJson("mre-communes", []);
+  const picked = () => { const v = Prefs.getJson("mre-communes", []); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [] };
   /* a commune's rain outlook is kept in sites.json (it changes monthly; the commune files do not) */
   const rain = (J, p) => { const m = J.seasonal, o = m?.cells?.[m.communes[p.id]]; if (o) p.outlook3 = o; return p };   // ?. : sw.js can serve an older sites.json than the script
   const forLab = (s) => { if (typeof BUILDER === "undefined") return;
@@ -164,7 +171,8 @@ AppReady.on(() => SITES_JSON.sites.filter((s) => Areas.isCommune(s.id)).forEach(
     box.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;background:#F9EDB8;color:#241A11;font:18px/1.5 system-ui,sans-serif";
     box.innerHTML = '<p lang="vi" style="margin:0">Không tải được dữ liệu. Hãy kiểm tra kết nối mạng và tải lại trang.</p>'
       + '<p lang="en" style="margin:0">Couldn\'t load the data. Check your connection and reload the page.</p>'
-      + '<button type="button" style="align-self:flex-start;min-height:44px;padding:8px 18px;font:inherit" onclick="location.reload()">Tải lại / Reload</button>';
+      + '<button type="button" style="align-self:flex-start;min-height:44px;padding:8px 18px;font:inherit">Tải lại / Reload</button>';
+    box.querySelector("button").addEventListener("click", () => location.reload());
     document.body.appendChild(box);
   };
   /* the app scripts, in page order; async = false keeps their order while they download in parallel */

@@ -14,7 +14,8 @@ const Prefs = (() => {
   document.documentElement.lang = lang;
   const setLang = (l) => { lang = l === "en" ? "en" : "vi"; set("mre-lang", lang); document.documentElement.lang = lang; subs.forEach((f) => f(lang)); };
   /* Anonymous counters: sent only when the farmer switched them on ("mre-count" = "1") AND countUrl is set. countUrl is empty until Ken picks a
-     service; shortcut: the request shape fits GoatCounter (GET <url>/count?p=/<name>&e=true, no cookies, no ids), change it if the service differs. */
+     service; shortcut: the request shape fits GoatCounter (GET <url>/count?p=/<name>&e=true, no cookies, no ids), change it if the service differs.
+     The service also has to be named in img-src, in the content policy of index.html. */
   const api = { get lang() { return lang }, setLang, onLang: (f) => subs.push(f), get, set, drop, getJson, setJson, countUrl: "" };
   api.countOn = () => get("mre-count") === "1";
   api.setCount = (on) => on ? set("mre-count", "1") : drop("mre-count");

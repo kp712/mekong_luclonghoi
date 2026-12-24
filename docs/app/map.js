@@ -408,7 +408,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
   function homePad() {
     const w = window.innerWidth, h = window.innerHeight;
     if (isPhone()) {  // fit the pins into the space between the headline and the bottom controls
-      const hero = document.querySelector("#hero"), dock = document.querySelector("#areaDock") || document.querySelector("#ticker");
+      const hero = document.querySelector("#hero"), dock = document.querySelector("#areaDock");
       const heroOn = hero && !document.body.classList.contains("has-site") && getComputedStyle(hero).visibility !== "hidden";
       const top = heroOn ? Math.round(hero.getBoundingClientRect().bottom) + 24 : 96;
       const dr = dock && dock.getBoundingClientRect();  // a hidden dock measures 0x0: ignore it

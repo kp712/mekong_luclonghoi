@@ -71,7 +71,7 @@ const Ahead = (() => {
     const each = (vi) => left.map((x) => `${vi ? "tháng " + ymd(x.month)[1] : MON[ymd(x.month)[1] - 1]} ${(vi ? OUT_VI : OUT_EN)[x.label]}`).join("; ");
     return {
       en: `Rain outlook, ${each()}. ECMWF SEAS5 via Open-Meteo, not bias-corrected, run of ${id} ${MON[im - 1]} ${iy}, the start of the first forecast month. A forecast, not a measurement: wetter or drier means more than 20% above or below the model's own normal for that month (our choice of threshold). The model's cells are about 30 km wide, so neighbouring places often share one forecast.`,
-      vi: `Dự báo mưa: ${each(true)}. ECMWF SEAS5 qua Open-Meteo, chưa hiệu chỉnh sai lệch, lần chạy ngày ${id}/${im}/${iy}, đầu tháng dự báo đầu tiên. Đây là dự báo, không phải số đo: "nhiều hơn" hoặc "ít hơn" là lệch trên 20% so với mức thường lệ của chính mô hình cho tháng đó (ngưỡng do nhóm chọn). Mô hình tính theo ô rộng khoảng 30 km, nên các nơi gần nhau thường chung một dự báo.`
+      vi: `Dự báo mưa: ${each(true)}. ECMWF SEAS5 qua Open-Meteo, chưa chỉnh theo số đo tại chỗ, tính ngày ${id}/${im}/${iy}, đầu tháng dự báo đầu tiên. Đây là dự báo, không phải số đo: "nhiều hơn" hoặc "ít hơn" là lệch trên 20% so với mức thường lệ của chính mô hình cho tháng đó (ngưỡng do nhóm chọn). Mô hình tính theo ô rộng khoảng 30 km, nên các nơi gần nhau thường chung một dự báo.`
     };
   }
   /* Rice price (build.py rice_price, from pipeline/fetch_prices.py): FAO FPMA Bạc Liêu wholesale rice, 5% broken, VND/kg, latest month against its 2020-26 median.
@@ -85,12 +85,12 @@ const Ahead = (() => {
     const up = p.pct >= 0, pc = num(Math.abs(p.pct)), when = `${MON[m - 1]} ${y}`, n = p.n;
     if (short) return {  // one line for each planner card
       en: `Rice price (milled, wholesale, FAO/VFA, ${when}): ${Money.kg(p.vnd_kg, false)}, ${up ? "+" : "−"}${pc}% vs 2020–26 median`,
-      vi: `Giá gạo (gạo xay xát, bán buôn, FAO/VFA, tháng ${m}/${y}): ${Money.kg(p.vnd_kg, true)}, ${up ? "+" : "−"}${num(Math.abs(p.pct), true)}% so với trung vị 2020–26`,
+      vi: `Giá gạo (gạo xay xát, bán buôn, FAO/VFA, tháng ${m}/${y}): ${Money.kg(p.vnd_kg, true)}, ${up ? "+" : "−"}${num(Math.abs(p.pct), true)}% so với mức thường 2020–26`,
       src: "FAO FPMA · VFA"
     };
     return {
       en: `Rice price (Bạc Liêu wholesale, FAO/VFA, ${when}): ${Money.kg(p.vnd_kg, false)} (milled, 5% broken), ${pc}% ${up ? "above" : "below"} its 2020–26 median (${n} months). Profit figures are fixed published medians; they do not move with this price.`,
-      vi: `Giá gạo (bán buôn Bạc Liêu, FAO/VFA, tháng ${m}/${y}): ${Money.kg(p.vnd_kg, true)} (gạo 5% tấm), ${num(Math.abs(p.pct), true)}% ${up ? "cao hơn" : "thấp hơn"} trung vị 2020–26 (${n} tháng). Các số liệu lợi nhuận là trung vị đã công bố, cố định; không thay đổi theo giá này.`,
+      vi: `Giá gạo (bán buôn Bạc Liêu, FAO/VFA, tháng ${m}/${y}): ${Money.kg(p.vnd_kg, true)} (gạo 5% tấm), ${num(Math.abs(p.pct), true)}% ${up ? "cao hơn" : "thấp hơn"} mức thường 2020–26 (${n} tháng). Các số liệu lợi nhuận là trung vị đã công bố, cố định; không thay đổi theo giá này.`,
       src: "FAO FPMA · VFA"
     };
   }
@@ -162,7 +162,7 @@ const Ahead = (() => {
       : vi ? `Mẫu nước của ${by.name}, vài tuần mới lấy một lần.` : `Water sample by the ${by.en}, taken every few weeks.`);
     if (card && card.state === "on" && !(card.a && card.a.borrowed)) {  // a local sample replaces a borrowed station's figure
       const k = both((vi) => vi ? `Đo tại ${s.vi}, ${kmAway(s.km, true)}${when.vi}` : `Measured at ${s.en}, ${kmAway(s.km)}${when.en}`);
-      return { ...card, v: Math.max(card.v, s.ppt), rows: [...card.rows, { k, v: val }], src,
+      return { ...card, head: s.ppt >= card.v ? undefined : card.head, v: Math.max(card.v, s.ppt), rows: [...card.rows, { k, v: val }], src,
         note: both((vi) => `${card.note[vi ? "vi" : "en"]} ${who[vi ? "vi" : "en"]}`),
         share: both((vi) => `${card.share[vi ? "vi" : "en"]} ${vi ? `Đo tại ${s.vi}, ${kmAway(s.km, true)}` : `Measured at ${s.en}, ${kmAway(s.km)}`}${spanY(s.from, s.to, vi)}: ${val[vi ? "vi" : "en"]}.`) };
     }
@@ -182,12 +182,13 @@ const Ahead = (() => {
     if (w && !w.water && w.salinity.inland) return { state: "nostation", province, note: both((vi) => vi
       ? "Chưa ghi nhận mặn vào xa đến đây trên sông, và không có trạm đo nào ở đây. Năm hạn, hãy theo dõi bản tin độ mặn của tỉnh."
       : "No salt has been reported this far up the river, and no station is here. In a dry year, follow your province's salt bulletin.") };
-    if (staleFc(J.forecast, today)) {
+    const old = () => {
       if (!SALT_MONTHS.includes(today.getMonth() + 1)) return null;
       return { state: "old", province, note: both((vi) => vi
         ? `Chưa có bản tin mặn chính thức còn hiệu lực. Bản gần nhất ban hành ngày ${day(J.issued, true)} cho ${span(J.forecast.from, J.forecast.to, true)}.`
         : `No current official salt bulletin. The last one was issued ${day(J.issued)} for ${span(J.forecast.from, J.forecast.to)}.`) };
-    }
+    };
+    if (staleFc(J.forecast, today)) return old();
     const now = w && w.water && (J.stations || {})[w.water.station];
     const a = w ? now && { ...w.water, max: now.max, next: now.next } : J.areas[id];
     if (!a || (a.max == null && a.next == null)) return { state: "nostation", province, note: both((vi) => vi
@@ -195,9 +196,12 @@ const Ahead = (() => {
       : "The latest bulletin has no station reading this area's water. Follow your province's salt bulletin on Zalo, radio and the commune speakers.") };
     const rows = [a.max != null && J.measured && { k: both((vi) => `${vi ? "Cao nhất" : "Highest,"} ${span(J.measured.from, J.measured.to, vi)}`), v: a.max },
       a.next != null && { k: both((vi) => `${vi ? "Dự báo" : "Forecast,"} ${span(J.forecast.from, J.forecast.to, vi)}`), v: a.next }].filter(Boolean);
+    /* under 1‰ is a claim that the water is fresh: it lasts a week, as a sample does (Ken, 24 Dec 2026); salt stays for the full 14 days */
+    if (Math.max(...rows.map((r) => r.v)) < 1 && utc(today) - Date.parse(J.forecast.to) > SAMPLE_DAYS * 864e5) return old();
+    const head = a.next != null && (a.max == null || a.next > a.max) ? both((vi) => (vi ? "Dự báo mặn của bản tin" : "Bulletin salt forecast")) : undefined;
     const issued = both((vi) => (vi ? `Bản tin KTTV ngày ${day(J.issued, true)}` : `Official KTTV bulletin of ${day(J.issued)}`));
     return {
-      state: "on", a, province, url: J.url, v: Math.max(...rows.map((r) => r.v)), rows: rows.map((r) => ({ k: r.k, v: both((vi) => num(r.v, vi) + "‰") })),
+      state: "on", a, head, province, url: J.url, v: Math.max(...rows.map((r) => r.v)), rows: rows.map((r) => ({ k: r.k, v: both((vi) => num(r.v, vi) + "‰") })),
       title: both((vi) => (vi ? `Trạm ${a.station}, ${a.vi}, cách ${num(a.km, true)} km` : `${a.station} station, ${a.en}, ${num(a.km)} km away`)),
       note: both((vi) => `${issued[vi ? "vi" : "en"]}. ${a.borrowed ? (vi ? LENT.vi : LENT.en) + " " : ""}${vi ? "Đây là nước sông hoặc kênh tại trạm, không phải ruộng của bạn." : "This is the river or canal at the station, not your field."}`),
       share: both((vi) => `${vi ? "Độ mặn tại trạm" : "Salt at"} ${a.station}${vi ? ` (${a.vi})` : ` station (${a.en})`}. ${rows.map((r) => `${r.k[vi ? "vi" : "en"]}: ${num(r.v, vi)}‰`).join(". ")}. ${issued[vi ? "vi" : "en"]}.${a.borrowed ? " " + (vi ? LENT.vi : LENT.en) : ""}`)

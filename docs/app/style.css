@@ -1,7 +1,7 @@
 /* ======== style.css (merged) ======== */
 /* =====================================================================
    Draft 4 "Sigma" — shell (style.css)
-   Tokens, top bar, rail, hero, drawer / bottom sheet, ticker, dialog,
+   Tokens, top bar, hero, drawer / bottom sheet, ticker, dialog,
    toast, fx overlay, utilities. Every other CSS file uses only these tokens.
    ===================================================================== */
 @font-face { font-family:"Bricolage"; src:url(fonts/bricolage.woff2) format("woff2"); font-weight:400 800; font-stretch:75% 100%; font-display:swap }
@@ -23,7 +23,7 @@
   --mono:var(--font);
   --ease:cubic-bezier(.22,1,.36,1);
   --r:4px;
-  --top-h:64px; --rail-w:0px; --tk-h:0px; --drawer-w:460px; --gut:28px;
+  --top-h:64px; --rail-w:0px; --drawer-w:460px; --gut:28px;
   --blur:none;
   color-scheme: light;
 }
@@ -172,7 +172,6 @@ small { font-size: max(.875rem, .8333em) }   /* the browser default (83% of the 
 /* placeholder text in containers that app.js fills */
 .ph { font: 500 .875rem/1.5 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-3) }
 .box { border: 1px solid var(--line); border-radius: var(--r); padding: 1rem; background: color-mix(in srgb, var(--ink) 2%, transparent) }
-.ph-big { font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1 }
 
 /* Simple / Advanced helpers */
 
@@ -194,9 +193,9 @@ body.has-site .fx-shade { opacity: .35 }
 .fx-vig { background: radial-gradient(ellipse 85% 80% at 58% 46%, transparent 55%, rgba(0,0,0,.45) 100%) }
 
 /* Overlay containers never take clicks; their controls do. */
-#topbar, #hero, #rail, #coords, #metaLinks { pointer-events: none }
+#topbar, #hero, #coords, #metaLinks { pointer-events: none }
 #topbar a, #topbar button, #topbar .seg, #setPanel,
-#hero a, #hero button, #rail ol, #ticker, #metaLinks a { pointer-events: auto }
+#hero a, #hero button, #metaLinks a { pointer-events: auto }
 
 /* =====================================================================
    Top bar
@@ -263,28 +262,6 @@ body.has-site .fx-shade { opacity: .35 }
 /* =====================================================================
    Left rail
    ===================================================================== */
-#rail {
-  position: fixed; top: var(--top-h); left: 0; bottom: 0; z-index: 10;
-  width: var(--rail-w);
-  display: flex; flex-direction: column; align-items: center;
-  padding: 1.25rem 0 1.25rem;
-  border-right: 1px solid var(--line);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 78%, transparent), color-mix(in srgb, var(--bg) 45%, transparent));
-}
-#railNum { font-weight: 800; font-size: 1.125rem; letter-spacing: -.03em; color: var(--ink); line-height: 1 }
-
-#railList { display: flex; flex-direction: column; align-items: center; gap: .1rem }
-#railList li {
-  position: relative; display: grid; place-items: center; width: 44px; height: 32px;
-  font-size: .875rem; color: var(--ink-3); transition: color .2s;
-}
-#railList li::before {
-  content: ""; position: absolute; left: -10px; top: 50%; width: 2px; height: 0;
-  background: var(--gold); transform: translateY(-50%); transition: height .3s var(--ease);
-}
-#railList li.on, #railList li.active, #railList li[aria-current] { color: var(--gold-ink) }
-#railList li.on::before, #railList li.active::before, #railList li[aria-current]::before { height: 18px }
-#railList li.done { color: var(--ink-2) }
 
 /* =====================================================================
    Hero (first screen)
@@ -321,7 +298,7 @@ body.has-site #hero { opacity: 0; visibility: hidden; transform: translateX(-24p
    ===================================================================== */
 #coords {
   position: fixed; z-index: 10;
-  right: 40px; bottom: calc(var(--tk-h) + 12px);
+  right: 40px; bottom: 12px;
   transition: right .42s var(--ease);
   display: flex; align-items: baseline; gap: .6rem;
   font-size: .875rem; color: var(--ink-2); white-space: nowrap;
@@ -331,7 +308,7 @@ body.has-site #hero { opacity: 0; visibility: hidden; transform: translateX(-24p
 body.drawer-open #coords { right: calc(var(--drawer-w) + 40px) }
 
 #metaLinks {
-  position: fixed; z-index: 10; left: calc(var(--rail-w) + 34px); bottom: calc(var(--tk-h) + 2px);
+  position: fixed; z-index: 10; left: calc(var(--rail-w) + 34px); bottom: 2px;
   display: flex; align-items: center; gap: .25rem; color: var(--ink-3);
   font: 500 .875rem/1 var(--font);
   transition: opacity .3s var(--ease);
@@ -351,8 +328,6 @@ body:not(.has-site) #metaLinks { opacity: 0; visibility: hidden }
 .hc-name { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; margin-top: .1rem }
 .hc-bars { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 3px; height: 34px; margin: .55rem 0 .45rem; border-bottom: 1px solid var(--line-2) }
 .hc-bars i { display: block; background: var(--water); opacity: .85; min-height: 2px }
-.hc-line { font-size: .875rem; color: var(--ink-2) }
-.hc-line .k { color: var(--ink-3); font-size: .875rem; letter-spacing: 0; text-transform: none }
 
 /* =====================================================================
    Drawer — right panel (desktop) / bottom sheet (phone)
@@ -384,7 +359,6 @@ body.drawer-open #drawer { transform: none; visibility: visible; transition: tra
 #drawer:has(#v1.on) .d-prog i:nth-child(-n+1),
 #drawer:has(#v3.on) .d-prog i:nth-child(-n+2),
 #drawer:has(#v4.on) .d-prog i { background: var(--gold) }
-#drawer:has(#vLab.on) .d-prog { display: none }   /* the Plan Lab is not a step of the 3-step wizard */
 
 .d-body {
   flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
@@ -418,34 +392,13 @@ body.drawer-open #drawer { transform: none; visibility: visible; transition: tra
 /* =====================================================================
    Ticker — bottom strip of 3 columns
    ===================================================================== */
-#ticker {
-  position: fixed; z-index: 10; left: var(--rail-w); right: 0; bottom: 0;
-  height: var(--tk-h);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line-2);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 72%, transparent), color-mix(in srgb, var(--bg) 92%, transparent));
-  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  transition: right .42s var(--ease);
-}
-body.drawer-open #ticker { right: var(--drawer-w) }
-.tk {
-  min-width: 0; display: flex; flex-direction: column; gap: .5rem;
-  padding: .9rem 1.5rem .8rem; border-left: 1px solid var(--line);
-  container-type: inline-size;
-}
-.tk .eyebrow, #addField { white-space: nowrap }
-.tk .eyebrow { min-width: 0; overflow: hidden; text-overflow: ellipsis }
+
+#addField { white-space: nowrap }
+
 @container (max-width: 300px) {
   #addField { width: 44px; padding: 0 }
   #addField span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 }
-.tk:first-child { border-left: 0 }
-.tk .eyebrow { display: flex; align-items: center; gap: .6rem; color: var(--ink-2) }
-.tk .eyebrow .k { color: var(--gold-ink) }
-.tk .eyebrow .k::after { content: ""; display: inline-block; width: 14px; height: 1px; margin-left: .6rem; vertical-align: middle; background: var(--line-2) }
-
-#fieldList li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 32px; border-bottom: 1px solid var(--line) }
-#fieldList li.ph { border: 0 }
 
 /* =====================================================================
    Dialog
@@ -491,7 +444,7 @@ body.drawer-open #ticker { right: var(--drawer-w) }
    Toast
    ===================================================================== */
 #toast {
-  position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tk-h) + 20px);
+  position: fixed; z-index: 60; left: 50%; bottom: 20px;
   width: max-content; max-width: min(460px, calc(100vw - 32px)); padding: .75rem 1rem .75rem 1.1rem;   /* max-content: left:50% would squeeze it to half the screen and wrap it */
   border: 2px solid var(--gold-ink); border-radius: var(--r);
   background: var(--panel-solid); color: var(--ink); font-size: .875rem;
@@ -505,18 +458,9 @@ body.drawer-open #ticker { right: var(--drawer-w) }
 /* =====================================================================
    In the field: bigger text and 56px buttons
    ===================================================================== */
-body.field-mode { font-size: 1.125rem }
-body.field-mode .btn, body.field-mode .icon-btn, body.field-mode .chip, body.field-mode .tog { min-height: 56px }
-body.field-mode .icon-btn { width: 56px; height: 56px }
-body.field-mode .seg button { min-height: 50px; font-size: .9375rem }
-body.field-mode .btn { font-size: 1rem; padding-inline: 1.2rem }
-body.field-mode .eyebrow { font-size: .875rem }
-body.field-mode #dTitle { font-size: 1.5rem }
-body.field-mode .d-body { font-size: 1.0625rem }
+
 .d-foot .btn { white-space: normal; min-width: 0 }
 /* the top bar keeps its compact 44px controls so it never wraps */
-body.field-mode #topbar .icon-btn { width: 44px; height: 44px; min-height: 44px }
-body.field-mode #topbar .seg button { min-height: 38px; font-size: .875rem }
 
 /* =====================================================================
    Responsive
@@ -534,8 +478,8 @@ body.field-mode #topbar .seg button { min-height: 38px; font-size: .875rem }
 
 /* Phone */
 @media (max-width: 760px) {
-  :root { --top-h: 56px; --rail-w: 0px; --tk-h: 0px; --gut: 16px; --blur: none }
-  .glass, #ticker { -webkit-backdrop-filter: none; backdrop-filter: none }
+  :root { --top-h: 56px; --rail-w: 0px; --gut: 16px; --blur: none }
+  .glass { -webkit-backdrop-filter: none; backdrop-filter: none }
   .glass { background: var(--panel-solid) }
 
   #topbar { gap: 0 .5rem; padding-right: var(--gut); flex-wrap: wrap; height: auto; min-height: var(--top-h); align-content: flex-start }
@@ -549,7 +493,7 @@ body.field-mode #topbar .seg button { min-height: 38px; font-size: .875rem }
   #steps button { padding: 0 .7rem; font-size: .875rem }
   #setPanel { position: fixed; top: calc(var(--top-h) + 8px); left: var(--gut); right: var(--gut); width: auto }
 
-  #rail, #coords, #metaLinks { display: none }
+  #coords, #metaLinks { display: none }
   .fx-shade { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 45%, color-mix(in srgb, var(--bg) 25%, transparent) 75%, color-mix(in srgb, var(--bg) 55%, transparent) 100%) }
 
   #hero { left: var(--gut); right: var(--gut); width: auto; top: calc(var(--top-h) + 20px) }
@@ -575,24 +519,13 @@ body.field-mode #topbar .seg button { min-height: 38px; font-size: .875rem }
   .d-prog { padding: 0 var(--gut) .7rem }
   .d-body { padding: 1rem var(--gut) 1.5rem }
   .d-foot { padding: .6rem var(--gut) calc(.6rem + env(safe-area-inset-bottom)) }
-  body.drawer-open #ticker { right: 0 }
-
-  /* ticker: one swipeable row, never page-level horizontal scroll */
-  #ticker {
-    left: 0; right: 0; display: flex; overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
-    padding: 0 var(--gut); gap: .75rem; scroll-padding: 0 var(--gut);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 85%, transparent), color-mix(in srgb, var(--bg) 97%, transparent));
-  }
-  #ticker::-webkit-scrollbar { display: none }
-  .tk { flex: 0 0 86%; scroll-snap-align: start; padding: .8rem 0 .7rem; border-left: 0 }
-  .tk + .tk { border-left: 1px solid var(--line); padding-left: .75rem }
-  #toast { bottom: calc(var(--tk-h) + 12px) }
+  
+  #toast { bottom: 12px }
   #mBody, .m-part { padding: 1.25rem var(--gut) }
   #modal { max-height: 88vh }
 }
 
-/* short screens: keep the hero above the ticker */
+/* short screens: a smaller hero headline */
 @media (max-height: 760px) and (min-width: 761px) {
   #heroH { font-size: clamp(2.75rem, 1.6rem + 3vw, 4.25rem) }
 }
@@ -609,7 +542,7 @@ body.field-mode #topbar .seg button { min-height: 38px; font-size: .875rem }
 body.calm *, body.calm *::before, body.calm *::after {
   animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important;
 }
-body.calm .glass, body.calm #ticker { -webkit-backdrop-filter: none; backdrop-filter: none }
+body.calm .glass { -webkit-backdrop-filter: none; backdrop-filter: none }
 body.calm .glass { background: var(--panel-solid) }
 body.calm #modal::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none }
 
@@ -618,7 +551,7 @@ body.calm #modal::backdrop { -webkit-backdrop-filter: none; backdrop-filter: non
 }
 
 @media print {
-  #map, #fx, #topbar, #rail, #hero, #ticker, #coords, #hoverCard, #toast, .d-foot, #grab { display: none !important }
+  #map, #fx, #topbar, #hero, #coords, #hoverCard, #toast, .d-foot, #grab { display: none !important }
   body { overflow: visible; height: auto; background: #fff; color: #000 }
   #drawer { position: static; transform: none; visibility: visible; width: auto; box-shadow: none; border: 0; background: none }
 }
@@ -636,14 +569,14 @@ body.calm #modal::backdrop { -webkit-backdrop-filter: none; backdrop-filter: non
   .hero-act { margin-top: .75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem }
   #heroCta { width: auto; flex: 1 1 auto; min-height: 44px }
   #areaDock { display: flex; position: fixed; z-index: 30; left: 0; right: 0;
-    bottom: calc(var(--tk-h, 76px) + env(safe-area-inset-bottom, 0px) + 8px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
     gap: 8px; align-items: center; flex-wrap: wrap;
     padding: 4px max(16px, env(safe-area-inset-right, 0px)) 4px max(16px, env(safe-area-inset-left, 0px)) }
   #areaDock > button { flex: 1 1 auto; scroll-snap-align: start; min-height: 44px; padding: 0 8px; border-radius: var(--r);
     border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel-solid) 88%, transparent); color: var(--ink); font: 600 .9375rem/1 var(--font); cursor: pointer; white-space: nowrap }
   #areaDock > button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--on-gold); background: var(--gold) }
   #areaDock > button:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
-  body.drawer-open #areaDock, body.field-mode.drawer-open #areaDock, body.vn-country #areaDock { display: none }   /* in the Delta view the month box sits over it */
+  body.drawer-open #areaDock, body.vn-country #areaDock { display: none }   /* in the Delta view the month box sits over it */
   body.no-map #areaDock { display: block; top: calc(var(--top-h, 56px) + 72px); bottom: 12px; overflow-y: auto }   /* no map: the grouped list of all 11 areas is the picker */
 }
 #hoverCard { pointer-events: none }
@@ -669,9 +602,7 @@ body.lang-vi .brand-tag{ letter-spacing: 0 }
 .d-head { border-bottom: 0 }
 .d-prog i { height: 3px; border-radius: 2px}
 #dNum { font-variant-numeric: tabular-nums }
-/* ticker: a little more air and a gold rule on the active column */
-.tk { padding-top: 1rem }
-.tk:hover .eyebrow .k::after { background: var(--gold) }
+
 #topbar .tools { margin-left: auto }
 
 @media (max-width: 760px) {
@@ -685,7 +616,7 @@ body.lang-vi .brand-tag{ letter-spacing: 0 }
 
 /* one size for every top-bar label; a segment keeps its weight when chosen, so its width never jumps */
 .seg button, .seg button[aria-pressed="true"] { font-weight: 600 }
-#topbar .seg button, #topbar #lEn, #topbar #lVi, #topbar #hubBtn span, #topbar #gearBtn span { font: 600 .875rem/1.2 var(--font); letter-spacing: 0 }
+#topbar .seg button, #topbar #lEn, #topbar #lVi, #topbar #gearBtn span { font: 600 .875rem/1.2 var(--font); letter-spacing: 0 }
 @media (max-width: 760px) {   /* phones: the same one size, a step smaller, so the top bar stays on one row */
   #topbar .seg button, #topbar #lEn, #topbar #lVi { font-size: .875rem }
 }
@@ -1003,7 +934,6 @@ body:not(.more15) #cards > .card:nth-child(n+4):not(.isplan):not(.isnow) { displ
 .go-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg) }
 .ghost-btn { border: 2px solid var(--ink); color: var(--ink); background: transparent }
 .ghost-btn:hover { border-color: var(--gold-ink); background: var(--gold-soft) }
-body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-size: 1rem }
 
 .disclaimer { font-size: .875rem; color: var(--ink-2); line-height: 1.5 }
 .copy4 { font: 400 .875rem/1.5 var(--font); color: var(--ink-3); letter-spacing: 0 }
@@ -1190,8 +1120,7 @@ body.field-mode .go-btn, body.field-mode .ghost-btn { min-height: 56px; font-siz
   border: 1px solid var(--line-2); border-radius: var(--r); font-size: .875rem; font-weight: 600; text-align: center; line-height: 1.2 }
 .q15-row button:hover { border-color: var(--gold-ink) }
 .q15-row button[aria-pressed="true"] { border-color: var(--gold-ink); background: var(--gold-soft); color: var(--gold-ink) }
-.q15-tap { font: 500 .875rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-3) }
-body:not(.field-mode) .q15-tap { display: none }
+
 .def-note { font-size: .875rem; color: var(--ink-3); margin: .5rem 0 }
 .sliders { display: grid; gap: 1.1rem }
 .sl { display: grid; gap: .4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line) }
@@ -1208,14 +1137,7 @@ body:not(.field-mode) .q15-tap { display: none }
 .track input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold-ink) }
 .ticks { position: absolute; left: 11px; right: 11px; top: 50%; display: flex; justify-content: space-between; pointer-events: none }
 .ticks i { width: 1px; height: 8px; margin-top: 6px; background: var(--ink-3) }
-.tapset { display: none; grid-template-columns: 44px repeat(4, minmax(0, 1fr)) 44px; gap: 4px }
-.tapset button { min-height: 52px; padding: 4px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: .875rem; font-weight: 600; line-height: 1.15 }
-.tapset .tp-pm { font: 500 1.4rem/1 var(--font) }
-.tapset button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold-ink); color: var(--on-gold) }
-.tapset button:disabled { opacity: .35; cursor: default }
-body.field-mode .tapset { display: grid }
-body.field-mode .track { display: none }
-@media (max-width: 560px) { .tapset { grid-template-columns: repeat(2, minmax(0, 1fr)) } .tapset .tp-pm { order: 2 } }
+
 .limits { display: grid; gap: 2px }
 
 /* best match now */
@@ -1321,7 +1243,7 @@ body.field-mode .track { display: none }
 .plan-btn { flex: 1 1 100%; min-height: 48px; padding: .55rem 1rem; border-radius: var(--r); border: 1px solid var(--gold-ink); color: var(--gold-ink); font-weight: 700; font-size: .9375rem; text-align: center }
 .plan-btn:hover { background: var(--gold-soft) }
 .plan-btn[aria-pressed="true"] { background: var(--gold); color: var(--on-gold) }
-.plan-btn, body.field-mode .plan-btn { min-height: 56px; font-size: 1.0625rem }
+.plan-btn { min-height: 56px; font-size: 1.0625rem }
 .listen-btn { flex: 1 1 120px; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .4rem .7rem;
   border: 1px solid var(--line-2); border-radius: var(--r); font-size: .875rem; color: var(--ink-2) }
 .listen-btn:hover { border-color: var(--gold-ink); color: var(--ink) }
@@ -1425,20 +1347,8 @@ body.field-mode .track { display: none }
 .set-links { display: flex; gap: .4rem }
 .set-links > * { flex: 1 }
 
-/* ---------- ticker: fields, outlook, area ---------- */
-.tk-t { font-size: .875rem; line-height: 1.45; color: var(--ink) }
-.tk-t.risk { border-left: 2px solid var(--risk); padding-left: .55rem }
-.tk-empty { color: var(--ink-3) }
-.tk-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem }
-.tk-name { font-weight: 800; font-size: 1rem }
-.tk-best { width: 100%; font-size: .875rem; color: var(--ink-2) }
-.tk-open { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .2rem; color: var(--gold-ink); font: 600 .875rem/1 var(--font); letter-spacing: 0; text-transform: none }
-.tk-open:hover { color: var(--ink) }
-#fieldList li.field { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px; gap: 2px; align-items: center; border-bottom: 1px solid var(--line) }
-#fieldList li.field.on { box-shadow: inset 2px 0 0 var(--gold-ink) }
-
-/* ---------- tour, lab guide, offline note ---------- */
-.gd { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tk-h) + 16px); transform: translateX(-50%); width: min(440px, calc(100vw - 32px));
+/* ---------- tour, offline note ---------- */
+.gd { position: fixed; z-index: 60; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(440px, calc(100vw - 32px));
   padding: 1rem; border: 1px solid var(--gold-ink); border-radius: var(--r); background: var(--panel-solid); box-shadow: none}
 .gd { left: auto; right: calc(var(--drawer-w) + 16px); transform: none }
 .gd h3 { font-weight: 800; margin: .2rem 0 .3rem }
@@ -1492,45 +1402,6 @@ details.fold > summary { display: flex; align-items: center; justify-content: sp
 details.fold > summary::-webkit-details-marker { display: none }
 details.fold > summary::after { content: ""; flex: none; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s }
 details.fold[open] > summary::after { transform: rotate(-135deg) }
-/* ======== lab.css (merged) ======== */
-/* Plan Lab (Draft 4 "Sigma"): black and gold technical look. Tokens only, from :root in style.css. */
-#planLab { --kc: var(--ink-3); --g: var(--gold); position: relative; display: block; min-width: 0; max-width: 100%; color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere }
-#planLab *, #planLab *::before, #planLab *::after { box-sizing: border-box }
-:where(#planLab) :is(h2, h3, h4, p, ul, ol) { margin: 0 }
-:where(#planLab) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent }
-#planLab button:focus-visible, #planLab summary:focus-visible, #planLab input:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
-
-/* head */
-
-/* layout: one column in the drawer (460px) and on phones */
-
-/* cards */
-
-/* choice buttons: area chips and starting plans */   /* selected: a tick and a 2px ring, not 2px vs 1px alone */
-
-/* brushes */
-
-/* month grid: 6 x 2 in the drawer */   /* 4 across on narrow phones: tiles stay 44 px wide (critique 6 B6) */
-i.lg.wet { background: color-mix(in srgb, var(--water) 70%, transparent) }
-i.lg.dry { background: color-mix(in srgb, var(--ink-3) 70%, transparent) }
-i.lg.salt { background-image: repeating-linear-gradient(135deg, var(--risk) 0 2px, transparent 2px 5px) }
-@keyframes plPop { 0% { transform: scale(.9) } 55% { transform: scale(1.05) } 100% { transform: none } }
-i.lg { display: inline-block; flex: none; width: 22px; height: 8px; border: 1px solid var(--line-2); border-radius: 1px}
-
-/* tools */
-
-/* score */   /* cyan is a fill; the grade letter is text */
-
-/* warnings and suggestions */
-
-/* sticky mini score */
-
-/* narrow phones */
-
-@media (prefers-reduced-motion: reduce) {
-#planLab *, #planLab *::before, #planLab *::after { transition: none !important; animation: none !important }
-}
-body.calm #planLab *, body.calm #planLab *::before, body.calm #planLab *::after { transition: none !important; animation: none !important }
 /* ======== draft5.css (merged) ======== */
 /* draft5.css: Draft 5 finish on top of Draft 4. Calm light/dark theme, one font, larger small text,
    plus the season wheel, month slider and prediction panel. */
@@ -1546,16 +1417,13 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font) }
     linear-gradient(180deg, color-mix(in srgb, var(--bg) 70%, transparent) 0, color-mix(in srgb, var(--bg) 0%, transparent) 140px);
 } }
 .eyebrow { font-size: .875rem; font-weight: 600; color: var(--ink-2) }
-#railNum, .k { font-weight: 600 }
+.k { font-weight: 600 }
 .glass { box-shadow: 0 0 0 1px var(--line-2) }   /* flat: a hairline ring, not a drop shadow */
 button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2px solid var(--water); outline-offset: 2px }
 
-/* theme button */
-#d5Theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round }
-
 /* month slider over the map (concept D) */
 #d5Month {
-  position: fixed; z-index: 30; right: 64px; bottom: calc(var(--tk-h) + 16px);
+  position: fixed; z-index: 30; right: 64px; bottom: 16px;
   width: min(340px, calc(100vw - 32px)); padding: 12px 14px 10px; border-radius: var(--r);
   background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
   transition: right .35s var(--ease), opacity .3s var(--ease);
@@ -1577,7 +1445,7 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2
 #d5Month .note { margin: 6px 0 0; font-size: .875rem; color: var(--ink-3) }
 body.drawer-open #d5Month { right: calc(var(--drawer-w) + 20px) }
 body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
-#d5Month { bottom: calc(var(--tk-h) + 20px + env(safe-area-inset-bottom, 0px)) }
+#d5Month { bottom: calc(20px + env(safe-area-inset-bottom, 0px)) }
 .sg-off { opacity: .18 !important; transition: opacity .3s var(--ease) }
 
 /* season wheel (concept A) */
@@ -1607,8 +1475,8 @@ body.has-site #d5Month { right: auto; left: calc(var(--rail-w) + 20px) }
 #d5Pred .pz-seg button { min-height: 40px; font-family: var(--font) }
 
 @media (max-width: 760px) {
-  #d5Theme { display: none }
-  #d5Month, body.has-site #d5Month { left: 16px; right: 16px; width: auto; bottom: calc(var(--tk-h) + 64px + env(safe-area-inset-bottom, 0px)); background: var(--panel-solid) }  /* above the phone area row (#areaDock) */
+  
+  #d5Month, body.has-site #d5Month { left: 16px; right: 16px; width: auto; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); background: var(--panel-solid) }  /* above the phone area row (#areaDock) */
   body.drawer-open #d5Month { opacity: 0; visibility: hidden; pointer-events: none }
   body:not(.has-site):not(.vn-country) #d5Month { display: none }
   /* Delta map: no area row under the box, so it sits low and tight; the map keeps the room (critique 6 F19) */
@@ -2036,31 +1904,12 @@ body:not(.has-site) #steps { visibility: hidden }      /* step tabs only matter 
 .cs-mach ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
 .cs-mach li { display: grid; gap: 1px; font-size: .875rem; line-height: 1.4; color: var(--ink-2) }
 .cs-mach li b { color: var(--ink); font-weight: 600 }
-/* ======== mentor.css (merged) ======== */
-/* mentor.css (Draft 7): the Tools hub. Uses only the shell tokens from style.css. */
-/* Tools button: in the top bar (mentor.js), styled like the Settings button */
-#hubBtn{pointer-events:auto}
-@media (max-width:760px){#hubBtn span{display:none}#hubBtn{min-width:44px;padding:0 .6rem}}
-#hub{width:min(720px,calc(100vw - 24px));max-width:none;max-height:min(90dvh,860px);padding:0;border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel-solid);color:var(--ink);overflow:hidden}
-#hub[open]{display:flex;flex-direction:column}
-#hub::backdrop{background:rgba(0,0,0,.55)}
-#hbClose{order:-1;margin-left:auto}   /* Close alone on the top row; the six tabs fill a 3 x 2 grid under it */
-#hbTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;flex:1 1 100%}   /* wraps: a scrolling strip cut "Kiểm tra" in half */   /* fade = more tabs to scroll to */#hbTabs::-webkit-scrollbar{display:none}
-#hbTabs button{min-height:44px;padding:.25rem .4rem;white-space:normal;text-align:center;border-radius:var(--r);font:500 .875rem/1.2 var(--font);color:var(--ink-2)}
-#hbTabs button[aria-selected="true"]{background:var(--gold-soft);color:var(--gold-ink);font-weight:700}
-#hbBody{overflow-y:auto;padding:1rem 1.1rem 1.5rem;display:grid;gap:.75rem;align-content:start}
-#hbBody h3{font-size:1rem;margin-top:.6rem}
-#hbBody label{display:grid;gap:.3rem;margin-top:.8rem;font:500 .875rem/1.35 var(--font);color:var(--ink-2)}
-#hbBody input,#hbBody select,#hbBody textarea{min-height:46px;padding:.55rem .75rem;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg-2);color:var(--ink);font:400 1rem/1.3 var(--font);width:100%}
-#hbBody textarea{min-height:0;font-size:.875rem}   /* outline, not a tint: 4.5:1 on paper */
-@media (max-width:760px){#hub{width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:var(--r) var(--r) 0 0}}
-/* phones: Tools and Settings are icon buttons so the top bar stays on one line */
-@media (max-width:760px){#topbar .tools{flex-wrap:nowrap}#gearBtn{font-size:0;min-width:44px;padding:0 .6rem;gap:0}#gearBtn svg{width:20px;height:20px}#hubBtn svg{width:20px;height:20px}}
-#hub input, #hub select { min-height: 44px; padding: .5rem .7rem; border: 2px solid var(--line-2); border-radius: var(--r); background: var(--panel-solid); color: var(--ink) }   /* paper, like the field form */
+/* phones: Settings is an icon button so the top bar stays on one line */
+@media (max-width:760px){#topbar .tools{flex-wrap:nowrap}#gearBtn{font-size:0;min-width:44px;padding:0 .6rem;gap:0}#gearBtn svg{width:20px;height:20px}}
 .card > .listen-btn { justify-self: start; flex: none }   /* the sheet header already names the page; keep the heading for screen readers */
 
 #dSub { text-wrap: balance }   /* no one-word second line in the step subtitle */
-.sl-top label, #hbBody a, #sourceList li a, #xSources a { display: inline-flex; align-items: center; min-height: 44px }   /* 44px tap height for the slider labels and the links in Tools and Sources */
+.sl-top label, #sourceList li a, #xSources a { display: inline-flex; align-items: center; min-height: 44px }   /* 44px tap height for the slider labels and the links in Sources */
 
 /* Critique 7 F6/B4: the drawer and the settings panel were see-through, so map labels, the hover card and
    the language switch ghosted behind them. Solid, no blur. */
@@ -2133,8 +1982,6 @@ a.cite, a.vn-cite { padding: 15px 5px }
 .sz-checks .mid i { color: var(--on-gold) }   /* white on the accent fill was 2.4:1 */
 /* keyboard focus scrolls clear of the bars pinned to the bottom */
 html, #dvPanel, .d-body, #modal * { scroll-padding-bottom: 96px }
-
-body.dv-on .sg-pulse { animation: none }   /* the pins pulse behind the dashboard, where nobody sees them */
 
 /* a phone on its side: the plan takes the whole height and the month box stands to one side (audit 24 Dec 23) */
 @media (orientation: landscape) and (max-height: 500px) {
