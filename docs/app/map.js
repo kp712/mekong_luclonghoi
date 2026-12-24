@@ -95,14 +95,19 @@ const MapView = typeof L === "undefined" ? {} : (() => {
      SoilGrids sample points (nitrogen), clipped to the district outlines and see-through so the satellite shows. */
   let gradLayer = null, gradBox = null;
   const ALPHA = 0.4;
+  /* painting costs a quarter of a second on a slow phone: not while the dashboard covers the map */
+  const covered = () => document.body.classList.contains("dv-on");
+  let stale = false;
+  new MutationObserver(() => { if (stale && !covered()) paintCells(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   function paintCells() {
     if (!map) return;
+    stale = covered(); if (stale) return;
     const vals = {};
     base.forEach((s) => { vals[s.id] = typeof RX !== "undefined" && RX.Model && RX.Model.saltAt ? RX.Model.saltAt(s.id, mon, false, water === "field") : 0; });
     const D = DIST(), rings = Object.values(D);
     if (!rings.length) { drawLegend(); return; }
     if (!gradBox) { const all = rings.flat(); gradBox = { w: Math.min(...all.map((p) => p[0])), e: Math.max(...all.map((p) => p[0])), s: Math.min(...all.map((p) => p[1])), n: Math.max(...all.map((p) => p[1])) }; }
-    const B = gradBox, W = Math.round(900 * Math.min(2, window.devicePixelRatio || 1)), H = Math.round(W * (B.n - B.s) / ((B.e - B.w) * Math.cos(9.5 * Math.PI / 180)));
+    const B = gradBox, W = 900, H = Math.round(W * (B.n - B.s) / ((B.e - B.w) * Math.cos(9.5 * Math.PI / 180)));
     const gw = 120, gh = Math.max(2, Math.round(gw * H / W));
     const small = document.createElement("canvas"); small.width = gw; small.height = gh;
     const sx = small.getContext("2d"), img = sx.createImageData(gw, gh);
