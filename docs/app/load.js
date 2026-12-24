@@ -59,8 +59,14 @@ const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&":
 const Farm = (() => {
   const st = Prefs.getJson("mre-farm", null) || { fields: [], sel: null };
   if (!Array.isArray(st.fields)) st.fields = [];
-  const save = () => Prefs.setJson("mre-farm", st);
-  return { st, save };
+  const held = [];   // fields whose commune did not load: kept on the phone, not shown
+  let lost = false;
+  const save = () => { lost = Prefs.setJson("mre-farm", held.length ? { ...st, fields: [...st.fields, ...held] } : st) === null };
+  /* msg, or a warning when the last save did not reach the phone */
+  const said = (msg) => !lost ? msg : Prefs.lang === "en" ? "Not saved: this browser is blocking storage, or the phone is full. Closing the page loses the field."
+    : "Chưa lưu được: trình duyệt đang chặn lưu, hoặc máy đã đầy. Đóng trang là mất ruộng.";
+  const hold = (gone) => { const out = st.fields.filter(gone); if (out.length) { held.push(...out); st.fields = st.fields.filter((f) => !gone(f)); if (!st.fields.some((f) => f.id === st.sel)) st.sel = st.fields[0] ? st.fields[0].id : null } return out.length };
+  return { st, save, said, hold };
 })();
 /* Folds: every <details class="fold" data-fold="TYPE"> remembers open/closed per TYPE in "mre-folds" ({type: bool}).
    Dynamic HTML adds Folds.attrs(type); static folds are set by Folds.apply(). Storage may throw: folds then start closed. */
@@ -115,17 +121,20 @@ const Areas = (() => {
   /* load one, remember it (the six newest), and hand back its id */
   const pick = (id) => get(id).then((place) => { add(place); Prefs.setJson("mre-communes", [id, ...picked().filter((x) => x !== id)].slice(0, 6)); return id });
   /* at start: the communes of the saved fields and the picked ones. A field saved on an old area moves to the commune its pin sits in,
-     but only once that commune has loaded: offline, it keeps the old area, which sites.json still has. A field already on a commune
-     must load it (sw.js keeps every commune it has fetched). */
+     but only once that commune has loaded: offline, it keeps the old area, which sites.json still has. A field whose place does not
+     load (or no longer exists) is held back, never shown as another place; sw.js keeps every commune it has fetched. */
   function boot(J) {
-    const moved = J.moved || {}, mine = Farm.st.fields.map((f) => f.site), need = new Set(mine.filter(isCommune));
-    const want = [...new Set([...need, ...mine.map((id) => moved[id]).filter(Boolean), ...picked()])];
-    return Promise.all(want.map((id) => get(id).catch((e) => { if (need.has(id) && !/\(404\)/.test(e.message)) throw e; return null }))).then((places) => {
+    const moved = J.moved || {}, mine = Farm.st.fields.map((f) => f.site);
+    const want = [...new Set([...mine.filter(isCommune), ...mine.map((id) => moved[id]).filter(Boolean), ...picked()])];
+    return Promise.all(want.map((id) => get(id).catch(() => null))).then((places) => {
       const got = places.filter(Boolean), ids = new Set(got.map((p) => p.id));
       let changed = false;
       Farm.st.fields.forEach((f) => { if (ids.has(moved[f.site])) { f.site = moved[f.site]; changed = true } });
       if (changed) Farm.save();
       J.sites.push(...got.map((p) => rain(J, p)));
+      const n = Farm.hold((f) => !J.sites.some((s) => s.id === f.site));
+      if (n) AppReady.on(() => App.toast(Prefs.lang === "en" ? `Could not load the commune of ${n} saved field(s). Nothing is deleted: open the app again when you have signal.`
+        : `Chưa tải được xã của ${n} ruộng đã lưu. Không mất gì: mở lại ứng dụng khi có mạng.`));
     });
   }
   /* the communes the farmer has: saved fields first, then picked ones. Lists show these, not every area in the data. */

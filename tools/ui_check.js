@@ -841,6 +841,56 @@ const CHECKS = [
     const month = await page.locator('#d5Month').boundingBox();
     assert(month.y >= head - 1, `the month box covers the header: ${month.y} < ${head}`);
   } },
+  { name: 'storage-full', async run({ page, url }) {   // audit 24 Dec 13: a phone that cannot save says so
+    await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    const said = await page.locator('#toast').innerText();
+    assert(said.includes('Chưa lưu được'), 'claims the field is saved: ' + said);
+  } },
+  { name: 'commune-down', async run({ page, url, errs }) {   // audit 24 Dec 14, 15: one commune file failing neither blocks the app nor shows another place
+    await home(page, url);
+    await page.evaluate(() => localStorage.setItem('mre-farm', JSON.stringify({ fields: [{ id: 'f1', name: 'Ruộng A', site: 'VNM.034.009', seasons: ['R', 'R', 'R'] }, { id: 'f2', name: 'Ruộng B', site: 'VNM.015.023', seasons: ['R', 'R', 'R'] }], sel: 'f1' })));
+    await page.route('**/data/communes/VNM.034.009.json', (r) => r.fulfill({ status: 500, body: 'no' }));
+    await page.reload(); await page.waitForSelector('.t-page', { state: 'attached', timeout: 8000 });
+    assert((await page.locator('.t-page .t-fline').innerText()).includes('Ruộng B'), 'the field whose commune did not load is shown');
+    assert((await page.locator('#toast').innerText()).includes('Chưa tải được'), 'silent about the missing field');
+    const kept = await page.evaluate(() => { Farm.save(); return JSON.parse(localStorage.getItem('mre-farm')).fields.map((f) => f.id); });
+    assert(kept.includes('f1') && kept.includes('f2'), 'a field was lost: ' + kept);
+    await page.evaluate(() => localStorage.setItem('mre-farm', JSON.stringify({ fields: [{ id: 'f1', name: 'Ruộng A', site: 'VNM.034.009', seasons: ['R', 'R', 'R'] }], sel: 'f1' })));
+    await page.reload(); await page.waitForSelector('.dv-welcome', { state: 'attached', timeout: 8000 });
+    errs.length = 0;   // the failed file is logged by the browser
+  } },
+  { name: 'bad-link', async run({ page, url, errs }) {   // audit 24 Dec 15, 21: a link whose commune cannot load says so
+    await page.route('**/data/communes/VNM.034.048.json', (r) => r.abort());
+    await page.goto(url + '#s=VNM.034.048'); await home(page, url + '#s=VNM.034.048');
+    await page.waitForFunction(() => /Không tải được/.test((document.querySelector('#toast') || {}).textContent || ''), null, { timeout: 8000 });
+    assert(!(await page.locator('#dvSheet.on .s-salt').count()), 'a salt card for a place that did not load');
+    errs.length = 0;
+  } },
+  { name: 'share-plain', async run({ page, url }) {   // audit 24 Dec 21: with no share menu and no clipboard, the message stays on screen
+    await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { value: undefined }); Object.defineProperty(navigator, 'clipboard', { value: undefined }); });
+    await page.goto(url + '#s=VNM.015.023'); await page.locator('#dvSheet.on [data-dv=usualshare]').click();
+    const box = page.locator('#dvShBody textarea'); await box.waitFor({ timeout: 4000 });
+    assert((await box.inputValue()).includes('#s=VNM.015.023'), 'no link to copy');
+  } },
+  { name: 'home-screen', async run({ page, url }) {   // audit 24 Dec 12: an iPhone browser is told how to keep the saved field
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    const note = page.locator('.t-page .t-keep'); await note.waitFor({ timeout: 4000 });
+    assert((await note.innerText()).includes('MH chính'), 'no home screen advice');
+    await note.locator('[data-dv=keepok]').click(); await note.waitFor({ state: 'detached', timeout: 4000 });
+    await page.reload(); await page.waitForSelector('.t-page', { state: 'attached' });
+    assert(!(await page.locator('.t-page .t-keep').count()), 'the advice came back');
+  } },
+  { name: 'river-note', async run({ page, url }) {   // audit 24 Dec 11: "under 4‰" beside a forecast of 4‰ up the river
+    const J = { issued: '2026-12-01', url: 'https://example.invalid/b', measured: { from: '2026-11-21', to: '2026-11-30' }, forecast: { from: '2026-12-01', to: '2026-12-10', risk: 1 }, areas: {}, stations: {},
+      province: [{ areas: ['VNM.034.009'], date: '2026-12-21', vi: 'Nước mặn 4‰ trên sông có thể vào sâu 36 km.', en: '4‰ water may reach 36 km up the river.', url: 'https://example.invalid/p', src: 'Đài tỉnh' }] };
+    await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: J }));
+    await page.clock.setFixedTime(new Date(2026, 11, 23, 9)); await page.goto(url + '#s=VNM.034.009');
+    const card = page.locator('#dvSheet.on .s-salt'); await card.waitFor();
+    const said = await card.innerText();
+    assert(said.includes('36 km'), 'no province forecast on the card: ' + said);
+    assert(said.includes('Nước sông gần bạn có thể mặn hơn'), 'under 4‰ and 4‰ up the river, with no word on how both hold');
+  } },
   { name: 'sheet-zero', async run({ page, url }) {   // audit 24 Dec 6: a month with no reported salt reads under 4‰, never 0‰
     await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+07:00'));
     await home(page, `${url}#ht=VNM.034.011~rice3~rice2~rice_shrimp`); await page.locator('.paper-frame').waitFor({ state: 'visible' });

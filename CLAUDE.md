@@ -13,7 +13,7 @@ A static PWA for Mekong Delta rice farmers and extension officers (started at NA
 
 ## Commands
 - Tests: `python3 pipeline/test_build.py` (plain `test_*` functions, no pytest; needs `pip install pdfplumber tifffile imagecodecs openpyxl numpy` because it imports the salinity and CHIRPS fetchers). Run them after any change to `pipeline/` or `docs/data/`.
-- CI: `.github/workflows/ci.yml` runs `pyflakes pipeline` and `test_build.py` on every PR (not `ui_check`; run it by hand). Run `python3 -m pyflakes pipeline` yourself first: it finds undefined names no test reaches.
+- CI: `.github/workflows/ci.yml` runs on every PR: `pyflakes pipeline` + `test_build.py`, the same tests after `pipeline/sim_next_season.py` adds next January's bulletin, and the whole `ui_check`. Run `python3 -m pyflakes pipeline` yourself first: it finds undefined names no test reaches.
 - Rebuild data: `python3 pipeline/build.py` writes `docs/data/sites.json`, `docs/data/provinces.json` and `docs/app/builder.js`. It keeps the old `generated` date when nothing else changed, so any diff in `docs/data/` after a build is a real change: commit it.
 - Phone check: `node tools/ui_check.js` (folds, cards, steps, dashboard, old saved data, English, no sideways scroll, print, `layers` (season-ahead card and tile, short price line, stale forecast hidden), field creation, Xem thử, salt text, `offline`: sw.js registers and the app reopens with no network; every other check blocks service workers). Exits 1 on any failure or page error. Pass check names to run only those: `node tools/ui_check.js create try`.
 - Screenshots: `node tools/shot.js [page] [outdir]`. The default page is `index.html#vietnam`. It takes desktop and phone shots and exits 1 on page errors.

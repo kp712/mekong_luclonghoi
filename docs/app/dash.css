@@ -531,3 +531,8 @@ h3.s-k { margin:0 }
 
 /* add a field: the one question after the commune */
 .dv-crops { display:grid; gap:10px } .dv-crops .btn { min-height:56px; font-size:1.125rem }
+
+/* audit 24 Dec 12, 21 */
+.t-keep { display:flex; gap:8px; align-items:flex-start; padding:12px 14px; border:1px dashed var(--line-2); border-radius:var(--r) }
+.t-keep p { margin:0; flex:1; font-size:.875rem; color:var(--ink-2) }
+.dv-copy { width:100%; font:inherit; padding:10px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--panel-solid); color:var(--ink) }
