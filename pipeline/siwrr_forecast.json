@@ -1,9 +1,9 @@
 {
  "_readme": "The inland points of the Southern Institute of Water Resources Research (SIWRR) weekly salt forecast, typed by hand from the bulletin (notes/pipeline.md). ppt = the week's highest forecast, g/L read as ‰: a forecast, not a measurement. communes = the communes the bulletin's appendix 2 names for the point. build.py gives the forecast only to communes with no other salt figure; the app shows it from 'issued' to 'to'.",
- "issued": "2026-12-17",
- "from": "2026-12-18",
- "to": "2026-12-24",
- "url": "https://www.siwrr.org.vn/docs/2023/files/20261217-36-VKHTLMN-Bantintuan-DubaoNguonnuoc-17_12_2026.pdf",
+ "issued": "2026-12-24",
+ "from": "2026-12-25",
+ "to": "2026-12-31",
+ "url": "https://www.siwrr.org.vn/docs/2023/files/20261224-37-VKHTLMN-Bantintuan-DubaoNguonnuoc-24_12_2026.pdf",
  "points": [
   {"code": "2T", "vi": "kênh Tân Thành – Lò Gạch", "en": "Tân Thành – Lò Gạch canal", "communes": ["VNM.019.061"], "ppt": 0.0},
   {"code": "4T", "vi": "kênh 28", "en": "Canal 28", "communes": ["VNM.030.067", "VNM.030.095"], "ppt": 0.0},
