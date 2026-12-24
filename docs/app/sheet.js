@@ -113,7 +113,7 @@ h1{margin:0;font-size:22px}.sub{margin:2px 0 8px;color:#444}.top{border:2px soli
 .blank{height:22px;border-bottom:1.5px dotted #1a1a1a}.foot{display:flex;gap:10px;margin-top:10px;font-size:12px;color:#333}.foot p{margin:0 0 3px}.foot svg{width:84px;height:84px;flex:none}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cols,.c,.foot{break-inside:avoid}
 @media screen and (max-width:600px){.cols{grid-template-columns:1fr}body{padding:10px}}
-@page{size:A4;margin:10mm}@media print{body{padding:0}}`;
+@page{size:A4;margin:10mm}@media print{body{padding:0;zoom:.8}}`;   /* one page on an iPhone too, which ignores @page and prints Letter with wide margins */
 
   /* the whole page, for the preview and for printing */
   function page(id, cards) {
@@ -121,7 +121,7 @@ h1{margin:0;font-size:22px}.sub{margin:2px 0 8px;color:#444}.top{border:2px soli
     const salt = s.level === "unknown" ? t("noEst") : s.inland ? t("fresh") : t("est", at(3), at(4), s.station, Math.round(s.km)) + (s.borrowed || s.km > 25 ? " " + t("far") : "");
     const region = p.region || "mekong_delta";
     const official = (SITES_JSON.planting || []).some((x) => x.region === region && x.windows.some((q) => q.from <= "2027-07-31" && q.to >= "2027-04-01")) ? Ahead.planting(region, FROM()) : null;
-    const made = new Date().toLocaleDateString(vi() ? "vi-VN" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const made = new Date().toLocaleDateString(vi() ? "vi-VN" : "en-GB", vi() ? undefined : { day: "numeric", month: "long", year: "numeric" });   /* iOS writes the long Vietnamese date as "ngày 24 tháng 12", after "lập ngày" */
     const where = [L(p.name), L(p.former_name)].filter(Boolean).join(", ");   /* a commune's former_name is its province */
     const code = qr(id), estimated = !s.inland && s.level !== "unknown";
     return `<!doctype html><html lang="${Prefs.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t("h"))} · ${esc(L(p.name))}</title><style>${CSS}</style></head><body>

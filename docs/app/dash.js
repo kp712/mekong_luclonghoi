@@ -563,7 +563,7 @@ const Dash = (() => {
   }
   function usualShare(id) {
     const w = usualWater(id, isNino({ site: id }));   /* never the farmer's own reading: the message calls it the usual figure */
-    send(T("usualShare")(L(siteOf(id).name), MLONG(CM).toLowerCase(), `${w.word}${w.v > 0 ? ` ${ppt(w.v)}` : ""}`), id);
+    send(T("usualShare")(L(siteOf(id).name), MLONG(CM).toLowerCase(), `${w.word[0].toLowerCase()}${w.word.slice(1)}${w.v > 0 ? ` ${ppt(w.v)}` : ""}`), id);
   }
   /* a message with the area's link, through the phone's share menu (Zalo) */
   function send(text, id) {
