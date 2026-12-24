@@ -466,6 +466,8 @@ body.drawer-open #ticker { right: var(--drawer-w) }
 #mClose { position: absolute; top: .75rem; right: .75rem; z-index: 2; background: var(--panel-solid) }
 #mBody, .m-part { min-height: 0; flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 1.75rem 1.75rem 1.5rem }
 #mBody:empty { display: none }
+#aboutBox p { overflow-wrap: anywhere }
+#modal * { scroll-padding-top: 64px }   /* a focused box scrolls clear of the close button */
 #mBody > :first-child, .m-part > h2 { padding-right: 52px }
 .m-part > h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; margin-bottom: 1rem }
 #sourceList { list-style: decimal; padding-left: 1.4rem; display: grid; gap: .5rem; font-size: .875rem; color: var(--ink-2) }
@@ -692,7 +694,7 @@ body.lang-vi .brand-tag{ letter-spacing: 0 }
 }
 
 /* loading line shown by load.js while sites.json downloads */
-.boot-wait { position:fixed; z-index:99990; left:50%; top:50%; transform:translate(-50%, -50%); margin:0; padding:12px 18px; border-radius:var(--r); background:var(--panel-solid, #13201a); color:var(--ink, #e8efea); font:600 1rem/1.4 var(--font, system-ui, sans-serif); }
+.boot-wait { position:fixed; z-index:99990; left:50%; top:50%; transform:translate(-50%, -50%); margin:0; padding:12px 18px; border-radius:var(--r); background:var(--panel-solid); color:var(--ink); font:600 1rem/1.4 var(--font, system-ui, sans-serif); }
 .boot-wait span[lang="en"] { display:block; font-weight:400; font-size:.875rem; opacity:.75 }
 .d-body:focus-visible { outline-offset:-3px }
 
@@ -708,13 +710,13 @@ body.dv-on { overscroll-behavior:none }
 /* ======== map.css (merged) ======== */
 /* map.css: Leaflet map, black-and-gold look. Uses the plan's tokens, with literal fallbacks. */
 .sg-map {
-  background: var(--bg, #050607);
+  background: var(--bg);
   font-family: var(--font);
   outline: none;
 }
 .sg-map .leaflet-pane,
 .sg-map .leaflet-control { font-family: inherit; }
-.sg-tile-blank { background: var(--bg-2, #0B0D10); width: 256px; height: 256px; }
+.sg-tile-blank { background: var(--bg-2); width: 256px; height: 256px; }
 
 /* ---- the look: one CSS filter on the tile pane ---- */
 .sg-map .leaflet-tile-pane { transition: opacity .2s linear; }
@@ -726,7 +728,7 @@ body.dv-on { overscroll-behavior:none }
 .sg-map .leaflet-tile { image-rendering: auto; }
 
 .sg-map path.sg-river {
-  fill: none; stroke: var(--water, #5FB7CF); stroke-opacity: .35; stroke-width: 1px;
+  fill: none; stroke: var(--water); stroke-opacity: .35; stroke-width: 1px;
   stroke-dasharray: 2 5; pointer-events: none;
 }
 
@@ -787,22 +789,22 @@ body.drawer-open .sg-map .leaflet-bottom.leaflet-right { right: 468px; }
   background: var(--panel, color-mix(in srgb, var(--panel-solid) 86%, transparent)); overflow: hidden; box-shadow: none; margin: 0 16px 8px 0;
 }
 .sg-map .leaflet-bar a, .sg-map .leaflet-bar a:hover {
-  background: transparent; color: var(--ink, #F3EFE7); border: 0; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--ink) 8%, transparent));
+  background: transparent; color: var(--ink); border: 0; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--ink) 8%, transparent));
   width: 44px; height: 44px; line-height: 44px; font: 400 20px/44px var(--font);   /* 44 px to tap (critique 6 B9) */
 }
 .sg-map .leaflet-bar a:last-child { border-bottom: 0; }
 .sg-map .leaflet-bar a:hover { color: var(--gold-ink); background: var(--gold-soft, color-mix(in srgb, var(--gold) 14%, transparent)); }
 .sg-map .leaflet-bar a:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: -2px; }
-.sg-map .leaflet-bar a.leaflet-disabled { color: var(--ink-3, #6B675F); background: transparent; cursor: default; }
+.sg-map .leaflet-bar a.leaflet-disabled { color: var(--ink-3); background: transparent; cursor: default; }
 @media (max-width: 760px) {
   .sg-map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
 }
 .sg-map .leaflet-control-attribution {
-  background: var(--panel, color-mix(in srgb, var(--panel-solid) 86%, transparent)); color: var(--ink-3, #6B675F);
+  background: var(--panel, color-mix(in srgb, var(--panel-solid) 86%, transparent)); color: var(--ink-3);
   font: 400 .875rem/14px var(--font); letter-spacing: 0; padding: 1px 6px;
   margin: 0 16px 0 0; border-radius: 2px 2px 0 0;
 }
-.sg-map .leaflet-control-attribution a { color: var(--ink-2, #A39E94); text-decoration: none; }
+.sg-map .leaflet-control-attribution a { color: var(--ink-2); text-decoration: none; }
 .sg-map .leaflet-control-attribution a:hover { color: var(--gold-ink); }
 .sg-cred { display: none; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--panel-solid); color: var(--ink); font: 700 1.25rem/1 var(--font); cursor: pointer }
 .sg-cred:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px }
@@ -1395,7 +1397,7 @@ body.field-mode .track { display: none }
 .pp-m.k-T i { box-shadow: inset 0 0 0 2px var(--gold-ink) }
 .pp-act { display: flex; flex-wrap: wrap; gap: .5rem }
 .pp-act > * { flex: 1 1 200px }
-.about-grid { display: grid; gap: 1rem }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem }
 .about-item h3 { font: 600 .875rem/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--gold-ink); margin-bottom: .3rem }
 .about-item p { font-size: .9375rem; line-height: 1.6 }
 #aboutBody > .nasa8, #aboutBody > .ghost-btn { justify-self: start }
@@ -1712,7 +1714,7 @@ body.dv-on #d5Month { display: none !important }
   #drawer, .d-body, .view.on, .view.fc.on, .fc-l, .fc-r { position: static !important; display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; transform: none !important; animation: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; background: none !important }
   .fc-r { margin-top: 1rem !important }
   #dv, #dvBack, #side, .d-prog, #dFull, #dClose, .d-head button, .d-foot, #steps, #dNum, .plan-tools, .po-act, #ppRev, #planView, #d5Pred, #shareMsg, #areaDock, .leaflet-container { display: none !important }
-  :root, body { --ink: #111; --ink-2: #333; --ink-3: #555; --panel-solid: #fff; --line: #ccc; --line-2: #999; --gold: #8A5E0B; --gold-soft: #f6ead2; --rice: #3d7a22; --water: #1f5f86; --risk: #b3361d; --ok: #2f7a3e; color: #111 }
+  :root, body { --ink: #111; --ink-2: #333; --ink-3: #555; --panel-solid: #fff; --line: #ccc; --line-2: #999; --gold: #8A5E0B; --on-gold: #fff; --gold-soft: #f6ead2; --rice: #3d7a22; --water: #1f5f86; --risk: #b3361d; --ok: #2f7a3e; color: #111 }
   #dTitle { color: #111 } #dSub { color: #444 }
   .plan-ok { border-color: #2f7a3e !important; background: #fff !important }
   .box, .d5-box, .s4-path, .s4-money, .s4-need, .need, .cal-m, .plan-ok, #planWarn, #d5W4 { break-inside: avoid; page-break-inside: avoid }
@@ -2125,8 +2127,36 @@ input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1 }
 #floodBox { margin-bottom:12px } #floodTx { margin:0 0 6px }
 
 /* a finger-sized hit area on inline source links without moving the lines around them */
-a.cite, a.vn-cite { padding: 14px 5px }
+a.cite, a.vn-cite { padding: 15px 5px }
+.cw details > summary { min-height: 44px; align-content: center }
+#picker .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px }
+.sz-checks .mid i { color: var(--on-gold) }   /* white on the accent fill was 2.4:1 */
 /* keyboard focus scrolls clear of the bars pinned to the bottom */
 html, #dvPanel, .d-body, #modal * { scroll-padding-bottom: 96px }
 
 body.dv-on .sg-pulse { animation: none }   /* the pins pulse behind the dashboard, where nobody sees them */
+
+/* a phone on its side: the plan takes the whole height and the month box stands to one side (audit 24 Dec 23) */
+@media (orientation: landscape) and (max-height: 500px) {
+  #drawer { top: 0; max-height: 100dvh; z-index: 31 }
+  #grab, .d-prog { display: none }
+  .d-head { padding-top: .35rem; padding-bottom: .35rem }
+  .d-foot { display: flex; padding-top: .35rem; padding-bottom: calc(.35rem + env(safe-area-inset-bottom)) }
+  .d-foot .btn { min-height: 44px }
+  .d-foot > :last-child { flex: 1 1 auto }
+  .d-body { padding-top: .5rem }
+  body.vn-country #d5Month, body.has-site #d5Month, #d5Month { left: 8px; right: auto; width: 360px; padding: 6px 12px }
+  #d5Month .row { flex-wrap: nowrap; gap: 8px }
+  #d5Month .row span, #d5Month .note { line-height: 1.25 }
+  #d5Month .trk, #d5Month .ticks span { padding: 1px 0 }
+  #d5Month #d5Range { margin: 0 }
+  #d5Month .note { margin: 0 }
+}
+
+/* the month box leaves the Delta map the room on a narrow phone (audit 24 Dec 33) */
+@media (max-width: 760px) {
+  body.vn-country #d5Month .row { flex-wrap: nowrap; gap: 8px }
+  body.vn-country #d5Month .row span { line-height: 1.25 }
+  body.vn-country #d5Month .ticks span { padding: 2px 0 }
+  body.vn-country #d5Month .note { line-height: 1.25 }
+}

@@ -219,7 +219,9 @@ const Dash = (() => {
   const waterWords = (w) => (w.cls === "none" || w.cls === "unk" ? w.word : T("waterW")(w.word));
   const monthLv = (id, m, nino) => (m === CM ? waterNow(id, nino).lv : level(fieldSalt(id, m, nino)));
   /* a salt figure: the model gives 0 outside the salt months, which reads "< 4‰", never "0,0‰" (as vn.js salTxt); small wraps the unit */
-  const ppt = (g, small) => (g == null ? "–" : g > 0 ? nf(g, 1) + (small ? "<small>‰</small>" : "‰") : "< 4‰");
+  /* a figure never rounds up across a sowing limit: 0,96 must not read "1,0" beside "fresh" */
+  const fig1 = (g) => (level(Math.round(g * 10) / 10) === level(g) ? nf(g, 1) : nf(Math.floor(g * 100) / 100, 2));
+  const ppt = (g, small) => (g == null ? "–" : g > 0 ? fig1(g) + (small ? "<small>‰</small>" : "‰") : "< 4‰");
   const LVC = { ngot: "low", lo: "medium", man: "high", none: "unknown" };
   const resKey = (c, code) => { const p = c.plan && c.plan[code]; if (p && p.res && p.res[0]) return p.res[0]; return code[0] === "S" ? "shrimp" : code[0] === "U" ? (c.crop || "watermelon") : c.id === "salt_tolerant" ? "rice_st" : "rice" };
   const cropName = (c, code) => { if (code === "-") return T("crop")["-"]; const p = c.plan && c.plan[code]; if (p && p.name) return L(p.name); const r = DATA.resources[resKey(c, code)]; return r ? L(r.name) : T("crop")[code[0]] };
@@ -269,7 +271,7 @@ const Dash = (() => {
     const b = document.createElement("button"); b.type = "button"; b.id = "dvBack"; b.className = "dv-backmap"; b.hidden = true; document.body.appendChild(b);
   }
   const MS = () => (lang() === "vi" ? ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
-  const pageHead = () => `<header class="dv-top"><div class="dv-tt"><p class="sd-eyebrow">${esc(T("eyebrow"))}</p><h2 id="dvH" class="dv-name">${esc(T("brand"))}</h2></div></header>`;
+  const pageHead = () => `<header class="dv-top"><div class="dv-tt"><p class="sd-eyebrow">${esc(T("eyebrow"))}</p><h2 id="dvH" aria-level="1" class="dv-name">${esc(T("brand"))}</h2></div></header>`;
   function welcome() {
     return `<section class="dv-welcome"><div class="dv-wi">${ic("rice", 40)}</div><h3>${esc(T("welcome"))}</h3><p>${esc(T("welcomeP"))}</p>
       <div class="dv-wbtns"><button type="button" class="btn gold dv-addbig" data-dv="add">${ic("plus", 20)}<span>${esc(T("create"))}</span></button><button type="button" class="btn" data-dv="peek">${ic("drop", 20)}<span>${esc(T("peek"))}</span></button></div>
@@ -495,7 +497,7 @@ const Dash = (() => {
     return all.filter((o) => !o.stale).map(line).join("") + (old.length ? `<details class="fold"><summary>${esc(T("oldRead"))}</summary>${old.map(line).join("")}</details>` : ""); };
   const saltFace = (id, nino) => {
     const w = waterNow(id, nino), next = fieldSalt(id, (CM + 1) % 12, nino), blank = w.cls === "none" || w.cls === "unk";
-    const fig = w.cls === "unk" ? "" : w.by !== "usual" ? nf(w.v, 1) + "‰" : inland(id) ? "" : w.v > 0 ? ppt(w.v) : esc(T("lvNoneS"));
+    const fig = w.cls === "unk" ? "" : w.by !== "usual" ? fig1(w.v) + "‰" : inland(id) ? "" : w.v > 0 ? ppt(w.v) : esc(T("lvNoneS"));
     return `<div class="s-face" data-face="${esc(id)}" data-nino="${nino ? 1 : ""}"><div class="s-row"><span class="s-drop" aria-hidden="true">${ic("drop", 46)}</span><div><b class="s-word">${esc(w.word)} <small>${fig}</small></b>
         ${blank ? "" : `<span class="s-light" aria-hidden="true"><i class="ngot"></i><i class="lo"></i><i class="man"></i></span>`}</div></div>
       ${w.by === "own" ? `<span class="s-sub"><b>${esc(T("youNow"))}</b></span>` : ""}<span class="s-sub s-limit"><b>${esc(T("sowLimit"))}</b></span>
@@ -512,18 +514,19 @@ const Dash = (() => {
     todoEl.outerHTML = todo(f, facts(f));
   }
   /* the farmer's own salt-pen reading, kept on this phone for the day: shown beside the sourced rice limits, never as a take / don't take verdict */
-  const wcNum = (raw) => (/^\d+([.,]\d*)?$/.test(raw.trim()) ? +raw.trim().replace(",", ".") : null);
-  const wcShown = (raw) => raw.trim().replace(/[.,]$/, "").replace(/[.,]/, lang() === "vi" ? "," : ".");
+  const wcClean = (raw) => raw.trim().replace(/\s*‰$/, "");
+  const wcNum = (raw) => (/^\d+([.,]\d*)?$/.test(wcClean(raw)) ? +wcClean(raw).replace(",", ".") : null);
+  const wcShown = (raw) => wcClean(raw).replace(/[.,]$/, "").replace(/[.,]/, lang() === "vi" ? "," : ".");
   const wcRead = (id) => { const r = get("mre-water", {})[id]; return r && r.d === new Date().toDateString() ? r.v : ""; };
   const wcScale = (v) => `<div class="wc-scale" aria-hidden="true">${[["0–1‰", v < 1], ["1–2‰", v >= 1 && v < 2], ["2‰+", v >= 2]].map(([l, on]) => `<span${on ? ' class="on"' : ""}>${on ? ic("drop", 16) : ""}${l}</span>`).join("")}</div>`;   /* the words under it say what each step means */
   function wcOut(id, raw) {
-    const v = wcNum(raw); if (v == null) return /^[.,]?$/.test(raw.trim()) ? "" : `<p class="s-sub s-err"><b>${esc(T("wcBad"))}</b></p>`;
+    const v = wcNum(raw); if (v == null) return /^[.,]?$/.test(raw.trim()) ? "" : `<p class="s-sub s-err" id="wcErr-${esc(id)}"><b>${esc(T("wcBad"))}</b></p>`;
     if (v > 40) return `<p class="s-sub"><b>${esc(T("wcUnit"))}</b></p>`;   /* sea water is about 35‰: more is another unit */
     return `<p class="s-sub"><b>${esc(T("wcYou")(wcShown(raw)))}</b></p>${wcScale(v)}<p class="s-sub">${esc(T("wcSow")[v < 1 ? 0 : 1])}</p><p class="s-sub">${esc(T("wcGrow")[v < 1 ? 0 : v < 2 ? 1 : 2])}</p>
       <small>${esc(T("wcOther"))} ${esc(T("wcTide"))}</small><small>${SOW_SRC.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(name)}</a>`).join(" · ")}</small>
       <button type="button" class="btn t-wide" data-dv="watershare" data-site="${esc(id)}" data-v="${esc(raw.trim())}">${ic("chat", 18)}<span>${esc(T("wcSend"))}</span></button>`;
   }
-  const wcBox = (id) => `<div class="s-water"><label>${esc(T("wcQ"))}<input type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-wc="${esc(id)}" value="${esc(wcRead(id))}"></label><details class="s-how"><summary>${esc(T("howH"))}</summary><ul>${T("how").map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details><div data-wc-out aria-live="polite">${wcOut(id, wcRead(id))}</div></div>`;
+  const wcBox = (id) => `<div class="s-water"><label>${esc(T("wcQ"))}<input type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-wc="${esc(id)}" value="${esc(wcRead(id))}"></label><details class="s-how"><summary>${esc(T("howH"))}</summary><ul>${T("how").map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details><p class="sr" data-wc-say role="status"></p><div data-wc-out>${wcOut(id, wcRead(id))}</div></div>`;
   const wcTyped = {};   /* when each area's box was last typed in, for a phone that cannot save */
   document.addEventListener("input", (e) => {
     const i = e.target.closest && e.target.closest("[data-wc]"); if (!i) return;
@@ -533,6 +536,9 @@ const Dash = (() => {
     put("mre-water", all);
     /* Today and a shared link's sheet can both show this area's box: keep them on one number */
     $$("[data-wc]").filter((j) => j.dataset.wc === id).forEach((j) => { if (j !== i) j.value = i.value; j.closest(".s-water").querySelector("[data-wc-out]").innerHTML = wcOut(id, i.value) });
+    const box = i.closest(".s-water"), out = box.querySelector("[data-wc-out]"), err = out.querySelector(".s-err");
+    if (err) { i.setAttribute("aria-invalid", "true"); i.setAttribute("aria-describedby", err.id); err.scrollIntoView({ block: "nearest" }) } else { i.removeAttribute("aria-invalid"); i.removeAttribute("aria-describedby") }
+    box.querySelector("[data-wc-say]").textContent = [...out.querySelectorAll(":scope > .s-sub")].slice(0, 2).map((p) => p.textContent).join(" ");
     waterRepaint(id);
   });
   /* the number on screen, not the saved one (a phone may refuse to save), with the day and hour it was typed */
@@ -592,7 +598,7 @@ const Dash = (() => {
   function waterPage(f) {
     const x = facts(f), { c } = x, n = Ahead.now(f.site);
     const salt = n && n.state === "on" ? bulletinSalt(f.site, n, x.nino) : usualSalt(x.s, x.nino, x.sl.txt, n);
-    return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navWater"))}</h2>
+    return `<div class="t-page"><h2 id="dvH" aria-level="1" class="sr">${esc(f.name)} · ${esc(T("navWater"))}</h2>
       <button type="button" class="t-fline" data-dv="fields"><b>${esc(f.name)}</b> · ${esc(short(x.s))}${ic("chev", 14)}</button>
       ${salt}${planNo(f)}${floodWarn(f)}${nextLine(f, c)}${todo(f, x)}${keepTip()}</div>`;
   }
@@ -646,7 +652,7 @@ const Dash = (() => {
   function seasonSalt(f, c, nino) {
     const w = waterNow(f.site, nino);
     if (w.by === "usual" || w.v < 1 || !c.months.some((x) => x[0] === "R")) return "";
-    return `<div class="s-card s-warn dv-planno">${ic("warn", 30)}<div><b>${esc(T("sNow2")(nf(w.v, 1) + "‰"))}</b></div></div>`;
+    return `<div class="s-card s-warn dv-planno">${ic("warn", 30)}<div><b>${esc(T("sNow2")(fig1(w.v) + "‰"))}</b></div></div>`;
   }
   /* ---------- Season: the 12 months as a path, done / you are here / coming ---------- */
   function seasonPage(f) {
@@ -664,7 +670,7 @@ const Dash = (() => {
     }).join("");
     const ahead = aheadText(f);
     return `<div class="t-page">
-      <header class="ss-hd"><p class="sd-eyebrow">${esc(f.name)} · ${esc(short(siteOf(f.site)))}</p><h2 id="dvH" class="ss-h">${esc(T("seasH"))}</h2><p class="ss-sub"><b>${esc(L(c.name))}</b> · ${esc(fRg(c.a0, c.a0 + 11))}</p></header>
+      <header class="ss-hd"><p class="sd-eyebrow">${esc(f.name)} · ${esc(short(siteOf(f.site)))}</p><h2 id="dvH" aria-level="1" class="ss-h">${esc(T("seasH"))}</h2><p class="ss-sub"><b>${esc(L(c.name))}</b> · ${esc(fRg(c.a0, c.a0 + 11))}</p></header>
       ${reapedCard(f)}${seasonSalt(f, c, nino)}${c.sow ? sowBtn(f, c, "t-sow") : ""}
       <ol class="ss-tl">${rows}</ol>
       <button type="button" class="btn t-wide" data-dv="compare">${ic("swap", 18)}<span>${esc(T("compare"))}</span></button>
@@ -685,7 +691,7 @@ const Dash = (() => {
     const list = ordered.map((f) => { const sel = !!(f0 && f.id === f0.id), c = cardOf(f), w = facts(f).w, lv = { unk: "unknown", none: "unknown", ngot: "low", lo: "medium", man: "high" }[w.cls];   // the dot is the water now, the same as the word beside it (critique 6 F9)
       return `<li><button type="button" class="fl-it${sel ? " on" : ""}" data-dvf="${f.id}" aria-pressed="${sel}"><i class="sd-dot lv-${lv}" aria-hidden="true"></i><span class="fl-tx"><b>${esc(f.name)}</b><small>${esc(short(siteOf(f.site)))}${f.size ? " · " + esc(haS(f.size)) + " ha" : ""}</small><small>${esc(L(c.name))}</small><small>${esc(next(f))}${next(f) ? " · " : ""}${esc(waterWords(w))}</small></span>${sel ? ic("check", 18) : ic("chev", 16)}</button></li>` }).join("");
     return `<div class="t-page">
-      <header class="ss-hd"><h2 id="dvH" class="ss-h">${esc(T("fieldsH"))}</h2></header>
+      <header class="ss-hd"><h2 id="dvH" aria-level="1" class="ss-h">${esc(T("fieldsH"))}</h2></header>
       ${st.fields.length > 1 ? `<p class="a-mut fl-sort">${esc(T("flSort"))}</p>` : ""}${st.fields.length ? `<ul class="fl-list">${list}</ul>` : ""}
       <button type="button" class="btn gold t-wide" data-dv="add">${ic("plus", 18)}<span>${esc(T("addShort"))}</span></button>
       ${f0 ? `<section class="t-card" aria-labelledby="flAH"><h3 class="t-k" id="flAH">${ic("pin", 18)}<span>${esc(T("flActH"))}</span></h3>
@@ -704,7 +710,7 @@ const Dash = (() => {
     return "https://github.com/kp712/mekong_luclonghoi/issues/new?title=" + encodeURIComponent(vi ? "Góp ý về ứng dụng" : "App feedback") + "&body=" + encodeURIComponent(body) };
   function morePage() {
     const row = (act, i, k) => `<li><button type="button" class="fl-it" data-dv="${act}">${ic(i, 22)}<span class="fl-tx"><b>${esc(T(k))}</b><small>${esc(T(k + "S"))}</small></span>${ic("chev", 16)}</button></li>`;
-    return `<div class="t-page"><header class="ss-hd"><h2 id="dvH" class="ss-h">${esc(T("navMore"))}</h2></header>
+    return `<div class="t-page"><header class="ss-hd"><h2 id="dvH" aria-level="1" class="ss-h">${esc(T("navMore"))}</h2></header>
       <ul class="fl-list">${row("fields", "pin", "moreFields")}${row("areamap", "map", "moreMap")}${Sheet.on() ? row("officer", "print", "moreSheet") : ""}${row("settings", "gear", "moreSet")}${row("feedback", "chat", "moreFb")}</ul></div>`;
   }
 
@@ -795,7 +801,7 @@ const Dash = (() => {
         ${r ? `<div class="res"><p class="st">${pic("sow", 14)}${esc(P.start)}</p><p>${pic("seed", 14)}<b>${esc(P.seed)}:</b> ${esc(L(r.seed))}</p>${r.fertiliser && fertW(r.fertiliser) ? `<p>${pic("drop", 14)}<b>${esc(P.fert)}:</b> ${esc(fertAt(r, m))}</p>` : ""}
           ${(r.steps || []).length ? `<ol>${r.steps.map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol>` : ""}</div>` : ""}
         <p class="nt">${esc(P.note)}: ________________________________</p></section>`;
-    }).join("");
+    });
     return `<div class="paper"><header class="ph"><div><p class="pp-k">${esc(T("brand"))} · Mekong Rotation Explorer</p><h1>${esc(P.title)}</h1>
         <p class="who"><b>${esc(f.name)}</b> · ${esc(L(c.name))}<br>${esc(L(s.name))}${f.size ? ` · ${esc(P.size)} ${haS(f.size)} ha` : ""} · ${esc(P.made)} ${esc(d)}</p></div>
         ${mon ? `<div class="pm">${pic("coin", 22)}<span><small>${esc(P.money)}</small><b>${mon.per}</b> ${esc(T("perHaS"))}${mon.tot ? `<small>${esc(mon.tot)}</small>` : ""}${cost ? `<small>${esc(P.cost)}: ${esc(Cost.money(cost))}/ha</small>` : ""}${full.confidence ? `<small>${esc(T("conf"))}: ${esc(T("confL")[full.confidence])}</small>` : ""}</span></div>` : ""}</header>${stn ? `<p class="who">${esc(stn)}</p>` : ""}
@@ -803,35 +809,37 @@ const Dash = (() => {
       <p class="legend"><b>${esc(P.legend)}:</b> ${["sow", "tend", "harvest", "rest", "wait"].map((k) => `<span>${pic(k, 14)}${esc(P.k[k])}</span>`).join("")}
         <span class="w ngot">${pic("drop", 12)}${esc(P.fresh)}</span><span class="w lo">${pic("drop", 12)}${esc(P.brack)}</span><span class="w man">${pic("drop", 12)}${esc(P.salty)}</span><span class="w none">${pic("drop", 12)}${esc(T("lvNone"))}</span></p>
       <p class="tip">${esc(P.tip)}</p>
-      <div class="boxes">${boxes}</div>
-      ${qrHTML(f.site)}
-      <footer><p>${lang() === "vi" ? "Dữ liệu: CHIRPS (mưa), ERA5 / ERA5-Land (nhiệt độ, nhu cầu nước), NASA MODIS NDVI (số vụ), NOAA (El Niño), SoilGrids (đất). Độ mặn: ước tính từ báo cáo trạm đo công khai, không đo bằng vệ tinh. Giống, phân bón và các bước: tài liệu khuyến nông đã công bố." : "Data: CHIRPS (rain), ERA5 / ERA5-Land (heat, water need), NASA MODIS NDVI (crop count), NOAA (El Niño), SoilGrids (soil). Salinity: estimate from public station reports, not satellite. Seed, fertiliser and steps: published extension guides."}</p><p><b>${esc(T("ask"))}</b></p></footer></div>`;
+      <div class="boxes">${boxes.slice(0, -2).join("")}</div>
+      <div class="last"><div class="boxes">${boxes.slice(-2).join("")}</div><div class="pf">${qrHTML(f.site)}
+      <footer><p>${lang() === "vi" ? "Dữ liệu: CHIRPS (mưa), ERA5 / ERA5-Land (nhiệt độ, nhu cầu nước), NASA MODIS NDVI (số vụ), NOAA (El Niño), SoilGrids (đất). Độ mặn: ước tính từ báo cáo trạm đo công khai, không đo bằng vệ tinh. Giống, phân bón và các bước: tài liệu khuyến nông đã công bố." : "Data: CHIRPS (rain), ERA5 / ERA5-Land (heat, water need), NASA MODIS NDVI (crop count), NOAA (El Niño), SoilGrids (soil). Salinity: estimate from public station reports, not satellite. Seed, fertiliser and steps: published extension guides."}</p><p><b>${esc(T("ask"))}</b></p></footer></div></div></div>`;
   }
-  const PAPER_CSS = `*{box-sizing:border-box}body{margin:0;background:#fff;color:#1a1a1a;font:13px/1.45 "Be Vietnam Pro",Arial,sans-serif}
+  const PAPER_CSS = `*{box-sizing:border-box}body{margin:0;background:#fff;color:#1a1a1a;font:13px/1.45 system-ui,Arial,sans-serif}
 .paper{max-width:820px;margin:0 auto;padding:22px}.pi{display:inline-block;vertical-align:-.2em;flex:none}
 .ph{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid #1a1a1a;padding-bottom:10px}
-.pp-k{margin:0;font-size:10px;letter-spacing:.08em;color:#666}h1{margin:2px 0;font-size:24px}.who{margin:0;color:#333}
-.pm{display:flex;gap:8px;align-items:center;padding:8px 12px;border:2px solid #1a1a1a;border-radius:4px;color:#1a1a1a}.pm small{display:block;font-size:10px;color:#666}.pm b{font-size:20px}
+.pp-k{margin:0;font-size:11px;letter-spacing:.08em;color:#666}h1{margin:2px 0;font-size:24px}.who{margin:0;color:#333}
+.pm{display:flex;gap:8px;align-items:center;padding:8px 12px;border:2px solid #1a1a1a;border-radius:4px;color:#1a1a1a}.pm small{display:block;font-size:11px;color:#666}.pm b{font-size:20px}
 h2{font-size:13px;letter-spacing:.06em;margin:14px 0 6px;color:#444}
 .strip{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}.strip td{text-align:center;padding:5px 2px;border-radius:4px;border:1px solid #ccc;vertical-align:top}
-.strip td b{display:block;font-size:11px}.strip td small{display:block;font-size:9px}.strip td .w{flex-direction:column;gap:0}.strip td .pi{display:block;margin:2px auto}
+.strip td b{display:block;font-size:11px}.strip td small{display:block;font-size:11px}.strip td .w{flex-direction:column;gap:0}.strip td .pi{display:block;margin:2px auto}
 .c-R{background:#eef6e8}.c-S{background:#e8f1f7}.c-U{background:#fbf3e0}.c-rest{background:#f3f3f3}
-.w{display:inline-flex;align-items:center;gap:2px}.w.ngot{color:#1f8a4c}.w.lo{color:#b8860b}.w.man{color:#c0392b}.w.none{color:#666}
+.w{display:inline-flex;align-items:center;gap:2px}.w.ngot{color:#1b7440}.w.lo{color:#7a5a00}.w.man{color:#c0392b}.w.none{color:#666}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;margin:6px 0}.legend span{display:inline-flex;align-items:center;gap:3px}
 .tip{margin:4px 0 10px;padding:6px 10px;background:#fff8e1;border-left:4px solid #1a1a1a;font-size:12px}
-.boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mb{border:1.5px solid #999;border-radius:4px;padding:8px 10px;break-inside:avoid;page-break-inside:avoid}.mb.now{border:2.5px solid #1a1a1a}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mb{border:1.5px solid #999;border-radius:4px;padding:6px 10px;break-inside:avoid;page-break-inside:avoid}.mb.now{border:2.5px solid #1a1a1a}
 .mb header{display:flex;align-items:center;gap:8px;border-bottom:1px dashed #bbb;padding-bottom:4px;margin-bottom:6px}
 .mn{font-weight:800;font-size:15px}.cr{display:inline-flex;align-items:center;gap:4px;font-weight:600}.tick{margin-left:auto;font-size:12px;color:#444;white-space:nowrap}
-.job{display:flex;gap:8px;align-items:flex-start;margin:0 0 4px}.job small{display:block;font-size:10px;letter-spacing:.06em;color:#666}.job b{font-size:13.5px}
+.job{display:flex;gap:8px;align-items:flex-start;margin:0 0 4px}.job small{display:block;font-size:11px;letter-spacing:.06em;color:#666}.job b{font-size:13.5px}
 .k-wait{color:#c0392b}.k-wait b{color:#c0392b}.k-sow .pi{color:#1f8a4c}.k-harvest .pi{color:#b8860b}.k-rest .pi{color:#777}.k-tend .pi{color:#2c6e9b}
 .wat{display:flex;gap:6px;align-items:flex-start;margin:0 0 4px;font-size:12px}.wat.ngot{color:#1f6e3c}.wat.lo{color:#7a5a00}.wat.man{color:#c0392b}.wat.none{color:#444}
-.res{margin:4px 0;padding:6px 8px;background:#f7f7f2;border-radius:4px;font-size:11.5px}.res p{margin:0 0 3px;display:flex;gap:5px;align-items:flex-start}.res .st{font-weight:700;color:#1f8a4c}
+.res{margin:4px 0;padding:6px 8px;background:#f7f7f2;border-radius:4px;font-size:11.5px}.res p{margin:0 0 3px;display:flex;gap:5px;align-items:flex-start}.res .st{font-weight:700;color:#1b7440}
 .res ol{margin:2px 0 0;padding-left:18px}.res li{margin:1px 0}
-.nt{margin:6px 0 0;font-size:11px;color:#888;white-space:nowrap;overflow:hidden}
-.qr{display:flex;gap:10px;align-items:center;margin-top:12px;break-inside:avoid}.qr svg{width:84px;height:84px;flex:none}.qr p{margin:0;font-size:12px}.qr small{color:#555;word-break:break-all}
-footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;padding-top:6px}
-@media (max-width:600px){.boxes{grid-template-columns:1fr}.paper{padding:12px}.ph{flex-direction:column}}
+.nt{margin:6px 0 0;font-size:11px;color:#555;white-space:nowrap;overflow:hidden}
+.last{break-inside:avoid}.last .boxes{margin-top:6px}
+.pf{display:flex;gap:14px;align-items:flex-start;margin-top:8px;break-inside:avoid}.pf footer{flex:1;margin-top:0}
+.qr{display:flex;flex:0 0 250px;gap:10px;align-items:center;break-inside:avoid}.qr svg{width:84px;height:84px;flex:none}.qr p{margin:0;font-size:12px}.qr small{color:#555;font-size:11px;word-break:break-all}
+footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;padding-top:6px}
+@media (max-width:600px){.pf{flex-direction:column}.qr{flex:none}.boxes{grid-template-columns:1fr}.paper{padding:12px}.ph{flex-direction:column}}
 @media print{.paper{padding:0;max-width:none}@page{size:A4;margin:12mm}.mb.now{border-width:1.5px}}`;
   /* the QR on the printed plan opens the app on this field's area (#a=<id>, handled at start-up). qr.js (20 KB) loads only when a plan is printed; without it the sheet prints with no code. */
   const loadQR = () => new Promise((ok) => { if (window.qrcode) return ok(); const s = document.createElement("script"); s.src = "app/qr.js"; s.onload = s.onerror = () => ok(); document.head.appendChild(s) });
@@ -889,7 +897,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     const nino = isNino(f), all = rank(f), mine = all.find((x) => x.c.id === f.rot), others = all.filter((x) => x !== mine);
     const main = others.filter((x) => !x.no).slice(0, 3), rest = others.filter((x) => !main.includes(x));
     const rows = (l) => l.map((o) => wayRow(f, o, nino)).join("");
-    return `<div class="t-page"><header class="ss-hd cw-hd"><button type="button" class="dv-shx" data-dv="toseason" aria-label="${esc(T("back"))}">${ic("back", 22)}</button><h2 id="dvH" class="ss-h">${esc(T("compare"))}</h2></header>
+    return `<div class="t-page"><header class="ss-hd cw-hd"><button type="button" class="dv-shx" data-dv="toseason" aria-label="${esc(T("back"))}">${ic("back", 22)}</button><h2 id="dvH" aria-level="1" class="ss-h">${esc(T("compare"))}</h2></header>
       <p class="sd-note">${esc(T("cwUnit"))} ${esc(Money.note())}</p>
       ${rows((mine ? [mine] : []).concat(main))}
       ${rest.length ? `<details class="fold"><summary>${esc(T("cwOther"))}</summary><div class="cw-rest">${rows(rest)}</div></details>` : ""}

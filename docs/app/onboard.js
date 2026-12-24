@@ -39,6 +39,7 @@ const Onboard = (() => {
     addEventListener("keydown", (e) => {
       if (root.hidden) return;
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); end(); }
+      else if (e.key === "Tab") { e.preventDefault(); const b = [...root.querySelectorAll(".ob-card button")], k = b.indexOf(document.activeElement); b[k < 0 ? (e.shiftKey ? b.length - 1 : 0) : (k + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); }
       else if (e.key === "ArrowRight") show(Math.min(list.length - 1, i + 1));
       else if (e.key === "ArrowLeft") show(Math.max(0, i - 1));
     }, true);

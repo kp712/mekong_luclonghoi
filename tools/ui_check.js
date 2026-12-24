@@ -12,6 +12,9 @@ const server = http.createServer((q, r) => {
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); r.end(d); });
 });
 
+// WCAG contrast of two computed "rgb(...)" colours (opaque ones).
+const ratio = (a, b) => { const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).map((v) => { const x = v / (c.startsWith('color(') ? 1 : 255); return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const home = (page, url) => page.goto(url).then(() => page.waitForSelector('.dv-welcome, .t-page', { state: 'attached' }));
 // The old areas have no pins any more (farmers pick a commune): choose one by its place in sites.json, as a pin tap did.
 const AREAS = JSON.parse(fs.readFileSync(path.join(root, 'data', 'sites.json'), 'utf8')).sites.map(s => s.id);
@@ -898,6 +901,130 @@ const CHECKS = [
     assert(await page.locator('.sg-grad').count() === 0, 'the hidden salt layer was painted');
     assert(!asked.length, 'the hidden month panel asked for weather: ' + asked[0]);
     await page.goto(url + '?m=1#a=VNM.015.023'); await page.locator('.sg-grad').first().waitFor({ state: 'attached', timeout: 8000 });
+  } },
+  { name: 'narrow', async run({ page, url }) {   // audit 24 Dec 22: a 320 px phone clips and covers nothing
+    await page.setViewportSize({ width: 320, height: 640 });
+    await toCards(page, url);
+    const [plan] = await page.locator('#cards .plan-btn').evaluateAll((b) => b.map((x) => x.dataset.plan));
+    await page.locator(`#cards .plan-btn[data-plan="${plan}"]`).click(); await page.waitForSelector('#v4.on');
+    await page.evaluate(() => { document.querySelector('#planFold').open = true; document.querySelector('#planView [data-pv=list]').click(); });
+    const hit = await page.evaluate(() => [...document.querySelectorAll('#strip span')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); })
+      .filter((b, i, a) => i && b.width && a[i - 1].right > b.left + 0.5 && Math.abs(a[i - 1].top - b.top) < b.height / 2).length);
+    assert.strictEqual(hit, 0, 'month labels print over each other');
+    await page.evaluate(() => { location.hash = '#about'; }); await page.waitForSelector('#aboutBox', { state: 'visible' });
+    const over = await page.locator('#aboutBox').evaluate((b) => b.scrollWidth - b.clientWidth);
+    assert(over <= 0, `About is cut off by ${over}px: ` + await page.locator('#aboutBox').evaluate((b) => [...b.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > b.getBoundingClientRect().left + b.clientWidth + 1).slice(0, 6).map((e) => e.tagName + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().width)).join(', ')));
+    await page.locator('#mClose').click();
+    await page.goto(url + '?n=1'); await page.waitForSelector('body.dv-on .t-page'); await editForm(page);
+    await page.fill('#fSize', 'abc'); await page.locator('#fieldForm [type=submit]').click(); await page.waitForTimeout(300);
+    const x = await page.locator('#mClose').boundingBox(), inp = await page.locator('#fSize').boundingBox();
+    assert(!(x.x < inp.x + inp.width && x.x + x.width > inp.x && x.y < inp.y + inp.height && x.y + x.height > inp.y), 'the close button sits on the size box');
+    await page.locator('#mClose').click();
+    await toMore(page, 'fields'); await page.locator('[data-dv=nownow]').first().click(); await page.waitForSelector('#dvSheet .nw-kinds');
+    await page.waitForTimeout(400);
+    const spill = await page.locator('#dvSheet .nw-k').evaluateAll((t) => t.filter((k) => k.querySelector('.nw-ki').getBoundingClientRect().width > k.clientWidth - 2).length);
+    assert.strictEqual(spill, 0, 'crop icons spill out of their tiles');
+  } },
+  { name: 'landscape', async run({ page, url }) {   // audit 24 Dec 23: a phone on its side still shows the plan and the map
+    await page.setViewportSize({ width: 740, height: 360 });
+    await toCards(page, url);
+    for (const size of [{ width: 740, height: 360 }, { width: 844, height: 390 }]) {
+      await page.setViewportSize(size); await page.waitForTimeout(600);
+      const h = await page.locator('#drawer .d-body').evaluate((e) => e.clientHeight);
+      assert(h >= 150, `${size.width}x${size.height}: the plan has only ${h}px`);
+    }
+    await page.setViewportSize({ width: 740, height: 360 });
+    await page.goto(url + '#vietnam'); await page.reload(); await page.waitForSelector('#d5Month', { state: 'visible' }); await page.waitForTimeout(1500);
+    const m = await page.locator('#d5Month').boundingBox();
+    assert(m.width <= 740 * 0.55, `the month box takes ${m.width}px of the width, leaving a sliver of map`);
+    const head = await page.evaluate(() => Math.max(...['#topbar', '#dvBack'].map((s) => { const e = document.querySelector(s); return e && e.getClientRects().length ? e.getBoundingClientRect().bottom : 0; })));
+    assert(m.y >= head - 1, `the month box runs under the header: ${m.y} < ${head}`);
+  } },
+  { name: 'map-phone', async run({ page, url }) {   // audit 24 Dec 33: the month box leaves the Delta map the room
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(url + '#vietnam'); await page.waitForSelector('#d5Month', { state: 'visible' }); await page.waitForTimeout(1500);
+    const m = await page.locator('#d5Month').boundingBox();
+    assert(m.height <= 180, `the month box is ${m.height}px of 640`);
+    assert.match(await page.locator('#d5Range').getAttribute('aria-valuetext') || '', /Tháng/, 'the month slider reads a bare number');
+    assert.strictEqual(await page.locator('#vnPanel').getAttribute('aria-live'), null, 'the whole province panel is read out on every change');
+  } },
+  { name: 'names', async run({ page, url }) {   // audit 24 Dec 24, 29: a screen reader hears one heading, named dialogs and short updates
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    const cdp = await page.context().newCDPSession(page), { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    const top = nodes.filter((n) => !n.ignored && n.role && n.role.value === 'heading' && (n.properties || []).some((q) => q.name === 'level' && q.value.value === 1));
+    assert.strictEqual(top.length, 1, 'level 1 headings on the dashboard');
+    assert.strictEqual(await page.locator('[data-wc-out]').first().getAttribute('aria-live'), null, 'the whole salt answer is read out on every key');
+    await page.locator('.t-page [data-wc]').first().fill('1,5');
+    const said = await page.locator('.t-page [data-wc-say]').first().textContent();
+    assert(/1,5‰/.test(said) && said.length < 200, 'no short spoken answer: ' + said);
+    await page.evaluate(() => { location.hash = '#about'; });
+    await page.getByRole('dialog', { name: 'Giới thiệu ứng dụng' }).waitFor({ timeout: 3000 });
+  } },
+  { name: 'tour-trap', async run({ page, url }) {   // audit 24 Dec 25: Tab stays in the guide
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    await toMore(page, 'settings'); await page.locator('#tourBtn').click(); await page.waitForSelector('.ob-card', { state: 'visible' });
+    for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key);
+      assert(await page.evaluate(() => !!document.activeElement.closest('.ob-card')), key + ' left the guide');
+    }
+  } },
+  { name: 'salt-box', async run({ page, url }) {   // audit 24 Dec 30: the reading box takes "1,5‰", shows its error and never calls 1,0‰ fresh
+    await page.setViewportSize({ width: 320, height: 640 });
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    const box = page.locator('.t-page [data-wc]').first(), out = page.locator('.t-page [data-wc-out]').first();
+    await box.fill('1,5‰');
+    assert(/1,5‰/.test(await out.innerText()) && await out.locator('.s-err').count() === 0, '"1,5‰" is turned away');
+    await box.fill('abc');
+    assert.strictEqual(await box.getAttribute('aria-invalid'), 'true');
+    const err = await out.locator('.s-err').boundingBox(), nav = await page.locator('#dvNav').boundingBox();
+    assert(err.y + err.height <= nav.y, `the error is under the bottom bar (${err.y} of ${nav.y})`);
+    await box.fill('0,96'); assert.strictEqual(await box.getAttribute('aria-invalid'), null);
+    await page.waitForTimeout(300);
+    const card = await page.locator('.t-page .s-salt').first().innerText();
+    assert(card.includes('0,96‰'), '0,96 is shown rounded up over the 1‰ limit: ' + card);
+  } },
+  { name: 'targets', async run({ page, url }) {   // audit 24 Dec 28, 31: controls are 44 px and the "?" badge is readable
+    await toCards(page, url); await page.goto(url + '?t=1'); await page.waitForSelector('body.dv-on .t-page');
+    await compare(page);
+    const tall = async (sel) => { const h = await page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().height); assert(h >= 43.5, `${sel} is ${h}px tall`); };
+    await tall('.cw details > summary');
+    const size = await page.evaluate(() => { document.body.insertAdjacentHTML('beforeend', '<details class="fold" open><a class="cite" id="tc" href="#">[1]</a></details><ul class="sz-checks"><li class="mid"><i id="tq">?</i></li></ul>');
+      const q = getComputedStyle(document.querySelector('#tq')); return { cite: document.querySelector('#tc').getBoundingClientRect().height, fg: q.color, bg: q.backgroundColor }; });
+    assert(size.cite >= 43.5, `a citation link is ${size.cite}px tall`);
+    assert(ratio(size.fg, size.bg) >= 4.5, `the "?" badge is ${ratio(size.fg, size.bg).toFixed(2)}:1`);
+    await toMore(page, 'fields'); await page.locator('[data-dv=add]:visible').first().click(); await page.waitForSelector('#picker[open]');
+    await page.locator('#picker .pk-tomap').click(); await tall('#picker .leaflet-control-zoom a');
+  } },
+  { name: 'theme', async run({ page, url }) {   // audit 24 Dec 31: the phone's status bar follows the theme chosen in the app
+    await page.emulateMedia({ colorScheme: 'light' });
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    await toMore(page, 'settings'); await page.locator('[data-thm=dark]:visible').click(); await page.waitForTimeout(200);
+    const tc = await page.locator('meta[name=theme-color]').evaluateAll((m) => m.map((x) => x.content.toUpperCase()));
+    assert(tc.every((c) => c === '#241A11'), 'the status bar stays light: ' + tc);
+    const man = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+    assert.deepStrictEqual([man.theme_color, man.background_color], ['#F9EDB8', '#F9EDB8'], 'the installed app still opens in the old green');
+  } },
+  { name: 'paper', async run({ page, url }) {   // audit 24 Dec 26: the printed field sheet is readable and wastes no page
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    await toMore(page, 'fields'); await page.locator('[data-dv=paper]:visible').first().click(); await page.waitForSelector('.paper-frame', { state: 'attached' });
+    const doc = await page.context().newPage();
+    await doc.setContent(await page.locator('.paper-frame').getAttribute('srcdoc'));
+    const bad = await doc.evaluate(() => [...document.querySelectorAll('.paper *')].filter((e) => !e.closest('svg') && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => {
+      let b = e; while (b && getComputedStyle(b).backgroundColor === 'rgba(0, 0, 0, 0)') b = b.parentElement;
+      const s = getComputedStyle(e); return { t: e.textContent.trim().slice(0, 30), px: parseFloat(s.fontSize), fg: s.color, bg: b ? getComputedStyle(b).backgroundColor : 'rgb(255, 255, 255)' }; }));
+    const small = bad.filter((x) => x.px < 11), faint = bad.filter((x) => ratio(x.fg, x.bg) < 4.5);
+    assert(!small.length, 'print under 11px: ' + JSON.stringify(small.slice(0, 3)));
+    assert(!faint.length, 'print under 4.5:1: ' + JSON.stringify(faint.slice(0, 3)));
+    assert(await doc.locator('.paper .last .mb').count() === 2 && await doc.locator('.paper .last footer').count() === 1, 'the sources can print alone on a page');
+    assert.strictEqual(await doc.locator('.paper .mb').count(), 12);
+    // the plan's own print: the "this month" tag
+    await page.goto(url + '?p=1'); await page.waitForSelector('body.dv-on .t-page'); await toPlan(page);
+    const [plan] = await page.locator('#cards .plan-btn').evaluateAll((b) => b.map((x) => x.dataset.plan));
+    await page.locator(`#cards .plan-btn[data-plan="${plan}"]`).click(); await page.waitForSelector('#v4.on');
+    await doc.setContent(await page.evaluate(() => App.planDoc())); await doc.waitForLoadState('load'); await doc.emulateMedia({ media: 'print' });
+    const tag = await doc.locator('.cal-now').evaluate((e) => { const s = getComputedStyle(e); return [s.color, s.backgroundColor]; });
+    assert(ratio(...tag) >= 4.5, `the printed "this month" tag is ${ratio(...tag).toFixed(2)}:1`);
+    await doc.close();
   } },
   { name: 'sheet-zero', async run({ page, url }) {   // audit 24 Dec 6: a month with no reported salt reads under 4‰, never 0‰
     await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+07:00'));
