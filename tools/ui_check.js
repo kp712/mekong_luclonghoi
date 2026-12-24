@@ -1061,6 +1061,23 @@ const CHECKS = [
     assert.deepStrictEqual(await small(), [], 'reading box');
     await editForm(page); assert.deepStrictEqual(await small(), [], 'field form');
   } },
+  { name: 'carry', async run({ page, url }) {   // Ken's iPhone, 24 Dec: the Home Screen app opened without the field saved in Safari
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    await page.waitForFunction(() => location.hash.startsWith('#keep='), null, { timeout: 3000 });
+    assert.strictEqual(await page.locator('link[rel=manifest]').count(), 0, 'the manifest start_url still decides what the icon opens');
+    const saved = await page.locator('.t-fline b').innerText(), icon = page.url();
+    // the icon: the same address, empty storage, navigator.standalone true
+    const open = async (address, standalone) => { const ctx = await page.context().browser().newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' }), p = await ctx.newPage(), bad = [];
+      p.on('pageerror', (e) => bad.push(e.message)); if (standalone) await ctx.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+      await home(p, address); await p.waitForTimeout(800); assert(!bad.length, bad.join(' | ')); return { ctx, p }; };
+    let { ctx, p } = await open(icon, true);
+    assert.strictEqual(await p.locator('.t-fline b').innerText(), saved, 'the field did not come along');
+    await p.evaluate(() => { Farm.st.fields.length = 0; Farm.save() }); await p.reload(); await p.waitForSelector('.dv-welcome', { timeout: 8000 });   // deleted there: the icon does not bring it back
+    await ctx.close();
+    ({ ctx, p } = await open(icon, false)); assert(await p.locator('.dv-welcome').count(), 'someone else\'s browser took the field from a shared address'); await ctx.close();
+    const bad = url + '#keep=' + encodeURIComponent(JSON.stringify({ lang: 'vi', sel: 'x', fields: [{ id: '"><b>', site: 'VNM.015.076', name: 'x' }] }));
+    ({ ctx, p } = await open(bad, true)); assert(await p.locator('.dv-welcome').count(), 'a crafted address was taken in'); await ctx.close();
+  } },
   { name: 'usual-salt-words', async run({ page, url }) {   // audit 24 Dec 34: an estimate is not told as a fact
     await page.clock.setFixedTime(new Date(2027, 2, 15, 9));
     await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: {} }));
