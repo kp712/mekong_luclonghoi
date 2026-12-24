@@ -9,7 +9,7 @@ const VnMap = (() => {
   const $ = (s) => document.querySelector(s);
   let lang = Prefs.lang;
   const COUNTRY_Z = 9.25;  // the planner's own view starts at zoom 9 (map.js used to stop there)
-  document.body.insertAdjacentHTML("beforeend", '<div class="vn-key vn-app" id="vnKey" hidden></div><aside class="vn-panel vn-app" id="vnPanel" hidden aria-live="polite"></aside>');
+  document.body.insertAdjacentHTML("beforeend", '<div class="vn-key vn-app" id="vnKey" hidden></div><aside class="vn-panel vn-app" id="vnPanel" hidden></aside><p class="sr" id="vnSay" role="status"></p>');
   const T = {
     title: ["Mekong Delta map", "Bản đồ Đồng bằng sông Cửu Long"], pick: ["Choose a province", "Chọn tỉnh"], back: ["My commune", "Xã của tôi"],
     load: ["Loading…", "Đang tải…"], fail: ["Could not load the data. Check your connection and reload.", "Không tải được dữ liệu. Kiểm tra kết nối rồi tải lại trang."],
@@ -77,7 +77,6 @@ const VnMap = (() => {
     sAvg: ["Average {a} mm · wettest {n} {m} mm", "Trung bình {a} mm · mưa nhiều nhất {n} {m} mm"],
     sBal: ["{n} of {t} places get more rain than crops need", "{n}/{t} nơi có mưa nhiều hơn cây cần"],
     sSalt: ["{n} of {t} places are estimated to reach 4‰ (grams of salt per litre)", "{n}/{t} nơi ước tính mặn từ 4‰ (gam muối mỗi lít) trở lên"],
-    sSaltMap: ["Colours show estimated salt this month", "Màu là độ mặn ước tính của tháng này"],
     srcRain: ["Rain: CHIRPS", "Mưa: CHIRPS"], srcBal: ["Rain: CHIRPS · water need: ERA5 (FAO-56)", "Mưa: CHIRPS · nhu cầu nước: ERA5 (FAO-56)"]
   };
   const t = (k, sub) => { let s = (sub ? T[k][sub] : T[k])[lang === "vi" ? 1 : 0]; return s; };
@@ -244,7 +243,7 @@ const VnMap = (() => {
   function saltCount(m) {
     if (!D || !countryOn) return null;
     const vs = D.places.map((x) => salMon(x, m)).filter((v) => v != null);
-    return vs.length ? fill(t("sSalt"), { n: vs.filter((v) => v >= 4).length, t: vs.length }) : t("sSaltMap");   /* "0/0 places" says nothing */
+    return vs.length ? fill(t("sSalt"), { n: vs.filter((v) => v >= 4).length, t: vs.length }) : "";   /* "0/0 places" says nothing; the key says what the colours are */
   }
   /* the month slider asks what to write under the month in the rain layers (null in salt: it keeps its own text) */
   function sliderInfo(m) {
@@ -668,7 +667,7 @@ ${green}${heat}
   function render() {
     const el = $("#vnPanel");
     sideRender();
-    if (!sel || !panelOpen) { el.hidden = true; el.innerHTML = ""; return; }
+    if (!sel || !panelOpen) { el.hidden = true; el.innerHTML = ""; $("#vnSay").textContent = ""; return; }
     cited = [];
     const p = P[sel], fm = p.former.length > 1;
     const avg = view === "avg" && fm;  // an unmerged province is its one point: show the point (soil distance, MODIS)
@@ -710,6 +709,7 @@ ${o.scored ? `<h3>${esc(t("cards"))}</h3><p class="vn-note">${esc(t("order"))}</
 ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${esc(t("open"))} →</button>` : ""}
 <h3>${esc(t("sources"))}</h3><ol class="vn-src">${cited.map((i) => { const s = D.sources[i]; return `<li id="vn-src-${i}">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}</li>`; }).join("")}</ol>`;
     el.hidden = false;
+    if ($("#vnSay").textContent !== nm(p.name)) $("#vnSay").textContent = nm(p.name);
   }
   $("#vnPanel").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;

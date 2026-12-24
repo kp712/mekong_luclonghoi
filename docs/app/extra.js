@@ -40,6 +40,10 @@ const D5 = (() => {
     b.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; Prefs.set("mre-theme", t); paintTheme(); });
     const tools = $("#topbar .tools"); tools && tools.insertBefore(b, $(".set-wrap", tools));
   }
+  /* the phone's status bar follows the theme chosen in the app, not only the phone's own (audit 24 Dec 31) */
+  const metas = [...document.querySelectorAll('meta[name="theme-color"]')], barWas = metas.map((m) => m.content);
+  const paintBar = () => metas.forEach((m, i) => { const t = root.dataset.theme; m.content = t ? barWas[t === "dark" ? 1 : 0] : barWas[i]; });
+  new MutationObserver(paintBar).observe(root, { attributes: true, attributeFilter: ["data-theme"] }); paintBar();
   function paintTheme() {
     const b = $("#d5Theme"), d = isDark(); if (b) { b.setAttribute("aria-label", L(T.theme)); b.setAttribute("aria-pressed", d) }
   }
@@ -75,8 +79,8 @@ const D5 = (() => {
     $("#d5Month").classList.toggle("is-rain", !!rain);
     $("#d5MName").textContent = C.monthsLong()[mon];
     const vnSalt = !rain && typeof VnMap !== "undefined" && VnMap.saltCount ? VnMap.saltCount(mon) : null;
-    $("#d5MCount").textContent = rain ? rain.count : vnSalt || (n ? L(T.count)(n, t) : L(T.none));
-    $("#d5Range").value = mon; $("#d5Range").setAttribute("aria-label", L(T.month) + ": " + C.monthsLong()[mon]);
+    $("#d5MCount").textContent = rain ? rain.count : vnSalt != null ? vnSalt : n ? L(T.count)(n, t) : L(T.none);
+    $("#d5Range").value = mon; $("#d5Range").setAttribute("aria-label", L(T.month)); $("#d5Range").setAttribute("aria-valuetext", C.monthsLong()[mon]);
     $("#d5Ticks").innerHTML = C.months().map((x, i) => `<span class="${rain ? (rain.wet[i] ? "w" : "") : anySalt(i) ? "s" : ""}${i === mon ? " on" : ""}">${Prefs.lang === "en" ? x.charAt(0) : x.replace(/^Th/, "")}</span>`).join("");
     $("#d5Note").textContent = rain ? rain.note : L(T.est);
     const p = $("#d5Play"); p.textContent = timer ? L(T.stop) : L(T.play); p.setAttribute("aria-pressed", !!timer);

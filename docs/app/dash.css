@@ -254,8 +254,10 @@ p.s-sub { display:block }   /* a sentence with a bold label: flex squeezed the l
 .dv-delrow:hover, .dv-delrow:focus-visible { background:color-mix(in srgb, var(--risk) 14%, transparent) }
 .dv-shx { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:var(--r); border:1px solid var(--line-2); background:transparent; color:var(--ink); cursor:pointer }
 .dv-shx:hover, .dv-shx:focus-visible { border-color:var(--gold-ink) }
-.dv-shx-f { position:sticky; top:0; float:right; z-index:2; margin:0 0 4px 8px; background:var(--panel-solid) }
+.dv-shx-f { position:sticky; top:0; z-index:2; margin:0 0 -44px auto; background:var(--panel-solid) }   /* takes no room: a float narrowed the whole sheet under it */
+.dv-shx-f + * :is(h2, h3):first-child, .dv-shx-f + :is(h2, h3) { padding-right:52px; min-height:44px }
 .dv-setlang { margin-top:14px }
+.s-err { scroll-margin-bottom:96px }   /* clear of the bottom bar */
 
 /* ---------- Advanced view: job first, and the same month / colour / "this month" explanations as Simple ---------- */
 /* ======== today.css (merged) ======== */

@@ -828,7 +828,7 @@ ${sc != null ? `<p class="po-fit">${esc(t("poFit"))} <b>${esc(fitWord(sc))}</b> 
 <div class="po-act"><button type="button" class="ghost-btn" data-go="3">${esc(t("poOther"))}</button></div>` }
 $("#planWarn").hidden = !DATA.outlook.elnino; $("#planWarn").innerHTML = DATA.outlook.elnino ? esc(t("planElnino")) : "";
 $("#planSrc").hidden = !DATA.outlook.elnino; $("#planSrc").innerHTML = DATA.outlook.elnino ? t("srcWord") + cite(DATA.outlook.src) : "";
-$("#strip").innerHTML = Array.from({ length: 12 }, (_, i) => { const m = code(i)[0], d = new Date(now.getFullYear(), m0 + i), yr = !i || !d.getMonth();
+$("#strip").innerHTML = Array.from({ length: 12 }, (_, i) => { const m = code(i)[0], d = new Date(now.getFullYear(), m0 + i), yr = (!i && d.getMonth() !== 11) || !d.getMonth();   /* a first December sits next to January's year */
 return `<div><i class="m-${m}${isSalt(i) ? " salt" : ""}"></i><span class="${yr ? "yr" : ""}">${t("monthsLong")[d.getMonth()]}${yr ? `<br>${d.getFullYear()}` : ""}</span></div>` }).join("");
 $("#stripKey").innerHTML = t("stripKey").map((x, i) => `<span><i class="sk-${["R", "U", "S", "F", "salt"][i]}"></i>${esc(x)}</span>`).join("");
 const runs = [];
@@ -1287,10 +1287,10 @@ function planDocHTML() {
   return `<!doctype html><html lang="${lang}" data-theme="light"><head><meta charset="utf-8"><title>${esc(t("step5"))}</title>${links}
 <style>
 @page { size: A4; margin: 14mm }
-html, body { background: #fff !important; color: #15302A; height: auto; overflow: visible }
-body { margin: 0; padding: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact }
-.pd-head { border-bottom: 2px solid #15302A; padding-bottom: 8px; margin-bottom: 14px }
-.pd-head h1 { margin: 0; font-size: 18pt; line-height: 1.2 } .pd-head p { margin: 4px 0 0; font-size: 10pt; color: #44564F }
+html, body { background: #fff !important; color: #2B2016; height: auto; overflow: visible }
+body { margin: 0; padding: 0; font-family: var(--font); font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.pd-head { border-bottom: 2px solid #2B2016; padding-bottom: 8px; margin-bottom: 14px }
+.pd-head h1 { margin: 0; font-size: 18pt; line-height: 1.2 } .pd-head p { margin: 4px 0 0; font-size: 10pt; color: #55493C }
 .pd > * + * { margin-top: 12px }
 .pd, .pd * { animation: none !important; transition: none !important }
 .pd .s4-st { height: auto; min-height: 52px } .pd .s4-what, .pd .s4-act { white-space: normal }
@@ -1301,7 +1301,7 @@ body { margin: 0; padding: 0; font-family: "Be Vietnam Pro", system-ui, sans-ser
 .pd .pd-sub { margin: 8px 0 6px; font-weight: 700; font-size: 11pt }
 .pd-src { margin: 8px 0 0; padding: 0; list-style: none; font-size: 8.5pt; overflow-wrap: anywhere }
 .print-doc .pd .cite, .print-doc .pd .src, .print-doc .pd .s-src { display: revert !important }   /* sources show in the printed copy */
-.pd .disclaimer, .pd .copy4 { font-size: 8.5pt; color: #44564F }
+.pd .disclaimer, .pd .copy4 { font-size: 8.5pt; color: #55493C }
 </style></head><body class="${document.body.className.split(" ").filter(c => /^lang-/.test(c)).join(" ")} print-doc">
 <header class="pd-head"><h1>${esc(t("step5"))}</h1><p>${sub}</p></header><main id="v4" class="view on pd">${parts}${printSources(parts)}</main></body></html>`;
 }
@@ -1319,7 +1319,7 @@ async function printFile() {
   const msg = $("#shareMsg"), L = planLines(), e = x => String(x).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
   const body = L.map((x, i) => i === 0 ? `<h1>${e(x)}</h1>` : x === "" ? "" : x.startsWith("•") ? `<li>${e(x.slice(1).trim())}</li>` : `<p>${e(x)}</p>`).join("\n").replace(/(<li>[\s\S]*?<\/li>)(?![\s\S]*<li>)/, "$1</ul>").replace(/<li>/, "<ul><li>");
   const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(L[0])}</title>
-<style>body{font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#15302A;background:#fff}h1{font-size:24px}li{margin:6px 0}</style></head>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#2B2016;background:#fff}h1{font-size:24px}li{margin:6px 0}</style></head>
 <body>${body}<script>addEventListener("load",function(){setTimeout(function(){print()},300)})<\/script></body></html>`;
   try { await dlApi.save({ filename: (lang === "vi" ? "ke-hoach-12-thang" : "12-month-plan") + ".html", data: html }); msg.textContent = t("savedPrint") }
   catch (err) { if (err && err.code === "declined") return; try { window.print() } catch (e2) {} }
