@@ -24,6 +24,9 @@ Design: https://claude.ai/artifact/RRp6XVgXc6pryBsKnaaaFm (layout picked: curren
 ## Salt station records (22 Dec)
 - `research/salt-stations.md` lists the networks and where their records are. The irrigation institute's samples are in (Ngã Năm, Vĩnh Lợi, Giá Rai; `pipeline/fetch_institute.py`). The daily GitHub run reaches marinemekong.com and the Tiền Giang company (first run 23 Dec). The Tiền Giang report (`data/raw/tiengiang_water.json`) and the planning institute's samples (SIWRP, `pipeline/fetch_siwrp.py`) feed the commune salt cards. SIWRP's fetch failed on that first run: its index page came back to GitHub without the bulletin links it shows elsewhere (its newest samples are from May 2026).
 
+## Critique of 24 Dec: all 72 findings (Ken, 24 Dec)
+Plan and stages: `plans/2026-12-24-critique-fixes.md`. Stage 1 (one water answer) is done. Screen cuts wait for Ken's pick from the mocks.
+
 ## Critique 7 leftovers
 - B7: English descriptors inside Vietnamese evidence lines (not located yet).
 - Heading levels in the planner panels (not audited).

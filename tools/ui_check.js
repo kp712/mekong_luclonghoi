@@ -651,6 +651,30 @@ const CHECKS = [
     assert(await input.inputValue() === '' && (await out.innerText()).trim() === '', 'an old reading still shows');
     await page.goto('about:blank'); await page.goto(url + '#s=tran_de'); await page.locator('#dvSheet:not([hidden]) .s-water input').waitFor();   // behind a shared link too
   } },
+  // One water answer (critique 24 Dec F1, F3, F10): Today's card, jobs, chip, Season and My fields agree.
+  { name: 'one-water', async run({ page, url }) {
+    const J = { issued: '2027-02-10', url: 'https://example.invalid/b', measured: { from: '2027-02-01', to: '2027-02-10' }, forecast: { from: '2027-02-11', to: '2027-02-20', risk: 2 }, province: [],
+      areas: {}, stations: { 'Trần Đề': { max: 9, next: 10 } } };
+    await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: J }));
+    await page.clock.setFixedTime(new Date(2027, 1, 12, 9));
+    await home(page, url);
+    await page.evaluate(() => localStorage.setItem('mre-farm', JSON.stringify({ fields: [{ id: 'f1', name: 'Ruộng thử', site: 'tran_de', size: 1.5, seasons: ['R', 'R', 'R'], rot: 'rice3', now: { k: 'R', weeks: 6, choice: 'keep', at: Date.now() }, startAt: Date.now(), savedAt: Date.now() }], sel: 'f1' })));
+    const fields = async () => { await toMore(page, 'fields'); const t = await page.locator('.fl-it[data-dvf]').innerText(); await page.locator('[data-dvnav=dash]').click(); return t };
+    await page.reload(); await page.waitForSelector('.t-page .s-bul');
+    const face = page.locator('.t-page .s-face'), todo = page.locator('.t-page .t-todo'), warn = 'Nước đang mặn';
+    assert((await face.innerText()).includes('10,0‰') && (await face.innerText()).includes('dưới 1‰'), 'card: ' + await face.innerText());
+    assert((await todo.innerText()).includes(warn), 'a 10‰ bulletin gives no salt job: ' + await todo.innerText());
+    { const m = await fields(); assert(m.includes('Nước mặn'), 'My fields disagrees with the bulletin: ' + m) }
+    await page.locator('.t-page .s-water input').fill('0,5');   // the farmer's own water is fresh: every screen follows at once
+    assert((await face.innerText()).includes('0,5‰') && (await face.innerText()).includes('Bạn đo hôm nay'), 'own reading is not the headline: ' + await face.innerText());
+    assert(!(await todo.innerText()).includes(warn), 'the salt job stays after a fresh reading');
+    assert((await fields()).includes('Nước ngọt'), 'My fields ignores the own reading');
+    await page.clock.setFixedTime(new Date(2026, 11, 24, 9)); await page.unroute('**/data/salt_now.json');
+    await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: {} })); await page.reload(); await page.waitForSelector('.t-page .s-salt');
+    const t = await face.innerText(), mine = await fields();
+    assert(t.includes('Dưới 4‰') && t.includes('Tháng 1 thường khoảng'), 'usual card: ' + t);
+    assert(mine.includes('Dưới 4‰') && !mine.includes('Nước ngọt'), 'unknown water called fresh in My fields: ' + mine);
+  } },
   { name: 'layers', async run({ page, url }) {
     // 5 Jun 2026: inside the KTTV forecast period, the planting window, the SEAS5 run and the price month. 15 days after the forecast period the forecast must be gone.
     await page.clock.setFixedTime(new Date(2026, 5, 5, 9));
