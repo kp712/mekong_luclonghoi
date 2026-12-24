@@ -944,13 +944,17 @@ u.lang = lang === "vi" ? "vi-VN" : "en-US"; if (v) u.voice = v; u.rate = .95;
 u.onend = u.onerror = () => setRead(false); ss.speak(u); setRead(true);
 }
 /* listen aloud, card by card (part 8) */
-const markListen = () => $$("[data-listen]").forEach(b => { const on = b.dataset.listen === speaking; b.setAttribute("aria-pressed", on); const sp = b.querySelector("span"); if (sp) sp.textContent = t(on ? "listenStop" : "listen") });
+const markListen = () => $$("[data-listen],[data-say]").forEach(b => { const on = (b.dataset.listen || b.dataset.say) === speaking; b.setAttribute("aria-pressed", on); const sp = b.querySelector("span"); if (sp) sp.textContent = t(on ? "listenStop" : "listen") });
 function stopSpeak() { try { ss && ss.cancel() } catch (e) {} try { ttsApi && ttsApi.stop() } catch (e) {} speaking = null; markListen() }
 function listen(id) {
-if (speaking === id) return stopSpeak();
-stopSpeak();
 const c = cardsOf(V(site)).find(x => x.id === id), sc = ranked().find(x => x.c.id === id); if (!c) return;
 const text = [pick(c.name), pick(c.calendar), sc ? `${t("match")} ${num(Math.max(0, sc.s).toFixed(1))} ${t("of5")}` : "", ...whyLines(c)].filter(Boolean).join(". ");
+speak(id, text);
+}
+/* read a text aloud; a second tap on the same button stops it */
+function speak(id, text) {
+if (speaking === id) return stopSpeak();
+stopSpeak();
 const voice = ss && ss.getVoices().find(x => x.lang.toLowerCase().startsWith(lang));
 speaking = id; markListen();
 if (!voice && lang === "vi" && ttsApi) {
@@ -1488,7 +1492,7 @@ if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() 
 });
 
 /* ---------- start ---------- */
-window.App = { choose: id => chooseId(id), refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
+window.App = { speak, hush: stopSpeak, choose: id => chooseId(id), refresh: () => renderAll(), fieldId: () => fieldId, cur: () => cur, ranked, planId: () => planId, V, t, site: () => site, go, toast, mode: () => mode, weights: () => ({ ...w }), upCrop: () => upCrop, openPanel, closePanel, hasField: () => hasField(), example: () => exOn, askField: () => askField(),
   fields: () => fields(), removeField, planDoc: () => planDocHTML(), openField: id => openField(id), openFieldForm: (siteId, edit) => openFieldForm(siteId, edit), addField: (id, shown) => addField(id, shown), startAdd: on => { adding = on; if (on) fieldId = null } };
 function start() {
 buildExtras();
