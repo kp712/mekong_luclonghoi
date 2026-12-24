@@ -44,7 +44,7 @@ body:not(.dv-on) #dvPanel { display:none }
 .rb li.now { outline:2px solid var(--gold-ink); outline-offset:1px }
 .rb .mo { font-size:.875rem; font-weight:700; color:var(--ink-2) }
 .rb .sb { display:block; width:100%; height:6px; border-radius:0 0 4px 4px}
-.sb.ngot { background:var(--ok) } .sb.lo { background:var(--gold) } .sb.man { background:var(--risk) }
+.sb.none { background:var(--line-2) } .sb.ngot { background:var(--ok) } .sb.lo { background:var(--gold) } .sb.man { background:var(--risk) }
 .rb-key { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; font-size:.875rem; color:var(--ink-2) }
 .rb-key span { display:inline-flex; align-items:center; gap:4px }
 .rb-key i.sb { display:inline-block; width:16px; height:6px; border-radius:3px}
@@ -283,7 +283,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .a-mstrip button { position:relative; display:grid; justify-items:center; gap:3px; padding:7px 0 0; min-height:52px; border-radius:var(--r); background:var(--bg); color:var(--ink-2); border:1px solid transparent; overflow:hidden; transition:transform .15s var(--ease), background .15s }
 .a-mstrip button span { font-size:.875rem; font-weight:700 }
 .a-mstrip button i { align-self:end; width:100%; height:6px }
-.a-mstrip .lv-ngot i { background:var(--ok); height:4px } .a-mstrip .lv-lo i { background:var(--warn) } .a-mstrip .lv-man i { height:8px; background:repeating-linear-gradient(135deg, var(--risk) 0 3px, color-mix(in srgb, var(--risk) 45%, var(--panel-solid)) 3px 6px) }   /* level also shows as height and stripes, not colour alone */
+.a-mstrip .lv-none i { background:var(--line-2); height:4px } .a-mstrip .lv-ngot i { background:var(--ok); height:4px } .a-mstrip .lv-lo i { background:var(--warn) } .a-mstrip .lv-man i { height:8px; background:repeating-linear-gradient(135deg, var(--risk) 0 3px, color-mix(in srgb, var(--risk) 45%, var(--panel-solid)) 3px 6px) }   /* level also shows as height and stripes, not colour alone */
 .a-mstrip button.now::after { content:""; position:absolute; top:4px; right:4px; width:5px; height:5px; border-radius:50%; background:var(--gold) }
 .a-mstrip button.on { background:color-mix(in srgb, var(--straw) var(--sel-p), var(--bg)); border-color:var(--gold-ink); color:var(--ink); transform:translateY(-2px) }
 /* chart: month columns are buttons */
@@ -716,7 +716,6 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
 .ck-d b { font-size:1.0625rem; font-weight:700; line-height:1.25; font-variant-numeric:tabular-nums }
 .ck-sub { display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; font-size:.875rem; line-height:1.3; color:var(--ink-2); font-variant-numeric:tabular-nums }
 .ck-nw { white-space:nowrap }
-.ck-live { flex:none; width:8px; height:8px; border-radius:50%; background:var(--ok) }   /* a still dot beside the live clock; the pulse ring was a glow */
 .ck-tag { display:inline-flex; align-items:center; min-height:20px; padding:0 8px; border-radius:var(--r); background:var(--gold); color:#14110A; font-size:.875rem; font-weight:700 }
 .ck-reset { width:100%; justify-content:center; flex:none; display:inline-flex; align-items:center; gap:6px; min-height:var(--tap); padding:0 12px; white-space:nowrap; border-radius:var(--r); border:2px solid var(--ink); background:transparent; font-size:.875rem; font-weight:600; color:var(--ink) }
 .ck-reset .dv-i { color:var(--gold-ink) }
@@ -914,7 +913,7 @@ body.dv-on .dv-page { top:calc(var(--top-h) + var(--ck-h)); padding-bottom:calc(
   .nv-b:not([aria-disabled="true"]):hover { color:var(--straw) } .ck-hz button:hover { color:var(--ink) }
 }
 @media (prefers-reduced-motion:reduce) {
-  .ck-live { animation:none } .hx-fill, .hx-dot, .ck-flash, .ss-card, .nv-i { transition:none }
+  .hx-fill, .hx-dot, .ck-flash, .ss-card, .nv-i { transition:none }
 }
 /* toasts sit above the bottom bar */
 body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom, 0px)) }
@@ -1119,6 +1118,7 @@ body.dv-on .a-line .ax { font-size:14px } body.dv-on .a-gauge text { font-size:1
 .a-yrs-fold > .a-yrs, .a-yrs-fold > .a-duo { margin-top: 8px } .a-yrs-fold .y-top h3 { display: none }   /* the fold summary is the title */
 
 /* Critique 7 F2: "< 4‰" is a data floor, not a fresh reading: neutral card, no green */
+.s-face { display:grid; gap:6px }
 .s-salt.lv-none { background:var(--panel-solid) } .s-salt.lv-none .s-word { color:var(--ink) } .s-salt.lv-none .s-drop { color:var(--ink-2); background:color-mix(in srgb, var(--ink) 8%, transparent) }
 .a-mut.lv-none, .z-lvw.lv-none { color:var(--ink-2) }
 .t-stat.lv-none i { background:var(--ink-3) } .z-lv.lv-none { color:var(--ink-2); background:var(--panel-solid); box-shadow:inset 0 0 0 1px currentColor }

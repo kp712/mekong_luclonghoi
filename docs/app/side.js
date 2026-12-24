@@ -107,7 +107,7 @@ const Side = (() => {
     const c = C(), r = c.site(id), rain = Math.round(r.rain[m]), need = Math.round(r.et0[m]);
     const salty = r.salt.includes(m + 1), top = Math.max(rain, need, 1), mName = Prefs.lang === "vi" ? c.monthsLong()[m].toLowerCase() : c.monthsLong()[m];
     return `<div class="sd-hudh"><p class="sd-eyebrow">${esc(L(T.chosen))}</p><button type="button" class="sd-hudbtn" data-sd="hud" aria-expanded="${hudOpen}">${esc(L(hudOpen ? T.less : T.more))}</button></div>
-      <div class="sd-title"><h2 class="sd-h">${esc(c.short(r))}</h2><span class="sd-chip lv-${lvOf(r)}"><i class="sd-dot lv-${lvOf(r)}" aria-hidden="true"></i>${esc(lvName(r))}</span></div>
+      <div class="sd-title"><h2 class="sd-h">${esc(c.short(r))}</h2><span class="sd-chip lv-${lvOf(r)}"><i class="sd-dot lv-${lvOf(r)}" aria-hidden="true"></i>${esc(lvOf(r) === "unknown" ? lvName(r) : `${L({ vi: "Mùa khô", en: "Dry season" })}: ${lvName(r).toLowerCase()}`)}</span></div>
       <p class="sd-mon"><b>${esc(c.monthsLong()[m])}</b><span>${esc(L(T.monHint))}</span></p>
       <dl class="sd-stats">
         <div class="sd-stat sd-rain"><dt>${esc(L(T.rain).replace("{m}", mName))}</dt>
