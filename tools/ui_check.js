@@ -1026,6 +1026,36 @@ const CHECKS = [
     assert(ratio(...tag) >= 4.5, `the printed "this month" tag is ${ratio(...tag).toFixed(2)}:1`);
     await doc.close();
   } },
+  { name: 'sheet-past', async run({ page, url }) {   // audit 24 Dec 35: a season-sheet link opened after that season says so
+    await page.clock.setFixedTime(new Date(2027, 8, 15, 9));
+    await page.goto(url + '#ht=VNM.034.009~rice2~rice3'); await page.waitForSelector('#toast.show, #toast:not(:empty)', { timeout: 20000 });
+    assert((await page.locator('#toast').innerText()).includes('đã qua'), 'no word that the season is over: ' + await page.locator('#toast').innerText());
+    await page.waitForSelector('#dvSheet .dv-salt, #dvSheet .s-salt', { timeout: 10000 });
+    assert.strictEqual(await page.locator('#dvSheet .paper-frame').count(), 0, 'last season\'s sheet still opens');
+  } },
+  { name: 'usual-salt-words', async run({ page, url }) {   // audit 24 Dec 34: an estimate is not told as a fact
+    await page.clock.setFixedTime(new Date(2027, 2, 15, 9));
+    await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: {} }));
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    const jobs = await page.locator('.t-page .t-todo').innerText();
+    assert(!jobs.includes('Nước đang mặn') && jobs.includes('Tháng này thường mặn'), 'the usual figure is told as today\'s water: ' + jobs);
+  } },
+  { name: 'hardening', async run({ page, url }) {   // audit 24 Dec 36, 37: a content policy nothing breaks, broken saved data starts fresh, an icon, a pull down closes a sheet
+    await page.addInitScript(() => { window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI)); });
+    await home(page, url);
+    assert.strictEqual(await page.locator('meta[http-equiv="Content-Security-Policy"]').count(), 1, 'no content policy');
+    assert.strictEqual(await page.locator('link[rel=icon]').count(), 1, 'no tab icon: the browser asks for /favicon.ico');
+    await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    await toMore(page, 'fields'); await page.locator('[data-dv=nownow]').first().click(); await page.waitForSelector('#dvSheet.on'); await page.waitForTimeout(400);
+    const g = await page.locator('#dvSheet .dv-grab').boundingBox();
+    await page.mouse.move(g.x + g.width / 2, g.y + 2); await page.mouse.down(); await page.mouse.move(g.x + g.width / 2, g.y + 140, { steps: 5 }); await page.mouse.up();
+    await page.waitForSelector('#dvSheet', { state: 'hidden', timeout: 3000 });
+    await page.goto(url + '#vietnam'); await page.reload(); await page.waitForSelector('#d5Month', { state: 'visible' }); await page.waitForTimeout(1500);
+    assert.deepStrictEqual(await page.evaluate(() => window.__csp), [], 'the policy blocks part of the app');
+    await page.evaluate(() => { localStorage.setItem('mre-farm', '{"fields":[null,{"id":"x"}]}'); localStorage.setItem('mre-communes', '{"a":1}'); });
+    await page.goto(url + '?c=1');
+    await page.waitForSelector('.dv-welcome', { state: 'attached', timeout: 10000 });
+  } },
   { name: 'sheet-zero', async run({ page, url }) {   // audit 24 Dec 6: a month with no reported salt reads under 4‰, never 0‰
     await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+07:00'));
     await home(page, `${url}#ht=VNM.034.011~rice3~rice2~rice_shrimp`); await page.locator('.paper-frame').waitFor({ state: 'visible' });

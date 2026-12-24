@@ -1661,6 +1661,42 @@ def test_salt_card_js():
     assert "3.1‰" not in on["share"]["en"] and r["summer"]["state"] == "older", r
 
 
+def test_bulletin_fresh_expires():
+    """A bulletin under 1‰ is water now for 7 days, like a sample; a salty one for 14, and a forecast figure is headed as one (audit 24 Dec 35)."""
+    js = r"""
+    const real = JSON.parse(fs.readFileSync(root + "/data/salt_now.json", "utf8"));
+    const J = { ...real, issued: "2027-02-10", measured: { from: "2027-02-01", to: "2027-02-10" }, forecast: { from: "2027-02-11", to: "2027-02-20" }, samples: {}, paper: {}, province: [], week: null,
+      areas: { tran_de: { station: "X", en: "r", vi: "s", km: 1, max: 0.4, next: 0.5 }, long_phu: { station: "X", en: "r", vi: "s", km: 1, max: 3, next: 4.5 } } };
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
+    const at = (id, d) => ctx.Ahead.now(id, new Date(2027, 1, d));
+    console.log(JSON.stringify({ fresh7: at("tran_de", 27), fresh8: at("tran_de", 28), salty: at("long_phu", 28) }));
+    """
+    r = node_eval(js)
+    assert r["fresh7"]["state"] == "on" and r["fresh8"]["state"] == "old" and "v" not in r["fresh8"], r
+    assert r["salty"]["state"] == "on" and r["salty"]["head"]["en"] == "Bulletin salt forecast", r
+
+
+def test_salt_values_in_range():
+    """Scraped salt figures reach the app only through this test (data.yml merges on it): a parsing slip such as 400‰ stops the refresh (audit 24 Dec 36)."""
+    def bad(x, path=""):
+        if isinstance(x, dict):
+            return [b for k, v in x.items() for b in ([f"{path}.{k}={v}"] if k in ("ppt", "station_ppt", "max_ppt", "max", "next") and isinstance(v, (int, float)) and not 0 <= v <= 40 else bad(v, f"{path}.{k}"))]
+        return [b for i, v in enumerate(x) for b in bad(v, f"{path}[{i}]")] if isinstance(x, list) else []
+
+    assert bad({"samples": {"a": {"ppt": 400}}, "areas": [{"next": -1}]}) == [".samples.a.ppt=400", ".areas[0].next=-1"]  # the check itself
+    data = build.ROOT / "docs" / "data"
+    assert not bad(json.loads((data / "salt_now.json").read_text(encoding="utf-8")))
+    assert not bad([s["salinity"] for s in json.loads((data / "sites.json").read_text(encoding="utf-8"))["sites"]])
+
+
+def test_content_policy_allows_the_counter():
+    """index.html's policy blocks any outside address it does not name: the day countUrl is set, the counter must be in img-src."""
+    docs = build.ROOT / "docs"
+    url = re.search(r'countUrl: "([^"]*)"', (docs / "app" / "prefs.js").read_text(encoding="utf-8")).group(1)
+    img = re.search(r'Content-Security-Policy"[^>]*img-src ([^;]*);', (docs / "index.html").read_text(encoding="utf-8")).group(1)
+    assert not url or "/".join(url.split("/")[:3]) in img.split(), url + " is not in img-src"
+
+
 def test_week_forecast():
     """The institute's weekly forecast: only for a commune with no station, and the card only from its issue date to its last day, where no current reading speaks."""
     f = json.loads((build.HERE / "siwrr_forecast.json").read_text(encoding="utf-8"))
@@ -1777,7 +1813,7 @@ def test_seasonal_outlook():
     r = node_eval(js)
     assert r["on"] and r["dec"] and r["last"] and r["jan"] and not r["end"] and not r["old"] and not r["pt"], r  # 45 days from 1 Nov is 16 Dec: hidden from 17 Dec
     assert r["on"]["en"].startswith("Rain outlook, Nov near normal; Dec drier; Jan wetter. ECMWF SEAS5 via Open-Meteo, not bias-corrected, run of 1 Nov 2026, the start of the first forecast month.") and "Feb" not in r["on"]["en"].split(".")[0] and "mm" not in r["on"]["en"].split()
-    assert r["on"]["vi"].startswith("D\u1ef1 b\u00e1o m\u01b0a: th\u00e1ng 11 g\u1ea7n m\u1ee9c th\u01b0\u1eddng l\u1ec7; th\u00e1ng 12 m\u01b0a \u00edt h\u01a1n th\u01b0\u1eddng l\u1ec7;") and "l\u1ea7n ch\u1ea1y ng\u00e0y 1/11/2026" in r["on"]["vi"]
+    assert r["on"]["vi"].startswith("D\u1ef1 b\u00e1o m\u01b0a: th\u00e1ng 11 g\u1ea7n m\u1ee9c th\u01b0\u1eddng l\u1ec7; th\u00e1ng 12 m\u01b0a \u00edt h\u01a1n th\u01b0\u1eddng l\u1ec7;") and "t\u00ednh ng\u00e0y 1/11/2026" in r["on"]["vi"]
     assert not r["dec"]["en"].startswith("Rain outlook, Nov") and r["dec"]["en"].startswith("Rain outlook, Dec")  # November is over
 
 
@@ -1820,8 +1856,8 @@ def test_rice_price():
     assert o["on"]["en"] == ("Rice price (B\u1ea1c Li\u00eau wholesale, FAO/VFA, Nov 2026): $0.48/kg (milled, 5% broken), 13.7% above its 2020\u201326 median (83 months). "
                              "Profit figures are fixed published medians; they do not move with this price."), o["on"]["en"]
     assert o["sh"]["en"] == "Rice price (milled, wholesale, FAO/VFA, Nov 2026): $0.48/kg, +13.7% vs 2020\u201326 median", o["sh"]
-    assert o["sh"]["vi"] == "Gi\u00e1 g\u1ea1o (g\u1ea1o xay x\u00e1t, b\u00e1n bu\u00f4n, FAO/VFA, th\u00e1ng 11/2026): 12.000 \u0111\u1ed3ng/kg, +13,7% so v\u1edbi trung v\u1ecb 2020\u201326", o["sh"]
-    assert o["on"]["vi"].startswith("Gi\u00e1 g\u1ea1o (b\u00e1n bu\u00f4n B\u1ea1c Li\u00eau, FAO/VFA, th\u00e1ng 11/2026): 12.000 \u0111\u1ed3ng/kg (g\u1ea1o 5% t\u1ea5m), 13,7% cao h\u01a1n trung v\u1ecb 2020\u201326 (83 th\u00e1ng).")
+    assert o["sh"]["vi"] == "Gi\u00e1 g\u1ea1o (g\u1ea1o xay x\u00e1t, b\u00e1n bu\u00f4n, FAO/VFA, th\u00e1ng 11/2026): 12.000 \u0111\u1ed3ng/kg, +13,7% so v\u1edbi m\u1ee9c th\u01b0\u1eddng 2020\u201326", o["sh"]
+    assert o["on"]["vi"].startswith("Gi\u00e1 g\u1ea1o (b\u00e1n bu\u00f4n B\u1ea1c Li\u00eau, FAO/VFA, th\u00e1ng 11/2026): 12.000 \u0111\u1ed3ng/kg (g\u1ea1o 5% t\u1ea5m), 13,7% cao h\u01a1n m\u1ee9c th\u01b0\u1eddng 2020\u201326 (83 th\u00e1ng).")
     assert "$0.37/kg" in o["dn"]["en"] and "9,235 \u20ab/kg" in o["nofx"]["en"] and "4.3% below" in o["dn"]["en"] and "9.235 \u0111\u1ed3ng/kg" in o["dn"]["vi"] and "4,3% th\u1ea5p h\u01a1n" in o["dn"]["vi"], o["dn"]
 
 

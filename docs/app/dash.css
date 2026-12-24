@@ -7,8 +7,7 @@ body.dv-on #hoverCard,
 body.dv-on #steps,
 body.dv-on #home,
 body.dv-on #areaDock,
-body.dv-on #sheetPlan,
-body.dv-on .vn-key{ display:none !important }   /* the Delta-map legend sits over the clock bar at 320-360 px */
+body.dv-on .vn-key { display:none !important }   /* the Delta-map legend sits over the clock bar at 320-360 px */
 body:not(.dv-on) #dvPanel { display:none }
 
 .dv-page :focus-visible, .dv-sheet :focus-visible { outline:2px solid var(--water); outline-offset:2px }
@@ -45,7 +44,8 @@ body:not(.dv-on) #dvPanel { display:none }
 .dv-sh { position:absolute; left:0; right:0; bottom:0; max-height:88dvh; overflow:auto; padding:8px 18px calc(20px + env(safe-area-inset-bottom)); border-radius:var(--r) var(--r) 0 0;
   background:var(--panel-solid); border:1px solid var(--line-2); color:var(--ink); font-family:var(--font); transform:translateY(100%); transition:transform .24s var(--ease) }
 .dv-sheet.on .dv-scrim { opacity:1 } .dv-sheet.on .dv-sh { transform:none }
-.dv-grab { width:40px; height:4px; border-radius:2px; background:var(--line-2); margin:4px auto 12px }
+.dv-grab { width:40px; height:4px; border-radius:2px; background:var(--line-2); margin:4px auto 12px; position:relative; flex:none; touch-action:none }
+.dv-grab::before { content:""; position:absolute; inset:-12px -60px }   /* room for a thumb */
 .dv-sh h2 { margin:0 0 8px; font-size:1.25rem; font-weight:700 }
 .dv-sh > div > * + * { margin-top:12px }
 @media (min-width:761px) { .dv-sh { left:50%; right:auto; top:50%; bottom:auto; width:min(560px, 92vw); border-radius:var(--r); transform:translate(-50%, -46%); opacity:0; transition:transform .2s var(--ease), opacity .2s }
@@ -66,7 +66,7 @@ body:not(.dv-on) #dvPanel { display:none }
 @media (min-width:761px) { body.drawer-full #drawer .d-foot.has-save { grid-template-columns:minmax(7.5rem, auto) 1fr minmax(260px, auto) } body.drawer-full #drawer .d-foot.has-save .dv-savefield { grid-column:auto; order:0 } }
 /* back to the dashboard from the map flow */
 .dv-backmap { position:fixed; z-index:40; left:20px; top:calc(var(--top-h) + 16px); display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px;
-  border-radius:var(--r); background:var(--gold); color:#14110A; font:600 .9375rem var(--font); box-shadow:none; cursor:pointer }
+  border-radius:var(--r); background:var(--gold); color:var(--on-gold); font:600 .9375rem var(--font); box-shadow:none; cursor:pointer }
 
 /* phone: the panel is a bottom sheet over the map */
 @media (max-width:760px) {
@@ -235,7 +235,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
     border-radius:0; background:var(--panel); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); color:var(--ink);
     border-bottom:1px solid var(--line-2); box-shadow:none}
   .dv-backmap:focus-visible { outline-offset:-3px; outline-color:var(--gold-ink) }
-  .dv-backmap .bm-ic { flex:none; width:40px; height:40px; border-radius:var(--r); border:2px solid var(--ink); align-items:center; justify-content:center; background:var(--gold); color:#14110A;
+  .dv-backmap .bm-ic { flex:none; width:40px; height:40px; border-radius:var(--r); border:2px solid var(--ink); align-items:center; justify-content:center; background:var(--gold); color:var(--on-gold);
     box-shadow:none; transition:transform .18s var(--ease) }
   .dv-backmap:active .bm-ic { transform:translateX(-3px) scale(.96) }
   .dv-backmap .bm-tx { display:flex; flex-direction:column; min-width:0; gap:2px; line-height:1.25 }
@@ -338,7 +338,7 @@ body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px 
 .ss-dot { position:relative; z-index:1; display:grid; place-items:center; width:40px; height:40px; margin-top:8px; border-radius:50%; background:var(--panel-solid); border:2px solid var(--line-2); color:var(--ink-2) }
 .ss-st.ssk-R .ss-dot { color:var(--rice) } .ss-st.ssk-S .ss-dot { color:var(--water) } .ss-st.ssk-U .ss-dot { color:var(--gold-ink) }
 .ss-st.st-done .ss-dot { background:var(--ok); border-color:var(--ok); color:var(--on-status) }
-.ss-st.st-now .ss-dot { background:var(--gold); border-color:var(--gold-ink); color:#14110A; box-shadow:none}
+.ss-st.st-now .ss-dot { background:var(--gold); border-color:var(--gold-ink); color:var(--on-gold); box-shadow:none}
 .ss-card { display:grid; gap:4px; width:100%; padding:14px 16px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); text-align:left; transition:border-color .15s var(--ease), transform .12s var(--ease) }
 .ss-card:active { transform:scale(.99) }
 @media (max-width:760px) {
@@ -349,7 +349,7 @@ body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px 
 .ss-st.st-done .ss-card { background:var(--bg-2) }
 .ss-l1 { display:flex; align-items:center; justify-content:space-between; gap:10px } .ss-l1 b { font-size:1.0625rem; line-height:1.35 }
 .ss-tag { flex:none; font-size:.875rem; font-weight:700; padding:3px 10px; border-radius:var(--r); background:var(--bg-2); color:var(--ink-2) }
-.ss-st.st-now .ss-tag { background:var(--gold); color:#14110A } .ss-st.st-done .ss-tag { background:var(--panel-solid) }
+.ss-st.st-now .ss-tag { background:var(--gold); color:var(--on-gold) } .ss-st.st-done .ss-tag { background:var(--panel-solid) }
 .ss-when { font-size:.9375rem; font-weight:600; color:var(--ink-2); font-variant-numeric:tabular-nums } .ss-det { font-size:.875rem; color:var(--ink-2) }
 .ss-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px } .ss-tags em { display:inline-flex; align-items:center; gap:4px; font-style:normal; font-size:.875rem; font-weight:600; padding:3px 10px; border-radius:var(--r)}
 .ss-tags .late { background:var(--gold-soft); color:var(--gold-ink) } .ss-tags .salt { background:var(--panel-solid); border:1px solid color-mix(in srgb, var(--risk) 55%, transparent); color:var(--risk) }   /* paper under red, never the straw ground */
@@ -469,9 +469,9 @@ body.dv-on .s-drop { border-radius:var(--r) }
 /* tiles share the row evenly, so a missing tile never leaves an empty slot */
 /* rice drawing: soft back row for depth, grainy drooping panicles */
 /* smooth press feedback on everything tappable in the dashboard */
-body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit) { transition:transform .16s cubic-bezier(.2,.8,.2,1), background-color .16s, border-color .16s }
-body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit):active { transform:translateY(2px) }
-@media (prefers-reduced-motion:reduce) { body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit) { transition:none } }
+body.dv-on .dv-page :is(.btn, .ss-card, .fl-it, .nw-k, .nw-o) { transition:transform .16s cubic-bezier(.2,.8,.2,1), background-color .16s, border-color .16s }
+body.dv-on .dv-page :is(.btn, .ss-card, .fl-it, .nw-k, .nw-o):active { transform:translateY(2px) }
+@media (prefers-reduced-motion:reduce) { body.dv-on .dv-page :is(.btn, .ss-card, .fl-it, .nw-k, .nw-o) { transition:none } }
 /* field chip: the badge sits inside the outline, with the name right next to it */
 
 /* ---------- pests this month ---------- */   /* where "High" starts (67%, pestLv) */
@@ -492,8 +492,8 @@ body.dv-on .a-src { font-size:.875rem }
   @keyframes nvTick { from { transform:scaleX(0) } }
 }
 
-/* ---------- top bar: the wordmark and the language switch. Map, tools, theme and settings live in More (their buttons stay in the DOM so the code that wires them still works) ---------- */
-#topbar #hubBtn, #topbar #vnBtn, #topbar #d5Theme, #topbar #gearBtn { display:none }
+/* ---------- top bar: the wordmark and the language switch. Settings lives in More (the button stays in the DOM: More clicks it) ---------- */
+#topbar #gearBtn { display:none }
 /* Today: the details fold holds the cards that do not answer "what now" */   /* the fold summary is the title */
 
 /* Critique 7 F2: "< 4‰" is a data floor, not a fresh reading: neutral card, no green */

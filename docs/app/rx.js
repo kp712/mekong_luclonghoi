@@ -67,39 +67,12 @@ const Core = (() => {
   const site = (id) => sites().find((x) => x.id === id) || sites()[0];
   const setYear = (y) => { year = y; };
   const YEAR = { typical: { vi: "Năm bình thường", en: "Typical year" }, elnino: { vi: "Năm El Niño", en: "El Niño year" } };
-  /* stylised area map (coast outline from Draft 3/4, not a survey line) with the 5 pins */
-  const LAND = [[105.40,9.91],[105.84,9.91],[105.93,9.81],[106.05,9.72],[106.17,9.64],[106.27,9.56],[106.33,9.50],[106.30,9.45],[106.22,9.41],[106.12,9.36],[106.03,9.31],[105.93,9.27],[105.82,9.23],[105.70,9.20],[105.58,9.18],[105.40,9.17]];
-  const RIVER = [[105.86,9.95],[105.955,9.84],[106.06,9.755],[106.175,9.672],[106.28,9.595],[106.40,9.53]];
-  function mapSVG(selId, opt = {}) {
-    const W = 340, H = 250, x = (lon) => (lon - 105.38) / (106.42 - 105.38) * W, y = (lat) => (9.97 - lat) / (9.97 - 9.12) * H;
-    const P = (a) => a.map((p) => x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1)).join(" ");
-    const col = { high: "var(--salt)", medium: "var(--rice)", low: "var(--upland)" };
-    const pins = sites().map((s) => {
-      const on = s.id === selId, cx = x(s.lon), cy = y(s.lat), lx = cx + (s.lon > 106.1 ? -10 : 10);
-      return `<g class="mp" data-site="${s.id}" role="button" tabindex="0" aria-label="${esc(L(s.name))}" aria-pressed="${on}" style="cursor:pointer">
-        <circle cx="${cx}" cy="${cy}" r="22" fill="transparent"/>
-        <circle cx="${cx}" cy="${cy}" r="${on ? 16 : 11}" fill="${col[s.level]}" opacity="${on ? .28 : .18}"/>
-        <circle cx="${cx}" cy="${cy}" r="${on ? 7 : 5.5}" fill="${col[s.level]}" stroke="var(--card)" stroke-width="2"/>
-        <text x="${lx}" y="${cy + 4}" text-anchor="${s.lon > 106.1 ? "end" : "start"}" font-size="12.5" font-weight="${on ? 700 : 500}" fill="var(--ink)" font-family="inherit">${esc(short(s))}</text></g>`;
-    }).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" class="amap" role="group" aria-label="${Prefs.lang === "vi" ? "Bản đồ xã" : "Area map"}">
-      <rect width="${W}" height="${H}" fill="var(--sea, var(--bg))"/>
-      <polygon points="${P(LAND)}" fill="var(--land, var(--card))" stroke="var(--line)" stroke-width="1"/>
-      <polyline points="${P(RIVER)}" fill="none" stroke="var(--rain)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-      ${opt.noPins ? "" : pins}</svg>`;
-  }
   return {
     L, KEYS, UI, CODE, codeOf, resFor, blocks,
-    sites, site, setYear, get year() { return year; }, YEAR, mapSVG,
+    sites, site, setYear, get year() { return year; }, YEAR,
     months: () => MONTHS[Prefs.lang], monthsLong: () => MONTHS_LONG[Prefs.lang], scoreOf, rank, fmt, short, saltRange, esc
   };
 })();
-/* keyboard for the SVG map pins (role=button) */
-document.addEventListener("keydown", (e) => {
-  const g = e.target.closest && e.target.closest(".mp");
-  if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
-});
-
 /* =====================================================================
    Prediction model (see the report "Mekong Farmer Decisions and Prediction Model").
    1 salt in the field per month: station dry-season peak P in the middle salt months, P/2 in the first

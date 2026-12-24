@@ -20,7 +20,7 @@ const D5 = (() => {
     grow: { vi: "Trồng", en: "Growing" }, salty: { vi: "Mặn", en: "Salt" }, yes: { vi: "Có", en: "Yes" }, no: { vi: "Dưới 4‰", en: "Under 4‰" },
     rain: { vi: "Mưa", en: "Rain" }, need: { vi: "cây cần", en: "crop needs" },
     pred: { vi: "Dự báo cho ruộng của bạn", en: "Forecast for your field" },
-    theme: { vi: "Đổi nền sáng / tối", en: "Switch light / dark" }, light: { vi: "Nền sáng", en: "Light" }, dark: { vi: "Nền tối", en: "Dark" }
+    light: { vi: "Nền sáng", en: "Light" }, dark: { vi: "Nền tối", en: "Dark" }
   };
   const L = (o) => o[Prefs.lang] || o.en;
   const COL = { R: "var(--rice)", U: "var(--upland)", S: "var(--shrimp)", "-": "var(--rest)" };
@@ -33,21 +33,10 @@ const D5 = (() => {
   const root = document.documentElement;
   const getT = () => Prefs.get("mre-theme");
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  function themeBtn() {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "icon-btn"; b.id = "d5Theme";
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
-    b.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; Prefs.set("mre-theme", t); paintTheme(); });
-    const tools = $("#topbar .tools"); tools && tools.insertBefore(b, $(".set-wrap", tools));
-  }
   /* the phone's status bar follows the theme chosen in the app, not only the phone's own (audit 24 Dec 31) */
   const metas = [...document.querySelectorAll('meta[name="theme-color"]')], barWas = metas.map((m) => m.content);
   const paintBar = () => metas.forEach((m, i) => { const t = root.dataset.theme; m.content = t ? barWas[t === "dark" ? 1 : 0] : barWas[i]; });
   new MutationObserver(paintBar).observe(root, { attributes: true, attributeFilter: ["data-theme"] }); paintBar();
-  function paintTheme() {
-    const b = $("#d5Theme"), d = isDark(); if (b) { b.setAttribute("aria-label", L(T.theme)); b.setAttribute("aria-pressed", d) }
-  }
-
   /* ---------- month slider (concept D) ---------- */
   function slider() {
     const el = document.createElement("div");
@@ -150,7 +139,7 @@ const D5 = (() => {
   /* ---------- hooks called by app.js ---------- */
   function area() {
     if (!window.App) return;
-    sync(); paintTheme(); if ($("#d5Range")) paintSlider();
+    sync(); if ($("#d5Range")) paintSlider();
     typeof Side !== "undefined" && Side.render && Side.render();   /* left info panel on the map page (side.js) */
     const s = App.site(), el = host("d5W1", $("#areaFold > summary"));
     /* step 1 is about rain and salt: no rotation score wheel before the farmer has a field */
@@ -175,7 +164,7 @@ const D5 = (() => {
 
   function start() {
     const t = getT(); if (t === "light" || t === "dark") root.dataset.theme = t;
-    themeBtn(); slider(); sync(); paintSlider(); paintTheme();
+    slider(); sync(); paintSlider();
     if (App.site()) area();
   }
   if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(start); else start();
