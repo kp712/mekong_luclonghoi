@@ -1,4 +1,5 @@
-# On every pull request: catch undefined names (pyflakes) and run the self-checks. ui_check needs a browser and is run by hand.
+# On every pull request: catch undefined names (pyflakes), run the self-checks, run them again as if next January's
+# salt bulletin had arrived, and run the phone checks in a real browser.
 name: ci
 on:
   pull_request:
@@ -16,3 +17,23 @@ jobs:
       - run: pip install pyflakes pdfplumber tifffile imagecodecs numpy openpyxl
       - run: python3 -m pyflakes pipeline
       - run: python3 pipeline/test_build.py
+  next-season:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pdfplumber tifffile imagecodecs numpy openpyxl
+      - run: python3 pipeline/sim_next_season.py && python3 pipeline/build.py && python3 pipeline/test_build.py
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: LEAFLET_JS="$PWD/docs/app/leaflet.min.js" node tools/ui_check.js

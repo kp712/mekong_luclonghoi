@@ -224,7 +224,7 @@ const fitWord = s => t(s >= 4 ? "fit4" : s >= 3 ? "fit3" : s >= 2 ? "fit2" : "fi
 /* ---------- part 18: Simple view key steps, short (verbatim) ---------- */
 const SHORT = {
 rice: { seed: ["70–80 kg/ha certified seed", "70–80 kg/ha giống xác nhận"],
-fert: ["N 90–100 · P 30–40 · K 30–40 kg/ha; less N in summer–autumn and autumn–winter", "Đạm (N) 90–100 · lân (P2O5) 30–40 · kali (K2O) 30–40 kg/ha; giảm đạm ở vụ hè thu, thu đông"],
+fert: ["N 90–100 · P2O5 30–40 · K2O 30–40 kg/ha; less N in summer–autumn and autumn–winter", "Đạm (N) 90–100 · lân (P2O5) 30–40 · kali (K2O) 30–40 kg/ha; giảm đạm ở vụ hè thu, thu đông"],
 steps: [["Level the field; drain it before sowing.", "San phẳng ruộng; rút nước trước khi sạ."],
 ["Fertilise before sowing, then top-dress 3 times.", "Bón lót trước khi sạ, rồi bón thúc 3 lần."],
 ["Let the field dry out at least twice while it grows.", "Để ruộng khô ít nhất 2 lần khi lúa phát triển."],
@@ -234,7 +234,7 @@ steps: [["Finish shrimp by the end of July; wash out the salt with rain.", "Thu 
 ["Spread lime; sow only when field water salt is below 2‰.", "Rải vôi; chỉ sạ khi độ mặn nước ruộng dưới 2‰ (phần ngàn)."],
 ["Use salt-tolerant seed such as ST24 or ST25.", "Dùng giống chịu mặn như ST24, ST25."],
 ["Keep water in the field all season.", "Giữ nước trong ruộng suốt vụ."]] },
-mungbean: { seed: ["30 kg/ha", "30 kg/ha"], fert: ["N 46 · P 66 · K 72 kg/ha", "Đạm (N) 46 · lân (P2O5) 66 · kali (K2O) 72 kg/ha"],
+mungbean: { seed: ["30 kg/ha", "30 kg/ha"], fert: ["N 46 · P2O5 66 · K2O 72 kg/ha", "Đạm (N) 46 · lân (P2O5) 66 · kali (K2O) 72 kg/ha"],
 steps: [["Raise beds with drains: no standing water.", "Lên liếp có rãnh thoát: không để đọng nước."],
 ["Sow in rows, 2–3 seeds per hole.", "Gieo theo hàng, 2–3 hạt mỗi lỗ."],
 ["Top-dress twice, at about 2 and 4 weeks.", "Bón thúc 2 lần, khoảng 2 và 4 tuần sau gieo."],
@@ -244,7 +244,7 @@ steps: [["Make wide beds with drains; add lime and mulch film.", "Lên liếp r�
 ["Start seed in pots; transplant at 2 leaves.", "Ươm hạt trong bầu; trồng khi có 2 lá thật."],
 ["Top-dress 3 times; keep one fruit per vine.", "Bón thúc 3 lần; mỗi dây để 1 trái."],
 ["Water less 1 week before harvest; pick about 4 weeks after pollination.", "Giảm tưới 1 tuần trước thu; hái khoảng 4 tuần sau thụ phấn."]] },
-maize: { seed: ["18 kg/ha hybrid seed", "18 kg/ha giống lai"], fert: ["N 160 · P 80 · K 85 kg/ha, plus organic", "Đạm (N) 160 · lân (P2O5) 80 · kali (K2O) 85 kg/ha, thêm phân hữu cơ"],
+maize: { seed: ["18 kg/ha hybrid seed", "18 kg/ha giống lai"], fert: ["N 160 · P2O5 80 · K2O 85 kg/ha, plus organic", "Đạm (N) 160 · lân (P2O5) 80 · kali (K2O) 85 kg/ha, thêm phân hữu cơ"],
 steps: [["Leave rice straw as mulch; dig drain furrows.", "Để rơm phủ đất; đào rãnh thoát nước."],
 ["Rows 60–65 cm apart, plants 22–24 cm apart.", "Hàng cách 60–65 cm, cây cách 22–24 cm."],
 ["Fertilise at planting, then at 5–6 and 10–11 leaves.", "Bón lót khi trồng, rồi bón ở 5–6 lá và 10–11 lá."],
@@ -259,14 +259,14 @@ steps: [["Dry the platform and clean out the canals.", "Phơi trảng, sên vét
 
 /* ---------- about this app ---------- */
 const ABOUT = {
-en: [["What it is", "A phone-first tool for rice farmers on the Mekong Delta coast (Sóc Trăng, Bạc Liêu, Trà Vinh). It compares the farmer's current rotation with local alternatives (rice–shrimp, rice with a dry-season upland crop, salt-tolerant rice with a rest), ranks them by what the farmer cares about, and turns the chosen one into a 12-month plan. English and Vietnamese."],
+en: [["What it is", "A phone-first tool for Mekong Delta rice farmers and extension officers. It shows how salty the water usually is in each commune, compares the farmer's current rotation with local alternatives (rice–shrimp, rice with a dry-season upland crop, salt-tolerant rice with a rest), ranks them by what the farmer cares about, and turns the chosen one into a 12-month plan. English and Vietnamese."],
 ["Data in the app", "Rain: CHIRPS v3.0 monthly (Climate Hazards Center, UC Santa Barbara; satellite and rain-gauge estimate, ~5 km; averages run from Dec 2000 to the latest whole Dec–Nov season). NASA GPM IMERG is used only to cross-check it. Water demand (ET₀): FAO-56 reference evapotranspiration computed by Open-Meteo from ERA5 (Copernicus / ECMWF). Field greenness and crops per year: NASA MODIS NDVI (MOD13Q1, 250 m) through NASA AppEEARS. Heat days: ERA5-Land daily maximum. The 7-day strip in the month panel reads Open-Meteo's forecast API (past 7 days) live."],
-["Other data", "El Niño seasons and forecast: NOAA's Relative Oceanic Niño Index (RONI) and CPC outlook. Topsoil: SoilGrids 2.0 (ISRIC, not NASA). Salt: an estimate from provincial river-station records and public reports. Satellites cannot measure salt in rice fields. The 7-day rain forecast on the dashboard: Open-Meteo (not NASA). Seasonal rain outlook for the Sóc Trăng areas: ECMWF SEAS5 seasonal forecast via Open-Meteo, not bias-corrected. Salt forecast: the 10-day KTTV bulletin (National Center for Hydro-Meteorological Forecasting). Official planting windows: Cục Trồng trọt và Bảo vệ thực vật (Ministry of Agriculture and Environment). Rice price: FAO FPMA, republishing the Vietnam Food Association (VFA) weekly prices."],
+["Other data", "El Niño seasons and forecast: NOAA's Relative Oceanic Niño Index (RONI) and CPC outlook. Topsoil: SoilGrids 2.0 (ISRIC, not NASA). Salt: an estimate from provincial river-station records and public reports. Satellites cannot measure salt in rice fields. Seasonal rain outlook for each commune: ECMWF SEAS5 seasonal forecast via Open-Meteo, not bias-corrected. Salt forecast: the 10-day KTTV bulletin (National Center for Hydro-Meteorological Forecasting). Official planting windows: Cục Trồng trọt và Bảo vệ thực vật (Ministry of Agriculture and Environment). Rice price: FAO FPMA, republishing the Vietnam Food Association (VFA) weekly prices."],
 ["How the scores work", "Each option gets water, income, soil, pests and weather & salt scores from 1.0 to 5.0, computed at each area from the data above and published profit figures. Pests: rice pest pressure follows ERA5 mean temperature (brown planthopper, Horgan et al. 2020), upland crop months count in full, shrimp months rise with hot days, and rest months and other crops break the rice pest cycle. The sliders set the weights; the match is the weighted average. Full formulas are in the project README under \"How the scores are set\"."],
 ["Limits", "The data describe the area, not one field. The averages (rain, heat, salt) are the past, not a forecast; the season-ahead lines (KTTV salt forecast, SEAS5 rain outlook, official planting windows) are forecasts and official guidance, labelled as such. The plan is a starting point to talk over with a local agricultural extension officer."]],
-vi: [["Dự án là gì", "Công cụ ưu tiên điện thoại cho nông dân trồng lúa ven biển Đồng bằng sông Cửu Long (Sóc Trăng, Bạc Liêu, Trà Vinh). Công cụ so sánh cách trồng hiện tại với các lựa chọn tại chỗ (lúa – tôm, lúa luân canh với cây màu mùa khô, lúa chịu mặn có thời gian nghỉ), xếp hạng theo điều nông dân quan tâm và biến lựa chọn thành kế hoạch 12 tháng. Có tiếng Anh và tiếng Việt."],
+vi: [["Dự án là gì", "Công cụ ưu tiên điện thoại cho nông dân trồng lúa và cán bộ khuyến nông Đồng bằng sông Cửu Long. Công cụ cho biết nước ở mỗi xã thường mặn thế nào, so sánh cách trồng hiện tại với các lựa chọn tại chỗ (lúa – tôm, lúa luân canh với cây màu mùa khô, lúa chịu mặn có thời gian nghỉ), xếp hạng theo điều nông dân quan tâm và biến lựa chọn thành kế hoạch 12 tháng. Có tiếng Anh và tiếng Việt."],
 ["Dữ liệu trong ứng dụng", "Mưa: CHIRPS v3.0 theo tháng (Climate Hazards Center, Đại học California Santa Barbara; ước tính từ vệ tinh và trạm đo mưa, ~5 km; trung bình tính từ tháng 12/2000 đến mùa tháng 12–11 trọn vẹn gần nhất). NASA GPM IMERG chỉ dùng để đối chiếu. Nhu cầu nước (ET₀): phương pháp FAO-56 do Open-Meteo tính từ ERA5 (Copernicus / ECMWF). Độ xanh của ruộng và số vụ mỗi năm: NASA MODIS NDVI (MOD13Q1, 250 m) qua NASA AppEEARS. Số ngày nắng nóng: ERA5-Land. Dải 7 ngày trong phần từng tháng đọc trực tiếp API dự báo của Open-Meteo (7 ngày vừa qua)."],
-["Dữ liệu khác", "Các mùa El Niño và dự báo: chỉ số Niño đại dương tương đối (RONI) và bản tin CPC của NOAA. Đất mặt: SoilGrids 2.0 (ISRIC, không phải NASA). Độ mặn: ước tính từ số liệu trạm đo trên sông của tỉnh và báo cáo công khai. Vệ tinh không đo được độ mặn trong ruộng lúa. Dự báo mưa 7 ngày trên trang chính: Open-Meteo (không phải NASA). Dự báo mưa theo mùa cho các vùng Sóc Trăng: dự báo mùa ECMWF SEAS5 qua Open-Meteo, chưa hiệu chỉnh sai lệch. Dự báo mặn: bản tin dự báo 10 ngày của KTTV (Trung tâm Dự báo khí tượng thủy văn quốc gia). Lịch thời vụ chính thức: Cục Trồng trọt và Bảo vệ thực vật (Bộ Nông nghiệp và Môi trường). Giá gạo: FAO FPMA, đăng lại giá hằng tuần của Hiệp hội Lương thực Việt Nam (VFA)."],
+["Dữ liệu khác", "Các mùa El Niño và dự báo: chỉ số Niño đại dương tương đối (RONI) và bản tin CPC của NOAA. Đất mặt: SoilGrids 2.0 (ISRIC, không phải NASA). Độ mặn: ước tính từ số liệu trạm đo trên sông của tỉnh và báo cáo công khai. Vệ tinh không đo được độ mặn trong ruộng lúa. Dự báo mưa theo mùa cho mỗi xã: dự báo mùa ECMWF SEAS5 qua Open-Meteo, chưa hiệu chỉnh sai lệch. Dự báo mặn: bản tin dự báo 10 ngày của KTTV (Trung tâm Dự báo khí tượng thủy văn quốc gia). Lịch thời vụ chính thức: Cục Trồng trọt và Bảo vệ thực vật (Bộ Nông nghiệp và Môi trường). Giá gạo: FAO FPMA, đăng lại giá hằng tuần của Hiệp hội Lương thực Việt Nam (VFA)."],
 ["Cách tính điểm", "Mỗi lựa chọn có điểm nước, thu nhập, đất, sâu bệnh và thời tiết & mặn từ 1,0 đến 5,0, tính cho từng xã từ dữ liệu trên và số liệu lợi nhuận đã công bố. Sâu bệnh: áp lực sâu hại lúa theo nhiệt độ trung bình của ERA5 (rầy nâu, Horgan và cộng sự 2020), tháng trồng màu tính đủ, tháng nuôi tôm tăng theo số ngày nắng nóng, còn tháng nghỉ và cây trồng khác cắt vòng đời sâu hại lúa. Thanh trượt đặt trọng số; mức hợp là trung bình có trọng số. Công thức đầy đủ có trong README của dự án, mục \"How the scores are set\"."],
 ["Giới hạn", "Dữ liệu mô tả cả xã, không phải một thửa ruộng. Các số trung bình (mưa, nắng nóng, mặn) là quá khứ, không phải dự báo; các dòng cho mùa sắp tới (dự báo mặn KTTV, dự báo mưa SEAS5, lịch thời vụ chính thức) là dự báo và hướng dẫn chính thức, có ghi rõ nguồn. Kế hoạch là điểm khởi đầu để trao đổi với cán bộ khuyến nông địa phương."]]
 };
@@ -1090,7 +1090,7 @@ if (old) { if (old.site !== f.site) { delete old.rot; delete old.dyked } Object.
 try { typeof Dash !== "undefined" && Dash.syncField && Dash.syncField() } catch (e) {}
 const goOn = pendingNext;
 pendingNext = false;
-trySite = null; adding = false; saveFields(); closeModal(false); openField(f.id); toast(t("fSaved"));   /* the field is saved here; step 3 is only the plan (critique 7 F9) */
+trySite = null; adding = false; saveFields(); closeModal(false); openField(f.id); toast(Farm.said(t("fSaved")));   /* the field is saved here; step 3 is only the plan (critique 7 F9) */
 if (goOn) setTimeout(() => go(3), 80);
 }
 const saveFields = () => Farm.save();
@@ -1253,7 +1253,7 @@ function toast(msg) {
 const el = document.querySelector("#toast"); if (!el) return;
 if (!el.hasAttribute("role")) el.setAttribute("role", "status");
 el.textContent = msg; el.hidden = false; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
-clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2600);
+clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), Math.max(2600, msg.length * 70));
 }
 const offChip = document.createElement("div"); offChip.className = "offline-chip"; offChip.setAttribute("role", "status");
 const netState = () => { offChip.hidden = navigator.onLine; const day = typeof SITES_JSON !== "undefined" && SITES_JSON && SITES_JSON.generated; offChip.textContent = t("offline") + (day ? " " + new Date(day).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "numeric" }) : "") };

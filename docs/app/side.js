@@ -20,7 +20,7 @@ const Side = (() => {
 
   const T = {
     panel: { vi: "Thông tin xã", en: "Area information" },
-    eyebrow: { vi: "Bờ biển Đồng bằng sông Cửu Long · dữ liệu NASA", en: "Mekong Delta coast · NASA Earth data" },
+    eyebrow: { vi: "Đồng bằng sông Cửu Long · dữ liệu NASA", en: "Mekong Delta · NASA Earth data" },
     pickH: { vi: "Chọn xã của bạn", en: "Pick your commune" },
     pickP: { vi: "Chạm vào xã của bạn trên bản đồ, hoặc bấm nút bên dưới, để xem lịch 12 tháng.", en: "Tap your commune on the map, or use the button below, to see a 12-month rotation plan." },
     usual: { vi: "Mặn thường", en: "Salt usually" },

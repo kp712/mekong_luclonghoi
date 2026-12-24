@@ -1579,6 +1579,13 @@ def test_forecast_stale():
     assert r["on"]["vi"].startswith("D\u1ef1 b\u00e1o KTTV, 1\u201310/6: t\u1ed1i \u0111a 4,8\u2030") and r["on"]["vi"].endswith("(b\u1ea3n tin ng\u00e0y 31/5/2026).")
 
 
+def test_fert_labels():
+    # audit 24 Dec 17: P2O5 and K2O rates must not read as elemental P and K in English
+    js = (pathlib.Path(__file__).resolve().parents[1] / "docs/app/app.js").read_text(encoding="utf-8")
+    bad = re.findall(r'"N \d[^"]*· (?:P|K) \d[^"]*"', js)
+    assert not bad, bad
+
+
 def test_season_slots_match():
     """The planner (app.js) and the dashboard (dash.js) hold one season order per rotation, and it is the one the calendar uses."""
     pat = re.compile(r"SEAS_OF = \{(.*?)\};", re.S)
