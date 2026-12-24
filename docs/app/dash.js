@@ -208,6 +208,9 @@ const Dash = (() => {
       const v = said ? own : n && n.state === "on" ? n.v : null;
       if (v != null) return { v, lv: level(v), cls: level(v), word: T("lv")[level(v)], by: said ? "own" : "bul" };
     }
+    return usualWater(id, nino);
+  }
+  function usualWater(id, nino) {
     const g = fieldSalt(id, CM, nino), lv = level(g), far = inland(id);
     return { v: g, lv, cls: far ? "none" : lvCls(lv, g), word: far ? T("lvInland") : lvWord(lv, g), by: "usual" };
   }
@@ -548,7 +551,7 @@ const Dash = (() => {
     const n = Ahead.now(id); if (n && n.share) send(L(n.share), id);
   }
   function usualShare(id) {
-    const w = waterNow(id, isNino({ site: id }));
+    const w = usualWater(id, isNino({ site: id }));   /* never the farmer's own reading: the message calls it the usual figure */
     send(T("usualShare")(L(siteOf(id).name), MLONG(CM).toLowerCase(), `${w.word}${w.v > 0 ? ` ${ppt(w.v)}` : ""}`), id);
   }
   /* a message with the area's link, through the phone's share menu (Zalo) */

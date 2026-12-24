@@ -1302,7 +1302,7 @@ def test_kttv_nearest():
 def test_kttv_salt_months():
     b = kttv_raw()
     def seasons(name, m):
-        return {d[:4] for d, v in b.items() if int(d[5:7]) == m and v["readings"].get(name, 0) >= salinity.SALT_MED}
+        return {d[:4] for d, v in b.items() if salinity.in_salt_seasons(d[:4]) and int(d[5:7]) == m and v["readings"].get(name, 0) >= salinity.SALT_MED}  # a new year's bulletins must not move it
     assert len(seasons("Long Phú", 3)) >= 2 and len(seasons("Long Phú", 1)) == 1  # the data this test relies on
     t, e = point_salinity(*station_at("Long Phú"))
     assert 3 in t["months"] and 1 in t["months"] and t["months"] == e["months"]  # January: one bulletin season, two more in Open Development's file
@@ -1599,18 +1599,23 @@ def test_salt_card_js():
     J.samples.lent = { en: "sampling point at Test canal", vi: "điểm lấy mẫu kênh thử", km: 5, from: "2027-02-02", to: "2027-02-04", ppt: 0.1, url: "u" };
     const ctx = load(["money.js", "ahead.js"], { SITES_JSON: S, SALT_NOW: J });
     const at = (id, y, m, d) => ctx.Ahead.now(id, new Date(y, m - 1, d));
-    console.log(JSON.stringify({ on: at("tran_de", 2027, 2, 12), last: at("tran_de", 2027, 3, 6), old: at("tran_de", 2027, 3, 7), summer: at("tran_de", 2027, 7, 1),
+    console.log(JSON.stringify({ on: at("tran_de", 2027, 2, 11), aged: at("tran_de", 2027, 2, 12), last: at("tran_de", 2027, 3, 6), old: at("tran_de", 2027, 3, 7), summer: at("tran_de", 2027, 7, 1),
       none: at("nga_nam", 2027, 2, 12), gap: at("long_phu", 2027, 2, 12), prov: at("ba_tri", 2027, 3, 30), provOld: at("ba_tri", 2027, 3, 31), provOther: at("tran_de", 2027, 3, 30),
-      sample: at("vinh_loi", 2027, 3, 6), sampleGone: at("vinh_loi", 2027, 3, 7), sampleEarly: at("vinh_loi", 2027, 2, 3), sampleRiver: at("gia_rai", 2027, 3, 7),
-      lent: at("lent", 2027, 2, 12), lentOnly: at("lent2", 2027, 2, 12), olderSummer: at("nga_nam", 2027, 7, 1), ox: at("ox", 2027, 2, 12), oxGone: at("ox", 2027, 3, 12) }));
+      sample: at("vinh_loi", 2027, 2, 11), sampleAged: at("vinh_loi", 2027, 2, 12), sampleLast: at("vinh_loi", 2027, 3, 6), sampleGone: at("vinh_loi", 2027, 3, 7), sampleEarly: at("vinh_loi", 2027, 2, 3), sampleRiver: at("gia_rai", 2027, 3, 7),
+      lent: at("lent", 2027, 2, 11), lentOnly: at("lent2", 2027, 2, 11), olderSummer: at("nga_nam", 2027, 7, 1), ox: at("ox", 2027, 2, 12), oxGone: at("ox", 2027, 3, 12) }));
     """
     r = node_eval(js)
     on = r["on"]
-    # a water sample (30 days from its last day) is its own card where no station reads the area, and a third row beside a bulletin
+    # a water sample is water now for 7 days from its last day: its own card where no station reads the area, a third row beside a bulletin
     s = r["sample"]
     assert s["state"] == "on" and s["v"] == 0 and s["title"]["vi"] == "Cống Cầu Sập, cách 8,6 km", r
     assert [(x["k"]["en"], x["v"]["en"]) for x in s["rows"]] == [("Measured, 2–4 Feb", "0.0‰")] and "0.0‰" in s["share"]["en"], s
-    assert r["sampleGone"]["state"] == "old" and r["sampleEarly"]["state"] == "nostation", r
+    assert r["sampleGone"]["state"] == "old" and "older" not in r["sampleGone"] and r["sampleEarly"]["state"] == "nostation", r
+    # from day 8 to day 30 it is a dated older line, never a level
+    for c in (r["sampleAged"], r["sampleLast"]):
+        assert "v" not in c and c["older"][0]["text"]["en"].startswith("Older sample: 0.0‰") and "2–4 Feb 2027" in c["older"][0]["text"]["en"], c
+    aged = r["aged"]
+    assert aged["state"] == "on" and aged["v"] == 4.5 and len(aged["rows"]) == 2 and aged["older"][0]["text"]["en"].startswith("Older sample: 6.0‰") and "6.0‰" not in aged["share"]["en"], aged
     assert "No current" not in s["note"]["en"] and r["sampleRiver"]["note"]["en"].startswith("No current official salt bulletin."), r  # only where a river station is matched too
     assert on["state"] == "on" and on["v"] == 6 and on["province"] and r["last"]["state"] == "on", r
     assert on["title"]["en"] == "Trần Đề station, Hậu River, 11.6 km away" and on["title"]["vi"] == "Trạm Trần Đề, sông Hậu, cách 11,6 km"

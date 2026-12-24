@@ -690,6 +690,10 @@ const CHECKS = [
     const t = await face.innerText(), mine = await fields();
     assert(t.includes('Dưới 4‰') && t.includes('Tháng 1 thường khoảng'), 'usual card: ' + t);
     assert(mine.includes('Dưới 4‰') && !mine.includes('Nước ngọt'), 'unknown water called fresh in My fields: ' + mine);
+    await page.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text } });   // the usual figure is sent, never the farmer's own
+    await page.locator('.t-page .s-water input').fill('0,5'); await page.locator('.t-page [data-dv=usualshare]').click();
+    const sent = await page.evaluate(() => window.__shared);
+    assert(sent.includes('Dưới 4‰') && !sent.includes('0,5‰'), 'the shared usual water carries the own reading: ' + sent);
   } },
   { name: 'layers', async run({ page, url }) {
     // 5 Jun 2026: inside the KTTV forecast period, the planting window, the SEAS5 run and the price month. 15 days after the forecast period the forecast must be gone.
