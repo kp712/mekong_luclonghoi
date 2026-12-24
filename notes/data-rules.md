@@ -10,3 +10,4 @@ Read before touching salinity, scoring, provinces or anything shown to farmers a
 - A reading taken while salt is still rising (Khánh Hòa, April 2026) goes in `lower_bound`. It counts toward the typical value but never raises confidence.
 - Kiên Giang has no estimate. Soil maps were checked and rejected; see `research/soil-salinity-maps.md`.
 - Never show model or map values to farmers as measured readings. Say where every number comes from.
+- The salt model reads 0 for anything under 4‰: show "under 4‰", never "0‰", and flag the first month after the salt season as maybe still 1–4‰ before sowing (`Dash.edge`). A canal sample is the water now for 7 days only (`ahead.js` `SAMPLE_DAYS`; Ken, 24 Dec 2026).

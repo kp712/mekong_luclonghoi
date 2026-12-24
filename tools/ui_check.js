@@ -404,6 +404,9 @@ const CHECKS = [
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page); await editForm(page);
     await page.fill('#fName', 'Ruộng công'); await page.fill('#fSize', '15 công'); await page.locator('#fieldForm [type=submit]').click();
     await page.waitForFunction(() => Farm.st.fields.some((f) => f.name === 'Ruộng công' && f.size === 1.5), null, { timeout: 3000 });
+    // audit 24 Dec 8: the size typed is the size saved, not rounded to 0,1 ha
+    await editForm(page); await page.fill('#fSize', '0,25'); await page.locator('#fieldForm [type=submit]').click();
+    await page.waitForFunction(() => Farm.st.fields.some((f) => f.name === 'Ruộng công' && f.size === 0.25), null, { timeout: 3000 });
   } },
   { name: 'weeks-form', async run({ page, url }) {   // the form's weeks-left answer means Season shows the crop, not a question (critique 7 F8)
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
@@ -694,6 +697,15 @@ const CHECKS = [
     await page.locator('.t-page .s-water input').fill('0,5'); await page.locator('.t-page [data-dv=usualshare]').click();
     const sent = await page.evaluate(() => window.__shared);
     assert(sent.includes('Dưới 4‰') && !sent.includes('0,5‰'), 'the shared usual water carries the own reading: ' + sent);
+    // audit 24 Dec 4: in a salt month a typed fresh reading and the usual figure never contradict each other
+    await page.clock.setFixedTime(new Date(2027, 1, 15, 9)); await page.reload(); await page.waitForSelector('.t-page .s-salt');
+    await page.locator('.t-page .s-water input').fill('0,3'); await page.reload(); await page.waitForSelector('.t-page .s-salt');
+    const card = await page.locator('.t-page .s-salt').innerText();
+    assert(card.includes('0,3‰') && !card.includes('Nước đang mặn') && !card.includes('thường gặp tháng này') && /Thường (còn |)mặn/.test(card), 'own reading beside the usual figure: ' + card);
+    await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
+    const now = page.locator('.ss-st.st-now'); assert(!(await now.locator('em.salt').count()) || !/T2\b/.test(await now.locator('em.salt').innerText()), 'Season still tags this month as salty: ' + await now.innerText());
+    await now.locator('[data-dvm]').click(); await page.waitForSelector('#dvSheet .dv-salt');
+    const sheetTxt = await page.locator('#dvSheet .dv-salt').innerText(); assert(sheetTxt.includes('0,3‰'), 'month sheet ignores the own reading: ' + sheetTxt);
   } },
   { name: 'layers', async run({ page, url }) {
     // 5 Jun 2026: inside the KTTV forecast period, the planting window, the SEAS5 run and the price month. 15 days after the forecast period the forecast must be gone.
@@ -734,6 +746,7 @@ const CHECKS = [
     const line = await page.locator('.t-nxl').innerText(); assert(/Gieo sạ|Thả giống|đo độ mặn|an toàn/.test(line), 'Water line: ' + line);
     await page.locator('.t-nxl').click(); await page.waitForSelector('#dvSheet .t-next');
     let t = await page.locator('.t-next').innerText(); assert(t.includes('Vụ tới') && /1‰/.test(t), 'card (vi): ' + t);
+    assert(t.includes('còn 1–4‰'), 'first month after the salt season is not flagged: ' + t);
     await page.evaluate(() => Prefs.setLang('en')); await page.reload(); await page.locator('.t-nxl').click(); await page.waitForSelector('#dvSheet .t-next');
     t = await page.locator('.t-next').innerText(); assert(t.includes('Next crop') && /below 1‰/.test(t) && /Sow:/.test(t), 'card (en): ' + t);
     await page.locator('#dvSheet .dv-shx').click(); await page.setViewportSize({ width: 320, height: 640 }); await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.t-sow');
@@ -796,6 +809,12 @@ const CHECKS = [
     await page.locator('#countBtn').click(); await page.evaluate(() => Prefs.count('share'));
     assert((await page.evaluate(() => window.__hits)).length === 1, 'counted after switching off');
   } },
+  { name: 'sheet-zero', async run({ page, url }) {   // audit 24 Dec 6: a month with no reported salt reads under 4‰, never 0‰
+    await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+07:00'));
+    await home(page, `${url}#ht=VNM.034.011~rice3~rice2~rice_shrimp`); await page.locator('.paper-frame').waitFor({ state: 'visible' });
+    const body = page.frameLocator('.paper-frame'); await body.locator('section.c').nth(2).waitFor();
+    const t = await body.locator('.top').innerText(); assert(/dưới 4‰/.test(t) && !/(^|[^\d,.])0‰/.test(t), 'sheet salt line: ' + t);
+  } },
   { name: 'sheet', async run({ page, url }) {   // the officer's season sheet: menu, link, swap, both languages, 360 px
     const com = JSON.parse(fs.readFileSync(path.join(root, 'data', 'communes.json'), 'utf8')).communes;
     const salty = Object.entries(com).find(([, c]) => c.name === 'Trần Đề')[0], fresh = Object.entries(com).find(([, c]) => c.name === 'Long Phú' && c.province === 'an_giang')[0];
@@ -805,6 +824,7 @@ const CHECKS = [
     await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+07:00'));   // the More row hides after July 2027
     await home(page, `${url}#ht=${salty}~rice3~rice2~rice_shrimp`);
     let c = await cols(), body = await (await sheet()).locator('body').innerText();
+    assert(!/(^|[^\d,.])0‰/.test(body), 'the sheet prints 0‰ salt: ' + body.slice(0, 300));
     assert(/Trần Đề/.test(body) && /Lịch xuống giống chính thức/.test(body) && /Độ tin cậy thấp/.test(body), 'heading, official dates or confidence missing: ' + body.slice(0, 300));
     assert(/Không có tháng an toàn để sạ lúa Hè Thu/.test(c[0]) && !/92,9/.test(c[0]), 'the dropped summer–autumn crop is still counted: ' + c[0]);
     assert(/Sạ lúa: tháng/.test(c[1]) && /ước tính nước còn mặn/.test(c[1]), 'no moved sowing month: ' + c[1]);
