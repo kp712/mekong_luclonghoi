@@ -987,7 +987,8 @@ const CHECKS = [
     await toCards(page, url); await page.goto(url + '?t=1'); await page.waitForSelector('body.dv-on .t-page');
     await compare(page);
     const tall = async (sel) => { const h = await page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().height); assert(h >= 43.5, `${sel} is ${h}px tall`); };
-    await tall('.cw details > summary');
+    await page.locator('.cw > summary').first().click(); await tall('.cw details.fold > summary');   // the card is closed until tapped: measure what the farmer sees
+    await page.locator('.cw details.fold > summary').first().click(); await tall('.cw details.fold details > summary');
     const size = await page.evaluate(() => { document.body.insertAdjacentHTML('beforeend', '<details class="fold" open><a class="cite" id="tc" href="#">[1]</a></details><ul class="sz-checks"><li class="mid"><i id="tq">?</i></li></ul>');
       const q = getComputedStyle(document.querySelector('#tq')); return { cite: document.querySelector('#tc').getBoundingClientRect().height, fg: q.color, bg: q.backgroundColor }; });
     assert(size.cite >= 43.5, `a citation link is ${size.cite}px tall`);
