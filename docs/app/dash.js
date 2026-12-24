@@ -164,7 +164,7 @@ const Dash = (() => {
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', print: '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/>',
     trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
-    swap: '<path d="M7 7h12l-3-3M17 17H5l3 3"/>', map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>', chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    swap: '<path d="M7 7h12l-3-3M17 17H5l3 3"/>', sound: '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>', map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>', chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     expand: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
     seed: '<path d="M12 20c-4 0-7-3-7-8 4 0 7 3 7 8Z"/><path d="M12 20c0-6 3-10 8-11 0 6-3 10-8 11Z"/>', drop: '<path d="M12 3.5c3.5 4.2 6 7.6 6 10.5a6 6 0 0 1-12 0c0-2.9 2.5-6.3 6-10.5Z"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/>',
@@ -315,9 +315,9 @@ const Dash = (() => {
     return parts.map((x) => `<p class="a-mut">${esc(one(x))}</p>`).join("") + (rest.length ? `<details class="fold"${Folds.attrs("ahead")}><summary>${esc(T("aheadHow"))}</summary>${rest.map((x) => `<p class="a-mut">${esc(L(x))}</p>`).join("")}</details>` : "") };
   const aheadSrc = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f); return [...new Set([(sf || sn) && "KTTV", ...sa.map((x) => x.src), ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean))].join(" · ") };
   Object.assign(W.vi, { sgSaltNow: "Nước đang mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltSoon: (m) => `Mặn có thể về từ tháng ${m}: trữ đủ nước ngọt dùng khoảng 15 ngày trong ao, kênh, bồn.`,
-    sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", navWater: "Nước", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
+    sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", cwUnit: "Tiền vốn và tiền lời cho 1 ha, mỗi năm.", cwMine: "Cách bạn đang làm", cwProfit: "Tiền lời", cwCost: "Tiền vốn", cwSalt: "Cây gặp mặn", cwN: (n) => `${n} tháng`, cwWhy: "Vì sao & nguồn", cwPick: "Chọn cách trồng này", cwOther: "Các cách khác", cwSrc: "Ước tính từ số liệu đã công bố.", cwSrcH: "Nguồn", navWater: "Nước", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
   Object.assign(W.en, { sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltSoon: (m) => `Salt may come from ${MLONG(m - 1)}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
-    sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", navWater: "Water", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
+    sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", cwUnit: "Cost and profit for 1 ha, per year.", cwMine: "What you do now", cwProfit: "Profit", cwCost: "Cost", cwSalt: "Crops in salt", cwN: (n) => `${n} month${n === 1 ? "" : "s"}`, cwWhy: "Why, and sources", cwPick: "Choose this way", cwOther: "Other ways", cwSrc: "Estimated from published figures.", cwSrcH: "Sources", navWater: "Water", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
   const MNUM = (m) => (lang() === "vi" ? "T" + (m + 1) : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]);
   Object.assign(W.vi, {
     demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở khu vực Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
@@ -720,7 +720,7 @@ const Dash = (() => {
 
   /* ---------- bottom bar (made once; only its text and state change) ---------- */
   const NAV = [["dash", "navWater", "drop"], ["season", "navSeason", "cal"], ["more", "navMore", "more"]];
-  const navOf = (v) => (v === "fields" ? "more" : v);
+  const navOf = (v) => (v === "fields" ? "more" : v === "compare" ? "season" : v);
   function paintNav() {
     const nv = $("#dvNav"); if (!nv) return; nv.setAttribute("aria-label", T("navLabel"));
     if (!nv.firstChild) nv.innerHTML = NAV.map(([v, , i]) => `<button type="button" class="nv-b" data-dvnav="${v}"><span class="nv-i" aria-hidden="true">${ic(i, 22)}</span><span class="nv-l"></span></button>`).join("");
@@ -860,16 +860,51 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   }
 
   /* ---------------- change plan / answers ---------------- */
-  function whyFit(c, f) {
-    const w = weightsOf(f), ks = SK.filter((k) => c.scores[k] != null), tw = ks.reduce((a, k) => a + w[k], 0), pen = c.upland ? PEN[f.wfP ?? 1][f.wfM ?? 0] : 0;
-    return `<details class="fold dv-whyfit"${Folds.attrs("why")}><summary>${esc(T("foldWhy"))}</summary><pre class="dv-math">${esc(ks.map((k) => `${T("sc")[k].padEnd(15)} ${nf(c.scores[k], 1)} × ${w[k]}`).join("\n") + `\n= ${nf(ks.reduce((a, k) => a + w[k] * c.scores[k], 0), 1)} ÷ ${tw}${pen ? " − " + nf(pen, 1) : ""} = ${nf(scoreOf(c, f), 2)}`)}</pre></details>`;
+  /* ---------- Compare: one row per way, the farmer's own first; one open at a time (critique 24 Dec F18, mock A) ---------- */
+  const kindOf = (code) => (code === "-" ? "F" : code[0] === "T" ? "R" : code[0]);
+  function strip(f, c, nino) {
+    const M = App.t("months"), K = App.t("ic15"), salty = (m) => monthLv(f.site, m, nino) === "man";
+    const kinds = [...new Set(c.months.map((x) => (x[0] === "T" ? "R" : x[0])))], any = c.months.some((x, m) => salty(m));
+    return `<div class="ic15" role="img" aria-label="${esc(c.months.map((x, m) => `${MLONG(m)}: ${K[x[0]] || ""}${salty(m) ? ", " + App.t("ic15salt") : ""}`).join("; "))}">${c.months.map((x, m) => `<div class="ic15-m k-${kindOf(x)}${salty(m) ? " salt" : ""}"><span>${M[m]}</span><i></i></div>`).join("")}</div>
+      <div class="ic15-key" aria-hidden="true">${kinds.map((k) => `<span><i class="k-${k === "-" ? "F" : k}"></i>${esc(K[k] || "")}</span>`).join("")}${any ? `<span><i class="ic15-s"></i>${esc(App.t("ic15salt"))}</span>` : ""}</div>`;
   }
-  function chooseSheet() {
-    const f = fieldSel(), r = rank(f), best = r.find((x) => !x.no), cur = r.find((x) => x.c.id === f.rot);
-    sheet(`<div class="dv-sheethead"><h2>${esc(T("chooseH"))}</h2><button type="button" class="dv-shx" data-dv="close" aria-label="${esc(T("close"))}">${ic("x", 22)}</button></div><p class="sd-note dv-askline">${esc(T("ask"))}</p>${best && best.c.id !== f.rot && (!cur || nf(best.s, 1) !== nf(cur.s, 1)) ? `<p class="dv-best">${esc(T("bestFor")(L(best.c.name)))}</p>` : ""}<p class="sd-note">${esc(T("chooseP"))}</p>
-      <div class="dv-opts-list">${r.map(({ c, s, no }) => `<div class="dv-optc${c.id === f.rot ? " cur" : ""}${no ? " no" : ""}"><div class="dv-optt"><b>${esc(L(c.name))}</b>${no ? `<small class="a-no">${esc(T("notHere"))}</small>` : ""}<small>${esc(L(c.calendar))}</small><span class="sd-chip">${esc(T("fit"))} ${nf(s, 1)}/5</span>${whyFit(c, f)}</div>
-        ${c.id === f.rot ? `<span class="sd-chip lv-low">${esc(T("current"))}</span>` : `<button type="button" class="btn${best && c.id === best.c.id ? " gold" : ""}" data-use="${c.id}">${esc(T("use"))}</button>`}</div>`).join("")}</div>`);
+  /* million ₫ without the unit in Vietnamese (the line above the list names it); dollars keep their sign */
+  const bare = (m) => (m == null ? "–" : cong(m).replace(/\s*triệu\s*đồng/, ""));
+  function wayFigs(f, c) {
+    const k = Cost.calc(c), p = profit(c);
+    return { profit: bare(p && p.mid), cost: bare(k.crops.some((x) => x.cost) ? k.cost : null), partial: k.partial, salt: noSalt(f.site) ? "–" : T("cwN")(clashOf(f, c).length) };
   }
+  const threeLines = (c) => c.risks.slice(0, 2).concat(c.why).slice(0, 3);
+  function wayRow(f, o, nino) {
+    const { c, s: fit, no, fl } = o, mine = c.id === f.rot, g = wayFigs(f, c), src = (c.src || []).map((i) => [DATA.sources[i], i]).filter((x) => x[0]);
+    const fig = (k, v) => `<span><small>${esc(T(k))}</small><b>${esc(v)}</b></span>`;
+    return `<details class="t-card cw${mine ? " mine" : ""}" name="way" data-way="${c.id}">
+      <summary>${mine ? `<span class="sd-chip">${esc(T("cwMine"))}</span>` : ""}<b class="cw-n">${esc(L(c.name))}</b>${no ? `<small class="a-no">${esc(T("notHere"))}</small>` : ""}
+        <span class="cw-figs">${fig("cwProfit", g.profit)}${fig("cwCost", g.cost + (g.partial ? " *" : ""))}${fig("cwSalt", g.salt)}</span></summary>
+      ${fl.length ? `<p class="s-sub"><b>${esc(T("floodW")(floodMonths(fl)))}</b></p>` : ""}
+      ${strip(f, c, nino)}
+      <button type="button" class="btn" data-dv="say" data-say="${c.id}">${ic("sound", 18)}<span>${esc(App.t("listen"))}</span></button>
+      <details class="fold"><summary>${esc(T("cwWhy"))}</summary>
+        <ul>${threeLines(c).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ul>
+        <p class="t-note">${esc(T("fit"))} ${nf(fit, 1)}/5 · ${esc(App.t("confidence"))}: ${esc(App.t(c.confidence))}</p>
+        ${c.upland ? `<p class="t-note">${esc(App.t("labourWarn"))}</p>` : ""}${g.partial ? `<p class="t-note">* ${esc(Cost.partial())}</p>` : ""}
+        <details><summary>${esc(T("cwSrcH"))}</summary><ul>${src.map(([x, i]) => `<li>[${i + 1}] ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</li>`).join("")}</ul>
+          <button type="button" class="btn" data-open="sources">${esc(App.t("sourcesTitle")(DATA.sources.length))}</button></details></details>
+      ${mine ? "" : `<button type="button" class="btn gold t-wide" data-use="${c.id}">${esc(T("cwPick"))}</button>`}</details>`;
+  }
+  function comparePage(f) {
+    const nino = isNino(f), all = rank(f), mine = all.find((x) => x.c.id === f.rot), others = all.filter((x) => x !== mine);
+    const main = others.filter((x) => !x.no).slice(0, 3), rest = others.filter((x) => !main.includes(x));
+    const rows = (l) => l.map((o) => wayRow(f, o, nino)).join("");
+    return `<div class="t-page"><header class="ss-hd cw-hd"><button type="button" class="dv-shx" data-dv="toseason" aria-label="${esc(T("back"))}">${ic("back", 22)}</button><h2 id="dvH" class="ss-h">${esc(T("compare"))}</h2></header>
+      <p class="sd-note">${esc(T("cwUnit"))} ${esc(Money.note())}</p>
+      ${rows((mine ? [mine] : []).concat(main))}
+      ${rest.length ? `<details class="fold"><summary>${esc(T("cwOther"))}</summary><div class="cw-rest">${rows(rest)}</div></details>` : ""}
+      <p class="sd-src">${esc(T("cwSrc"))} ${esc(T("ask"))}</p></div>`;
+  }
+  const sayWay = (f, id) => { const o = rank(f).find((x) => x.c.id === id); if (!o) return ""; const c = o.c, g = wayFigs(f, c);
+    return [L(c.name), `${T("cwProfit")} ${g.profit}`, `${T("cwCost")} ${g.cost}`, `${T("cwSalt")} ${g.salt}`, ...threeLines(c).map((x) => L(x))].join(". "); };
+
   /* ---------------- map flow: add / edit a field, save the chosen plan back ---------------- */
   /* phone: a strip under the top bar that says where you are going back to and what to do on the map */
   const backLabel = () => { const b = $("#dvBack"); if (!b) return; const f = editing && st.fields.find((x) => x.id === editing);
@@ -878,7 +913,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   /* a new field: pick the commune, then the form; the planner opens only once the field is saved or tried */
   const newField = (id) => App.addField(id, () => toMap(null));
   const addField = () => Picker.open(newField);
-  function toMap(field, toCards) {
+  function toMap(field) {
     if (on) from = view;
     editing = field ? field.id : null; on = false; deltaMap = false;
     try { window.App && App.startAdd && App.startAdd(!field) } catch (e) {}
@@ -886,7 +921,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     closeSheet(); document.body.classList.remove("dv-on"); document.body.classList.add("dv-off");
     $("#dvBack").hidden = false; backLabel();
     try { if (typeof MapView !== "undefined" && MapView.resize) setTimeout(() => MapView.resize(), 60) } catch (e) {}
-    if (field) setTimeout(() => { App.choose(field.site); App.openField(field.id); if (toCards) setTimeout(() => { try { App.go(3) } catch (e) {} }, 150) }, 200)   /* the "Kế hoạch +" tab skips "is this your area?" for a field the farmer already has */
+    if (field) setTimeout(() => { App.choose(field.site); App.openField(field.id) }, 200)
     else { try { MapView.select(null); MapView.home() } catch (e) {} }
   }
   let from = "dash";
@@ -992,7 +1027,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     const p = $("#dvPanel"), y = p.scrollTop;
     const f = fieldSel();
     if (!f && view !== "fields" && view !== "more") view = "dash";
-    setPanel(p, view === "season" ? seasonPage(f) : view === "more" ? morePage() : view === "fields" ? fieldsPage() : panelDash());
+    setPanel(p, view === "season" ? seasonPage(f) : view === "compare" ? comparePage(f) : view === "more" ? morePage() : view === "fields" ? fieldsPage() : panelDash());
     p.scrollTop = y;
     paintNav();
     document.body.classList.toggle("dv-nofield", !fieldSel());
@@ -1001,7 +1036,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   document.addEventListener("change", (e) => { if (e.target.closest && e.target.closest(".dv-fbf")) { const er = document.getElementById("fbErr"); if (er) er.textContent = "" } });
   /* page changes crossfade (View Transitions, where the browser has it and motion is not reduced); otherwise instant */
   function go(v) {
-    const changed = v !== view; view = v; closeSheet();   /* the latest tap always wins, even while a crossfade is running */
+    const changed = v !== view; view = v; closeSheet(); if (changed) App.hush();   /* the latest tap always wins, even while a crossfade is running */
     const run = () => { render(); $("#dvPanel").scrollTop = 0 };
     if (changed && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const vt = document.startViewTransition(run); [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p && p.catch(() => {})) } else run();   /* a crossfade cut short (window resized) is harmless */
   }
@@ -1013,11 +1048,11 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
     const a = e.target.closest("[data-dv],[data-dvf],[data-use],[data-dvm]"); if (!a || a.matches("input")) return;
     const d = a.dataset;
     if (d.dvf) { st.sel = d.dvf; save(); view = "dash"; render(); $("#dvPanel").scrollTop = 0; return refocus(`[data-dvf="${d.dvf}"]`) }
-    if (d.use) return askUse(d.use);
+    if (d.use) return fieldSel().demo ? addField() : askUse(d.use);
     if (d.dvm != null) return monthSheet(+d.dvm);
     switch (d.dv) {
       case "home": return go("dash");
-      case "useyes": { const f = fieldSel(); if (!f) return; f.rot = d.id; f.savedAt = Date.now(); save(); closeSheet(); render(); $("#dvPanel").scrollTop = 0;
+      case "useyes": { const f = fieldSel(); if (!f) return; f.rot = d.id; f.savedAt = Date.now(); save(); if (view === "compare") go("season"); else { closeSheet(); render(); $("#dvPanel").scrollTop = 0 }
         try { App.toast(T("usedT")(L(cardOf(f).name))) } catch (e) {} return }
       case "keepsite": return keepSite(d.id);
       case "usualshare": return usualShare(d.site);
@@ -1034,13 +1069,15 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "demo": { if (!st.fields.some((x) => x.demo)) st.fields.push({ id: "fdemo", demo: true, name: T("demoN"), site: "my_xuyen", size: 1.5, seasons: ["R", "R", "R"], rot: "rice3", now: { k: "R", weeks: 6, choice: "keep", at: Date.now() }, startAt: Date.now(), savedAt: Date.now() });
         st.sel = (st.fields.find((x) => x.demo) || st.fields[0]).id; save(); go("dash"); return }
       case "nwsave": { const f = fieldSel(); if (!f || !shNow || !shNow.k) return; f.now = { k: shNow.k, weeks: shNow.k === "-" ? 0 : shNow.weeks, choice: shNow.choice || "keep", at: Date.now() }; save(); closeSheet(); render(); try { window.App && App.toast && App.toast(T("nowSaved")) } catch (e) {} return }
-      case "compare": { const f = fieldSel(); return !f || f.demo ? addField() : toMap(f, true) }   /* the planner knows only saved fields, not the sample */
+      case "compare": return go("compare");
+      case "toseason": return go("season");
+      case "say": { const f = fieldSel(); return f && App.speak(d.say, sayWay(f, d.say)) }
       case "sow": { const f = fieldSel(); return f && sheet(nextCard(f, planOf(f))) }
       case "add": return addField();
       case "editform": { const f = fieldSel(); return f && window.App && App.openFieldForm(f.site, f) }
       case "editmap": return toMap(fieldSel());
       case "paper": Prefs.count("print"); return loadQR().then(paperSheet);
-      case "choose": return chooseSheet();
+      case "choose": return go("compare");
       case "dyked": { const f = fieldSel(); if (f) { f.dyked = true; save(); render() } return }
       case "close": return closeSheet();
       case "saltshare": return saltShare(d.site);
@@ -1077,7 +1114,7 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
   const deeper = () => sheetUp() || !on || view !== "dash";
   function arm() { if (!deeper() || (history.state && history.state.mre)) return; history.replaceState({ mreRoot: 1 }, ""); history.pushState({ mre: 1 }, "") }
   function stepBack() {
-    if (sheetUp()) closeSheet(); else if (!on) backToDash(from); else if (view !== "dash") go("dash"); else return false;
+    if (sheetUp()) closeSheet(); else if (!on) backToDash(from); else if (view !== "dash") go(view === "compare" ? "season" : "dash"); else return false;
     return true;
   }
   document.addEventListener("click", () => setTimeout(arm, 120), true);

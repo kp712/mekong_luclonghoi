@@ -42,14 +42,17 @@ async function saveField(page) {
   await page.locator('#fieldForm [type=submit]').click();
   await toPlan(page);
 }
-// A field added from the dashboard lands on Water and Season's "compare" button opens step 3; inside the planner step 3 opens by itself.
+// A field added from the dashboard lands on Water; the planner's step 3 is reached through "edit on the map". Inside the planner it opens by itself.
 // Never click #dNext here: under load the click landed after step 3 had opened and ran on to step 4.
 async function toPlan(page) {
   await page.waitForFunction(() => !!document.querySelector('body.dv-off #v3.on, body.dv-on .t-page'), null, { timeout: 20000 });
-  if (await page.locator('body.dv-on').count()) await compare(page);
+  if (await page.locator('body.dv-on').count()) {
+    await toMore(page, 'fields'); await page.locator('[data-dv=editmap]').first().click(); await page.waitForSelector('body.dv-off'); await page.waitForTimeout(600);   // the map picks the field's area 200 ms later
+    await page.evaluate(() => App.go(3));
+  }
   await page.waitForSelector('#v3.on', { timeout: 20000 });
 }
-const compare = async (page) => { await page.locator('[data-dvnav=season]').click(); await page.locator('[data-dv=compare]').click(); };
+const compare = async (page) => { await page.locator('[data-dvnav=season]').click(); await page.locator('[data-dv=compare]').click(); await page.waitForSelector('.cw'); };
 // More tab -> one of its rows (fields, areamap, officer, settings, feedback)
 const toMore = async (page, row) => { await page.locator('[data-dvnav=more]').click(); await page.locator(`[data-dv=${row}]:visible`).first().click(); };
 const toStep = async (page, n) => {
@@ -343,8 +346,25 @@ const CHECKS = [
     for (const i of await page.locator('#fieldForm input:visible, #fieldForm select:visible').all()) { const r = await i.boundingBox(); assert(r.x + r.width <= box.x + box.width + 1, 'input wider than the form at 320 px: ' + await i.getAttribute('id')); }
   } },
   { name: 'plan-tab', async run({ page, url }) {
-    // with a field saved, Season's "compare" button goes straight to the rotation cards, not back to "is this your area?"
-    await toCards(page, url); await home(page, url); await compare(page); await page.waitForSelector('#v3.on', { timeout: 5000 });
+    // Season's "compare" button: one screen, the farmer's way first, one row open at a time, listen and reasons inside (critique 24 Dec F18)
+    await page.setViewportSize({ width: 320, height: 640 }); await toCards(page, url); await home(page, url); await compare(page);
+    const rows = page.locator('#dvPanel .t-page > .cw'), n = await rows.count();
+    assert(n >= 3 && n <= 4, 'rows: ' + n);
+    assert(await rows.first().evaluate(e => e.classList.contains('mine')) && await rows.first().locator('[data-use]').count() === 0, 'the current way is not first, or offers to be chosen');
+    assert((await page.locator('.cw:not([open]) .ic15:visible').count()) === 0, 'a closed row shows its strip');
+    await rows.nth(1).locator('> summary').click(); await rows.nth(2).locator('> summary').click();
+    assert(await page.locator('.cw[open]').count() === 1, 'more than one row open');
+    for (const s of ['.ic15', '[data-dv=say]', '[data-use]']) assert(await page.locator(`.cw[open] ${s}`).first().isVisible(), s + ' missing in the open row');
+    await page.locator('.cw[open] > details.fold > summary').click();
+    const lines = await page.locator('.cw[open] details.fold > ul li').count(); assert(lines >= 1 && lines <= 3, 'reasons: ' + lines);
+    assert(await page.locator('.cw[open] details.fold details ul').isHidden(), 'sources must wait for a second tap');
+    const fits = async (w) => assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('#dvPanel').scrollWidth <= document.querySelector('#dvPanel').clientWidth), 'sideways scroll on compare, ' + w);
+    await fits('vi'); await page.evaluate(() => Prefs.setLang('en')); await page.reload(); await page.waitForSelector('.t-page'); await compare(page);
+    assert(/What you do now/.test(await page.locator('.cw.mine').innerText()) && !/undefined/.test(await page.locator('#dvPanel').innerText()), 'English compare page');
+    const figs = (await page.locator('.cw-figs').allInnerTexts()).join(' '); assert(/\$\d/.test(figs) && !/triệu|₫/.test(figs), 'English figures: ' + figs);
+    await fits('en');
+    await page.goBack(); await page.waitForSelector('.ss-tl');
+    await compare(page); await page.locator('[data-dv=toseason]').click(); await page.waitForSelector('.ss-tl');
   } },
   { name: 'tour', async run({ page, url }) {
     // the tour overlay was hidden on every dashboard screen, so "How to use the app" did nothing
@@ -354,9 +374,9 @@ const CHECKS = [
     await page.locator('#ob [data-ob=skip]').click(); assert(await page.locator('#ob').isHidden(), 'tour did not close');
   } },
   { name: 'plan-demo', async run({ page, url }) {
-    // the sample field is not a saved field: "compare" asks which commune, not an empty form over a sample
+    // the sample field can be compared, but choosing a way for it asks which commune first
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
-    await compare(page); await page.waitForSelector('#picker[open]', { timeout: 5000 });
+    await compare(page); await page.locator('.cw:not(.mine) > summary').first().click(); await page.locator('.cw[open] [data-use]').click(); await page.waitForSelector('#picker[open]', { timeout: 5000 });
     assert(await page.locator('#fieldForm').isHidden(), 'add-field form opened straight from the sample field');
   } },
   { name: 'delta-strip', async run({ page, url }) {
@@ -635,25 +655,22 @@ const CHECKS = [
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at 320');
   } },
   { name: 'keep-crop', async run({ page, url }) {
-    // critique 24 Dec F2 F5 F6 F19 F23 F41: a new field lands on Today, the planner keeps the current crop and asks before switching, X and Back return
+    // critique 24 Dec F2 F5 F6 F19 F23 F41: a new field lands on Water, comparing keeps the current crop and asks before switching, X and Back return
     const rot = () => page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].rot);
     const today = () => page.waitForSelector('body.dv-on .t-page');
-    const plan = async () => { await compare(page); await page.waitForSelector('#v3.on'); await page.waitForTimeout(500); };
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await page.waitForTimeout(150);
     assert(/Cả năm đang ghi: .*Vụ Hè Thu: lúa/.test(await page.locator('#fYear').textContent()), 'year line: ' + await page.locator('#fYear').textContent());
     await page.locator('#fieldForm [type=submit]').click(); await today();
     const mine = await rot(), seas = await page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].seasons.join(''));
-    await plan();
-    assert(await page.locator('#cards .ribbon').count() === 0, 'a "best" ribbon over another crop');
-    const next = await page.locator('#dNext').textContent(), name = await page.locator('#cards .card.isnow h3').textContent();
-    assert(next.includes(name.trim()), 'footer button does not name the current crop: ' + next);
-    await page.locator('#dClose').click(); await today();
-    await plan(); await page.goBack(); await today();
-    const save = async () => { await plan(); await page.locator('#cards .card:visible:not(.isnow) .plan-btn').first().click(); await page.waitForSelector('#v4.on'); await page.locator('.dv-savefield').click(); await page.waitForSelector('#dvSheet [data-dv=useyes]'); };
+    const save = async () => { await compare(page); await page.locator('.cw:not(.mine) > summary').first().click(); await page.locator('.cw[open] [data-use]').click(); await page.waitForSelector('#dvSheet [data-dv=useyes]'); };
     await save(); assert(await rot() === mine, 'switched without asking');
     await page.locator('#dvSheet .btn.gold[data-dv=close]').click(); assert(await rot() === mine, '"keep" switched it');
-    await save(); await page.locator('#dvSheet [data-dv=useyes]').click(); assert(await rot() !== mine, '"switch" did not switch');
+    await page.locator('[data-dv=toseason]').click(); await page.waitForSelector('.ss-tl');
+    await save(); await page.locator('#dvSheet [data-dv=useyes]').click(); await page.waitForSelector('.ss-tl'); assert(await rot() !== mine, '"switch" did not switch');
     assert(await page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].seasons.join('')) === seas, 'the season boxes were rewritten');
+    // the planner (edit on the map) still returns where the farmer was
+    await toPlan(page); await page.locator('#dClose').click(); await today();
+    await toPlan(page); await page.goBack(); await today();
   } },
   { name: 'keep-site', async run({ page, url }) {
     // critique 24 Dec F13: a shared salt link can be kept without the form
