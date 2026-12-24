@@ -154,7 +154,7 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .dv-delq .dv-acts { width:100%; margin-top:6px }
 .dv-delyes { background:var(--risk) !important; color:var(--on-status) !important; border-color:var(--risk) !important }
 .ht-pick { display:grid; gap:8px; margin-bottom:10px } .ht-pick label { display:grid; gap:4px; font-size:.875rem } .ht-pick select { min-height:44px; font:inherit; font-size:1rem; width:100%; max-width:100% } .ht-pick .btn { justify-content:center; min-height:46px }
-.paper-frame { display:block; width:100%; height:60dvh; border:0; border-radius:var(--r); background:#fff }
+.paper-frame { flex:none; display:block; width:100%; height:60dvh; border:0; border-radius:var(--r); background:#fff }
 .dv-welcome .sd-note { margin:14px auto 0 !important; display:flex; justify-content:center }
 .dv-welcome .dv-demop { display:block; text-align:center }
 
@@ -375,9 +375,6 @@ body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px 
 .nw-pm { display:grid; place-items:center; width:var(--tap); height:var(--tap); border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line-2); font-size:1.5rem; font-weight:600; line-height:1; color:var(--ink) }
 .nw-pm:disabled { opacity:.35 } .nw-pm:active:not(:disabled) { transform:scale(.94) }
 .nw-wk { display:grid; justify-items:center; gap:0 } .nw-wk b { font-size:1.5rem; line-height:1.2; font-variant-numeric:tabular-nums } .nw-wk small { font-size:.875rem; color:var(--ink-2) }
-.nw-chips { display:flex; flex-wrap:wrap; gap:8px }
-.nw-chips button { min-height:var(--tap); padding:0 14px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); font-size:.875rem; font-weight:600; color:var(--ink) }
-.nw-chips button[aria-pressed="true"] { border-color:var(--gold-ink); background:var(--gold-soft) }
 .nw-opts { display:grid; gap:10px }
 .nw-o { display:grid; gap:6px; width:100%; padding:14px 16px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); text-align:left }
 .nw-o[aria-pressed="true"] { border:2px solid var(--gold-ink); padding:13px 15px }   /* outline only: its warning icon is red */
@@ -395,7 +392,7 @@ body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px 
 .nw-sheet .dv-acts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px } .nw-sheet .dv-acts .btn { min-height:48px; justify-content:center; gap:8px }
 
 @media (hover:hover) and (pointer:fine) {
-  .ss-card:hover, .fl-it:hover, .nw-k:hover, .nw-o:not(:disabled):hover, .nw-chips button:hover { border-color:var(--gold-ink) }
+  .ss-card:hover, .fl-it:hover, .nw-k:hover, .nw-o:not(:disabled):hover { border-color:var(--gold-ink) }
   .nv-b:not([aria-disabled="true"]):hover { color:var(--straw) }
 }
 @media (prefers-reduced-motion:reduce) {

@@ -19,10 +19,10 @@ const Side = (() => {
   const nf = (n, d = 0) => { const t = (+n).toFixed(d); return lang() === "vi" ? t.replace(".", ",") : t; };
 
   const T = {
-    panel: { vi: "Thông tin khu vực", en: "Area information" },
+    panel: { vi: "Thông tin xã", en: "Area information" },
     eyebrow: { vi: "Bờ biển Đồng bằng sông Cửu Long · dữ liệu NASA", en: "Mekong Delta coast · NASA Earth data" },
     pickH: { vi: "Chọn xã của bạn", en: "Pick your commune" },
-    pickP: { vi: "Chạm vào xã của bạn trên bản đồ, hoặc bấm nút bên dưới, để xem lịch luân canh 12 tháng.", en: "Tap your commune on the map, or use the button below, to see a 12-month rotation plan." },
+    pickP: { vi: "Chạm vào xã của bạn trên bản đồ, hoặc bấm nút bên dưới, để xem lịch 12 tháng.", en: "Tap your commune on the map, or use the button below, to see a 12-month rotation plan." },
     usual: { vi: "Mặn thường", en: "Salt usually" },
     saltNow: { vi: (m) => m.toLowerCase() + " có mặn", en: (m) => "salty in " + m },
     legendH: { vi: "Mức mặn", en: "Salt level" },

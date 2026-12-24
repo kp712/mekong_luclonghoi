@@ -20,7 +20,7 @@ const MapView = typeof L === "undefined" ? {} : (() => {
 
   const ll = (p) => [p[1], p[0]];                       // [lon,lat] -> Leaflet [lat,lon]
   const isPhone = () => window.innerWidth <= 760;
-  /* "Former Vĩnh Châu area (rice, inland)" -> "Vĩnh Châu"; "Khu vực Vĩnh Châu cũ (lúa, nội đồng)" -> "Vĩnh Châu" */
+  /* "Former Vĩnh Châu area (rice, inland)" -> "Vĩnh Châu"; "Xã Vĩnh Châu cũ (lúa, nội đồng)" -> "Vĩnh Châu" */
   const shortName = (s) => (s.name[lang] || s.name.en || s.id).split(" (")[0]
     .replace(/^(Former |Khu vực )/, "").replace(/( area| cũ)$/, "");
   const fullName = (s) => s.name[lang] || s.name.en || s.id;
@@ -77,10 +77,10 @@ const MapView = typeof L === "undefined" ? {} : (() => {
     show: { vi: "Màu trên bản đồ là:", en: "Map colour shows:" },
     saltH: { vi: "Màu = độ mặn (‰ = phần ngàn = gam muối trong 1 lít nước), ", en: "Colour = salt (‰ = parts per thousand = grams of salt in 1 litre), " },
     river: { vi: "Nước sông", en: "River water" }, field: { vi: "Nước trong ruộng", en: "Water in fields" },
-    riverNote: { vi: "Đỉnh mặn thường gặp ở trạm đo gần nhất (KTTV, Viện Thủy lợi miền Nam, báo cáo công khai). Không đo bằng vệ tinh. Mỗi khu vực có 1 trạm; màu chuyển dần giữa các trạm là nội suy.", en: "Usual salt peak at the nearest station (KTTV, SIWRR public reports). Not satellite. One station per area; the colour blends between stations (interpolated)." },
+    riverNote: { vi: "Đỉnh mặn thường gặp ở trạm đo gần nhất (KTTV, Viện Thủy lợi miền Nam, báo cáo công khai). Không đo bằng vệ tinh. Mỗi xã có 1 trạm; màu chuyển dần giữa các trạm là nội suy.", en: "Usual salt peak at the nearest station (KTTV, SIWRR public reports). Not satellite. One station per area; the colour blends between stations (interpolated)." },
     fieldNote: { vi: "Ước tính của nhóm: ruộng có cống và nước mưa nên ngọt hơn sông. Hệ số lấy theo số vụ lúa vệ tinh NASA MODIS thấy được. Đo nước ruộng trước khi bơm.", en: "Team estimate: sluices and rain keep fields fresher than the river, scaled so the rice crops NASA MODIS sees can survive. Measure your water before pumping." },
     nH: { vi: "Đậm hơn = nhiều đạm (N) hơn trong lớp đất mặt 0–15 cm", en: "Darker = more nitrogen (N) in the top 0–15 cm of soil" },
-    nNote: { vi: "Đạm tổng số trong đất, không phải lượng đạm cây lấy được ngay: vẫn bón phân theo khuyến cáo. Nguồn: SoilGrids 2.0 (ISRIC), bản đồ mô hình 250 m, không phải NASA; lấy mẫu 6 điểm mỗi khu vực, nội suy giữa các điểm. Xét nghiệm đất tại ruộng chính xác hơn.", en: "Total nitrogen in the soil, not what the crop can take up right away: still fertilise as advised. Source: SoilGrids 2.0 (ISRIC), 250 m modelled map, not NASA; 6 sample points per area, blended between them. A soil test on your field is more accurate." },
+    nNote: { vi: "Đạm tổng số trong đất, không phải lượng đạm cây lấy được ngay: vẫn bón phân theo khuyến cáo. Nguồn: SoilGrids 2.0 (ISRIC), bản đồ mô hình 250 m, không phải NASA; lấy mẫu 6 điểm mỗi xã, nội suy giữa các điểm. Xét nghiệm đất tại ruộng chính xác hơn.", en: "Total nitrogen in the soil, not what the crop can take up right away: still fertilise as advised. Source: SoilGrids 2.0 (ISRIC), 250 m modelled map, not NASA; 6 sample points per area, blended between them. A soil test on your field is more accurate." },
     gkg: { vi: "g/kg", en: "g/kg" }, typ: { vi: "năm thường", en: "typical year" }
   };
   const tx = (k) => TX[k][lang] || TX[k].en;

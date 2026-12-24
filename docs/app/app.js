@@ -29,16 +29,16 @@ gd: [["Pick your commune", "Tap the commune where your field is. The label under
 Object.assign(STR.vi, {
 cfTitle: "Đây có phải xã của bạn?", cfYes: "Đúng, đây là xã của tôi. Tiếp tục", cfNo: "Thoát, quay lại bản đồ",
 ppEye: "Kế hoạch 12 tháng của bạn", ppScore: "Điểm kế hoạch", ppOf: "trên 100", ppGrade: "Hạng",
-ppGradeA: "Rất hợp với khu vực này và điều bạn quan tâm.", ppGradeB: "Khá hợp. Vài tháng có thể tốt hơn.", ppGradeC: "Làm được, nhưng có rủi ro rõ. Hãy thử thay đổi.", ppGradeD: "Rủi ro ở đây. Hãy thử đổi kế hoạch.",
+ppGradeA: "Rất hợp với xã này và điều bạn quan tâm.", ppGradeB: "Khá hợp. Vài tháng có thể tốt hơn.", ppGradeC: "Làm được, nhưng có rủi ro rõ. Hãy thử thay đổi.", ppGradeD: "Rủi ro ở đây. Hãy thử đổi kế hoạch.",
 ppKeep: "Giữ kế hoạch này", ppChange: "Thay đổi kế hoạch này", ppHint: "Tự đổi các tháng, điểm sẽ cập nhật ngay.",
-ppRev: "Xem điểm kế hoạch, hoặc thay đổi", ppNoScore: "Chưa có điểm cho khu vực này.",
+ppRev: "Xem điểm kế hoạch, hoặc thay đổi", ppNoScore: "Chưa có điểm cho xã này.",
 ppK: { income: "Thu nhập", salt: "Thời tiết & mặn", water: "Nước", soil: "Đất", pests: "Sâu bệnh" }, ppLeg: { R: "Lúa", T: "Lúa chịu mặn", S: "Tôm", U: "Cây màu", "-": "Nghỉ" },
 plGuideBtn: "Cách dùng trang này", gdOf: (a, b) => `Bước ${a} / ${b}`, gdNext: "Tiếp", gdBack: "Quay lại", gdDone: "Đã hiểu", gdSkip: "Bỏ qua",
 gd: [["Chọn xã", "Bấm vào xã có ruộng của bạn. Nhãn dưới mỗi tên cho biết mức mặn."],
-["Chọn cách bắt đầu", "Bắt đầu từ một năm trống, hoặc từ một kế hoạch của chúng tôi cho khu vực này, rồi sửa lại."],
+["Chọn cách bắt đầu", "Bắt đầu từ một năm trống, hoặc từ một kế hoạch của chúng tôi cho xã này, rồi sửa lại."],
 ["Chọn cây trồng", "Bấm một nút: lúa, lúa chịu mặn, tôm, cây màu, hoặc nghỉ."],
 ["Điền các tháng", "Bấm vào một tháng để đặt cây đó vào. Màu vàng là tháng nước mặn vào."],
-["Xem điểm", "Kế hoạch của bạn có điểm trên 100 và một hạng, bên cạnh kế hoạch tốt nhất cho khu vực này."],
+["Xem điểm", "Kế hoạch của bạn có điểm trên 100 và một hạng, bên cạnh kế hoạch tốt nhất cho xã này."],
 ["Xem cảnh báo", "Cảnh báo chỉ ra các tháng rủi ro, ví dụ trồng lúa trong tháng mặn."],
 ["Thử ý tốt hơn", "Bấm một gợi ý để đổi kế hoạch một bước. Nút Hoàn tác sẽ trả lại."]]
 });
@@ -70,8 +70,8 @@ Object.assign(STR.en, { fit4: "Very good", fit3: "Good", fit2: "Fair", fit1: "Po
 Object.assign(STR.vi, { fit4: "Rất hợp", fit3: "Hợp", fit2: "Tạm được", fit1: "Kém", ppWA: "Rất hợp", ppWB: "Hợp", ppWC: "Tạm được", ppWD: "Rủi ro ở đây" });
 Object.assign(STR.en, { more15: n => `Show ${n} more option${n > 1 ? "s" : ""}`, less15: "Show fewer options" });
 Object.assign(STR.vi, { more15: n => `Xem thêm ${n} cách trồng`, less15: "Ẩn bớt cách trồng" });
-Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", T: "Rice", S: "Shrimp", U: "Upland crop", "-": "Rest" }, ic15salt: "Salt" });
-Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn" });
+Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", T: "Rice", S: "Shrimp", U: "Upland crop", "-": "Rest" }, ic15salt: "Salt", monthH: "Month (outlined: now)" });
+Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn", monthH: "Tháng (ô viền: tháng này)" });
 Object.assign(STR.en, {
 step1hintTap: "Tap your commune on the map, or use the button below.",
 planAuto: "Choose this plan", s4Temp: "Estimate", srcFind: "Filter sources (name, year, place)", srcG: ["Data and methods", "Studies and papers", "Government and news"], dlgDetails: "Details", skipTo: "Skip to content", alArea: "Area", alYear: "Year", alRot: "Rotations", alPlan12: "12-month plan", alPlanView: "Plan view", alLab: "Plan Lab", alClose: "Close", docTitle: "Mekong Rotation Explorer", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
@@ -81,7 +81,7 @@ congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figur
 });
 Object.assign(STR.vi, {
 step1hintTap: "Chạm vào xã của bạn trên bản đồ, hoặc bấm nút bên dưới.",
-planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", srcFind: "Lọc nguồn (tên, năm, nơi)", srcG: ["Dữ liệu và phương pháp", "Nghiên cứu và bài báo khoa học", "Cơ quan nhà nước và báo chí"], dlgDetails: "Chi tiết", skipTo: "Chuyển đến nội dung", alArea: "Khu vực", alYear: "Năm", alRot: "Luân canh", alPlan12: "Kế hoạch 12 tháng", alPlanView: "Cách xem kế hoạch", alLab: "Tự xếp lịch", alClose: "Đóng", docTitle: "Mekong Rotation Explorer: chọn luân canh lúa", poLow: "Độ tin cậy thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng độ tin cậy thấp",
+planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", srcFind: "Lọc nguồn (tên, năm, nơi)", srcG: ["Dữ liệu và phương pháp", "Nghiên cứu và bài báo khoa học", "Cơ quan nhà nước và báo chí"], dlgDetails: "Chi tiết", skipTo: "Chuyển đến nội dung", alArea: "Xã", alYear: "Năm", alRot: "Cách trồng", alPlan12: "Kế hoạch 12 tháng", alPlanView: "Cách xem kế hoạch", alLab: "Tự xếp lịch", alClose: "Đóng", docTitle: "Mekong Rotation Explorer: chọn luân canh lúa", poLow: "Độ tin cậy thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng độ tin cậy thấp",
 curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
 wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
 congNote: "1 công = 1.000 m² = 1/10 ha. Số cho mỗi công là số mỗi ha chia 10."
@@ -103,8 +103,8 @@ whKey3: "Vạch mảnh: tháng đó mưa ít nhất và nhiều nhất trong m�
 whKeyEl3: "Vạch mảnh: tháng đó mưa ít nhất và nhiều nhất trong các năm El Niño (CHIRPS)",
 whA3: (a, b) => `tùy năm từ ${a} đến ${b} mm`,
 greenTyp3: "(năm điển hình)",
-scale3: "Mưa lấy từ CHIRPS v3.0 (ô khoảng 5 km, ước tính từ vệ tinh và trạm đo mưa). Số ngày nắng nóng lấy từ ERA5-Land (ô khoảng 10 km) và nhu cầu nước của cây từ ERA5 (ô khoảng 25 km), nên các khu vực gần nhau có thể có số giống nhau. Độ xanh của ruộng lấy từ NASA MODIS (250 m, riêng từng khu vực).",
-scale3s: "Nhu cầu nước của cây tính theo ô lớn của NASA (khoảng 50 km), nên các khu vực gần nhau có số giống nhau.",
+scale3: "Mưa lấy từ CHIRPS v3.0 (ô khoảng 5 km, ước tính từ vệ tinh và trạm đo mưa). Số ngày nắng nóng lấy từ ERA5-Land (ô khoảng 10 km) và nhu cầu nước của cây từ ERA5 (ô khoảng 25 km), nên các xã gần nhau có thể có số giống nhau. Độ xanh của ruộng lấy từ NASA MODIS (250 m, riêng từng xã).",
+scale3s: "Nhu cầu nước của cây tính theo ô lớn của NASA (khoảng 50 km), nên các xã gần nhau có số giống nhau.",
 ex3Btn: "Xem thử một xã",
 ex3Ban: n => `Đang xem ví dụ ${n}. Chọn xã của bạn trên bản đồ.`,
 ex3Back: "Về bản đồ",
@@ -264,11 +264,11 @@ en: [["What it is", "A phone-first tool for rice farmers on the Mekong Delta coa
 ["Other data", "El Niño seasons and forecast: NOAA's Relative Oceanic Niño Index (RONI) and CPC outlook. Topsoil: SoilGrids 2.0 (ISRIC, not NASA). Salt: an estimate from provincial river-station records and public reports. Satellites cannot measure salt in rice fields. The 7-day rain forecast on the dashboard: Open-Meteo (not NASA). Seasonal rain outlook for the Sóc Trăng areas: ECMWF SEAS5 seasonal forecast via Open-Meteo, not bias-corrected. Salt forecast: the 10-day KTTV bulletin (National Center for Hydro-Meteorological Forecasting). Official planting windows: Cục Trồng trọt và Bảo vệ thực vật (Ministry of Agriculture and Environment). Rice price: FAO FPMA, republishing the Vietnam Food Association (VFA) weekly prices."],
 ["How the scores work", "Each option gets water, income, soil, pests and weather & salt scores from 1.0 to 5.0, computed at each area from the data above and published profit figures. Pests: rice pest pressure follows ERA5 mean temperature (brown planthopper, Horgan et al. 2020), upland crop months count in full, shrimp months rise with hot days, and rest months and other crops break the rice pest cycle. The sliders set the weights; the match is the weighted average. Full formulas are in the project README under \"How the scores are set\"."],
 ["Limits", "The data describe the area, not one field. The averages (rain, heat, salt) are the past, not a forecast; the season-ahead lines (KTTV salt forecast, SEAS5 rain outlook, official planting windows) are forecasts and official guidance, labelled as such. The plan is a starting point to talk over with a local agricultural extension officer."]],
-vi: [["Dự án là gì", "Công cụ ưu tiên điện thoại cho nông dân trồng lúa ven biển Đồng bằng sông Cửu Long (Sóc Trăng, Bạc Liêu, Trà Vinh). Công cụ so sánh cách luân canh hiện tại với các lựa chọn tại chỗ (lúa – tôm, lúa luân canh với cây màu mùa khô, lúa chịu mặn có thời gian nghỉ), xếp hạng theo điều nông dân quan tâm và biến lựa chọn thành kế hoạch 12 tháng. Có tiếng Anh và tiếng Việt."],
+vi: [["Dự án là gì", "Công cụ ưu tiên điện thoại cho nông dân trồng lúa ven biển Đồng bằng sông Cửu Long (Sóc Trăng, Bạc Liêu, Trà Vinh). Công cụ so sánh cách trồng hiện tại với các lựa chọn tại chỗ (lúa – tôm, lúa luân canh với cây màu mùa khô, lúa chịu mặn có thời gian nghỉ), xếp hạng theo điều nông dân quan tâm và biến lựa chọn thành kế hoạch 12 tháng. Có tiếng Anh và tiếng Việt."],
 ["Dữ liệu trong ứng dụng", "Mưa: CHIRPS v3.0 theo tháng (Climate Hazards Center, Đại học California Santa Barbara; ước tính từ vệ tinh và trạm đo mưa, ~5 km; trung bình tính từ tháng 12/2000 đến mùa tháng 12–11 trọn vẹn gần nhất). NASA GPM IMERG chỉ dùng để đối chiếu. Nhu cầu nước (ET₀): phương pháp FAO-56 do Open-Meteo tính từ ERA5 (Copernicus / ECMWF). Độ xanh của ruộng và số vụ mỗi năm: NASA MODIS NDVI (MOD13Q1, 250 m) qua NASA AppEEARS. Số ngày nắng nóng: ERA5-Land. Dải 7 ngày trong phần từng tháng đọc trực tiếp API dự báo của Open-Meteo (7 ngày vừa qua)."],
 ["Dữ liệu khác", "Các mùa El Niño và dự báo: chỉ số Niño đại dương tương đối (RONI) và bản tin CPC của NOAA. Đất mặt: SoilGrids 2.0 (ISRIC, không phải NASA). Độ mặn: ước tính từ số liệu trạm đo trên sông của tỉnh và báo cáo công khai. Vệ tinh không đo được độ mặn trong ruộng lúa. Dự báo mưa 7 ngày trên trang chính: Open-Meteo (không phải NASA). Dự báo mưa theo mùa cho các vùng Sóc Trăng: dự báo mùa ECMWF SEAS5 qua Open-Meteo, chưa hiệu chỉnh sai lệch. Dự báo mặn: bản tin dự báo 10 ngày của KTTV (Trung tâm Dự báo khí tượng thủy văn quốc gia). Lịch thời vụ chính thức: Cục Trồng trọt và Bảo vệ thực vật (Bộ Nông nghiệp và Môi trường). Giá gạo: FAO FPMA, đăng lại giá hằng tuần của Hiệp hội Lương thực Việt Nam (VFA)."],
-["Cách tính điểm", "Mỗi lựa chọn có điểm nước, thu nhập, đất, sâu bệnh và thời tiết & mặn từ 1,0 đến 5,0, tính cho từng khu vực từ dữ liệu trên và số liệu lợi nhuận đã công bố. Sâu bệnh: áp lực sâu hại lúa theo nhiệt độ trung bình của ERA5 (rầy nâu, Horgan và cộng sự 2020), tháng trồng màu tính đủ, tháng nuôi tôm tăng theo số ngày nắng nóng, còn tháng nghỉ và cây trồng khác cắt vòng đời sâu hại lúa. Thanh trượt đặt trọng số; mức hợp là trung bình có trọng số. Công thức đầy đủ có trong README của dự án, mục \"How the scores are set\"."],
-["Giới hạn", "Dữ liệu mô tả cả khu vực, không phải một thửa ruộng. Các số trung bình (mưa, nắng nóng, mặn) là quá khứ, không phải dự báo; các dòng cho mùa sắp tới (dự báo mặn KTTV, dự báo mưa SEAS5, lịch thời vụ chính thức) là dự báo và hướng dẫn chính thức, có ghi rõ nguồn. Kế hoạch là điểm khởi đầu để trao đổi với cán bộ khuyến nông địa phương."]]
+["Cách tính điểm", "Mỗi lựa chọn có điểm nước, thu nhập, đất, sâu bệnh và thời tiết & mặn từ 1,0 đến 5,0, tính cho từng xã từ dữ liệu trên và số liệu lợi nhuận đã công bố. Sâu bệnh: áp lực sâu hại lúa theo nhiệt độ trung bình của ERA5 (rầy nâu, Horgan và cộng sự 2020), tháng trồng màu tính đủ, tháng nuôi tôm tăng theo số ngày nắng nóng, còn tháng nghỉ và cây trồng khác cắt vòng đời sâu hại lúa. Thanh trượt đặt trọng số; mức hợp là trung bình có trọng số. Công thức đầy đủ có trong README của dự án, mục \"How the scores are set\"."],
+["Giới hạn", "Dữ liệu mô tả cả xã, không phải một thửa ruộng. Các số trung bình (mưa, nắng nóng, mặn) là quá khứ, không phải dự báo; các dòng cho mùa sắp tới (dự báo mặn KTTV, dự báo mưa SEAS5, lịch thời vụ chính thức) là dự báo và hướng dẫn chính thức, có ghi rõ nguồn. Kế hoạch là điểm khởi đầu để trao đổi với cán bộ khuyến nông địa phương."]]
 };
 
 /* ---------- small DOM helpers for the shell ---------- */
@@ -300,7 +300,7 @@ if (has("#planView") && !$("#planView").querySelector("[data-pv]")) $("#planView
 label("#planView [data-pv=cal]", "calView", "cal"); label("#planView [data-pv=list]", "listView", "list");
 if (has("#planFor") && !has("#ppRev")) $("#planFor").insertAdjacentHTML("afterend", `<button type="button" class="pp-rev" id="ppRev">${ico("star")}<span data-t="ppRev"></span></button>`);
 if (has("#needs") && !has("#congNote")) $("#needs").insertAdjacentHTML("beforebegin", `<p class="cong-note" id="congNote" data-t="congNote"></p>`);
-if (has("#v4") && !$("#v4").querySelector(".disclaimer")) $("#v4").insertAdjacentHTML("beforeend", `<p class="disclaimer" data-t="disclaimer"></p><p class="copy4" data-t="copy4"></p>`);
+if (has("#v4") && !$("#v4").querySelector(".disclaimer")) $("#v4").insertAdjacentHTML("beforeend", `<p class="disclaimer" data-t="disclaimer"></p>`);
 /* step 1 modes, step 2 add-field button, hero picks */
 if (has("#modeSeg") && !$("#modeSeg").querySelector("[data-mode]")) $("#modeSeg").innerHTML = `<button type="button" data-mode="typical"></button><button type="button" data-mode="latest"></button><button type="button" data-mode="elnino"></button>`;
 label("#modeSeg [data-mode=typical]", "modeTypical"); label("#modeSeg [data-mode=latest]", "modeLatest"); label("#modeSeg [data-mode=elnino]", "modeElnino");
@@ -341,9 +341,9 @@ ${L3 ? `<div class="yr3" aria-hidden="true"><span style="grid-column:1/${st3 ? 1
 
 /* ---------- step 1: the area panel (year, modes, outlook, fresh/salt strip, fit, months, confirm) ---------- */
 /* lists offer the farmer's communes (and the chosen place), grouped by province; any other commune comes through the picker */
-const listed = () => { const m = Areas.mine(); if (site && !m.includes(site)) m.push(site); return m.sort((a, b) => pick(a.former_name).localeCompare(pick(b.former_name), "vi")) };
+const listed = also => { const m = Areas.mine(); for (const s of [site, also && DATA.sites.find(x => x.id === also)]) if (s && !m.includes(s)) m.push(s); return m.sort((a, b) => pick(a.former_name).localeCompare(pick(b.former_name), "vi")) };
 const newFormer = (s, i, list) => !i || list[i - 1].former !== s.former;
-const areaOptions = sel => { const l = listed(); return (l.length ? "" : `<option value="">${esc(t("step1"))}</option>`) + l.map((s, i) => (newFormer(s, i, l) ? (i ? "</optgroup>" : "") + `<optgroup label="${esc(pick(s.former_name))}">` : "") + `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(pick(s.name))}</option>`).join("") + (l.length ? "</optgroup>" : "") + `<option value="__pick">＋ ${esc(t("pickOther"))}</option>` };
+const areaOptions = sel => { const l = listed(sel); return (l.length ? "" : `<option value="">${esc(t("step1"))}</option>`) + l.map((s, i) => (newFormer(s, i, l) ? (i ? "</optgroup>" : "") + `<optgroup label="${esc(pick(s.former_name))}">` : "") + `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(pick(s.name))}</option>`).join("") + (l.length ? "</optgroup>" : "") + `<option value="__pick">＋ ${esc(t("pickOther"))}</option>` };
 function areaButtons(cls) { const l = listed(); return `<div class="area-list ${cls || ""}" role="group" aria-label="${esc(t("step1"))}">${l.map((s, i) => (newFormer(s, i, l) ? `<p class="area-group">${esc(pick(s.former_name))}</p>` : "") + `<button type="button" data-site="${s.id}" aria-pressed="${!!site && site.id === s.id}"><b>${esc(shortName(s))}</b><small>${t("salt")}: ${esc(saltRuns(V(s)))}</small></button>`).join("")}${Picker.button()}</div>` }
 function renderArea() {
 const o = DATA.outlook;
@@ -353,7 +353,7 @@ $("#year").innerHTML = ""; $("#outlook").innerHTML = ""; $("#areaMore").innerHTM
 const v = V(site);
 $("#areaFold").hidden = false; $("#modeSeg").hidden = false;
 $$("#modeSeg [data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
-$("#areaHead").innerHTML = `<span class="rg-badge">${t("chosenArea")}</span><p class="sd-note">${esc(t("redKey"))}</p>`; $("#areaNasa").innerHTML = nasaBadges();   /* the area name is the drawer title */
+$("#areaHead").innerHTML = `<span class="rg-badge">${t("chosenArea")}</span>`; $("#areaNasa").innerHTML = nasaBadges();   /* the area name is the drawer title */
 renderYear(site);
 $("#outlook").innerHTML = (mode === "elnino" ? `<div class="mode-note">${t("modeNote")}</div>` : mode === "latest" ? `<div class="mode-note">${t("modeNoteLt")}</div>` : "")
 + (o.elnino ? `<div class="outlook"><b>${t("forecast")}:</b> ${esc(pick(o.text))}</div>` : "")
@@ -367,10 +367,10 @@ const cells = v.rain.map((r, i) => { const c = v.salt.includes(i + 1) ? "salt" :
 return `<div class="fs ${c}" title="${ML[i]}: ${t(c === "salt" ? "lgSalt" : c === "wet" ? "lgWet" : "lgDry")}"><i></i><span>${t("months")[i]}</span></div>` }).join("");
 const pri = KEYS.map(k => `<span><b>${t("scoreNames")[k]}</b> ${t("levels")[Math.round(w[k])]}</span>`).join("");
 const top = ranked().slice(0, 3);
-$("#areaMore").innerHTML = `<section class="s8"><h4>${t("shFresh")}</h4>
+$("#areaMore").innerHTML = `<section class="s8"><h4 aria-level="3">${t("shFresh")}</h4>
 ${v.level === "unknown" ? `<p>${t("saltUnk")}</p>` : `<div class="fsbar" role="img" aria-label="${esc(v.rain.map((r, i) => `${ML[i]}: ${v.salt.includes(i + 1) ? t("lgSalt") : r >= v.et0[i] ? t("lgWet") : t("lgDry")}`).join(", "))}">${cells}</div>
 <div class="fskey"><span><i class="wet"></i>${t("lgWet")}</span><span><i class="dry"></i>${t("lgDry")}</span><span><i class="salt"></i>${t("lgSalt")}</span></div>`}</section>
-<section class="s8"><h4>${t("shFit")}</h4><p class="pri"><span class="pri-l">${t("shPri")}</span>${pri}</p>
+<section class="s8"><h4 aria-level="3">${t("shFit")}</h4><p class="pri"><span class="pri-l">${t("shPri")}</span>${pri}</p>
 <ol class="fit8">${top.map(({ c, s }, i) => `<li${c.not_here ? ' class="nothere"' : ""}>${ring(Math.max(0, s), "sm")}
 <span class="f8-t"><b>#${i + 1} ${esc(pick(c.name))}</b><small>${esc(pick(c.calendar))}</small></span>
 <button type="button" class="go-btn" data-sheetplan="${c.id}">${t("shPlan")}</button></li>`).join("")}</ol>
@@ -411,7 +411,7 @@ Object.assign(STR.vi, {
   wfML: "Máy móc (máy cày, máy gặt, máy bơm)", wfM: ["Không có", "Thuê được", "Có máy"],
   wfFewMach: "Ít người nhưng có máy: lúa làm bằng máy được; dưa, ớt vẫn phải hái tay.",
   wfPen: (p) => p > 0 ? `Cây màu (dưa, bắp, ớt) cần nhiều công tay, nên điểm cây màu bị trừ ${p.toFixed(1).replace(".", ",")} điểm (ước tính của nhóm).` : "Đủ sức làm cây màu: không trừ điểm.",
-  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fSaved: "Đã lưu ruộng. Giờ chọn luân canh.", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fYear: x => `Cả năm đang ghi: ${x}.`, fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
+  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fSaved: "Đã lưu ruộng. Giờ chọn cách trồng.", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fYear: x => `Cả năm đang ghi: ${x}.`, fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
   s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4WaitSalt: "Chờ nước bớt mặn rồi mới gieo", s4WaitFlood: "Chờ lũ rút", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", s4Full: "Tiền tính cho một năm đủ các vụ; năm đầu của bạn ít vụ hơn.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], savedPlan: "Đã lưu kế hoạch thành tệp chữ. Gửi qua Zalo hoặc giữ lại.", savedPrint: "Đã lưu kế hoạch. Mở tệp ra: máy sẽ hỏi in hoặc lưu PDF."
 });
 const SEAS_OPTS = ["R", "S", "U", "-"];
@@ -446,7 +446,7 @@ function seasonChecks(s, sz) {
     const hit = SZ_MONTHS[i].filter(m => salt.includes(m)), nm = S[i][0];
     if (c === "R" || c === "U") {
       const crop = c === "R" ? (vi ? "lúa" : "rice") : (vi ? "cây màu" : "the other crop");
-      if (hit.length) out.push({ ok: false, t: vi ? `${nm}: trùng tháng mặn thường gặp ở ${area} (${mm(hit)}). ${crop[0].toUpperCase() + crop.slice(1)} cần nước dưới 1‰ khi bơm vào${sluice ? "; khu vực có cống nên thường ngọt hơn sông" : ""}. Chỉ trồng khi có nước ngọt dự trữ hoặc cống giữ ngọt.` : `${nm}: falls in ${area}'s usual salt months (${mm(hit)}). ${crop[0].toUpperCase() + crop.slice(1)} needs water under 1‰ when you pump it in${sluice ? "; sluices here keep fields fresher than the river" : ""}. Plant only with stored fresh water or a sluice.` });
+      if (hit.length) out.push({ ok: false, t: vi ? `${nm}: trùng tháng mặn thường gặp ở ${area} (${mm(hit)}). ${crop[0].toUpperCase() + crop.slice(1)} cần nước dưới 1‰ khi bơm vào${sluice ? "; xã có cống nên thường ngọt hơn sông" : ""}. Chỉ trồng khi có nước ngọt dự trữ hoặc cống giữ ngọt.` : `${nm}: falls in ${area}'s usual salt months (${mm(hit)}). ${crop[0].toUpperCase() + crop.slice(1)} needs water under 1‰ when you pump it in${sluice ? "; sluices here keep fields fresher than the river" : ""}. Plant only with stored fresh water or a sluice.` });
       else out.push({ ok: true, t: vi ? `${nm}: không trùng mùa mặn ở ${area}. Tốt cho ${crop}.` : `${nm}: no usual salt months in ${area}. Good for ${crop}.` });
     } else if (c === "S") {
       if (hit.length) out.push({ ok: true, t: vi ? `${nm}: có nước lợ (${mm(hit)}). Tôm sú lớn tốt nhất ở 10–25‰.` : `${nm}: brackish water comes (${mm(hit)}). Tiger shrimp grow best at 10–25‰.` });
@@ -456,8 +456,8 @@ function seasonChecks(s, sz) {
   const n = sz.filter(c => c === "R" || c === "U").length, seen = s.crops;
   if (typeof seen === "number") {
     const r = Math.round(seen), sv = num(seen.toFixed(1));
-    if (n === r) out.push({ ok: true, t: vi ? `Khớp với ảnh vệ tinh: khu vực này thấy khoảng ${sv} vụ/năm.` : `Matches satellite images: about ${sv} crops a year are seen in this area.` });
-    else out.push({ ok: null, t: vi ? `Ảnh vệ tinh thấy khoảng ${sv} vụ/năm ở cả khu vực; bạn chọn ${n} vụ cây trồng. Ruộng của bạn có thể khác, nhưng hãy xem lại nếu bấm nhầm.` : `Satellite images show about ${sv} crops a year across the area; you chose ${n}. Your field can differ, but check if you tapped by mistake.` });
+    if (n === r) out.push({ ok: true, t: vi ? `Khớp với ảnh vệ tinh: xã này thấy khoảng ${sv} vụ/năm.` : `Matches satellite images: about ${sv} crops a year are seen in this area.` });
+    else out.push({ ok: null, t: vi ? `Ảnh vệ tinh thấy khoảng ${sv} vụ/năm ở cả xã; bạn chọn ${n} vụ cây trồng. Ruộng của bạn có thể khác, nhưng hãy xem lại nếu bấm nhầm.` : `Satellite images show about ${sv} crops a year across the area; you chose ${n}. Your field can differ, but check if you tapped by mistake.` });
   }
   return out;
 }
@@ -713,8 +713,8 @@ return `<p class="vs-now">${curPicked ? `<b>${head}</b>` : `<button type="button
    water (Advanced only): one "wet" / "dry" per month, drawn as a thin bar under that month's tile */
 function strip15(months, water) {
 const salt = V(site).salt, MS = t("months"), used = [...new Set(months.map(m => m[0] === "T" ? "R" : m[0]))];
-return `<div class="ic15${water ? " has-w" : ""}" role="img" aria-label="${esc(months.map((m, i) => `${t("monthsLong")[i]}: ${t("ic15")[m[0]] || ""}${salt.includes(i + 1) ? ", " + t("ic15salt") : ""}${water ? ", " + t(water[i] === "wet" ? "kWet" : "kDry") : ""}`).join("; "))}">
-${months.map((m, i) => `<div class="ic15-m k-${m[0] === "-" ? "F" : m[0] === "T" ? "R" : m[0]}${salt.includes(i + 1) ? " salt" : ""}"><span>${MS[i]}</span><i></i>${water ? `<b class="w-${water[i]}"></b>` : ""}</div>`).join("")}</div>
+return `<p class="ic15-h">${esc(t("monthH"))}</p><div class="ic15${water ? " has-w" : ""}" role="img" aria-label="${esc(months.map((m, i) => `${t("monthsLong")[i]}: ${t("ic15")[m[0]] || ""}${salt.includes(i + 1) ? ", " + t("ic15salt") : ""}${water ? ", " + t(water[i] === "wet" ? "kWet" : "kDry") : ""}`).join("; "))}">
+${months.map((m, i) => `<div class="ic15-m k-${m[0] === "-" ? "F" : m[0] === "T" ? "R" : m[0]}${salt.includes(i + 1) ? " salt" : ""}${i === Season.now().getMonth() ? " now" : ""}"><span>${MS[i]}</span><i></i>${water ? `<b class="w-${water[i]}"></b>` : ""}</div>`).join("")}</div>
 <div class="ic15-key" aria-hidden="true">${used.map(k => `<span><i class="k-${k === "-" ? "F" : k}"></i>${esc(t("ic15")[k] || "")}</span>`).join("")}${salt.length ? `<span><i class="ic15-s"></i>${esc(t("ic15salt"))}</span>` : ""}${water ? `<span class="sep"></span><span><i class="w-wet"></i>${t("kWet")}</span><span><i class="w-dry"></i>${t("kDry")}</span>` : ""}</div>`;
 }
 const prevScore = {}; let lastBest = null, speaking = null;
@@ -1059,10 +1059,10 @@ openModal("", "field", h ? h.id : null, "#fieldForm");
 if (preset) $("#fArea").value = preset;
 if (edit) { $("#fName").value = edit.name; $("#fArea").value = edit.site; $("#fSize").value = edit.size || "" }
 [0, 1, 2].forEach(i => { const el = document.querySelector("#fS" + i); if (el) el.value = ((edit && (edit.seasons || SEAS_OF[edit.cur])) || seasons)[i] }); formChecks(true);
-setTimeout(() => $("#fName").focus({ preventScroll: true }), 40);
+setTimeout(() => (matchMedia("(pointer: coarse)").matches ? $("#fH") : $("#fName")).focus({ preventScroll: true }), 40);
 return }
 openModal(`<form class="f-form" id="fieldForm"><h2 id="fH" tabindex="-1">${esc(t(edit ? "fEdit" : "addField"))}</h2>
-<label><span>${t("fName")}</span><input id="fName" maxlength="40" autocomplete="off" autofocus></label>
+<label><span>${t("fName")}</span><input id="fName" maxlength="40" autocomplete="off"></label>
 <label><span>${t("fArea")}</span><select id="fArea">${areaOptions(preset)}</select></label>
 ${seasonsHTML().replace("<details", `<label><span>${t("fSize")}</span><input id="fSize" type="text" inputmode="decimal" autocomplete="off" placeholder="${esc(t("fSizeEg"))}"></label><p class="f-parsed" id="fParsed" aria-live="polite"></p><details`)}
 <p class="f-cong">${esc(t("congNote"))}</p>${fchk()}
@@ -1205,8 +1205,13 @@ function pulsePins() { mv("home"); const m = document.querySelector("#map"); if 
 
 /* ---------- settings popover ---------- */
 const setOpen = () => { const b = document.querySelector("#gearBtn"); return !!b && b.getAttribute("aria-expanded") === "true" };
+let setFrom = null;
 function toggleSettings(on) {
 const p = document.querySelector("#setPanel"), b = document.querySelector("#gearBtn"); if (!p) return;
+const was = p.classList.contains("open");
+if (on && !was) setFrom = document.activeElement;
+if (!on && was) setTimeout(() => { if (document.activeElement !== document.body && !p.contains(document.activeElement)) return;
+  const to = [setFrom, document.querySelector('[data-dv="settings"]'), b].find((x) => x && x.isConnected && x.getClientRects().length); to && to.focus({ preventScroll: true }) }, 0);
 p.classList.toggle("open", on); if (b) b.setAttribute("aria-expanded", on);
 if (on) { renderSettings(); const f = p.querySelector("button"); f && f.focus({ preventScroll: true }) }
 }
@@ -1251,7 +1256,7 @@ el.textContent = msg; el.hidden = false; el.classList.remove("show"); void el.of
 clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2600);
 }
 const offChip = document.createElement("div"); offChip.className = "offline-chip"; offChip.setAttribute("role", "status");
-const netState = () => { offChip.hidden = navigator.onLine; offChip.textContent = t("offline") };
+const netState = () => { offChip.hidden = navigator.onLine; const day = typeof SITES_JSON !== "undefined" && SITES_JSON && SITES_JSON.generated; offChip.textContent = t("offline") + (day ? " " + new Date(day).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "numeric" }) : "") };
 let dlApi = null;
 const copyB64 = (document.querySelector("#selfCopy") || {}).textContent || "";
 if (window.claude && claude.use) { try { claude.use("downloads").then(d => { dlApi = d }).catch(() => {}) } catch (e) {} }

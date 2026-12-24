@@ -5,7 +5,8 @@ Two zones, because they behave differently (leave-one-station-out error, January
   I, islands: the nearest island reading (the Kiên Giang survey of Phú Quốc).
 Anchors are every station that read the month (bulletin, table, Nam Bộ map, Cà Mau notice, Kiên Giang survey) plus the June anchors of
 salinity_siwrr_weekly.json. A month a zone has no anchor for is interpolated cell by cell between the months it has (round the year); a month
-no zone has any anchor for (Oct-Dec) is shown as three classes only (fresh under 1‰, brackish 1-4‰, salty 4‰ and over), never as a number.
+no zone has any anchor for (Oct-Dec) is shown as classes only (fresh under 1‰ or brackish 1-4‰, never salty: no station profile calls
+them salt months), never as a number.
 In the wet-season rule's months an interpolated Mekong-side value is capped at 3.9‰ (the rule keeps that side under 4‰).
 El Niño: a zone's own El Niño anchors where it has them, else the typical value times the measured El Niño/typical ratio.
 Plans: archive/plans/2026-12-06-salinity-100pct.md. Run: python3 pipeline/salt_model.py (prints the error table)."""
@@ -205,8 +206,9 @@ def model(db, grid=None):
                 for k, gi in enumerate(cell[z]):
                     per[view][m][gi] = max(0.0, vals[m][k])
     for view in per:
-        for m in cls:  # classes only: the colour value of the cell's class
-            per[view][m - 1] = [next(c for hi, c in CLASSES if x < hi) for x in per[view][m - 1]]
+        for m in cls:  # classes only: the colour value of the cell's class. No station profile calls these months salty, so the map never
+            # paints them salty from interpolation alone: the salt card says "under 4‰" for them (critique 24 Dec F8)
+            per[view][m - 1] = [next(c for hi, c in CLASSES if min(x, WET_CAP) < hi) for x in per[view][m - 1]]
         out["val"][view] = per[view]
     return out
 

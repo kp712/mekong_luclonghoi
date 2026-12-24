@@ -2145,6 +2145,7 @@ def test_salt_model():
     assert all(e >= 2 and e == e for v in r["err"].values() for z in v.values() for e in z)
     assert r["cls"] and r["cls"] == [m + 1 for m in range(12) if not any(salt_model.anchors(db, "typical", m).values())]
     ok = {c for _, c in salt_model.CLASSES}
+    assert all(x < 4 for v in r["val"].values() for m in r["cls"] for x in v[m - 1]), "a month with no reading is painted salty"
     for v in r["val"]:
         assert all(set(r["val"][v][m - 1]) <= ok for m in r["cls"]), "class months hold class values only"
         assert all(0 <= x <= salt_model.CHARS / 2 for ms in r["val"][v] for x in ms)
