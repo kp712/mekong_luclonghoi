@@ -365,17 +365,18 @@ const VnMap = (() => {
     const inp = $("#vnFind");
     if (o.k === "geo") { geocode(o.q); return; }
     inp.value = o.name; mark(null);
-    if (o.k === "commune") { msg(t("searching")); Areas.pick(o.id).then((id) => { msg(""); choose(null); App.choose(id); try { MapView.focus(id); } catch (er) {} }, () => msg(t("loadFail"))); return; }
+    if (o.k === "commune") { msg(t("searching")); Areas.pick(o.id).then((id) => { msg(""); picked(id); }, () => msg(t("loadFail"))); return; }
     goTo(o);
   }
   function goTo(o) {
     if (o.k === "prov") choose(o.id, "avg");
     else if (o.k === "place") choose(o.prov, o.id);
-    else if (o.k === "site") {   // the planner's own area: app.js picks it from any [data-site] click
-      choose(null);
-      const b = document.createElement("button"); b.type = "button"; b.dataset.site = o.id; b.hidden = true; document.body.appendChild(b); b.click(); b.remove();
-      try { MapView.focus(o.id); } catch (er) {}
-    }
+    else if (o.k === "site") picked(o.id);   // the planner's own area
+  }
+  function picked(id) {
+    const onMap = document.body.classList.contains("vn-country");   // App.choose leaves the Delta view
+    choose(null); App.choose(id); try { MapView.focus(id); } catch (er) {}
+    if (onMap && matchMedia("(max-width: 760px)").matches) Dash.saltSheet(id);   /* the side panel is hidden on a phone */
   }
   const kmBetween = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
   /* a place (searched or the phone's location) -> its commune, else (outside the Delta, or offline) the nearest data point */
@@ -385,7 +386,7 @@ const VnMap = (() => {
     Picker.at(lat, lon).then((id) => id && Areas.pick(id)).then((id) => {
       if (!id) { nearestPoint(lat, lon, label); return; }
       const s = stSites().find((x) => x.id === id); msg(fill(t("inArea"), { q: label, n: s ? RX.Core.short(s) : id }));
-      choose(null); App.choose(id); try { MapView.focus(id); } catch (er) {}
+      picked(id);
     }, () => nearestPoint(lat, lon, label));
   }
   function nearestPoint(lat, lon, label) {
@@ -780,5 +781,5 @@ ${(p.areas || []).length ? `<button type="button" class="vn-golink" data-home>${
     }).catch((e) => console.warn("vn.js", e));
   }
   if (typeof MapView !== "undefined" && MapView.leaflet) start(); else document.addEventListener("mapview:ready", start, { once: true });
-  return { country: (f) => showCountry(f === true), card, sliderInfo, saltCount, mount: drawKey, selected: () => sel };
+  return { country: (f) => showCountry(f === true), card, sliderInfo, saltCount, mount: drawKey, picked, selected: () => sel };
 })();
