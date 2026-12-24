@@ -23,8 +23,8 @@ const Dash = (() => {
       saltA: "Độ mặn trong ruộng", rainMo: "Mưa tháng này", needMo: "Cây cần nước", cropH: "Trồng", needH: "Cây cần nước",
       mOk: (m) => `${m}: cây trồng an toàn`, mBad: (m) => `${m}: cây gặp nước mặn`, mRest: (m) => `${m}: không trồng lúa hay cây màu`,
       rangeK: "thấp nhất · giữa · cao nhất (triệu đồng/ha)", figs: "số liệu", cmpH: "So với các cách trồng khác", safeWhy: "Các tháng có lúa hoặc cây màu, tháng nào nước trong ruộng không mặn (dưới 2‰) là an toàn.",
-      zOk: "An toàn", zBad: "Gặp mặn", whyScores: "Vì sao có điểm này", rainNeed: "Mưa và nước cây cần, từng tháng", ndviH: "Độ xanh của ruộng (NDVI, NASA HLS-VI, 30 m)",
-      kNone: "(xã này chưa được hiệu chỉnh bằng vệ tinh: lấy nước ruộng bằng nước sông, có thể mặn hơn thực tế).",
+      zOk: "An toàn", zBad: "Gặp mặn", whyScores: "Vì sao có điểm này", rainNeed: "Mưa và nước cây cần, từng tháng", ndviH: "Độ xanh của ruộng (NDVI, NASA HLS-VI, 30 m)", ndviHc: "Độ xanh đất lúa của xã (NDVI, NASA MODIS, 250 m)",
+      kNone: "(xã này không hiệu chỉnh bằng vệ tinh: lấy nước ruộng bằng nước sông, có thể mặn hơn thực tế).",
       kWhy: (n) => `(hiệu chỉnh bằng NASA MODIS: vệ tinh thấy ${n} vụ/năm, nên các vụ đó không mất mùa vì mặn năm thường).`,
       peakH: "Mặn cao nhất ở trạm", saltMs: "Tháng mặn", rainCmp: "Mưa từng tháng: năm thường và năm El Niño",
       delThis: "Xoá ruộng này", delH: (n) => `Xoá "${n}"?`, delP: "Kế hoạch của ruộng này sẽ bị xoá khỏi máy. Không lấy lại được.", delYes: "Xoá ruộng", cancel: "Không xoá", deleted: "Đã xoá ruộng",
@@ -82,8 +82,8 @@ const Dash = (() => {
       saltA: "Salt in the field", rainMo: "Rain this month", needMo: "Crop water need", cropH: "Growing", needH: "Crop water need",
       mOk: (m) => `${m}: crops are safe`, mBad: (m) => `${m}: crops meet salty water`, mRest: (m) => `${m}: no rice or upland crop`,
       rangeK: "lowest · middle · highest (per ha)", figs: "figures", cmpH: "Compared with other plans", safeWhy: "Months with rice or an upland crop; a month is safe when the field water is not salty (under 2‰).",
-      zOk: "Safe", zBad: "Salty", whyScores: "Why these scores", rainNeed: "Rain and crop water need, month by month", ndviH: "Field greenness (NDVI, NASA HLS-VI, 30 m)",
-      kNone: "(no satellite calibration for this commune yet: field water is taken as river water, which may be saltier than it is).",
+      zOk: "Safe", zBad: "Salty", whyScores: "Why these scores", rainNeed: "Rain and crop water need, month by month", ndviH: "Field greenness (NDVI, NASA HLS-VI, 30 m)", ndviHc: "Greenness of the commune's rice land (NDVI, NASA MODIS, 250 m)",
+      kNone: "(no satellite calibration for a commune: field water is taken as river water, which may be saltier than it is).",
       kWhy: (n) => `(NASA MODIS calibration: the satellite sees ${n} crops a year, so those crops lose nothing to salt in a typical year).`,
       peakH: "Highest salt at the station", saltMs: "Salty months", rainCmp: "Rain by month: typical and El Niño years",
       delThis: "Delete this field", delH: (n) => `Delete "${n}"?`, delP: "This field's plan will be removed from this device. It cannot be undone.", delYes: "Delete field", cancel: "Keep it", deleted: "Field deleted",
@@ -479,7 +479,7 @@ const Dash = (() => {
       case "salt": return `<div class="z-hero">${gauge(d.g, true)}<div><p class="a-num big">${ppt(d.g, 1)}</p><p class="z-lvw lv-${lvCls(d.lv, d.g)}">${esc(inland(f.site) ? T("lvInland") : lvWord(d.lv, d.g))}</p><p class="a-mut">${esc(inland(f.site) ? T("saltInland") : d.g > 0 || d.lv !== "ngot" ? T("lvD")[d.lv] : T("lvNoneD"))}</p></div></div>
         <ul class="z-scale">${["ngot", "lo", "man"].map((x) => `<li class="lv-${x}"><i></i><b>${esc(T("lv")[x])}</b><span>${esc(T("lvD")[x])}</span></li>`).join("")}</ul>
         ${monthTable(f, d, [{ h: T("river"), v: (i) => ppt(riverSalt(f.site, i, nino)) }, { h: T("field"), v: (i) => ppt(fieldSalt(f.site, i, nino)) }, { h: T("tSalt"), v: lvCell }, { h: T("cropH"), v: cropCell }])}
-        <p class="a-mut">${lang() === "vi" ? "Trong ruộng = sông × " : "Field = river × "}<b>${d.k == null ? "–" : nf(d.k, 2)}</b> ${esc(s.crops == null ? T("kNone") : T("kWhy")(nf(s.crops, 1)))}</p><p class="a-src">${esc(T("est"))}</p>`;
+        <p class="a-mut">${lang() === "vi" ? "Trong ruộng = sông × " : "Field = river × "}<b>${d.k == null ? "–" : nf(d.k, 2)}</b> ${esc(s.crops == null || s.riceLand ? T("kNone") : T("kWhy")(nf(s.crops, 1)))}</p><p class="a-src">${esc(T("est"))}</p>`;
       case "chart": return `${lineChart(f, true)}${monthTable(f, d, [{ h: T("rainM") + " mm", v: (i) => nf(Math.round(d.rainA[i] || 0), 0) }, { h: T("needH") + " mm", v: (i) => nf(Math.round(d.et0A[i] || 0), 0) }, { h: T("river"), v: (i) => ppt(riverSalt(f.site, i, nino)) }, { h: T("field"), v: (i) => ppt(fieldSalt(f.site, i, nino)) }])}
         <p class="a-src">${lang() === "vi" ? "Mưa: CHIRPS · Cây cần nước: ERA5 (phương pháp FAO) · Mặn: ước tính từ báo cáo trạm đo, không đo bằng vệ tinh" : "Rain: CHIRPS · Crop water need: ERA5 (FAO method) · Salt: estimate from station reports, not satellite"}</p>`;
       case "safe": return `<div class="z-hero">${donut(d.safe, d.crop.length, T("safeL"))}<p class="a-mut">${esc(T("safeWhy"))}</p></div>
@@ -501,7 +501,7 @@ const Dash = (() => {
       case "nums": { const nd = (nino && s.el && s.el.ndvi) || s.ndvi || [], mr = Math.max(1, ...d.rainA, ...d.et0A);
         return `<h4 class="z-h">${esc(T("rainNeed"))}</h4><div class="z-rn">${[...Array(12)].map((_, i) => `<button type="button" class="${i === m ? "on" : ""}" data-dvsel="${i}" aria-label="${esc(MLONG(i))}"><i class="r" style="height:${(d.rainA[i] / mr * 100).toFixed(0)}%"></i><i class="n" style="bottom:${(d.et0A[i] / mr * 100).toFixed(0)}%"></i><span>${MS()[i]}</span></button>`).join("")}</div>
         <p class="a-key"><span><i class="k rn"></i>${esc(T("rainM"))} (CHIRPS)</span><span><i class="k lf"></i>${esc(T("needH"))} (ERA5)</span></p>
-        ${nd.length ? `<h4 class="z-h">${esc(T("ndviH"))}</h4><div class="z-nd">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%" title="${MS()[i]}: ${v == null ? "–" : nf(v, 2)}"></i>`).join("")}</div><p class="a-mut">${esc(T("seen")(nf(s.crops, 1)))}</p>` : ""}`; }
+        ${nd.length ? `<h4 class="z-h">${esc(T(s.riceLand ? "ndviHc" : "ndviH"))}</h4><div class="z-nd">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%" title="${MS()[i]}: ${v == null ? "–" : nf(v, 2)}"></i>`).join("")}</div><p class="a-mut">${esc(T("seen")(nf(s.crops, 1)))}</p>` : ""}`; }
       case "rank": return `<div class="dv-opts-list">${d.r.map(({ c: y, s: sc, no, fl }) => `<div class="dv-optc${y.id === f.rot ? " cur" : ""}${no ? " no" : ""}"><div class="dv-optt"><b>${esc(L(y.name))}</b>${no ? `<small class="a-no">${esc(T("notHere"))}</small>` : ""}${fl.length ? `<small class="a-no">${esc(T("floodT")(floodMonths(fl)))}</small>` : ""}<small>${esc(L(y.calendar))}</small><span class="sd-chip">${esc(T("fit"))} ${nf(sc, 1)}/5</span>${whyFit(y, f)}</div>
         ${y.id === f.rot ? `<span class="sd-chip lv-low">${esc(T("current"))}</span>` : `<button type="button" class="btn${y.id === (d.r.find((x) => !x.no) || {c: {}}).c.id ? " gold" : ""}" data-use="${y.id}">${esc(T("use"))}</button>`}</div>`).join("")}</div><p class="a-src">${esc(T("rankSrc"))}</p>`;
       case "rib": return `${ribbon(f, c)}<p class="sd-note">${esc(T("tapMonth"))}</p>${planTable(f, c)}<p class="a-src">${esc(T("est"))}</p>`;
@@ -760,7 +760,7 @@ const Dash = (() => {
     pestWhy: { R: (t) => `Nhiệt độ trung bình ${t} °C. Rầy nâu phát triển đủ ở 25–30 °C, không lớn được ở 20 °C và 35 °C.`, S: (h) => `${h} ngày từ 35 °C trở lên trong tháng. Không có ngày nào thì vẫn tính mức nền (ước tính của nhóm).`, U: "Chưa có số liệu sâu cây màu theo nhiệt độ, nên tính ở mức cao.", "-": "Không có lúa trong ruộng: vòng đời rầy nâu bị cắt." },
     pestYr: "12 tháng tới", pestThr: "Vạch đứt: từ vạch trở lên là Cao", pestScore: (x) => `Cả năm, kế hoạch này được ${x}/5 về sâu bệnh (5 = ít sâu bệnh nhất)`, pestBreak: (n) => `${n} tháng nghỉ hoặc cây khác cắt vòng đời rầy.`,
     pestSrc: "Ước tính từ nhiệt độ (số liệu ERA5), trung bình nhiều năm, không phải dự báo.", pestSrcN: "Ước tính từ nhiệt độ (số liệu ERA5) của một năm hạn mặn (El Niño).",
-    tilesH: "Nước và cây tháng này", tRain: "Mưa", tNeed: "Cây cần", tEt: "nước bay hơi, tính từ thời tiết", tFrom: "Nguồn: ", tSrcR: "CHIRPS (vệ tinh)", tSrcE: "ERA5 (thời tiết)", tSrcG: "vệ tinh NASA (HLS)", tGreen: "Độ xanh", tShort: (n) => `thiếu ${n} mm`, tOk: "mưa đủ", tNd: "0 đến 1, cao là xanh",
+    tilesH: "Nước và cây tháng này", tRain: "Mưa", tNeed: "Cây cần", tEt: "nước bay hơi, tính từ thời tiết", tFrom: "Nguồn: ", tSrcR: "CHIRPS (vệ tinh)", tSrcE: "ERA5 (thời tiết)", tSrcG: "vệ tinh NASA (HLS)", tSrcGc: "vệ tinh NASA (MODIS), đất lúa của xã", tGreen: "Độ xanh", tShort: (n) => `thiếu ${n} mm`, tOk: "mưa đủ", tNd: "0 đến 1, cao là xanh",
     tAvg: (y) => `Trung bình nhiều năm${y ? " · năm El Niño" : ""}. Không phải dự báo.`,
     nowQ: "Ruộng đang có gì bây giờ?", nowWhy: "Kế hoạch 12 tháng bắt đầu từ hôm nay và từ vụ đang có trên ruộng.",
     nowK: { R: "Lúa", S: "Tôm", U: "Cây màu", "-": "Đang trống" }, nowLeft: "Còn bao lâu nữa thì thu hoạch?",
@@ -807,7 +807,7 @@ const Dash = (() => {
     pestWhy: { R: (t) => `Mean temperature ${t} °C. Brown planthoppers develop fully at 25–30 °C and fail to grow at 20 °C and 35 °C.`, S: (h) => `${h} days at or above 35 °C this month. With none, a base level still counts (team estimate).`, U: "No temperature data for upland pests yet, so it counts as high.", "-": "No rice in the field: the brown planthopper cycle is broken." },
     pestYr: "Next 12 months", pestThr: "Dashed line: High starts at the line", pestScore: (x) => `Over the year this plan scores ${x}/5 for pests (5 = fewest pests)`, pestBreak: (n) => `${n} rest or other-crop months break the planthopper cycle.`,
     pestSrc: "Estimated from temperature (ERA5 data), a long-term average, not a forecast.", pestSrcN: "Estimated from temperature (ERA5 data) in a dry, salty (El Niño) year.",
-    tilesH: "Water and crops this month", tRain: "Rain", tNeed: "Crops need", tEt: "water lost to the air, from weather", tFrom: "Source: ", tSrcR: "CHIRPS (satellite)", tSrcE: "ERA5 (weather)", tSrcG: "NASA satellite (HLS)", tGreen: "Greenness", tShort: (n) => `${n} mm short`, tOk: "rain is enough", tNd: "0 to 1, high is green",
+    tilesH: "Water and crops this month", tRain: "Rain", tNeed: "Crops need", tEt: "water lost to the air, from weather", tFrom: "Source: ", tSrcR: "CHIRPS (satellite)", tSrcE: "ERA5 (weather)", tSrcG: "NASA satellite (HLS)", tSrcGc: "NASA satellite (MODIS), commune's rice land", tGreen: "Greenness", tShort: (n) => `${n} mm short`, tOk: "rain is enough", tNd: "0 to 1, high is green",
     tAvg: (y) => `Long-term average${y ? " · El Niño year" : ""}. Not a forecast.`,
     nowQ: "What is in the field now?", nowWhy: "The 12-month plan starts today, from the crop in your field now.",
     nowK: { R: "Rice", S: "Shrimp", U: "Upland crop", "-": "Empty" }, nowLeft: "How long until harvest?",
@@ -995,7 +995,7 @@ const Dash = (() => {
     return `<section class="t-card t-tiles" aria-labelledby="tTlH"><h3 class="t-k" id="tTlH">${ic("drop", 18)}<span>${esc(T("tilesH"))} · ${esc(MLONG(m))}</span></h3>
       <div class="t-grid">${r != null ? tl("drop", T("tRain"), big(r), "mm", short > 0 ? T("tShort")(short) : T("tOk"), T("tFrom") + T("tSrcR"), short > 0 ? "tc-dry" : "tc-wet", meter(e ? r / e : 1, "m-rain")) : ""}
         ${e != null ? tl("sun", T("tNeed"), big(e), "mm", T("tEt"), T("tFrom") + T("tSrcE"), "tc-need", meter(1, "m-sun")) : ""}
-        ${g != null ? tl("rice", T("tGreen"), nf(g, 2), "", T("tNd"), T("tFrom") + T("tSrcG"), "tc-green", meter(g, "m-green")) : ""}</div>
+        ${g != null ? tl("rice", T("tGreen"), nf(g, 2), "", T("tNd"), T("tFrom") + T(s.riceLand ? "tSrcGc" : "tSrcG"), "tc-green", meter(g, "m-green")) : ""}</div>
       <p class="t-note">${esc(T("tAvg")(nino))}</p></section>`;
   }
   /* pests: Score.monthPest (score.js, checked against build.py), on the plan window, plus the numbers its text names */

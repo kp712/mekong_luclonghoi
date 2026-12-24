@@ -1803,6 +1803,21 @@ def test_rice_price():
     assert "$0.37/kg" in o["dn"]["en"] and "9,235 \u20ab/kg" in o["nofx"]["en"] and "4.3% below" in o["dn"]["en"] and "9.235 \u0111\u1ed3ng/kg" in o["dn"]["vi"] and "4,3% th\u1ea5p h\u01a1n" in o["dn"]["vi"], o["dn"]
 
 
+def test_commune_greenness():
+    """A commune's greenness comes from its rice pixels' median with the pins' MODIS rules; fill and water are left out."""
+    import numpy as np
+    import fetch_commune_ndvi as f
+    got = f.medians(np.array([[8000, 6000, -3000], [2000, -3000, -3000]], np.int16),
+                    {"a": (np.array([0, 0, 0]), np.array([0, 1, 2])), "b": (np.array([1, 1]), np.array([1, 2]))})
+    assert got == {"a": 700, "b": None}, got
+    days = [date(2000, 12, 1) + timedelta(16 * k) for k in range(570)]
+    two = [800 if d.month in (2, 3, 7, 8) else 200 for d in days]  # two green peaks a year, bare between them
+    out = build.commune_greenness({"dates": [d.isoformat() for d in days], "communes": {"rice": two, "water": [100] * len(days), "none": [None] * len(days)}})
+    assert set(out) == {"rice"}, out.keys()
+    nd, nd_e = out["rice"]
+    assert nd["rice_land"] and 1.8 <= nd["crops_per_year"] <= 2.2 and 5 in nd["bare_months"] and len(nd["monthly"]) == len(nd_e["monthly"]) == 12, nd
+
+
 def test_commune_places():
     """Every commune gets a record shaped like a province point's, with cards, and salt from its station in commune_salt.json."""
     rot = json.loads((build.HERE / "rotations.json").read_text(encoding="utf-8"))["rotations"]
@@ -1824,8 +1839,9 @@ def test_commune_places():
     said = json.dumps([news["summary"], news["cards"]], ensure_ascii=False)
     assert "Nàng Âm sluice" in said and "Nàng Âm station" not in said and "trạm Nàng Âm" not in said
     assert sum(len(r["cards"]) < len(rot) for r in recs.values()) > 100
+    assert sum(r["ndvi"] is not None for r in recs.values()) > 390, "commune greenness lost: is data/raw/commune_ndvi.json.gz there?"
     for i, r in recs.items():
-        assert set(r) == set(point) | {"former", "former_name", "water", "salt_forecast", "flood_months", "outline"} and r["scored"] and r["ndvi"] is None and r["rain_check"] is None, i
+        assert set(r) == set(point) | {"former", "former_name", "water", "salt_forecast", "flood_months", "outline"} and r["scored"] and (r["ndvi"] is None or r["ndvi"]["rice_land"]) and r["rain_check"] is None, i
         assert r["outline"] and all(len(ring) >= 3 for ring in r["outline"]), i
         assert r["flood_months"] is None or set(r["flood_months"]) <= {8, 9, 10, 11, 12}, i
         assert (r["water"] or {}).get("station") == picks[i][0], i

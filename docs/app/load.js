@@ -17,9 +17,9 @@ const SiteData = (() => {
     crops: (v.ndvi && v.ndvi.crops_per_year) ?? (base && base.ndvi && base.ndvi.crops_per_year),   /* El Niño view: the satellite crop count of the area */ salt: v.salinity.months, level: v.salinity.level, inland: v.salinity.inland, borrowed: v.salinity.borrowed, saltNote: v.salinity.note, summary: (v.summary || []).map(line), cards: (v.cards || []).map(card) });
   function app(J) {
     return {
-      sites: J.sites.map((s) => Object.assign({ id: s.id, lat: s.lat, lon: s.lon, name: s.name, former: s.former, former_name: s.former_name, stn: s.salinity.station ? { name: s.salinity.station, km: s.salinity.km, far: !!s.salinity.far_km, borrowed: !!s.salinity.borrowed } : null, flood: s.flood_months, outline: s.outline }, view(s), s.elnino ? { el: view(s.elnino, s) } : {})),
+      sites: J.sites.map((s) => Object.assign({ id: s.id, riceLand: !!s.ndvi?.rice_land, lat: s.lat, lon: s.lon, name: s.name, former: s.former, former_name: s.former_name, stn: s.salinity.station ? { name: s.salinity.station, km: s.salinity.km, far: !!s.salinity.far_km, borrowed: !!s.salinity.borrowed } : null, flood: s.flood_months, outline: s.outline }, view(s), s.elnino ? { el: view(s.elnino, s) } : {})),
       resources: map(J.resources, (r) => pick(r, ["name", "seed", "fertiliser", "steps"])),
-      sources: J.sources, outlook: J.outlook, chart_src: J.chart_src, hlsvi: J.hlsvi, salt_src: J.salt_src, elnino_src: J.elnino_src
+      sources: J.sources, outlook: J.outlook, chart_src: J.chart_src, rice_chart_src: J.rice_chart_src, hlsvi: J.hlsvi, salt_src: J.salt_src, elnino_src: J.elnino_src
     };
   }
 
@@ -37,7 +37,7 @@ const SiteData = (() => {
       sites: J.sites.map((s) => {
         const sal = s.salinity;
         return { id: s.id, lat: s.lat, lon: s.lon, name: tx(s.name), salt: sal.months, level: sal.level, inland: sal.inland, borrowed: sal.borrowed, saltNote: tx(sal.note || {}),
-          rain: s.climate.rain_mm, et0: s.climate.et0_mm, crops: s.ndvi && s.ndvi.crops_per_year, clay: s.soil && s.soil.clay_pct,
+          rain: s.climate.rain_mm, et0: s.climate.et0_mm, crops: s.ndvi && s.ndvi.crops_per_year, nocal: !!s.ndvi?.rice_land, clay: s.soil && s.soil.clay_pct,
           cards: s.cards.map(one).filter((c) => c.scores).map((c) => ({ id: c.id, kind: c.kind, name: tx(c.name), cal: tx(c.calendar || {}), months: c.months, scores: c.scores,
             conf: c.confidence, pros: (c.benefits || []).slice(0, 2).map(tx), cons: (c.risks || []).slice(0, 2).map(tx), water: c.water_mm })),
           nino: nino(s), peak: sal.station_ppt, lastYear: sal.last_year };

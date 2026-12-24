@@ -626,9 +626,13 @@ def summary(clim, nd, sal, elnino=False):
         bare_vi = f" và ruộng trống vào {bare_text(nd, 'vi')}" if nd["bare_months"] else ""
         crops = line(f"Satellite sees ≈ {nd['crops_per_year']} crops a year{bare_en}", f"Vệ tinh ghi nhận ≈ {vi_num(nd['crops_per_year'])} vụ/năm{bare_vi}")
         hv = nd.get("bare_kind")  # the dry / flooded label comes from HLS-VI (30 m), so the line cites it and Xiao 2005 too
-        out.append(dict(sourced(line(crops["en"] + (" (NASA MODIS; dry or flooded from NASA HLS-VI 30 m)." if hv else " (NASA MODIS)."),
-                                     crops["vi"] + (" (NASA MODIS; khô hay ngập nước theo NASA HLS-VI 30 m)." if hv else " (NASA MODIS).")),
-                                *([MODIS_SRC] + ([HLS_VI_SRC, XIAO_SRC] if hv else []))), plain=line(crops["en"] + ".", crops["vi"] + ".")))
+        if nd.get("rice_land"):  # a commune: the rice mask is a second source
+            tail, more = (" (NASA MODIS, the commune's rice land).", " (NASA MODIS, đất lúa của xã)."), [floods.SRC]
+        elif hv:
+            tail, more = (" (NASA MODIS; dry or flooded from NASA HLS-VI 30 m).", " (NASA MODIS; khô hay ngập nước theo NASA HLS-VI 30 m)."), [HLS_VI_SRC, XIAO_SRC]
+        else:
+            tail, more = (" (NASA MODIS).", " (NASA MODIS)."), []
+        out.append(dict(sourced(line(crops["en"] + tail[0], crops["vi"] + tail[1]), MODIS_SRC, *more), plain=line(crops["en"] + ".", crops["vi"] + ".")))
     return out
 
 
@@ -761,7 +765,8 @@ def confidence(rot, nd, sal, not_here, elnino=False):
         why.append(line("Uses team estimates: " + "; ".join(e[0] for e in est) + ".", "Dùng ước tính của nhóm: " + "; ".join(e[1] for e in est) + "."))
     if weak or none:
         conf -= 1
-    return LEVELS[min(max(conf, 0), 0 if sal.get("far_km") else 1 if weak or none else len(LEVELS) - 1)], why
+    # a borrowed or distant station (far_km) and a commune counted as fresh (inland) never rise above Low, whatever the satellite record adds
+    return LEVELS[min(max(conf, 0), 0 if sal.get("far_km") or sal.get("inland") else 1 if weak or none else len(LEVELS) - 1)], why
 
 
 def make_card(rot, clim, nd, sal, elnino=False):
@@ -1025,10 +1030,28 @@ def after_flood(rot, flood, site, salt):
     return dict(rot, kind="alt")
 
 
+def commune_greenness(saved):
+    """{pcode: (greenness, its El Niño chart)} from data/raw/commune_ndvi.json.gz (fetch_commune_ndvi.py): the pins' MODIS rules on the
+    median series of the commune's rice pixels. The monthly chart is MODIS too (communes have no 30 m record). A series never
+    greener than FARM_NDVI is no crop field and is left out."""
+    out = {}
+    for i, values in saved["communes"].items():
+        series = {d: v / 1000 for d, v in zip(saved["dates"], values) if v is not None}
+        if not series:
+            continue
+        chart = lambda keep: dict(zip(("monthly_min", "monthly_max"), ndvi.monthly_range(series, keep)), monthly=ndvi.monthly_mean(series, keep))
+        recent = {d: v for d, v in series.items() if RECENT[0] <= date.fromisoformat(d) <= RECENT[1]}
+        nd = dict(chart(typical_year), bare_months=ndvi.bare_months(recent), crops_per_year=ndvi.crops_per_year(recent), rice_land=True)
+        if farmland(nd):
+            out[i] = (nd, chart(in_elnino))
+    return out
+
+
 def commune_places(rotations):
     """{pcode: a record shaped like place()'s} for the new communes (docs/data/communes.json): grid-cell weather, CHIRPS rain,
-    SoilGrids soil, salt from its station in commune_salt.json (Ken approved the list, 23 Dec 2026) or none. No satellite greenness,
-    no IMERG rain check. Where no salt has been reported to reach (match_salt.FRESH_WHY), the water counts as fresh (level low,
+    SoilGrids soil, salt from its station in commune_salt.json (Ken approved the list, 23 Dec 2026) or none. Satellite greenness of
+    its rice land (commune_greenness; none where there is little rice). It does not scale the salt figure (Ken, 23 Dec: the app
+    skips that calibration for communes). No IMERG rain check. Where no salt has been reported to reach (match_salt.FRESH_WHY), the water counts as fresh (level low,
     no salt months, "inland": Ken, 23 Dec) and no rotation that needs brackish water is offered.
     "flood_months": the months a quarter of its rice land is usually under water (None: the maps cannot judge, floods.py).
     build() writes each to COMMUNE_DIR."""
@@ -1047,8 +1070,11 @@ def commune_places(rotations):
                      note=line(f"No salinity station here. Counted as fresh water: {upriver['en']}. Salinity is never measured by satellite; check local salinity reports in a dry year.",
                                f"Ở đây không có trạm đo mặn. Được tính là nước ngọt: {upriver['vi']}. Độ mặn không đo bằng vệ tinh; năm hạn hãy xem bản tin độ mặn địa phương."),
                      reason=line(f"Salt: none reported ({upriver['en']}; no station here).", f"Mặn: chưa ghi nhận ({upriver['vi']}; ở đây không có trạm đo)."))
+    saved = RAW / "commune_ndvi.json.gz"
+    green = commune_greenness(json.loads(gzip.decompress(saved.read_bytes()))) if saved.exists() else {}
     out = {}
     for i, c in communes.items():
+        nd, nd_e = green.get(i, (None, None))
         rain = dict(zip(land["months"], land["rain"][i]))
         clim, clim_e = cell_climate(cells, i, typical_year, rain), cell_climate(cells, i, in_elnino, rain)
         soil, (station, why) = land["soil"][i], picks[i]
@@ -1064,13 +1090,13 @@ def commune_places(rotations):
             sal = sal_e = fresh_sal if fresh else salinity.unknown()
         flood = floods.flood_months(shares[i])
         here = [after_flood(r, flood, i, sal["level"]) for r in rotations if not (fresh and r.get("needs_brackish"))]
-        cards = [card(r, clim, None, sal, soil=soil, site=i) for r in here]
-        cards_e = [card(r, clim_e, None, sal_e, elnino=True, soil=soil, site=i) for r in here]
+        cards = [card(r, clim, nd, sal, soil=soil, site=i) for r in here]
+        cards_e = [card(r, clim_e, nd, sal_e, elnino=True, soil=soil, site=i) for r in here]
         out[i] = dict(id=i, name=line(c["name"], c["name"]), lat=c["lat"], lon=c["lon"], province=c["province"], region=region[c["province"]],
                       own=False, former=c["province"], former_name=province_name[c["province"]], water=water, salt_forecast=forecast,
-                      flood_months=flood, outline=[ring_pts(arcs, r) for r in c["rings"]], climate=clim, ndvi=None, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
-                      summary=summary(clim, None, sal), rain_check=None,
-                      elnino={"climate": clim_e, "salinity": sal_e, "cards": cards_e, "summary": summary(clim_e, None, sal_e, elnino=True)})
+                      flood_months=flood, outline=[ring_pts(arcs, r) for r in c["rings"]], climate=clim, ndvi=nd, soil=soil, salinity=sal, scored=True, not_scored=None, cards=cards,
+                      summary=summary(clim, nd, sal), rain_check=None,
+                      elnino={"climate": clim_e, **({"ndvi": nd_e} if nd_e else {}), "salinity": sal_e, "cards": cards_e, "summary": summary(clim_e, nd, sal_e, elnino=True)})
     return out
 
 
@@ -1359,7 +1385,9 @@ def build():
     rot_file = json.loads((HERE / "rotations.json").read_text(encoding="utf-8"))
     rotations = rot_file["rotations"]
     SOURCES.clear()
-    area = {"chart_src": cite(ERA5_SRC, CHIRPS_SRC, FAO_SRCS, salinity.SOURCES, HLS_VI_SRC), "salt_src": cite(salinity.SOURCES),
+    area = {"chart_src": cite(ERA5_SRC, CHIRPS_SRC, FAO_SRCS, salinity.SOURCES, HLS_VI_SRC),
+            "rice_chart_src": cite(ERA5_SRC, CHIRPS_SRC, FAO_SRCS, salinity.SOURCES, MODIS_SRC, floods.SRC),  # a commune's chart is MODIS
+            "salt_src": cite(salinity.SOURCES),
             "soil_src": cite(SOIL_SRC),
             "hlsvi": {"from": HLS_VI_FIRST, "to": PERIOD[1].year, "elnino": sum(y >= HLS_VI_FIRST for y in ELNINO)}}
     pest_rule = {"rice_points": PESTS["rice"]["points"], "break_weight": PESTS["break_weight"], "shrimp_floor": PESTS["shrimp"]["floor"],
