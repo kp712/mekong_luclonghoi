@@ -617,7 +617,7 @@ const CHECKS = [
     await page.reload(); await page.waitForSelector('.t-page .s-bul');
     const box = page.locator('.t-page .s-salt .s-water'), input = box.locator('input'), out = box.locator('[data-wc-out]');
     assert((await input.boundingBox()).height >= 44, 'the reading box is under 44 px');
-    for (const [v, words] of [['0,5', ['0,5‰', 'dưới giới hạn 1‰', 'an toàn']], ['1', ['chưa nên xuống giống', 'bắt đầu yếu']], ['2', ['chưa nên xuống giống', 'giảm năng suất']], ['1.4', ['1,4‰', 'chưa nên xuống giống']]]) {
+    for (const [v, words] of [['0,5', ['0,5‰', 'dưới giới hạn 1‰', 'dưới mức làm giảm năng suất']], ['1', ['chưa nên xuống giống', 'bắt đầu yếu']], ['2', ['chưa nên xuống giống', 'giảm năng suất']], ['1.4', ['1,4‰', 'chưa nên xuống giống']]]) {
       await input.fill(v); const t = await out.innerText();
       words.forEach((w) => assert(t.includes(w), `reading ${v} lacks "${w}": ${t}`));
     }
@@ -658,6 +658,26 @@ const CHECKS = [
     await page.goto('about:blank'); await page.goto(url + '#s=tran_de'); await page.locator('#dvSheet:not([hidden]) .s-water input').waitFor();   // behind a shared link too
   } },
   // One water answer (critique 24 Dec F1, F3, F10): Today's card, jobs, chip, Season and My fields agree.
+  { name: 'salt-first', async run({ page, url }) {
+    // critique 24 Dec F4 F11 F12 F42 F43 F46: check the water with no field; salt first on Today, sendable, with a visible level and an input error
+    await page.setViewportSize({ width: 320, height: 568 });
+    await home(page, url);
+    const peek = page.locator('.dv-welcome [data-dv=peek]'), add = page.locator('.dv-welcome [data-dv=add]');
+    const nav = (await page.locator('[data-dvnav=dash]').boundingBox()).y;
+    for (const b of [add, peek]) { const r = await b.boundingBox(); assert(r.y + r.height <= nav, 'welcome button under the tab bar at 320x568'); }
+    await peek.click(); await page.locator('#picker input[type=search]').fill('tran de'); await page.locator('#picker [data-commune]').first().click(); await page.locator('#picker .pk-yes').click();   // the real picker, not the helper: this route makes no field
+    await page.waitForSelector('#dvSheet .s-salt h3.s-k');
+    assert(await page.locator('#fieldForm').isHidden() && !(await page.evaluate(() => (JSON.parse(localStorage.getItem('mre-farm') || 'null') || { fields: [] }).fields.length)), 'checking the water made a field');
+    await page.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text } });
+    await page.locator('#dvSheet [data-dv=usualshare]').click();
+    assert(/dưới 1‰.*#s=/.test(await page.evaluate(() => window.__shared || '')), 'usual water not sendable: ' + await page.evaluate(() => window.__shared));
+    const input = page.locator('#dvSheet .s-water input'), out = page.locator('#dvSheet [data-wc-out]');
+    await input.fill('abc'); assert((await out.innerText()).includes('Nhập số'), 'bad input not said');
+    await input.fill('1,5'); assert((await out.locator('.wc-scale .on').innerText()).includes('1–2‰'), 'level not shown');
+    await page.locator('#dvSheet [data-dv=keepsite]').click(); await page.waitForSelector('body.dv-on .t-page .s-salt');
+    assert(await page.evaluate(() => { const s = document.querySelector('.t-page .s-salt'); return [...document.querySelectorAll('.t-page > .t-ask, .t-page .t-cols, .t-page > .dv-flood')].every((e) => s.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) }), 'salt card is not first');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at 320');
+  } },
   { name: 'keep-crop', async run({ page, url }) {
     // critique 24 Dec F2 F5 F6 F19 F23 F41: a new field lands on Today, the planner keeps the current crop and asks before switching, X and Back return
     const rot = () => page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].rot);
@@ -786,15 +806,18 @@ const CHECKS = [
   // "Góp ý, báo lỗi" on the More page opens a new GitHub issue with a short prefilled note, in both languages.
   { name: 'feedback', async run({ page, url }) {
     await home(page, url);
-    await page.evaluate(() => { window.__opened = null; window.open = (u) => { window.__opened = u } });
+    await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d.text } });
     await page.locator('[data-dvnav=more]').click();
     await page.locator('[data-dv=feedback]').click();
-    const u = new URL(await page.evaluate(() => window.__opened));
+    await page.locator('#dvSheet [data-dv=fbzalo]').click();
+    assert(/Góp ý về ứng dụng mekong/.test(await page.evaluate(() => window.__shared || '')), 'Zalo feedback text missing');
+    const gitUrl = async () => new URL(await page.locator('#dvSheet a[href*="issues/new"]').getAttribute('href'));
+    const u = await gitUrl();
     assert(u.origin + u.pathname === 'https://github.com/kp712/mekong_luclonghoi/issues/new', 'wrong address: ' + u);
     assert(u.searchParams.get('title') === 'Góp ý về ứng dụng' && /Khu vực/.test(u.searchParams.get('body')), 'Vietnamese note missing');
-    await page.locator('#lEn').click(); await page.waitForTimeout(200);
+    await page.locator('#dvSheet .dv-shx').click(); await page.locator('#lEn').click(); await page.waitForTimeout(200);
     await page.locator('[data-dv=feedback]').click();
-    assert(new URL(await page.evaluate(() => window.__opened)).searchParams.get('title') === 'App feedback', 'English note missing');
+    assert((await gitUrl()).searchParams.get('title') === 'App feedback', 'English note missing');
   } },
   // Anonymous counters: no Settings row while no service is set; with one, off until the farmer switches it on; events go out only then.
   { name: 'counters', async run({ page, url }) {

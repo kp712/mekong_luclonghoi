@@ -31,7 +31,11 @@ const Dash = (() => {
       foldWhy: "Vì sao hợp",
       sNow: "Nước tháng này", sMoney: "Tiền lời", sTodo: "Việc tháng này",
       addShort: "Thêm ruộng", welcome: "Chào mừng! Hãy tạo ruộng đầu tiên", welcomeP: "Bạn chưa có ruộng nào. Tạo ruộng để xem lịch làm, nước mặn và tiền lời của ruộng mình.",  create: "Tạo ruộng",
-      wcQ: "Bạn vừa đo nước? Nhập số ‰", wcYou: (v) => `Số bạn đo hôm nay: ${v}‰`, wcSow: ["Sạ lúa: dưới giới hạn 1‰.", "Sạ lúa: giới hạn là dưới 1‰. Hướng dẫn: chưa nên xuống giống."], wcGrow: ["Lúa đang trồng: an toàn.", "Lúa đang trồng: bắt đầu yếu (1–2‰).", "Lúa đang trồng: giảm năng suất (từ 2‰, FAO)."], wcOther: "Tôm hay cây khác: hỏi cán bộ khuyến nông.", wcTide: "Nước đổi theo con triều. Đo lại khi bơm.", wcUnit: "Số này lớn quá. Ô này nhận số ‰ (1‰ = 1 g/L = 1000 ppm). Kiểm tra đơn vị trên bút đo.", wcSend: "Gửi cho cán bộ khuyến nông", wcShare: (a, d, t, v) => `Tôi đo nước ở ${a} ngày ${d}${t ? ` lúc ${t}` : ""}: ${v}‰.`,
+      wcQ: "Bạn vừa đo nước? Nhập số ‰", wcYou: (v) => `Số bạn đo hôm nay: ${v}‰`, wcSow: ["Sạ lúa: dưới giới hạn 1‰.", "Sạ lúa: giới hạn là dưới 1‰. Hướng dẫn: chưa nên xuống giống."], wcGrow: ["Lúa đang trồng: dưới mức làm giảm năng suất.", "Lúa đang trồng: bắt đầu yếu (1–2‰).", "Lúa đang trồng: giảm năng suất (từ 2‰, FAO)."], wcOther: "Tôm hay cây khác: hỏi cán bộ khuyến nông.", wcTide: "Nước đổi theo con triều. Đo lại khi bơm.", wcUnit: "Số này lớn quá. Ô này nhận số ‰ (1‰ = 1 g/L = 1000 ppm). Kiểm tra đơn vị trên bút đo.", wcSend: "Gửi cho cán bộ khuyến nông",
+      wcBad: "Nhập số, ví dụ 1,5.", wcAsk: (n, c) => `${n} (đang làm ${c}): nước này bơm vào ruộng được không?`, wcAsk0: "Nước này bơm vào ruộng được không?",
+      howH: "Đo thế nào?", how: ["Dùng bút đo độ mặn. Bút hiện ppm thì 1000 ppm là 1‰.", "Múc nước ngay chỗ sẽ bơm, đo ngay trước khi bơm vì nước đổi theo con triều.", "Chưa có bút: nhờ cán bộ khuyến nông đo giúp."],
+      usualShare: (a, m, w) => `${a}: nước ${m} thường gặp là ${w}. Đây là ước tính, không phải số đo hôm nay. Lúa chỉ sạ khi nước dưới 1‰, đo nước trước khi bơm.`,
+      peek: "Chỉ xem nước ở xã tôi", fbZalo: "Gửi qua Zalo", fbZaloP: "Gửi cho người đã chỉ bạn dùng ứng dụng, hoặc cán bộ khuyến nông.", fbGit: "Mở trang GitHub (cần tài khoản)", fbMsg: (a) => `Góp ý về ứng dụng mekong (khu vực ${a}): `, wcShare: (a, d, t, v) => `Tôi đo nước ở ${a} ngày ${d}${t ? ` lúc ${t}` : ""}: ${v}‰.`,
       waterNow: "Nước ruộng thường gặp tháng này", saltH: "Độ mặn mới nhất", saltProv: "Dự báo của tỉnh", saltHigher: "Mức trên lấy số cao nhất trong các số dưới đây.", saltShare: "Gửi Zalo", saltCopied: "Đã chép. Dán vào Zalo.", perHa: "triệu đồng mỗi ha mỗi năm", perHaS: "triệu đồng/ha", tapPlanS: "Kế hoạch 12 tháng", ninoShort: "Năm nay có thể hạn mặn (El Niño). Mặn có thể đến sớm hơn.",
       saltNowA: "Độ mặn trong ruộng, tháng này", chartH: "Mặn và mưa trong 12 tháng", chartL: "Biểu đồ độ mặn và lượng mưa theo tháng", rainM: "Mưa", safeH: "Tháng có cây trồng an toàn mặn", safeL: "tháng có cây",
       nums: "Số liệu khu vực", cropsY: "Vụ/năm thấy từ vệ tinh", rainY: "Mưa cả năm", needY: "Cây cần nước cả năm", kL: "hệ số sông → ruộng", rankH: "Cách trồng hợp nhất", rankSrc: "Điểm 1–5 theo câu trả lời của bạn", ninoH: "El Niño năm nay", aheadH: "Mùa tới", aheadHow: "Cách tính, nguồn và lưu ý",
@@ -92,7 +96,11 @@ const Dash = (() => {
       foldWhy: "Why it fits",
       sNow: "Water this month", sMoney: "Profit", sTodo: "This month's job",
       addShort: "Add field", welcome: "Welcome! Please create your first field", welcomeP: "You have no fields yet. Create one to see your jobs, salty water and profit for your field.",  create: "Create a field",
-      wcQ: "Measured your water? Enter ‰", wcYou: (v) => `Your reading today: ${v}‰`, wcSow: ["Sowing rice: under the 1‰ limit.", "Sowing rice: the limit is under 1‰. Guidance says do not sow yet."], wcGrow: ["Growing rice: safe.", "Growing rice: starts to suffer (1 to 2‰).", "Growing rice: loses yield (2‰ and over, FAO)."], wcOther: "Shrimp or other crops: ask your officer.", wcTide: "Water changes with the tide. Measure again when you pump.", wcUnit: "That number is too big. This box takes ‰ (1‰ = 1 g/L = 1,000 ppm). Check the unit on your pen.", wcSend: "Send to my officer", wcShare: (a, d, t, v) => `I measured the water at ${a} on ${d}${t ? ` at ${t}` : ""}: ${v}‰.`,
+      wcQ: "Measured your water? Enter ‰", wcYou: (v) => `Your reading today: ${v}‰`, wcSow: ["Sowing rice: under the 1‰ limit.", "Sowing rice: the limit is under 1‰. Guidance says do not sow yet."], wcGrow: ["Growing rice: under the level that cuts yield.", "Growing rice: starts to suffer (1 to 2‰).", "Growing rice: loses yield (2‰ and over, FAO)."], wcOther: "Shrimp or other crops: ask your officer.", wcTide: "Water changes with the tide. Measure again when you pump.", wcUnit: "That number is too big. This box takes ‰ (1‰ = 1 g/L = 1,000 ppm). Check the unit on your pen.", wcSend: "Send to my officer",
+      wcBad: "Enter a number, for example 1.5.", wcAsk: (n, c) => `${n} (growing ${c}): can I pump this water in?`, wcAsk0: "Can I pump this water in?",
+      howH: "How to measure", how: ["Use a salt pen. If it shows ppm, 1000 ppm is 1‰.", "Scoop water where you will pump, and measure just before pumping: it changes with the tide.", "No pen: ask your extension officer to measure for you."],
+      usualShare: (a, m, w) => `${a}: in ${m} the water is usually: ${w}. This is an estimate, not a reading from today. Sow rice only under 1‰, and measure before pumping.`,
+      peek: "Just check the water in my commune", fbZalo: "Send by Zalo", fbZaloP: "Send it to whoever showed you the app, or your extension officer.", fbGit: "Open GitHub (needs an account)", fbMsg: (a) => `Feedback on the mekong app (area ${a}): `, wcShare: (a, d, t, v) => `I measured the water at ${a} on ${d}${t ? ` at ${t}` : ""}: ${v}‰.`,
       waterNow: "Usual water in your field this month", saltH: "Latest salt reading", saltProv: "Province forecast", saltHigher: "The level above is the highest of the numbers below.", saltShare: "Share to Zalo", saltCopied: "Copied. Paste it into Zalo.", perHa: "per ha per year", perHaS: "per ha", tapPlanS: "12-month plan", ninoShort: "This may be a drought-and-salt year (El Niño). Salt may come earlier.",
       saltNowA: "Salt in the field, this month", chartH: "Salt and rain over 12 months", chartL: "Chart of salt and rain by month", rainM: "Rain", safeH: "Crop months safe from salt", safeL: "crop months",
       nums: "Area numbers", cropsY: "Crops/year seen by satellite", rainY: "Rain in a year", needY: "Crop water need in a year", kL: "river → field factor", rankH: "Best-fitting plans", rankSrc: "Scores 1–5 from your answers", ninoH: "El Niño this year", aheadH: "The season ahead", aheadHow: "Method, source and notes",
@@ -310,7 +318,7 @@ const Dash = (() => {
   }
   function welcome() {
     return `<section class="dv-welcome"><div class="dv-wi">${ic("rice", 40)}</div><h3>${esc(T("welcome"))}</h3><p>${esc(T("welcomeP"))}</p>
-      <div class="dv-wbtns"><button type="button" class="btn gold dv-addbig" data-dv="add">${ic("plus", 20)}<span>${esc(T("create"))}</span></button></div>
+      <div class="dv-wbtns"><button type="button" class="btn gold dv-addbig" data-dv="add">${ic("plus", 20)}<span>${esc(T("create"))}</span></button><button type="button" class="btn" data-dv="peek">${ic("drop", 20)}<span>${esc(T("peek"))}</span></button></div>
       <p class="sd-note dv-demop"><button type="button" class="dv-link" data-dv="demo">${esc(T("demoB"))}</button><br>${esc(T("demoP"))}</p>
       <p class="sd-note"><button type="button" class="dv-link" data-tour>${esc(T("tourL"))}</button></p></section>`;
   }
@@ -352,7 +360,7 @@ const Dash = (() => {
   const priceNote = () => { const p = Ahead.price(); return p ? `<p class="a-mut">${esc(L(p))}</p>` : "" };  // beside the profit figures; they do not move with it
   let dataMore = false;   /* phones: the Data page shows the main tiles first and the rest on a tap (critique 6 B11) */
   const aheadTile = (f) => { const b = aheadText(f); return b ? tile("ahead", "a-g10", esc(T("aheadH")), b, aheadSrc(f)) : "" };
-  const aheadCard = (f) => { const b = aheadText(f); return b ? `<section class="s-card s-ahead"><span class="s-k">${ic("cal", 18)}${esc(T("aheadH"))}</span>${b}<small>${esc(aheadSrc(f))}</small></section>` : "" };
+  const aheadCard = (f) => { const b = aheadText(f); return b ? `<section class="s-card s-ahead"><h3 class="s-k">${ic("cal", 18)}${esc(T("aheadH"))}</h3>${b}<small>${esc(aheadSrc(f))}</small></section>` : "" };
   const tile = (key, cls, head, body, src) => `<section class="a-t ${cls}" data-zoom="${key}">
     <h3 class="a-h">${head}<button type="button" class="a-exp" data-zoomb="${key}" aria-label="${esc(T("open"))}: ${esc(head.replace(/<[^>]+>/g, ""))}">${ic("expand", 14)}</button></h3>${body}${srcOnce(src) ? `<p class="a-src">${esc(src)}</p>` : ""}</section>`;
   const srcOnce = (src) => { const s = tile.seen; if (!s || !src) return src; if (s.has(src)) return ""; s.add(src); return src };   /* the Data page says each source line once, not on every tile */
@@ -763,7 +771,7 @@ const Dash = (() => {
   Object.assign(W.vi, {
     demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở khu vực Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
     navLabel: "Các trang", waterW: (w) => `Nước ${w.toLowerCase()}`, navToday: "Hôm nay", navSeason: "Mùa vụ", navPlan: "Kế hoạch", navData: "Số liệu", navFields: "Ruộng", navMore: "Khác", moreDet: "Chi tiết: mưa, sâu bệnh, tiền lời, nhắc việc",
-    moreG1: "Ruộng của tôi", moreG2: "Lập kế hoạch và bản đồ", moreG3: "Về ứng dụng", moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSheet: "Tờ kế hoạch vụ Hè Thu 2027", moreSheetS: "So ba cách làm cho một xã, để in hoặc gửi", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt", moreSetS: "Cỡ chữ, nền sáng hoặc tối, hướng dẫn", moreFb: "Góp ý, báo lỗi", moreFbS: "Mở trang GitHub (cần tài khoản miễn phí). Hoặc nói với cán bộ khuyến nông",
+    moreG1: "Ruộng của tôi", moreG2: "Lập kế hoạch và bản đồ", moreG3: "Về ứng dụng", moreData: "Số liệu của ruộng", moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreLab: "Tự xếp lịch mùa vụ", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreTools: "Công cụ", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSheet: "Tờ kế hoạch vụ Hè Thu 2027", moreSheetS: "So ba cách làm cho một xã, để in hoặc gửi", moreSrc: "Nguồn dữ liệu", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt", moreSetS: "Cỡ chữ, nền sáng hoặc tối, hướng dẫn", moreFb: "Góp ý, báo lỗi", moreFbS: "Gửi tin nhắn Zalo, hoặc mở trang GitHub",
     clkToday: "Bây giờ", clkNow: "Bây giờ", clkSim: (y) => `Xem trước năm ${y}`, clkPlayS: "Chạy", clkPauseS: "Dừng", clkPlay: (y) => `Chạy thử ${y} năm tới`, clkPause: "Tạm dừng", clkReset: "Về hôm nay", navNeed: "Tạo ruộng trước, rồi lịch mùa vụ sẽ hiện ở đây.", clkOpen: "Xem trước", clkShut: "Thu gọn", clkPrev: "Lùi một tuần", clkNext: "Lật sang tuần sau", clkSlider: (y) => `Kéo để xem thử một ngày trong ${y} năm tới`,
     hzH: "Xem trước bao xa", hzL: (y) => `${y} năm`,
     clkNote: (y2) => `Đang xem thử: không lưu gì. Mưa, nước và độ mặn là trung bình nhiều năm, không phải dự báo.${y2 ? " Năm 2–3 dùng năm điển hình (dự báo El Niño chỉ cho mùa này)." : ""}`,
@@ -810,7 +818,7 @@ const Dash = (() => {
   Object.assign(W.en, {
     demoB: "Try a sample field", tourL: "How to use the app", demoP: "A sample field in the Mỹ Xuyên area, with rice 6 weeks from harvest. You can delete it any time.", demoN: "Sample field",
     navLabel: "Pages", waterW: (w) => `${w} water`, navToday: "Today", navSeason: "Season", navPlan: "Plan", navData: "Data", navFields: "Fields", navMore: "More", moreDet: "Details: rain, pests, profit, reminders",
-    moreG1: "My fields", moreG2: "Planning and maps", moreG3: "About the app", moreData: "Field data", moreDataS: "Rain, salt, crop and profit by month", moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreLab: "Plan Lab", moreLabS: "Paint your own 12-month calendar and see its score", moreTools: "Tools", moreToolsS: "Quick estimate, varieties, sources, colours, feedback", moreSheet: "Summer–autumn 2027 sheet", moreSheetS: "Three options for a commune, to print or send", moreSrc: "Data sources", moreSrcS: "Where the numbers come from", moreSet: "Settings", moreSetS: "Text size, light or dark, the guided tour", moreFb: "Feedback and problems", moreFbS: "Opens GitHub (needs a free account). Or tell your extension officer",
+    moreG1: "My fields", moreG2: "Planning and maps", moreG3: "About the app", moreData: "Field data", moreDataS: "Rain, salt, crop and profit by month", moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreLab: "Plan Lab", moreLabS: "Paint your own 12-month calendar and see its score", moreTools: "Tools", moreToolsS: "Quick estimate, varieties, sources, colours, feedback", moreSheet: "Summer–autumn 2027 sheet", moreSheetS: "Three options for a commune, to print or send", moreSrc: "Data sources", moreSrcS: "Where the numbers come from", moreSet: "Settings", moreSetS: "Text size, light or dark, the guided tour", moreFb: "Feedback and problems", moreFbS: "Send a Zalo message, or open GitHub",
     clkToday: "Now", clkNow: "Now", clkSim: (y) => `Preview · year ${y}`, clkPlayS: "Play", clkPauseS: "Pause", clkPlay: (y) => `Play the next ${y} year${y > 1 ? "s" : ""}`, clkPause: "Pause", clkReset: "Back to today", navNeed: "Create a field first. Then your season plan shows here.", clkOpen: "Look ahead", clkShut: "Close", clkPrev: "Back one week", clkNext: "Flip to next week", clkSlider: (y) => `Drag to preview a day in the next ${y} year${y > 1 ? "s" : ""}`,
     hzH: "How far to preview", hzL: (y) => `${y} yr`,
     clkNote: (y2) => `Preview only: nothing is saved. Rain, water and salt are long-term averages, not a forecast.${y2 ? " Years 2–3 use the typical year (the El Niño outlook covers this season only)." : ""}`,
@@ -1043,7 +1051,7 @@ const Dash = (() => {
   }
   function moneyCard(f, x) {
     const mon = shownMoney(f, x), two = mon && moneyYears(f, x);
-    return `<div class="s-card s-money"><span class="s-k">${ic("coin", 18)}${esc(T("moneyH"))}</span>
+    return `<div class="s-card s-money"><h3 class="s-k">${ic("coin", 18)}${esc(T("moneyH"))}</h3>
       ${mon ? `<div class="s-row"><span class="s-coin" aria-hidden="true">${ic("coin", 46)}</span><div><b class="s-num">${mon.per}</b><span class="s-unit">${esc(T("perHa"))}</span></div></div>${two ? two.map((t) => `<span class="s-sub s-yr">${esc(t)}</span>`).join("") : mon.tot ? `<span class="s-sub">${esc(mon.tot)}</span>` : ""}` : `<span class="s-sub">${esc(T("noMoney"))}</span>`}
       ${(p => p ? `<span class="s-sub">${esc(L(p))}</span>` : "")(Ahead.price())}
       <small>${esc(srcM("moneySrcS"))}</small></div>`;
@@ -1074,14 +1082,15 @@ const Dash = (() => {
   const wcNum = (raw) => (/^\d+([.,]\d*)?$/.test(raw.trim()) ? +raw.trim().replace(",", ".") : null);
   const wcShown = (raw) => raw.trim().replace(/[.,]$/, "").replace(/[.,]/, lang() === "vi" ? "," : ".");
   const wcRead = (id) => { const r = get("mre-water", {})[id]; return r && r.d === new Date().toDateString() ? r.v : ""; };
+  const wcScale = (v) => `<div class="wc-scale" aria-hidden="true">${[["0–1‰", v < 1], ["1–2‰", v >= 1 && v < 2], ["2‰+", v >= 2]].map(([l, on]) => `<span${on ? ' class="on"' : ""}>${on ? ic("drop", 16) : ""}${l}</span>`).join("")}</div>`;   /* the words under it say what each step means */
   function wcOut(id, raw) {
-    const v = wcNum(raw); if (v == null) return "";
+    const v = wcNum(raw); if (v == null) return /^[.,]?$/.test(raw.trim()) ? "" : `<p class="s-sub s-err"><b>${esc(T("wcBad"))}</b></p>`;
     if (v > 40) return `<p class="s-sub"><b>${esc(T("wcUnit"))}</b></p>`;   /* sea water is about 35‰: more is another unit */
-    return `<p class="s-sub"><b>${esc(T("wcYou")(wcShown(raw)))}</b></p><p class="s-sub">${esc(T("wcSow")[v < 1 ? 0 : 1])}</p><p class="s-sub">${esc(T("wcGrow")[v < 1 ? 0 : v < 2 ? 1 : 2])}</p>
+    return `<p class="s-sub"><b>${esc(T("wcYou")(wcShown(raw)))}</b></p>${wcScale(v)}<p class="s-sub">${esc(T("wcSow")[v < 1 ? 0 : 1])}</p><p class="s-sub">${esc(T("wcGrow")[v < 1 ? 0 : v < 2 ? 1 : 2])}</p>
       <small>${esc(T("wcOther"))} ${esc(T("wcTide"))}</small><small>${SOW_SRC.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(name)}</a>`).join(" · ")}</small>
       <button type="button" class="btn t-wide" data-dv="watershare" data-site="${esc(id)}" data-v="${esc(raw.trim())}">${ic("chat", 18)}<span>${esc(T("wcSend"))}</span></button>`;
   }
-  const wcBox = (id) => `<div class="s-water"><label>${esc(T("wcQ"))}<input type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-wc="${esc(id)}" value="${esc(wcRead(id))}"></label><div data-wc-out aria-live="polite">${wcOut(id, wcRead(id))}</div></div>`;
+  const wcBox = (id) => `<div class="s-water"><label>${esc(T("wcQ"))}<input type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-wc="${esc(id)}" value="${esc(wcRead(id))}"></label><details class="s-how"><summary>${esc(T("howH"))}</summary><ul>${T("how").map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details><div data-wc-out aria-live="polite">${wcOut(id, wcRead(id))}</div></div>`;
   const wcTyped = {};   /* when each area's box was last typed in, for a phone that cannot save */
   document.addEventListener("input", (e) => {
     const i = e.target.closest && e.target.closest("[data-wc]"); if (!i) return;
@@ -1096,12 +1105,14 @@ const Dash = (() => {
   /* the number on screen, not the saved one (a phone may refuse to save), with the day and hour it was typed */
   function waterShare(id, raw) {
     const t = wcTyped[id] || (get("mre-water", {})[id] || {}).t, at = new Date(t || Date.now());
-    send(T("wcShare")(L(siteOf(id).name), fD(at), t ? `${at.getHours()}:${String(at.getMinutes()).padStart(2, "0")}` : "", wcShown(raw)), id);
+    const own = st.fields.filter((x) => x.site === id && !x.demo), f = own.find((x) => x.id === st.sel) || own[0];
+    send(`${T("wcShare")(L(siteOf(id).name), fD(at), t ? `${at.getHours()}:${String(at.getMinutes()).padStart(2, "0")}` : "", wcShown(raw))} ${f ? T("wcAsk")(f.name, L(planOf(f).name)) : T("wcAsk0")}`, id);
   }
-  const usualSalt = (s, nino, txt, n) => `<div class="s-card s-salt lv-${waterNow(s.id, nino).cls}"><span class="s-k">${ic("drop", 18)}${esc(T("waterNow"))}</span>
+  const usualSalt = (s, nino, txt, n) => `<div class="s-card s-salt lv-${waterNow(s.id, nino).cls}"><h3 class="s-k">${ic("drop", 18)}${esc(T("waterNow"))}</h3>
         ${saltFace(s.id, nino)}<span class="s-sub">${esc(txt)}</span>
-        ${n ? `${olderLines(n)}${provLine(n.province)}${n.note ? `<small class="s-nobul">${esc(L(n.note))}</small>` : ""}` : ""}<small>${esc(T("est"))}</small>${stnNote(s) ? `<small class="s-stn">${esc(stnNote(s))}</small>` : ""}${wcBox(s.id)}</div>`;
-  const bulletinSalt = (id, n, nino) => `<div class="s-card s-salt s-bul lv-${waterNow(id, nino).cls}"><span class="s-k">${ic("drop", 18)}${esc(n.head ? L(n.head) : T("saltH"))}</span>
+        ${n ? `${olderLines(n)}${provLine(n.province)}${n.note ? `<small class="s-nobul">${esc(L(n.note))}</small>` : ""}` : ""}<small>${esc(T("est"))}</small>${stnNote(s) ? `<small class="s-stn">${esc(stnNote(s))}</small>` : ""}
+        <button type="button" class="btn t-wide" data-dv="usualshare" data-site="${esc(s.id)}">${ic("chat", 18)}<span>${esc(T("saltShare"))}</span></button>${wcBox(s.id)}</div>`;
+  const bulletinSalt = (id, n, nino) => `<div class="s-card s-salt s-bul lv-${waterNow(id, nino).cls}"><h3 class="s-k">${ic("drop", 18)}${esc(n.head ? L(n.head) : T("saltH"))}</h3>
         <span class="s-sub">${esc(L(n.title))}</span>${saltFace(id, nino)}${n.rows.length > 1 ? `<small>${esc(T("saltHigher"))}</small>` : ""}
         ${n.rows.map((r) => `<span class="s-sub s-val">${esc(L(r.k))}: <b>${esc(L(r.v))}</b></span>`).join("")}
         <small>${esc(L(n.note))}</small>${n.src ? `<small><a href="${esc(n.src.url)}" target="_blank" rel="noopener">${esc(n.src.name)}</a></small>` : ""}${olderLines(n)}${provLine(n.province)}
@@ -1109,9 +1120,13 @@ const Dash = (() => {
   function saltShare(id) {
     const n = Ahead.now(id); if (n && n.share) send(L(n.share), id);
   }
-  /* a salt message with the area's link, through the phone's share menu (Zalo) */
+  function usualShare(id) {
+    const w = waterNow(id, isNino({ site: id }));
+    send(T("usualShare")(L(siteOf(id).name), MLONG(CM).toLowerCase(), `${w.word}${w.v > 0 ? ` ${ppt(w.v)}` : ""}`), id);
+  }
+  /* a message with the area's link, through the phone's share menu (Zalo) */
   function send(text, id) {
-    const txt = `${text} ${location.origin + location.pathname}#s=${id}`, tst = (m) => { try { App.toast(m) } catch (e) {} };
+    const txt = `${text} ${location.origin + location.pathname}${id ? `#s=${id}` : ""}`, tst = (m) => { try { App.toast(m) } catch (e) {} };
     Prefs.count("share");
     if (navigator.share) navigator.share({ text: txt }).catch(() => {});
     else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => tst(T("saltCopied"))).catch(() => tst(txt));
@@ -1137,13 +1152,12 @@ const Dash = (() => {
     const fk = formKind(f), ask = Season.valid(f.now) ? "" : `<section class="t-card t-ask" aria-labelledby="tAkH"><span class="t-aki" aria-hidden="true">${ic("rice", 28)}</span><div><h3 id="tAkH">${esc(fk ? T("nowAskH2") : T("nowAskH"))}</h3><p>${esc(fk ? T("nowAskP2")(T("nowK")[fk].toLowerCase()) : T("nowAskP"))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>`;
     /* salt goes above the crop card while there is a bulletin or it is salt season (n, and not just an older reading), and keeps its old place otherwise */
-    const n = Ahead.now(f.site), on = n && n.state === "on", up = n && n.state !== "older", salt = on ? bulletinSalt(f.site, n, x.nino) : usualSalt(x.s, x.nino, x.sl.txt, n);
+    const n = Ahead.now(f.site), on = n && n.state === "on", salt = on ? bulletinSalt(f.site, n, x.nino) : usualSalt(x.s, x.nino, x.sl.txt, n);
     return `<div class="t-page"><h2 id="dvH" class="sr">${esc(f.name)} · ${esc(T("navToday"))}</h2>
       <div class="t-chips"><button type="button" class="t-field" data-dv="fields" aria-label="${esc(f.name)}, ${esc(f.size ? haS(f.size) + " ha" : short(x.s))}"><span class="t-fi" aria-hidden="true">${ic("pin", 16)}</span><b>${esc(f.name)}</b><span class="t-fs">${esc(f.size ? haS(f.size) + " ha" : short(x.s))}</span>${ic("chev", 14)}</button>
         ${on ? "" : `<span class="t-stat lv-${x.w.cls}"><i aria-hidden="true"></i>${esc(waterWords(x.w))}</span>`}</div>
       <p class="t-plan"><span>${esc(T("planL"))}:</span> <b>${esc(L(c.name))}</b></p>
-      ${planNo(f)}${floodWarn(f)}${ask}${reapedCard(f)}${nextLine(f, c)}<div class="t-cols">${up ? salt : ""}${ask ? "" : hero(f, c)}${todo(f, x)}
-      ${up ? "" : salt}
+      ${salt}${planNo(f)}${floodWarn(f)}${ask}${reapedCard(f)}${nextLine(f, c)}<div class="t-cols">${ask ? "" : hero(f, c)}${todo(f, x)}
       <details class="fold t-moref"${Folds.attrs("today")}><summary>${esc(T("moreDet"))}</summary><div class="t-more">${tiles(f, x)}${aheadCard(f)}${pestCard(f, x)}${remindCard(f)}${moneyCard(f, x)}
       <button type="button" class="s-card s-cal" data-dv="season"><span class="s-k">${ic("cal", 18)}${esc(T("ribbonH"))}</span>${ribbon(f, c)}<span class="dv-more">${esc(T("tapPlan"))} ${ic("chev", 14)}</span></button></div></details></div>
       <p class="sd-note s-ask">${esc(T("ask"))}</p></div>`;
@@ -1701,13 +1715,17 @@ footer{margin-top:12px;font-size:10.5px;color:#444;border-top:1px solid #999;pad
       case "useyes": { const f = fieldSel(); if (!f) return; f.rot = d.id; f.savedAt = Date.now(); save(); closeSheet(); render(); if (zoomKey) $("#dvZP").innerHTML = zoomHTML(f); else $("#dvPanel").scrollTop = 0;
         try { App.toast(T("usedT")(L(cardOf(f).name))) } catch (e) {} return }
       case "keepsite": return keepSite(d.id);
+      case "usualshare": return usualShare(d.site);
+      case "peek": return Picker.open((id) => saltSheet(id));
+      case "fbzalo": { const f = fieldSel(); return send(T("fbMsg")(f ? L(siteOf(f.site).name) : "-"), "") }
       case "season": return go("season");
       case "fields": return go("fields");
       case "more": return go("more");
       case "maplab": { const f = fieldSel(); toMap(f); return setTimeout(() => { try { App.openLab() } catch (e) { try { App.go("lab") } catch (e2) {} } }, 600) }   /* the field's own rotation preloaded, not a blank grid (critique 7 F10) */
       case "areamap": { const r = typeof VnMap !== "undefined" && VnMap.country(); backLabel(); return r }
       case "tools": return typeof Hub !== "undefined" && Hub.open();
-      case "feedback": window.open(feedbackUrl(), "_blank", "noopener"); return;
+      case "feedback": return sheet(`<div class="dv-sheethead"><h2>${esc(T("moreFb"))}</h2><button type="button" class="dv-shx" data-dv="close" aria-label="${esc(T("close"))}">${ic("x", 22)}</button></div>
+        <p class="sd-note">${esc(T("fbZaloP"))}</p><div class="dv-acts"><button type="button" class="btn gold" data-dv="fbzalo">${ic("chat", 18)}<span>${esc(T("fbZalo"))}</span></button><a class="btn" href="${esc(feedbackUrl())}" target="_blank" rel="noopener">${esc(T("fbGit"))}</a></div>`);
       case "settings": { const g = $("#gearBtn"); return g && g.click() }
       case "data": return go("data");
       case "nownow": return nowSheet(true);
