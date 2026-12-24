@@ -13,19 +13,11 @@ body:not(.dv-on) #dvPanel { display:none }
 
 .dv-page :focus-visible, .dv-sheet :focus-visible { outline:2px solid var(--water); outline-offset:2px }
 .dv-i { display:block; flex:none }
-
-.dv-add { display:flex; align-items:center; gap:8px; width:100%; min-height:48px; padding:10px 14px; border:1.5px dashed var(--line-2); border-radius:var(--r); color:var(--gold-ink); font-weight:600 }
-.dv-add:hover { border-color:var(--gold-ink); background:var(--gold-soft) }
 .dv-addbig { width:100%; justify-content:center; min-height:52px; gap:8px }
 .dv-link { display:inline-flex; align-items:center; min-height:var(--tap); color:var(--gold-ink); font-weight:600; text-decoration:underline; text-underline-offset:3px }
 .dv-link.back { display:inline-flex; align-items:center; gap:6px; text-decoration:none }
 
 /* selected field */
-
-.dv-plan { margin:0; font-size:1.125rem; font-weight:700; line-height:1.3 }
-
-.dv-hero { border-color:color-mix(in srgb, var(--gold-ink) 55%, transparent); background:color-mix(in srgb, var(--gold) 9%, var(--bg-2)); cursor:pointer }
-.dv-hero .sd-k { margin:0 0 6px }
 .dv-job { display:flex; align-items:flex-start; gap:8px; margin:0; font-size:1.1875rem; font-weight:700; line-height:1.3 }
 .dv-job .dv-i { color:var(--gold-ink); margin-top:4px }
 .dv-job.sm { font-size:1rem; margin:0 0 10px }
@@ -35,20 +27,7 @@ body:not(.dv-on) #dvPanel { display:none }
 .dv-salt b { display:block; font-size:.9375rem } .dv-salt small { display:block; color:var(--ink-3); font-size:.875rem; margin-top:2px }
 
 /* ribbon */
-
-.rb { list-style:none; margin:0 0 10px; padding:0; display:grid; grid-template-columns:repeat(12, 1fr); gap:3px }
-.rb li { display:grid; justify-items:center; gap:4px; padding:7px 0 0; border-radius:var(--r); background:var(--bg); min-width:0; color:var(--ink-2) }
-.rb li.R { color:var(--rice); background:color-mix(in srgb, var(--rice) 14%, var(--bg)) }
-.rb li.S { color:var(--water); background:color-mix(in srgb, var(--water) 14%, var(--bg)) }
-.rb li.U { color:var(--gold-ink); background:color-mix(in srgb, var(--gold) 14%, var(--bg)) }
-.rb li.now { outline:2px solid var(--gold-ink); outline-offset:1px }
-.rb .mo { font-size:.875rem; font-weight:700; color:var(--ink-2) }
-.rb .sb { display:block; width:100%; height:6px; border-radius:0 0 4px 4px}
 .sb.none { background:var(--line-2) } .sb.ngot { background:var(--ok) } .sb.lo { background:var(--gold) } .sb.man { background:var(--risk) }
-.rb-key { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; font-size:.875rem; color:var(--ink-2) }
-.rb-key span { display:inline-flex; align-items:center; gap:4px }
-.rb-key i.sb { display:inline-block; width:16px; height:6px; border-radius:3px}
-.dv-more { display:flex; align-items:center; gap:4px; margin-top:10px; font-size:.875rem; font-weight:600; color:var(--gold-ink) }
 
 .dv-page .sd-src, .dv-sheet .sd-src { margin:8px 0 0; font-size:.875rem; color:var(--ink-3) }
 
@@ -59,15 +38,6 @@ body:not(.dv-on) #dvPanel { display:none }
 /* advanced */
 
 /* plan table */
-.dv-table { width:100%; border-collapse:collapse; font-size:.875rem }
-.dv-table th, .dv-table td { padding:9px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }
-.dv-table thead th { font-size:.875rem; font-weight:600; color:var(--ink-3); border-bottom:1px solid var(--line-2) }
-.dv-table tbody tr { cursor:pointer } .dv-table tbody tr:hover { background:var(--gold-soft) }
-.dv-table tr.now { background:color-mix(in srgb, var(--gold) 12%, transparent) } .dv-table tr.now th::after { content:" •"; color:var(--gold-ink) }
-.dv-table tbody th { white-space:nowrap; font-weight:600 }
-.dv-tc { display:flex; align-items:center; gap:6px; font-weight:600; color:var(--ink); margin-bottom:2px }
-.dv-tc .dv-i { color:var(--gold-ink) }
-.dv-table small { color:var(--ink-3) }
 
 /* sheet (pop-up) */
 .dv-sheet { position:fixed; inset:0; z-index:60 }
@@ -81,23 +51,8 @@ body:not(.dv-on) #dvPanel { display:none }
 @media (min-width:761px) { .dv-sh { left:50%; right:auto; top:50%; bottom:auto; width:min(560px, 92vw); border-radius:var(--r); transform:translate(-50%, -46%); opacity:0; transition:transform .2s var(--ease), opacity .2s }
   .dv-sheet.on .dv-sh { transform:translate(-50%, -50%); opacity:1 } .dv-sheet.wide .dv-sh { width:min(820px, 94vw) } .dv-grab { display:none } }
 @media (prefers-reduced-motion:reduce) { .dv-sh, .dv-scrim { transition:none } }
-.dv-best { margin:0; padding:10px 12px; border:1px solid var(--gold-ink); border-radius:var(--r); background:var(--gold-soft); font-weight:600 }
-.dv-opts-list { display:grid; gap:8px }
-.dv-optc { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:12px; border:1px solid var(--line); border-radius:var(--r); background:var(--bg-2) }
-.dv-optc.cur { border-color:var(--gold-ink) } .dv-optc.no { opacity:.55 }
-.dv-optt { display:grid; gap:4px; min-width:0 } .dv-optt small { color:var(--ink-2); font-size:.875rem } .dv-optt .sd-chip { justify-self:start }
-.dv-optc .btn { flex:none; min-height:40px; font-size:.875rem }
-.dv-whyfit summary { cursor:pointer; font-size:.875rem; font-weight:600; color:var(--gold-ink) }
-.dv-math { margin:6px 0 0; padding:10px; border-radius:var(--r); background:var(--bg); font:500 .75rem/1.5 ui-monospace, Menlo, monospace; white-space:pre-wrap; color:var(--ink) }
-.dv-opts { display:grid; gap:14px }
-.o-g { display:grid; gap:6px } .o-g > span { font-weight:600; font-size:.875rem } .o-g small { color:var(--ink-2); font-size:.875rem }
-.o-seg { display:flex; flex-wrap:wrap } .o-seg button { flex:1 1 auto; min-height:42px }
-.o-g input[type=text] { min-height:44px; padding:8px 12px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--bg); color:var(--ink) }
-.o-chk { display:flex; align-items:center; gap:10px; min-height:44px; font-weight:600; font-size:.875rem } .o-chk input { width:22px; height:22px; accent-color:var(--gold-ink) }
-.dv-better { display:grid; gap:8px; padding:12px; border:1px solid var(--gold-ink); border-radius:var(--r); background:var(--gold-soft) } .dv-better p { margin:0; font-weight:600 }
 .dv-dl { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; margin:0; font-size:.875rem } .dv-dl dt { font-weight:700 } .dv-dl dd { margin:0 }
 .dv-steps { margin:0; padding-left:20px; list-style:decimal; display:grid; gap:6px; font-size:.875rem }
-.dv-full { width:100%; justify-content:center; min-height:48px }
 
 /* save-to-dashboard button in the map flow's plan box */
 .dv-savefield { justify-content:center; gap:6px; min-height:48px }
@@ -117,8 +72,6 @@ body:not(.dv-on) #dvPanel { display:none }
 @media (max-width:760px) {
   body.dv-on #mapKey { display:none !important }
   .dv-backmap { left:12px; bottom:auto; top:calc(var(--top-h) + 10px) }
-
-  .dv-table thead th:nth-child(1), .dv-table tbody th { width:70px }
 }
 
 /* ================= dashboard page ================= */
@@ -129,14 +82,6 @@ body:not(.dv-on) #dvPanel { display:none }
 .dv-page.is-simple > * { max-width:900px }
 .dv-top { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap }
 .dv-tt .sd-eyebrow { margin:0 } .dv-top h2 { margin:2px 0 0; font-size:1.75rem; font-weight:700; line-height:1.2 }
-.dv-tr { display:flex; align-items:center; gap:10px; margin-left:auto }
-.dv-addtop { margin-left:auto; min-height:46px; gap:8px; padding:0 18px; font-weight:700 }
-.dv-ftabs { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px }
-.dv-ftabs::-webkit-scrollbar { display:none }
-.dv-ftabs button { flex:none; display:grid; grid-template-columns:auto 1fr; column-gap:8px; align-items:center; text-align:left; min-height:52px; padding:8px 14px;
-  border:1px solid var(--line-2); border-radius:var(--r); background:var(--panel-solid); color:var(--ink) }
-.dv-ftabs button .sd-dot { grid-row:span 2 } .dv-ftabs b { font-size:.9375rem } .dv-ftabs small { font-size:.875rem; color:var(--ink-2) }
-.dv-ftabs button[aria-selected="true"] { border-color:var(--gold-ink); box-shadow:inset 0 0 0 1px var(--gold-ink); background:var(--gold-soft) }
 
 /* welcome (no field yet) */
 .dv-welcome { max-width:560px !important; margin-top:6vh !important; text-align:center; padding:32px 24px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--panel-solid) }
@@ -147,14 +92,11 @@ body:not(.dv-on) #dvPanel { display:none }
 @media (min-width:761px) { body.dv-on .dv-page[data-view] > .dv-top:not(.has-f) { max-width:560px } .dv-welcome { margin-top:2vh !important; margin-bottom:32px !important } }   /* the title shares the card's left edge and the card clears the bottom bar (critique 6 F22) */
 
 /* ---------- SIMPLE: few big cards, plain words ---------- */
-.dv-s { display:grid; grid-template-columns:minmax(0, 1fr); gap:14px }
 
 .s-card { display:grid; gap:8px; align-content:start; width:100%; text-align:left; padding:20px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink) }
 button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-ink) }
 .s-k { display:flex; align-items:center; gap:8px; font-size:.9375rem; font-weight:600; color:var(--ink-2) }
 .s-k .dv-i { color:var(--gold-ink) }
-.s-big { display:flex; align-items:center; gap:14px } .s-big .dv-i { color:var(--gold-ink); flex:none }
-.s-big b { font-size:1.5rem; line-height:1.25 }
 .s-sub { font-size:1rem; color:var(--ink-2) }
 .s-card small { font-size:.875rem; color:var(--ink-3) }
 .s-salt .s-stn { display:block; margin-top:4px }
@@ -162,212 +104,44 @@ button.s-card { cursor:pointer } button.s-card:hover { border-color:var(--gold-i
 .s-water input { width:100%; min-height:48px; padding:0 14px; font:inherit; font-size:1.25rem; color:var(--ink); background:var(--panel-solid); border:1px solid var(--line-2); border-radius:var(--r) }
 .s-water [data-wc-out] { display:grid; gap:8px } .s-water [data-wc-out]:empty { display:none }
 .s-salt .s-nobul { margin:0; color:var(--ink); font-weight:600 } .s-salt p { margin:0 }
-.s-job { border-width:2px; border-color:var(--gold-ink); background:color-mix(in srgb, var(--straw) var(--sel-p), var(--panel-solid)) }
 .s-light { display:flex; gap:8px } .s-light i { width:22px; height:22px; border-radius:50%; background:var(--line-2); opacity:.5 }
 .s-salt.lv-ngot .s-light .ngot { background:var(--ok); opacity:1 } .s-salt.lv-lo .s-light .lo { background:var(--warn); opacity:1 } .s-salt.lv-man .s-light .man { background:var(--risk); opacity:1 }
 .s-word { font-size:2rem; line-height:1.1 }
 .s-salt.lv-ngot { background:color-mix(in srgb, var(--ok) 10%, var(--panel-solid)) } .s-salt.lv-ngot .s-word { color:var(--ok) }
 .s-salt.lv-lo { background:var(--panel-solid) } .s-salt.lv-lo .s-word { color:var(--warn) }   /* brackish is a status (amber), not the cyan that means pressable */
 .s-salt.lv-man { background:color-mix(in srgb, var(--risk) 10%, var(--panel-solid)) } .s-salt.lv-man .s-word { color:var(--risk) }
-.s-num { font-size:2.5rem; line-height:1; font-weight:700 } .s-unit { font-size:1rem; color:var(--ink-2); margin-top:-4px }
 .s-warn { grid-template-columns:auto 1fr; gap:12px; border-color:color-mix(in srgb, var(--risk) 50%, transparent); background:color-mix(in srgb, var(--risk) 8%, var(--panel-solid)) }
 .s-warn > .dv-i { color:var(--risk) } .s-warn b { font-size:1rem } .s-warn p { margin:6px 0 0; color:var(--ink-2) }
-.s-cal .rb li { padding-top:9px } .s-cal .rb .mo { font-size:.875rem }
-.s-acts .btn { min-height:52px; font-size:.9375rem }
 @media (min-width:761px) {
-  .dv-s { grid-template-columns:1fr 1fr }
-  .s-job,
-.s-warn,
-.s-cal,
-.s-acts,
-.dv-s > .sd-note{ grid-column:1 / -1 }
-  .s-acts { grid-template-columns:repeat(4, 1fr) }
+  .s-warn { grid-column:1 / -1 }
 }
 
 /* ---------- ADVANCED: data tiles, same theme colours as Simple (light or dark, following the phone) ---------- */
-.dv-page.is-adv .dv-top h2 { font-size:1.375rem }
-.dv-a { display:grid; gap:12px }
-.a-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
-.a-bar > div { display:grid } .a-bar b { font-size:1.125rem }
-.a-pill { padding:5px 12px; border-radius:var(--r); border:1px solid var(--line-2); font-size:.875rem; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink-2) }
-.a-pill.hot { color:var(--risk); border-color:color-mix(in srgb, var(--risk) 55%, transparent); background:var(--panel-solid) }
-.a-grid { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:12px }
-.a-morebtn { display:none }
 .a-t { min-width:0; display:flex; flex-direction:column; gap:8px; padding:16px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line) }
-.a-h { display:flex; align-items:center; gap:6px; margin:0; font-size:.875rem; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink-3) }
 .a-src { margin:auto 0 0; padding-top:6px; font-size:.875rem; color:var(--ink-3); line-height:1.4 }
 .a-mut { margin:0; font-size:.875rem; color:var(--ink-2); line-height:1.45 }
-.a-mut.lv-ngot { color:var(--ok) } .a-mut.lv-lo { color:var(--warn) } .a-mut.lv-man { color:var(--risk) }
-.a-num { margin:0; font:600 2rem/1 var(--font); letter-spacing:-.02em; font-variant-numeric:tabular-nums }
-.a-num.big { font-size:2.5rem } .a-num small { font-size:.875rem; color:var(--ink-2); font-weight:500 }
-.a-g1, .a-g3, .a-g4, .a-g5, .a-g6, .a-g7, .a-g10 { grid-column:span 3 } .a-g2 { grid-column:span 6 } .a-g8 { grid-column:span 4 } .a-g9 { grid-column:span 5 }
-.a-grid:not(:has(.a-g10)) .a-g9 { grid-column:span 8 }
-.a-g10.hot { border-color:color-mix(in srgb, var(--risk) 40%, transparent); background:var(--panel-solid) }
-.a-g10 .a-num { color:var(--risk) }
-.a-gauge { width:calc(100% - 36px); max-width:220px; margin:0 auto; display:block; overflow:visible }
-.a-gauge .z { fill:none; stroke-width:10; opacity:.4 } .a-gauge .z.on { opacity:1; stroke-width:14 } .a-gauge .z.ngot { stroke:var(--ok) } .a-gauge .z.lo { stroke:var(--gold-ink) } .a-gauge .z.man { stroke:var(--risk) }
-
-.a-gauge text { font:500 7px var(--font); fill:var(--ink-3) }
-.a-g1 .a-num { text-align:center }
-.a-line { width:100%; height:auto; display:block }
-.a-line .gr { stroke:var(--line) } .a-line .ax { font:500 8px var(--font); fill:var(--ink-3) }
-.a-line .rn { fill:color-mix(in srgb, var(--water) 30%, transparent) }
-.a-line .lr { fill:none; stroke:var(--ink-3); stroke-width:1.5; stroke-dasharray:4 3 } .a-line .lf { fill:none; stroke:var(--gold-ink); stroke-width:2.2 }
-.a-line .th { stroke:var(--risk); stroke-width:1; stroke-dasharray:2 3; opacity:.8 } .a-line .nowl { stroke:var(--ink-2); stroke-width:1; opacity:.5 }
-.a-line .pf { stroke:var(--panel-solid); stroke-width:1 } .a-line .pf.ngot { fill:var(--ok) } .a-line .pf.lo { fill:var(--gold-ink) } .a-line .pf.man { fill:var(--risk) }
-.a-key { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0; font-size:.875rem; color:var(--ink-2) }
-.a-key span { display:inline-flex; align-items:center; gap:5px } .a-key .k { display:inline-block; width:14px; height:3px; border-radius:2px}
-.a-key .k.lf { background:var(--gold-ink) } .a-key .k.lr { background:repeating-linear-gradient(90deg, var(--ink-3) 0 4px, transparent 4px 7px) } .a-key .k.rn { height:8px; width:8px; background:color-mix(in srgb, var(--water) 30%, transparent) }   /* the same colours and dashes as the chart (critique 7 F20) */ .a-key .k.th { background:var(--risk) }
-.a-donut { position:relative; width:130px; margin:0 auto } .a-donut svg { display:block; width:100% }
-.a-donut .bg { fill:none; stroke:var(--line-2); stroke-width:9 } .a-donut .fg { fill:none; stroke:var(--ok); stroke-width:9; stroke-linecap:round }
-.a-dv { position:absolute; inset:0; display:grid; place-content:center; text-align:center }
-.a-dv b { font:600 1.625rem/1 var(--font) } .a-dv b small { font-size:.875rem; color:var(--ink-3) } .a-dv span { font-size:.875rem; color:var(--ink-2); margin-top:2px }
-.a-job { display:flex; align-items:flex-start; gap:8px; margin:0; font-size:1.0625rem; line-height:1.3 } .a-job .dv-i { color:var(--gold-ink); margin-top:3px }
-.a-bars { display:grid; gap:9px }
-.a-bars div { display:grid; grid-template-columns:minmax(0, 1fr) 1.1fr 30px; gap:8px; align-items:center; font-size:.875rem; color:var(--ink-2) }
-.a-bars i, .a-rank i { height:6px; border-radius:3px; background:var(--line-2); overflow:hidden } .a-bars b, .a-rank b { display:block; height:100%; border-radius:3px; background:var(--gold) }
-.a-bars em, .a-rank em { font:600 .875rem var(--font); font-style:normal; text-align:right; color:var(--ink) }
-.a-kpi { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 }
-.a-kpi div { display:grid; gap:2px } .a-kpi dt { font-size:.875rem; color:var(--ink-2); line-height:1.3 } .a-kpi dd { margin:0; font:600 1.375rem/1.1 var(--font) }
-.a-kpi dd small { font-size:.875rem; color:var(--ink-3) } .a-kpi div > small { font-size:.875rem; color:var(--ink-3) }
-.a-rank { list-style:none; margin:0; padding:0; display:grid; gap:8px }
-.a-rank li { display:grid; grid-template-columns:minmax(0, 1.4fr) 1fr 30px; gap:8px; align-items:center; font-size:.875rem }
-.a-rank li span { overflow-wrap:anywhere } .a-rank li.cur span { color:var(--gold-ink); font-weight:700 } .a-rank li.no { opacity:.45 }
-.a-rib { display:block; width:100%; text-align:left; color:inherit; cursor:pointer }
-.rb.sm li { padding-top:6px; border-radius:4px} .rb.sm .dv-i { width:14px; height:14px }
-.a-acts { grid-template-columns:repeat(3, 1fr) }
-.a-acts .btn { min-height:42px; font-size:.875rem }
-@media (max-width:1100px) {
-  .a-grid { grid-template-columns:repeat(6, minmax(0, 1fr)) }
-  .a-g1, .a-g3, .a-g4, .a-g5, .a-g6, .a-g7, .a-g10 { grid-column:span 3 } .a-g2, .a-g8, .a-g9, .a-grid:not(:has(.a-g10)) .a-g9 { grid-column:span 6 }
-}
+.a-mut.lv-ngot { color:var(--ok) } .a-mut.lv-lo { color:var(--warn) } .a-mut.lv-man { color:var(--risk) }   /* the same colours and dashes as the chart (critique 7 F20) */
 @media (max-width:760px) {
   .dv-page { padding:14px 12px calc(28px + env(safe-area-inset-bottom)) }
-  .dv-top h2 { font-size:1.375rem } .dv-tr { width:100%; justify-content:flex-start } .dv-addtop { margin-left:0; padding:0 14px }   /* phones: "Add field" starts on the left, under the title */
-  .a-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px }
-  .a-grid:not(.more) :is(.a-g7, .a-g8, .a-g9) { display:none } .a-morebtn { display:flex; width:100%; justify-content:center; margin:12px 0 }
+  .dv-top h2 { font-size:1.375rem }   /* phones: "Add field" starts on the left, under the title */
   .a-t { padding:13px }
-  .a-g1, .a-g3, .a-g4, .a-g10 { grid-column:span 1 } .a-g2, .a-g5, .a-g6, .a-g7, .a-g8, .a-g9, .a-grid:not(:has(.a-g10)) .a-g9 { grid-column:span 2 }
-  .a-num.big { font-size:1.875rem } .a-num { font-size:1.625rem } .a-donut { width:104px }
-  .a-acts { grid-template-columns:1fr 1fr }
-  .s-card { padding:16px } .s-big b { font-size:1.3125rem } .s-word { font-size:1.75rem }
-}
-@media (max-width:480px) { .a-grid { grid-template-columns:minmax(0, 1fr) } .a-grid > * { grid-column:span 1 !important } }   /* two 165px columns made 25-line text towers */
+  .s-card { padding:16px } .s-word { font-size:1.75rem }
+}   /* two 165px columns made 25-line text towers */
 
 /* numbers: the app font with even-width digits, bold and large, units smaller beside them */
-.a-num, .a-kpi dd, .a-dv b, .a-bars em, .a-rank em, .s-num { font-family:var(--font); font-variant-numeric:tabular-nums lining-nums; font-weight:700; letter-spacing:0 }
-.a-num { font-size:2.25rem } .a-num.big { font-size:2.75rem } .a-kpi dd { font-size:1.625rem } .a-dv b { font-size:1.875rem }
-.a-bars em, .a-rank em { font-size:.9375rem } .a-num small, .a-kpi dd small { font-weight:600 }
-.s-num { font-size:3rem }
-.a-line .ax, .a-gauge text { font-family:var(--font); font-weight:600 } .a-line .ax { font-size:9px } .a-gauge text { font-size:8px }
-@media (max-width:760px) { .a-num { font-size:1.875rem } .a-num.big { font-size:2.125rem } .a-kpi dd { font-size:1.375rem } }
-@media (max-width:760px) {
-  .a-g1 { order:1 } .a-g3 { order:2 } .a-g2 { order:3 } .a-g4 { order:4 } .a-g10 { order:5 } .a-g5, .a-g6, .a-g7, .a-g8, .a-g9 { order:6 }
-  .a-grid:not(:has(.a-g10)) .a-g4 { grid-column:span 2 }
-}
 
 /* ================= v3: month in view, tiles that open large, simple icons ================= */
-.dv-page.is-adv .a-t { cursor:pointer; transition:border-color .15s, transform .15s var(--ease) }
-.dv-page.is-adv .a-t:hover { border-color:color-mix(in srgb, var(--gold-ink) 55%, transparent) }
-.dv-page.is-adv .a-t:active { transform:scale(.99) }
-.a-h { justify-content:flex-start } .a-exp { margin-left:auto; color:var(--ink-3); display:inline-flex } .a-t:hover .a-exp { color:var(--gold-ink) }
-.a-jump { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 }
-.a-jump button { min-height:44px; padding:0 14px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); font:inherit; font-size:.875rem; font-weight:700; cursor:pointer }
-.a-jump button:hover { border-color:var(--gold-ink) }
-.a-tip { display:flex; align-items:center; gap:6px; margin:0; font-size:.875rem; color:var(--ink-3) }
-/* month strip */
-.a-months { display:grid; gap:8px; padding:12px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line) }
-.a-mhead { display:flex; align-items:center; gap:8px; flex-wrap:wrap } .a-mhead b { font-size:1.0625rem } .a-mhead em { font-style:normal; font-weight:500; font-size:.875rem; color:var(--gold-ink) }
-.a-reset { margin-left:auto; display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 12px; border-radius:var(--r); border:1px solid var(--gold-ink); color:var(--gold-ink); font-weight:600; font-size:.875rem; background:var(--gold-soft) }
-.a-mstrip { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:4px }
-.a-mstrip button { position:relative; display:grid; justify-items:center; gap:3px; padding:7px 0 0; min-height:52px; border-radius:var(--r); background:var(--bg); color:var(--ink-2); border:1px solid transparent; overflow:hidden; transition:transform .15s var(--ease), background .15s }
-.a-mstrip button span { font-size:.875rem; font-weight:700 }
-.a-mstrip button i { align-self:end; width:100%; height:6px }
-.a-mstrip .lv-none i { background:var(--line-2); height:4px } .a-mstrip .lv-ngot i { background:var(--ok); height:4px } .a-mstrip .lv-lo i { background:var(--warn) } .a-mstrip .lv-man i { height:8px; background:repeating-linear-gradient(135deg, var(--risk) 0 3px, color-mix(in srgb, var(--risk) 45%, var(--panel-solid)) 3px 6px) }   /* level also shows as height and stripes, not colour alone */
-.a-mstrip button.now::after { content:""; position:absolute; top:4px; right:4px; width:5px; height:5px; border-radius:50%; background:var(--gold) }
-.a-mstrip button.on { background:color-mix(in srgb, var(--straw) var(--sel-p), var(--bg)); border-color:var(--gold-ink); color:var(--ink); transform:translateY(-2px) }
+/* month strip */   /* level also shows as height and stripes, not colour alone */
 /* chart: month columns are buttons */
-.a-line .hit { fill:transparent; cursor:pointer } .a-line .hit:hover { fill:color-mix(in srgb, var(--ink) 6%, transparent) }
-.a-line .selb { fill:color-mix(in srgb, var(--gold-ink) 14%, transparent) } .a-line .ax.on { fill:var(--gold-ink); font-weight:800 } .a-line .rn.on { fill:color-mix(in srgb, var(--water) 60%, transparent) }
 /* profit range */
-.a-range { display:grid; gap:4px } .a-range i { position:relative; display:block; height:8px; border-radius:4px; background:linear-gradient(90deg, color-mix(in srgb, var(--gold) 25%, transparent), var(--gold)) }
-.a-range i b { position:absolute; top:-4px; width:4px; height:16px; margin-left:-2px; border-radius:2px; background:var(--ink) }
-.a-range span { display:flex; justify-content:space-between; font-weight:700; font-size:.875rem; font-variant-numeric:tabular-nums } .a-range em { font-style:normal }
-.a-range small { font-size:.875rem; color:var(--ink-3) }
 
 /* zoomed tile */
-.dv-zoom { position:fixed; inset:0; z-index:55; display:grid; place-items:center; padding:max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)) }
-.dv-zoom[hidden] { display:none }
-.z-scrim { position:absolute; inset:0; background:rgba(20,13,6,.72) }
-.z-panel { position:relative; width:min(860px, 100%); max-height:calc(100dvh - 32px); overflow:auto; overscroll-behavior:contain; padding:20px; border-radius:var(--r); transform-origin:top left;
-  background:var(--panel-solid); color:var(--ink); border:1px solid var(--line-2); box-shadow:none; font-family:var(--font); display:grid; gap:14px; align-content:start }
-.z-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; position:sticky; top:-20px; margin:-20px -20px 0; padding:16px 20px 12px; background:var(--panel-solid); z-index:2; border-bottom:1px solid var(--line) }
-.z-head h3 { margin:2px 0 0; font-size:1.375rem } .z-x { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:var(--r); border:1px solid var(--line-2); color:var(--ink) }
-.z-body { display:grid; gap:14px }
-.z-h { margin:6px 0 0; font-size:.875rem; letter-spacing:0; text-transform:none; color:var(--ink-3) }
-.z-hero { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:16px; align-items:center }
-.a-gauge.big { max-width:300px }
-.z-lvw { margin:6px 0 2px; font-size:1.5rem; font-weight:800 } .z-lvw.lv-ngot { color:var(--ok) } .z-lvw.lv-lo { color:var(--warn) } .z-lvw.lv-man { color:var(--risk) }
-.z-scale { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px }
-.z-scale li { display:grid; gap:2px; padding:10px; border-radius:var(--r); background:var(--bg) } .z-scale i { width:100%; height:6px; border-radius:3px}
-.z-scale .lv-ngot i { background:var(--ok) } .z-scale .lv-lo i { background:var(--warn) } .z-scale .lv-man i { background:var(--risk) } .z-scale span { font-size:.875rem; color:var(--ink-2) }
-.z-tw { overflow-x:auto } .z-t { width:100%; border-collapse:collapse; font-size:.875rem; font-variant-numeric:tabular-nums }
-.z-t th, .z-t td { padding:8px 6px; text-align:left; border-bottom:1px solid var(--line) } .z-t thead th { font-size:.875rem; color:var(--ink-3); text-transform:none; letter-spacing:0 }
-.z-t tbody tr { cursor:pointer } .z-t tbody tr:hover { background:color-mix(in srgb, var(--ink) 5%, transparent) }
-.z-t tr.on { background:color-mix(in srgb, var(--gold) 14%, transparent) } .z-t tr.now th::after { content:" •"; color:var(--gold-ink) }
-.z-lv { display:inline-block; padding:2px 8px; border-radius:var(--r); font-size:.875rem; font-weight:700 }
-.z-lv.lv-ngot { color:color-mix(in srgb, var(--ok) 70%, var(--ink)); background:var(--panel-solid); box-shadow:inset 0 0 0 1px currentColor } .z-lv.lv-lo { color:var(--warn); background:var(--panel-solid); box-shadow:inset 0 0 0 1px currentColor } .z-lv.lv-man { color:var(--risk); background:var(--panel-solid); box-shadow:inset 0 0 0 1px currentColor }
-.z-crop { display:inline-flex; align-items:center; gap:4px } .z-crop .dv-i { color:var(--gold-ink) }
-.z-cal { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px }
-.z-cal li { display:grid; justify-items:center; gap:3px; padding:8px 4px; border-radius:var(--r); background:var(--bg); text-align:center; cursor:pointer; border:1px solid transparent }
-.z-cal li span { font-size:.875rem; color:var(--ink-2); line-height:1.2 } .z-cal li em { font-style:normal; font-size:.875rem; font-weight:700 }
-.z-cal li.ok em { color:var(--ok) } .z-cal li.bad { background:var(--panel-solid); border-color:var(--risk) } .z-cal li.bad em { color:var(--risk) } .z-cal li.rest em { color:var(--ink-3) } .z-cal li.on { border-color:var(--gold-ink) }
-.z-bars { list-style:none; margin:0; padding:0; display:grid; gap:10px }
-.z-bars li { display:grid; grid-template-columns:minmax(0, 1.2fr) 2fr 40px; gap:10px; align-items:center; font-size:.875rem } .z-bars li.cur span { color:var(--gold-ink); font-weight:700 }
-.z-bars i { position:relative; height:10px; border-radius:4px; background:var(--line) } .z-bars i b { position:absolute; top:0; height:100%; border-radius:4px; background:color-mix(in srgb, var(--gold) 45%, transparent) }
-.z-bars i u { position:absolute; top:-3px; width:3px; height:16px; margin-left:-1px; background:var(--ink); border-radius:2px} .z-bars em { font-style:normal; font-weight:700; text-align:right }
-.z-big { display:grid; place-items:center; width:84px; height:84px; border-radius:var(--r); background:var(--gold-soft); color:var(--gold-ink) }
-.z-hero:has(.z-big) { grid-template-columns:auto 1fr }
-.z-dl { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 } .z-dl div { padding:12px; border-radius:var(--r); background:var(--bg) }
-.z-dl dt { display:flex; align-items:center; gap:6px; font-weight:700; color:var(--gold-ink) } .z-dl dd { margin:4px 0 0; font-size:.875rem; color:var(--ink-2) }
-.z-steps { margin:0; padding:0; list-style:none; counter-reset:st; display:grid; gap:8px }
-.z-steps li { counter-increment:st; display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:start; font-size:.9375rem }
-.z-steps li::before { content:counter(st); display:grid; place-items:center; width:28px; height:28px; border-radius:var(--r); background:var(--gold); color:#14110A; font-weight:800 }
-.a-job.sm { font-size:.9375rem; font-weight:600 }
-.z-why { margin:0; padding-left:18px; display:grid; gap:8px; font-size:.875rem; color:var(--ink-2) }
-.z-sc div { grid-template-columns:minmax(0, 1fr) 2fr 36px; font-size:.875rem }
-.z-rn { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:4px; height:150px; align-items:end }
-.z-rn button { position:relative; height:100%; display:flex; align-items:flex-end; justify-content:center; padding-bottom:18px; border-radius:var(--r)}
-.z-rn button.on { background:color-mix(in srgb, var(--gold) 12%, transparent) }
-.z-rn .r { display:block; width:60%; background:color-mix(in srgb, var(--water) 55%, transparent); border-radius:3px 3px 0 0; max-height:calc(100% - 18px) }
-.z-rn .n { position:absolute; left:10%; right:10%; height:3px; margin-bottom:18px; background:var(--gold); border-radius:2px}
-.z-rn span { position:absolute; bottom:0; font-size:.875rem; color:var(--ink-3); font-weight:600 }
 .z-nd { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:4px; height:80px; align-items:end }
 .z-nd i { display:block; background:color-mix(in srgb, var(--rice) 55%, transparent); border-radius:3px 3px 0 0} .z-nd i.on { background:var(--rice) }
-.z-cmp { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:4px; height:130px; align-items:end }
-.z-cmp div { position:relative; height:100%; display:flex; align-items:flex-end; justify-content:center; gap:2px; padding-bottom:16px }
-.z-cmp i { display:block; width:35%; border-radius:2px 2px 0 0; max-height:calc(100% - 16px) } .z-cmp i.a { background:var(--ink-3) } .z-cmp i.b { background:var(--risk) }
-.z-cmp span { position:absolute; bottom:0; font-size:.875rem; color:var(--ink-3) }
-.z-kpi dd.sm { font-size:1rem }
-.z-panel .dv-optc { background:var(--bg) } .z-panel .rb li { padding-top:8px }
-.z-panel .dv-table th, .z-panel .dv-table td { border-color:var(--line) }
-body.dv-zoomed { overflow:hidden }
-@media (max-width:760px) {
-  .dv-zoom { padding:0; place-items:end stretch }
-  .z-panel { width:100%; max-height:92dvh; border-radius:var(--r) var(--r) 0 0; padding:16px 16px calc(20px + env(safe-area-inset-bottom)) }
-  .z-head { margin:-16px -16px 0; padding:14px 16px 10px; top:-16px }
-  .z-hero { grid-template-columns:1fr; text-align:center } .z-hero:has(.z-big) { grid-template-columns:auto 1fr; text-align:left }
-  .z-scale { grid-template-columns:1fr } .z-cal { grid-template-columns:repeat(4, minmax(0, 1fr)) } .z-dl { grid-template-columns:1fr }
-  .a-mstrip { gap:2px } .a-mstrip button { min-height:46px } .a-mstrip .dv-i { width:13px; height:13px }
-}
-@media (prefers-reduced-motion:reduce) { .a-mstrip button, .dv-page.is-adv .a-t { transition:none } }
 
 /* simple: one big icon per card */
 .s-row { display:flex; align-items:center; gap:14px }
-.s-drop, .s-coin, .s-ico { display:grid; place-items:center; flex:none; width:64px; height:64px; border-radius:var(--r)}
-.s-ico { width:56px; height:56px; background:var(--gold-soft); color:var(--gold-ink) }
-.s-ico.k-R { color:var(--rice); background:color-mix(in srgb, var(--rice) 16%, transparent) } .s-ico.k-S { color:var(--water); background:color-mix(in srgb, var(--water) 16%, transparent) }
-.s-coin { color:var(--gold-ink); background:var(--gold-soft) }
+.s-drop { display:grid; place-items:center; flex:none; width:64px; height:64px; border-radius:var(--r)}
 .s-salt.lv-ngot .s-drop { color:var(--ok); background:color-mix(in srgb, var(--ok) 16%, transparent) }
 .s-salt.lv-lo .s-drop { color:var(--warn); background:var(--panel-solid); box-shadow:inset 0 0 0 1px currentColor }
 .s-salt.lv-man .s-drop { color:var(--risk); background:color-mix(in srgb, var(--risk) 16%, transparent) }
@@ -379,92 +153,24 @@ body.dv-zoomed { overflow:hidden }
 .dv-delico { display:grid; place-items:center; width:64px; height:64px; border-radius:var(--r); color:var(--risk); background:color-mix(in srgb, var(--risk) 14%, transparent) }
 .dv-delq .dv-acts { width:100%; margin-top:6px }
 .dv-delyes { background:var(--risk) !important; color:var(--on-status) !important; border-color:var(--risk) !important }
-.s-acts { grid-template-columns:1fr 1fr }
-@media (min-width:761px) { .s-acts { grid-template-columns:repeat(5, 1fr) } }
 .ht-pick { display:grid; gap:8px; margin-bottom:10px } .ht-pick label { display:grid; gap:4px; font-size:.875rem } .ht-pick select { min-height:44px; font:inherit; font-size:1rem; width:100%; max-width:100% } .ht-pick .btn { justify-content:center; min-height:46px }
 .paper-frame { display:block; width:100%; height:60dvh; border:0; border-radius:var(--r); background:#fff }
 .dv-welcome .sd-note { margin:14px auto 0 !important; display:flex; justify-content:center }
 .dv-welcome .dv-demop { display:block; text-align:center }
 
 /* ---- suggestions + 12-month progress + feedback (dash.js) ---- */
-.dv-sug, .dv-prog { align-content:start; padding:14px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line); display:grid; gap:10px; min-width:0 }
-.dv-sug h3, .dv-prog h3 { margin:0; display:flex; align-items:center; gap:8px; font-size:1rem; font-weight:700; color:var(--ink) }
-.dv-sug h3 .dv-i, .dv-prog h3 .dv-i { color:var(--gold-ink) }
-.dv-sug ul { list-style:none; margin:0; padding:0; display:grid; gap:8px }
-.dv-sug li { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:4px 10px; align-items:start; padding:10px 12px; border-radius:var(--r); background:var(--bg-2) }
-.dv-sug li.warn { background:color-mix(in srgb, var(--risk) 12%, var(--panel-solid)) }
-.dv-sug li p { margin:0; font-size:.9375rem; line-height:1.45; color:var(--ink) }
-.dv-sug .sg-i { width:32px; height:32px; display:grid; place-items:center; border-radius:var(--r); background:color-mix(in srgb, var(--gold) 16%, transparent); color:var(--gold-ink) }
-.dv-sug li.warn .sg-i { background:color-mix(in srgb, var(--risk) 18%, transparent); color:var(--risk) }
-.dv-sug .sg-a { grid-column:2; justify-self:start; min-height:40px; padding:0 12px; gap:4px; font-size:.875rem }
-
-.dv-prog .pg-n { font-size:.875rem; color:var(--ink-2); font-variant-numeric:tabular-nums }
-
-.dv-prog .pg-d { margin:0; font-size:.875rem; line-height:1.4; color:var(--ink-2) }
-
-.dv-prog .pg-fb { display:grid; gap:8px; padding:12px; border-radius:var(--r); background:color-mix(in srgb, var(--gold) 12%, var(--bg-2)); border:1px solid color-mix(in srgb, var(--gold-ink) 40%, transparent) }
-.dv-prog .pg-fb.ok { background:var(--bg-2); border-color:var(--line) }
-.dv-prog .pg-fb p { margin:0; font-size:.9375rem; color:var(--ink) }
-.dv-prog .pg-fb .btn { min-height:46px; justify-content:center; gap:6px }
-.dv-prog .pg-fba { display:flex; flex-wrap:wrap; gap:8px }
-.dv-prog .pg-early { justify-self:start; font-size:.875rem; background:none; border:0; cursor:pointer; min-height:44px }
-.a-duo { display:grid; grid-template-columns:minmax(0, 1fr); gap:12px }
 /* 12-month progress on top, suggestions below it (stacked at every width) */
 .dv-fbf { display:grid; gap:12px }
 .dv-fbf h2 { margin:0; display:flex; align-items:center; gap:8px; font-size:1.25rem; color:var(--ink) }
-.dv-fbf .fb-q { margin:0; padding:0; border:0; display:grid; gap:8px }
 .dv-fbf legend { padding:0; margin-bottom:6px; font-weight:700; color:var(--ink) }
-.fb-stars { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:6px }
-.fb-stars label, .fb-chips label { position:relative; cursor:pointer }
-.fb-stars input, .fb-chips input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer }
-.fb-stars span { display:grid; place-items:center; min-height:48px; border-radius:var(--r); border:1.5px solid var(--line-2); background:var(--bg-2); font-size:1.5rem; color:var(--ink-3); transition:background-color .15s, color .15s, border-color .15s }
-.fb-stars small { display:block; margin-top:4px; text-align:center; font-size:.875rem; line-height:1.2; color:var(--ink-2) }
-.fb-stars label:has(input:checked) span { color:var(--gold-ink); border-color:var(--gold-ink); background:color-mix(in srgb, var(--gold) 14%, var(--bg-2)) }
-.fb-chips { display:flex; flex-wrap:wrap; gap:8px }
-.fb-chips span { display:flex; align-items:center; min-height:44px; padding:0 16px; border-radius:var(--r); border:1.5px solid var(--line-2); background:var(--bg-2); font-weight:600; color:var(--ink) }
-.fb-chips label:has(input:checked) span { border-color:var(--gold-ink); background:color-mix(in srgb, var(--gold) 16%, var(--bg-2)) }
-.fb-stars input:focus-visible + span, .fb-chips input:focus-visible + span { outline:3px solid var(--water); outline-offset:2px }
-.fb-note { display:grid; gap:6px; font-weight:600; color:var(--ink) }
-.fb-note textarea { width:100%; min-height:84px; padding:10px 12px; border-radius:var(--r); border:1.5px solid var(--line-2); background:var(--bg); color:var(--ink); font:400 1rem/1.4 var(--font); resize:vertical }
-.fb-err { margin:0; min-height:1em; font-weight:600; color:var(--risk) }
 
 /* QA pass: card style matches the Simple cards, tap targets 44px, stars fill up to the pick */
-.dv-sug, .dv-prog { border-radius:var(--r); padding:16px; border-color:var(--line-2) }
-.pg-early,
-.dv-sug .sg-a,
-.dv-link.back,
-.a-acts .btn{ min-height:44px }
-.fb-stars label:has(~ label input:checked) span { color:var(--gold-ink); border-color:color-mix(in srgb, var(--gold-ink) 50%, var(--line-2)) }
-.pg-stars { color:var(--gold-ink); letter-spacing:1px }
-.dv-ftabs b { max-width:60vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.dv-link.back { min-height:44px }
 .dv-sheet:not(.on) { pointer-events:none }
-.s-card.s-ok { border-color:color-mix(in srgb, var(--ok) 45%, var(--line-2)); background:color-mix(in srgb, var(--ok) 10%, var(--panel-solid)) }
-.s-card.s-ok .dv-i { color:var(--ok) }
 
-/* suggestions as icon chips: tap one to read it (text stays in aria-label/title for screen readers) */
-.dv-sug h3 .sg-n { margin-left:auto; min-width:22px; height:22px; padding:0 6px; display:grid; place-items:center; border-radius:var(--r); background:var(--bg-2); font:700 .875rem/1 var(--font); color:var(--ink-2) }
-.dv-sug .sg-row { display:flex; flex-wrap:wrap; gap:8px }
-.dv-sug .sg-c { position:relative; width:48px; height:48px; display:grid; place-items:center; border-radius:var(--r); border:1.5px solid transparent; background:color-mix(in srgb, var(--gold) 14%, var(--bg-2)); color:var(--gold-ink); cursor:pointer; transition:background-color .15s, border-color .15s, transform .12s }
-.dv-sug .sg-c.warn { background:var(--panel-solid); border-color:var(--risk); color:var(--risk) }   /* paper, not a red-tinted straw */
-.dv-sug .sg-c.warn::after { content:""; position:absolute; top:3px; right:3px; width:9px; height:9px; border-radius:50%; background:var(--risk); box-shadow:0 0 0 2px var(--panel-solid) }
-.dv-sug .sg-c.on { border-color:var(--gold-ink); background:color-mix(in srgb, var(--gold) 28%, var(--bg-2)); box-shadow:0 0 0 3px color-mix(in srgb, var(--gold-ink) 25%, transparent) }
-.dv-sug .sg-c.warn.on { border-color:var(--risk); background:var(--panel-solid); box-shadow:0 0 0 3px var(--risk) }
-.dv-sug .sg-c:active { transform:scale(.94) }
-.dv-sug .sg-c:focus-visible { outline:3px solid var(--water); outline-offset:2px }
-.dv-sug .sg-p { display:grid; gap:8px; padding:12px; border-radius:var(--r); background:var(--bg-2); border:1px solid var(--line-2) }
-.dv-sug .sg-p[hidden] { display:none }
-.dv-sug .sg-p.warn { border-left-color:var(--risk); background:color-mix(in srgb, var(--risk) 10%, var(--panel-solid)) }
-.dv-sug .sg-p p { margin:0; font-size:.9375rem; line-height:1.45; color:var(--ink) }
-.dv-sug .sg-p .a-src { font-size:.875rem; color:var(--ink-3) }
-.dv-sug .sg-p .sg-a { grid-column:auto; justify-self:start }
-@media (prefers-reduced-motion: reduce) { .dv-sug .sg-c { transition:none } .dv-sug .sg-c:active { transform:none } }
+/* suggestions as icon chips: tap one to read it (text stays in aria-label/title for screen readers) */   /* paper, not a red-tinted straw */
 
 /* delete this field: one icon button at the top, next to the field name (asks before deleting) */
-
-.a-bar-r { display:flex; align-items:center; gap:8px }
-.dv-deltop { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:var(--r); border:1.5px solid color-mix(in srgb, var(--risk) 40%, var(--line-2)); background:transparent; color:var(--risk); cursor:pointer; transition:background-color .15s, transform .12s }
-.dv-deltop:hover, .dv-deltop:focus-visible { background:color-mix(in srgb, var(--risk) 14%, transparent) }
-.dv-deltop:active { transform:scale(.94) }
 
 /* 12-month progress is read-only: it shows how far the plan has run since it started */
 
@@ -473,73 +179,18 @@ body.dv-zoomed { overflow:hidden }
 /* ================= farmer polish: field name title, reminders, season path, full width ================= */
 /* the dashboard uses the whole screen width (Simple and Advanced) */
 .dv-page > *, .dv-page.is-simple > * { max-width:none }
-@media (min-width:761px) { .dv-s > .dv-rm { grid-column:1 / -1 } .dv-rm .rm-list { grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)) } }
 
 /* the chosen field's name is the page title, big */
 .dv-page .dv-top h2.dv-name { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:14px; row-gap:2px; font-size:clamp(2.75rem, 1.9rem + 3.4vw, 4.25rem); font-weight:800; line-height:1.05; letter-spacing:-.015em; overflow-wrap:anywhere }
-.dv-page .dv-top.has-f .sd-eyebrow { color:var(--gold-ink) }
 .dv-name.in { animation:dvNameIn .32s cubic-bezier(.22, 1, .36, 1) }
 @keyframes dvNameIn { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
 
-/* sowing / harvest reminder: reads like a notification */
-.dv-rm { display:grid; gap:12px; min-width:0 }   /* no wrapper card: the reminder cards inside sit straight on the page */
-.dv-rm h3 { margin:0; display:flex; align-items:center; gap:8px; font-size:1rem; font-weight:700; color:var(--ink) }
-.dv-rm h3 .dv-i { color:var(--gold-ink) }
-.dv-rm.hot h3 .dv-i { animation:rmRing 2.4s ease-in-out infinite; transform-origin:50% 10% }
+/* sowing / harvest reminder: reads like a notification */   /* no wrapper card: the reminder cards inside sit straight on the page */
 @keyframes rmRing { 0%, 70%, 100% { transform:rotate(0) } 75% { transform:rotate(14deg) } 82% { transform:rotate(-12deg) } 89% { transform:rotate(8deg) } 95% { transform:rotate(-4deg) } }
-.rm-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px }
-.rm-it { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:12px; align-items:start; padding:14px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line-2) }
-.rm-it.now { border:2px solid var(--gold-ink) }
-.rm-ic { display:grid; place-items:center; width:52px; height:52px; border-radius:var(--r); background:color-mix(in srgb, var(--rice) 18%, transparent); color:var(--rice) }
-.rm-it.k-har .rm-ic { background:color-mix(in srgb, var(--upland) 20%, transparent); color:var(--upland) }
-.rm-tx { display:grid; gap:2px; min-width:0 }
-.rm-k { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; font-size:.875rem; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink-2) }
-.rm-when { font-style:normal; text-transform:none; letter-spacing:0; padding:2px 10px; border-radius:var(--r); background:var(--bg-2); color:var(--ink); font-size:.875rem }
-.rm-it.now .rm-when { background:var(--gold); color:#14110A }
-.rm-tx b { font-size:1.375rem; line-height:1.2 }
-.rm-d { font-size:1rem; color:var(--ink-2) }
-.rm-salt { display:flex; align-items:flex-start; gap:6px; margin-top:4px; font-size:.875rem; line-height:1.35; color:var(--risk) } .rm-salt .dv-i { margin-top:2px }
-.rm-cal { justify-self:start; min-height:48px; gap:8px; font-weight:600 }
-.rm-note, .rm-none { margin:0; font-size:.875rem; line-height:1.4; color:var(--ink-2) }
 
 /* 12-month progress: a ring + a season path coloured by crop with a "today" marker */
-.dv-prog .pg-hd { display:flex; align-items:center; gap:14px }
-.pg-ring { --deg:0deg; flex:none; width:72px; height:72px; border-radius:50%; display:grid; place-items:center;
-  background:conic-gradient(var(--ok) var(--deg), var(--line-2) 0) }
-.pg-ring span { width:56px; height:56px; border-radius:50%; display:grid; place-items:center; align-content:center; background:var(--panel-solid); line-height:1 }
-.pg-ring b { font-size:1.5rem; font-weight:800; font-variant-numeric:tabular-nums } .pg-ring small { font-size:.875rem; color:var(--ink-2) }
-.pg-ht { display:grid; gap:2px; min-width:0 }
-.dv-prog .pg-ht h3 { font-size:.875rem; font-weight:600; color:var(--ink-2) }
-.dv-prog .pg-ht .pg-n { font-size:1.375rem; font-weight:800; color:var(--ink) }
-.pg-left { font-size:.875rem; color:var(--ink-2) }
-.pg-path { position:relative; padding-top:30px }
-.pg-segs { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:3px }
-.pg-s { display:grid; grid-template-rows:20px 18px auto; padding:0; background:none; border:0; justify-items:center; gap:4px; min-width:0 }
-.pg-fl { display:flex; gap:1px; align-items:end; height:20px }
-.pg-fl .fl { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; color:var(--on-status) }
-.pg-fl .fl.sow { background:var(--rice) } .pg-fl .fl.har { background:var(--upland) }
-.pg-fl .fl .dv-i { width:12px; height:12px }
-.pg-bk { width:100%; height:18px; border-radius:4px; background:var(--c, var(--line-2)); opacity:.4;
-  background-image:repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--panel-solid) 35%, transparent) 5px 8px) }
-.pg-s:first-child .pg-bk { border-radius:var(--r)} .pg-s:last-child .pg-bk { border-radius:var(--r)}
-.pg-s.done .pg-bk { opacity:1; background-image:none }
-.pg-s.cur .pg-bk { opacity:1; background-image:linear-gradient(90deg, transparent var(--p, 50%), color-mix(in srgb, var(--panel-solid) 55%, transparent) var(--p, 50%)) }
-.pg-s.pk-R { --c:var(--rice) } .pg-s.pk-S { --c:var(--shrimp) } .pg-s.pk-U { --c:var(--upland) } .pg-s.pk-rest { --c:color-mix(in srgb, var(--ink) 30%, transparent) }
-.pg-l { font-size:.875rem; font-weight:600; color:var(--ink-3); white-space:nowrap }
-.pg-s.done .pg-l { color:var(--ink-2) } .pg-s.cur .pg-l { color:var(--gold-ink); font-weight:800 }
-.pg-walk { position:absolute; top:0; transform:translateX(-50%); display:grid; justify-items:center; pointer-events:none; transition:left .5s cubic-bezier(.22, 1, .36, 1) }
-.pg-walk em { font-style:normal; font-size:.875rem; font-weight:800; letter-spacing:0; text-transform:none; color:var(--gold-ink); white-space:nowrap }
-.pg-tok { display:grid; place-items:center; width:30px; height:30px; margin-top:2px; border-radius:50%; background:var(--gold); color:#14110A; border:3px solid var(--panel-solid); box-shadow:none; position:absolute; top:48px; left:50%; margin:0; transform:translateX(-50%) }
-.pg-tok .dv-i { width:15px; height:15px }
-.pg-tok::after { content:""; position:absolute; inset:-6px; border-radius:50%; border:2px solid var(--gold-ink); opacity:0; animation:pgPulse 2.2s ease-out infinite }
 @keyframes pgPulse { 0% { transform:scale(.7); opacity:.7 } 100% { transform:scale(1.35); opacity:0 } }
-.pg-key { margin:0; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.875rem; color:var(--ink-2) }
-.pg-key span { display:inline-flex; align-items:center; gap:6px } .pg-key .dv-i { color:var(--ink-2) }
-.pg-key .sw { width:14px; height:10px; border-radius:3px; background:var(--c) }
-.pg-key .sw.pk-R { --c:var(--rice) } .pg-key .sw.pk-S { --c:var(--shrimp) } .pg-key .sw.pk-U { --c:var(--upland) } .pg-key .sw.pk-rest { --c:color-mix(in srgb, var(--ink) 30%, transparent) }
-.dv-prog .pg-d b { color:var(--ink) }
-@media (max-width:420px) { .pg-l { font-size:.875rem } .pg-segs { gap:2px } .pg-fl .fl { width:17px; height:17px } }
-@media (prefers-reduced-motion: reduce) { .dv-name.in, .dv-rm.hot h3 .dv-i, .pg-tok::after { animation:none } .pg-walk { transition:none } }
+@media (prefers-reduced-motion: reduce) { .dv-name.in { animation:none } }
 
 @media (max-width:760px) {
   #langSeg button { min-width:44px; padding:.3rem .3rem }
@@ -560,67 +211,18 @@ body.dv-zoomed { overflow:hidden }
 }
 @media (max-width:760px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tile-filter:saturate(.95) brightness(.98) } }
 
-/* suggestions as a tip deck: one tip open as a big card that fills the box, the others stacked behind it */
-.dv-sug.deck { display:flex; flex-direction:column; gap:12px }
-.dv-sug.deck h3 .sg-n { font-variant-numeric:tabular-nums; padding:0 8px }
-.sg-stack { position:relative; flex:1; display:grid }
-.dv-sug.deck .sg-p { position:relative; z-index:1; display:flex; flex-direction:column; gap:10px; padding:18px; border-radius:var(--r); border:1px solid var(--line-2); border-left:1px solid var(--line-2); background:color-mix(in srgb, var(--gold) 8%, var(--bg-2)); min-height:150px }
-.dv-sug.deck .sg-p.warn { background:var(--panel-solid); border-color:var(--risk) }   /* paper with a risk outline, not a peach tint */
-.dv-sug .sg-flag { font-size:.875rem; font-weight:700; color:var(--risk) }
-.dv-sug.deck .sg-big { display:grid; place-items:center; width:52px; height:52px; border-radius:var(--r); background:color-mix(in srgb, var(--gold) 18%, transparent); color:var(--gold-ink) }
-.dv-sug.deck .sg-p.warn .sg-big { background:color-mix(in srgb, var(--risk) 18%, transparent); color:var(--risk) }
-.dv-sug.deck .sg-t { margin:0; font-size:1.125rem; font-weight:600; line-height:1.4; color:var(--ink) }
-.dv-sug.deck .a-src { margin-top:auto }
-.dv-sug.flip-f .sg-p:not([hidden]) { animation:sgIn .28s cubic-bezier(.22, 1, .36, 1) }
-.dv-sug.flip-b .sg-p:not([hidden]) { animation:sgInB .28s cubic-bezier(.22, 1, .36, 1) }
+/* suggestions as a tip deck: one tip open as a big card that fills the box, the others stacked behind it */   /* paper with a risk outline, not a peach tint */
 @keyframes sgIn { from { opacity:0; transform:translateX(18px) rotate(1deg) } to { opacity:1; transform:none } }
 @keyframes sgInB { from { opacity:0; transform:translateX(-18px) rotate(-1deg) } to { opacity:1; transform:none } }
-.sg-nav { display:flex; align-items:center; justify-content:space-between; gap:8px }
-.dv-sug.deck .sg-row { flex-wrap:nowrap; gap:6px; justify-content:center }
-.dv-sug.deck .sg-c { width:44px; height:44px }
-.sg-arr { display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink); cursor:pointer }
-.sg-arr:hover { border-color:var(--gold-ink) } .sg-arr:focus-visible { outline:3px solid var(--water); outline-offset:2px }
-@media (prefers-reduced-motion: reduce) { .dv-sug.flip-f .sg-p, .dv-sug.flip-b .sg-p { animation:none !important } }
 
-.dv-name .dv-nm { min-width:0 }
-.dv-name .dv-area { display:inline-flex; align-items:center; gap:4px; font-size:1rem; font-weight:600; letter-spacing:0; line-height:1.2; color:var(--ink-2); white-space:nowrap }
-.dv-name .dv-area .dv-i { color:var(--gold-ink) }
-
-/* ---------- advanced: plan over several years ---------- */
-.a-yrs { margin-top:12px; padding:16px; border-radius:var(--r); background:var(--panel-solid); border:1px solid var(--line); display:grid; gap:12px; min-width:0 }
-.y-top { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px }
-.y-top h3 { display:flex; align-items:center; gap:6px; margin:0 0 4px; font-size:1rem; font-weight:700; color:var(--ink) }
-.y-top .seg button { min-height:44px }
-.y-track { display:grid; gap:10px; grid-template-columns:minmax(0, 1fr) }
-.y-col { min-width:0; display:grid; gap:8px; align-content:start; padding:12px; border-radius:var(--r); border:1px solid var(--line); background:color-mix(in srgb, var(--ink) 3%, transparent) }
-.y-col.hot { border-color:color-mix(in srgb, var(--risk) 45%, transparent) }
-.y-h { display:flex; align-items:baseline; justify-content:space-between; gap:8px }
-.y-h b { font-size:.9375rem } .y-h small { font-size:.875rem; color:var(--ink-2); font-variant-numeric:tabular-nums }
-.y-sel select { width:100%; min-height:44px; padding:8px 10px; border-radius:var(--r); border:1px solid var(--line); background:var(--panel-solid); color:var(--ink); font:inherit; font-size:.875rem }
-.y-seg { display:grid; grid-template-columns:1fr 1fr } .y-seg button { min-height:44px; font-size:.875rem }
-.y-rb { margin:0 }
-.y-kpi { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 }
-.y-kpi div { min-width:0 } .y-kpi dt { font-size:.875rem; color:var(--ink-2) }
-.y-kpi dd { margin:0; font-size:1.125rem; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
-.y-kpi dd.p, .y-kpi dd.c { color:var(--ink) }   /* the Lời / Vốn labels say which is which; red is for risk */
-.y-kpi dd small { font-size:.875rem; font-weight:500; color:var(--ink-2) }
-.y-kpi.big dd { font-size:1.5rem }
-.y-salt, .y-sw, .y-mach { display:flex; align-items:flex-start; gap:6px; margin:0; font-size:.875rem; line-height:1.4; color:var(--ink-2) }
-.y-salt.lv-man { color:var(--risk) } .y-salt.lv-ngot { color:var(--ok) }
-.y-salt .dv-i, .y-sw .dv-i, .y-mach .dv-i { flex:none; margin-top:2px }
-.y-sum { display:grid; gap:8px; padding-top:10px; border-top:1px solid var(--line) }
-.y-sum-h { margin:0; font-size:.875rem; font-weight:700 } .y-sum-h span { font-weight:500; color:var(--ink-2) }
+/* ---------- advanced: plan over several years ---------- */   /* the Lời / Vốn labels say which is which; red is for risk */
 /* larger screens: the years sit side by side, so 3 years read as one 36-month band; 5 years scroll sideways */
 
 /* tile "open large" is a real button (the tile itself is not a button: it holds other buttons) */
-.a-h .a-exp { min-width:44px; min-height:44px; margin:-14px -12px -14px auto; padding:0; justify-content:center; align-items:center; border:0; border-radius:var(--r); background:none; color:var(--ink-3); cursor:pointer }
-.a-h .a-exp:hover, .a-h .a-exp:focus-visible { color:var(--gold-ink) }
 .a-no { display:block; font-size:.875rem; font-weight:600; color:var(--risk) }
 .dv-planno { margin-bottom:12px } .dv-planno .btn { grid-column:1 / -1; justify-self:start }
-.a-kpi dd .a-kn { display:block; font-size:.875rem; font-weight:400; color:var(--ink-3) }
 
 /* dashboard field answers: why a size was not taken */
-.o-err { display:block; margin-top:4px; font-size:.875rem; font-weight:600; color:var(--risk) }
 .dv-sh [tabindex="-1"]:focus { outline:none }
 
 /* back to My fields from the map. Desktop: the gold pill. Phone: a strip docked under the top bar,
@@ -646,36 +248,16 @@ body.dv-zoomed { overflow:hidden }
 @keyframes bmPing { 0% { transform:scale(.5); opacity:.9 } 70%, 100% { transform:scale(1.6); opacity:0 } }
 @media (prefers-reduced-motion:reduce) { .bm-dot::after { animation:none; opacity:.5 } .dv-backmap .bm-ic { transition:none } }
 
-/* ---------- Simple view: less on the page, clearer calendar (critique) ---------- */
-.s-cal .rb .mo { color:var(--ink) }
-body.lang-vi .s-cal .rb .mo, body.lang-vi .z-panel .rb:not(.sm) .mo { font-size:.9375rem; line-height:1.15 }   /* plain month numbers, readable outdoors */
-.rb li.now .mo { color:var(--gold-ink) }
-.rb-now { display:block; margin:-4px 0 10px; font-size:.875rem; font-weight:700; color:var(--gold-ink) }            /* sits under the first, gold-ringed month */
-.rb-key .rb-kh { flex-basis:100%; font-weight:600; color:var(--ink) }
-.s-cal .rb-key { font-size:.875rem; gap:6px 14px }
-.s-sub.s-yr { display:block }
+/* ---------- Simple view: less on the page, clearer calendar (critique) ---------- */   /* plain month numbers, readable outdoors */            /* sits under the first, gold-ringed month */
 p.s-sub { display:block }   /* a sentence with a bold label: flex squeezed the label into a one-word column */
-.s-acts .btn:last-child:nth-child(odd) { grid-column:1 / -1 }
-.dv-s > .s-ask { font-size:1rem; color:var(--ink) }
 .dv-delrow { justify-self:start; min-height:48px; gap:8px; padding:0 16px; color:var(--risk); background:transparent; border-color:color-mix(in srgb, var(--risk) 40%, var(--line-2)) }
 .dv-delrow:hover, .dv-delrow:focus-visible { background:color-mix(in srgb, var(--risk) 14%, transparent) }
 .dv-shx { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:var(--r); border:1px solid var(--line-2); background:transparent; color:var(--ink); cursor:pointer }
 .dv-shx:hover, .dv-shx:focus-visible { border-color:var(--gold-ink) }
 .dv-shx-f { position:sticky; top:0; float:right; z-index:2; margin:0 0 4px 8px; background:var(--panel-solid) }
-.dv-sheet .sd-note.dv-askline { margin:10px 0; font-size:1rem; color:var(--ink) }
 .dv-setlang { margin-top:14px }
-@media (min-width:761px) {
-  .s-acts { grid-template-columns:repeat(3, 1fr) } .s-acts .btn:last-child:nth-child(odd) { grid-column:auto }
-  .dv-s > .s-salt, .dv-s > .dv-delrow { grid-column:1 / -1 }
-}
 
 /* ---------- Advanced view: job first, and the same month / colour / "this month" explanations as Simple ---------- */
-.a-mkey { margin:8px 0 0; font-size:.875rem }
-.a-nowdot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--ink) }
-.a-rib .rb-now { margin:-4px 0 8px; font-size:.875rem }
-.a-rib .rb-key { font-size:.875rem }
-.dv-a > .a-warn { grid-template-columns:auto minmax(0, 1fr); align-items:start; padding:14px 16px }
-@media (max-width:760px) { .a-grid .a-g5 { order:0 } }
 /* ======== today.css (merged) ======== */
 /* today.css: the phone-app shell of the dashboard (dash.js): bottom bar,
    Water / Season / Fields pages and the "what is in the field now" form. Uses only the tokens in style.css.
@@ -721,19 +303,9 @@ body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px 
 .t-acts { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px }
 .t-acts .btn, .t-wide { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; text-align:center }
 .t-acts.g2 { grid-template-columns:repeat(2, minmax(0, 1fr)) }
-@media (max-width:420px) { .t-card { padding:16px } .t-acts:not(.g2):not(.g3) { grid-template-columns:minmax(0, 1fr) } }
-.t-acts.g3 { grid-template-columns:repeat(3, minmax(0, 1fr)) }   /* Season: table, change plan, print in one row */
-.t-acts.g3 .btn { flex-direction:column; gap:4px; padding:8px 4px; min-height:64px; font-size:.875rem; line-height:1.2 }
+@media (max-width:420px) { .t-card { padding:16px } .t-acts:not(.g2):not(.g3) { grid-template-columns:minmax(0, 1fr) } }   /* Season: table, change plan, print in one row */
 
 /* field chip + water status */
-.t-chips { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px }
-.t-field { display:inline-flex; align-items:center; gap:8px; min-width:0; min-height:var(--tap); padding:0 14px 0 6px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); color:var(--ink) }
-.t-fi { display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; background:var(--gold-soft); color:var(--gold-ink) }
-.t-field b { font-size:1rem; overflow-wrap:anywhere } .t-fs { font-size:.875rem; color:var(--ink-2); white-space:nowrap } .t-field > .dv-i:last-child { color:var(--ink-3); flex:none }
-.t-stat { flex:none; display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:0 12px; border-radius:var(--r); font-size:.875rem; font-weight:600; background:var(--bg-2) }
-.t-stat i { width:10px; height:10px; border-radius:50%}
-.t-stat.lv-ngot i { background:var(--ok) } .t-stat.lv-lo i { background:var(--warn) } .t-stat.lv-man i { background:var(--risk) }
-.t-plan { margin:0; font-size:.9375rem; color:var(--ink-2) } .t-plan b { color:var(--ink) }
 
 /* answer card: what is in the field */
 .t-ask { grid-template-columns:64px minmax(0, 1fr); align-items:start; border:2px solid var(--gold-ink); background:color-mix(in srgb, var(--straw) var(--sel-p), var(--panel-solid)) }
@@ -742,27 +314,7 @@ body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px 
 .t-ask .btn { grid-column:1 / -1; min-height:48px; justify-content:center; gap:8px }
 @media (max-width:360px) { .t-ask { grid-template-columns:minmax(0, 1fr) } .t-aki { display:none } }   /* narrow phones: the question needs the width, not the icon (critique 6 F13) */
 
-/* ---------- hero: the crop on the field now ---------- */
-.hx { --kc:var(--rice); position:relative; display:grid; gap:12px; padding:20px; border-radius:var(--card-r); border:1px solid var(--line-2); overflow:hidden;
-  background:var(--straw); --ink:#2B2016; --ink-2:#4F3F26; --ink-3:#6B5A2E; --panel-solid:#FFF8DC; --bg:#F9EDB8; --bg-2:#F0DD8A; --gold-ink:#2B2016; --line:rgba(43,32,22,.22); --line-2:rgba(43,32,22,.55); color:var(--ink) }   /* the one straw hero block of Today: it keeps its light tokens in dark mode, as the clock leaf did */
-.hx.hk-S { --kc:var(--water) } .hx.hk-U { --kc:var(--gold) } .hx.hk-rest { --kc:var(--ink-3) }
-.hx-hd { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 10px }
-.hx-hd h3 { display:flex; align-items:center; gap:10px; min-width:0; margin:0; font-size:1.125rem; font-weight:700; line-height:1.3 }
-.hx-ic { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:50%; background:color-mix(in srgb, currentColor 14%, transparent); color:inherit }   /* ink on the straw hero: the crop colour was ~1.5:1 in dark mode */
-.hx-pill { flex:none; display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:var(--r); border:1px solid var(--line-2); background:var(--panel-solid); font-size:.875rem; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap }
-.hx-big { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:0 }
-.hx-big b { font-size:3rem; font-weight:700; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
-.hx-big span { font-size:1.0625rem; color:var(--ink-2) }
-.hx-big.sm span { font-size:1.125rem; color:var(--ink); font-weight:600 }
-.hx-bar { position:relative; height:14px; border-radius:4px; background:color-mix(in srgb, var(--kc) 16%, var(--bg-2)); margin:6px 0 2px }
-.hx-fill { position:absolute; left:0; top:0; bottom:0; border-radius:7px; background:linear-gradient(90deg, color-mix(in srgb, var(--kc) 55%, var(--panel-solid)), var(--kc)); transition:width .45s var(--ease) }
-.hx-tk { position:absolute; top:3px; width:2px; height:8px; margin-left:-1px; border-radius:1px; background:var(--ink-3) } .hx-tk.past { background:var(--panel-solid) }
-.hx-dot { position:absolute; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:var(--panel-solid); border:4px solid var(--kc); box-shadow:none; transition:left .45s var(--ease) }
-.hx-ends { display:flex; justify-content:space-between; gap:12px; margin:0; font-size:.875rem; color:var(--ink-2); font-variant-numeric:tabular-nums }
-.hx-row { display:grid; grid-template-columns:20px minmax(0, 1fr); gap:10px; align-items:start; margin:0; padding-top:12px; border-top:1px solid var(--line) }
-.hx-row .dv-i { margin-top:2px; color:var(--gold-ink) } .hx-row span { display:grid; gap:2px } .hx-row small { font-size:.875rem; color:var(--ink-2) } .hx-row b { font-size:1rem; line-height:1.4 }
-.hx-edit { justify-self:start; display:inline-flex; align-items:center; gap:8px; min-height:var(--tap) }
-.hx-src { margin:0; font-size:.875rem; line-height:1.45; color:var(--ink-3) }
+/* ---------- hero: the crop on the field now ---------- */   /* the one straw hero block of Today: it keeps its light tokens in dark mode, as the clock leaf did */   /* ink on the straw hero: the crop colour was ~1.5:1 in dark mode */
 
 /* ---------- what to do ---------- */
 .t-list { display:grid; margin:0; padding:0; list-style:none }
@@ -773,15 +325,8 @@ body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px 
 .t-tx { display:grid; gap:2px; align-content:center; min-height:40px } .t-tx small { font-size:.875rem; color:var(--ink-2) } .t-tx b { font-size:1rem; line-height:1.4; font-weight:600 }
 .t-tx .dv-link { justify-self:start; display:inline-flex; align-items:center; gap:4px; min-height:var(--tap) }
 
-/* ---------- water and crop tiles (NASA data) ---------- */
-.t-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px }
-.t-tile { display:grid; grid-template-rows:auto auto 1fr auto; gap:4px; padding:12px 10px; border-radius:var(--in-r); background:transparent; min-width:0 }
-.t-th { font-size:.875rem; font-weight:600; line-height:1.3; color:var(--ink-2) }
-.t-tv { font-size:1.5rem; font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums } .t-tv small { margin-left:3px; font-size:.875rem; font-weight:600; color:var(--ink-2) }
-.t-ts { font-size:.875rem; line-height:1.35; color:var(--ink-2) } .t-tile.tc-dry .t-ts { color:var(--ink); font-weight:700 }   /* red never sits on a straw tint (Ken, 8 Dec): the words say it */ .t-tile.tc-wet .t-ts { color:var(--ok); font-weight:600 }
-.t-src { font-size:.875rem; line-height:1.3; color:var(--ink-3); overflow-wrap:anywhere }
+/* ---------- water and crop tiles (NASA data) ---------- */   /* red never sits on a straw tint (Ken, 8 Dec): the words say it */
 .t-note { margin:0; font-size:.875rem; color:var(--ink-3) }
-@media (max-width:360px) { .t-grid { grid-template-columns:repeat(2, minmax(0, 1fr)) } }
 
 /* ---------- Season: the 12 months as a path ---------- */
 .ss-hd { display:grid; gap:4px } .ss-hd .sd-eyebrow { margin:0 } .ss-h { margin:0; font-size:1.625rem; font-weight:700; line-height:1.2 } .ss-sub { margin:0; color:var(--ink-2) } .ss-sub b { color:var(--ink) }
@@ -850,33 +395,24 @@ body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px 
 .nw-sheet .dv-acts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px } .nw-sheet .dv-acts .btn { min-height:48px; justify-content:center; gap:8px }
 
 @media (hover:hover) and (pointer:fine) {
-  .ss-card:hover, .fl-it:hover, .nw-k:hover, .nw-o:not(:disabled):hover, .nw-chips button:hover, .t-field:hover, .ck-reset:hover { border-color:var(--gold-ink) }
-  .nv-b:not([aria-disabled="true"]):hover { color:var(--straw) } .ck-hz button:hover { color:var(--ink) }
+  .ss-card:hover, .fl-it:hover, .nw-k:hover, .nw-o:not(:disabled):hover, .nw-chips button:hover { border-color:var(--gold-ink) }
+  .nv-b:not([aria-disabled="true"]):hover { color:var(--straw) }
 }
 @media (prefers-reduced-motion:reduce) {
-  .hx-fill, .hx-dot, .ck-flash, .ss-card, .nv-i { transition:none }
+  .ss-card, .nv-i { transition:none }
 }
 /* toasts sit above the bottom bar */
 body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom, 0px)) }
 @media (min-width:760px) { body.dv-on #toast { bottom:calc(var(--nav-h) + 36px) } }
-
-.t-cols { display:grid; grid-template-columns:minmax(0, 1fr); gap:14px }
 
 /* ---------- laptop and desktop: the dashboard fills the whole screen ----------
    no side margins; Today packs its cards in 2 or 3 columns at their own height (no empty space inside a card) */
 @media (min-width:1000px) {
   body.dv-on .dv-page { padding-left:32px; padding-right:32px }
   body.dv-on .dv-page > *, body.dv-on .dv-page.is-simple > *, body.dv-on .dv-page[data-view] > * { max-width:none }
-  body.dv-on .ck-in { max-width:none; padding-left:32px; padding-right:32px }
-  .t-cols { display:block; columns:2; column-gap:16px }
-  .t-cols > * { display:grid; width:100%; break-inside:avoid; margin:0 0 16px }
-  .t-cols > .dv-rm { display:block }
   .t-page { gap:16px }
   .dv-page[data-view="dash"] .t-page > .t-ask { grid-template-columns:64px minmax(0, 1fr) auto; align-items:center }
   .dv-page[data-view="dash"] .t-page > .t-ask .btn { grid-column:auto; min-width:180px }
-  .dv-page[data-view="dash"] .t-cols { margin-bottom:-16px }
-  .hx-big b { font-size:3.5rem }
-  .ck-d b { font-size:1.125rem }
   /* Season: the 12 months as a grid of season cards across the screen */
   .ss-tl { grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px }
   .ss-tl::before { display:none }
@@ -890,7 +426,6 @@ body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom
   .dv-page[data-view="fields"] .t-page > :is(.ss-hd, .fl-list, .t-wide) { grid-column:1 / -1 }
   .dv-page[data-view="fields"] .t-wide { justify-self:start; width:auto; padding:0 28px }
 }
-@media (min-width:1500px) { .t-cols { columns:3 } }
 
 /* empty dashboard: create a field, or try the sample one */
 .dv-wbtns { display:grid; gap:10px; margin-top:20px }
@@ -899,149 +434,57 @@ body.dv-on #toast { bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom
 
 /* ---------- nature touches: a drawn paddy, leaf-shaped badges, meters ---------- */
 /* icon holders: square-cut, like everything else */
-.hx-ic, .t-ti, .t-fi, .t-aki, .nw-ki, .t-tic { border-radius:var(--r) !important }
+.t-ti, .t-aki, .nw-ki { border-radius:var(--r) !important }
 .ss-dot { border-radius:var(--r) }
 .ss-st.st-now .ss-dot { box-shadow:none}
 
-/* the paddy scene at the top of the crop card */
-.hx { padding-top:0 }
-.hx-scene { display:block; justify-self:stretch; width:auto; max-width:none; height:104px; margin:0 calc(-1 * var(--hx-p, 20px)) 4px; border-bottom:1px solid var(--line) }
-@media (max-height:700px) { .hx-scene { height:56px } }   /* short phones: the answer (days to harvest) comes before the picture */
-.hx-scene .sc-sky { fill:color-mix(in srgb, var(--water) 22%, var(--panel-solid)) }
-.hx-scene.dry .sc-sky { fill:color-mix(in srgb, var(--gold-ink) 20%, var(--panel-solid)) }
-.hx-scene .sc-sun circle { fill:var(--gold-ink) } .hx-scene .sc-sun path { stroke:var(--gold-ink); stroke-width:2.2; stroke-linecap:round }
-.hx-scene .sc-cloud > path:first-child { fill:color-mix(in srgb, var(--ink) 18%, var(--panel-solid)) }
-.hx-scene .sc-drop { stroke:var(--water); stroke-width:2; stroke-linecap:round; animation:scDrop 1.4s linear infinite; animation-delay:var(--d) }
+/* the paddy scene at the top of the crop card */   /* short phones: the answer (days to harvest) comes before the picture */
 @keyframes scDrop { 0% { transform:translateY(-4px); opacity:0 } 30% { opacity:1 } 100% { transform:translateY(8px); opacity:0 } }
-.hx-scene .sc-hill { fill:color-mix(in srgb, var(--rice) 22%, var(--panel-solid)) }
-.hx-scene .sc-soil { fill:color-mix(in srgb, #8a6a3d 45%, var(--panel-solid)) }
-.hx-scene .sc-water { fill:color-mix(in srgb, var(--water) 55%, var(--panel-solid)); opacity:.9 }
-.hx-scene .sc-water.salty { fill:color-mix(in srgb, var(--gold-ink) 45%, var(--risk) 25%) }
-.hx-scene .sc-pl { fill:none; stroke:var(--rice); stroke-width:2.2; stroke-linecap:round; transform-box:fill-box; transform-origin:50% 100%; animation:scSway 4.5s ease-in-out infinite alternate; animation-delay:var(--d) }
-.hx-scene .sc-pl.ripe { stroke:color-mix(in srgb, var(--rice) 45%, var(--gold-ink)) }
-.hx-scene .sc-pan { stroke:var(--gold-ink); stroke-width:3 }
-.hx-scene .sc-bush { fill:var(--rice); stroke:none } .hx-scene .sc-fruit { fill:var(--gold-ink); stroke:none }
-.hx-scene .sc-shrimp { fill:none; stroke:#f0a08a; stroke-width:2.4; stroke-linecap:round; animation:scSwim 3s ease-in-out infinite alternate; animation-delay:var(--d) }
-.hx-scene .sc-stub { stroke:color-mix(in srgb, var(--gold-ink) 60%, #8a6a3d); stroke-width:1.6; stroke-linecap:round }
 @keyframes scSway { from { transform:rotate(-2.5deg) } to { transform:rotate(2.5deg) } }
 @keyframes scSwim { from { transform:translateX(-4px) } to { transform:translateX(4px) } }
-.hx > .hx-hd { margin-top:4px }
 
 /* NASA tiles: a leaf badge above the label and a meter under the number */
-.t-th { display:grid; gap:6px; justify-items:start }
-.t-tic { display:grid; place-items:center; width:26px; height:26px; background:color-mix(in srgb, var(--water) 18%, transparent); color:var(--water) }
-.t-tile.tc-need .t-tic { background:var(--gold-soft); color:var(--gold-ink) } .t-tile.tc-green .t-tic { background:color-mix(in srgb, var(--rice) 18%, transparent); color:var(--rice) }
-.t-meter { display:block; height:6px; border-radius:3px; background:color-mix(in srgb, var(--ink) 10%, transparent); overflow:hidden }
-.t-meter i { display:block; height:100%; border-radius:3px}
-.t-meter.m-rain i { background:var(--water) } .t-meter.m-sun i { background:linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 50%, var(--risk))) } .t-meter.m-green i { background:linear-gradient(90deg, color-mix(in srgb, var(--rice) 40%, var(--gold)), var(--rice)) }
-.t-tile { grid-template-rows:auto auto auto 1fr auto }
-
-@media (prefers-reduced-motion:reduce) { .hx-scene .sc-pl, .hx-scene .sc-drop, .hx-scene .sc-shrimp { animation:none } }
-@media (min-width:1000px) { .hx-scene { height:120px } }
 
 /* ---------- bold and big: square-cut cards, thick outlines, large icons (easy to see in the field) ---------- */
-.t-card, .hx, .ss-card, .fl-it { border-width:2px !important; border-radius:var(--card-r) !important }
+.t-card, .ss-card, .fl-it { border-width:2px !important; border-radius:var(--card-r) !important }
 .t-card { border-color:var(--frame) }
-.hx { border-color:var(--frame) }
 /* card titles: a plain icon in front of every title, no badge */
 .t-k { gap:12px; font-size:1.125rem; font-weight:700; color:var(--ink) }
 .t-k > .dv-i { width:28px; height:28px; padding:0; background:none; color:var(--ink); stroke-width:2 }
-.hx-hd h3 { font-size:1.25rem; gap:12px }
-.hx-ic { width:52px !important; height:52px !important }
-.hx-ic .dv-i { width:28px; height:28px; stroke-width:1.9 }
-.hx-big b { font-size:3.5rem }
-.hx-row { grid-template-columns:36px minmax(0, 1fr); gap:12px; align-items:center }
-.hx-row > .dv-i { width:30px; height:30px; padding:0; margin:0; background:none }
-.hx-bar { height:14px }
 /* to-do list */
 .t-list li { grid-template-columns:52px minmax(0, 1fr); gap:14px; align-items:center; padding:14px 0 }
 .t-ti { width:52px; height:52px } .t-ti .dv-i { width:26px; height:26px; stroke-width:1.9 }
 .t-tx b { font-size:1.0625rem }
 /* NASA tiles: outlined, larger numbers, bigger badge */
-.t-grid { gap:10px }
-.t-tile { padding:14px 12px; border:2px solid color-mix(in srgb, var(--water) 30%, transparent); border-radius:var(--r) }
-.t-tile.tc-need { border-color:color-mix(in srgb, var(--gold-ink) 35%, transparent) } .t-tile.tc-green { border-color:color-mix(in srgb, var(--rice) 35%, transparent) }
-.t-tic { width:40px !important; height:40px !important } .t-tic .dv-i { width:22px; height:22px; stroke-width:1.9 }
-.t-tv { font-size:1.875rem }
-.t-meter { height:8px; border-radius:4px} .t-meter i { border-radius:4px}
 /* other badges */
-.t-fi { width:44px; height:44px } .t-fi .dv-i { width:24px; height:24px }
 .t-aki { width:64px; height:64px } .t-aki .dv-i { width:32px; height:32px }
 .nw-ki { width:56px; height:56px } .nw-ki .dv-i { width:30px; height:30px }
 /* bottom bar: larger icons */
 .nv-i .dv-i { width:24px; height:24px; stroke-width:1.9 }
-.nv-l { font-size:.875rem }
-@media (max-width:420px) { .t-tv { font-size:1.5rem } .t-tic { width:34px !important; height:34px !important } .t-tile { padding:12px 8px } .hx-big b { font-size:3rem } }
-.t-field b { flex:0 1 auto; min-width:0; max-width:none; white-space:normal; overflow-wrap:anywhere }   /* the name wraps, never cut */
-.t-field .t-fs { flex:none; white-space:nowrap }
+.nv-l { font-size:.875rem }   /* the name wraps, never cut */
 /* the older summary cards (water now, profit, season ribbon) take the same square cut and plain title icon on the dashboard */
 body.dv-on .s-card { border-width:2px; border-radius:var(--card-r); border-color:var(--ink) }
 body.dv-on .s-k { gap:12px; font-size:1.125rem; font-weight:700; color:var(--ink) }
 body.dv-on .s-k > .dv-i { flex:none; width:28px; height:28px; padding:0; background:none; color:var(--ink); stroke-width:2 }
-body.dv-on .s-drop, body.dv-on .s-coin, body.dv-on .s-ico { border-radius:var(--r) }
-body.dv-on .dv-rm h3 { gap:12px; font-size:1.125rem }
-body.dv-on .dv-rm h3 > .dv-i { flex:none; width:28px; height:28px; padding:0; background:none; color:var(--ink); stroke-width:2 }
-body.dv-on .rm-ic { border-radius:var(--r) }
+body.dv-on .s-drop { border-radius:var(--r) }
 /* tiles share the row evenly, so a missing tile never leaves an empty slot */
-.t-grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr) }
 /* rice drawing: soft back row for depth, grainy drooping panicles */
-.hx-scene .sc-back { fill:none; stroke:color-mix(in srgb, var(--rice) 55%, var(--panel-solid)); stroke-width:1.6; stroke-linecap:round }
-.hx-scene .sc-back.ripe { stroke:color-mix(in srgb, var(--gold-ink) 50%, var(--panel-solid)) }
-.hx-scene .sc-pl { stroke-width:2 }
-.hx-scene .sc-pan { stroke-width:3.2; stroke-dasharray:2.4 1.4 }
 /* smooth press feedback on everything tappable in the dashboard */
 body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit) { transition:transform .16s cubic-bezier(.2,.8,.2,1), background-color .16s, border-color .16s }
 body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit):active { transform:translateY(2px) }
 @media (prefers-reduced-motion:reduce) { body.dv-on .dv-page :is(.btn, .t-field, .ss-card, .fl-it, .nw-k, .nw-o, .s-cal, .hx-edit) { transition:none } }
 /* field chip: the badge sits inside the outline, with the name right next to it */
-.t-field { gap:10px; min-height:52px; padding:5px 14px 5px 5px; border-width:2px; border-radius:var(--r); text-align:left }
-.t-field .t-fi { width:40px; height:40px } .t-field .t-fi .dv-i { width:22px; height:22px }
-.t-field b { text-align:left }
 
-/* ---------- pests this month ---------- */
-.t-pest { --pc:var(--ok) } .t-pest.pl-mid { --pc:var(--gold) } .t-pest.pl-hi { --pc:var(--risk) }
-.t-pest .t-k > .dv-i { background:color-mix(in srgb, var(--pc) 18%, transparent); color:var(--pc) }
-.ps-now { display:grid; grid-template-columns:56px minmax(0, 1fr) auto; gap:14px; align-items:center }
-.ps-ic { display:grid; place-items:center; width:56px; height:56px; border-radius:var(--r); background:color-mix(in srgb, var(--pc) 16%, transparent); color:var(--pc) }
-.ps-ic .dv-i { width:30px; height:30px; stroke-width:1.8 }
-.ps-now > div { display:grid; gap:2px; min-width:0 }
-.ps-lv { font-size:1.75rem; font-weight:700; line-height:1.1; color:var(--pc) }
-.ps-who { font-size:1rem; font-weight:600; line-height:1.35 }
-.ps-gauge { display:grid; grid-template-rows:repeat(3, 10px); gap:4px; width:14px }
-.ps-gauge i { border-radius:3px; background:color-mix(in srgb, var(--ink) 12%, transparent) }
-.t-pest.pl-lo .g-lo, .t-pest.pl-mid .g-lo, .t-pest.pl-mid .g-mid, .t-pest.pl-hi .ps-gauge i { background:var(--pc) }
-.ps-gauge .g-hi { order:-1 } .ps-gauge .g-mid { order:0 } .ps-gauge .g-lo { order:1 }
-.ps-why { margin:0; font-size:.9375rem; line-height:1.45; color:var(--ink-2) }
-.ps-yr { display:grid; gap:8px; padding-top:12px; border-top:1px solid var(--line) }
-.ps-yh { font-size:.875rem; font-weight:600; color:var(--ink-2) }
-.ps-bars { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:4px; align-items:end }
-.pb { position:relative; display:grid; grid-template-rows:56px auto; gap:4px; justify-items:center; min-width:0 }
-.pb::after { content:""; position:absolute; left:-2px; right:-2px; top:18.5px; border-top:1px dashed var(--ink) }   /* where "High" starts (67%, pestLv) */
-.pb i { align-self:end; width:100%; border-radius:2px; background:var(--ok) }
-.pb.pl-mid i { background:var(--gold) } .pb.pl-hi i { background:var(--risk) } .pb.pl-rest i { background:color-mix(in srgb, var(--ink) 18%, transparent) }
-.pb small { font-size:.875rem; line-height:1; color:var(--ink-3); white-space:nowrap }
-.pb.now small { color:var(--ink); font-weight:700 } .pb.now i { box-shadow:0 0 0 2px var(--panel-solid), 0 0 0 4px var(--pc) }
-.ps-sc { display:grid; gap:2px; margin:0; font-size:.9375rem; line-height:1.4 } .ps-sc span { color:var(--ink-2); font-size:.875rem }
-@media (max-width:420px) { .ps-bars { gap:3px } .pb small { font-size:.875rem } }
+/* ---------- pests this month ---------- */   /* where "High" starts (67%, pestLv) */
 body.dv-on #mapKey, body.dv-on #d5Month { display:none !important }   /* map legend and month slider belong to the map, which the full-width dashboard covers */
 
 /* readable outdoors: no dashboard text under 12 px (charts included; SVG units render about 1:1 on phones) */
-body.dv-on .a-h, body.dv-on .a-src, body.dv-on .a-kpi dd .a-kn, body.dv-on .pg-l, body.dv-on .rb .mo, body.dv-on .t-src, body.dv-on .pb small { font-size:.875rem }
-body.dv-on .a-line .ax { font-size:14px } body.dv-on .a-gauge text { font-size:13px }
-@media (max-width:420px) { body.dv-on .pg-l, body.dv-on .pb small { font-size:.875rem } body.dv-on .ps-bars { gap:2px } }
-/* month strip on narrow phones: two rows of six, so each month button is wide enough to tap (WCAG 2.5.8) */
-@media (max-width:400px) { body.dv-on .a-mstrip { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px } body.dv-on .a-mstrip button span { font-size:.875rem } }
-@media (max-width:359px) { body.dv-on .a-mstrip { grid-template-columns:repeat(4, minmax(0, 1fr)) } }   /* 6 columns made 40px buttons at 320 */
+body.dv-on .a-src { font-size:.875rem }
+/* month strip on narrow phones: two rows of six, so each month button is wide enough to tap (WCAG 2.5.8) */   /* 6 columns made 40px buttons at 320 */
 /* header controls meet the 44 px tap floor */
 #lEn, #lVi { min-height:44px; min-width:44px }
 #planView button { min-height:44px }
-.z-t td, .z-t th { height:44px }
-/* field chip on very narrow phones: drop the area text rather than cut it to one letter */
-
-.ck-range:focus-visible::-moz-range-thumb { outline:3px solid var(--ink); outline-offset:2px }
-@media (max-width:420px) { body.dv-on .a-line text, body.dv-on .a-line text.ax { font-size:14px } body.dv-on .a-gauge text { font-size:.875rem } }
-@media (max-width:340px) { body.dv-on .a-line text, body.dv-on .a-line text.ax { font-size:17px } body.dv-on .a-gauge text { font-size:16px } }   /* 320 phones render 14 units at 11.7px: 17 units reach 14px */   /* the chart shrinks on narrow phones: larger units keep the rendered text at about 12 px */
-@media (max-width:420px) { body.dv-on .a-line text.alt:not(.on) { display:none } }   /* every other month label on narrow phones, so the larger labels never touch */
+/* field chip on very narrow phones: drop the area text rather than cut it to one letter */   /* 320 phones render 14 units at 11.7px: 17 units reach 14px */   /* the chart shrinks on narrow phones: larger units keep the rendered text at about 12 px */   /* every other month label on narrow phones, so the larger labels never touch */
 .ss-card, .fl-it { border-color:var(--frame) }
 .ss-st.st-now .ss-card { border-color:var(--gold-ink) }
 /* a tap is answered by a 2px press; the nav's cyan tick grows from the middle when a tab turns on */
@@ -1052,23 +495,15 @@ body.dv-on .a-line .ax { font-size:14px } body.dv-on .a-gauge text { font-size:1
 
 /* ---------- top bar: the wordmark and the language switch. Map, tools, theme and settings live in More (their buttons stay in the DOM so the code that wires them still works) ---------- */
 #topbar #hubBtn, #topbar #vnBtn, #topbar #d5Theme, #topbar #gearBtn { display:none }
-/* Today: the details fold holds the cards that do not answer "what now" */
-.t-moref { margin:0 } .t-more { display:grid; gap:14px; margin-top:14px }
-@media (min-width:761px) { .t-cols > .t-moref { display:block; column-span:all } .t-more { grid-template-columns:repeat(2, minmax(0, 1fr)) } }
-
-.a-yrs-fold > .a-yrs, .a-yrs-fold > .a-duo { margin-top: 8px } .a-yrs-fold .y-top h3 { display: none }   /* the fold summary is the title */
+/* Today: the details fold holds the cards that do not answer "what now" */   /* the fold summary is the title */
 
 /* Critique 7 F2: "< 4‰" is a data floor, not a fresh reading: neutral card, no green */
 .s-face { display:grid; gap:6px }
 .s-salt.lv-none { background:var(--panel-solid) } .s-salt.lv-none .s-word { color:var(--ink) } .s-salt.lv-none .s-drop { color:var(--ink-2); background:color-mix(in srgb, var(--ink) 8%, transparent) }
-.a-mut.lv-none, .z-lvw.lv-none { color:var(--ink-2) }
-.t-stat.lv-none i { background:var(--ink-3) } .z-lv.lv-none { color:var(--ink-2); background:var(--panel-solid); box-shadow:inset 0 0 0 1px currentColor }
+.a-mut.lv-none { color:var(--ink-2) }
 /* Critique 7 F17: the More page in three groups */
-.ml-g { margin: 1.1rem 0 .4rem; font-size: .875rem; font-weight: 700; letter-spacing: .02em; color: var(--ink-2) }
-
-.a-dl { display:block; margin-top:4px; text-align:center; font-size:.875rem; color:var(--ink-2) }
 /* Critique 7 F29: on the first Today the straw is the hero card and the water pill; the field and to-do icons sit on paper */
-.t-fi, .t-ti { background:var(--panel-solid); box-shadow:inset 0 0 0 1px var(--line-2) }
+.t-ti { background:var(--panel-solid); box-shadow:inset 0 0 0 1px var(--line-2) }
 .sb.unk { background:repeating-linear-gradient(135deg, var(--line-2) 0 3px, transparent 3px 6px) }
 
 /* critique 24 Dec stage 3: salt first, its level, how to measure, check without a field */
