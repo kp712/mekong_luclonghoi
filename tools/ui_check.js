@@ -197,6 +197,7 @@ const CHECKS = [
     await saveField(page);
     assert(await page.evaluate(() => App.site().id) === 'VNM.019.084', 'picked another commune');
     assert(await page.evaluate(() => !!Ahead.outlook(App.site().id, new Date(SITES_JSON.seasonal.issued))), 'no rain outlook for a picked commune');
+    assert(await page.evaluate(() => App.site().riceLand), 'no greenness for a picked commune');
     assert(/chưa có (số liệu|ước tính)/i.test(await page.locator('#v1').textContent()), 'unknown salt not said');
     assert(/Thường ngập vào T9–T11/.test(await page.locator('#floodTx').textContent()), 'flood months not said');
     assert(await page.locator('#cards .tag.flood').count() > 0, 'no card marked as flooded');

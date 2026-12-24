@@ -765,7 +765,8 @@ def confidence(rot, nd, sal, not_here, elnino=False):
         why.append(line("Uses team estimates: " + "; ".join(e[0] for e in est) + ".", "Dùng ước tính của nhóm: " + "; ".join(e[1] for e in est) + "."))
     if weak or none:
         conf -= 1
-    return LEVELS[min(max(conf, 0), 0 if sal.get("far_km") else 1 if weak or none else len(LEVELS) - 1)], why
+    # a borrowed or distant station (far_km) and a commune counted as fresh (inland) never rise above Low, whatever the satellite record adds
+    return LEVELS[min(max(conf, 0), 0 if sal.get("far_km") or sal.get("inland") else 1 if weak or none else len(LEVELS) - 1)], why
 
 
 def make_card(rot, clim, nd, sal, elnino=False):
@@ -1384,7 +1385,9 @@ def build():
     rot_file = json.loads((HERE / "rotations.json").read_text(encoding="utf-8"))
     rotations = rot_file["rotations"]
     SOURCES.clear()
-    area = {"chart_src": cite(ERA5_SRC, CHIRPS_SRC, FAO_SRCS, salinity.SOURCES, HLS_VI_SRC), "salt_src": cite(salinity.SOURCES),
+    area = {"chart_src": cite(ERA5_SRC, CHIRPS_SRC, FAO_SRCS, salinity.SOURCES, HLS_VI_SRC),
+            "rice_chart_src": cite(ERA5_SRC, CHIRPS_SRC, FAO_SRCS, salinity.SOURCES, MODIS_SRC, floods.SRC),  # a commune's chart is MODIS
+            "salt_src": cite(salinity.SOURCES),
             "soil_src": cite(SOIL_SRC),
             "hlsvi": {"from": HLS_VI_FIRST, "to": PERIOD[1].year, "elnino": sum(y >= HLS_VI_FIRST for y in ELNINO)}}
     pest_rule = {"rice_points": PESTS["rice"]["points"], "break_weight": PESTS["break_weight"], "shrimp_floor": PESTS["shrimp"]["floor"],

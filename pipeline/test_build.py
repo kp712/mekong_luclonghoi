@@ -1839,6 +1839,7 @@ def test_commune_places():
     said = json.dumps([news["summary"], news["cards"]], ensure_ascii=False)
     assert "Nàng Âm sluice" in said and "Nàng Âm station" not in said and "trạm Nàng Âm" not in said
     assert sum(len(r["cards"]) < len(rot) for r in recs.values()) > 100
+    assert sum(r["ndvi"] is not None for r in recs.values()) > 390, "commune greenness lost: is data/raw/commune_ndvi.json.gz there?"
     for i, r in recs.items():
         assert set(r) == set(point) | {"former", "former_name", "water", "salt_forecast", "flood_months", "outline"} and r["scored"] and (r["ndvi"] is None or r["ndvi"]["rice_land"]) and r["rain_check"] is None, i
         assert r["outline"] and all(len(ring) >= 3 for ring in r["outline"]), i

@@ -28,7 +28,7 @@ CACHE = ROOT / "data" / "raw" / "flood"
 OUT = ROOT / "data" / "raw" / "floods.json"
 URL = "https://data.mendeley.com/public-api/zip/kpftzmsyyz/download/2"
 SRC = {"title": "Vu et al. 2022, land use and MODIS flood maps of the Vietnamese Mekong Delta 2000-2020, Mendeley Data v2, CC BY 4.0",
-       "url": "https://data.mendeley.com/datasets/kpftzmsyyz/2"}
+       "url": "https://data.mendeley.com/datasets/kpftzmsyyz/2", "verified": True}
 YEARS = range(2015, 2021)
 MONTHS = [6, 7, 8, 9, 10, 11, 12]   # June and July come before any flood season: the baseline (no map covers January to May)
 YEAR_ROUND = 0.2  # this much water already in both of them is ponds or channels in the rice pixels, not a season of flood

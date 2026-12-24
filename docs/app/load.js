@@ -19,7 +19,7 @@ const SiteData = (() => {
     return {
       sites: J.sites.map((s) => Object.assign({ id: s.id, riceLand: !!s.ndvi?.rice_land, lat: s.lat, lon: s.lon, name: s.name, former: s.former, former_name: s.former_name, stn: s.salinity.station ? { name: s.salinity.station, km: s.salinity.km, far: !!s.salinity.far_km, borrowed: !!s.salinity.borrowed } : null, flood: s.flood_months, outline: s.outline }, view(s), s.elnino ? { el: view(s.elnino, s) } : {})),
       resources: map(J.resources, (r) => pick(r, ["name", "seed", "fertiliser", "steps"])),
-      sources: J.sources, outlook: J.outlook, chart_src: J.chart_src, hlsvi: J.hlsvi, salt_src: J.salt_src, elnino_src: J.elnino_src
+      sources: J.sources, outlook: J.outlook, chart_src: J.chart_src, rice_chart_src: J.rice_chart_src, hlsvi: J.hlsvi, salt_src: J.salt_src, elnino_src: J.elnino_src
     };
   }
 

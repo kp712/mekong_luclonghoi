@@ -511,7 +511,7 @@ return `<button type="button" data-month="${i}" aria-pressed="${i === month}" ar
 <p class="scale3">${esc(t("scale3s"))}</p>
 <details class="fold"${Folds.attrs("month")}><summary>${t("foldMonth")}</summary><ul class="s-facts"><li>${t("sRain")(r, e)}</li>${g != null ? `<li>${t("sGreen")(num(g))}</li>` : ""}</ul>
 ${v.ndvi ? `<div class="green" aria-hidden="true">${v.ndvi.map((x, i) => `<i style="opacity:${x == null ? ".05" : Math.max(.15, Math.min(1, (x - .2) / .5)).toFixed(2)}" title="NDVI ${x == null ? "–" : x}"></i>`).join("")}</div><div class="glab">${t("green")(DATA.hlsvi, mode === "elnino", s.riceLand)}${cite(DATA.chart_src)}</div>` : ""}
-<p class="s-src">${t(mode === "elnino" ? "modeElnino" : "modeTypical")} · ${t("srcWord")}${cite(DATA.chart_src)}${salt ? cite(DATA.salt_src) : ""}</p>
+<p class="s-src">${t(mode === "elnino" ? "modeElnino" : "modeTypical")} · ${t("srcWord")}${cite((s.riceLand && DATA.rice_chart_src) || DATA.chart_src)}${salt ? cite(DATA.salt_src) : ""}</p>
 <div class="wk" id="wk"></div></details>
 ${fieldId ? "" : `<button type="button" class="ghost-btn" id="saveArea">${ico("plus")}<span>${t("saveArea")}</span></button>`}`;
 loadWeather(s);
