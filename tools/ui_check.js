@@ -1065,6 +1065,9 @@ const CHECKS = [
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
     await page.waitForFunction(() => location.hash.startsWith('#keep='), null, { timeout: 3000 });
     assert.strictEqual(await page.locator('link[rel=manifest]').count(), 0, 'the manifest start_url still decides what the icon opens');
+    assert(!/rel="manifest"/.test(fs.readFileSync(path.join(root, 'index.html'), 'utf8')), 'Safari reads the manifest from the page as sent: removing it later did not work on a real iPhone (25 Dec)');
+    const droid = await page.context().browser().newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }), dp = await droid.newPage();
+    await home(dp, url); assert.strictEqual(await dp.locator('link[rel=manifest][href="manifest.webmanifest"]').count(), 1, 'Android can no longer install the app'); await droid.close();
     const saved = await page.locator('.t-fline b').innerText(), icon = page.url();
     // the icon: the same address, empty storage, navigator.standalone true
     const open = async (address, standalone) => { const ctx = await page.context().browser().newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' }), p = await ctx.newPage(), bad = [];
