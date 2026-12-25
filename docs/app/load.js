@@ -69,7 +69,8 @@ const Farm = (() => {
   /* iOS gives a Home Screen app its own, empty storage. With no manifest on iOS the icon opens the address it was added from, so the
      address carries the fields (after "#keep=", which never reaches a server) and the icon's first launch takes them over. */
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent);
-  if (ios && typeof document !== "undefined") document.querySelector('link[rel="manifest"]')?.remove();   // its start_url would win over the address
+  /* so index.html has no manifest link: Safari must never see one (its start_url wins over the address); everyone else gets it here */
+  if (!ios && typeof document !== "undefined") document.head.appendChild(Object.assign(document.createElement("link"), { rel: "manifest", href: "manifest.webmanifest" }));
   /* only what the app itself writes: ids and codes are plain words; the name is the one free text, escaped wherever it is shown */
   const plain = (v, k) => typeof v === "string" ? k === "name" || /^[\w.-]{0,40}$/.test(v) : !v || typeof v !== "object" || Object.entries(v).every(([k, x]) => plain(x, k));
   const mine = (f) => !!f && !f.demo && typeof f.site === "string" && typeof f.id === "string" && plain(f);
