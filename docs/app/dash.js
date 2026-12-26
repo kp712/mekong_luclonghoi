@@ -1,6 +1,5 @@
-/* dash.js: "Ruộng của tôi" — the dashboard of saved fields, drawn as a glass panel over the satellite map
-   (same look as the area panel, side.js). "Thêm ruộng" opens the map flow (app.js steps 1–4); the plan chosen
-   there is saved back here with "Lưu vào Ruộng của tôi". Reads DATA, RX.Model, MapView, window.App. */
+/* dash.js: the app's screens (Today, Season, Plan, More) for the farmer's saved fields. "Add a field" opens the commune
+   picker and one crop tap. Reads DATA, RX.Model, window.App. */
 const Dash = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const get = Prefs.getJson, put = Prefs.setJson;
@@ -66,7 +65,7 @@ const Dash = (() => {
       fieldN: (i) => `Ruộng ${i}`,
       swH: (n) => `Đổi cách trồng của ruộng sang ${n}?`, swP: (n) => `Ruộng đang ghi: ${n}. Đổi thì việc cần làm và lịch mùa vụ sẽ theo cách trồng mới.`, swYes: "Đổi", swNo: (n) => `Giữ ${n}`,
       saveSalt: "Lưu xã này", linkFail: "Không tải được nơi trong liên kết. Mở lại liên kết khi có mạng.", riverNote: "Nước sông gần bạn có thể mặn hơn số ở trên: đo trước khi bơm.", copyH: "Chép tin nhắn này", copyP: "Nhấn giữ vào chữ, chọn Sao chép, rồi dán vào Zalo.", keepTip: "iPhone: nếu 7 ngày dùng Safari mà không mở trang này, ruộng đã lưu có thể bị xóa. Bấm Chia sẻ, chọn “Thêm vào MH chính”: ruộng sẽ theo sang ứng dụng mở từ biểu tượng đó. Nếu không thấy, hãy lưu lại ở đó.",
-      saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào xã có ruộng của bạn", mapDelta: "Bản đồ độ mặn ĐBSCL: chạm một xã", mapEdit: "Đang sửa: {n}",
+      
       conf: "Độ tin cậy", confL: { high: "cao", medium: "vừa", low: "thấp" }
     },
     en: {
@@ -113,7 +112,7 @@ const Dash = (() => {
       fieldN: (i) => `Field ${i}`,
       swH: (n) => `Switch this field to ${n}?`, swP: (n) => `The field is set to ${n}. If you switch, the to-dos and season calendar follow the new one.`, swYes: "Switch", swNo: (n) => `Keep ${n}`,
       saveSalt: "Save this commune", linkFail: "Could not load the place in this link. Open the link again when you have signal.", riverNote: "River water near you may be saltier than the figure above: measure before you pump.", copyH: "Copy this message", copyP: "Press and hold the text, choose Copy, then paste it into Zalo.", keepTip: "iPhone: if you use Safari for 7 days without opening this page, your saved field can be deleted. Tap Share, choose “Add to Home Screen”: your field comes along to the app that opens from that icon. If it is not there, save it again there.",
-      saveField: "Use this plan for my field", updField: "Use this plan for my field", savedT: "Saved to My fields", toDash: "My fields", mapHint: "Tap the commune where your field is", mapDelta: "Delta salinity map: tap an area", mapEdit: "Editing: {n}",
+      
       conf: "Confidence", confL: { high: "high", medium: "medium", low: "low" }
     }
   };
@@ -244,7 +243,7 @@ const Dash = (() => {
   const st = Farm.st;   /* the one saved field list, shared with the planner (load.js) */
   const save = Farm.save;
   const fieldSel = () => st.fields.find((f) => f.id === st.sel) || st.fields[0] || null;
-  let view = "dash", editing = null, on = false;
+  let view = "dash", on = false;
 
   /* ---------------- panel ---------------- */
   function shell() {
@@ -254,7 +253,6 @@ const Dash = (() => {
       <nav id="dvNav" class="dv-nav"></nav>
       <div id="dvSheet" class="dv-sheet" hidden><div class="dv-scrim" data-dv="close"></div><div class="dv-sh" role="dialog" aria-modal="true"><div class="dv-grab" aria-hidden="true"></div><div id="dvShBody"></div></div></div>`;
     document.body.appendChild(d);
-    const b = document.createElement("button"); b.type = "button"; b.id = "dvBack"; b.className = "dv-backmap"; b.hidden = true; document.body.appendChild(b);
   }
   const MS = () => (lang() === "vi" ? ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
   const pageHead = () => `<header class="dv-top"><div class="dv-tt"><p class="sd-eyebrow">${esc(T("eyebrow"))}</p><h2 id="dvH" aria-level="1" class="dv-name">${esc(T("brand"))}</h2></div></header>`;
@@ -317,6 +315,7 @@ const Dash = (() => {
     nowK: { R: "Lúa", S: "Tôm", U: "Cây màu", "-": "Đang trống" }, nowLeft: "Còn bao lâu nữa thì thu hoạch?",
     wk: (n) => `${n} tuần`, wkAbout: (n) => (n === 0 ? "thu hoạch tuần này" : n < 3 ? "dưới 1 tháng" : `khoảng ${nf(Math.max(1, Math.round((n / 4.35) * 2) / 2), 1).replace(/,0$/, "")} tháng`), wkLess: "Bớt 1 tuần", wkMore: "Thêm 1 tuần",
     harvH: "Thu hoạch thế nào?", keep: { R: "Để lúa chín rồi gặt", S: "Nuôi đủ ngày rồi thu", U: "Để chín rồi thu" },
+    
     early: { R: "Gặt sớm", S: "Thu tôm sớm", U: "Thu sớm" },
     keepS: { R: "Gặt khi lúa chín 85–90%", S: "Tôm đủ cỡ, giá tốt hơn", U: "Thu đúng lúc" },
     earlyS: { R: "Sớm khoảng 2 tuần: hạt có thể chưa chắc, hao một ít (ước tính của nhóm)", S: "Thu trong tuần tới: tôm nhỏ hơn, bán giá thấp hơn", U: "Sớm khoảng 2 tuần: trái nhỏ hơn (ước tính của nhóm)" },
@@ -325,8 +324,8 @@ const Dash = (() => {
     nextOk: (n, mo) => `Vụ sau: ${n}, ${mo}`, nextLate: (n, mo) => `Vụ sau: ${n} sạ muộn ${mo}`, nextWait: (mo, n) => `Vụ sau: chờ đến ${mo} (${n})`, nextNone: "Vụ sau: cho ruộng nghỉ",
     nowSrc: "Lúa thường 90–100 ngày (hướng dẫn kỹ thuật). Ngày thu là ước tính.", nowSrc2: "Ngày thu là ước tính từ số tuần bạn nhập.", nowFree: "Kế hoạch bắt đầu ngay tháng này.",
     nowSave: "Lưu", nowLater: "Để sau", nowSaved: "Đã lưu. Kế hoạch bắt đầu từ hôm nay.", nowEdit: "Sửa vụ đang trồng", 
-    nowAskH: "Ruộng đang có gì?", nowAskB: "Trả lời", nowAskH2: "Còn bao lâu nữa thu hoạch?", nowNote: (n) => `Ruộng đang có ${n}, nên kế hoạch dưới đây bắt đầu từ lịch chung. Cho biết còn mấy tuần ở trang Mùa vụ để có ngày đúng.`,
-    nowFlow: "Chưa trả lời thì kế hoạch giả định ruộng đang theo đúng lịch vụ.",
+    nowAskH: "Ruộng đang có gì?", nowAskB: "Trả lời", nowAskH2: "Còn bao lâu nữa thu hoạch?", 
+    
     waitJob: "Chờ vụ sau: không kịp sạ vụ này", waitJobW: { salt: "Chờ: thời điểm này nước thường còn mặn. Đo mặn trước khi gieo", flood: "Chờ nước lũ rút rồi mới gieo" },
     stWhy: { salt: "Chờ nước bớt mặn", flood: "Chờ lũ rút" }, waitWhyW: { salt: (n) => `Nước thường còn quá mặn để gieo ${n}.`, flood: (n) => `Ruộng thường còn ngập: chưa gieo được ${n}.` },
     nxK: "Vụ tới", nxSalt: (m) => `Ở đây mặn thường kéo dài đến ${m.toLowerCase()}. Nếu đo thấy nước dưới 1‰ sớm hơn, có thể sạ sớm hơn.`, nxFlood: (m) => `Ở đây lũ thường kéo dài đến ${m.toLowerCase()}.`, nxEdge: "Tháng này vừa hết mùa mặn: nước có thể còn 1–4‰. Đo rồi mới sạ.", nxTest: "Trước khi gieo, đo độ mặn của nước. Chỉ gieo sạ khi dưới 1‰, sau khi đã mưa nhiều hoặc chắc chắn có nước ngọt.", 
@@ -360,6 +359,7 @@ const Dash = (() => {
     nowK: { R: "Rice", S: "Shrimp", U: "Upland crop", "-": "Empty" }, nowLeft: "How long until harvest?",
     wk: (n) => `${n} week${n === 1 ? "" : "s"}`, wkAbout: (n) => { const x = Math.max(1, Math.round((n / 4.35) * 2) / 2); return n === 0 ? "harvest this week" : n < 3 ? "under a month" : `about ${String(x)} month${x === 1 ? "" : "s"}` }, wkLess: "One week less", wkMore: "One week more",
     harvH: "How will you harvest?", keep: { R: "Let it ripen, then harvest", S: "Grow to full size", U: "Let it ripen" },
+    
     early: { R: "Harvest early", S: "Harvest shrimp early", U: "Harvest early" },
     keepS: { R: "Harvest when 85–90% of grains are ripe", S: "Bigger shrimp, better price", U: "Harvest on time" },
     earlyS: { R: "About 2 weeks early: some grains not full, a small loss (team estimate)", S: "Within a week: smaller shrimp, lower price", U: "About 2 weeks early: smaller fruit (team estimate)" },
@@ -368,8 +368,8 @@ const Dash = (() => {
     nextOk: (n, mo) => `Next: ${n}, ${mo}`, nextLate: (n, mo) => `Next: ${n} sown late, ${mo}`, nextWait: (mo, n) => `Next: wait until ${mo} (${n})`, nextNone: "Next: the field rests",
     nowSrc: "Rice usually takes 90–100 days (technical guide). Harvest dates are estimates.", nowSrc2: "Harvest date is an estimate from the weeks you entered.", nowFree: "The plan starts this month.",
     nowSave: "Save", nowLater: "Later", nowSaved: "Saved. The plan now starts today.", nowEdit: "Edit the crop in the field", 
-    nowAskH: "What is in your field?", nowAskB: "Answer", nowAskH2: "How long until harvest?", nowNote: (n) => `The field has ${n} now, so the plan below starts from the general calendar. Tell us the weeks left on Season for exact dates.`,
-    nowFlow: "If you skip this, the plan assumes the field follows the usual crop calendar.",
+    nowAskH: "What is in your field?", nowAskB: "Answer", nowAskH2: "How long until harvest?", 
+    
     waitJob: "Wait for the next season: too late to sow this one", waitJobW: { salt: "Wait: the water is usually still salty. Test it before sowing", flood: "Wait for the flood to pass before sowing" },
     stWhy: { salt: "Wait for fresher water", flood: "Wait for the flood to pass" }, waitWhyW: { salt: (n) => `The water is usually still too salty to sow ${n}.`, flood: (n) => `The land usually floods: too early for ${n}.` },
     nxK: "Next crop", nxSalt: (m) => `Salt usually lasts to ${m} here. If your water tests below 1‰ sooner, you can sow sooner.`, nxFlood: (m) => `Floods usually last to ${m} here.`, nxEdge: "This is the first month after the salty season: the water may still be 1–4‰. Measure before you sow.", nxTest: "Before sowing, test your water. Sow only below 1‰, after good rain or with sure fresh water.", 
@@ -391,13 +391,12 @@ const Dash = (() => {
   const fRg = (a, b) => (a === b ? fMY(a) : Math.floor(a / 12) === Math.floor(b / 12) ? `${MNUM(a % 12)}–${fMY(b)}` : `${fMY(a)} – ${fMY(b)}`);
   const runName = (c, code) => cap(cropName(c, code));
 
-  /* ---------- the crop in the field now: one form for the dashboard sheet and the create-plan flow ---------- */
+  /* ---------- the crop in the field now ---------- */
   /* what a saved field last said is growing, with the weeks counted down to today */
-  const nowAt = (field) => (field && Season.valid(field.now) ? { ...field.now, weeks: Season.growing(field.now) ? Season.weeksLeft(field.now) : 0, at: Date.now() } : null);
-  let flowNow = null, shNow = null, deltaMap = false;   /* the Delta map was opened from Khác: its back strip says so before the map has zoomed out */
+  let shNow = null;
   const WMAX = { R: 15, U: 16, S: 26 };
-  function nowForm(nw, ctx, flow) {
-    const d = nw || {}, k = d.k, P = flow ? "nf" : "ns", H = flow ? "h3" : "h2";
+  function nowForm(nw, ctx) {
+    const d = nw || {}, k = d.k, P = "ns", H = "h2";
     const kinds = ["R", "S", "U", "-"].map((x) => `<button type="button" class="nw-k nk-${x === "-" ? "rest" : x}" id="${P}K${x === "-" ? "F" : x}" data-nw="k" data-v="${x}" aria-pressed="${k === x}"><span class="nw-ki" aria-hidden="true">${ic(KI[x], 26)}</span><span class="nw-kl">${esc(T("nowK")[x])}</span></button>`).join("");
     let body = "";
     if (k && k !== "-") {
@@ -424,7 +423,6 @@ const Dash = (() => {
         <div class="nw-opts">${opt("keep", hk, false)}${opt("early", he, !eOk)}</div>
         <p class="nw-src">${esc(T(k === "R" ? "nowSrc" : "nowSrc2"))}</p>`;
     } else if (k === "-") body = `<p class="nw-free">${ic("check", 18)}<span>${esc(T("nowFree"))}</span></p>`;
-    else if (flow) body = `<p class="nw-src">${esc(T("nowFlow"))}</p>`;
     return `<${H} class="nw-h" id="${P}H">${esc(T("nowQ"))}</${H}><p class="nw-why">${esc(T("nowWhy"))}</p><div class="nw-kinds" role="group" aria-labelledby="${P}H">${kinds}</div>${body}`;
   }
   function nwApply(d0, b) {
@@ -436,26 +434,17 @@ const Dash = (() => {
     d.at = Date.now(); if (d.choice === "early" && !Season.earlyOk(d)) d.choice = "keep";
     return d;
   }
-  const flowCtx = () => { const A = window.App, s = A && A.site && A.site(); return { site: s ? s.id : null, nino: !!(A && A.mode && A.mode() === "elnino"), card: null } };
   /* what the add-field form said grows in the season running now (null when it said nothing usable) */
   const formKind = (f) => { const k = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 0, 0][Season.real().getMonth()], v = f.seasons && f.seasons[k]; return v && v !== "-" && T("nowK")[v] ? v : null };
   function nowSheet(open) {
     const f = fieldSel(); if (!f) return;
     if (open) shNow = Season.valid(f.now) && !f.now.guess && !reaped(f.now) ? { ...f.now, weeks: Season.growing(f.now) ? Season.weeksLeft(f.now) : 0 } : formKind(f) ? nwApply({}, { dataset: { nw: "k", v: formKind(f) } }) : null;
-    sheet(`<div class="nw nw-sheet">${nowForm(shNow, { site: f.site, dyked: f.dyked, nino: isNino(f), card: cardOf(f) }, false)}
+    sheet(`<div class="nw nw-sheet">${nowForm(shNow, { site: f.site, dyked: f.dyked, nino: isNino(f), card: cardOf(f) })}
       <div class="dv-acts"><button type="button" class="btn gold" id="nsSave" data-dv="nwsave"${shNow && shNow.k ? "" : " disabled"}>${ic("check", 16)}<span>${esc(T("nowSave"))}</span></button><button type="button" class="btn" data-dv="close"><span>${esc(T("nowLater"))}</span></button></div></div>`);
-  }
-  function paintFlowNow(focusId) {
-    if (!document.getElementById("nowCrop")) return;
-    /* the plan of step 4 is built from this answer: re-draw it too */
-    try { window.App && App.refresh && App.refresh() } catch (e) {}
-    const el2 = document.getElementById("nowCrop"); if (el2) el2.innerHTML = nowForm(flowNow, flowCtx(), true);
-    const b = focusId && document.getElementById(focusId); if (b) b.focus({ preventScroll: true });
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-nw]"); if (!b || b.disabled) return;
     if (b.closest("#dvShBody")) { shNow = nwApply(shNow, b); return nowSheet(false) }
-    if (b.closest("#nowCrop")) { flowNow = nwApply(flowNow, b); paintFlowNow(b.id) }
   });
 
   /* ---------- Water ---------- */
@@ -912,11 +901,6 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     const money = (v) => (lang() === "vi" && v !== "–" ? `${v} triệu đồng` : v);
     return [L(c.name), `${T("cwProfit")} ${money(g.profit)}`, `${T("cwCost")} ${money(g.cost)}`, `${T("cwSalt")} ${g.salt}`, ...threeLines(c).map((x) => L(x))].join(". "); };
 
-  /* ---------------- map flow: add / edit a field, save the chosen plan back ---------------- */
-  /* phone: a strip under the top bar that says where you are going back to and what to do on the map */
-  const backLabel = () => { const b = $("#dvBack"); if (!b) return; const f = editing && st.fields.find((x) => x.id === editing);
-    const hint = deltaMap || document.body.classList.contains("vn-country") ? T("mapDelta") : f ? T("mapEdit").replace("{n}", f.name) : T("mapHint");
-    b.innerHTML = `<span class="bm-ic">${ic("back", 18)}</span><span class="bm-tx"><span class="bm-t">${esc(T("toDash"))}</span> <span class="bm-h"><i class="bm-dot" aria-hidden="true"></i><span>${esc(hint)}</span></span></span>` };
   /* The crop the farmer tapped is in the field this month. Without `now` the plan shows its own calendar, which can say "rest" or "sow" over a standing crop.
      The harvest is a guess until the weeks are asked (`guess`): the end of the plan's season of that crop that runs now or starts within 2 months
      (sown early), else the end of this month. */
@@ -926,16 +910,13 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     const weeks = Math.floor((+Season.mStart(a0 + Math.max(1, n)) - Season.real()) / Season.WEEK);
     f.now = { k, weeks: Math.min(WMAX[k], Math.max(1, weeks)), choice: "keep", at: Date.now(), guess: true }; save();
   }
-  /* a new field: pick the commune, then the form; the planner opens only once the field is saved or tried */
+  /* a new field: pick the commune, then one crop tap */
   const newField = (id) => sheet(`<h2>${esc(T("cropQ"))}</h2><p class="sd-note">${esc(L(siteOf(id).name))}. ${esc(T("cropLater"))}</p>
     <div class="dv-crops">${[["R", "rice"], ["S", "shrimp"], ["U", "upland"], ["-", "fallow"]].map(([k, i]) => `<button type="button" class="btn t-wide" data-dv="cropnew" data-id="${id}" data-k="${k}">${ic(i, 22)}<span>${esc(T("nowK")[k])}</span></button>`).join("")}</div>`);
   const addField = () => Picker.open(newField);
-  let from = "dash";
   const showField = (id) => { st.sel = id; save(); backToDash() };
-  const drawerShut = () => { if (!on && !deltaMap) backToDash(from) };
   function backToDash(to) {
-    on = true; editing = null; deltaMap = false; try { window.App && App.startAdd && App.startAdd(false) } catch (e) {} $("#dvBack").hidden = true; document.body.classList.add("dv-on"); document.body.classList.remove("dv-off");
-    try { if (window.App && App.closePanel) App.closePanel() } catch (e) {} view = to || "dash"; from = "dash";
+    on = true; view = to || "dash";
     if (location.hash) { try { history.replaceState(history.state, "", location.pathname + location.search) } catch (e) {} }
     render();
   }
@@ -944,41 +925,6 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     const f = fieldSel(); if (!f || !id || id === f.rot) return;
     sheet(`<div class="dv-delq"><h2>${esc(T("swH")(nameOf(f, id)))}</h2><p class="sd-note">${esc(T("swP")(nameOf(f, f.rot)))}</p>
       <div class="dv-acts"><button type="button" class="btn" data-dv="useyes" data-id="${id}"><span>${esc(T("swYes"))}</span></button><button type="button" class="btn gold" data-dv="close"><span>${esc(T("swNo")(nameOf(f, f.rot)))}</span></button></div></div>`);
-  }
-  function saveFromMap() {
-    const A = window.App; if (!A || !A.site || !A.site()) return;
-    const s = A.site(), cur = A.cur ? A.cur() : "rice3", w = A.weights ? A.weights() : null, m = A.mode ? A.mode() : "typical";
-    const wf = Prefs.getJson("mre-wf2", null) || { p: 1, m: 0 };
-    const base = (editing && st.fields.find((f) => f.id === editing)) || (A.fieldId && st.fields.find((f) => f.id === A.fieldId())) || null;   /* the field open in the planner, if any */
-    const f = base || { id: "f" + Date.now(), name: T("fieldN")(st.fields.length + 1), size: null };
-    const picked = A.planId ? A.planId() : null;
-    const seas = f.site === s.id && f.seasons;   /* the season boxes the farmer filled stay as they are */
-    if (f.site !== s.id) delete f.rot;
-    Object.assign(f, { site: s.id, weights: w, goal: null, year: m === "latest" || m === (DATA.outlook && DATA.outlook.elnino ? "elnino" : "typical") ? null : m, crop: A.upCrop ? A.upCrop() : null, seasons: seas || SEAS_OF[cur] || ["R", "R", "R"], wfP: wf.p, wfM: wf.m, savedAt: Date.now() });
-    if (!f.startAt) f.startAt = Date.now();
-    if (flowNow && flowNow.k) f.now = { k: flowNow.k, weeks: flowNow.k === "-" ? 0 : flowNow.weeks, choice: flowNow.choice || "keep", at: Date.now(), guess: flowNow.guess };
-    const nb = document.getElementById("noBrackish"); f.noBrackish = !!(nb && nb.checked);
-    const dk = document.getElementById("dyked"); f.dyked = !!(dk && dk.checked);
-    if (!f.rot) f.rot = cardsFor(siteOf(s.id), "typical", null).some((c) => c.id === cur) ? cur : rank(f)[0].c.id;   /* what they grow now */
-    if (!base) st.fields.push(f); st.sel = f.id; save();
-    try { A.toast && A.toast(Farm.said(T("savedT"))) } catch (e) {}
-    backToDash();
-    askUse(picked);
-  }
-  /* add the save button to the plan confirmation box of the map flow (#planOk, app.js renderPlan) */
-  function hookPlanOk() {
-    /* the "about your field" questions come right after the plan box, before the 12-month ring */
-    const pr = document.getElementById("d5Pred"), ring = document.getElementById("d5W4");
-    if (pr && ring && pr.parentNode === ring.parentNode && (ring.compareDocumentPosition(pr) & Node.DOCUMENT_POSITION_FOLLOWING)) ring.parentNode.insertBefore(pr, ring);
-    const foot = document.querySelector("#drawer .d-foot"); if (!foot) return;
-    let b = foot.querySelector(".dv-savefield");
-    if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "btn gold dv-savefield"; foot.appendChild(b) }
-    const lab = editing ? T("updField") : T("saveField"), h = `${ic("plus", 16)}<span>${esc(lab)}</span>`;
-    if (b.dataset.l !== lab) { b.innerHTML = h; b.dataset.l = lab }
-    const v4 = document.getElementById("v4"), show = !on && !!(v4 && v4.classList.contains("on")) && !!(window.App && App.site && App.site());
-    if (b.hidden === show) b.hidden = !show;
-    foot.classList.toggle("has-save", show);
-    const nx = document.getElementById("dNext"); if (nx) nx.classList.toggle("gold", !show);
   }
   /* ---------------- sheet + render ---------------- */
   let shT = 0;   /* a sheet opened right after another one closed must not be hidden by the old close timer */
@@ -1049,8 +995,6 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
   }
 
   document.addEventListener("click", (e) => {
-    if (e.target.closest("#dvBack")) return backToDash();
-    if (e.target.closest(".dv-savefield")) return saveFromMap();
     if (!e.target.closest("#dv")) return;
     const a = e.target.closest("[data-dv],[data-dvf],[data-use],[data-dvm]"); if (!a || a.matches("input")) return;
     const d = a.dataset;
@@ -1103,7 +1047,7 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     const sh = $("#dvSheet"); if (e.key === "Escape" && sh && !sh.hidden) return closeSheet();
   });
   /* top-bar language buttons re-draw the panel; the brand (MEKONG) goes back to the dashboard */
-  document.addEventListener("click", (e) => { if (e.target.closest("#lEn, #lVi")) setTimeout(() => { render(); backLabel() }, 30) });
+  document.addEventListener("click", (e) => { if (e.target.closest("#lEn, #lVi")) setTimeout(render, 30) });
   document.addEventListener("click", (e) => { if (e.target.closest("#brand") && $("#dv")) { e.preventDefault(); e.stopPropagation(); backToDash() } }, true);
 
   /* the language switch inside Settings is rebuilt (also by the watcher in init): keep keyboard focus on it */
@@ -1122,14 +1066,14 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
   /* the phone's Back closes what is on top: the commune picker, the form or sources window, settings, then the sheet */
   const picker = () => $("#picker[open]");
   const modalUp = () => !!(window.App && App.modalUp()), settingsUp = () => !!(window.App && App.settingsUp());
-  const deeper = () => !!picker() || modalUp() || settingsUp() || sheetUp() || !on || view !== "dash";
+  const deeper = () => !!picker() || modalUp() || settingsUp() || sheetUp() || view !== "dash";
   function arm() { if (!deeper() || (history.state && history.state.mre)) return; history.replaceState({ mreRoot: 1 }, ""); history.pushState({ mre: 1 }, "") }
   function stepBack() {
     const p = picker();
     if (p) { if (p.dataset.view !== "start" && !p.classList.contains("pk-salt")) p.querySelector(".pk-back").click(); else p.close() }
     else if (modalUp()) App.closeModal();
     else if (settingsUp()) App.closeSettings();
-    else if (sheetUp()) closeSheet(); else if (!on) backToDash(from); else if (view !== "dash") go(view === "compare" ? "season" : "dash"); else return false;
+    else if (sheetUp()) closeSheet(); else if (view !== "dash") go(view === "compare" ? "season" : "dash"); else return false;
     return true;
   }
   document.addEventListener("click", () => setTimeout(arm, 120), true);
@@ -1139,7 +1083,6 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     setTimeout(paintLang, 0); document.addEventListener("click", (e) => { if (e.target.closest("#lEn, #lVi, #gearBtn")) setTimeout(paintLang, 40) });
     /* Settings is re-drawn by app.js: put the language switch back whenever it goes missing */
     let mq = 0; new MutationObserver(() => { if (mq) return; mq = setTimeout(() => { mq = 0; const sb = document.getElementById("setBody"); if (sb && !sb.querySelector(".dv-setlang")) paintLang() }, 50) }).observe(document.body, { childList: true, subtree: true });
-    let hq = 0; new MutationObserver(() => { if (!hq) hq = setTimeout(() => { hq = 0; hookPlanOk() }, 30) }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     importPlanner(); on = true; document.body.classList.add("dv-on"); render();
     const linkFail = () => App.toast(T("linkFail"));
     const shown = /^#ht=([\w.]+)((?:~\w*)*)$/.exec(location.hash);   /* a link to the officer's season sheet (sheet.js) */
@@ -1161,20 +1104,7 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     if (st.fields.length && !st.fields.some((f) => f.id === st.sel)) { st.sel = st.fields[0].id; n++ }
     if (n) save();
   }
-  /* the planner deleted or edited a field in the shared list: show the change */
-  function unlink() { if (!st.fields.some((f) => f.id === st.sel)) st.sel = st.fields[0] ? st.fields[0].id : null; save(); if (on) render() }
   function syncField() { importPlanner(); if (on) render() }
-  /* the create-plan flow (app.js) asks the same "what is in the field now" question and builds its plan from the answer */
-  const nowBlock = () => `<section id="nowCrop" class="nw nw-flow" aria-labelledby="nfH">${nowForm(flowNow, flowCtx(), true)}</section>`;
-  /* the map lies under the dashboard: while the dashboard is on, it is inert, so keyboard and screen-reader focus never
-     lands on pins and zoom buttons nobody can see */
-  function syncInert() {
-    const on = document.body.classList.contains("dv-on");
-    ["map", "fx", "mapKey", "d5Month"].forEach((id) => { const n = document.getElementById(id); if (!n) return;
-      if (on) { if (!n.inert) { n.inert = true; n.dataset.dvInert = "1" } } else if (n.dataset.dvInert) { n.inert = false; delete n.dataset.dvInert } });
-  }
-  new MutationObserver(syncInert).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  syncInert();
-  return { showField, saltSheet, drawerShut, rank, block: sowBlock, edge: saltEdge, salt: fieldSalt, sheet, loadQR, init, render, unlink, syncField, nowBlock, newField, mapInfo, flowNow: (id) => flowNow || nowAt(st.fields.find((x) => x.id === id)), stepBlock: (id, dyked, fieldId) => sowBlock(id, dyked, isNino(st.fields.find((x) => x.id === fieldId) || {})), formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
+  return { saltSheet, rank, block: sowBlock, edge: saltEdge, salt: fieldSalt, sheet, loadQR, init, render, syncField, newField, mapInfo };
 })();
 if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(() => setTimeout(Dash.init, 0)); else setTimeout(Dash.init, 0);

@@ -9,7 +9,7 @@
 **Third-party data keeps its own terms.** This licence does not cover them; see [SOURCES.md](SOURCES.md) for each source:
 - NASA POWER, GPM IMERG, MODIS and HLS data: NASA open data, no restrictions on use; credit NASA.
 - CHIRPS v3.0 rain: Climate Hazards Center, UC Santa Barbara, which has waived copyright and related rights; credit CHC (Funk et al., Scientific Data 2026, doi:10.1038/s41597-026-07096-4).
-- Satellite imagery tiles (`docs/app/tiles/`): © Esri, Maxar, Earthstar Geographics, under Esri's terms of use.
+- Satellite imagery in the maps (loaded online from Esri World Imagery): © Esri, Maxar, Earthstar Geographics, under Esri's terms of use.
 - Province outlines: geoBoundaries / OCHA, CC BY 3.0 IGO.
 - Commune outlines (`docs/data/communes.json`, `data/raw/adm2_vnm_delta.geojson.gz`): OCHA COD-AB, CC BY-IGO.
 - Commune flood shares (`data/raw/floods.json`): computed from Vu et al. 2022 maps (Mendeley Data kpftzmsyyz v2), CC BY 4.0.

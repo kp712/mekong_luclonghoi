@@ -3,10 +3,10 @@
    - A commune's file (data/communes/) is saved when the farmer first picks it and kept across app versions.
    - App files and data are served from that saved copy at once and refreshed in the background, so a new version
      shows the next time the app is opened, with no prompt. The salt readings (data/salt_now.json) ask the network first.
-   - Map tiles (the saved Sóc Trăng tiles and the online imagery) are kept as the farmer views them, up to TILE_MAX.
+   - Map tiles (the satellite imagery) are kept as the farmer views them, up to TILE_MAX.
    - Anything else (place search, live weather) goes to the network as before.
    pipeline/test_build.py checks that PRECACHE lists every local file index.html loads, and that each one exists. */
-const CACHE = "mre-app-90", TILES = "mre-tiles-1", COMMUNES = "mre-communes-1", TILE_MAX = 1500;
+const CACHE = "mre-app-91", TILES = "mre-tiles-1", COMMUNES = "mre-communes-1", TILE_MAX = 1500;
 const PRECACHE = [
   "./",
   "app/app.js",
@@ -23,25 +23,19 @@ const PRECACHE = [
   "app/dash.css",
   "app/fonts/bricolage.woff2",
   "app/dash.js",
-  "app/districts.js",
-  "app/extra.js",
   "app/icons/icon-180.png",
   "app/icons/icon-192.png",
   "app/icons/icon-512.png",
   "app/leaflet.css",
   "app/load.js",
-  "app/map.js",
-  "app/nitrogen.js",
   "app/onboard.js",
   "app/picker.js",
   "app/saltmap.js",
   "app/rx.js",
   "app/season.js",
-  "app/side.js",
   "app/srcextra.js",
   "app/strings.js",
   "app/style.css",
-  "app/tiles.js",
   "data/communes.json",
   "data/oldnames.json",
   "data/provinces.json",
@@ -58,7 +52,7 @@ self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) 
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== TILES && k !== COMMUNES).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 
-const isTile = (u) => u.pathname.includes("/app/tiles/") || /arcgisonline\.com$/.test(u.hostname);
+const isTile = (u) => /arcgisonline\.com$/.test(u.hostname);
 const isApp = (u) => u.origin === self.location.origin;
 
 self.addEventListener("fetch", (e) => {

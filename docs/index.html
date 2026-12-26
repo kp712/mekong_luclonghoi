@@ -29,14 +29,6 @@
 </head>
 <body class="dv-on"><!-- dv-on from the first paint: the dashboard (dash.js) is the start screen -->
 <a class="skip-link" href="#" data-t="skipTo">Skip to content</a>
-<!-- Full-screen satellite map (map.js renders into #map) -->
-<div id="map" role="region" aria-label="Map of the Mekong Delta coast" data-al="mapRegion"></div>
-
-<!-- Visual overlay: a soft shade and vignette. Never takes clicks. -->
-<div id="fx" aria-hidden="true">
-  <i class="fx-shade"></i><i class="fx-vig"></i>
-</div>
-
 <!-- ============ Top bar ============ -->
 <header id="topbar">
   <a id="brand" href="#" aria-label="Mekong Rotation Explorer">
@@ -65,104 +57,11 @@
   </div>
 </header>
 
-<!-- ============ First screen ============ -->
-<section id="hero" aria-labelledby="heroH">
-  <p id="heroEyebrow" class="eyebrow" data-t="heroEyebrow">Mekong Delta coast · NASA Earth data</p>
-  <h2 id="heroH" data-t="heroH">Plan your next 12 months.</h2>
-  <p id="heroP" data-t="heroP">Rice, shrimp or upland crops, ranked for your area and your priorities, with NASA rain, heat and field-greenness data.</p>
-  <div class="hero-act">
-    <button type="button" id="heroCta" class="btn gold"><span data-t="heroCta">Choose your area on the map</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <a id="aboutLink" href="#about" data-t="aboutLink">About this app and the NASA data it uses</a>
-  </div>
-</section>
-
-<!-- Hover readout (position set by map/app via left/top) -->
-<div id="hoverCard" class="glass brk" role="status" aria-live="polite"></div>
-
-<!-- ============ Drawer (side panel / bottom sheet) ============ -->
-<aside id="drawer" class="glass" aria-labelledby="dTitle">
-  <div id="grab" aria-hidden="true"><i></i></div>
-  <header class="d-head">
-    <span id="dNum" aria-hidden="true">/01</span>
-    <div class="d-titles">
-      <p id="dSub" class="eyebrow"></p>
-      <h2 id="dTitle" data-t="navArea">Area</h2>
-    </div>
-    <button type="button" class="icon-btn" id="dClose" aria-label="Close" data-al="alClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </header>
-  <div class="d-prog" aria-hidden="true"><i></i><i></i><i></i></div>
-
-  <div class="d-body" tabindex="0" role="region" aria-labelledby="dTitle">
-    <section class="view on" id="v1" aria-label="Area" data-al="alArea">
-      <div id="areaHead"></div>
-      <details class="fold" data-fold="area" id="areaFold"><summary data-t="foldArea">See the area's numbers</summary>
-        <div class="seg" id="modeSeg" role="group" aria-label="Year" data-al="alYear">
-          <button type="button" data-mode="typical" aria-pressed="true" data-t="modeTypical">Typical year</button>
-          <button type="button" data-mode="elnino" aria-pressed="false" data-t="modeElnino">El Niño year</button>
-          <button type="button" data-mode="latest" aria-pressed="false" data-t="modeLatest">Latest 12 months</button>
-        </div>
-        <div id="year" class="box" aria-live="polite"><p class="eyebrow" data-t="yearEyebrow">Your area's typical year (average since Dec 2000)</p><p class="ph">12-month year box</p></div>
-        <div id="outlook" class="box"><p class="ph">El Niño outlook</p></div>
-        <ul id="areaFull" class="ylines"></ul>
-        <div id="areaMore"></div>
-        <div id="areaNasa"></div>
-        <p class="scale3" data-t="scale3"></p>
-      </details>
-    </section>
-
-    <section class="view" id="v3" aria-label="Rotations" data-al="alRot">
-      <p id="common" hidden></p>
-      <details class="fold" id="prio" data-fold="prio"><summary data-t="foldPrio">Change what matters to you</summary>
-        <div id="sliders" class="sliders"><p class="ph">4 priority sliders</p></div>
-        <div class="wf"></div>
-        <div class="limits">
-          <label class="tog"><input type="checkbox" id="noBrackish"><span data-t="c_brackish">I cannot use brackish water</span></label>
-        </div>
-        <div id="bestNow" class="box" aria-live="polite"><p class="ph">Best right now</p></div>
-      </details>
-      <div id="floodBox" class="limits" hidden><p id="floodTx"></p><label class="tog" id="dykedL"><input type="checkbox" id="dyked"><span data-t="dyked">My field is dyked (no floods)</span></label></div>
-      <div id="cards" class="cards"><p class="ph">Rotation cards</p></div>
-    </section>
-
-    <section class="view" id="v4" aria-label="12-month plan" data-pv="cal" data-al="alPlan12">
-      <p id="planFor" class="eyebrow"></p>
-      <div class="plan-tools">
-        <button type="button" class="btn" id="printPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/></svg><span data-t="printPlan">Print or save as PDF</span></button>
-        <button type="button" class="btn" id="sharePlan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="sharePlan">Share plan</span></button>
-        <button type="button" class="btn" id="readPlan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span id="readL" data-t="readPlan">Read aloud</span></button>
-        <span id="shareMsg" class="share-msg" role="status"></span>
-      </div>
-      <p id="planWarn" class="warn" hidden></p>
-      <details class="fold" data-fold="plan" id="planFold"><summary data-t="foldPlan">See the detailed calendar</summary>
-      <div class="seg" id="planView" role="group" aria-label="Plan view" data-al="alPlanView">
-        <button type="button" data-pv="cal" aria-pressed="true"><span data-t="calView">Calendar</span></button>
-        <button type="button" data-pv="list" aria-pressed="false"><span data-t="listView">List</span></button>
-      </div>
-      <div id="calendar" class="calendar"><p class="ph">Calendar</p></div>
-      <div class="pv-list"><div id="strip" class="strip"></div></div>
-      <div id="stripKey" class="strip-key"></div>
-      <div class="pv-list"><ol id="timeline" class="timeline"></ol></div>
-      <h3 class="eyebrow" data-t="planNeed">What you need for this plan</h3>
-      <div id="needs" class="needs"></div>
-      <p id="planSrc" class="src" hidden></p>
-      </details>
-      <p id="talk" class="talk" data-t="talk">Talk it over with your local agricultural extension officer before you change your rotation.</p>
-    </section>
-
-  </div>
-
-  <footer class="d-foot">
-    <button type="button" class="btn" id="dPrev"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-t="drawerPrev">Back</span></button>
-    <button type="button" class="btn gold" id="dNext"><span data-t="drawerNext">Next</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  </footer>
-</aside>
-
-<!-- ============ Dialog: plan popup, about, sources, field form ============ -->
+<!-- ============ Dialog: about, sources, field form ============ -->
 <dialog id="modal" aria-label="Details" data-al="dlgDetails">
   <button type="button" class="icon-btn" id="mClose" aria-label="Close" data-al="alClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="mBody">
-    <p class="eyebrow">Plan</p>
-    <p class="ph">Plan popup with score</p>
+    
   </div>
   <section id="aboutBox" class="m-part" aria-labelledby="aboutH" hidden>
     <h2 id="aboutH" data-t="aboutH">About this app</h2>
@@ -180,7 +79,7 @@
     <label><span data-t="fArea">Area</span><select id="fArea"></select></label>
     <label><span data-t="fNow">What you grow now</span><select id="fNow"></select></label>
     <label><span data-t="fSize">Size</span><input id="fSize" type="text" inputmode="decimal" autocomplete="off" placeholder="1,5"></label>
-    <div class="f-actions"><button type="submit" class="btn gold" data-t="fSave">Save</button><button type="button" class="btn" id="fTry" data-t="fTry">Just look, don't save</button><button type="button" class="btn" id="fCancel" data-t="fCancel">Cancel</button></div>
+    <div class="f-actions"><button type="submit" class="btn gold" data-t="fSave">Save</button><button type="button" class="btn" id="fCancel" data-t="fCancel">Cancel</button></div>
     <p class="f-note" data-t="fNote"></p>
   </form>
 </dialog>
@@ -194,18 +93,12 @@
 <script type="text/x-after-data" data-src="app/builder.js"></script>
 <script type="text/x-after-data" data-src="app/score.js"></script>
 <script type="text/x-after-data" data-src="app/ahead.js"></script>
-<script type="text/x-after-data" data-src="app/tiles.js"></script>
-<script type="text/x-after-data" data-src="app/districts.js"></script>
-<script type="text/x-after-data" data-src="app/nitrogen.js"></script>
 <script type="text/x-after-data" data-src="app/strings.js"></script>
 <script type="text/x-after-data" data-src="app/season.js"></script>
-<script type="text/x-after-data" data-src="app/map.js"></script>
 <script type="text/x-after-data" data-src="app/picker.js"></script>
 <script type="text/x-after-data" data-src="app/saltmap.js"></script>
 <script type="text/x-after-data" data-src="app/app.js"></script>
 <script type="text/x-after-data" data-src="app/rx.js"></script>
-<script type="text/x-after-data" data-src="app/extra.js"></script>
-<script type="text/x-after-data" data-src="app/side.js"></script>
 <script type="text/x-after-data" data-src="app/cost.js"></script>
 <script type="text/x-after-data" data-src="app/srcextra.js"></script>
 <script type="text/x-after-data" data-src="app/onboard.js"></script>

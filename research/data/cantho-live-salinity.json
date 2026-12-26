@@ -1,0 +1,116 @@
+{
+ "url": "https://quantrac.cantho.gov.vn/api/latest.php",
+ "fetched": "2026-12-27 05:46:07",
+ "salinity": [
+  {
+   "station_code": "HGi_SBLa_NUO001",
+   "station_name": "Trạm nước mặt Sông Ba Láng",
+   "address": "Trạm đặt trong khuôn viên Công an xã Thạnh Xuân, TP Cần Thơ",
+   "lat": "9.949250000000001",
+   "lng": "105.72163888888889",
+   "parameter_code": "DOMAN",
+   "value": "0.11",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:30:00"
+  },
+  {
+   "station_code": "HGi_SOTN_NUOSHA",
+   "station_name": "Trạm nước mặt Sông Hậu",
+   "address": "Trạm đặt tại Gần KCN Sông Hậu, xã Châu Thành, TP Cần Thơ",
+   "lat": "9.93925",
+   "lng": "105.88780555555556",
+   "parameter_code": "DOMAN",
+   "value": "0.18",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:30:00"
+  },
+  {
+   "station_code": "HGi_NgBa_NUO003",
+   "station_name": "Trạm nước mặt Sông Cái Côn",
+   "address": "Trạm đặt tại phường Ngã Bảy, TP Cần Thơ",
+   "lat": "9.812000000000001",
+   "lng": "105.82325",
+   "parameter_code": "DOMAN",
+   "value": "0.09",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:30:00"
+  },
+  {
+   "station_code": "HG_VIHA_NUO123",
+   "station_name": "Trạm nước mặt kênh Xáng Xà No",
+   "address": "Trạm đặt tại phường Vị Thanh, TP Cần Thơ",
+   "lat": "9.775472222222223",
+   "lng": "105.45736111111111",
+   "parameter_code": "DOMAN",
+   "value": "0.14",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:25:00"
+  },
+  {
+   "station_code": "HGi_LoMy_NUO001",
+   "station_name": "Trạm nước mặt Sông Cái Lớn",
+   "address": "Trạm đặt trong khuôn viên NH Chính sách phường Long Mỹ, TP Cần Thơ",
+   "lat": "9.68311111111111",
+   "lng": "105.57105555555555",
+   "parameter_code": "DOMAN",
+   "value": "0.13",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:25:00"
+  },
+  {
+   "station_code": "ST_TNMT_NUOCOC",
+   "station_name": "Trạm nước mặt Cổ Cò",
+   "address": "Trạm đặt phía trước trạm cấp nước xã Ngọc Tố, TP Cần Thơ",
+   "lat": "9.428305555555555",
+   "lng": "105.97166666666666",
+   "parameter_code": "SAL",
+   "value": "11.3",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:30:00"
+  },
+  {
+   "station_code": "ST_TNMT_NUOLOP",
+   "station_name": "Trạm nước mặt Long Phú",
+   "address": "Trạm đặt gần bến cầu tàu phà Đại Ngãi - Cù Lao Dung, xã Đại Ngãi, TP Cần Thơ",
+   "lat": "9.734388888888889",
+   "lng": "106.07394444444444",
+   "parameter_code": "SAL",
+   "value": "1.72",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:30:00"
+  },
+  {
+   "station_code": "ST_TNMT_NUOMYT",
+   "station_name": "Trạm nước mặt Mỹ Thanh",
+   "address": "Trạm đặt gần khu vực xóm chài ấp Mỹ Thanh, xã Vĩnh Hải, TP Cần Thơ",
+   "lat": "9.414444444444445",
+   "lng": "106.16283333333334",
+   "parameter_code": "SAL",
+   "value": "15.49",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:30:00"
+  },
+  {
+   "station_code": "ST_TNMT_NUOSDI",
+   "station_name": "Trạm nước mặt Sông Đinh",
+   "address": "Trạm đặt gần ngã tư sông Đinh - sông Maspero, phường Phú Lợi, TP Cần Thơ",
+   "lat": "9.604555555555555",
+   "lng": "106.02269444444444",
+   "parameter_code": "SAL",
+   "value": "0.62",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:30:00"
+  },
+  {
+   "station_code": "CT_NNMT_NUO304",
+   "station_name": "Trạm nước mặt kênh 30/4",
+   "address": "Thuận Hòa, Cần Thơ, Vietnam",
+   "lat": "10.04520000",
+   "lng": "105.74690000",
+   "parameter_code": "DOMAN",
+   "value": "0.31",
+   "unit": "g/L",
+   "measured_at": "2026-12-27 05:30:00"
+  }
+ ]
+}

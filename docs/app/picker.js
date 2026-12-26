@@ -3,7 +3,7 @@
    Data, loaded on first use: data/communes.json (names and outlines), data/provinces.json and data/oldnames.json (names from
    before July 2025). The map lies over satellite imagery when there is a connection. 
    The salt map (saltmap.js) opens the same map with its colours and a commune's figures.
-   Globals used: SiteData, Areas, App, Prefs, esc, L (Leaflet; without it the map stays hidden). */
+   Globals used: SiteData, Areas, Prefs, esc, L (Leaflet; without it the map stays hidden). */
 const Picker = (() => {
   const T = {
     h: ["Pick your commune", "Chọn xã của bạn"], loc: ["Use my location", "Dùng vị trí của tôi"], find: ["Commune name, new or old", "Tên xã, phường (mới hoặc cũ)"],
@@ -195,7 +195,7 @@ const Picker = (() => {
 
   function take(id) {
     const d = dlg; msg(t("wait"));
-    Areas.pick(id).then(() => { if (dlg !== d) return; d.close(); (done || App.choose)(id); }, () => { if (dlg === d) msg(t("fail")); });
+    Areas.pick(id).then(() => { if (dlg !== d) return; d.close(); done(id); }, () => { if (dlg === d) msg(t("fail")); });
   }
   function locate() {
     if (!navigator.geolocation) { msg(t("noloc")); return; }
@@ -249,5 +249,5 @@ const Picker = (() => {
     d.showModal();
     load().then(() => { if (dlg !== d) return; if (mode) { showMap(); return; } if (id && D.byId[id]) { from = "map"; confirm(D.byId[id], true); } else if (el("input").value) results(); }, () => msg(t("fail")));
   }
-  return { open, at, load, find, button: () => `<button type="button" class="pick-btn" data-picker>${esc(t("h"))}</button>` };
+  return { open, load, find };
 })();

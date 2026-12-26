@@ -952,23 +952,12 @@ def test_area():
 
 
 def test_no_orphans():
-    """data/raw and the offline tiles hold only what the app's area needs (sites.points(), sites.json bounds)."""
-    import math
+    """data/raw holds only what the app's area needs (sites.points())."""
     import sites
     ids = {p["id"] for p in sites.points()}
     per_point = [f for f in build.RAW.iterdir() if re.match(r"(era5|soil|ndvi|hls)_", f.name)]
     assert not [f.name for f in per_point if f.name.split("_", 1)[1].split(".")[0] not in ids]
     assert set(json.loads((build.RAW / "chirps.json").read_text(encoding="utf-8"))) == ids
-    js = (build.ROOT / "docs" / "app" / "tiles.js").read_text(encoding="utf-8")
-    tiles = json.loads(js[js.index("{"):js.rindex("}") + 1])
-    base = build.ROOT / "docs" / tiles["path"] / "sat"
-    on_disk = {str(f.relative_to(base).with_suffix("")) for f in base.rglob("*.jpg")}
-    assert set(tiles["sat"]) == on_disk
-    box = json.loads(build.OUT.read_text(encoding="utf-8"))["bounds"]
-    lat = lambda y, n: math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
-    for t in tiles["sat"]:
-        z, x, y = map(int, t.split("/")); n = 2 ** z
-        assert x / n * 360 - 180 < box["e"] and (x + 1) / n * 360 - 180 > box["w"] and lat(y + 1, n) < box["n"] and lat(y, n) > box["s"], t
 
 
 def test_communes():
@@ -1152,7 +1141,7 @@ def test_outlines():
 
 
 def test_pin_districts():
-    """Every pin has its pre-2025 district outline in docs/app/districts.js (the planner map draws it) and sits inside it."""
+    """Every pin has its pre-2025 district outline in docs/app/districts.js (match_salt.py reads them; the app does not load them) and sits inside it."""
     import add_district
     import sites
     body = (build.ROOT / "docs" / "app" / "districts.js").read_text(encoding="utf-8").split("const DISTRICTS = ", 1)[1]
@@ -1592,7 +1581,7 @@ def test_fert_labels():
 
 
 def test_season_slots_match():
-    """The planner (app.js) and the dashboard (dash.js) hold one season order per rotation, and it is the one the calendar uses."""
+    """The field form (app.js) and the dashboard (dash.js) hold one season order per rotation, and it is the one the calendar uses."""
     pat = re.compile(r"SEAS_OF = \{(.*?)\};", re.S)
     a, d = ({k: re.findall(r'"(.)"', v) for k, v in re.findall(r"(\w+): \[(.*?)\]", pat.search((build.ROOT / "docs" / "app" / f).read_text(encoding="utf-8")).group(1))} for f in ("app.js", "dash.js"))
     assert a == d, (a, d)
