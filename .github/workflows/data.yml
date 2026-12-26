@@ -1,5 +1,6 @@
-# Twice a month: fetch new data, rebuild, test; if the data changed and the tests pass, open a PR and merge it.
-# Daily from December to May: the same, but only for salt (KTTV bulletin, irrigation institutes' samples, Tiền Giang company's report). A failed KTTV fetch fails that run.
+# Twice a month: fetch new data, rebuild; if the data changed, open a PR, run the same checks a pull request gets (ci.yml), and merge it
+# when they pass. A failed check leaves the PR open. A failed fetch keeps the old data and turns the run red at the end.
+# Daily from December to May: the same, but only for salt (KTTV bulletin, irrigation institutes' samples, Tiền Giang company's report).
 # Needs (repository settings): Actions > General > "Allow GitHub Actions to create and approve pull requests", and the
 # secrets EARTHDATA_USERNAME / EARTHDATA_PASSWORD for HLS-VI and IMERG (without them those two are skipped).
 # A fetcher that fails writes nothing (each one is built that way), so its data stays as it was; the PR lists it.
@@ -17,6 +18,9 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    outputs:
+      branch: ${{ steps.pr.outputs.branch }}
+      failed: ${{ steps.pr.outputs.failed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,8 +35,8 @@ jobs:
         run: |
           touch failed.txt
           if [ "$SALT_ONLY" = true ]; then
-            python3 pipeline/fetch_salinity_vietnam.py || exit 1
-            # the institute's site failing must not hold back the KTTV bulletin
+            # one source failing must not hold back the others
+            python3 pipeline/fetch_salinity_vietnam.py || { echo "::warning::fetch_salinity_vietnam failed"; echo fetch_salinity_vietnam >> failed.txt; }
             python3 pipeline/fetch_institute.py || { echo "::warning::fetch_institute failed"; echo fetch_institute >> failed.txt; }
             python3 pipeline/fetch_siwrp.py || { echo "::warning::fetch_siwrp failed"; echo fetch_siwrp >> failed.txt; }
             python3 pipeline/fetch_tiengiang.py || { echo "::warning::fetch_tiengiang failed"; echo fetch_tiengiang >> failed.txt; }
@@ -43,11 +47,12 @@ jobs:
           for f in fetch_chirps fetch_era5 fetch_enso fetch_salinity_vietnam fetch_institute fetch_siwrp fetch_tiengiang fetch_camau fetch_seasonal fetch_prices fetch_fx; do run "$f"; done
           if [ -n "$EARTHDATA_USERNAME" ]; then run fetch_hlsvi; run fetch_gpm; else echo "no Earthdata secrets: HLS-VI and IMERG skipped" >> failed.txt; fi
       - run: python3 pipeline/build.py
-      - run: python3 pipeline/test_build.py
-      - name: PR and merge if the data changed
+      - name: Open a PR if the data changed
+        id: pr
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if grep -qv skipped failed.txt; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
           git add -A data/raw docs/data docs/app/builder.js
           if git diff --cached --quiet; then echo "no data change"; exit 0; fi
           b="data/$(date -u +%Y-%m-%d)-$GITHUB_RUN_ID"
@@ -56,7 +61,29 @@ jobs:
           git switch -c "$b"
           git commit -q -m "Data refresh $(date -u +%Y-%m-%d)"
           git push -q origin "$b"
-          { echo "Automatic data refresh. Tests passed."; echo; git diff --stat HEAD~1 HEAD | tail -25;
+          { echo "Automatic data refresh. Merged once the checks in this run pass."; echo; git diff --stat HEAD~1 HEAD | tail -25;
             if [ -s failed.txt ]; then echo; echo "Not refreshed this run (old data kept):"; sed 's/^/- /' failed.txt; fi; } > body.md
           gh pr create --base main --head "$b" --title "Data refresh $(date -u +%Y-%m-%d)" --body-file body.md
-          gh pr merge "$b" --merge --delete-branch
+          echo "branch=$b" >> "$GITHUB_OUTPUT"
+  check:
+    needs: refresh
+    if: needs.refresh.outputs.branch
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.refresh.outputs.branch }}
+  merge:
+    needs: [refresh, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh pr merge "${{ needs.refresh.outputs.branch }}" --merge --delete-branch
+  report:
+    needs: refresh
+    if: needs.refresh.outputs.failed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "::error::Some sources were not refreshed; see the warnings in the refresh job."; exit 1

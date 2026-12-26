@@ -1216,13 +1216,24 @@ def station_at(name, dlat_km=0.0):
     return st["lat"] - dlat_km / 111.195, st["lon"]  # 1° of latitude = 6371 km x pi / 180 = 111.195 km
 
 
+@contextlib.contextmanager
+def seasons_to_2026():
+    """The hand-checked station figures below are for 1999-2026; the window itself rolls on each July."""
+    now, salinity.SALT_SEASONS = salinity.SALT_SEASONS, (1999, 2026)
+    try:
+        yield
+    finally:
+        salinity.SALT_SEASONS = now
+
+
 def test_salt_window():
-    assert salinity.SALT_SEASONS == (1999, 2026)
+    assert salinity.SALT_SEASONS[0] == 1999 and salinity.SALT_SEASONS[1] >= 2026
     assert salinity.salt_elnino(2024) and not salinity.salt_elnino(2025) and not salinity.salt_elnino(2026)
     assert salinity.salt_elnino(2016) and not salinity.salt_elnino(2017)  # straight from roni.txt, not limited to PERIOD
     # Trần Đề, checked by hand against salinity_stations.json (1999-2025) and roni.txt: El Niño (Dec-Feb RONI >= 0.5) dry seasons in 1999-2026 are 2003, 2005, 2007, 2010, 2015, 2016, 2019, 2024
-    assert salinity.station_salt(salinity.DATA, "tran_de", False) == (24.5, 1999, 2025, 19)
-    assert salinity.station_salt(salinity.DATA, "tran_de", True) == (27.0, 2003, 2024, 8)
+    with seasons_to_2026():
+        assert salinity.station_salt(salinity.DATA, "tran_de", False) == (24.5, 1999, 2025, 19)
+        assert salinity.station_salt(salinity.DATA, "tran_de", True) == (27.0, 2003, 2024, 8)
     s = {x["id"]: x for x in json.loads((build.ROOT / "docs/data/sites.json").read_text(encoding="utf-8"))["sites"]}
     assert s["nga_nam"]["salinity"]["level"] == "low" and s["nga_nam"]["elnino"]["salinity"]["level"] == "low"
 
@@ -1292,25 +1303,27 @@ def test_kttv_nearest():
 
 
 def test_kttv_salt_months():
-    b = kttv_raw()
-    def seasons(name, m):
-        return {d[:4] for d, v in b.items() if salinity.in_salt_seasons(d[:4]) and int(d[5:7]) == m and v["readings"].get(name, 0) >= salinity.SALT_MED}  # a new year's bulletins must not move it
-    assert len(seasons("Long Phú", 3)) >= 2 and len(seasons("Long Phú", 1)) == 1  # the data this test relies on
-    t, e = point_salinity(*station_at("Long Phú"))
-    assert 3 in t["months"] and 1 in t["months"] and t["months"] == e["months"]  # January: one bulletin season, two more in Open Development's file
-    assert len(seasons("Sóc Trăng", 5)) == 1 and 5 not in point_salinity(*station_at("Sóc Trăng"))[0]["months"]
+    with seasons_to_2026():
+        b = kttv_raw()
+        def seasons(name, m):
+            return {d[:4] for d, v in b.items() if salinity.in_salt_seasons(d[:4]) and int(d[5:7]) == m and v["readings"].get(name, 0) >= salinity.SALT_MED}  # a new year's bulletins must not move it
+        assert len(seasons("Long Phú", 3)) >= 2 and len(seasons("Long Phú", 1)) == 1  # the data this test relies on
+        t, e = point_salinity(*station_at("Long Phú"))
+        assert 3 in t["months"] and 1 in t["months"] and t["months"] == e["months"]  # January: one bulletin season, two more in Open Development's file
+        assert len(seasons("Sóc Trăng", 5)) == 1 and 5 not in point_salinity(*station_at("Sóc Trăng"))[0]["months"]
 
 
 def test_kttv_partial_label():
-    t, e = point_salinity(*station_at("An Ninh"))
-    assert t["partial"] and e["partial"]  # 2026 (typical) and 2024 (El Niño) have no February bulletin
-    for s in (t, e):
-        assert "may miss an earlier peak" in s["note"]["en"] and "An Ninh" in s["note"]["en"] and "‰" in s["note"]["vi"]
-    assert "one" in e["note"]["en"] and "duy nhất" in e["note"]["vi"]  # the El Niño view rests on 2024 alone
-    assert e["station_ppt"] == 19.8 and t["station_ppt"] == round((18.6 + 22.4 + 16.5 + 17.7) / 4, 1)  # 2021-22 from Open Development, 2025-26 from the bulletins
-    assert not point_salinity(*station_at("Trần Đề"))[0]["partial"]
-    sm = build.summary({"rain_mm": [100] * 12, "et0_mm": [120] * 12}, None, t)[1]
-    assert "An Ninh" in sm["en"] and f"{build.km_text(t['km'])} km" in sm["en"] and "may miss an earlier peak" in sm["en"] and "An Ninh" in sm["vi"]
+    with seasons_to_2026():
+        t, e = point_salinity(*station_at("An Ninh"))
+        assert t["partial"] and e["partial"]  # 2026 (typical) and 2024 (El Niño) have no February bulletin
+        for s in (t, e):
+            assert "may miss an earlier peak" in s["note"]["en"] and "An Ninh" in s["note"]["en"] and "‰" in s["note"]["vi"]
+        assert "one" in e["note"]["en"] and "duy nhất" in e["note"]["vi"]  # the El Niño view rests on 2024 alone
+        assert e["station_ppt"] == 19.8 and t["station_ppt"] == round((18.6 + 22.4 + 16.5 + 17.7) / 4, 1)  # 2021-22 from Open Development, 2025-26 from the bulletins
+        assert not point_salinity(*station_at("Trần Đề"))[0]["partial"]
+        sm = build.summary({"rain_mm": [100] * 12, "et0_mm": [120] * 12}, None, t)[1]
+        assert "An Ninh" in sm["en"] and f"{build.km_text(t['km'])} km" in sm["en"] and "may miss an earlier peak" in sm["en"] and "An Ninh" in sm["vi"]
 
 
 def test_province_average_salt():
@@ -1602,6 +1615,7 @@ def test_salt_card_js():
     S.sites.push({ id: "lent", water: { station: "Trần Đề", en: "Hậu River", vi: "sông Hậu", km: 12, borrowed: true }, salinity: {} });
     S.sites.push({ ...S.sites.at(-1), id: "lent2" });
     J.stations = { "Trần Đề": { max: 20, next: 21 } };
+    J.week = { issued: "2027-04-01", from: "2027-04-02", to: "2027-04-08", url: "w", areas: { wk: { ppt: 2, vi: "xã thử", en: "test commune", at: "Test", km: 0 } } };
     J.samples.nga_nam = { by: "kg", keep: true, en: "a survey point", vi: "một điểm khảo sát", km: 3, from: "2020-03-01", to: "2020-03-31", ppt: 0.5, url: "k" };
     J.paper = { tran_de: { by: "paper", en: "Point", vi: "điểm", km: 2, from: "2026-01-15", to: "2026-01-15", ppt: 3.1, url: "p" } };
     J.samples.ox = { by: "siwrp", en: "sampling point at X", vi: "điểm lấy mẫu X", km: 4, from: "2027-02-05", to: "2027-02-05", ppt: 0.2, url: "s" };
@@ -1611,7 +1625,8 @@ def test_salt_card_js():
     console.log(JSON.stringify({ on: at("tran_de", 2027, 2, 11), aged: at("tran_de", 2027, 2, 12), last: at("tran_de", 2027, 3, 6), old: at("tran_de", 2027, 3, 7), summer: at("tran_de", 2027, 7, 1),
       none: at("nga_nam", 2027, 2, 12), gap: at("long_phu", 2027, 2, 12), prov: at("ba_tri", 2027, 3, 30), provOld: at("ba_tri", 2027, 3, 31), provOther: at("tran_de", 2027, 3, 30),
       sample: at("vinh_loi", 2027, 2, 11), sampleAged: at("vinh_loi", 2027, 2, 12), sampleLast: at("vinh_loi", 2027, 3, 6), sampleGone: at("vinh_loi", 2027, 3, 7), sampleEarly: at("vinh_loi", 2027, 2, 3), sampleRiver: at("gia_rai", 2027, 3, 7),
-      lent: at("lent", 2027, 2, 11), lentOnly: at("lent2", 2027, 2, 11), olderSummer: at("nga_nam", 2027, 7, 1), ox: at("ox", 2027, 2, 12), oxGone: at("ox", 2027, 3, 12) }));
+      lent: at("lent", 2027, 2, 11), lentOnly: at("lent2", 2027, 2, 11), olderSummer: at("nga_nam", 2027, 7, 1),
+      wkOn: at("wk", 2027, 4, 8), wkGone: at("wk", 2027, 4, 9), wkLong: at("wk", 2027, 4, 23), ox: at("ox", 2027, 2, 12), oxGone: at("ox", 2027, 3, 12) }));
     """
     r = node_eval(js)
     on = r["on"]
@@ -1626,6 +1641,9 @@ def test_salt_card_js():
     aged = r["aged"]
     assert aged["state"] == "on" and aged["v"] == 4.5 and len(aged["rows"]) == 2 and aged["older"][0]["text"]["en"].startswith("Older sample: 6.0‰") and "6.0‰" not in aged["share"]["en"], aged
     assert "No current" not in s["note"]["en"] and r["sampleRiver"]["note"]["en"].startswith("No current official salt bulletin."), r  # only where a river station is matched too
+    # a weekly forecast that has run out says so for 14 days, over whatever the card would say anyway
+    assert r["wkOn"]["v"] == 2 and r["wkGone"]["note"]["en"].startswith("The weekly forecast by the Southern Institute of Water Resources Research ran to 8 Apr 2027") and "v" not in r["wkGone"], r["wkGone"]
+    assert "ran to" not in r["wkLong"]["note"]["en"], r["wkLong"]
     assert on["state"] == "on" and on["v"] == 6 and on["province"] and r["last"]["state"] == "on", r
     assert on["title"]["en"] == "Trần Đề station, Hậu River, 11.6 km away" and on["title"]["vi"] == "Trạm Trần Đề, sông Hậu, cách 11,6 km"
     assert [(x["k"]["en"], x["v"]["en"]) for x in on["rows"]] == [("Highest, 1–10 Feb", "3.2‰"), ("Forecast, 11–20 Feb", "4.5‰"), ("Measured at Test sluice, 2.0 km away, 2–4 Feb", "6.0‰")]

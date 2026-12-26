@@ -134,8 +134,13 @@ const Ahead = (() => {
   /* The institute's weekly forecast (J.week, communes with no station): where no current reading speaks, it sets the level from its issue date to its last day. Older readings stay under it. */
   function week(id, today, card) {
     const J = typeof SALT_NOW !== "undefined" && SALT_NOW, W = J && J.week, a = W && W.areas[id], t = utc(today);
-    if (!a || (card && card.state === "on") || t < Date.parse(W.issued) || t > Date.parse(W.to)) return card;
+    if (!a || (card && card.state === "on") || t < Date.parse(W.issued)) return card;
     const name = "Viện Khoa học Thủy lợi Miền Nam", en = "Southern Institute of Water Resources Research";
+    if (t > Date.parse(W.to)) {  // say the forecast ran out, so its going does not read as "no more salt"
+      if (t - Date.parse(W.to) > STALE_DAYS * 864e5) return card;
+      const gone = both((vi) => vi ? `Dự báo tuần của ${name} chỉ đến ngày ${day(W.to, true)}; ứng dụng chưa có bản mới.` : `The weekly forecast by the ${en} ran to ${day(W.to)}; the app has no newer one.`);
+      return { ...(card || { state: "old", province: provFor(J, id, t) }), note: both((vi) => [gone, card && card.note].filter(Boolean).map((x) => x[vi ? "vi" : "en"]).join(" ")) };
+    }
     const title = both((vi) => { const n = vi ? a.vi : a.en, at = !a.km ? (vi ? `điểm dự báo tại ${a.at}` : `forecast point in ${a.at}`)
       : vi ? `điểm dự báo ở ${a.at}, trung tâm nơi này cách khoảng ${num(a.km, true)} km` : `forecast point in ${a.at}, whose centre is about ${num(a.km)} km away`;
       return `${n[0].toUpperCase()}${n.slice(1)}, ${at}`; });

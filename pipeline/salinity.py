@@ -20,8 +20,9 @@ from text import km_text, line, vi_num
 
 RAW = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw"
 SALT_HIGH, SALT_MED = 15, 4  # ‰ cut-offs of the salinity level rule (see salinity.json _readme)
-# Salinity has its own window: dry seasons by the year they end, 1999-2026: the Sóc Trăng table starts in 1999, two open series (Mendeley, GFZ) give 1999-2016 for 3 KTTV stations, one paper's charts (digitised) give 1999-2018 for 4 more, and the KTTV bulletins (2024-2026) end it.
-SALT_SEASONS = (1999, 2026)
+# Salinity has its own window: dry seasons by the year they end, 1999 to the newest one that is over (SALT_SEASONS below): the Sóc Trăng table starts in 1999, two open series (Mendeley, GFZ) give 1999-2016 for 3 KTTV stations, one paper's charts (digitised) give 1999-2018 for 4 more, and the KTTV bulletins (2024-2026) end it.
+# A season is over once roni.txt has its Apr-Jun row, which NOAA publishes in early July: until then its peaks may be still to come.
+SALT_SEASONS = (1999, max(int(r.split()[1]) for r in (RAW / "roni.txt").read_text(encoding="utf-8").splitlines() if r.startswith("AMJ")))
 SALT_KM = 25  # a province point takes its nearest KTTV station's salinity only this close (km, team rule); else no estimate
 SALT_EST_KM = 50  # from SALT_KM to here a point takes its nearest station's salinity as a Low-confidence estimate (far_km), 6 Dec 2026 (Ken)
 # kttv_stations.json "from" of stations with short windows, not seasons. odv_only: Đồng Tâm and Xẻo Rô have only the 2021-22 file (January-March);
