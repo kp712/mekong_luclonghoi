@@ -993,14 +993,6 @@ def test_communes():
         assert sum(make_outlines.inside(s["lon"], s["lat"], r) for r in rings.values()) == 1, s["id"]
 
 
-def test_basemap():
-    """docs/data/basemap.json (pipeline/make_basemap.py): the rivers under the commune picker's map."""
-    data = json.loads((build.ROOT / "docs" / "data" / "basemap.json").read_text(encoding="utf-8"))
-    assert "OpenStreetMap" in data["src"]["title"]
-    assert len(data["rivers"]) > 500
-    assert all(len(l) > 1 and all(103.1 <= x <= 107.2 and 8.3 <= y <= 11.3 for x, y in l) for l in data["rivers"])
-
-
 def test_oldnames():
     """docs/data/oldnames.json (pipeline/make_oldnames.py): pre-July-2025 names of the Delta communes."""
     data = json.loads((build.ROOT / "docs" / "data" / "oldnames.json").read_text(encoding="utf-8"))

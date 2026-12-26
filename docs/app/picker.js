@@ -1,7 +1,7 @@
 /* picker.js: pick a commune, three ways: the phone's location, a name (new or old, no accents needed) or a map of commune
    borders and rivers. Every way ends on the same screen: the commune, and one button to take it.
-   Data, loaded on first use: data/communes.json (names and outlines), data/provinces.json, data/oldnames.json (names from
-   before July 2025) and, only for the map, data/basemap.json. The Delta map's search (vn.js) uses find() too.
+   Data, loaded on first use: data/communes.json (names and outlines), data/provinces.json and data/oldnames.json (names from
+   before July 2025). The map lies over satellite imagery when there is a connection. The Delta map's search (vn.js) uses find() too.
    Globals used: SiteData, Areas, App, Prefs, esc, L (Leaflet; without it the map stays hidden). */
 const Picker = (() => {
   const T = {
@@ -20,7 +20,7 @@ const Picker = (() => {
   const inside = (x, y, rings) => { let c = false; rings.forEach((r) => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } }); return c; };
   const flip = (line) => line.map(([x, y]) => [y, x]);   // the files hold [lon, lat], Leaflet takes [lat, lon]
 
-  let D = null, loading = null, base = null, dlg = null, map = null, layers = null, done = null, sel = null, here = null, from = "start";
+  let D = null, loading = null, dlg = null, map = null, layers = null, done = null, sel = null, here = null, from = "start";
 
   const load = () => loading || (loading = Promise.all(["communes", "provinces", "oldnames"].map((f) => SiteData.get(`data/${f}.json`))).then(([C, P, O]) => {
     const arc = (i) => (i >= 0 ? C.arcs[i] : C.arcs[~i].slice().reverse());
@@ -85,25 +85,23 @@ const Picker = (() => {
   }
 
   /* ---------- the map ---------- */
+  const SAT = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
   const PROV_ZOOM = 9.5;   // below this a tap zooms in; from here commune names show and a tap picks
   function ensureMap() {
     if (map || !window.L) return !!map;
     const css = getComputedStyle(dlg), v = (name) => css.getPropertyValue(name).trim();
     map = L.map(el(".pk-map"), { preferCanvas: true, minZoom: 7.5, maxZoom: 14, zoomSnap: .5, maxBounds: [[7.9, 102.4], [11.8, 107.9]] });
-    map.attributionControl.setPrefix(false).addAttribution("© OpenStreetMap contributors");
-    map.createPane("pkBase").style.zIndex = 350;
-    map.getPane("pkBase").style.pointerEvents = "none";
-    layers = { ink: v("--ink"), water: v("--water"), pick: v("--gold"), area: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map), sel: null, me: null, river: null, depth: null, near: L.layerGroup() };
-    /* zoomed out: province borders and rivers; close enough to pick: commune borders too */
-    L.polyline(D.edges.map(flip), { color: layers.ink, weight: 1.5, opacity: .7, interactive: false }).addTo(map);
-    L.polyline(D.arcs.map(flip), { color: layers.ink, weight: 1.25, opacity: .7, interactive: false }).addTo(layers.near);
+    map.attributionControl.setPrefix(false);
+    L.tileLayer(SAT, { attribution: "Imagery © Esri, Maxar, Earthstar Geographics", maxNativeZoom: 17 }).addTo(map);   // no connection: the dark background shows instead
+    layers = { pick: v("--gold"), area: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map), sel: null, me: null, near: L.layerGroup() };
+    /* white borders on a dark edge read over fields, water and the plain background alike */
+    const border = (lines, weight, to) => [["#000", weight + 2, .45], ["#fff", weight, .95]].forEach(([color, w, opacity]) => L.polyline(lines.map(flip), { color, weight: w, opacity, interactive: false }).addTo(to));
+    /* zoomed out: province borders; close enough to pick: commune borders too */
+    border(D.arcs, 1, layers.near);
+    border(D.edges, 2, map);
     map.fitBounds(D.main);
-    const depth = () => {
-      const near = map.getZoom() >= PROV_ZOOM;
-      if (near) layers.near.addTo(map); else layers.near.remove();
-      if (layers.river) layers.river.setStyle({ weight: near ? 4 : 1 });
-    };
-    layers.depth = depth; depth();
+    const depth = () => { if (map.getZoom() >= PROV_ZOOM) layers.near.addTo(map); else layers.near.remove(); };
+    depth();
     map.on("zoomend", depth);
     map.on("moveend", labels);
     map.on("click", (e) => {
@@ -111,13 +109,6 @@ const Picker = (() => {
       const c = D.list.find((x) => inside(e.latlng.lng, e.latlng.lat, x.rings));
       if (c) { from = "map"; confirm(c, false); }
     });
-    const m = map;
-    (base || (base = SiteData.get("data/basemap.json"))).then((B) => {
-      if (map !== m) return;
-      const renderer = L.canvas({ pane: "pkBase" });
-      layers.river = L.polyline(B.rivers.map(flip), { renderer, interactive: false, color: layers.water, weight: 4, opacity: .5 }).addTo(m);
-      layers.depth();
-    }).catch(() => { base = null; });   // no connection yet: the map still has borders and names
     return true;
   }
   /* names that fit without covering each other: the picked commune first, then the larger ones */
@@ -149,7 +140,7 @@ const Picker = (() => {
   }
   function mark(c) {
     if (layers.sel) { layers.sel.remove(); layers.sel = null; }
-    if (c) layers.sel = L.polygon(c.rings.map(flip), { color: layers.ink, weight: 4, fillColor: layers.pick, fillOpacity: .35, interactive: false }).addTo(map);
+    if (c) layers.sel = L.polygon(c.rings.map(flip), { color: layers.pick, weight: 4, fillColor: layers.pick, fillOpacity: .3, interactive: false }).addTo(map);
   }
   function showMe() {
     if (layers.me) layers.me.remove();
