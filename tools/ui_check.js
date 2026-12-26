@@ -521,6 +521,8 @@ const CHECKS = [
     await page.reload(); await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
     const said = async (where) => { const w = page.locator('.t-page .s-warn'); assert(await w.count() === 1 && (await w.innerText()).includes('22,0‰'), `no dated salty sample on ${where}`) };
     await said('Season'); await page.locator('.t-page [data-dv=compare]').click(); await page.waitForSelector('.cw-hd'); await said('Compare');
+    await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.s-word');
+    assert((await page.locator('.t-page .s-word').innerText()).includes('Từng đo thấy mặn'), 'Water still says no salt data above a salty sample');
   } },
   { name: 'crop-stands', async run({ page, url }) {
     // 26 Dec: the crop just tapped is this season's crop, so the plan must not say a season was missed because of it

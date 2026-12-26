@@ -40,7 +40,7 @@ const Dash = (() => {
       saltIn: (a, b) => `Thường mặn từ tháng ${a} đến khoảng tháng ${b}`, saltNow: (lv, m) => `Thường còn ${lv} đến khoảng tháng ${m}`, saltNone: "Chưa thấy mặn từ 4‰ ở ruộng này trong năm", stn: (n, km, low, lent) => `Trạm đo gần nhất: ${n}, cách ${km} km.${lent ? " Trạm mượn, không nằm trên nguồn nước của bạn nên độ tin cậy thấp." : low ? " Xa hơn 25 km nên độ tin cậy thấp." : ""}`,
       est: "Độ mặn là ước tính từ báo cáo trạm đo, không đo bằng vệ tinh. ‰ là gam muối trong một lít nước", 
       lvInland: "Chưa ghi nhận mặn", saltInland: "Chưa ghi nhận mặn vào xa đến đây trên sông; ở đây không có trạm đo.", sowLimit: "Sạ lúa: nước phải dưới 1‰.", sNow2: (v) => `Nước đo được ${v}. Lúa chỉ sạ khi dưới 1‰.`, youNow: "Bạn đo hôm nay", nextUsual: (m, v) => `${m} có thể mặn tới khoảng ${v}.`, upTo: (v) => `có thể tới ${v}`, lvNone: "Dưới 4‰", lvNoneS: "chưa biết ngọt hay hơi mặn: đo nước trước khi bơm", 
-      lv: { ngot: "Ngọt", lo: "Hơi mặn", man: "Mặn", unk: "Chưa có số liệu mặn" }, lvL: { ngot: "ngọt", lo: "hơi mặn", man: "mặn" },
+      lv: { ngot: "Ngọt", lo: "Hơi mặn", man: "Mặn", unk: "Chưa có số liệu mặn" }, lvSample: "Từng đo thấy mặn", lvL: { ngot: "ngọt", lo: "hơi mặn", man: "mặn" },
       lvD: { ngot: "dưới 1‰: lúa an toàn", lo: "1–2‰: lúa bắt đầu yếu", man: "trên 2‰: lúa giảm năng suất (FAO)", unk: "Chưa có trạm đo nào đại diện cho xã này: hãy đo nước trước khi bơm." },
       clash: (xs) => `Chú ý: lúa gặp nước mặn ở ${xs.join(", ")}. Đo độ mặn trước khi sạ hoặc lấy nước vào ruộng: lúa đang đứng thì đóng cống khi nước mặn, chưa sạ thì chờ mưa.`, 
 
@@ -87,7 +87,7 @@ const Dash = (() => {
       saltIn: (a, b) => `Usually salty from ${MLONG(a - 1)} to about ${MLONG(b - 1)}`, saltNow: (lv, m) => `Usually still ${lv} now, until about ${MLONG(m - 1)}`, saltNone: "No salt of 4‰ or more seen in this field all year", stn: (n, km, low, lent) => `Nearest salinity station: ${n}, ${km} km away.${lent ? " Borrowed: it is not on your water, so low confidence." : low ? " Over 25 km, so low confidence." : ""}`,
       est: "Salt is an estimate from station reports, not measured by satellite. ‰ means grams of salt per litre of water", 
       lvInland: "No salt reported", saltInland: "No salt reported this far up the river; there is no station here.", sowLimit: "Rice sowing needs water under 1‰.", sNow2: (v) => `Latest water reading ${v}. Sow rice only under 1‰.`, youNow: "Your reading today", nextUsual: (m, v) => `In ${m} it can reach about ${v}.`, upTo: (v) => `can reach ${v}`, lvNone: "Under 4‰", lvNoneS: "fresh or slightly salty is not known: measure before pumping", 
-      lv: { ngot: "Fresh", lo: "Brackish", man: "Salty", unk: "No salt data" }, lvL: { ngot: "fresh", lo: "brackish", man: "salty" },
+      lv: { ngot: "Fresh", lo: "Brackish", man: "Salty", unk: "No salt data" }, lvSample: "Salt was measured", lvL: { ngot: "fresh", lo: "brackish", man: "salty" },
       lvD: { ngot: "under 1‰: rice is safe", lo: "1–2‰: rice starts to suffer", man: "over 2‰: rice loses yield (FAO)", unk: "No station speaks for this commune: measure your water before pumping." },
       clash: (xs) => `Careful: crops meet salty water in ${xs.join(", ")}. Measure salt before sowing or letting water in: keep the sluice shut for a standing crop while it is salty, and wait for rain before sowing.`, 
 
@@ -486,7 +486,7 @@ const Dash = (() => {
   const saltFace = (id, nino) => {
     const w = waterNow(id, nino), next = fieldSalt(id, (CM + 1) % 12, nino), blank = w.cls === "none" || w.cls === "unk";
     const fig = waterFig(id, w);
-    return `<div class="s-face" data-face="${esc(id)}" data-nino="${nino ? 1 : ""}"><div class="s-row"><span class="s-drop" aria-hidden="true">${ic("drop", 46)}</span><div><b class="s-word">${esc(w.word)} <small>${fig}</small></b>
+    return `<div class="s-face" data-face="${esc(id)}" data-nino="${nino ? 1 : ""}"><div class="s-row"><span class="s-drop" aria-hidden="true">${ic("drop", 46)}</span><div><b class="s-word">${esc(w.lv === "unk" && saltySamples(id).length ? T("lvSample") : w.word)} <small>${fig}</small></b>
         ${blank ? "" : `<span class="s-light" aria-hidden="true"><i class="ngot"></i><i class="lo"></i><i class="man"></i></span>`}</div></div>
       ${w.by === "own" ? `<span class="s-sub"><b>${esc(T("youNow"))}</b></span>` : ""}<span class="s-sub s-limit"><b>${esc(T("sowLimit"))}</b></span>
       ${next > 0 && next > (w.v || 0) ? `<span class="s-sub">${esc(T("nextUsual")(MLONG((CM + 1) % 12), ppt(next)))}</span>` : ""}</div>`;
@@ -643,9 +643,9 @@ const Dash = (() => {
     return `<div class="s-card s-warn dv-planno">${ic("warn", 30)}<div><b>${esc(T("sNow2")(fig1(w.v) + "‰"))}</b></div></div>`;
   }
   /* no station here, so the plan knows no salt: a salty sample is said with its date, and the crop advice stays (Ken, 26 Dec 2026) */
+  const saltySamples = (id) => (noSalt(id) ? (((Ahead.now(id) || {}).older) || []).filter((o) => !o.stale && o.ppt >= 1) : []);
   function sampleWarn(f) {
-    if (!noSalt(f.site)) return "";
-    const n = Ahead.now(f.site), older = ((n && n.older) || []).filter((o) => !o.stale && o.ppt >= 1);
+    const older = saltySamples(f.site);
     return older.length ? `<div class="s-card s-warn dv-planno">${ic("warn", 30)}<div>${olderLines({ older })}</div></div>` : "";
   }
   /* ---------- Season: the 12 months as a path, done / you are here / coming ---------- */
