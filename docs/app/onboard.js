@@ -1,5 +1,5 @@
 /* onboard.js: the guided tour. It never starts by itself: Settings > Guided tour replays it.
-   Part 1 (home pages): the four tabs and the date bar. Part 2 (the plan panel): steps, full screen, next button. */
+   Three cards: what to do first, the water check, the bottom buttons. */
 const Onboard = (() => {
   const $ = (s) => document.querySelector(s);
   const lang = () => Prefs.lang;
@@ -9,20 +9,12 @@ const Onboard = (() => {
   const ICON = {
     hi: '<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 14a1.6 1.6 0 0 1 2.6-1.8L7 12.5"/>',
     pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
-    cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
-    steps: '<path d="M4 18h4v-4h4v-4h4V6h4"/>',
-    next: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-    full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'
+    drop: '<path d="M12 3.5c3.5 4.2 6 7.6 6 10.5a6 6 0 0 1-12 0c0-2.9 2.5-6.3 6-10.5Z"/>'
   };
-  const P1 = [
-    { t: { vi: "Chào bà con!", en: "Welcome!" }, d: { vi: "Chỉ 3 bước: chọn xã, so sánh các cách trồng, rồi xem kế hoạch 12 tháng. Hướng dẫn này mất chưa đến 1 phút.", en: "Just 3 steps: pick your area, compare rotations, then read your 12-month plan. This guide takes under a minute." }, i: "hi" },
+  const STEPS = [
+    { t: { vi: "Chào bà con!", en: "Welcome!" }, d: { vi: "Chọn xã, rồi cho biết ruộng đang có gì. Ứng dụng sẽ cho biết nước ở xã bạn, việc cần làm và 12 tháng tới.", en: "Pick your commune and say what is in your field. The app then shows your water, your jobs and your next 12 months." }, i: "hi" },
+    { t: { vi: "Đo nước của bạn", en: "Check your own water" }, d: { vi: "Ở trang Nước, bạn có thể nhập số đo độ mặn hôm nay. Ứng dụng sẽ nói số đó có sạ lúa được không.", en: "On Water, type today's salt reading from your own water. The app tells you if rice can be sown with it." }, i: "drop" },
     { sel: ["#dvNav"], t: { vi: "Ba nút phía dưới", en: "The three buttons below" }, d: { vi: "Nước: nước ruộng và việc cần làm. Mùa vụ: lịch 12 tháng, so sánh cách trồng. Khác: ruộng, bản đồ, cài đặt.", en: "Water: your water and what to do. Season: your 12 months and other ways to grow. More: fields, the map, settings." }, i: "pin" }
-  ];
-  const P2 = [
-    { sel: [".d-head"], t: { vi: "Đi từng bước", en: "One step at a time" }, d: { vi: "Thanh màu cho biết bạn đang ở bước nào: xã, các cách trồng, rồi lịch 12 tháng.", en: "The bars show which step you are on: area, rotations, then your 12-month plan." }, i: "steps" },
-    { sel: ["#dFull"], t: { vi: "Xem to hơn", en: "See it bigger" }, d: { vi: "Chạm vào đây để mở toàn màn hình cho dễ đọc. Chạm lại để thu nhỏ.", en: "Tap here to fill the screen so it is easier to read. Tap again to go back." }, i: "full" },
-    { sel: ["#dNext", ".d-foot"], t: { vi: "Bước tiếp theo", en: "Next step" }, d: { vi: "Khi xong mỗi bước, chạm nút này để đi tiếp.", en: "When a step is done, tap this button to go on." }, i: "next" }
   ];
   let list = [], i = 0, root = null, lastFocus = null;
 
@@ -89,9 +81,9 @@ const Onboard = (() => {
       if (!e.target.closest || !e.target.closest("#tourBtn, [data-tour]")) return;
       e.preventDefault(); e.stopPropagation();
       const g = $("#gearBtn"); if (g && g.getAttribute("aria-expanded") === "true") g.click();
-      setTimeout(() => start(document.body.classList.contains("drawer-open") ? P2 : P1), 150);
+      setTimeout(() => start(STEPS), 150);
     }, true);
   }
   if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(watch); else watch();
-  return { start: (part) => start(part === 2 ? P2 : P1), running };
+  return { start: () => start(STEPS), running };
 })();

@@ -51,6 +51,23 @@ const CHECKS = [
     await compare(page); await fits('Compare');
     await toMore(page, 'fields'); await fits('My fields');
   } },
+  { name: 'back', async run({ page, url }) {   // the phone's Back closes the picker and Settings instead of leaving the app
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await page.waitForSelector('#picker[open]'); await page.waitForTimeout(300);
+    await page.goBack(); await page.waitForSelector('#picker', { state: 'detached' });
+    assert(page.url().startsWith(url), 'Back left the app from the picker');
+    await addField(page, url); await toMore(page, 'settings'); await page.waitForSelector('#setPanel.open'); await page.waitForTimeout(300);
+    await page.goBack(); await page.waitForSelector('#setPanel.open', { state: 'detached' });
+  } },
+  { name: 'edit-commune', async run({ page, url }) {   // moving a field renames the app's own name and keeps the chosen plan
+    await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
+    const before = await page.evaluate(() => { const f = Farm.st.fields.at(-1); f.rot = 'rice_upland'; Farm.save(); Dash.render(); return f.name; });
+    await editForm(page);
+    const to = await page.evaluate(async (id) => { await Areas.resolve(id); const s = document.querySelector('#fArea'), c = (SITES_JSON.moved || {})[id] || id;
+      s.insertAdjacentHTML('beforeend', `<option value="${c}">x</option>`); s.value = c; return c; }, AREAS[2]);
+    await page.locator('#fieldForm [type=submit]').click();
+    const f = await page.evaluate(() => Farm.st.fields.at(-1));
+    assert(f.site === to && f.name !== before && f.rot === 'rice_upland', JSON.stringify({ before, to, name: f.name, site: f.site, rot: f.rot }));
+  } },
   { name: 'season-print', async run({ page, url }) {   // Season opens the printed 12-month plan
     await addField(page, url); await page.locator('[data-dvnav=season]').click(); await page.locator('.t-page [data-dv=paper]').click();
     await page.waitForSelector('#dvSheet .paper-frame', { state: 'attached', timeout: 10000 });
@@ -881,7 +898,7 @@ const CHECKS = [
     await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: {} }));
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page);
     const jobs = await page.locator('.t-page .t-todo').innerText();
-    assert(!jobs.includes('Nước đang mặn') && jobs.includes('Tháng này thường mặn'), 'the usual figure is told as today\'s water: ' + jobs);
+    assert(!jobs.includes('Nước đang mặn') && /Tháng này thường mặn|Tháng nước mặn/.test(jobs), 'the usual figure is told as today\'s water: ' + jobs);
   } },
   { name: 'hardening', async run({ page, url }) {   // audit 24 Dec 36, 37: a content policy nothing breaks, broken saved data starts fresh, an icon, a pull down closes a sheet
     await page.addInitScript(() => { window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI)); });
