@@ -304,9 +304,9 @@ const Dash = (() => {
     return parts.map((x) => `<p class="a-mut">${esc(one(x))}</p>`).join("") + (rest.length ? `<details class="fold"${Folds.attrs("ahead")}><summary>${esc(T("aheadHow"))}</summary>${rest.map((x) => `<p class="a-mut">${esc(L(x))}</p>`).join("")}</details>` : "") };
   const aheadSrc = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f); return [...new Set([(sf || sn) && "KTTV", ...sa.map((x) => x.src), ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean))].join(" · ") };
   Object.assign(W.vi, { sgSaltUsual: "Tháng này thường mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltNow: "Nước đang mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltSoon: (m) => `Mặn có thể về từ tháng ${m}: trữ đủ nước ngọt dùng khoảng 15 ngày trong ao, kênh, bồn.`,
-    sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", cropQ: "Ruộng đang trồng gì?", cropLater: "Diện tích và các vụ khác hỏi sau, khi cần.", fldSaved: "Đã lưu ruộng. Sửa ở Khác, Ruộng của tôi.", cwUnit: "Tiền vốn và tiền lời, triệu đồng cho 1 ha, mỗi năm.", mapSalt: (m) => `Mặn ${m.toLowerCase()}:`, mapUsual: "(thường gặp)", mapLatest: "(số mới nhất)", cwMine: "Cách bạn đang làm", cwProfit: "Tiền lời", cwCost: "Tiền vốn", cwSalt: "Cây gặp mặn", cwN: (n) => `${n} tháng`, cwWhy: "Vì sao & nguồn", cwPick: "Chọn cách trồng này", cwOther: "Các cách khác", cwSrc: "Ước tính từ số liệu đã công bố.", cwSrcH: "Nguồn", navWater: "Nước", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
+    sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", cropQ: "Ruộng đang trồng gì?", cropLater: "Diện tích và các vụ khác hỏi sau, khi cần.", fldSaved: "Đã lưu ruộng. Sửa ở Khác, Ruộng của tôi.", cwUnit: "Tiền vốn và tiền lời, triệu đồng cho 1 ha, mỗi năm.", mapSalt: (m) => `Mặn ${m.toLowerCase()}:`, mapUsual: "(thường gặp)", mapLatest: "(số mới nhất)", cwMine: "Cách bạn đang làm", cwProfit: "Tiền lời", cwCost: "Tiền vốn", cwSalt: "Cây gặp mặn", cwN: (n) => `${n} tháng`, cwWhy: "Vì sao & nguồn", cwPick: "Chọn cách trồng này", cwOther: "Các cách khác", cwSrc: "Ước tính từ số liệu đã công bố.", cwSrcH: "Nguồn", navWater: "Nước", planPrint: "Lịch 12 tháng, in ra giấy", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
   Object.assign(W.en, { sgSaltUsual: "This month is usually salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltSoon: (m) => `Salt may come from ${MLONG(m - 1)}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
-    sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", cropQ: "What is in the field now?", cropLater: "Size and the other seasons can wait.", fldSaved: "Field saved. Edit it in More, My fields.", cwUnit: "Cost and profit for 1 ha, per year.", mapSalt: (m) => `Salt in ${m}:`, mapUsual: "(usual)", mapLatest: "(latest)", cwMine: "What you do now", cwProfit: "Profit", cwCost: "Cost", cwSalt: "Crops in salt", cwN: (n) => `${n} month${n === 1 ? "" : "s"}`, cwWhy: "Why, and sources", cwPick: "Choose this way", cwOther: "Other ways", cwSrc: "Estimated from published figures.", cwSrcH: "Sources", navWater: "Water", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
+    sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", cropQ: "What is in the field now?", cropLater: "Size and the other seasons can wait.", fldSaved: "Field saved. Edit it in More, My fields.", cwUnit: "Cost and profit for 1 ha, per year.", mapSalt: (m) => `Salt in ${m}:`, mapUsual: "(usual)", mapLatest: "(latest)", cwMine: "What you do now", cwProfit: "Profit", cwCost: "Cost", cwSalt: "Crops in salt", cwN: (n) => `${n} month${n === 1 ? "" : "s"}`, cwWhy: "Why, and sources", cwPick: "Choose this way", cwOther: "Other ways", cwSrc: "Estimated from published figures.", cwSrcH: "Sources", navWater: "Water", planPrint: "12-month calendar and print", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
   const MNUM = (m) => (lang() === "vi" ? "T" + (m + 1) : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]);
   Object.assign(W.vi, {
     demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở xã Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
@@ -689,6 +689,7 @@ const Dash = (() => {
       ${reapedCard(f)}${seasonSalt(f, c, nino)}${sampleWarn(f)}${c.sow ? sowBtn(f, c, "t-sow") : ""}
       <ol class="ss-tl">${rows}</ol>
       <button type="button" class="btn t-wide" data-dv="compare">${ic("swap", 18)}<span>${esc(T("compare"))}</span></button>
+      <button type="button" class="btn t-wide" data-dv="paper">${ic("print", 18)}<span>${esc(T("planPrint"))}</span></button>
       ${Season.valid(f.now) && !f.now.guess ? "" : `<button type="button" class="btn gold t-wide" data-dv="nownow">${ic("rice", 18)}<span>${esc(formKind(f) ? T("nowAskH2") : T("nowAskH"))}</span></button>`}
       ${ahead ? `<details class="fold s-ahead"${Folds.attrs("season")}><summary>${esc(T("aheadH"))}</summary>${ahead}<small>${esc(aheadSrc(f))}</small></details>` : ""}
       <p class="sd-src">${esc(T("est"))}</p></div>`;
@@ -713,7 +714,6 @@ const Dash = (() => {
         <div class="t-acts g2"><button type="button" class="btn" data-dv="nownow">${ic("rice", 18)}<span>${esc(T("nowEdit"))}</span></button>
           <button type="button" class="btn" data-dv="choose">${ic("swap", 18)}<span>${esc(T("change"))}</span></button>
           <button type="button" class="btn" data-dv="editform">${ic("edit", 18)}<span>${esc(T("editForm"))}</span></button>
-          <button type="button" class="btn" data-dv="editmap">${ic("map", 18)}<span>${esc(T("editField"))}</span></button>
           <button type="button" class="btn" data-dv="paper">${ic("print", 18)}<span>${esc(T("print"))}</span></button></div>
         <button type="button" class="btn dv-delrow" data-dv="delask">${ic("trash", 18)}<span>${esc(T("delThis"))}</span></button></section>` : ""}
 </div>`;
@@ -938,17 +938,6 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
   const newField = (id) => sheet(`<h2>${esc(T("cropQ"))}</h2><p class="sd-note">${esc(L(siteOf(id).name))}. ${esc(T("cropLater"))}</p>
     <div class="dv-crops">${[["R", "rice"], ["S", "shrimp"], ["U", "upland"], ["-", "fallow"]].map(([k, i]) => `<button type="button" class="btn t-wide" data-dv="cropnew" data-id="${id}" data-k="${k}">${ic(i, 22)}<span>${esc(T("nowK")[k])}</span></button>`).join("")}</div>`);
   const addField = () => Picker.open(newField);
-  function toMap(field) {
-    if (on) from = view;
-    editing = field ? field.id : null; on = false; deltaMap = false;
-    try { window.App && App.startAdd && App.startAdd(!field) } catch (e) {}
-    flowNow = nowAt(field);
-    closeSheet(); document.body.classList.remove("dv-on"); document.body.classList.add("dv-off");
-    $("#dvBack").hidden = false; backLabel();
-    try { if (typeof MapView !== "undefined" && MapView.resize) setTimeout(() => MapView.resize(), 60) } catch (e) {}
-    if (field) setTimeout(() => { App.choose(field.site); App.openField(field.id) }, 200)
-    else { try { MapView.select(null); MapView.home() } catch (e) {} }
-  }
   let from = "dash";
   const showField = (id) => { st.sel = id; save(); backToDash() };
   const drawerShut = () => { if (!on && !deltaMap) backToDash(from) };
@@ -1102,7 +1091,6 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
       case "add": return addField();
       case "cropnew": { const id = App.quickField(d.id, d.k); if (!id) return; closeSheet(); importPlanner(); stand(st.fields.find((x) => x.id === id), d.k); showField(id); try { App.toast(Farm.said(T("fldSaved"))) } catch (e) {} return }
       case "editform": { const f = fieldSel(); return f && window.App && App.openFieldForm(f.site, f) }
-      case "editmap": return toMap(fieldSel());
       case "paper": Prefs.count("print"); return loadQR().then(paperSheet);
       case "choose": return go("compare");
       case "keepok": put("mre-keeptip", 1); render(); return;
@@ -1154,12 +1142,10 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     let mq = 0; new MutationObserver(() => { if (mq) return; mq = setTimeout(() => { mq = 0; const sb = document.getElementById("setBody"); if (sb && !sb.querySelector(".dv-setlang")) paintLang() }, 50) }).observe(document.body, { childList: true, subtree: true });
     let hq = 0; new MutationObserver(() => { if (!hq) hq = setTimeout(() => { hq = 0; hookPlanOk() }, 30) }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     importPlanner(); on = true; document.body.classList.add("dv-on"); render();
-    const shared = /^#a=([\w.]+)$/.exec(location.hash);   /* a link from a shared plan or a printed QR */
     const linkFail = () => App.toast(T("linkFail"));
-    if (shared) Areas.resolve(shared[1]).then((id) => { if (!sites().some((s) => s.id === id)) return linkFail(); toMap(null); setTimeout(() => App.choose(id), 400) });
     const shown = /^#ht=([\w.]+)((?:~\w*)*)$/.exec(location.hash);   /* a link to the officer's season sheet (sheet.js) */
     if (shown) Promise.all([SALT_READY, Areas.resolve(shown[1])]).then(([, id]) => { if (!sites().some((s) => s.id === id)) return linkFail(); if (Sheet.on()) return Sheet.open(id, shown[2].split("~").slice(1)); App.toast(T("htPast")); saltSheet(id) });
-    const salted = /^#s=([\w.]+)$/.exec(location.hash);
+    const salted = /^#[as]=([\w.]+)$/.exec(location.hash);   /* #s: a shared salt card; #a: the QR on a printed plan */
     Promise.all([SALT_READY, salted ? Areas.resolve(salted[1]) : null]).then(([, id]) => { if (on && view === "dash") render(); if (id && sites().some((s) => s.id === id)) saltSheet(id); else if (salted) linkFail() });
   }
   /* a field saved in the planner's form (app.js) has no plan yet: its plan is the rotation it grows now (the season boxes)
@@ -1190,8 +1176,6 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
   }
   new MutationObserver(syncInert).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   syncInert();
-  /* step out of the dashboard to the map, like "add" (vn.js) */
-  function showMap() { if (on) { toMap(null); deltaMap = true; backLabel() } }   /* only VnMap.country() calls this: the strip names the Delta map */
-  return { showField, saltSheet, drawerShut, rank, block: sowBlock, edge: saltEdge, salt: fieldSalt, sheet, loadQR, init, render, unlink, syncField, nowBlock, showMap, newField, mapInfo, flowNow: (id) => flowNow || nowAt(st.fields.find((x) => x.id === id)), stepBlock: (id, dyked, fieldId) => sowBlock(id, dyked, isNino(st.fields.find((x) => x.id === fieldId) || {})), formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
+  return { showField, saltSheet, drawerShut, rank, block: sowBlock, edge: saltEdge, salt: fieldSalt, sheet, loadQR, init, render, unlink, syncField, nowBlock, newField, mapInfo, flowNow: (id) => flowNow || nowAt(st.fields.find((x) => x.id === id)), stepBlock: (id, dyked, fieldId) => sowBlock(id, dyked, isNino(st.fields.find((x) => x.id === fieldId) || {})), formNote: () => { const f = fieldSel(), k = f && !flowNow && !Season.valid(f.now) && formKind(f); return k ? T("nowNote")(T("nowK")[k].toLowerCase()) : "" }, get state() { return st } };
 })();
 if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(() => setTimeout(Dash.init, 0)); else setTimeout(Dash.init, 0);
