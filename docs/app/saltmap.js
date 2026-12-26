@@ -15,7 +15,7 @@ const SaltMap = (() => {
     grey: ["Grey: no reading this month.", "Xám: tháng này chưa có số liệu."],
     near: ["No station on this commune's water. The colour is an estimate from stations nearby, not a reading.", "Chưa có trạm đo trên nguồn nước của xã. Màu trên bản đồ là ước tính từ trạm gần đó, không phải số đo."],
     rule: ["No station here. Fresh this month by a rule (under 4‰), not a reading.", "Ở đây chưa có trạm đo. Theo quy tắc, tháng này ngọt (dưới 4‰), không phải số đo."],
-    model: ["No station here. Modelled, not a reading: {v}", "Ở đây chưa có trạm đo. Theo mô hình, không phải số đo: {v}"], err: ["about {v}‰, give or take {e}‰", "khoảng {v}‰, sai số ±{e}‰"],
+    model: ["No station here. Modelled, not a reading: {v}", "Ở đây chưa có trạm đo. Theo mô hình, không phải số đo: {v}"], err: ["can reach about {v}‰, give or take {e}‰", "có thể tới khoảng {v}‰, sai số ±{e}‰"],
     bf: ["fresh (under 1‰)", "ngọt (dưới 1‰)"], bb: ["brackish (1–4‰)", "lợ (1–4‰)"], bs: ["salty (4‰ and over)", "mặn (từ 4‰)"]
   };
   const t = (k) => T[k][Prefs.lang === "vi" ? 1 : 0];

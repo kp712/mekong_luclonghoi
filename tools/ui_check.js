@@ -550,7 +550,7 @@ const CHECKS = [
     await page.clock.setFixedTime(new Date(2026, 11, 24, 9)); await page.unroute('**/data/salt_now.json');
     await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: {} })); await page.reload(); await page.waitForSelector('.t-page .s-salt');
     const t = await face.innerText(), mine = await fields();
-    assert(t.includes('Dưới 4‰') && t.includes('Tháng 1 thường khoảng'), 'usual card: ' + t);
+    assert(t.includes('Dưới 4‰') && t.includes('Tháng 1 có thể mặn tới khoảng'), 'usual card: ' + t);
     assert(mine.includes('Dưới 4‰') && !mine.includes('Nước ngọt'), 'unknown water called fresh in My fields: ' + mine);
     await page.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text } });   // the usual figure is sent, never the farmer's own
     await page.locator('.t-page .s-water input').fill('0,5'); await page.locator('.t-page [data-dv=usualshare]').click();

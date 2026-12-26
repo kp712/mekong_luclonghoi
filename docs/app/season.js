@@ -2,8 +2,8 @@
    - Clock: the real date, or the date being played in the year simulation (never saved, never used for writes).
    - Plan window: 12 months from this month. Months still taken by the crop in the field now come first ("R0", "S0", "U0":
      the first letter is the crop kind, so every colour and icon keeps working). After it, the chosen rotation follows.
-     A rotation season that should have started while the field was still busy is sown late when there is room for a rice crop
-     (3 months: rice takes 90–100 days, published duration in resources.json), otherwise the field waits for the next season.
+     A rotation season that should have started while the field was still busy is sown late when it is rice or shrimp and 3 months are
+     left (rice takes 90–100 days, published duration in resources.json), otherwise the field waits for the next season.
    Read by dash.js (dashboard) and app.js (create-plan step 4). Plain functions, no DOM. */
 const Season = (() => {
   const DAY = 864e5, WEEK = 7 * DAY;
@@ -56,7 +56,7 @@ const Season = (() => {
     if (runStart(card, idx) > end.idx) return { code: b, src: "rot" };
     /* this season should have begun while the field was still busy (or was missed) */
     const free = runEnd(card, idx) - end.idx;
-    if (b[0] === "R" && free >= LATE_MONTHS) return { code: b, src: "rot", late: true };
+    if ((b[0] === "R" || b[0] === "S") && free >= LATE_MONTHS) return { code: b, src: "rot", late: true };
     return { code: "-", src: "wait", miss: b };
   }
   const NOWNAME = { R: { vi: "lúa đang trồng", en: "current rice crop" }, S: { vi: "tôm đang nuôi", en: "current shrimp" }, U: { vi: "cây màu đang trồng", en: "current upland crop" } };
@@ -70,7 +70,7 @@ const Season = (() => {
      sowing / while the crop grows) }, or null when the crop in the field now has already taken the season. */
   function shiftOf(card, end, k, unsafe) {
     const code = baseAt(card, k), i0 = runStart(card, k), last = runEnd(card, k);
-    if (end && i0 <= end.idx && (code[0] !== "R" || last - end.idx < LATE_MONTHS)) return null;   /* missed: cell() makes it wait */
+    if (end && i0 <= end.idx && (code[0] === "U" || last - end.idx < LATE_MONTHS)) return null;   /* missed: cell() makes it wait */
     /* an official calendar's winter–spring sows once the field has drained: the maps' flood does not move it */
     const bad = (m) => { const u = unsafe(m); return u === "flood" && card.official && code === "R1" ? "" : u };
     let next = last + 1; while (next < last + 12 && baseAt(card, next) === "-") next++;
@@ -103,7 +103,9 @@ const Season = (() => {
     const s = shiftOf(card, end, k, unsafe);
     if (!s || s.from === s.planned || idx < s.planned || idx > Math.max(s.end, s.e)) return null;
     if (s.from != null && idx >= s.from) return { code: idx <= s.e ? s.code : "-", src: "rot" };
-    return { code: "-", src: "wait", miss: s.code, why: s.why };
+    /* each month says its own reason; a month that is neither salty nor flooded is just rest */
+    const why = unsafe(mOf(idx));
+    return why ? { code: "-", src: "wait", miss: s.code, why } : { code: "-", src: "rot" };
   }
 
   /* a card-shaped object: months[] is indexed by calendar month (0 = January) like every rotation card, so the old code keeps

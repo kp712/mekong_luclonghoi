@@ -2331,6 +2331,10 @@ def test_next_crop():
     out.none = [sow(n), codes(n).slice(4, 8)];
     out.shrimp = S.windowOf({ months: ["S", "S", "S", "-", "-", "-", "-", "R1", "R1", "R1", "-", "-"] }, null, noon(2026, 12), undefined, bad([1, 2, 3])).sow;
     out.busy = sow(win(noon(2027, 3), bad([1, 2, 3, 4]), { k: "R", weeks: 8, at: +noon(2027, 3) }));
+    const rs = { months: ["S", "S", "S", "S", "S", "S", "-", "R1", "R1", "R1", "R1", "-"] };
+    out.stock = codes(S.windowOf(rs, { k: "R", weeks: 4, at: +noon(2026, 12) }, noon(2026, 12), undefined, bad([1, 2, 3, 4, 5, 6]))).slice(0, 7);
+    const july = { months: ["-", "-", "-", "R2", "R2", "R2", "R2", "R1", "R1", "R1", "-", "-"] };   // no month left to sow R2
+    out.july = codes(S.windowOf(july, null, noon(2027, 4), undefined, bad([1, 2, 3, 4, 5, 6]))).slice(0, 4);
     const late = { months: ["R1", "R1", "R1", "-", "R2", "R2", "R2", "R2", "-", "-", "-", "R1"] };   // rice May-Aug, then December
     const both = S.windowOf(late, null, noon(2027, 3), undefined, bad([1, 2, 3, 4, 5], [10, 11]));
     out.both = [sow(both), both.sow && both.sow.latest - idx(2027, 1)];
@@ -2339,6 +2343,8 @@ def test_next_crop():
     console.log(JSON.stringify(out));
     """
     r = node_eval(js)
+    assert r["stock"] == ["R0", "S", "S", "S", "S", "S", "S"], r["stock"]  # rice still standing: shrimp is stocked late, not dropped
+    assert r["july"] == ["-w", "-w", "-w", "-"], r["july"]  # July is not salty, so it is not called too salty
     assert r["both"] == [["R2", 4, 5, 5, "salt", True, False], 5], r["both"]  # June only: a July sowing would still be out in October's flood
     assert [x[1:5] for x in r["official"]] == [[10, 10, 10, ""], [10, 11, 12, "flood"]], r["official"]  # an official November sowing stays
     assert r["moved"][0] == ["R2", 3, 4, 5, "salt", True, False], r["moved"]  # planned April, salty to April: May to June
