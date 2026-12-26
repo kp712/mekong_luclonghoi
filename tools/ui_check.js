@@ -939,6 +939,7 @@ const CHECKS = [
     assert(/Tôm còn nuôi đến tháng 6/.test(c[2]) && c.every(x => /triệu đồng/.test(x)), 'shrimp or money missing: ' + c[2]);
     assert(await page.evaluate(() => { const d = document.querySelector('.paper-frame').contentDocument; return d.documentElement.scrollWidth <= d.documentElement.clientWidth && document.documentElement.scrollWidth <= innerWidth }), 'sideways scroll at 360');
     await page.selectOption('[data-htsel="1"]', 'salt_tolerant');
+    assert(page.url().endsWith('~rice3~salt_tolerant~rice_shrimp'), 'the address kept the old choice: ' + page.url());
     await page.waitForFunction(() => /chịu mặn/i.test(document.querySelector('.paper-frame').contentDocument?.querySelectorAll('section.c')[1]?.textContent || ''));
     await page.evaluate(() => { navigator.share = (d) => { window.__shared = d.url; return Promise.resolve() } });
     await page.locator('[data-ht=link]').click();

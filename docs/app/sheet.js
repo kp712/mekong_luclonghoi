@@ -136,6 +136,8 @@ h1{margin:0;font-size:22px}.sub{margin:2px 0 8px;color:#444}.top{border:2px soli
   /* open() and the selects never offer a rotation the app says cannot be done here (shrimp where the water is fresh) */
   function show() {
     const ranked = options(cur.id), cards = ranked.map((x) => x.c);
+    /* opened from a link: the address follows the commune and choices on screen, so a reload shows the same sheet */
+    if (/^#ht=/.test(location.hash)) history.replaceState(history.state, "", "#ht=" + [cur.id, ...cur.picks].join("~"));
     const pick = (i, k) => `<label><span>${esc(t(k))}</span><select data-htsel="${i}">${ranked.map(({ c, no }) => `<option value="${esc(c.id)}"${c.id === cur.picks[i] ? " selected" : ""}${no ? " disabled" : ""}>${esc(L(c.name))}</option>`).join("")}</select></label>`;
     cur.html = page(cur.id, cur.picks.map((id) => cards.find((c) => c.id === id)));
     Dash.sheet(`<h2>${esc(t("h"))}</h2><div class="ht-pick"><button type="button" class="btn" data-ht="commune">${esc(L(place(cur.id).name))} · ${esc(t("commune"))}</button>${pick(0, "now")}${pick(1, "a")}${pick(2, "b")}</div>
