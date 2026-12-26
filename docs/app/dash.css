@@ -345,7 +345,7 @@ body.dv-on .dv-page { top:var(--top-h); padding-bottom:calc(var(--nav-h) + 28px 
 .ss-card { position:relative; padding-right:36px } .ss-st.st-now .ss-card { padding-right:35px }
 .ss-card::after { content:""; position:absolute; right:16px; top:50%; width:8px; height:8px; border-right:2px solid var(--ink-2); border-top:2px solid var(--ink-2); transform:translateY(-50%) rotate(45deg) }   /* the card opens: show it */
 }
-.ss-st.st-now .ss-card { border:2px solid var(--gold-ink); padding:13px 15px }   /* paper with the strong outline: the season card is not a second straw hero */
+.ss-st.st-now .ss-card { border:2px solid var(--gold-ink); padding:13px 35px 13px 15px }   /* paper with the strong outline: the season card is not a second straw hero */
 .ss-st.st-done .ss-card { background:var(--bg-2) }
 .ss-l1 { display:flex; align-items:center; justify-content:space-between; gap:10px } .ss-l1 b { font-size:1.0625rem; line-height:1.35 }
 .ss-tag { flex:none; font-size:.875rem; font-weight:700; padding:3px 10px; border-radius:var(--r); background:var(--bg-2); color:var(--ink-2) }

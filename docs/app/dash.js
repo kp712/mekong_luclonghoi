@@ -112,7 +112,7 @@ const Dash = (() => {
         S0: "Clean the pond, stock shrimp", S1: "Harvest shrimp", S: "Tend shrimp: keep water level, check salt", U0: (n) => `Make beds, sow ${n}`, U1: (n) => `Harvest ${n}`, U: (n) => `Tend ${n}: water, fertilise` },
       sowWait: (n) => `Measure salt before sowing ${n}. If the water is still salty, wait for rain.`,
       reapedH: "Harvested yet?", reapedP: (d) => `The harvest date you gave (≈ ${d}) has passed. Say what is in the field now so the jobs are right.`, reapedJob: "Harvest date has passed: if it is in, clear the field",
-      tendSalt: (n) => `Salty month: measure salt before letting water onto ${n}. If it is salty, keep the sluice shut and hold fresh water.`,
+      tendSalt: (n) => `Salty month: measure salt before letting water onto your ${n}. If it is salty, keep the sluice shut and hold fresh water.`,
       seed: "Seed", fert: "Fertiliser", steps: "Key steps", 
       preview: "Print view", save: "Save file", doPrint: "Print", printHint: "A4 print view. Save the file, then open it to print or save as PDF.", saved: "Saved",
       ask: "Talk to your extension officer before you change how you farm.", 
@@ -475,8 +475,9 @@ const Dash = (() => {
     const job = (m, key, t) => it.push({ i: KI[c.months[m][0] === "-" ? "-" : c.months[m][0]], when: T(key)(m + 1), t });
     job(CM, "todoNow", x.job);
     if (salty(x.nm)) job(x.nm, "todoNext", jobAt(c, x.nm));
-    if (x.lv === "lo" || x.lv === "man") it.push({ i: "drop", t: T(waterNow(f.site, nino).by === "usual" ? "sgSaltUsual" : "sgSaltNow"), w: 1 });
-    else { const m = [1, 2].map((k) => (CM + k) % 12).find(salty); if (m != null) it.push({ i: "drop", t: T("sgSaltSoon")(m + 1), w: 1 }) }
+    const read = waterNow(f.site, nino).by !== "usual";
+    if (x.lv === "lo" || x.lv === "man") { if (read || !x.clash.length) it.push({ i: "drop", t: T(read ? "sgSaltNow" : "sgSaltUsual"), w: 1 }) }
+    else if (!x.clash.length) { const m = [1, 2].map((k) => (CM + k) % 12).find(salty); if (m != null) it.push({ i: "drop", t: T("sgSaltSoon")(m + 1), w: 1 }) }
     if (x.clash.length) it.push({ i: "warn", t: T("clash")(x.clash), w: 1, a: "choose", al: T("sgOpen") });
     return `<section class="t-card t-todo" aria-labelledby="tTdH"><h3 class="t-k" id="tTdH">${ic("check", 18)}<span>${esc(T("todoH"))}</span></h3>
       <ul class="t-list">${it.map((y) => `<li class="${y.w ? "w" : ""}"><span class="t-ti" aria-hidden="true">${ic(y.i, 20)}</span><span class="t-tx">${y.when ? `<small>${esc(y.when)}</small>` : ""}<b>${esc(y.t)}</b>${y.a ? `<button type="button" class="dv-link" data-dv="${y.a}">${esc(y.al)}${ic("chev", 14)}</button>` : ""}</span></li>`).join("")}</ul>${Season.valid(f.now) ? "" : `<p class="t-note">${esc(T("todoTemp"))}</p>`}</section>`;
@@ -493,9 +494,9 @@ const Dash = (() => {
   const pestLv = (p) => (p >= 0.67 ? "hi" : p >= 0.34 ? "mid" : "lo");
   /* Salt on Today and behind a shared link. n = Ahead.now(site): a current bulletin gives its own card; otherwise the usual-month estimate, with the reason and any province forecast. */
   const provLine = (p) => p ? `<p class="s-sub"><b>${esc(T("saltProv"))}:</b> ${esc(L(p))}</p><small><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src)}</a></small>` : "";
-  const olderLines = (n) => { const all = (n && n.older) || [], line = (o) => `<p class="s-sub">${esc(L(o.text))}</p><small><a href="${esc(o.src.url)}" target="_blank" rel="noopener">${esc(o.src.name)}</a></small>`, old = all.filter((o) => o.stale);
+  const olderLines = (n) => { const all = (n && n.older) || [], line = (o) => `<p class="s-sub">${esc(L(o.text))}</p><small><a href="${esc(o.src.url)}" target="_blank" rel="noopener">${esc(L(o.src.name))}</a></small>`, old = all.filter((o) => o.stale);
     return all.filter((o) => !o.stale).map(line).join("") + (old.length ? `<details class="fold"><summary>${esc(T("oldRead"))}</summary>${old.map(line).join("")}</details>` : ""); };
-  const waterFig = (id, w) => (w.cls === "unk" ? "" : w.by !== "usual" ? fig1(w.v) + "‰" : inland(id) ? "" : w.v > 0 ? esc(T("upTo")(ppt(w.v))) : esc(T("lvNoneS")));
+  const waterFig = (id, w) => (w.lv === "unk" ? "" : w.by !== "usual" ? fig1(w.v) + "‰" : inland(id) ? "" : w.v > 0 ? esc(T("upTo")(ppt(w.v))) : esc(T("lvNoneS")));
   /* the salt map's two lines for a commune in month m (0-based): this month says what Water says, another month the usual figure */
   function mapInfo(id, m, note) {
     const s = siteOf(id), nino = isNino({ site: id }), w = m === CM ? waterNow(id, nino) : usualWater(id, nino, m);
@@ -565,7 +566,7 @@ const Dash = (() => {
   const bulletinSalt = (id, n, nino) => `<div class="s-card s-salt s-bul lv-${waterNow(id, nino).cls}"><h3 class="s-k">${ic("drop", 18)}${esc(n.head ? L(n.head) : T("saltH"))}</h3>
         <span class="s-sub">${esc(L(n.title))}</span>${saltFace(id, nino)}${n.rows.length > 1 ? `<small>${esc(T("saltHigher"))}</small>` : ""}
         ${n.rows.map((r) => `<span class="s-sub s-val">${esc(L(r.k))}: <b>${esc(L(r.v))}</b></span>`).join("")}
-        <small>${esc(L(n.note))}</small>${n.src ? `<small><a href="${esc(n.src.url)}" target="_blank" rel="noopener">${esc(n.src.name)}</a></small>` : ""}${olderLines(n)}${provLine(n.province)}
+        <small>${esc(L(n.note))}</small>${n.src ? `<small><a href="${esc(n.src.url)}" target="_blank" rel="noopener">${esc(L(n.src.name))}</a></small>` : ""}${olderLines(n)}${provLine(n.province)}
         <button type="button" class="btn gold t-wide" data-dv="saltshare" data-site="${esc(id)}">${ic("chat", 18)}<span>${esc(T("saltShare"))}</span></button>${wcBox(id)}</div>`;
   function saltShare(id) {
     const n = Ahead.now(id); if (n && n.share) send(L(n.share), id);
@@ -766,7 +767,7 @@ const Dash = (() => {
     sheet(`<h2>${esc(MLONG(m))}: ${esc(cropName(c, code))}</h2><p class="dv-job sm">${iconOf(code)}<span>${esc(jobAt(c, m))}</span></p>
       ${run ? `<p class="sd-note">${esc(T(run.k === "S" ? "stockA" : "sowA")(fDs(run.sow)))} · ${esc(T("harA")(fDs(run.har)))}</p>` : ""}
       <div class="dv-salt"><span class="sd-dot lv-${LVC[lvCls(lv, g)]}"></span><div><b>${esc(said ? `${said.word} ${nf(said.v, 1)}‰` : sWord(f.site, lv, g))}${(code[0] === "R" || code[0] === "U") && sNote(lv, g) ? `: ${esc(sNote(lv, g))}` : ""}</b><small>${esc(T(!said ? "est" : said.by === "own" ? "youNow" : "saltH"))}</small></div></div>
-      <dl class="dv-dl dv-facts">${rain != null ? fact("drop", T("tRain"), `${big(rain)} mm${need != null ? ` · ${esc(T("tNeed").toLowerCase())} ${big(need)} mm` : ""}`, "") : ""}
+      <dl class="dv-dl dv-facts">${rain != null ? fact("drop", T("tRain"), `${big(rain)} mm${need != null && code !== "-" ? ` · ${esc(T("tNeed").toLowerCase())} ${big(need)} mm` : ""}`, "") : ""}
         ${q ? fact("bug", T("pestWho")[q.k], esc(T("pestLv")[pestLv(q.p)]), T(nino ? "pestSrcN" : "pestSrc")) : ""}
         ${nd[m] != null ? fact("rice", T("tGreen"), `${nf(nd[m], 2)}<div class="z-nd" role="img" aria-label="${esc(T("greenYr"))}">${nd.map((v, i) => `<i class="${i === m ? "on" : ""}" style="height:${(Math.max(0, v) * 100).toFixed(0)}%"></i>`).join("")}</div>`, T("greenYr")) : ""}
         ${mon ? fact("coin", T("moneyH"), `<b>${mon.per}</b> ${esc(T("perHa"))}${mon.tot ? `<br>${esc(mon.tot)}` : ""}${price ? `<br>${esc(L(price))}` : ""}`, srcM("moneySrcS")) : ""}</dl>
@@ -1083,8 +1084,8 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
         <p class="sd-note">${esc(T("fbZaloP"))}</p><div class="dv-acts"><button type="button" class="btn gold" data-dv="fbzalo">${ic("chat", 18)}<span>${esc(T("fbZalo"))}</span></button><a class="btn" href="${esc(feedbackUrl())}" target="_blank" rel="noopener">${esc(T("fbGit"))}</a></div>`);
       case "settings": { const g = $("#gearBtn"); return g && g.click() }
       case "nownow": return nowSheet(true);
-      case "demo": { if (!st.fields.some((x) => x.demo)) st.fields.push({ id: "fdemo", demo: true, name: T("demoN"), site: "my_xuyen", size: 1.5, seasons: ["R", "R", "R"], rot: "rice3", now: { k: "R", weeks: 6, choice: "keep", at: Date.now() }, startAt: Date.now(), savedAt: Date.now() });
-        st.sel = (st.fields.find((x) => x.demo) || st.fields[0]).id; save(); go("dash"); return }
+      case "demo": return Areas.resolve("my_xuyen").then((site) => { if (!st.fields.some((x) => x.demo)) st.fields.push({ id: "fdemo", demo: true, name: T("demoN"), site, size: 1.5, seasons: ["R", "R", "R"], rot: "rice3", now: { k: "R", weeks: 6, choice: "keep", at: Date.now() }, startAt: Date.now(), savedAt: Date.now() });
+        st.sel = (st.fields.find((x) => x.demo) || st.fields[0]).id; save(); go("dash") });   /* the sample field sits in the commune of its old area, so its link opens there */
       case "nwsave": { const f = fieldSel(); if (!f || !shNow || !shNow.k) return; f.now = { k: shNow.k, weeks: shNow.k === "-" ? 0 : shNow.weeks, choice: shNow.choice || "keep", at: Date.now() }; save(); closeSheet(); render(); try { window.App && App.toast && App.toast(Farm.said(T("nowSaved"))) } catch (e) {} return }
       case "compare": return go("compare");
       case "toseason": return go("season");
@@ -1129,10 +1130,17 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
   function refocus(sel) { const n = $(sel); if (!n) return; if (n.matches("h1,h2,h3")) n.tabIndex = -1; try { n.focus({ preventScroll: true }) } catch (e) {} }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-dvlang]"); if (!b) return; const t = document.getElementById(b.dataset.dvlang === "en" ? "lEn" : "lVi"); if (t) t.click() });
   const sheetUp = () => { const s = $("#dvSheet"); return !!s && !s.hidden && s.classList.contains("on") };
-  const deeper = () => sheetUp() || !on || view !== "dash";
+  /* the phone's Back closes what is on top: the commune picker, the form or sources window, settings, then the sheet */
+  const picker = () => $("#picker[open]");
+  const modalUp = () => !!(window.App && App.modalUp()), settingsUp = () => !!(window.App && App.settingsUp());
+  const deeper = () => !!picker() || modalUp() || settingsUp() || sheetUp() || !on || view !== "dash";
   function arm() { if (!deeper() || (history.state && history.state.mre)) return; history.replaceState({ mreRoot: 1 }, ""); history.pushState({ mre: 1 }, "") }
   function stepBack() {
-    if (sheetUp()) closeSheet(); else if (!on) backToDash(from); else if (view !== "dash") go(view === "compare" ? "season" : "dash"); else return false;
+    const p = picker();
+    if (p) { if (p.dataset.view !== "start" && !p.classList.contains("pk-salt")) p.querySelector(".pk-back").click(); else p.close() }
+    else if (modalUp()) App.closeModal();
+    else if (settingsUp()) App.closeSettings();
+    else if (sheetUp()) closeSheet(); else if (!on) backToDash(from); else if (view !== "dash") go(view === "compare" ? "season" : "dash"); else return false;
     return true;
   }
   document.addEventListener("click", () => setTimeout(arm, 120), true);

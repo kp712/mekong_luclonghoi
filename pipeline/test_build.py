@@ -1645,11 +1645,11 @@ def test_salt_card_js():
         assert "Read off a map" in text["en"] and "31 Mar 2020" in text["en"] and src["url"] == "k", c
     assert r["none"]["note"]["en"].startswith("The latest bulletin has no station"), r["none"]
     assert "note" not in r["olderSummer"], r["olderSummer"]
-    assert r["ox"]["v"] == 0.2 and r["ox"]["src"]["name"].startswith("Viện Quy hoạch") and "Water Resources Planning" in r["ox"]["share"]["en"], r["ox"]
+    assert r["ox"]["v"] == 0.2 and r["ox"]["src"]["name"]["vi"].startswith("Viện Quy hoạch") and "Water Resources Planning" in r["ox"]["share"]["en"], r["ox"]
     assert r["oxGone"] is None or "v" not in r["oxGone"], r["oxGone"]  # without keep, an old sample is dropped
     # a newspaper reading is a dated line beside the live card: it moves neither the level nor the shared text
     line = on["older"][0]
-    assert on["v"] == 6 and line["text"]["en"].startswith("Newspaper reading, the highest reported for 2026: 3.1‰") and line["src"] == {"url": "p", "name": "Báo Vĩnh Long"}, on
+    assert on["v"] == 6 and line["text"]["en"].startswith("Newspaper reading, the highest reported for 2026: 3.1‰") and line["src"] == {"url": "p", "name": {"vi": "Báo Vĩnh Long", "en": "Vĩnh Long newspaper"}}, on
     assert "3.1‰" not in on["share"]["en"] and r["summer"]["state"] == "older", r
 
 

@@ -90,7 +90,7 @@ const Ahead = (() => {
     };
     return {
       en: `Rice price (Bạc Liêu wholesale, FAO/VFA, ${when}): ${Money.kg(p.vnd_kg, false)} (milled, 5% broken), ${pc}% ${up ? "above" : "below"} its 2020–26 median (${n} months). Profit figures are fixed published medians; they do not move with this price.`,
-      vi: `Giá gạo (bán buôn Bạc Liêu, FAO/VFA, tháng ${m}/${y}): ${Money.kg(p.vnd_kg, true)} (gạo 5% tấm), ${num(Math.abs(p.pct), true)}% ${up ? "cao hơn" : "thấp hơn"} mức thường 2020–26 (${n} tháng). Các số liệu lợi nhuận là trung vị đã công bố, cố định; không thay đổi theo giá này.`,
+      vi: `Giá gạo (bán buôn Bạc Liêu, FAO/VFA, tháng ${m}/${y}): ${Money.kg(p.vnd_kg, true)} (gạo 5% tấm), ${num(Math.abs(p.pct), true)}% ${up ? "cao hơn" : "thấp hơn"} mức thường 2020–26 (${n} tháng). Các số liệu lợi nhuận là số ở giữa của các số đã công bố, cố định; không thay đổi theo giá này.`,
       src: "FAO FPMA · VFA"
     };
   }
@@ -129,7 +129,7 @@ const Ahead = (() => {
       return vi
         ? `${by.canal ? "Mẫu nước cũ" : by.spot ? "Số đo cũ" : s.by === "paper" ? `Số đo báo đăng, cao nhất của năm ${s.to.slice(0, 4)}` : `Số đo cũ, cao nhất còn lưu của năm ${s.to.slice(0, 4)}`}: ${v}, ${s.vi}, ${away}, ${when}, của ${whose(by, true)}.${rough} Đo tại điểm đó, không phải ruộng của bạn.`
         : `${by.canal ? "Older sample" : by.spot ? "Older reading" : s.by === "paper" ? `Newspaper reading, the highest reported for ${s.to.slice(0, 4)}` : `Older reading, the highest on file for ${s.to.slice(0, 4)}`}: ${v}, ${s.en}, ${away}, ${when}, by ${whose(by, false)}.${rough} It is from that point, not your field.` });
-    return { ...(card || { state: "older", province }), older: [...((card && card.older) || []), { text, ppt: s.ppt, src: { url: s.url, name: by.name }, stale: +s.to.slice(0, 4) < new Date().getFullYear() - 2 }] };
+    return { ...(card || { state: "older", province }), older: [...((card && card.older) || []), { text, ppt: s.ppt, src: { url: s.url, name: { vi: by.name, en: by.en } }, stale: +s.to.slice(0, 4) < new Date().getFullYear() - 2 }] };
   }
   /* The institute's weekly forecast (J.week, communes with no station): where no current reading speaks, it sets the level from its issue date to its last day. Older readings stay under it. */
   function week(id, today, card) {
@@ -140,7 +140,7 @@ const Ahead = (() => {
       : vi ? `điểm dự báo ở ${a.at}, trung tâm nơi này cách khoảng ${num(a.km, true)} km` : `forecast point in ${a.at}, whose centre is about ${num(a.km)} km away`;
       return `${n[0].toUpperCase()}${n.slice(1)}, ${at}`; });
     const k = both((vi) => `${vi ? "Cao nhất dự báo," : "Highest forecast,"} ${span(W.from, W.to, vi)}`), val = both((vi) => num(a.ppt, vi) + "‰");
-    return { older: card && card.older, state: "on", head: both((vi) => (vi ? "Dự báo mặn tuần này" : "This week's salt forecast")), province: provFor(J, id, t), v: a.ppt, src: { url: W.url, name }, title, rows: [{ k, v: val }],
+    return { older: card && card.older, state: "on", head: both((vi) => (vi ? "Dự báo mặn tuần này" : "This week's salt forecast")), province: provFor(J, id, t), v: a.ppt, src: { url: W.url, name: { vi: name, en } }, title, rows: [{ k, v: val }],
       note: both((vi) => vi ? `Dự báo tuần của ${name}, ban hành ngày ${day(W.issued, true)}. Đây là dự báo, không phải số đo, và không phải ruộng của bạn.`
         : `Weekly forecast by the ${en}, issued ${day(W.issued)}. A forecast, not a measurement, and not your field.`),
       share: both((vi) => `${vi ? "Dự báo độ mặn" : "Salt forecast"}: ${title[vi ? "vi" : "en"]}. ${vi ? "Cao nhất dự báo," : "Highest forecast,"} ${spanY(W.from, W.to, vi)}: ${val[vi ? "vi" : "en"]}. ${vi ? `Dự báo của ${name}, không phải số đo.` : `By the ${en}; not a measurement.`}`) };
@@ -157,7 +157,7 @@ const Ahead = (() => {
     if (age < 0) return card;
     const by = BY[s.by || "icoe"];
     if (!by.canal || age > SAMPLE_DAYS * 864e5) return (by.canal && age <= OLDER_DAYS * 864e5) || (s.keep && !(card && card.state === "on")) ? older(card, s, by, provFor(J, id, t)) : card;
-    const val = both((vi) => num(s.ppt, vi) + "‰"), when = both((vi) => span(s.from, s.to, vi)), src = { url: s.url, name: by.name };
+    const val = both((vi) => num(s.ppt, vi) + "‰"), when = both((vi) => span(s.from, s.to, vi)), src = { url: s.url, name: { vi: by.name, en: by.en } };
     const who = both((vi) => by.daily ? (vi ? `Số đo trên kênh của ${by.name}, từ báo cáo mặn hằng ngày.` : `Canal reading by the ${by.en}, from its daily salinity report.`)
       : vi ? `Mẫu nước của ${by.name}, vài tuần mới lấy một lần.` : `Water sample by the ${by.en}, taken every few weeks.`);
     if (card && card.state === "on" && !(card.a && card.a.borrowed)) {  // a local sample replaces a borrowed station's figure
