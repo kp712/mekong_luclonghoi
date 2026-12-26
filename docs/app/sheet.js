@@ -10,8 +10,8 @@ const Sheet = (() => {
     print: ["Print or save as PDF", "In hoặc lưu PDF"], link: ["Send summary", "Gửi tóm tắt"], copied: ["Copied. Paste it into Zalo.", "Đã chép. Dán vào Zalo."],
     made: ["made {0}", "lập ngày {0}"],
     water: ["Water, estimated:", "Nước, ước tính:"],
-    est: ["{0} salt in April and {1} in May (station {2}, {3} km).", "mặn {0} trong tháng 4 và {1} trong tháng 5 (trạm {2}, cách {3} km)."],
-    about: ["about {0}‰", "khoảng {0}‰"], under4: ["under 4‰", "dưới 4‰"],
+    est: ["salt in April {0}, in May {1} (station {2}, {3} km).", "mặn {0} trong tháng 4 và {1} trong tháng 5 (trạm {2}, cách {3} km)."],
+    about: ["can reach {0}‰", "có thể tới {0}‰"], under4: ["under 4‰", "dưới 4‰"],
     edge: ["First month after the salty season: the water may still be 1–4‰. Measure first.", "Vừa hết mùa mặn: nước có thể còn 1–4‰. Đo rồi mới sạ."],
     far: ["The station is far, so this is rough.", "Trạm ở xa nên số này chỉ là ước chừng."],
     measure: ["Measure the water before you sow. Sow rice only below 1‰.", "Đo mặn trước khi sạ. Chỉ sạ lúa khi mặn dưới 1‰."],
@@ -26,7 +26,7 @@ const Sheet = (() => {
     noSafe: ["No safe month to sow the {0}, so it is left out.", "Không có tháng an toàn để sạ {0}, nên bỏ vụ này."],
     year: ["April 2027 to March 2028", "Tháng 4/2027 đến tháng 3/2028"],
     riskH: ["Salt risk", "Nguy cơ mặn"],
-    risk: ["A crop is in the field in {0}, when the field water is estimated at {1}‰.", "Còn cây trên ruộng trong {0}, lúc nước ruộng ước tính {1}‰."],
+    risk: ["A crop is in the field in {0}, when the field water can reach {1}‰ (estimate).", "Còn cây trên ruộng trong {0}, lúc nước ruộng có thể tới {1}‰ (ước tính)."],
     clear: ["No rice or upland crop in the field in salty months (estimate).", "Không có lúa hay màu trên ruộng trong tháng mặn (ước tính)."],
     riskNone: ["No salt estimate: measure the water.", "Chưa có ước tính mặn: hãy đo nước."],
     riskFresh: ["No salt reported here.", "Chưa ghi nhận mặn ở đây."],
@@ -158,7 +158,7 @@ h1{margin:0;font-size:22px}.sub{margin:2px 0 8px;color:#444}.top{border:2px soli
   }
   const choose = () => Picker.open((id) => open(id, cur ? cur.picks : []));
   /* from the menu: the commune of the field in use, else pick one */
-  const start = (id) => { cur = null; if (id && Areas.isCommune(id) && place(id)) open(id); else choose() };
+  const start = (f) => { cur = f ? { picks: [f.cur || f.rot] } : null; if (f && Areas.isCommune(f.site) && place(f.site)) open(f.site, cur.picks); else choose() };   /* "grown now" is the field's own crops */
   const on = () => Season.real() < END;
 
   function print() {
