@@ -6,7 +6,7 @@ const SrcExtra = (() => {
   const lang = () => Prefs.lang;
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] || o.en || "");
   const T = {
-    h: { vi: "Nguồn thêm trong bản nháp này", en: "More sources used in this draft" },
+    h: { vi: "Nguồn khác", en: "More sources" },
     cost: { vi: "Chi phí sản xuất (tiền vốn mỗi ha)", en: "Production costs (money put in per ha)" },
     home: { vi: "Lời khuyên trên trang chủ", en: "Tips on the home page" },
     model: { vi: "Dự báo thiệt hại do mặn", en: "Salt-loss forecast" },
