@@ -295,11 +295,14 @@ const Dash = (() => {
   }
 
   const MLONG = (m) => (lang() === "vi" ? "Tháng " + (m + 1) : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m]);
-  /* the season ahead: the KTTV salt forecast now; the planting window and the rain outlook join it (Ahead, ahead.js). Hidden when nothing is current. */
+  /* the season ahead: the KTTV salt forecast now; the planting window and the rain outlook join it (Ahead, ahead.js). A part that is missing gets a line saying so. */
   const aheadParts = (f) => ({ sf: Ahead.salt(f.site), sn: Ahead.salt(f.site) ? null : Ahead.saltNone(), sa: Ahead.advice(siteOf(f.site).region), ro: Ahead.outlook(f.site), pw: Ahead.planting(siteOf(f.site).region) });
   /* one sentence per line, the rest (method, thresholds, notes) under a fold */
   const aheadText = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f), one = (x) => { const t = L(x), i = t.search(/\.\s/); return i < 0 ? t : t.slice(0, i + 1) };
-    const parts = [sf, sf && sf.risk, sn, ...sa, ro, pw].filter(Boolean); if (!parts.length) return "";
+    /* what is missing is said, so a part that has run out does not just vanish */
+    const gaps = [!sf && !sn && CM >= 5 && CM <= 9 && !inland(f.site) && { vi: "Dự báo mặn chính thức có lại vào mùa mặn, khoảng tháng 12 đến tháng 5.", en: "The official salt forecast returns in the salty season, about December to May." },
+      !pw && { vi: "Ứng dụng chưa có lịch xuống giống chính thức cho vụ tới.", en: "The app has no official sowing dates for the next season yet." }];
+    const parts = [sf, sf && sf.risk, sn, ...sa, ro, pw, ...gaps].filter(Boolean);
     const rest = [sn, ...sa, ro, pw].filter((x) => x && L(x) !== one(x));
     return parts.map((x) => `<p class="a-mut">${esc(one(x))}</p>`).join("") + (rest.length ? `<details class="fold"${Folds.attrs("ahead")}><summary>${esc(T("aheadHow"))}</summary>${rest.map((x) => `<p class="a-mut">${esc(L(x))}</p>`).join("")}</details>` : "") };
   const aheadSrc = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f); return [...new Set([(sf || sn) && "KTTV", ...sa.map((x) => x.src), ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean))].join(" · ") };

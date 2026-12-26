@@ -1,4 +1,4 @@
-"""CI only: pretend next January's KTTV bulletin has arrived, so the build and the tests meet a new season before the farmers do.
+"""CI only: pretend next January's KTTV bulletin and July's El Niño index have arrived, so the build and the tests meet a new season before the farmers do.
 Edits data/raw/salinity_kttv_vietnam.json in place: run it in a throwaway checkout, then build.py and test_build.py."""
 import copy
 import json
@@ -25,4 +25,8 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     data = json.loads(RAW.read_text(encoding="utf-8"))
     print("added a bulletin dated", add_january(data))
+    # and next July: NOAA's El Niño rows for that dry season, so it enters the typical and El Niño figures (salinity.SALT_SEASONS)
+    year = int(max(data["bulletins"])[:4])
+    with (RAW.parent / "roni.txt").open("a", encoding="utf-8") as f:
+        f.write(f"DJF  {year}  1.50\nAMJ  {year}  0.30\n")
     RAW.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
