@@ -1461,7 +1461,7 @@ def test_salt_now():
     assert fetch_salinity_vietnam.measured_period([{"text": "Bảng 1. Bảng độ mặn cao nhất từ ngày 25/12-03/1/2027"}]) == {"from": "2026-12-25", "to": "2027-01-03"}
     # typed by hand each week: a missing "areas" breaks Today and a misspelt one never shows
     for p in json.loads((build.HERE / "province_forecast.json").read_text(encoding="utf-8")):
-        assert set(p) == {"areas", "date", "en", "vi", "src", "url"} and p["areas"] and set(p["areas"]) <= set(db["areas"]) and date.fromisoformat(p["date"]) and p["url"].startswith("https://"), p
+        assert set(p) == {"areas", "date", "to", "en", "vi", "src", "url"} and p["date"] <= p["to"] and p["areas"] and set(p["areas"]) <= set(db["areas"]) and date.fromisoformat(p["date"]) and p["url"].startswith("https://"), p
     build.build()
     now = json.loads(build.NOW_OUT.read_text(encoding="utf-8"))
     raw = json.loads((build.RAW / "salinity_kttv_vietnam.json").read_text(encoding="utf-8"))
@@ -1674,6 +1674,19 @@ def test_bulletin_fresh_expires():
     r = node_eval(js)
     assert r["fresh7"]["state"] == "on" and r["fresh8"]["state"] == "old" and "v" not in r["fresh8"], r
     assert r["salty"]["state"] == "on" and r["salty"]["head"]["en"] == "Bulletin salt forecast", r
+
+
+def test_province_forecast_ends_with_its_period():
+    """A province forecast is dropped after the last day it covers, not only 10 days after issue."""
+    js = r"""
+    const P = { areas: ["ba_tri"], date: "2026-12-21", to: "2026-12-24", en: "e", vi: "v", src: "s", url: "u" };
+    const old = { from: "2026-04-01", to: "2026-04-02", ppt: 5, km: 1, en: "e", vi: "v", url: "u" };  // a province forecast rides on a card, so give it one
+    const J = { issued: null, areas: {}, samples: {}, paper: { ba_tri: old }, week: null, province: [P] };
+    const ctx = load(["money.js", "ahead.js"], { SITES_JSON: sites(), SALT_NOW: J });
+    const at = (d) => !!((ctx.Ahead.now("ba_tri", new Date(2026, 11, d)) || {}).province);
+    console.log(JSON.stringify([at(24), at(25)]));
+    """
+    assert node_eval(js) == [True, False]
 
 
 def test_salt_values_in_range():

@@ -103,7 +103,7 @@ const Ahead = (() => {
   const SAMPLE_DAYS = 7, OLDER_DAYS = 30;   /* a canal sample is water now for a week (Ken, 24 Dec 2026), then a dated line until a month */
   const utc = (today) => Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   /* the newest still-valid province forecast for this area */
-  const provFor = (J, id, t) => { const age = (p) => t - Date.parse(p.date); return (J.province || []).filter((p) => p.areas.includes(id) && age(p) >= 0 && age(p) <= PROV_DAYS * 864e5).sort((a, b) => age(a) - age(b))[0] || null };
+  const provFor = (J, id, t) => { const age = (p) => t - Date.parse(p.date); return (J.province || []).filter((p) => p.areas.includes(id) && age(p) >= 0 && age(p) <= PROV_DAYS * 864e5 && !(p.to && t > Date.parse(p.to))).sort((a, b) => age(a) - age(b))[0] || null };
   /* who measured a J.samples entry (its "by"; none is Viện Kỹ thuật Biển). canal: sampled again and again, so a recent one is current water. */
   const BY = {
     icoe: { canal: true, name: "Viện Kỹ thuật Biển", en: "Institute of Coastal and Offshore Engineering" },
@@ -129,7 +129,7 @@ const Ahead = (() => {
       return vi
         ? `${by.canal ? "Mẫu nước cũ" : by.spot ? "Số đo cũ" : s.by === "paper" ? `Số đo báo đăng, cao nhất của năm ${s.to.slice(0, 4)}` : `Số đo cũ, cao nhất còn lưu của năm ${s.to.slice(0, 4)}`}: ${v}, ${s.vi}, ${away}, ${when}, của ${whose(by, true)}.${rough} Đo tại điểm đó, không phải ruộng của bạn.`
         : `${by.canal ? "Older sample" : by.spot ? "Older reading" : s.by === "paper" ? `Newspaper reading, the highest reported for ${s.to.slice(0, 4)}` : `Older reading, the highest on file for ${s.to.slice(0, 4)}`}: ${v}, ${s.en}, ${away}, ${when}, by ${whose(by, false)}.${rough} It is from that point, not your field.` });
-    return { ...(card || { state: "older", province }), older: [...((card && card.older) || []), { text, src: { url: s.url, name: by.name }, stale: +s.to.slice(0, 4) < new Date().getFullYear() - 2 }] };
+    return { ...(card || { state: "older", province }), older: [...((card && card.older) || []), { text, ppt: s.ppt, src: { url: s.url, name: by.name }, stale: +s.to.slice(0, 4) < new Date().getFullYear() - 2 }] };
   }
   /* The institute's weekly forecast (J.week, communes with no station): where no current reading speaks, it sets the level from its issue date to its last day. Older readings stay under it. */
   function week(id, today, card) {

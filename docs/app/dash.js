@@ -69,7 +69,7 @@ const Dash = (() => {
       goal: "Điều quan trọng nhất", year: "Tính theo", size: "Diện tích (ha)", name: "Tên ruộng",
       del: "Xoá ruộng", fieldN: (i) => `Ruộng ${i}`,
       swH: (n) => `Đổi cách trồng của ruộng sang ${n}?`, swP: (n) => `Ruộng đang ghi: ${n}. Đổi thì việc cần làm và lịch mùa vụ sẽ theo cách trồng mới.`, swYes: "Đổi", swNo: (n) => `Giữ ${n}`,
-      saveSalt: "Lưu xã này", linkFail: "Không tải được nơi trong liên kết. Mở lại liên kết khi có mạng.", riverNote: "Nước sông gần bạn có thể mặn hơn số ở trên: đo trước khi bơm.", copyH: "Chép tin nhắn này", copyP: "Nhấn giữ vào chữ, chọn Sao chép, rồi dán vào Zalo.", keepTip: "iPhone: nếu 7 ngày dùng Safari mà không mở trang này, ruộng đã lưu có thể bị xóa. Bấm Chia sẻ, chọn “Thêm vào MH chính”: ruộng sẽ theo sang ứng dụng mở từ biểu tượng đó. Nếu không thấy, hãy lưu lại ở đó.", savedSalt: "Đã lưu xã. Đang tạm ghi 3 vụ lúa mỗi năm; sửa ở Khác, Ruộng của tôi.",
+      saveSalt: "Lưu xã này", linkFail: "Không tải được nơi trong liên kết. Mở lại liên kết khi có mạng.", riverNote: "Nước sông gần bạn có thể mặn hơn số ở trên: đo trước khi bơm.", copyH: "Chép tin nhắn này", copyP: "Nhấn giữ vào chữ, chọn Sao chép, rồi dán vào Zalo.", keepTip: "iPhone: nếu 7 ngày dùng Safari mà không mở trang này, ruộng đã lưu có thể bị xóa. Bấm Chia sẻ, chọn “Thêm vào MH chính”: ruộng sẽ theo sang ứng dụng mở từ biểu tượng đó. Nếu không thấy, hãy lưu lại ở đó.",
       saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào xã có ruộng của bạn", mapDelta: "Bản đồ độ mặn ĐBSCL: chạm một xã", mapEdit: "Đang sửa: {n}",
       field: "Trong ruộng (ước tính)",
       rain: (n) => `Mưa cả năm khoảng ${n} mm (CHIRPS)`, 
@@ -123,7 +123,7 @@ const Dash = (() => {
       goal: "What matters most", year: "Based on", size: "Size (ha)", name: "Field name",
       del: "Delete field", fieldN: (i) => `Field ${i}`,
       swH: (n) => `Switch this field to ${n}?`, swP: (n) => `The field is set to ${n}. If you switch, the to-dos and season calendar follow the new one.`, swYes: "Switch", swNo: (n) => `Keep ${n}`,
-      saveSalt: "Save this commune", linkFail: "Could not load the place in this link. Open the link again when you have signal.", riverNote: "River water near you may be saltier than the figure above: measure before you pump.", copyH: "Copy this message", copyP: "Press and hold the text, choose Copy, then paste it into Zalo.", keepTip: "iPhone: if you use Safari for 7 days without opening this page, your saved field can be deleted. Tap Share, choose “Add to Home Screen”: your field comes along to the app that opens from that icon. If it is not there, save it again there.", savedSalt: "Commune saved. It is set to 3 rice crops a year for now; change it in More, My fields.",
+      saveSalt: "Save this commune", linkFail: "Could not load the place in this link. Open the link again when you have signal.", riverNote: "River water near you may be saltier than the figure above: measure before you pump.", copyH: "Copy this message", copyP: "Press and hold the text, choose Copy, then paste it into Zalo.", keepTip: "iPhone: if you use Safari for 7 days without opening this page, your saved field can be deleted. Tap Share, choose “Add to Home Screen”: your field comes along to the app that opens from that icon. If it is not there, save it again there.",
       saveField: "Use this plan for my field", updField: "Use this plan for my field", savedT: "Saved to My fields", toDash: "My fields", mapHint: "Tap the commune where your field is", mapDelta: "Delta salinity map: tap an area", mapEdit: "Editing: {n}",
       field: "In the field (estimate)",
       rain: (n) => `Rain about ${n} mm a year (CHIRPS)`, 
@@ -231,7 +231,7 @@ const Dash = (() => {
     const code = c.months[m], prev = PV(c, m), next = NX(c, m), J = T("job");
     const cl = c.cells && c.cells.find((y) => y.m === m);
     if (code === "-") return cl && cl.src === "wait" ? (cl.why ? T("waitJobW")[cl.why] : T("waitJob")) : prev !== "-" && prev[0] !== "S" ? J.restA : J.rest;
-    const k = code[0], n = cropName(c, code), st0 = prev !== code, en = next !== code, f = (x) => (typeof x === "function" ? x(n) : x);
+    const k = code[0], n = cropName(c, code), st0 = prev !== code || !!(cl && cl.late && c.end && c.end.free && cl.idx === c.end.idx + 1), en = next !== code, f = (x) => (typeof x === "function" ? x(n) : x);
     if (code[1] === "0" && m === CM && reaped(c.now)) return T("reapedJob");
     if (st0 && k !== "S" && curSite && monthLv(curSite, m, curNino) === "man") return T("sowWait")(n);
     if (st0 && cl && cl.late) return T("lateSow")(n);
@@ -304,7 +304,7 @@ const Dash = (() => {
     return parts.map((x) => `<p class="a-mut">${esc(one(x))}</p>`).join("") + (rest.length ? `<details class="fold"${Folds.attrs("ahead")}><summary>${esc(T("aheadHow"))}</summary>${rest.map((x) => `<p class="a-mut">${esc(L(x))}</p>`).join("")}</details>` : "") };
   const aheadSrc = (f) => { const { sf, sn, sa, ro, pw } = aheadParts(f); return [...new Set([(sf || sn) && "KTTV", ...sa.map((x) => x.src), ro && "ECMWF SEAS5 · Open-Meteo", pw && "Cục Trồng trọt và BVTV"].filter(Boolean))].join(" · ") };
   Object.assign(W.vi, { sgSaltUsual: "Tháng này thường mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltNow: "Nước đang mặn: đo độ mặn trước khi bơm nước vào ruộng. Lúa cần nước dưới 1‰.", sgSaltSoon: (m) => `Mặn có thể về từ tháng ${m}: trữ đủ nước ngọt dùng khoảng 15 ngày trong ao, kênh, bồn.`,
-    sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", cropQ: "Ruộng đang trồng gì?", cropLater: "Diện tích và các vụ khác hỏi sau, khi cần.", fldSaved: "Đã lưu ruộng. Sửa ở Khác, Ruộng của tôi.", cwUnit: "Tiền vốn và tiền lời cho 1 ha, mỗi năm.", cwMine: "Cách bạn đang làm", cwProfit: "Tiền lời", cwCost: "Tiền vốn", cwSalt: "Cây gặp mặn", cwN: (n) => `${n} tháng`, cwWhy: "Vì sao & nguồn", cwPick: "Chọn cách trồng này", cwOther: "Các cách khác", cwSrc: "Ước tính từ số liệu đã công bố.", cwSrcH: "Nguồn", navWater: "Nước", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
+    sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", cropQ: "Ruộng đang trồng gì?", cropLater: "Diện tích và các vụ khác hỏi sau, khi cần.", fldSaved: "Đã lưu ruộng. Sửa ở Khác, Ruộng của tôi.", cwUnit: "Tiền vốn và tiền lời, triệu đồng cho 1 ha, mỗi năm.", cwMine: "Cách bạn đang làm", cwProfit: "Tiền lời", cwCost: "Tiền vốn", cwSalt: "Cây gặp mặn", cwN: (n) => `${n} tháng`, cwWhy: "Vì sao & nguồn", cwPick: "Chọn cách trồng này", cwOther: "Các cách khác", cwSrc: "Ước tính từ số liệu đã công bố.", cwSrcH: "Nguồn", navWater: "Nước", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
   Object.assign(W.en, { sgSaltUsual: "This month is usually salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltSoon: (m) => `Salt may come from ${MLONG(m - 1)}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
     sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", cropQ: "What is in the field now?", cropLater: "Size and the other seasons can wait.", fldSaved: "Field saved. Edit it in More, My fields.", cwUnit: "Cost and profit for 1 ha, per year.", cwMine: "What you do now", cwProfit: "Profit", cwCost: "Cost", cwSalt: "Crops in salt", cwN: (n) => `${n} month${n === 1 ? "" : "s"}`, cwWhy: "Why, and sources", cwPick: "Choose this way", cwOther: "Other ways", cwSrc: "Estimated from published figures.", cwSrcH: "Sources", navWater: "Water", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
   const MNUM = (m) => (lang() === "vi" ? "T" + (m + 1) : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]);
@@ -439,7 +439,7 @@ const Dash = (() => {
     return `<${H} class="nw-h" id="${P}H">${esc(T("nowQ"))}</${H}><p class="nw-why">${esc(T("nowWhy"))}</p><div class="nw-kinds" role="group" aria-labelledby="${P}H">${kinds}</div>${body}`;
   }
   function nwApply(d0, b) {
-    const v = b.dataset.v, t = b.dataset.nw, d = { ...(d0 || {}) };
+    const v = b.dataset.v, t = b.dataset.nw, d = { ...(d0 || {}) }; delete d.guess;
     if (t === "k") { d.k = v; if (v !== "-") { d.weeks = Math.min(d.weeks == null ? (v === "S" ? 8 : 6) : d.weeks, WMAX[v]); d.choice = d.choice || "keep" } }
     if (t === "wk") d.weeks = Math.max(0, Math.min(WMAX[d.k] || 26, (d.weeks == null ? 6 : d.weeks) + +v));
     if (t === "w") d.weeks = +v;
@@ -452,7 +452,7 @@ const Dash = (() => {
   const formKind = (f) => { const k = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 0, 0][Season.real().getMonth()], v = f.seasons && f.seasons[k]; return v && v !== "-" && T("nowK")[v] ? v : null };
   function nowSheet(open) {
     const f = fieldSel(); if (!f) return;
-    if (open) shNow = Season.valid(f.now) && !reaped(f.now) ? { ...f.now, weeks: Season.growing(f.now) ? Season.weeksLeft(f.now) : 0 } : formKind(f) ? nwApply({}, { dataset: { nw: "k", v: formKind(f) } }) : null;
+    if (open) shNow = Season.valid(f.now) && !f.now.guess && !reaped(f.now) ? { ...f.now, weeks: Season.growing(f.now) ? Season.weeksLeft(f.now) : 0 } : formKind(f) ? nwApply({}, { dataset: { nw: "k", v: formKind(f) } }) : null;
     sheet(`<div class="nw nw-sheet">${nowForm(shNow, { site: f.site, dyked: f.dyked, nino: isNino(f), card: cardOf(f) }, false)}
       <div class="dv-acts"><button type="button" class="btn gold" id="nsSave" data-dv="nwsave"${shNow && shNow.k ? "" : " disabled"}>${ic("check", 16)}<span>${esc(T("nowSave"))}</span></button><button type="button" class="btn" data-dv="close"><span>${esc(T("nowLater"))}</span></button></div></div>`);
   }
@@ -584,12 +584,6 @@ const Dash = (() => {
       ${n && n.state === "on" ? bulletinSalt(id, n, isNino(f)) : usualSalt(s, isNino(f), saltLine(f).txt, n)}
       ${st.fields.some((x) => x.site === id && !x.demo) ? "" : `<div class="dv-acts"><button type="button" class="btn gold" data-dv="keepsite" data-id="${id}">${ic("plus", 16)}<span>${esc(T("saveSalt"))}</span></button></div>`}`);
   }
-  function keepSite(id) {
-    if (!sites().some((s) => s.id === id)) return;
-    const f = { id: "f" + Date.now(), name: L(siteOf(id).name), site: id, seasons: ["R", "R", "R"], size: null };
-    st.fields.push(f); st.sel = f.id; importPlanner(); save(); closeSheet(); backToDash();
-    try { App.toast(Farm.said(T("savedSalt"))) } catch (e) {}
-  }
   const reapedCard = (f) => (reaped(f.now) ? `<section class="t-card t-ask" aria-labelledby="tRpH"><span class="t-aki" aria-hidden="true">${ic("basket", 28)}</span><div><h3 id="tRpH">${esc(T("reapedH"))}</h3><p>${esc(T("reapedP")(fD(Season.harvestOf(f.now))))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>` : "");
   /* 12: Safari clears a site's storage after 7 days of use without a visit; a Home Screen app is spared but starts empty */
@@ -660,6 +654,12 @@ const Dash = (() => {
     if (w.by === "usual" || w.v < 1 || !c.months.some((x) => x[0] === "R")) return "";
     return `<div class="s-card s-warn dv-planno">${ic("warn", 30)}<div><b>${esc(T("sNow2")(fig1(w.v) + "‰"))}</b></div></div>`;
   }
+  /* no station here, so the plan knows no salt: a salty sample is said with its date, and the crop advice stays (Ken, 26 Dec 2026) */
+  function sampleWarn(f) {
+    if (!noSalt(f.site)) return "";
+    const n = Ahead.now(f.site), older = ((n && n.older) || []).filter((o) => !o.stale && o.ppt >= 1);
+    return older.length ? `<div class="s-card s-warn dv-planno">${ic("warn", 30)}<div>${olderLines({ older })}</div></div>` : "";
+  }
   /* ---------- Season: the 12 months as a path, done / you are here / coming ---------- */
   function seasonPage(f) {
     const c = planOf(f), d = Season.now(), ni = Season.absOf(d), nino = isNino(f), segs = [];
@@ -677,10 +677,10 @@ const Dash = (() => {
     const ahead = aheadText(f);
     return `<div class="t-page">
       <header class="ss-hd"><p class="sd-eyebrow">${esc(f.name)} · ${esc(short(siteOf(f.site)))}</p><h2 id="dvH" aria-level="1" class="ss-h">${esc(T("seasH"))}</h2><p class="ss-sub"><b>${esc(L(c.name))}</b> · ${esc(fRg(c.a0, c.a0 + 11))}</p></header>
-      ${reapedCard(f)}${seasonSalt(f, c, nino)}${c.sow ? sowBtn(f, c, "t-sow") : ""}
+      ${reapedCard(f)}${seasonSalt(f, c, nino)}${sampleWarn(f)}${c.sow ? sowBtn(f, c, "t-sow") : ""}
       <ol class="ss-tl">${rows}</ol>
       <button type="button" class="btn t-wide" data-dv="compare">${ic("swap", 18)}<span>${esc(T("compare"))}</span></button>
-      ${Season.valid(f.now) ? "" : `<button type="button" class="btn gold t-wide" data-dv="nownow">${ic("rice", 18)}<span>${esc(formKind(f) ? T("nowAskH2") : T("nowAskH"))}</span></button>`}
+      ${Season.valid(f.now) && !f.now.guess ? "" : `<button type="button" class="btn gold t-wide" data-dv="nownow">${ic("rice", 18)}<span>${esc(formKind(f) ? T("nowAskH2") : T("nowAskH"))}</span></button>`}
       ${ahead ? `<details class="fold s-ahead"${Folds.attrs("season")}><summary>${esc(T("aheadH"))}</summary>${ahead}<small>${esc(aheadSrc(f))}</small></details>` : ""}
       <p class="sd-src">${esc(T("est"))}</p></div>`;
   }
@@ -902,19 +902,29 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     const main = others.filter((x) => !x.no).slice(0, 3), rest = others.filter((x) => !main.includes(x));
     const rows = (l) => l.map((o) => wayRow(f, o, nino)).join("");
     return `<div class="t-page"><header class="ss-hd cw-hd"><button type="button" class="dv-shx" data-dv="toseason" aria-label="${esc(T("back"))}">${ic("back", 22)}</button><h2 id="dvH" aria-level="1" class="ss-h">${esc(T("compare"))}</h2></header>
-      <p class="sd-note">${esc(T("cwUnit"))} ${esc(Money.note())}</p>
+      <p class="sd-note">${esc(T("cwUnit"))} ${esc(Money.note())}</p>${sampleWarn(f)}
       ${rows((mine ? [mine] : []).concat(main))}
       ${rest.length ? `<details class="fold"><summary>${esc(T("cwOther"))}</summary><div class="cw-rest">${rows(rest)}</div></details>` : ""}
       <p class="sd-src">${esc(T("cwSrc"))} ${esc(T("ask"))}</p></div>`;
   }
   const sayWay = (f, id) => { const o = rank(f).find((x) => x.c.id === id); if (!o) return ""; const c = o.c, g = wayFigs(f, c);
-    return [L(c.name), `${T("cwProfit")} ${g.profit}`, `${T("cwCost")} ${g.cost}`, `${T("cwSalt")} ${g.salt}`, ...threeLines(c).map((x) => L(x))].join(". "); };
+    const money = (v) => (lang() === "vi" && v !== "–" ? `${v} triệu đồng` : v);
+    return [L(c.name), `${T("cwProfit")} ${money(g.profit)}`, `${T("cwCost")} ${money(g.cost)}`, `${T("cwSalt")} ${g.salt}`, ...threeLines(c).map((x) => L(x))].join(". "); };
 
   /* ---------------- map flow: add / edit a field, save the chosen plan back ---------------- */
   /* phone: a strip under the top bar that says where you are going back to and what to do on the map */
   const backLabel = () => { const b = $("#dvBack"); if (!b) return; const f = editing && st.fields.find((x) => x.id === editing);
     const hint = deltaMap || document.body.classList.contains("vn-country") ? T("mapDelta") : f ? T("mapEdit").replace("{n}", f.name) : T("mapHint");
     b.innerHTML = `<span class="bm-ic">${ic("back", 18)}</span><span class="bm-tx"><span class="bm-t">${esc(T("toDash"))}</span> <span class="bm-h"><i class="bm-dot" aria-hidden="true"></i><span>${esc(hint)}</span></span></span>` };
+  /* The crop the farmer tapped is in the field this month. Without `now` the plan shows its own calendar, which can say "rest" or "sow" over a standing crop.
+     The harvest is a guess until the weeks are asked (`guess`): the end of the plan's season of that crop that runs now or starts within 2 months
+     (sown early), else the end of this month. */
+  function stand(f, k) {
+    if (k === "-") return;
+    const card = cardOf(f), a0 = Season.absOf(Season.real()), is = (i) => card.months[(a0 + i) % 12][0] === k; let n = [0, 1, 2].find(is) ?? 0; while (n < 11 && is(n)) n++;
+    const weeks = Math.floor((+Season.mStart(a0 + Math.max(1, n)) - Season.real()) / Season.WEEK);
+    f.now = { k, weeks: Math.min(WMAX[k], Math.max(1, weeks)), choice: "keep", at: Date.now(), guess: true }; save();
+  }
   /* a new field: pick the commune, then the form; the planner opens only once the field is saved or tried */
   const newField = (id) => sheet(`<h2>${esc(T("cropQ"))}</h2><p class="sd-note">${esc(L(siteOf(id).name))}. ${esc(T("cropLater"))}</p>
     <div class="dv-crops">${[["R", "rice"], ["S", "shrimp"], ["U", "upland"], ["-", "fallow"]].map(([k, i]) => `<button type="button" class="btn t-wide" data-dv="cropnew" data-id="${id}" data-k="${k}">${ic(i, 22)}<span>${esc(T("nowK")[k])}</span></button>`).join("")}</div>`);
@@ -956,7 +966,7 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
     if (f.site !== s.id) delete f.rot;
     Object.assign(f, { site: s.id, weights: w, goal: null, year: m === "latest" || m === (DATA.outlook && DATA.outlook.elnino ? "elnino" : "typical") ? null : m, crop: A.upCrop ? A.upCrop() : null, seasons: seas || SEAS_OF[cur] || ["R", "R", "R"], wfP: wf.p, wfM: wf.m, savedAt: Date.now() });
     if (!f.startAt) f.startAt = Date.now();
-    if (flowNow && flowNow.k) f.now = { k: flowNow.k, weeks: flowNow.k === "-" ? 0 : flowNow.weeks, choice: flowNow.choice || "keep", at: Date.now() };
+    if (flowNow && flowNow.k) f.now = { k: flowNow.k, weeks: flowNow.k === "-" ? 0 : flowNow.weeks, choice: flowNow.choice || "keep", at: Date.now(), guess: flowNow.guess };
     const nb = document.getElementById("noBrackish"); f.noBrackish = !!(nb && nb.checked);
     const dk = document.getElementById("dyked"); f.dyked = !!(dk && dk.checked);
     if (!f.rot) f.rot = cardsFor(siteOf(s.id), "typical", null).some((c) => c.id === cur) ? cur : rank(f)[0].c.id;   /* what they grow now */
@@ -1061,7 +1071,7 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
       case "home": return go("dash");
       case "useyes": { const f = fieldSel(); if (!f) return; f.rot = d.id; f.savedAt = Date.now(); save(); if (view === "compare") go("season"); else { closeSheet(); render(); $("#dvPanel").scrollTop = 0 }
         try { App.toast(T("usedT")(L(cardOf(f).name))) } catch (e) {} return }
-      case "keepsite": return keepSite(d.id);
+      case "keepsite": return newField(d.id);
       case "usualshare": return usualShare(d.site);
       case "peek": return Picker.open((id) => saltSheet(id));
       case "fbzalo": { const f = fieldSel(); return send(T("fbMsg")(f ? L(siteOf(f.site).name) : "-"), "") }
@@ -1081,7 +1091,7 @@ footer{margin-top:12px;font-size:11px;color:#444;border-top:1px solid #999;paddi
       case "say": { const f = fieldSel(); return f && App.speak(d.say, sayWay(f, d.say)) }
       case "sow": { const f = fieldSel(); return f && sheet(nextCard(f, planOf(f))) }
       case "add": return addField();
-      case "cropnew": { const id = App.quickField(d.id, d.k); if (!id) return; closeSheet(); showField(id); try { App.toast(Farm.said(T("fldSaved"))) } catch (e) {} return }
+      case "cropnew": { const id = App.quickField(d.id, d.k); if (!id) return; closeSheet(); importPlanner(); stand(st.fields.find((x) => x.id === id), d.k); showField(id); try { App.toast(Farm.said(T("fldSaved"))) } catch (e) {} return }
       case "editform": { const f = fieldSel(); return f && window.App && App.openFieldForm(f.site, f) }
       case "editmap": return toMap(fieldSel());
       case "paper": Prefs.count("print"); return loadQR().then(paperSheet);

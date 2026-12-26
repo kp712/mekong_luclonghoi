@@ -648,7 +648,7 @@ const CHECKS = [
     const input = page.locator('#dvSheet .s-water input'), out = page.locator('#dvSheet [data-wc-out]');
     await input.fill('abc'); assert((await out.innerText()).includes('Nhập số'), 'bad input not said');
     await input.fill('1,5'); assert((await out.locator('.wc-scale .on').innerText()).includes('1–2‰'), 'level not shown');
-    await page.locator('#dvSheet [data-dv=keepsite]').click(); await page.waitForSelector('body.dv-on .t-page .s-salt'); await page.waitForSelector('#dvSheet', { state: 'hidden' });
+    await page.locator('#dvSheet [data-dv=keepsite]').click(); await tap(page); await page.waitForSelector('.t-page .s-salt');
     assert(await page.evaluate(() => { const s = document.querySelector('.t-page .s-salt'); return [...document.querySelectorAll('.t-page > .t-ask, .t-page .t-cols, .t-page > .dv-flood')].every((e) => s.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) }), 'salt card is not first');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at 320');
   } },
@@ -670,9 +670,31 @@ const CHECKS = [
   } },
   { name: 'keep-site', async run({ page, url }) {
     // critique 24 Dec F13: a shared salt link can be kept without the form
-    await page.goto(url + '#s=VNM.034.009'); await page.locator('#dvSheet [data-dv=keepsite]').click();
+    await page.goto(url + '#s=VNM.034.009'); await page.locator('#dvSheet [data-dv=keepsite]').click(); await tap(page, 'S');
     await page.waitForSelector('body.dv-on .t-page .s-salt');
+    // the crop tapped is the crop in the field this month, and the weeks are still asked
+    assert(await page.evaluate(() => { const f = JSON.parse(localStorage.getItem('mre-farm')).fields[0]; return f.now.k === 'S' && f.now.guess === true }), 'the standing crop was not recorded');
+    await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl'); assert(await page.locator('[data-dv=nownow]').count(), 'weeks not asked');
     assert(await page.evaluate(() => JSON.parse(localStorage.getItem('mre-farm')).fields[0].site) === 'VNM.034.009', 'commune not saved');
+  } },
+  { name: 'sample-warn', async run({ page, url }) {
+    // Ken, 26 Dec 2026: no station but a salty sample (Đất Mới, 22‰): Season and Compare say it with its date; the advice stays
+    const J = { issued: null, areas: {}, stations: {}, province: [], samples: { 'VNM.014.001': { en: 'sampling point at Đất Mới commune', vi: 'điểm lấy mẫu xã Đất Mới', km: 0, from: '2026-12-06', to: '2026-12-07', ppt: 22, url: 'https://example.invalid/s', by: 'cm', keep: true } } };
+    await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: J }));
+    await page.clock.setFixedTime(new Date(2026, 11, 26, 9)); await home(page, url);
+    await page.evaluate(() => localStorage.setItem('mre-farm', JSON.stringify({ fields: [{ id: 'f1', name: 'Ruộng thử', site: 'VNM.014.001', size: 1, seasons: ['R', 'R', 'R'], rot: 'rice3', startAt: Date.now(), savedAt: Date.now() }], sel: 'f1' })));
+    await page.reload(); await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
+    const said = async (where) => { const w = page.locator('.t-page .s-warn'); assert(await w.count() === 1 && (await w.innerText()).includes('22,0‰'), `no dated salty sample on ${where}`) };
+    await said('Season'); await page.locator('.t-page [data-dv=compare]').click(); await page.waitForSelector('.cw-hd'); await said('Compare');
+  } },
+  { name: 'crop-stands', async run({ page, url }) {
+    // 26 Dec: the crop just tapped is this season's crop, so the plan must not say a season was missed because of it
+    await page.clock.setFixedTime(new Date(2026, 11, 26, 9));
+    for (const k of ['R', 'S', 'U']) {
+      await home(page, url); await page.evaluate(() => localStorage.clear()); await page.goto(url + '?k=' + k + '#s=VNM.014.001');
+      await page.locator('#dvSheet [data-dv=keepsite]').click(); await tap(page, k); await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
+      const t = await page.locator('.ss-tl').innerText(); assert(!t.includes('Không kịp'), `${k}: ${t.replace(/\n+/g, ' | ')}`);
+    }
   } },
   { name: 'one-water', async run({ page, url }) {
     const J = { issued: '2027-02-10', url: 'https://example.invalid/b', measured: { from: '2027-02-01', to: '2027-02-10' }, forecast: { from: '2027-02-11', to: '2027-02-20', risk: 2 }, province: [],
@@ -745,7 +767,9 @@ const CHECKS = [
   } },
   { name: 'nextcrop', async run({ page, url }) {
     await page.clock.setFixedTime(new Date(2027, 5, 10, 9));   // June: Trần Đề is salty into June, so the April rice moves to July, under 30 days away
-    await toCards(page, url); await page.reload(); await page.waitForSelector('body.dv-on');
+    await toCards(page, url);   // then forget the crop tapped: a tapped crop counts as this season's, already sown
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('mre-farm')); delete s.fields[0].now; localStorage.setItem('mre-farm', JSON.stringify(s)) });
+    await page.reload(); await page.waitForSelector('body.dv-on');
     const line = await page.locator('.t-nxl').innerText(); assert(/Gieo sạ|Thả giống|đo độ mặn|an toàn/.test(line), 'Water line: ' + line);
     await page.locator('.t-nxl').click(); await page.waitForSelector('#dvSheet .t-next');
     let t = await page.locator('.t-next').innerText(); assert(t.includes('Vụ tới') && /1‰/.test(t), 'card (vi): ' + t);
