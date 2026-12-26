@@ -212,7 +212,7 @@ const CHECKS = [
     await page.waitForSelector('#picker[open]', { state: 'detached' });
     assert(await page.locator('#fieldForm').isVisible(), 'Escape in the picker closed the field form too');
   } },
-  { name: 'picker', async run({ page, url }) {   // the three ways in, old names, and the Delta map's search
+  { name: 'picker', async run({ page, url }) {   // the three ways in, old names, and the salt map's search
     const com = JSON.parse(fs.readFileSync(path.join(root, 'data', 'communes.json'), 'utf8')).communes;
     const [id, tranDe] = Object.entries(com).find(([, c]) => c.name === 'Trần Đề');
     await page.setViewportSize({ width: 390, height: 844 }); await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click();
@@ -240,10 +240,8 @@ const CHECKS = [
     assert(await page.locator('body.dv-on').count() === 1, 'closing the question left the dashboard');
     await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('[data-dvnav=more]:visible');
     await page.locator('[data-dvnav=more]').click(); await page.locator('[data-dv=areamap]:visible').first().click();
-    await page.waitForSelector('#vnFind, .vn-pill', { state: 'attached' });
-    if (!(await page.locator('#vnFind').isVisible())) await page.locator('.vn-pill').click();
-    await page.locator('#vnFind').fill('dai an 2'); await page.locator('#vnFindList [role=option]', { hasText: 'Trần Đề' }).first().click();
-    await page.waitForFunction(id => App.site() && App.site().id === id, id, { timeout: 8000 });
+    await page.locator('#picker.pk-salt .pk-back').click(); await page.locator('#picker input').fill('dai an 2'); await page.locator('#picker [data-commune]', { hasText: 'Trần Đề' }).first().click();
+    await page.waitForFunction(() => /Trần Đề[\s\S]*Mặn tháng/.test(document.querySelector('#picker .pk-name').innerText), null, { timeout: 8000 });
   } },
   // A field saved on one of the old areas opens on the commune that holds its pin.
   { name: 'commune-moved', async run({ page, url }) {
@@ -377,12 +375,6 @@ const CHECKS = [
     await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('.s-salt');
     await compare(page); await page.locator('.cw:not(.mine) > summary').first().click(); await page.locator('.cw[open] [data-use]').click(); await page.waitForSelector('#picker[open]', { timeout: 5000 });
     assert(await page.locator('#fieldForm').isHidden(), 'add-field form opened straight from the sample field');
-  } },
-  { name: 'delta-strip', async run({ page, url }) {
-    // Khác > Bản đồ ĐBSCL: the back strip names the Delta map, not the planner's "tap your field's area"
-    await home(page, url); await page.locator('.dv-welcome [data-dv=demo]').click(); await page.waitForSelector('[data-dvnav=more]:visible');
-    await page.locator('[data-dvnav=more]').click(); await page.locator('[data-dv=areamap]:visible').first().click(); await page.waitForSelector('body.dv-off', { timeout: 8000 });
-    await page.waitForFunction(() => /ĐBSCL/.test((document.querySelector('#dvBack .bm-h') || {}).textContent || ''), null, { timeout: 8000 });
   } },
   { name: 'season-needs-field', async run({ page, url }) {
     // with no field the Season tab is dimmed but still answers: a toast says why, and Today stays
@@ -695,6 +687,22 @@ const CHECKS = [
       await page.locator('#dvSheet [data-dv=keepsite]').click(); await tap(page, k); await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
       const t = await page.locator('.ss-tl').innerText(); assert(!t.includes('Không kịp'), `${k}: ${t.replace(/\n+/g, ' | ')}`);
     }
+  } },
+  { name: 'salt-map', async run({ page, url }) {
+    // Ken, 26 Dec 2026: More > Delta map is a salt map of the communes; a tap shows water and rain, adding a field is its own button
+    await page.clock.setFixedTime(new Date(2027, 2, 10, 9)); await home(page, url);
+    await toMore(page, 'areamap'); await page.waitForSelector('#picker.pk-salt .sm-bar'); await page.waitForSelector('#picker .leaflet-sm-pane img');
+    assert((await page.locator('.sm-mon b').innerText()).includes('Tháng 3'), 'month');
+    assert(await page.locator('.vn-pin-former, .vn-pin-own').filter({ visible: true }).count() === 0, 'old province pins');
+    const m = page.locator('#picker .pk-map'), r = await m.boundingBox(), tapAt = () => page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+    await tapAt(); await page.waitForTimeout(600); await tapAt(); await page.waitForSelector('#picker .pk-yes:visible');
+    const info = () => page.locator('.pk-name').innerText();
+    assert(/Mặn tháng 3/.test(await info()) && /mm/.test(await info()), 'water and rain: ' + await info());
+    await page.locator('[data-sm="1"]').click(); await page.waitForFunction(() => /Mặn tháng 4/.test(document.querySelector('.pk-name').innerText));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll');
+    await page.locator('#picker .pk-more').click(); await page.waitForSelector('#dvSheet.on .s-salt'); await page.locator('#dvSheet .dv-shx').click(); await page.waitForSelector('#dvSheet', { state: 'hidden' });
+    await toMore(page, 'areamap'); await page.waitForSelector('#picker .leaflet-sm-pane img'); await tapAt(); await page.waitForTimeout(600); await tapAt();
+    await page.locator('#picker .pk-yes').click(); await page.waitForSelector('#dvSheet [data-dv=cropnew]');
   } },
   { name: 'one-water', async run({ page, url }) {
     const J = { issued: '2027-02-10', url: 'https://example.invalid/b', measured: { from: '2027-02-01', to: '2027-02-10' }, forecast: { from: '2027-02-11', to: '2027-02-20', risk: 2 }, province: [],

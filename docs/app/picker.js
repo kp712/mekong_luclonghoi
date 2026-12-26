@@ -2,6 +2,7 @@
    borders and rivers. Every way ends on the same screen: the commune, and one button to take it.
    Data, loaded on first use: data/communes.json (names and outlines), data/provinces.json and data/oldnames.json (names from
    before July 2025). The map lies over satellite imagery when there is a connection. The Delta map's search (vn.js) uses find() too.
+   The salt map (saltmap.js) opens the same map with its colours and a commune's figures.
    Globals used: SiteData, Areas, App, Prefs, esc, L (Leaflet; without it the map stays hidden). */
 const Picker = (() => {
   const T = {
@@ -20,7 +21,7 @@ const Picker = (() => {
   const inside = (x, y, rings) => { let c = false; rings.forEach((r) => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } }); return c; };
   const flip = (line) => line.map(([x, y]) => [y, x]);   // the files hold [lon, lat], Leaflet takes [lat, lon]
 
-  let D = null, loading = null, dlg = null, map = null, layers = null, done = null, sel = null, here = null, from = "start";
+  let D = null, loading = null, dlg = null, map = null, layers = null, done = null, sel = null, here = null, from = "start", mode = null;
 
   const load = () => loading || (loading = Promise.all(["communes", "provinces", "oldnames"].map((f) => SiteData.get(`data/${f}.json`))).then(([C, P, O]) => {
     const arc = (i) => (i >= 0 ? C.arcs[i] : C.arcs[~i].slice().reverse());
@@ -109,6 +110,7 @@ const Picker = (() => {
       const c = D.list.find((x) => inside(e.latlng.lng, e.latlng.lat, x.rings));
       if (c) { from = "map"; confirm(c, false); }
     });
+    if (mode) mode.ready(map, D.list, () => { if (sel) figures(sel); });
     return true;
   }
   /* names that fit without covering each other: the picked commune first, then the larger ones */
@@ -146,10 +148,19 @@ const Picker = (() => {
     if (layers.me) layers.me.remove();
     if (here) layers.me = L.circleMarker(here, { radius: 8, weight: 3, color: "#fff", fillColor: "#1A73E8", fillOpacity: 1, interactive: false }).addTo(map);
   }
+  /* the salt map: the picked commune's figures under its name, once its file is here */
+  function figures(c) {
+    Areas.pick(c.id).then(() => {
+      if (sel !== c || !dlg) return;
+      el(".pk-name").innerHTML = `<b>${esc(c.name)}</b> · ${esc(provName(c.province))}${mode.info(c.id)}`;
+      const yes = el(".pk-yes"), more = el(".pk-more"); yes.hidden = more.hidden = false; yes.dataset.take = more.dataset.more = c.id;
+      if (map) map.invalidateSize();
+    }, () => msg(t("fail")));
+  }
   /* the map screen; `former` shades one old province and zooms to it */
   function showMap(former) {
     sel = null; from = "start"; view("map");
-    el(".pk-name").textContent = t("tap"); el(".pk-yes").hidden = true;
+    clearPick();
     if (!ensureMap()) return;
     map.invalidateSize(); mark(null); showMe(); layers.area.clearLayers();
     const last = D.byId[Prefs.getJson("mre-communes", [])[0]];
@@ -166,18 +177,19 @@ const Picker = (() => {
   function confirm(c, fit) {
     sel = c; view("confirm");
     el(".pk-name").innerHTML = `<b>${esc(c.name)}</b> · ${esc(provName(c.province))}`;
-    const yes = el(".pk-yes"); yes.hidden = false; yes.dataset.take = c.id;
+    if (mode) figures(c); else { const yes = el(".pk-yes"); yes.hidden = false; yes.dataset.take = c.id; }
     if (ensureMap()) {
       map.invalidateSize(); mark(c); showMe(); layers.area.clearLayers();
       if (fit) map.fitBounds(c.box, { maxZoom: 12.5, padding: [24, 24], animate: false });
       labels();
     }
-    yes.focus({ preventScroll: true });
+    if (!mode) el(".pk-yes").focus({ preventScroll: true });
   }
+  function clearPick() { el(".pk-name").textContent = t("tap"); el(".pk-yes").hidden = true; const more = el(".pk-more"); if (more) more.hidden = true; }
   function back() {
     sel = null;
     if (dlg.dataset.view === "confirm" && from === "map" && map) {
-      view("map"); mark(null); el(".pk-name").textContent = t("tap"); el(".pk-yes").hidden = true; labels();
+      view("map"); mark(null); clearPick(); labels();
     } else view("start");
   }
 
@@ -200,12 +212,13 @@ const Picker = (() => {
   const icon = (path) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
   function build() {
     const d = document.createElement("dialog"); d.id = "picker"; d.setAttribute("aria-labelledby", "pkH"); d.dataset.view = "start";
-    d.innerHTML = `<div class="pk-box"><div class="pk-top"><button type="button" class="pk-ic pk-back" aria-label="${esc(t("back"))}">${icon("M15 5l-7 7 7 7")}</button><h2 id="pkH">${esc(t("h"))}</h2><button type="button" class="pk-ic pk-x" aria-label="${esc(t("close"))}">${icon("M6 6l12 12M18 6L6 18")}</button></div>
+    if (mode) d.classList.add("pk-salt");
+    d.innerHTML = `<div class="pk-box"><div class="pk-top"><button type="button" class="pk-ic pk-back" aria-label="${esc(t("back"))}">${icon("M15 5l-7 7 7 7")}</button><h2 id="pkH">${esc(mode ? mode.h : t("h"))}</h2><button type="button" class="pk-ic pk-x" aria-label="${esc(t("close"))}">${icon("M6 6l12 12M18 6L6 18")}</button></div>
 <div class="pk-start"><button type="button" class="pk-loc go-btn" autofocus>${esc(t("loc"))}</button>
 <input type="search" autocomplete="off" spellcheck="false" aria-label="${esc(t("find"))}" placeholder="${esc(t("find"))}">
 <p class="pk-msg" role="status"></p><ul class="pk-list"></ul><button type="button" class="pk-tomap"${window.L ? "" : " hidden"}>${esc(t("map"))}</button></div>
 <div class="pk-mapwrap"><div class="pk-map" role="application" aria-label="${esc(t("mapL"))}"></div>
-<div class="pk-bar"><p class="pk-name" role="status"></p><p class="pk-msg" role="status"></p><button type="button" class="pk-yes go-btn" hidden>${esc(t("yes"))}</button></div></div></div>`;
+<div class="pk-bar"><p class="pk-name" role="status"></p><p class="pk-msg" role="status"></p><button type="button" class="pk-yes go-btn" hidden>${esc(mode ? mode.yes : t("yes"))}</button>${mode ? `<button type="button" class="pk-tomap pk-more" hidden>${esc(mode.more)}</button>` : ""}</div></div></div>`;
     document.body.appendChild(d);
     d.addEventListener("input", results);
     d.addEventListener("click", (e) => {
@@ -213,6 +226,7 @@ const Picker = (() => {
       if (e.target === d) { d.close(); return; }
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.take) take(b.dataset.take);
+      else if (b.dataset.more) { const m = mode, id = b.dataset.more; Areas.pick(id).then(() => { d.close(); m.details(id); }, () => msg(t("fail"))); }
       else if (b.dataset.commune) load().then(() => { from = "start"; confirm(D.byId[b.dataset.commune], true); });
       else if (b.dataset.former) showMap(b.dataset.former);
       else if (b.classList.contains("pk-tomap")) { msg(t("wait")); load().then(() => { if (dlg === d) showMap(); }, () => msg(t("fail"))); }
@@ -225,13 +239,15 @@ const Picker = (() => {
     return d;
   }
   /* cb(id) runs once the commune has loaded; without it the planner chooses it. `id` opens straight on that commune (a tap on
-     another map), and Back then shows the map around it. */
-  function open(cb, id) {
+     another map), and Back then shows the map around it. `m` (saltmap.js) starts on the map: {h, yes, more, ready(map, communes,
+     refresh), info(id) -> html, details(id)}. */
+  function open(cb, id, m) {
+    mode = m || null;
     if (dlg) { const old = dlg; if (map) { map.remove(); map = null; } dlg = null; old.close(); old.remove(); }
     done = typeof cb === "function" ? cb : null; sel = null; here = null; from = "start";
     const d = (dlg = build());
     d.showModal();
-    load().then(() => { if (dlg !== d) return; if (id && D.byId[id]) { from = "map"; confirm(D.byId[id], true); } else if (el("input").value) results(); }, () => msg(t("fail")));
+    load().then(() => { if (dlg !== d) return; if (mode) { showMap(); return; } if (id && D.byId[id]) { from = "map"; confirm(D.byId[id], true); } else if (el("input").value) results(); }, () => msg(t("fail")));
   }
   return { open, at, load, find, button: () => `<button type="button" class="pick-btn" data-picker>${esc(t("h"))}</button>` };
 })();

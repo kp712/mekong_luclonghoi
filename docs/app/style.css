@@ -1966,6 +1966,17 @@ input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1 }
 .pk-mapwrap { display: flex; flex: 1; flex-direction: column; min-height: 0 }
 .pk-map { flex: 1; min-height: 0 }
 #picker .pk-map { background: #2b3a30 }
+.sm-bar { display: flex; flex-direction: column; gap: 4px; padding: 0 12px 8px; border-bottom: 1px solid var(--line) }
+.sm-mon { display: flex; align-items: center; gap: 8px; text-align: center }
+.sm-mon b { flex: 1; font-size: 1.125rem }
+.sm-key summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600 }
+.sm-key p { margin: 4px 0; font-size: .875rem; line-height: 1.4; color: var(--ink-2) }
+.sm-ramp { display: block; height: 10px; border-radius: 4px }
+.sm-key .sm-ends { display: flex; justify-content: space-between }
+.sm-sw { display: inline-block; width: 16px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px }
+.sm-line { margin: 6px 0 0; font-size: 1rem; font-weight: 400 }
+.sm-line small { color: var(--ink-2) }
+.pk-more { min-height: 48px }
 #picker .leaflet-container { background: var(--panel-solid); font-family: var(--font) }
 .pk-bar { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line) }
 .pk-name { margin: 0; font-size: 1.125rem }
