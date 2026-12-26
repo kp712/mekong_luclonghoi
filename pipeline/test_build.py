@@ -1147,7 +1147,7 @@ def test_outlines():
             s = next(x for x in sites.SITES if x["id"] == sid)
             assert mo.inside(s["lon"], s["lat"], rings(g["province"][p["id"]])), sid
     prov = json.loads((build.OUT.parent / "provinces.json").read_text(encoding="utf-8"))
-    assert prov["salt_km"] == salinity.SALT_KM == 25  # vn.js clips the salt colour with it; its key text says "25 km"
+    assert prov["salt_km"] == salinity.SALT_KM == 25  # the map and its text use "25 km"
     assert mo.dp([(0, 0), (1, 0.0001), (2, 0)], 0.01) == [(0, 0), (2, 0)] and len(mo.dp([(0, 0), (1, 1), (2, 0)], 0.01)) == 3
 
 
@@ -2012,7 +2012,7 @@ def test_offline_precache():
     sw, idx = (docs / "sw.js").read_text(encoding="utf-8"), (docs / "index.html").read_text(encoding="utf-8")
     pre = set(re.findall(r'^  "([^"]+)",?$', sw, re.M)) - {"./"}
     need = set(re.findall(r'(?:src|href)="((?:app|data)/[^"#?]+)"', idx)) | set(re.findall(r'data-src="([^"]+)"', idx))
-    need |= {"index.html", "data/sites.json", "data/provinces.json", "data/salt_model.json", "data/salt_now.json", "app/vn_geo.js", "app/costs.json", "app/research.json", "manifest.webmanifest"}
+    need |= {"index.html", "data/sites.json", "data/provinces.json", "data/salt_model.json", "data/salt_now.json", "app/costs.json", "manifest.webmanifest"}
     assert need <= pre, sorted(need - pre)
     assert all((docs / p).is_file() for p in pre), [p for p in pre if not (docs / p).is_file()]
     man = json.loads((docs / "manifest.webmanifest").read_text(encoding="utf-8"))

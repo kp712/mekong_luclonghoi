@@ -1,4 +1,4 @@
-"""The salt map's cell state, decided once (docs/app/vn.js only paints it): what colours each ~1.1 km cell of the area's box in one
+"""The salt map's cell state, decided once (docs/app/saltmap.js only paints it): what colours each ~1.1 km cell of the area's box in one
 month of one view, in this order (first that holds):
   0 READING  a KTTV station that reads this month within SALT_KM (25 km),
   1 FRESH    a fresh rule: beyond the longest reported 4‰ reach in any month (limits.is_fresh), or the wet-season rule (limits.wet_fresh),
@@ -42,7 +42,7 @@ def has_model(x, la, lo):
 
 
 def reads(st, view, m):
-    """Does the station colour month m (0-based) of this view? (the rule docs/app/vn.js used to hold)"""
+    """Does the station colour month m (0-based) of this view? (the rule docs/app/saltmap.js used to hold)"""
     if view not in st:
         return False
     return st[view]["monthly"][m] is not None if st.get("window") else m in st["read"]

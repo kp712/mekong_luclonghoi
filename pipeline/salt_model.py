@@ -217,7 +217,7 @@ CHARS = 92  # a value is one character: chr(33 + round(2 * ‰)), at most 46‰
 
 
 def export(r):
-    """The model as the JSON docs/app/vn.js reads (r = model(...)): the lattice mask (one char per lattice cell: E, W, I zone or '.' outside)
+    """The model as the JSON docs/app/saltmap.js reads (r = model(...)): the lattice mask (one char per lattice cell: E, W, I zone or '.' outside)
     and, per view and month, one char per masked cell in mask order."""
     g = r["grid"]
     i0, i1 = min(round(c[0] / STEP) for c in g), max(round(c[0] / STEP) for c in g)
@@ -236,7 +236,7 @@ def export(r):
 
 
 def lookup(x, la, lo):
-    """(index of the nearest masked cell within one step of the point in the export x, or None), as vn.js does it."""
+    """(index of the nearest masked cell within one step of the point in the export x, or None), as saltmap.js does it."""
     i, j = round((la - x["s"]) / x["step"]), round((lo - x["w"]) / x["step"])
     rows = len(x["mask"]) // x["cols"]
     cand = [(abs(a - i) + abs(b - j), a, b) for a in range(i - 1, i + 2) for b in range(j - 1, j + 2)

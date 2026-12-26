@@ -2,7 +2,7 @@
    It is fetched once without blocking the page; the app scripts (index.html, type="text/x-after-data") start, in order,
    only after it has arrived, so every script still finds DATA ready. It is reshaped into the two forms the app code uses:
    DATA (map, cards, plan) and RX.DATA (salt model, dashboard). No numbers are added here.
-   costs.json (published costs) and research.json (rice varieties, live-data feeds) sit next to this file. */
+   costs.json (published costs) sits next to this file. */
 const SiteData = (() => {
   const get = (url) => fetch(url, { credentials: "same-origin" }).then((r) => { if (!r.ok) throw new Error("Could not load " + url + " (" + r.status + ")"); return r.json() });
   const pick = (o, ks) => { const r = {}; ks.forEach((k) => { if (o[k] !== undefined) r[k] = o[k] }); return r };
@@ -51,7 +51,7 @@ const SiteData = (() => {
 const floodHit = (s, c, dyked) => (dyked || !s || !s.flood ? [] : s.flood.filter((m) => /^[RTU]/.test(c.months[m - 1]) && !floodSown(s, c).includes(m)));
 /* winter–spring months an official calendar sows into water the maps show: noted, not marked */
 const floodSown = (s, c, dyked) => (dyked || !s || !s.flood || !c.official ? [] : s.flood.filter((m) => c.months[m - 1] === "R1"));
-let SITES_JSON, DATA, COSTS, RESEARCH, SALT_NOW, SALT_READY;
+let SITES_JSON, DATA, COSTS, SALT_NOW, SALT_READY;
 /* esc: the one HTML escape for every script (they all load after this file); a missing value gives "" */
 const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 /* Farm: the one saved list of fields, shared by the planner (app.js) and the dashboard (dash.js), in "mre-farm".
@@ -199,8 +199,8 @@ AppReady.on(() => SITES_JSON.sites.filter((s) => Areas.isCommune(s.id)).forEach(
   };
   /* the salt card: never waited for (sw.js asks the network first, seconds on a weak signal); dash.js redraws when it lands */
   SALT_READY = SiteData.get("data/salt_now.json").catch(() => null).then((n) => { SALT_NOW = n });
-  Promise.all([SiteData.get("data/sites.json"), SiteData.get("app/costs.json"), SiteData.get("app/research.json")])
-    .then(([j, c, r]) => Areas.boot(j).then(() => { SITES_JSON = j; DATA = SiteData.app(j); COSTS = c; RESEARCH = r; start() }))
+  Promise.all([SiteData.get("data/sites.json"), SiteData.get("app/costs.json")])
+    .then(([j, c]) => Areas.boot(j).then(() => { SITES_JSON = j; DATA = SiteData.app(j); COSTS = c; start() }))
     .catch(fail);
 })();
 /* offline copy and home-screen install (sw.js); not available when the page is opened from disk (file://). Registered only once the app is up: saving

@@ -1,7 +1,7 @@
 /* picker.js: pick a commune, three ways: the phone's location, a name (new or old, no accents needed) or a map of commune
    borders and rivers. Every way ends on the same screen: the commune, and one button to take it.
    Data, loaded on first use: data/communes.json (names and outlines), data/provinces.json and data/oldnames.json (names from
-   before July 2025). The map lies over satellite imagery when there is a connection. The Delta map's search (vn.js) uses find() too.
+   before July 2025). The map lies over satellite imagery when there is a connection. 
    The salt map (saltmap.js) opens the same map with its colours and a commune's figures.
    Globals used: SiteData, Areas, App, Prefs, esc, L (Leaflet; without it the map stays hidden). */
 const Picker = (() => {
