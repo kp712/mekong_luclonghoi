@@ -72,7 +72,7 @@ def parse_measured(text, tables):
     join = r"\s*(?:và|,|-|–)\s*(?:ngày\s+)?"  # "29 và 30/11/2026" or, across months, "30/11 và 01/12/2026"
     day = re.search(rf"ngày\s+(\d{{1,2}})(?:/(\d{{1,2}})(?:/\d{{4}})?(?={join}))?(?:{join}(\d{{1,2}}))?/(\d{{1,2}})/(\d{{4}})",
                     unicodedata.normalize("NFC", text))
-    ppt, salt, place, width = {}, None, None, 0
+    ppt, salt, place, width, ends = {}, None, None, 0, []
     for table in tables:
         head = [unicodedata.normalize("NFC", " ".join((c or "").split())) for c in (table[0] if table else [])]
         rows = table
@@ -83,11 +83,16 @@ def parse_measured(text, tables):
             if salt is None or place is None:  # the advice tables carry no salinity
                 continue
             width = len(head)
+            # a page of merged cells: a heading spans several columns, up to the next heading
+            ends = [next((k for k in range(j + 1, width) if head[k]), width) for j in range(width)]
         for row in rows:
-            cells = [" ".join((c or "").split()) for c in row]
-            if len(cells) > salt and cells[0].isdigit():  # read by the header's column, so a blank cell raises here
-                key = unicodedata.normalize("NFC", f"{cells[1]}|{cells[place]}")
-                ppt[key] = max(ppt.get(key, 0), float(cells[salt].replace(",", ".")))
+            if len(row) > salt and (row[0] or "").strip().isdigit():
+                # a value, or the pieces of a split name, sits anywhere under its heading; a blank raises
+                no, name, commune_, value = (" ".join("".join(c or "" for c in row[j:ends[j]]).split()) for j in (0, 1, place, salt))
+                if not name or not commune_:
+                    raise ValueError(f"row {no} has no name or commune")
+                key = unicodedata.normalize("NFC", f"{name}|{commune_}")
+                ppt[key] = max(ppt.get(key, 0), float(value.replace(",", ".")))
     if not day or not ppt or max(ppt.values()) > 40:
         raise ValueError("measured table in a layout this parser does not know")
     first, last, year = int(day[2] or day[4]), int(day[4]), int(day[5])

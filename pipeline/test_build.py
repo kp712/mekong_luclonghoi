@@ -2738,6 +2738,17 @@ def test_camau_water():
         assert (got["from"], got["to"]) == days, (text, got)
     more = fc.parse_measured("ngày 30/11/2026", [[], table, [["3", "Sông B", "Xã Đất Mũi", "7", "4"]]])["ppt"]
     assert more["Sông B|Xã Đất Mũi"] == 4, "a table going on to the next page without its header"
+    # a page of merged cells: a heading spans several columns, and a value or a split name sits anywhere under it
+    wide = [["STT", "Điểm quan trắc", "", "", "Xã/ phường", "", "Độ mặn (‰)"],
+            ["1", "", "Sông C", "", "", "Xã Đất Mũi", "6"], ["2", "K", "ênh D", "", "Xã Đất Mũi", "", "2"]]
+    got = fc.parse_measured("ngày 30/11/2026", [wide])["ppt"]
+    assert got == {"Sông C|Xã Đất Mũi": 6, "Kênh D|Xã Đất Mũi": 2}, got
+    try:
+        fc.parse_measured("ngày 30/11/2026", [[table[0], ["1", "Sông A", "", "7", "2"]]])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a reading with no commune was kept")
     ids = {"phú mỹ": "a", "tân thành": "b"}
     assert fc.commune("Xã Phú Mỹ", ids) == ("a", False) and fc.commune("Phường Tân Thành – 2", ids) == ("b", True) and not fc.commune("Xã Tân Phú Mỹ", ids)[0]
     rounds, points = build.camau_rounds()
