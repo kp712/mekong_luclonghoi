@@ -23,7 +23,6 @@ const Dash = (() => {
   /* ---------------- words ---------------- */
   const W = {
     vi: {
-      open: "Mở",
 
       delThis: "Xoá ruộng này", delH: (n) => `Xoá "${n}"?`, delP: "Kế hoạch của ruộng này sẽ bị xoá khỏi máy. Không lấy lại được.", delYes: "Xoá ruộng", cancel: "Không xoá", deleted: "Đã xoá ruộng",
 
@@ -38,7 +37,6 @@ const Dash = (() => {
 
       aheadH: "Mùa tới", aheadHow: "Cách tính, nguồn và lưu ý",
       eyebrow: "Ven biển Đồng bằng sông Cửu Long · số liệu mưa, mặn và vệ tinh", brand: "Ruộng của tôi", 
-      add: "Thêm ruộng trên bản đồ", 
 
       saltIn: (a, b) => `Thường mặn từ tháng ${a} đến khoảng tháng ${b}`, saltNow: (lv, m) => `Thường còn ${lv} đến khoảng tháng ${m}`, saltNone: "Chưa thấy mặn từ 4‰ ở ruộng này trong năm", stn: (n, km, low, lent) => `Trạm đo gần nhất: ${n}, cách ${km} km.${lent ? " Trạm mượn, không nằm trên nguồn nước của bạn nên độ tin cậy thấp." : low ? " Xa hơn 25 km nên độ tin cậy thấp." : ""}`,
       est: "Độ mặn là ước tính từ báo cáo trạm đo, không đo bằng vệ tinh. ‰ là gam muối trong một lít nước", 
@@ -48,11 +46,11 @@ const Dash = (() => {
       clash: (xs) => `Chú ý: lúa gặp nước mặn ở ${xs.join(", ")}. Đo độ mặn trước khi sạ hoặc lấy nước vào ruộng: lúa đang đứng thì đóng cống khi nước mặn, chưa sạ thì chờ mưa.`, 
 
       moneySrcS: "Lấy số giữa của các số liệu lợi nhuận đã công bố",
-      usedT: (n) => `Đã đổi sang: ${n}`, editField: "Dời ruộng trên bản đồ",  editForm: "Sửa tên, diện tích", langH: "Ngôn ngữ · Language",
-      moneyH: "Tiền lời ước tính", money: (a, b) => `Năm nay khoảng <b>${b}</b> triệu đồng/ha. Năm bình thường: ${a} triệu đồng/ha.`, 
+      usedT: (n) => `Đã đổi sang: ${n}`, editForm: "Sửa tên, diện tích", langH: "Ngôn ngữ · Language",
+      moneyH: "Tiền lời ước tính",
       tot: (h, v) => `Cả ruộng ${h} ha: khoảng ${v} triệu đồng.`, 
 
-      print: "In / lưu file", change: "Đổi cách trồng", sources: "Nguồn dữ liệu", back: "Quay lại", close: "Đóng",
+      print: "In / lưu file", change: "Đổi cách trồng", back: "Quay lại", close: "Đóng",
       crop: { R: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" },
       job: { restA: "Cho ruộng nghỉ, dọn rơm rạ", rest: "Ruộng nghỉ, chuẩn bị vụ sau", R0: (n) => `Làm đất, gieo sạ ${n}`, R1: (n) => `Thu hoạch ${n}`, R: (n) => `Chăm ${n}: bón phân, giữ nước`,
         S0: "Cải tạo ao, thả giống tôm", S1: "Thu hoạch tôm", S: "Chăm tôm: giữ mực nước, đo độ mặn", U0: (n) => `Làm luống, gieo ${n}`, U1: (n) => `Thu hoạch ${n}`, U: (n) => `Chăm ${n}: tưới, bón phân` },
@@ -62,22 +60,16 @@ const Dash = (() => {
       seed: "Giống", fert: "Phân bón", steps: "Các bước chính", 
       preview: "Bản in", save: "Lưu file", doPrint: "In", printHint: "Bản in khổ A4. Lưu file rồi mở để in hoặc lưu PDF.", saved: "Đã lưu",
       ask: "Hỏi cán bộ khuyến nông trước khi đổi cách canh tác.", 
-      use: "Dùng cách này", fit: "Điểm hợp", notHere: "Không làm được ở ruộng này", planNo: "Ruộng bạn không lấy được nước lợ, nên cách trồng này không làm được ở đây. Hãy chọn cách trồng khác.",
+      fit: "Điểm hợp", notHere: "Không làm được ở ruộng này", planNo: "Ruộng bạn không lấy được nước lợ, nên cách trồng này không làm được ở đây. Hãy chọn cách trồng khác.",
 
-      seasons: "Ba vụ trong năm", 
-      pv: ["Ít", "Vừa", "Nhiều"], dyked: "Ruộng có đê bao (không ngập)", floodW: (m) => `Thường ngập vào ${m}, mà cách làm này có lúa hoặc màu trong tháng đó.`, floodSown: (m) => `Còn nước ${m}: chờ rút mới sạ`, brack: "Ruộng không lấy được nước lợ",
-      goal: "Điều quan trọng nhất", year: "Tính theo", size: "Diện tích (ha)", name: "Tên ruộng",
-      del: "Xoá ruộng", fieldN: (i) => `Ruộng ${i}`,
+      dyked: "Ruộng có đê bao (không ngập)", floodW: (m) => `Thường ngập vào ${m}, mà cách làm này có lúa hoặc màu trong tháng đó.`, floodSown: (m) => `Còn nước ${m}: chờ rút mới sạ`,
+      fieldN: (i) => `Ruộng ${i}`,
       swH: (n) => `Đổi cách trồng của ruộng sang ${n}?`, swP: (n) => `Ruộng đang ghi: ${n}. Đổi thì việc cần làm và lịch mùa vụ sẽ theo cách trồng mới.`, swYes: "Đổi", swNo: (n) => `Giữ ${n}`,
       saveSalt: "Lưu xã này", linkFail: "Không tải được nơi trong liên kết. Mở lại liên kết khi có mạng.", riverNote: "Nước sông gần bạn có thể mặn hơn số ở trên: đo trước khi bơm.", copyH: "Chép tin nhắn này", copyP: "Nhấn giữ vào chữ, chọn Sao chép, rồi dán vào Zalo.", keepTip: "iPhone: nếu 7 ngày dùng Safari mà không mở trang này, ruộng đã lưu có thể bị xóa. Bấm Chia sẻ, chọn “Thêm vào MH chính”: ruộng sẽ theo sang ứng dụng mở từ biểu tượng đó. Nếu không thấy, hãy lưu lại ở đó.",
       saveField: "Dùng kế hoạch này cho ruộng", updField: "Dùng kế hoạch này cho ruộng", savedT: "Đã lưu vào Ruộng của tôi", toDash: "Ruộng của tôi", mapHint: "Chạm vào xã có ruộng của bạn", mapDelta: "Bản đồ độ mặn ĐBSCL: chạm một xã", mapEdit: "Đang sửa: {n}",
-      field: "Trong ruộng (ước tính)",
-      rain: (n) => `Mưa cả năm khoảng ${n} mm (CHIRPS)`, 
-      conf: "Độ tin cậy", confL: { high: "cao", medium: "vừa", low: "thấp" },
-      why: "Vì sao"
+      conf: "Độ tin cậy", confL: { high: "cao", medium: "vừa", low: "thấp" }
     },
     en: {
-      open: "Open",
 
       delThis: "Delete this field", delH: (n) => `Delete "${n}"?`, delP: "This field's plan will be removed from this device. It cannot be undone.", delYes: "Delete field", cancel: "Keep it", deleted: "Field deleted",
 
@@ -92,7 +84,6 @@ const Dash = (() => {
 
       aheadH: "The season ahead", aheadHow: "Method, source and notes",
       eyebrow: "Mekong Delta coast · rain, salt and satellite data", brand: "My fields", 
-      add: "Add a field on the map", 
 
       saltIn: (a, b) => `Usually salty from ${MLONG(a - 1)} to about ${MLONG(b - 1)}`, saltNow: (lv, m) => `Usually still ${lv} now, until about ${MLONG(m - 1)}`, saltNone: "No salt of 4‰ or more seen in this field all year", stn: (n, km, low, lent) => `Nearest salinity station: ${n}, ${km} km away.${lent ? " Borrowed: it is not on your water, so low confidence." : low ? " Over 25 km, so low confidence." : ""}`,
       est: "Salt is an estimate from station reports, not measured by satellite. ‰ means grams of salt per litre of water", 
@@ -102,11 +93,11 @@ const Dash = (() => {
       clash: (xs) => `Careful: crops meet salty water in ${xs.join(", ")}. Measure salt before sowing or letting water in: keep the sluice shut for a standing crop while it is salty, and wait for rain before sowing.`, 
 
       moneySrcS: "Middle value of the published profit figures",
-      usedT: (n) => `Changed to: ${n}`, editField: "Move on the map", editForm: "Edit name and size", langH: "Language · Ngôn ngữ",
-      moneyH: "Estimated profit", money: (a, b) => `This year about <b>${b}</b> per ha. Typical year: ${a} per ha.`, 
+      usedT: (n) => `Changed to: ${n}`, editForm: "Edit name and size", langH: "Language · Ngôn ngữ",
+      moneyH: "Estimated profit",
       tot: (h, v) => `Whole field ${h} ha: about ${v}.`, 
 
-      print: "Print / save file", change: "Change plan", sources: "Data sources", back: "Back", close: "Close",
+      print: "Print / save file", change: "Change plan", back: "Back", close: "Close",
       crop: { R: "Rice", S: "Shrimp", U: "Upland crop", "-": "Rest" },
       job: { restA: "Rest the field, clear the straw", rest: "Field rests, prepare the next crop", R0: (n) => `Prepare the field, sow ${n}`, R1: (n) => `Harvest ${n}`, R: (n) => `Tend ${n}: fertilise, keep water`,
         S0: "Clean the pond, stock shrimp", S1: "Harvest shrimp", S: "Tend shrimp: keep water level, check salt", U0: (n) => `Make beds, sow ${n}`, U1: (n) => `Harvest ${n}`, U: (n) => `Tend ${n}: water, fertilise` },
@@ -116,19 +107,14 @@ const Dash = (() => {
       seed: "Seed", fert: "Fertiliser", steps: "Key steps", 
       preview: "Print view", save: "Save file", doPrint: "Print", printHint: "A4 print view. Save the file, then open it to print or save as PDF.", saved: "Saved",
       ask: "Talk to your extension officer before you change how you farm.", 
-      use: "Use this plan", fit: "Fit", notHere: "Not possible on this field", planNo: "No brackish water reaches your field, so this plan cannot work here. Please pick another plan.",
+      fit: "Fit", notHere: "Not possible on this field", planNo: "No brackish water reaches your field, so this plan cannot work here. Please pick another plan.",
 
-      seasons: "Three seasons", 
-      pv: ["Few", "Some", "Many"], brack: "No brackish water reaches the field", dyked: "My field is dyked (no floods)", floodW: (m) => `Usually flooded in ${m}, and this plan has rice or an upland crop then.`, floodSown: (m) => `Water in ${m}: sow once drained`, 
-      goal: "What matters most", year: "Based on", size: "Size (ha)", name: "Field name",
-      del: "Delete field", fieldN: (i) => `Field ${i}`,
+      dyked: "My field is dyked (no floods)", floodW: (m) => `Usually flooded in ${m}, and this plan has rice or an upland crop then.`, floodSown: (m) => `Water in ${m}: sow once drained`,
+      fieldN: (i) => `Field ${i}`,
       swH: (n) => `Switch this field to ${n}?`, swP: (n) => `The field is set to ${n}. If you switch, the to-dos and season calendar follow the new one.`, swYes: "Switch", swNo: (n) => `Keep ${n}`,
       saveSalt: "Save this commune", linkFail: "Could not load the place in this link. Open the link again when you have signal.", riverNote: "River water near you may be saltier than the figure above: measure before you pump.", copyH: "Copy this message", copyP: "Press and hold the text, choose Copy, then paste it into Zalo.", keepTip: "iPhone: if you use Safari for 7 days without opening this page, your saved field can be deleted. Tap Share, choose “Add to Home Screen”: your field comes along to the app that opens from that icon. If it is not there, save it again there.",
       saveField: "Use this plan for my field", updField: "Use this plan for my field", savedT: "Saved to My fields", toDash: "My fields", mapHint: "Tap the commune where your field is", mapDelta: "Delta salinity map: tap an area", mapEdit: "Editing: {n}",
-      field: "In the field (estimate)",
-      rain: (n) => `Rain about ${n} mm a year (CHIRPS)`, 
-      conf: "Confidence", confL: { high: "high", medium: "medium", low: "low" },
-      why: "Why"
+      conf: "Confidence", confL: { high: "high", medium: "medium", low: "low" }
     }
   };
   const T = (k) => W[lang()][k];
@@ -218,7 +204,7 @@ const Dash = (() => {
   }
   const waterWords = (w) => (w.cls === "none" || w.cls === "unk" ? w.word : T("waterW")(w.word));
   const monthLv = (id, m, nino) => (m === CM ? waterNow(id, nino).lv : level(fieldSalt(id, m, nino)));
-  /* a salt figure: the model gives 0 outside the salt months, which reads "< 4‰", never "0,0‰" (as vn.js salTxt); small wraps the unit */
+  /* a salt figure: the model gives 0 outside the salt months, which reads "< 4‰", never "0,0‰" (as the salt map's text); small wraps the unit */
   /* a figure never rounds up across a sowing limit: 0,96 must not read "1,0" beside "fresh" */
   const fig1 = (g) => (level(Math.round(g * 10) / 10) === level(g) ? nf(g, 1) : nf(Math.floor(g * 100) / 100, 2));
   const ppt = (g, small) => (g == null ? "–" : g > 0 ? fig1(g) + (small ? "<small>‰</small>" : "‰") : "< 4‰");
@@ -314,7 +300,7 @@ const Dash = (() => {
   Object.assign(W.vi, {
     demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở xã Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
     navLabel: "Các trang", waterW: (w) => `Nước ${w.toLowerCase()}`, navSeason: "Mùa vụ", navMore: "Khác", 
-    moreDataS: "Mưa, độ mặn, cây và lợi nhuận theo tháng", moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreLabS: "Vẽ lịch 12 tháng của bạn và xem điểm", moreToolsS: "Tính thử, giống, nguồn, màu, góp ý", moreSheet: "Tờ kế hoạch vụ Hè Thu 2027", moreSheetS: "So ba cách làm cho một xã, để in hoặc gửi", moreSrcS: "Số liệu lấy từ đâu", moreSet: "Cài đặt và nguồn dữ liệu", moreSetS: "Ngôn ngữ, cỡ chữ, nền sáng hoặc tối, số liệu lấy từ đâu", moreFb: "Góp ý, báo lỗi", moreFbS: "Gửi tin nhắn Zalo, hoặc mở trang GitHub",
+    moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreSheet: "Tờ kế hoạch vụ Hè Thu 2027", moreSheetS: "So ba cách làm cho một xã, để in hoặc gửi", moreSet: "Cài đặt và nguồn dữ liệu", moreSetS: "Ngôn ngữ, cỡ chữ, nền sáng hoặc tối, số liệu lấy từ đâu", moreFb: "Góp ý, báo lỗi", moreFbS: "Gửi tin nhắn Zalo, hoặc mở trang GitHub",
     navNeed: "Tạo ruộng trước, rồi lịch mùa vụ sẽ hiện ở đây.", 
 
     daysTo: { R: "ngày nữa gặt", S: "ngày nữa thu tôm", U: "ngày nữa thu hoạch" }, daysSow: (k, n) => `ngày nữa ${k === "S" ? "thả" : "sạ"} ${n}`,
@@ -331,8 +317,8 @@ const Dash = (() => {
     nowK: { R: "Lúa", S: "Tôm", U: "Cây màu", "-": "Đang trống" }, nowLeft: "Còn bao lâu nữa thì thu hoạch?",
     wk: (n) => `${n} tuần`, wkAbout: (n) => (n === 0 ? "thu hoạch tuần này" : n < 3 ? "dưới 1 tháng" : `khoảng ${nf(Math.max(1, Math.round((n / 4.35) * 2) / 2), 1).replace(/,0$/, "")} tháng`), wkLess: "Bớt 1 tuần", wkMore: "Thêm 1 tuần",
     harvH: "Thu hoạch thế nào?", keep: { R: "Để lúa chín rồi gặt", S: "Nuôi đủ ngày rồi thu", U: "Để chín rồi thu" },
-    keepS: { R: "Gặt khi lúa chín 85–90%", S: "Tôm đủ cỡ, giá tốt hơn", U: "Thu đúng lúc" },
     early: { R: "Gặt sớm", S: "Thu tôm sớm", U: "Thu sớm" },
+    keepS: { R: "Gặt khi lúa chín 85–90%", S: "Tôm đủ cỡ, giá tốt hơn", U: "Thu đúng lúc" },
     earlyS: { R: "Sớm khoảng 2 tuần: hạt có thể chưa chắc, hao một ít (ước tính của nhóm)", S: "Thu trong tuần tới: tôm nhỏ hơn, bán giá thấp hơn", U: "Sớm khoảng 2 tuần: trái nhỏ hơn (ước tính của nhóm)" },
     earlyNo: (n) => `Chỉ gặt sớm được khi còn ${n} tuần trở xuống: lúa cần chín 85–90%.`,
     hitsL: (n) => (n ? `Cây gặp nước mặn ${n} tháng trong 12 tháng (ước tính)` : "Không có cây trên ruộng trong tháng mặn (ước tính)"), hDate: (d) => `Thu ≈ ${d}`, waterAt: (w) => `nước lúc đó: ${w}`, rec: "Nên chọn",
@@ -357,7 +343,7 @@ const Dash = (() => {
   Object.assign(W.en, {
     demoB: "Try a sample field", tourL: "How to use the app", demoP: "A sample field in the Mỹ Xuyên area, with rice 6 weeks from harvest. You can delete it any time.", demoN: "Sample field",
     navLabel: "Pages", waterW: (w) => `${w} water`, navSeason: "Season", navMore: "More", 
-    moreDataS: "Rain, salt, crop and profit by month", moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreLabS: "Paint your own 12-month calendar and see its score", moreToolsS: "Quick estimate, varieties, sources, colours, feedback", moreSheet: "Summer–autumn 2027 sheet", moreSheetS: "Three options for a commune, to print or send", moreSrcS: "Where the numbers come from", moreSet: "Settings and data sources", moreSetS: "Language, text size, light or dark, where the numbers come from", moreFb: "Feedback and problems", moreFbS: "Send a Zalo message, or open GitHub",
+    moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreSheet: "Summer–autumn 2027 sheet", moreSheetS: "Three options for a commune, to print or send", moreSet: "Settings and data sources", moreSetS: "Language, text size, light or dark, where the numbers come from", moreFb: "Feedback and problems", moreFbS: "Send a Zalo message, or open GitHub",
     navNeed: "Create a field first. Then your season plan shows here.", 
 
     daysTo: { R: "days to harvest", S: "days to shrimp harvest", U: "days to harvest" }, daysSow: (k, n) => `days to ${k === "S" ? "stock" : "sow"} ${n}`,
@@ -374,8 +360,8 @@ const Dash = (() => {
     nowK: { R: "Rice", S: "Shrimp", U: "Upland crop", "-": "Empty" }, nowLeft: "How long until harvest?",
     wk: (n) => `${n} week${n === 1 ? "" : "s"}`, wkAbout: (n) => { const x = Math.max(1, Math.round((n / 4.35) * 2) / 2); return n === 0 ? "harvest this week" : n < 3 ? "under a month" : `about ${String(x)} month${x === 1 ? "" : "s"}` }, wkLess: "One week less", wkMore: "One week more",
     harvH: "How will you harvest?", keep: { R: "Let it ripen, then harvest", S: "Grow to full size", U: "Let it ripen" },
-    keepS: { R: "Harvest when 85–90% of grains are ripe", S: "Bigger shrimp, better price", U: "Harvest on time" },
     early: { R: "Harvest early", S: "Harvest shrimp early", U: "Harvest early" },
+    keepS: { R: "Harvest when 85–90% of grains are ripe", S: "Bigger shrimp, better price", U: "Harvest on time" },
     earlyS: { R: "About 2 weeks early: some grains not full, a small loss (team estimate)", S: "Within a week: smaller shrimp, lower price", U: "About 2 weeks early: smaller fruit (team estimate)" },
     earlyNo: (n) => `Early harvest only when ${n} weeks or less are left: rice must be 85–90% ripe.`,
     hitsL: (n) => (n ? `Crops in salty water ${n} month${n > 1 ? "s" : ""} of 12 (estimate)` : "No crop in the field in salty months (estimate)"), hDate: (d) => `Harvest ≈ ${d}`, waterAt: (w) => `water then: ${w}`, rec: "Best choice",

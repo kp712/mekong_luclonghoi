@@ -19,7 +19,7 @@ def line(en, vi):
 
 
 def km_text(km):
-    """Distance as the app writes it: one decimal under 10 km, whole km from 10 km (as the tile in docs/app/vn.js)."""
+    """Distance as the app writes it: one decimal under 10 km, whole km from 10 km (as the app's tiles)."""
     return f"{round(km, 1):.1f}" if km < 10 else str(int(km + 0.5))
 
 

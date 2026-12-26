@@ -33,8 +33,8 @@ OUT = ROOT / "docs" / "data" / "sites.json"
 FORMER_NAME = {f["id"]: f["name"] for pr in PROVINCES for f in pr["former"]}  # a pin's "former" id -> the name farmers know
 BUILDER_OUT = ROOT / "docs" / "app" / "builder.js"  # the Plan Lab's constants (write_builder)
 PROV_OUT = ROOT / "docs" / "data" / "provinces.json"  # the 6 provinces and their 14 province points (the map)
-MODEL_OUT = ROOT / "docs" / "data" / "salt_model.json"  # the salt map's model fill (pipeline/salt_model.py), read by vn.js
-CELLS_OUT = ROOT / "docs" / "data" / "salt_cells.json"  # the salt map's cell states (pipeline/salt_cells.py), read by vn.js
+MODEL_OUT = ROOT / "docs" / "data" / "salt_model.json"  # the salt map's model fill (pipeline/salt_model.py), read by saltmap.js
+CELLS_OUT = ROOT / "docs" / "data" / "salt_cells.json"  # the salt map's cell states (pipeline/salt_cells.py), read by saltmap.js
 COMMUNE_DIR = ROOT / "docs" / "data" / "communes"  # one place record per commune, loaded when a farmer picks it
 NOW_OUT = ROOT / "docs" / "data" / "salt_now.json"  # the salt card's small file (salt_now), served network-first by sw.js
 
@@ -1101,7 +1101,7 @@ def commune_places(rotations):
 
 
 def salt_fresh(db=None):
-    """The fresh bound's numbers for the Vietnam map's key (docs/app/vn.js); the cells it covers are decided in salt_cells.py: beyond km of every
+    """The fresh bound's numbers for the Vietnam map's key (docs/app/saltmap.js); the cells it covers are decided in salt_cells.py: beyond km of every
     mouth less its slack, a point is past the longest 4‰ reach KTTV printed (limits.is_fresh). None while no bulletin carries a reach."""
     db = db or salinity.DATA
     reach = salinity.max_reach(db)
@@ -1112,7 +1112,7 @@ def salt_fresh(db=None):
 
 
 def salt_wet():
-    """The wet-season fresh rule's months, distance and source for the Vietnam map's key (docs/app/vn.js); the cells it covers are decided in
+    """The wet-season fresh rule's months, distance and source for the Vietnam map's key (docs/app/saltmap.js); the cells it covers are decided in
     salt_cells.py (limits.wet_fresh). None while no rule file exists."""
     rule = limits.wet_rule()
     if rule is None:

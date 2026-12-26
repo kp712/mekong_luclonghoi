@@ -222,7 +222,7 @@ def station_record(db, name):
 
 
 def km_between(lat1, lon1, lat2, lon2):
-    """Great-circle distance in km (haversine, Earth radius 6371 km), as kmBetween in docs/app/vn.js."""
+    """Great-circle distance in km (haversine, Earth radius 6371 km), as kmBetween in docs/app/saltmap.js."""
     p1, p2 = math.radians(lat1), math.radians(lat2)
     h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
     return 12742 * math.asin(math.sqrt(h))
@@ -298,19 +298,19 @@ def bulletin_stations(db):
 
 
 def kttv_stations(db):
-    """The KTTV stations for the salt map (docs/app/vn.js blends between them): name, position, and for each view with at
+    """The KTTV stations for the salt map (docs/app/saltmap.js blends between them): name, position, and for each view with at
     least one season in SALT_SEASONS its level, max_ppt and months (station_view, the same rules as the province points)."""
     names = bulletin_stations(db)
     out = []
     for n in names:
         s = {"name": n, "lat": db["stations"][n]["lat"], "lon": db["stations"][n]["lon"]}
         if db["stations"][n].get("from") in WINDOW_FROM:
-            s["window"] = True  # map or notice windows of 3-14 days: the map shows only the months they cover (docs/app/vn.js)
+            s["window"] = True  # map or notice windows of 3-14 days: the map shows only the months they cover (docs/app/saltmap.js)
         for key, view in zip(("typical", "elnino"), station_views(db, n)):
             if view:
                 ppt, level, ms, _ = station_view(db, n, view)
                 s[key] = {"level": level, "max_ppt": ppt, "months": ms, "monthly": station_monthly(db, n, view)}
-        # the months (0-based) the station has a reading for, in either view: a month it has none for gets no colour from it (docs/app/vn.js);
+        # the months (0-based) the station has a reading for, in either view: a month it has none for gets no colour from it (docs/app/saltmap.js);
         # a window station's salt months are its readings, a whole-season station's salt months also count (the profile draws their shoulders)
         views = [s[k] for k in ("typical", "elnino") if k in s]
         s["read"] = sorted({i for v in views for i, x in enumerate(v["monthly"]) if x is not None}

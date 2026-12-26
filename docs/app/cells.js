@@ -1,7 +1,7 @@
-/* cells.js: reads data/salt_cells.json, the salt map's cell state per month and view (decided in pipeline/salt_cells.py, painted by vn.js).
+/* cells.js: reads data/salt_cells.json, the salt map's cell state per month and view (decided in pipeline/salt_cells.py, painted by saltmap.js).
    SaltCells.at(x, view, month, lat, lon) -> 0 a station reads within 25 km, 1 fresh rule, 2 estimate ring, 3 nothing, 4 model fill
    (3 outside the box); month is 0-based, view "typical" or "elnino". SaltCells.readers(x, view, month) -> names of the stations that
-   colour that month (the ones vn.js blends the colour value from). test_build.py (test_salt_cells) runs this file in Node. */
+   colour that month (the ones saltmap.js blends the colour value from). test_build.py (test_salt_cells) runs this file in Node. */
 const SaltCells = (() => {
   const grid = (x, view, m) => {  // one month's rows x cols states, decoded on first use
     const key = view + m, c = x._c || (x._c = {});
