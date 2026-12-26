@@ -131,7 +131,6 @@ months: ["1","2","3","4","5","6","7","8","9","10","11","12"], monthsLong: ["T1",
 Object.assign(STR.en, {
 foldArea: "See the area's rain and salt", foldCard: "Why & sources", foldChecks: "Check the season plan", foldField: "Check my field", foldPlan: "See the detailed calendar", foldMonth: "See the numbers", foldScore: "See the numbers",
 modeLatest: "Latest 12 months", modeElnino: "Dry, salty year (El Niño)",
-yearEyebrowLt: o => `Your area, latest 12 months on record (${ymText(o.from)} – ${ymText(o.to)})`,
 modeNoteLt: "Rain: the newest 12 months of CHIRPS data. Salt months and all scores stay those of the typical year, because there are no newer station readings. Nov–Dec bars are from 2025, Jan–Oct from 2026.",
 ltRain: (a, b) => `Rain in these 12 months: ${a} mm (typical year: ${b} mm).`,
 nasaL: "Where the numbers come from", nbRain: "rain", nbEt: "crop water use", nbNdvi: "crop greenness", nbSalt: "Salt: estimate from station reports, not satellite",
@@ -167,7 +166,6 @@ h_text: "Make text and boxes bigger (A+) or smaller (A−).", h_theme: "Auto fol
 Object.assign(STR.vi, {
 foldArea: "Xem mưa và độ mặn của xã", foldCard: "Vì sao & nguồn", foldChecks: "Kiểm tra lịch vụ", foldField: "Kiểm tra ruộng", foldPlan: "Xem lịch chi tiết", foldMonth: "Xem số đo", foldScore: "Xem số đo",
 modeLatest: "12 tháng vừa qua", modeElnino: "Năm hạn mặn (El Niño)",
-yearEyebrowLt: o => `Xã của bạn, 12 tháng gần nhất có số liệu (${ymText(o.from)} – ${ymText(o.to)})`,
 modeNoteLt: "Mưa: 12 tháng mới nhất của dữ liệu CHIRPS. Tháng mặn và mọi điểm số vẫn theo năm điển hình, vì chưa có số liệu trạm đo mới hơn. Cột T11–T12 là năm 2025, T1–T10 là năm 2026.",
 ltRain: (a, b) => `Mưa trong 12 tháng này: ${a} mm (năm điển hình: ${b} mm).`,
 nasaL: "Số liệu lấy từ đâu", nbRain: "mưa", nbEt: "nhu cầu nước của cây", nbNdvi: "độ xanh của ruộng", nbSalt: "Mặn: ước tính từ báo cáo trạm đo, không phải vệ tinh",
