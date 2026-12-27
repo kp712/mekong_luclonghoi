@@ -110,6 +110,7 @@ const Ahead = (() => {
     tg: { canal: true, daily: true, name: "Công ty Thủy lợi Tiền Giang", en: "Tiền Giang irrigation company" },
     siwrp: { canal: true, name: "Viện Quy hoạch Thủy lợi miền Nam", en: "Southern Institute of Water Resources Planning" },
     cm: { canal: true, name: "Chi cục Thủy sản Cà Mau", en: "Cà Mau Fisheries Sub-department" },
+    ct: { canal: true, daily: true, live: true, name: "Trung tâm Quan trắc tài nguyên và môi trường TP. Cần Thơ", en: "Cần Thơ environmental monitoring centre" },
     namb: { name: "Đài Khí tượng Thủy văn Nam Bộ", en: "Southern Regional Hydro-Meteorological Station" },
     camau: { name: "Chi cục Thủy sản Cà Mau", en: "Cà Mau Fisheries Sub-department" },
     kg: { name: "Sustainable Environment Research (2022)", en: "a published 2020 survey" },
@@ -163,7 +164,8 @@ const Ahead = (() => {
     const by = BY[s.by || "icoe"];
     if (!by.canal || age > SAMPLE_DAYS * 864e5) return (by.canal && age <= OLDER_DAYS * 864e5) || (s.keep && !(card && card.state === "on")) ? older(card, s, by, provFor(J, id, t)) : card;
     const val = both((vi) => num(s.ppt, vi) + "‰"), when = both((vi) => span(s.from, s.to, vi)), src = { url: s.url, name: { vi: by.name, en: by.en } };
-    const who = both((vi) => by.daily ? (vi ? `Số đo trên kênh của ${by.name}, từ báo cáo mặn hằng ngày.` : `Canal reading by the ${by.en}, from its daily salinity report.`)
+    const who = both((vi) => by.live ? (vi ? `Trạm đo tự động của ${by.name}: số cao nhất trong một ngày.` : `Automatic station of the ${by.en}: the highest reading of a day.`)
+      : by.daily ? (vi ? `Số đo trên kênh của ${by.name}, từ báo cáo mặn hằng ngày.` : `Canal reading by the ${by.en}, from its daily salinity report.`)
       : vi ? `Mẫu nước của ${by.name}, vài tuần mới lấy một lần.` : `Water sample by the ${by.en}, taken every few weeks.`);
     if (card && card.state === "on" && !(card.a && card.a.borrowed)) {  // a local sample replaces a borrowed station's figure
       const k = both((vi) => vi ? `Đo tại ${s.vi}, ${kmAway(s.km, true)}${when.vi}` : `Measured at ${s.en}, ${kmAway(s.km)}${when.en}`);
@@ -171,12 +173,12 @@ const Ahead = (() => {
         note: both((vi) => `${card.note[vi ? "vi" : "en"]} ${who[vi ? "vi" : "en"]}`),
         share: both((vi) => `${card.share[vi ? "vi" : "en"]} ${vi ? `Đo tại ${s.vi}, ${kmAway(s.km, true)}` : `Measured at ${s.en}, ${kmAway(s.km)}`}${spanY(s.from, s.to, vi)}: ${val[vi ? "vi" : "en"]}.`) };
     }
-    const k = both((vi) => (vi ? `Đo ngày ${when.vi}` : `Measured, ${when.en}`));
+    const k = both((vi) => (by.live ? (vi ? `Cao nhất đo được ${when.vi}` : `Highest measured, ${when.en}`) : vi ? `Đo ngày ${when.vi}` : `Measured, ${when.en}`));
     return { state: "on", province: provFor(J, id, t), v: s.ppt, src, rows: [{ k, v: val }],
       title: both((vi) => { const n = vi ? s.vi : s.en; return (n[0].toUpperCase() + n.slice(1) + ", " + kmAway(s.km, vi)).replace(/, $/, ""); }),
       note: both((vi) => { const gone = card && card.state === "old" && (J.areas[id] || SITES_JSON.sites.some((w) => w.id === id && w.water)) ? card.note[vi ? "vi" : "en"] + " " : "";  // a river station is matched here too: say its bulletin is not current
         return `${gone}${who[vi ? "vi" : "en"]} ${vi ? "Đây là nước tại điểm lấy mẫu, không phải ruộng của bạn." : "This is the water at the sampling point, not your field."}` }),
-      share: both((vi) => `${vi ? "Độ mặn tại" : "Salt at"} ${vi ? s.vi : s.en}. ${vi ? "Đo ngày" : "Measured,"} ${spanY(s.from, s.to, vi)}: ${val[vi ? "vi" : "en"]}. ${vi ? `${by.daily ? "Số đo" : "Mẫu nước"} của ${by.name}.` : `${by.daily ? "Reading" : "Sample"} by the ${by.en}.`}`) };
+      share: both((vi) => `${vi ? "Độ mặn tại" : "Salt at"} ${vi ? s.vi : s.en}. ${by.live ? (vi ? "Cao nhất đo được" : "Highest measured,") : vi ? "Đo ngày" : "Measured,"} ${spanY(s.from, s.to, vi)}: ${val[vi ? "vi" : "en"]}. ${vi ? `${by.daily ? "Số đo" : "Mẫu nước"} của ${by.name}.` : `${by.daily ? "Reading" : "Sample"} by the ${by.en}.`}`) };
   }
   function bulletin(id, today) {
     const J = typeof SALT_NOW !== "undefined" && SALT_NOW;

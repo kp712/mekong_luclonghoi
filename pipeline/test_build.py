@@ -2725,6 +2725,33 @@ def test_commune_samples():
     assert got["by"] not in {s["by"] for s in spots}, got
 
 
+def test_cantho_stations():
+    """The highest of a day's readings, never a day of zeros; each listed commune reads its station unless it has gone quiet."""
+    import fetch_cantho
+    at = lambda t, v, code="0": {"measured_at": t, "value": v, "status_code": code}
+    rows = [at("2026-12-26 14:00:00", "10.0"), at("2026-12-27 01:00:00", "16.09"), at("2026-12-27 02:00:00", "99"), at("2026-12-27 03:00:00", "30", "1")]
+    assert fetch_cantho.highest(rows) == ("2026-12-26", "2026-12-27", 16.09)
+    assert fetch_cantho.highest([at("2026-12-27 01:00:00", "0.0")]) is None and fetch_cantho.highest([]) is None
+
+    listed = json.loads((build.HERE / "salt_stations.json").read_text(encoding="utf-8"))["cantho"]
+    communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    ids = [i for s in listed.values() for i in s["communes"]]
+    assert len(ids) == len(set(ids)) and all(communes[i]["province"] == "can_tho" for i in ids), ids  # one station each
+    # made-up rounds, so the test does not depend on how lately the stations answered
+    here = {"i": {"lat": 9.4, "lon": 106.1}}
+    station = {"S": {"en": "en", "vi": "vi", "lat": 9.4, "lon": 106.1, "communes": ["i"]}}
+    rounds = [{"by": "ct", "from": "2027-01-01", "to": "2027-01-02", "url": "u", "ppt": {"S": 9.0}},
+              {"by": "ct", "from": "2027-01-02", "to": "2027-01-03", "url": "u", "ppt": {"S": 7.0}}]
+    got = {}
+    build.station_samples(got, here, station, rounds, "2026-12-01")
+    assert got["i"]["ppt"] == 7.0 and got["i"]["to"] == "2027-01-03" and got["i"]["by"] == "ct" and got["i"]["km"] == 0, got
+    quiet, newer = {}, {"i": {"to": "2027-01-04"}}
+    build.station_samples(quiet, here, station, rounds, "2027-02-01")  # silent too long
+    build.station_samples(newer, here, station, rounds, "2026-12-01")  # another source read it later
+    assert not quiet and newer == {"i": {"to": "2027-01-04"}}, (quiet, newer)
+    assert "    ct: { canal: true" in (build.ROOT / "docs" / "app" / "ahead.js").read_text(encoding="utf-8")
+
+
 def test_camau_water():
     """Cà Mau's notices: the salinity column by its header, both days (also across months), a doubled point's higher value, whole names only.
     Names in the fetched file are not asserted: a new one the map lacks must not hold back the data refresh."""
