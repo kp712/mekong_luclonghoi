@@ -1,108 +1,18 @@
 /* app.js: the dialogs and controls around the dashboard (dash.js): About, Sources, the field form, settings, toast,
    read aloud, and the per-công figures added next to per-ha ones. */
 /* field first: the plan steps (3 and 4) need the farmer's own field */
-Object.assign(STR.en, { needSizeMax: "That is too big for one field. Enter less than 1,000 ha (1 ha = 10 công).", needFieldB: "Enter my field", needSize: "Please write the size, for example 1,5 ha or 15 công", fieldReady: f => `Your field: ${f}` });
-Object.assign(STR.vi, { needSizeMax: "Số này quá lớn cho một ruộng. Hãy nhập dưới 1.000 ha (1 ha = 10 công).", needFieldB: "Nhập ruộng của tôi", needSize: "Hãy nhập diện tích, ví dụ 1,5 ha hoặc 15 công", fieldReady: f => `Ruộng của bạn: ${f}` });
+Object.assign(STR.en, { needSizeMax: "That is too big for one field. Enter less than 1,000 ha (1 ha = 10 công).", needSize: "Please write the size, for example 1,5 ha or 15 công", });
+Object.assign(STR.vi, { needSizeMax: "Số này quá lớn cho một ruộng. Hãy nhập dưới 1.000 ha (1 ha = 10 công).", needSize: "Hãy nhập diện tích, ví dụ 1,5 ha hoặc 15 công", });
 /* ---- Draft 3 text from later parts, copied verbatim (part 10, 11, 12, 15, 17, app fixes, draft 3, copy note) ---- */
+Object.assign(STR.en, { ic15: { R: "Rice", T: "Rice", S: "Shrimp", U: "Upland crop", "-": "Rest" }, ic15salt: "Salt", monthH: "Month (outlined: now)" });
+Object.assign(STR.vi, { ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn", monthH: "Tháng (ô viền: tháng này)" });
 Object.assign(STR.en, {
-});
-Object.assign(STR.vi, {
-});
-Object.assign(STR.en, {
-cfTitle: "Is this your commune?", cfYes: "Yes, this is my commune. Continue", cfNo: "Exit, back to the map",
-ppEye: "Your 12-month plan", ppScore: "Plan score", ppOf: "out of 100", ppGrade: "Grade",
-ppGradeA: "Very good fit for this area and what matters to you.", ppGradeB: "Good fit. A few months could be better.", ppGradeC: "It works, with clear risks. Try a change.", ppGradeD: "Risky here. Try changing the plan.",
-ppKeep: "Keep this plan", ppChange: "Change this plan", ppHint: "Change the months yourself, and the score updates as you go.",
-ppRev: "See my plan's score, or change it", ppNoScore: "No score for this area yet.",
-ppK: { income: "Income", salt: "Weather & salt", water: "Water", soil: "Soil", pests: "Pests" }, ppLeg: { R: "Rice", T: "Salt-tolerant rice", S: "Shrimp", U: "Upland crop", "-": "Rest" },
-plGuideBtn: "How to use this page", gdOf: (a, b) => `Step ${a} of ${b}`, gdNext: "Next", gdBack: "Back", gdDone: "Got it", gdSkip: "Skip",
-gd: [["Pick your commune", "Tap the commune where your field is. The label under each name shows how salty it gets."],
-["Choose how to start", "Start from an empty year, or from one of our plans for this area, then change it."],
-["Pick what to plant", "Tap a crop button: rice, salt-tolerant rice, shrimp, upland crop, or rest."],
-["Fill in the months", "Tap a month to put that crop there. Gold marks months when salty water comes in."],
-["See your score", "Your plan gets a score out of 100 and a grade, next to the best plan for this area."],
-["Check the warnings", "Warnings name the risky months, for example rice in salty months."],
-["Try a better idea", "Tap a suggestion to change your plan in one step. Undo puts it back."]]
-});
-Object.assign(STR.vi, {
-cfTitle: "Đây có phải xã của bạn?", cfYes: "Đúng, đây là xã của tôi. Tiếp tục", cfNo: "Thoát, quay lại bản đồ",
-ppEye: "Kế hoạch 12 tháng của bạn", ppScore: "Điểm kế hoạch", ppOf: "trên 100", ppGrade: "Hạng",
-ppGradeA: "Rất hợp với xã này và điều bạn quan tâm.", ppGradeB: "Khá hợp. Vài tháng có thể tốt hơn.", ppGradeC: "Làm được, nhưng có rủi ro rõ. Hãy thử thay đổi.", ppGradeD: "Rủi ro ở đây. Hãy thử đổi kế hoạch.",
-ppKeep: "Giữ kế hoạch này", ppChange: "Thay đổi kế hoạch này", ppHint: "Tự đổi các tháng, điểm sẽ cập nhật ngay.",
-ppRev: "Xem điểm kế hoạch, hoặc thay đổi", ppNoScore: "Chưa có điểm cho xã này.",
-ppK: { income: "Thu nhập", salt: "Thời tiết & mặn", water: "Nước", soil: "Đất", pests: "Sâu bệnh" }, ppLeg: { R: "Lúa", T: "Lúa chịu mặn", S: "Tôm", U: "Cây màu", "-": "Nghỉ" },
-plGuideBtn: "Cách dùng trang này", gdOf: (a, b) => `Bước ${a} / ${b}`, gdNext: "Tiếp", gdBack: "Quay lại", gdDone: "Đã hiểu", gdSkip: "Bỏ qua",
-gd: [["Chọn xã", "Bấm vào xã có ruộng của bạn. Nhãn dưới mỗi tên cho biết mức mặn."],
-["Chọn cách bắt đầu", "Bắt đầu từ một năm trống, hoặc từ một kế hoạch của chúng tôi cho xã này, rồi sửa lại."],
-["Chọn cây trồng", "Bấm một nút: lúa, lúa chịu mặn, tôm, cây màu, hoặc nghỉ."],
-["Điền các tháng", "Bấm vào một tháng để đặt cây đó vào. Màu vàng là tháng nước mặn vào."],
-["Xem điểm", "Kế hoạch của bạn có điểm trên 100 và một hạng, bên cạnh kế hoạch tốt nhất cho xã này."],
-["Xem cảnh báo", "Cảnh báo chỉ ra các tháng rủi ro, ví dụ trồng lúa trong tháng mặn."],
-["Thử ý tốt hơn", "Bấm một gợi ý để đổi kế hoạch một bước. Nút Hoàn tác sẽ trả lại."]]
-});
-Object.assign(STR.en, {
-st12: "Start", st12s: "Pick your commune on the map", st12w: "3 short steps: your commune, what matters to you, your plan",
-nx1: a => `OK, ${a} is my commune. Next`, nx1wait: "Tap your commune on the map above first",
-nx3: "OK, show my best plans", nx4: n => `See the plan: ${n}`, nx4s: "See the top-scoring plan", nx5top: "Done. Back to the top", nx5lab: "Edit in Plan Lab",
-nxL1: "OK, next: how to start", nxL2: "OK, next: fill in the months", nxL3: "OK, see my score"
-});
-Object.assign(STR.vi, {
-st12: "Bắt đầu", st12s: "Chọn xã của bạn trên bản đồ", st12w: "3 bước ngắn: xã của bạn, điều bạn quan tâm, kế hoạch",
-nx1: a => `Đồng ý, ${a} là xã của tôi. Tiếp`, nx1wait: "Hãy bấm vào xã của bạn trên bản đồ trước",
-nx3: "Đồng ý, xem phương án hợp nhất", nx4: n => `Xem kế hoạch: ${n}`, nx4s: "Xem kế hoạch điểm cao nhất", nx5top: "Xong. Về đầu trang", nx5lab: "Sửa trong Tự xếp lịch",
-nxL1: "Đồng ý, tiếp: cách bắt đầu", nxL2: "Đồng ý, tiếp: điền các tháng", nxL3: "Đồng ý, xem điểm"
-});
-Object.assign(STR.en, {
-q15: "Quick choice", q15d: "Tap one, or set each one below.", 
-});
-Object.assign(STR.vi, {
-q15: "Chọn nhanh", q15d: "Chạm một nút, hoặc chỉnh từng mục bên dưới.", 
-});
-Object.assign(STR.en, { });
-Object.assign(STR.vi, { });
-Object.assign(STR.en, { fit4: "Very good", fit3: "Good", fit2: "Fair", fit1: "Poor", ppWA: "Very good fit", ppWB: "Good fit", ppWC: "Fair fit", ppWD: "Risky here" });
-Object.assign(STR.vi, { fit4: "Rất hợp", fit3: "Hợp", fit2: "Tạm được", fit1: "Kém", ppWA: "Rất hợp", ppWB: "Hợp", ppWC: "Tạm được", ppWD: "Rủi ro ở đây" });
-Object.assign(STR.en, { more15: n => `Show ${n} more option${n > 1 ? "s" : ""}`, less15: "Show fewer options" });
-Object.assign(STR.vi, { more15: n => `Xem thêm ${n} cách trồng`, less15: "Ẩn bớt cách trồng" });
-Object.assign(STR.en, { sunL: "Sunlight: stronger contrast", ic15: { R: "Rice", T: "Rice", S: "Shrimp", U: "Upland crop", "-": "Rest" }, ic15salt: "Salt", monthH: "Month (outlined: now)" });
-Object.assign(STR.vi, { sunL: "Nắng: tăng độ tương phản", ic15: { R: "Lúa", T: "Lúa", S: "Tôm", U: "Cây màu", "-": "Nghỉ" }, ic15salt: "Mặn", monthH: "Tháng (ô viền: tháng này)" });
-Object.assign(STR.en, {
-step1hintTap: "Tap your commune on the map, or use the button below.",
-planAuto: "Choose this plan", s4Temp: "Estimate", srcFind: "Filter sources (name, year, place)", srcG: ["Data and methods", "Studies and papers", "Government and news"], dlgDetails: "Details", skipTo: "Skip to content", alArea: "Area", alYear: "Year", alRot: "Rotations", alPlan12: "12-month plan", alPlanView: "Plan view", alLab: "Plan Lab", alClose: "Close", docTitle: "Mekong Rotation Explorer", poLow: "Confidence is low. Read the risks before you start.", bestLow: "Best match, low confidence",
-curDefault: "Guessed from satellite. Tap to change",
-wDefault: "Starting point: all five count the same. Tap a goal or change a level to set your own.",
+srcFind: "Filter sources (name, year, place)", srcG: ["Data and methods", "Studies and papers", "Government and news"], dlgDetails: "Details", skipTo: "Skip to content", alClose: "Close", docTitle: "Mekong Rotation Explorer",
 congNote: "1 công = 1,000 m² = 1/10 ha. Figures per công are the per-ha figures divided by 10."
 });
 Object.assign(STR.vi, {
-step1hintTap: "Chạm vào xã của bạn trên bản đồ, hoặc bấm nút bên dưới.",
-planAuto: "Chọn cách trồng này", s4Temp: "Tạm tính", srcFind: "Lọc nguồn (tên, năm, nơi)", srcG: ["Dữ liệu và phương pháp", "Nghiên cứu và bài báo khoa học", "Cơ quan nhà nước và báo chí"], dlgDetails: "Chi tiết", skipTo: "Chuyển đến nội dung", alArea: "Xã", alYear: "Năm", alRot: "Cách trồng", alPlan12: "Kế hoạch 12 tháng", alPlanView: "Cách xem kế hoạch", alLab: "Tự xếp lịch", alClose: "Đóng", docTitle: "Mekong Rotation Explorer: chọn luân canh lúa", poLow: "Độ tin cậy thấp. Đọc kỹ rủi ro trước khi làm.", bestLow: "Hợp nhất, nhưng độ tin cậy thấp",
-curDefault: "Tạm đoán theo ảnh vệ tinh. Chạm để đổi",
-wDefault: "Đang để sẵn: năm mục quan trọng như nhau. Chạm một mục tiêu hoặc đổi mức để chọn theo ý bà con.",
+srcFind: "Lọc nguồn (tên, năm, nơi)", srcG: ["Dữ liệu và phương pháp", "Nghiên cứu và bài báo khoa học", "Cơ quan nhà nước và báo chí"], dlgDetails: "Chi tiết", skipTo: "Chuyển đến nội dung", alClose: "Đóng", docTitle: "Mekong Rotation Explorer: chọn luân canh lúa",
 congNote: "1 công = 1.000 m² = 1/10 ha. Số cho mỗi công là số mỗi ha chia 10."
-});
-Object.assign(STR.en, {
-whKey3: "Thin line: least to most rain this month has had in any year (CHIRPS, every year since Dec 2000)",
-whKeyEl3: "Thin line: least to most rain this month has had in the El Niño years (CHIRPS)",
-whA3: (a, b) => `from ${a} to ${b} mm depending on the year`,
-greenTyp3: "(typical year)",
-scale3: "Rain is CHIRPS v3.0 (about 5 km, satellite and rain-gauge estimate). Heat days are ERA5-Land (about 10 km) and crop water need is ERA5 (about 25 km), so neighbouring areas can show the same values. Greenness is NASA MODIS (250 m, for each area).",
-scale3s: "Crop water need comes from a coarse NASA grid (about 50 km), so nearby areas show the same value.",
-ex3Btn: "Try an example commune",
-ex3Ban: n => `Showing ${n} as an example. Pick your own commune on the map.`,
-ex3Back: "Back to the map",
-lab3: "Arrange your own calendar and see its score"
-});
-Object.assign(STR.vi, {
-whKey3: "Vạch mảnh: tháng đó mưa ít nhất và nhiều nhất trong mọi năm từ tháng 12/2000 (CHIRPS)",
-whKeyEl3: "Vạch mảnh: tháng đó mưa ít nhất và nhiều nhất trong các năm El Niño (CHIRPS)",
-whA3: (a, b) => `tùy năm từ ${a} đến ${b} mm`,
-greenTyp3: "(năm điển hình)",
-scale3: "Mưa lấy từ CHIRPS v3.0 (ô khoảng 5 km, ước tính từ vệ tinh và trạm đo mưa). Số ngày nắng nóng lấy từ ERA5-Land (ô khoảng 10 km) và nhu cầu nước của cây từ ERA5 (ô khoảng 25 km), nên các xã gần nhau có thể có số giống nhau. Độ xanh của ruộng lấy từ NASA MODIS (250 m, riêng từng xã).",
-scale3s: "Nhu cầu nước của cây tính theo ô lớn của NASA (khoảng 50 km), nên các xã gần nhau có số giống nhau.",
-ex3Btn: "Xem thử một xã",
-ex3Ban: n => `Đang xem ví dụ ${n}. Chọn xã của bạn trên bản đồ.`,
-ex3Back: "Về bản đồ",
-lab3: "Tự xếp lịch của bạn và xem điểm"
 });
 Object.assign(STR.en, { cntL: "Count my visits anonymously", cntH: "Helps us see if the app is used. No name, no phone number, not your commune. The counting service notes your country and kind of phone. On unless you switch it off." });
 Object.assign(STR.vi, { cntL: "Đếm lượt dùng ẩn danh", cntH: "Giúp nhóm biết ứng dụng có được dùng không. Không ghi tên, số điện thoại hay xã của bạn. Dịch vụ đếm có ghi tên nước và loại điện thoại. Mặc định bật, bạn tắt thì không đếm." });
@@ -172,18 +82,8 @@ const tt = k => TT[lang][k];
 /* ---------- part 15: plain words, merged into STR once ---------- */
 const SIMPLE = {
 en: {
-wRain: (a, b) => a === b ? "All of its rice grows in the rainy months, so rain does most of the watering." : a * 2 >= b ? "Most of its rice grows in the rainy months." : "Most of its rice grows in the dry months, so it needs canal water.",
-wWater: (mm, p) => p ? "It uses less canal water than three rice crops a year." : "It needs about as much canal water as rice usually does.",
-wCrops: n => (n = parseFloat(String(n).replace(",", "."))) >= 2.5 ? "Fields here usually grow three crops a year." : n >= 1.5 ? "Fields here usually grow two crops a year." : "Fields here usually grow one crop a year.",
-crops: n => (n = parseFloat(String(n).replace(",", "."))) >= 2.5 ? "Fields here usually grow three crops a year." : n >= 1.5 ? "Fields here usually grow two crops a year." : "Fields here usually grow one crop a year.",
-recSalt: n => `Salty water often comes here in the dry season. If salt has hurt your crops before, raise "Lower weather & salt risk".`
 },
 vi: {
-wRain: (a, b) => a === b ? "Toàn bộ vụ lúa nằm trong các tháng mưa, nên nước mưa tưới gần hết." : a * 2 >= b ? "Phần lớn vụ lúa nằm trong các tháng mưa." : "Phần lớn vụ lúa nằm trong các tháng khô, nên cần nước kênh.",
-wWater: (mm, p) => p ? "Dùng ít nước kênh hơn ba vụ lúa mỗi năm." : "Cần lượng nước kênh tương đương trồng lúa.",
-wCrops: n => (n = parseFloat(String(n).replace(",", "."))) >= 2.5 ? "Ruộng ở đây thường làm ba vụ mỗi năm." : n >= 1.5 ? "Ruộng ở đây thường làm hai vụ mỗi năm." : "Ruộng ở đây thường làm một vụ mỗi năm.",
-crops: n => (n = parseFloat(String(n).replace(",", "."))) >= 2.5 ? "Ruộng ở đây thường làm ba vụ mỗi năm." : n >= 1.5 ? "Ruộng ở đây thường làm hai vụ mỗi năm." : "Ruộng ở đây thường làm một vụ mỗi năm.",
-recSalt: n => `Nước mặn thường vào đây trong mùa khô. Nếu mặn từng làm hại cây trồng, hãy tăng mục "Giảm rủi ro thời tiết & mặn".`
 }
 };
 ["en", "vi"].forEach(l => Object.assign(STR[l], SIMPLE[l]));
@@ -226,30 +126,14 @@ const CUR = { rice3: ["rice3"], rice2: ["rice2"], rice_shrimp: ["riceShrimp"], r
 Object.assign(STR.en, {
   riceUpland: "Rice + other crop", seasH: "What do you grow? Tap one for each season",
   seasons: [["Winter–spring", "Nov–Feb"], ["Summer–autumn", "Apr–Jul"], ["Autumn–winter / rainy", "Aug–Oct"]],
-  sCrop: { R: "Rice", S: "Shrimp", U: "Other crop", "-": "Nothing / rest" }, sCropS: { R: "Rice", S: "Shrimp", U: "Other", "-": "Rest" },
-  sMatch: (n) => `The closest plan in this app: ${n}.`, sMatchOne: "Only one rice crop: the app compares it with 2 rice crops, the closest plan it has.",
-  sGuess: "Filled in from satellite. Change any box that is wrong.",
-  wfH: "Your workforce", wfSub: "Choose people and machines separately.",
-  wfPL: "People who work the field", wfP: ["Few", "Enough", "Many"],
-  wfML: "Machines (tractor, harvester, pump)", wfM: ["None", "Can hire", "Own machines"],
-  wfFewMach: "Few people but machines: rice can be done by machine; melon and chilli still need picking by hand.",
-  wfPen: (p) => p > 0 ? `Other crops (melon, maize, chilli) need much hand work, so their scores drop by ${p.toFixed(1)} point (team estimate).` : "Enough hands for other crops: no score is taken off.",
-  fSeasons: "What you grow in each season", foldPrio: "Change what matters to you", fOther: "The other two seasons (optional)", fYear: x => `Your whole year: ${x}.`, fSaved: "Field saved.", fPlanNow: "The plan is now:", fWk: "Weeks until harvest (optional)", fWkNo: "Not sure", fWkU: "weeks", fNowS: "What are you growing now?", setT: "Settings", mapRegion: "Map of the Mekong Delta coast", langG: "Language", fcH: "Checking what you entered:", poEye: "Your plan is:", s4H: "Your season path", s4Need: "What to get ready",
-  s4Rest: "Rest the field", s4Wait: "Wait for the next season (too late to sow)", s4WaitSalt: "Wait for fresher water before sowing", s4WaitFlood: "Wait for the flood to pass", s4Late: "sown late, short variety", s4Salt: "Salty water", s4SaltS: "Salt", sCropL: { R: "Rice", S: "Shrimp" }, s4Cost: "Money to put in", s4Profit: "Profit", s4Year: (h) => h ? `for ${h} ha, a year` : "for 1 ha, a year", s4Est: "Estimate from published figures.", s4Full: "Money is for a full year of the plan; your first year has fewer crops.", poFit: "Fit with your priorities:", poWhy: "Why:", poOther: "Choose another option", poScore: "See the plan score", szHow: ["Each row is one crop season of the year.", "In each row, tap what you grow then.", "Nothing grown that season? Tap “Nothing / rest”."], szQuick: "Quick pick:", szYear: "Your year:", szEx: [["3 rice crops", ["R","R","R"]], ["2 rice crops", ["R","R","-"]], ["1 rice crop", ["R","-","-"]], ["Shrimp, then rice", ["S","S","R"]], ["Rice + other crop", ["R","U","R"]]], 
+  sCrop: { R: "Rice", S: "Shrimp", U: "Other crop", "-": "Nothing / rest" },
+  fOther: "The other two seasons (optional)", fYear: x => `Your whole year: ${x}.`, fSaved: "Field saved.", fPlanNow: "The plan is now:", fWk: "Weeks until harvest (optional)", fWkNo: "Not sure", fWkU: "weeks", fNowS: "What are you growing now?", setT: "Settings", langG: "Language",
 });
 Object.assign(STR.vi, {
   riceUpland: "Lúa + cây màu", seasH: "Bạn đang trồng gì? Chạm chọn cho từng vụ",
   seasons: [["Vụ Đông Xuân", "T11–T2"], ["Vụ Hè Thu", "T4–T7"], ["Vụ Thu Đông / mùa mưa", "T8–T10"]],
-  sCrop: { R: "Lúa", S: "Tôm", U: "Cây màu", "-": "Bỏ trống / nghỉ" }, sCropS: { R: "Lúa", S: "Tôm", U: "Màu", "-": "Nghỉ" },
-  sMatch: (n) => `Phương án gần nhất trong ứng dụng: ${n}.`, sMatchOne: "Chỉ 1 vụ lúa: ứng dụng so với 2 vụ lúa, phương án gần nhất hiện có.",
-  sGuess: "Đã điền sẵn theo ảnh vệ tinh. Ô nào sai thì chạm để đổi.",
-  wfH: "Sức làm của nhà bạn", wfSub: "Chọn riêng số người và máy móc.",
-  wfPL: "Người làm ruộng", wfP: ["Ít người", "Đủ người", "Nhiều người"],
-  wfML: "Máy móc (máy cày, máy gặt, máy bơm)", wfM: ["Không có", "Thuê được", "Có máy"],
-  wfFewMach: "Ít người nhưng có máy: lúa làm bằng máy được; dưa, ớt vẫn phải hái tay.",
-  wfPen: (p) => p > 0 ? `Cây màu (dưa, bắp, ớt) cần nhiều công tay, nên điểm cây màu bị trừ ${p.toFixed(1).replace(".", ",")} điểm (ước tính của nhóm).` : "Đủ sức làm cây màu: không trừ điểm.",
-  fSeasons: "Trồng gì trong từng vụ", foldPrio: "Đổi điều bạn coi trọng", fSaved: "Đã lưu ruộng.", fPlanNow: "Cách trồng giờ là:", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fYear: x => `Cả năm đang ghi: ${x}.`, fNowS: "Đang trồng gì?", setT: "Cài đặt", mapRegion: "Bản đồ vùng ven biển Đồng bằng sông Cửu Long", langG: "Ngôn ngữ", fcH: "Kiểm tra thông tin bạn nhập:", poEye: "Kế hoạch của bạn là:", s4H: "Đường mùa vụ của bạn", s4Need: "Cần chuẩn bị gì",
-  s4Rest: "Cho ruộng nghỉ", s4Wait: "Chờ vụ sau (không kịp sạ)", s4WaitSalt: "Chờ nước bớt mặn rồi mới gieo", s4WaitFlood: "Chờ lũ rút", s4Late: "sạ muộn, giống ngắn ngày", s4Salt: "Nước mặn", s4SaltS: "Mặn", sCropL: { R: "Lúa", S: "Tôm" }, s4Cost: "Vốn cần có", s4Profit: "Tiền lời", s4Year: (h) => h ? `cho ${h} ha, mỗi năm` : "cho 1 ha, mỗi năm", s4Est: "Ước tính từ số liệu đã công bố.", s4Full: "Tiền tính cho một năm đủ các vụ; năm đầu của bạn ít vụ hơn.", poFit: "Mức hợp với ưu tiên của bạn:", poWhy: "Vì sao:", poOther: "Chọn phương án khác", poScore: "Xem điểm kế hoạch", szHow: ["Mỗi hàng là một vụ trong năm.", "Ở mỗi hàng, chạm vào thứ bạn trồng vụ đó.", "Vụ nào không trồng gì thì chạm “Bỏ trống / nghỉ”."], szQuick: "Chọn nhanh:", szYear: "Năm của bạn:", szEx: [["3 vụ lúa", ["R","R","R"]], ["2 vụ lúa", ["R","R","-"]], ["1 vụ lúa", ["R","-","-"]], ["Tôm rồi lúa", ["S","S","R"]], ["Lúa + cây màu", ["R","U","R"]]], 
+  sCrop: { R: "Lúa", S: "Tôm", U: "Cây màu", "-": "Bỏ trống / nghỉ" },
+  fSaved: "Đã lưu ruộng.", fPlanNow: "Cách trồng giờ là:", fWk: "Còn mấy tuần thu hoạch (tùy chọn)", fWkNo: "Chưa biết", fWkU: "tuần", fOther: "Hai vụ còn lại (không bắt buộc)", fYear: x => `Cả năm đang ghi: ${x}.`, fNowS: "Đang trồng gì?", setT: "Cài đặt", langG: "Ngôn ngữ",
 });
 const SEAS_OPTS = ["R", "S", "U", "-"];
 const SEAS_OF = { rice3: ["R", "R", "R"], rice2: ["R", "R", "-"], rice_shrimp: ["S", "S", "R"], rice_upland: ["U", "R", "R"] };
@@ -679,7 +563,6 @@ addEventListener("hashchange", hash); hash();
 }
 if (document.readyState === "loading" || AppReady.waiting()) AppReady.on(start); else start();
 })();
-
 
 /* Narrow phones (about 360px and less): the top bar wraps to two rows. --top-h then follows its real height,
    so the dashboard starts below it instead of under it. */

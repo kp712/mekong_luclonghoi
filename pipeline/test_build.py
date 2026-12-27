@@ -636,10 +636,7 @@ def test_seed_check():
             assert not (set(build.seed_window(s, 59 if r is s59 else 60 if r is s60 else 105 if r is r_vc else 100)) & set(sal_m)), (s, r)
 
 
-def test_score_labels():
-    strs = (build.ROOT / "docs" / "app" / "strings.js").read_text(encoding="utf-8")
-    assert 'salt: "Weather & salt"' in strs and 'salt: "Thời tiết & mặn"' in strs
-    assert 'w_salt: "Lower weather & salt risk"' in strs and 'w_salt: "Giảm rủi ro thời tiết & mặn"' in strs
+def test_scripts_print_utf8():
     for p in build.HERE.glob("*.py"):
         t = p.read_text(encoding="utf-8")
         assert 'if __name__ == "__main__":' not in t or 'reconfigure(encoding="utf-8")' in t, p.name
