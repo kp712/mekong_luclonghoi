@@ -188,6 +188,19 @@ const CHECKS = [
     await page.locator('[data-dvnav=season]').click(); await page.waitForSelector('.ss-tl');
     assert((await page.locator('.t-page').innerText()).includes('Đã gặt chưa?'), 'no "harvested yet?" question');
   } },
+  { name: 'months', async run({ page, url }) {   // Ken, 27 Dec 2026: days only for the harvest the farmer gave; months otherwise
+    const day = /\d{1,2}\/\d{1,2}(?!\/\d{4})/;
+    await page.clock.setFixedTime(new Date(2026, 11, 23, 9)); await home(page, url);
+    for (const guess of [true, false]) {
+      await page.evaluate((g) => localStorage.setItem('mre-farm', JSON.stringify({ sel: 'x', fields: [{ id: 'x', name: 'x', site: 'VNM.034.009', size: 1, seasons: ['R', 'R', 'R'], cur: 'rice3', now: { k: 'R', weeks: 6, choice: 'keep', at: Date.now(), ...(g ? { guess: true } : {}) } }] })), guess);
+      await page.goto('about:blank'); await home(page, url);
+      await toMore(page, 'fields'); const line = await page.locator('.fl-it[data-dvf]').innerText();
+      assert(guess ? /thu ≈ tháng \d/.test(line) && !/ngày nữa/.test(line) : /\d+ ngày nữa gặt/.test(line), `fields line (guess ${guess}): ${line}`);
+      await page.locator('[data-dvnav=season]').click(); await page.locator('.ss-st.st-now [data-dvm]').click(); await page.waitForSelector('#dvSheet .sd-note');
+      const note = await page.locator('#dvSheet .sd-note').first().innerText();
+      assert(/sạ ≈ tháng \d/.test(note) && (guess ? /thu ≈ tháng \d/.test(note) && !day.test(note) : day.test(note)), `month sheet (guess ${guess}): ${note}`);
+    }
+  } },
   { name: 'flood-today', async run({ page, url }) {   // Today's flood warning reads the same shifted months as the month table
     await page.clock.setFixedTime(new Date(2026, 11, 23, 9));
     const warning = async (id) => {
@@ -657,12 +670,14 @@ const CHECKS = [
     await page.locator('[data-dv=feedback]').click();
     assert((await gitUrl()).searchParams.get('title') === 'App feedback', 'English note missing');
   } },
-  // Anonymous counters: no Settings row while no service is set; with one, off until the farmer switches it on; events go out only then.
+  // Anonymous counters: Ken's GoatCounter is set, off until the farmer switches it on; events go out only then; no row without a service.
   { name: 'counters', async run({ page, url }) {
     await home(page, url);
     await page.evaluate(() => { window.__hits = []; window.Image = function () { const o = {}; Object.defineProperty(o, 'src', { set: (v) => window.__hits.push(v) }); return o } });
     const gear = () => page.evaluate(() => document.querySelector('#gearBtn').click());   // the top bar is hidden on the phone layout; Settings opens from More
     await gear();
+    assert(await page.locator('#countBtn').getAttribute('aria-checked') === 'false', 'the counter is not off by default');
+    await gear(); await page.evaluate(() => { Prefs.countUrl = ''; }); await gear();
     assert(await page.locator('#countBtn').count() === 0, 'counter row shown with no service set');
     await page.evaluate(() => { Prefs.countUrl = 'https://x.example'; Prefs.count('share') });
     assert((await page.evaluate(() => window.__hits)).length === 0, 'counted without opt-in');
