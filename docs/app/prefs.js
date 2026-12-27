@@ -2,7 +2,8 @@
    Prefs.lang ("vi" or "en"), Prefs.setLang(l) (saves it, sets <html lang>, tells the Prefs.onLang(f) subscribers, in the order they subscribed).
    Prefs.get / set / drop: a raw string; Prefs.getJson(k, fallback) / setJson(k, v): a JSON value. Storage that throws (private mode,
    blocked) never throws here: get gives null, getJson its fallback, set and drop do nothing; the language then lasts until reload.
-   Prefs.count(name) sends an anonymous event only when Prefs.countOn() (the farmer opted in, Settings) and Prefs.countUrl is set; else nothing.
+   Prefs.count(name) sends an anonymous event when Prefs.countOn() (on unless the farmer switched it off in Settings), Prefs.countUrl is set
+   and the page is not served from this machine (Prefs.local); else nothing.
    test_build.py (test_prefs) runs this file in Node with a fake localStorage. */
 const Prefs = (() => {
   const safe = (f) => (...a) => { try { return f(...a) } catch (e) { return null } };
@@ -13,12 +14,13 @@ const Prefs = (() => {
   const subs = [];
   document.documentElement.lang = lang;
   const setLang = (l) => { lang = l === "en" ? "en" : "vi"; set("mre-lang", lang); document.documentElement.lang = lang; subs.forEach((f) => f(lang)); };
-  /* Anonymous counters: sent only when the farmer switched them on ("mre-count" = "1") AND countUrl is set. The service is Ken's GoatCounter
+  /* Anonymous counters: on by default (Ken, 27 Dec 2026), off once the farmer switches them off ("mre-count" = "0"). The service is Ken's GoatCounter
      site (27 Dec 2026): GET <url>/count?p=/<name>&e=true, no cookies, no ids. It has to be named in img-src, in the content policy of index.html. */
   const api = { get lang() { return lang }, setLang, onLang: (f) => subs.push(f), get, set, drop, getJson, setJson, countUrl: "https://kenpham.goatcounter.com" };
-  api.countOn = () => get("mre-count") === "1";
-  api.setCount = (on) => on ? set("mre-count", "1") : drop("mre-count");
-  api.count = (name) => { if (api.countUrl && api.countOn()) try { new Image().src = api.countUrl + "/count?p=" + encodeURIComponent("/" + name) + "&e=true" } catch (e) {} };
+  api.local = typeof location !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // test and dev visits are not farmers
+  api.countOn = () => get("mre-count") !== "0";
+  api.setCount = (on) => set("mre-count", on ? "1" : "0");
+  api.count = (name) => { if (api.countUrl && !api.local && api.countOn()) try { new Image().src = api.countUrl + "/count?p=" + encodeURIComponent("/" + name) + "&e=true" } catch (e) {} };
   api.count("open");
   return api;
 })();

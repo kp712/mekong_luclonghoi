@@ -2255,8 +2255,10 @@ def test_prefs():
     P = fresh(boom); P.setLang("en"); P.set("a", "1"); P.drop("a");
     out.boom = [P.lang, P.get("a"), P.getJson("a", 5), P.setJson("a", 1) === null];
     const hits = []; globalThis.Image = function () { const o = {}; Object.defineProperty(o, "src", { set: (v) => hits.push(v) }); return o };
-    P = fresh(mem({})); P.countUrl = "https://x.example"; P.count("a");
-    P.setCount(true); P.count("b"); P.setCount(false); P.count("c"); P.setCount(true); P.countUrl = ""; P.count("d");
+    st = mem({}); P = fresh(st); P.countUrl = "https://x.example"; P.count("a");
+    P.setCount(false); P.count("b"); out.off = fresh(st).countOn();   // "off" survives a reload
+    P.countUrl = "https://x.example"; P.setCount(true); P.count("c"); P.countUrl = ""; P.count("d");
+    globalThis.location = { hostname: "localhost" }; P = fresh(mem({})); P.countUrl = "https://x.example"; P.count("e"); delete globalThis.location;
     out.count = [hits, P.countOn()];
     console.log(JSON.stringify(out));
     """
@@ -2265,7 +2267,9 @@ def test_prefs():
     assert r["set"] == ["vi", "vi", "vi", ["aen", "ben", "avi", "bvi"]], r  # setLang("xx") falls back to vi
     assert r["json"] == [{"a": [1, 2]}, 7, 8, None, '{"a":[1,2]}'], r
     assert r["boom"] == ["en", None, 5, True], r
-    assert r["count"] == [["https://x.example/count?p=%2Fb&e=true"], True], r  # off by default, on after opt-in, off again, and nothing without a service URL
+    hit = "https://x.example/count?p=%2F"
+    open_ping = "https://kenpham.goatcounter.com/count?p=%2Fopen&e=true"   # sent as the script loads
+    assert r["count"] == [[open_ping, hit + "a&e=true", hit + "c&e=true"], True] and r["off"] is False, r  # on by default; nothing when off, without a URL or on localhost
 
 
 def test_season_js():
