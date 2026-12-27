@@ -136,5 +136,17 @@
   "Măng Thít": {"lat": 10.1609, "lon": 106.1679, "name": "vàm Măng Thít (Quới An)", "en": "the Măng Thít river mouth (Quới An)"},
   "Trà Ôn": {"lat": 9.9655, "lon": 105.9223, "name": "Trà Ôn", "en": "Trà Ôn"},
   "Bình Thủy": {"lat": 10.1125, "lon": 106.2263, "name": "vàm Bình Thủy", "en": "the Bình Thủy river mouth"}
+ },
+ "cantho": {
+  "ST_TNMT_NUOMYT": {"param": "SAL", "lat": 9.41444, "lon": 106.16283, "en": "Mỹ Thanh River station", "vi": "trạm đo sông Mỹ Thanh", "communes": ["VNM.015.003", "VNM.015.020", "VNM.015.023", "VNM.015.072"]},
+  "ST_TNMT_NUOCOC": {"param": "SAL", "lat": 9.42831, "lon": 105.97167, "en": "Cổ Cò station", "vi": "trạm đo Cổ Cò", "communes": ["VNM.015.058", "VNM.015.064", "VNM.015.093", "VNM.015.103"]},
+  "ST_TNMT_NUOLOP": {"param": "SAL", "lat": 9.73439, "lon": 106.07394, "en": "Hậu River station at Đại Ngãi", "vi": "trạm đo sông Hậu ở Đại Ngãi", "communes": ["VNM.015.073", "VNM.015.074", "VNM.015.078"]},
+  "ST_TNMT_NUOSDI": {"param": "SAL", "lat": 9.60456, "lon": 106.02269, "en": "Đinh River station, Sóc Trăng", "vi": "trạm đo sông Đinh, Sóc Trăng", "communes": ["VNM.015.063", "VNM.015.086", "VNM.015.099"]},
+  "HGi_SOTN_NUOSHA": {"param": "DOMAN", "lat": 9.93925, "lon": 105.88781, "en": "Hậu River station at Châu Thành", "vi": "trạm đo sông Hậu ở Châu Thành", "communes": ["VNM.015.049", "VNM.015.082"]},
+  "HGi_NgBa_NUO003": {"param": "DOMAN", "lat": 9.812, "lon": 105.82325, "en": "Cái Côn canal station", "vi": "trạm đo kênh Cái Côn", "communes": ["VNM.015.004", "VNM.015.007", "VNM.015.045", "VNM.015.060"]},
+  "HG_VIHA_NUO123": {"param": "DOMAN", "lat": 9.77547, "lon": 105.45736, "en": "Xà No canal station", "vi": "trạm đo kênh xáng Xà No", "communes": ["VNM.015.035", "VNM.015.061", "VNM.015.101"]},
+  "HGi_LoMy_NUO001": {"param": "DOMAN", "lat": 9.68311, "lon": 105.57106, "en": "Cái Lớn River station", "vi": "trạm đo sông Cái Lớn", "communes": ["VNM.015.008", "VNM.015.022", "VNM.015.039", "VNM.015.041"]},
+  "HGi_SBLa_NUO001": {"param": "DOMAN", "lat": 9.94925, "lon": 105.72164, "en": "Ba Láng canal station", "vi": "trạm đo rạch Ba Láng", "communes": ["VNM.015.018", "VNM.015.085"]},
+  "CT_NNMT_NUO304": {"param": "DOMAN", "lat": 10.0452, "lon": 105.7469, "en": "30/4 canal station", "vi": "trạm đo kênh 30/4", "communes": ["VNM.015.051"]}
  }
 }

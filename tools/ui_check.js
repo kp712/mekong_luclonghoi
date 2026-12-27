@@ -524,6 +524,16 @@ const CHECKS = [
     await page.locator('[data-dvnav=dash]').click(); await page.waitForSelector('.s-word');
     assert((await page.locator('.t-page .s-word').innerText()).includes('Từng đo thấy mặn'), 'Water still says no salt data above a salty sample');
   } },
+  { name: 'live-station', async run({ page, url }) {
+    // Ken, 27 Dec 2026: a Cần Thơ station's highest reading of the day is the water now, said as a station's, with its link
+    const J = { issued: null, areas: {}, stations: {}, province: [], samples: { 'VNM.015.020': { en: 'Mỹ Thanh River station', vi: 'trạm đo sông Mỹ Thanh', km: 4.8, from: '2026-12-26', to: '2026-12-27', ppt: 16.09, url: 'https://quantrac.cantho.gov.vn/', by: 'ct' } } };
+    await page.route('**/data/salt_now.json', (r) => r.fulfill({ json: J }));
+    await page.clock.setFixedTime(new Date(2026, 11, 27, 20)); await home(page, url + '#s=VNM.015.020');
+    await page.locator('#dvSheet [data-dv=keepsite]').click(); await tap(page, 'R'); await page.locator('[data-dvnav=dash]').click();
+    const card = page.locator('.t-page .s-bul'); await card.waitFor();
+    const t = await card.innerText();
+    assert(t.includes('16,1‰') && t.includes('Cao nhất đo được') && t.includes('Trạm đo tự động') && await card.locator('a[href="https://quantrac.cantho.gov.vn/"]').count(), t);
+  } },
   { name: 'crop-stands', async run({ page, url }) {
     // 26 Dec: the crop just tapped is this season's crop, so the plan must not say a season was missed because of it
     await page.clock.setFixedTime(new Date(2026, 11, 26, 9));

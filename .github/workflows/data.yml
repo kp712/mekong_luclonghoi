@@ -1,6 +1,6 @@
 # Twice a month: fetch new data, rebuild; if the data changed, open a PR, run the same checks a pull request gets (ci.yml), and merge it
 # when they pass. A failed check leaves the PR open. A failed fetch keeps the old data and turns the run red at the end.
-# Daily from December to May: the same, but only for salt (KTTV bulletin, irrigation institutes' samples, Tiền Giang company's report).
+# Daily from December to May: the same, but only for salt (KTTV bulletin, irrigation institutes' samples, Tiền Giang company's report, Cần Thơ's stations).
 # Needs (repository settings): Actions > General > "Allow GitHub Actions to create and approve pull requests", and the
 # secrets EARTHDATA_USERNAME / EARTHDATA_PASSWORD for HLS-VI and IMERG (without them those two are skipped).
 # A fetcher that fails writes nothing (each one is built that way), so its data stays as it was; the PR lists it.
@@ -41,10 +41,11 @@ jobs:
             python3 pipeline/fetch_siwrp.py || { echo "::warning::fetch_siwrp failed"; echo fetch_siwrp >> failed.txt; }
             python3 pipeline/fetch_tiengiang.py || { echo "::warning::fetch_tiengiang failed"; echo fetch_tiengiang >> failed.txt; }
             python3 pipeline/fetch_camau.py || { echo "::warning::fetch_camau failed"; echo fetch_camau >> failed.txt; }
+            python3 pipeline/fetch_cantho.py || { echo "::warning::fetch_cantho failed"; echo fetch_cantho >> failed.txt; }
             exit 0
           fi
           run() { echo "::group::$1"; python3 "pipeline/$1.py" || echo "$1" >> failed.txt; echo "::endgroup::"; }
-          for f in fetch_chirps fetch_era5 fetch_enso fetch_salinity_vietnam fetch_institute fetch_siwrp fetch_tiengiang fetch_camau fetch_seasonal fetch_prices fetch_fx; do run "$f"; done
+          for f in fetch_chirps fetch_era5 fetch_enso fetch_salinity_vietnam fetch_institute fetch_siwrp fetch_tiengiang fetch_camau fetch_cantho fetch_seasonal fetch_prices fetch_fx; do run "$f"; done
           if [ -n "$EARTHDATA_USERNAME" ]; then run fetch_hlsvi; run fetch_gpm; else echo "no Earthdata secrets: HLS-VI and IMERG skipped" >> failed.txt; fi
       - run: python3 pipeline/build.py
       - name: Open a PR if the data changed

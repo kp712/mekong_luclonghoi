@@ -2725,6 +2725,27 @@ def test_commune_samples():
     assert got["by"] not in {s["by"] for s in spots}, got
 
 
+def test_cantho_stations():
+    """The highest of a day's readings, never a day of zeros; each listed commune reads its station unless it has gone quiet."""
+    import fetch_cantho
+    at = lambda t, v, code="0": {"measured_at": t, "value": v, "status_code": code}
+    rows = [at("2026-12-26 14:00:00", "10.0"), at("2026-12-27 01:00:00", "16.09"), at("2026-12-27 02:00:00", "99"), at("2026-12-27 03:00:00", "30", "1")]
+    assert fetch_cantho.highest(rows) == ("2026-12-26", "2026-12-27", 16.09)
+    assert fetch_cantho.highest([at("2026-12-27 01:00:00", "0.0")]) is None and fetch_cantho.highest([]) is None
+
+    listed = json.loads((build.HERE / "salt_stations.json").read_text(encoding="utf-8"))["cantho"]
+    communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
+    ids = [i for s in listed.values() for i in s["communes"]]
+    assert len(ids) == len(set(ids)) and all(communes[i]["province"] == "can_tho" for i in ids), ids  # one station each
+    live = json.loads((build.RAW / "cantho_water.json").read_text(encoding="utf-8"))["rounds"]
+    code, s = next(iter(listed.items()))
+    r = max((r for r in live if code in r["ppt"]), key=lambda r: r["to"])
+    i = s["communes"][0]
+    got = build.for_communes({"samples": {}, "province": []}, {i: communes[i]}, {i: ["Trần Đề", "district already matched: tran_de"]})["samples"][i]
+    assert got["by"] == "ct" and got["ppt"] == r["ppt"][code] and got["to"] == r["to"] and got["en"] == s["en"], got
+    assert "    ct: { canal: true" in (build.ROOT / "docs" / "app" / "ahead.js").read_text(encoding="utf-8")
+
+
 def test_camau_water():
     """Cà Mau's notices: the salinity column by its header, both days (also across months), a doubled point's higher value, whole names only.
     Names in the fetched file are not asserted: a new one the map lacks must not hold back the data refresh."""
