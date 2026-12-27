@@ -54,7 +54,7 @@ const Dash = (() => {
       job: { restA: "Cho ruộng nghỉ, dọn rơm rạ", rest: "Ruộng nghỉ, chuẩn bị vụ sau", R0: (n) => `Làm đất, gieo sạ ${n}`, R1: (n) => `Thu hoạch ${n}`, R: (n) => `Chăm ${n}: bón phân, giữ nước`,
         S0: "Cải tạo ao, thả giống tôm", S1: "Thu hoạch tôm", S: "Chăm tôm: giữ mực nước, đo độ mặn", U0: (n) => `Làm luống, gieo ${n}`, U1: (n) => `Thu hoạch ${n}`, U: (n) => `Chăm ${n}: tưới, bón phân` },
       sowWait: (n) => `Đo độ mặn trước khi sạ ${n}. Nước còn mặn thì chờ mưa rửa mặn.`,
-      reapedH: "Đã gặt chưa?", reapedP: (d) => `Ngày thu hoạch bạn nhập (≈ ${d}) đã qua. Cho biết ruộng giờ thế nào để việc cần làm đúng.`, reapedJob: "Đã qua ngày thu hoạch: thu rồi thì dọn ruộng",
+      reapedH: "Đã gặt chưa?", reapedPm: (m) => `Theo lịch, vụ này thu khoảng ${m}. Cho biết ruộng giờ thế nào để việc cần làm đúng.`, reapedP: (d) => `Ngày thu hoạch bạn nhập (≈ ${d}) đã qua. Cho biết ruộng giờ thế nào để việc cần làm đúng.`, reapedJob: "Đã qua ngày thu hoạch: thu rồi thì dọn ruộng",
       tendSalt: (n) => `Tháng nước mặn: đo mặn trước khi lấy nước vào ruộng ${n}. Nước mặn thì đóng cống, giữ nước ngọt.`,
       seed: "Giống", fert: "Phân bón", steps: "Các bước chính", 
       preview: "Bản in", save: "Lưu file", doPrint: "In", printHint: "Bản in khổ A4. Lưu file rồi mở để in hoặc lưu PDF.", saved: "Đã lưu",
@@ -101,7 +101,7 @@ const Dash = (() => {
       job: { restA: "Rest the field, clear the straw", rest: "Field rests, prepare the next crop", R0: (n) => `Prepare the field, sow ${n}`, R1: (n) => `Harvest ${n}`, R: (n) => `Tend ${n}: fertilise, keep water`,
         S0: "Clean the pond, stock shrimp", S1: "Harvest shrimp", S: "Tend shrimp: keep water level, check salt", U0: (n) => `Make beds, sow ${n}`, U1: (n) => `Harvest ${n}`, U: (n) => `Tend ${n}: water, fertilise` },
       sowWait: (n) => `Measure salt before sowing ${n}. If the water is still salty, wait for rain.`,
-      reapedH: "Harvested yet?", reapedP: (d) => `The harvest date you gave (≈ ${d}) has passed. Say what is in the field now so the jobs are right.`, reapedJob: "Harvest date has passed: if it is in, clear the field",
+      reapedH: "Harvested yet?", reapedPm: (m) => `The calendar had this crop harvested around ${m}. Say what is in the field now so the jobs are right.`, reapedP: (d) => `The harvest date you gave (≈ ${d}) has passed. Say what is in the field now so the jobs are right.`, reapedJob: "Harvest date has passed: if it is in, clear the field",
       tendSalt: (n) => `Salty month: measure salt before letting water onto your ${n}. If it is salty, keep the sluice shut and hold fresh water.`,
       seed: "Seed", fert: "Fertiliser", steps: "Key steps", 
       preview: "Print view", save: "Save file", doPrint: "Print", printHint: "A4 print view. Save the file, then open it to print or save as PDF.", saved: "Saved",
@@ -167,6 +167,7 @@ const Dash = (() => {
   const saltEdge = (id, m, nino) => fieldSalt(id, m, nino) === 0 && ["lo", "man"].includes(level(fieldSalt(id, (m + 11) % 12, nino)));
   const sowBlock = (id, dyked, nino) => (m) => (["lo", "man"].includes(level(fieldSalt(id, m, nino))) ? "salt" : !dyked && (siteOf(id).flood || []).includes(m + 1) ? "flood" : "");
   const planOf = (f, year) => { const a0 = Season.absOf(Season.real()); return Season.windowOf(cardOf(f, year), f.now, Season.mStart(a0 + 12 * Season.yearOf()), undefined, sowBlock(f.site, f.dyked, year ? year === "elnino" : isNino(f))) };
+  const told = (f, run) => run.cur && !f.now.guess;   /* this run's harvest date came from the farmer's weeks, not from the month calendar */
   const reaped = (nw) => Season.growing(nw) && +Season.harvestOf(nw) + Season.DAY <= +Season.now();   /* the day after the harvest the farmer gave */
   const PV = (c, m) => (c.pv ? c.pv[m] : c.months[(m + 11) % 12]), NX = (c, m) => (c.nx ? c.nx[m] : c.months[(m + 1) % 12]);
   const W0 = (c) => (c.m0 != null ? c.m0 : CM);   /* first month of the plan window */
@@ -294,6 +295,7 @@ const Dash = (() => {
     sgOpen: "Đổi cách trồng", rmSow: "Gieo sạ", rmStock: "Thả giống", onlyFresh: ", chỉ khi nước dưới 1‰.", compare: "So sánh các cách trồng", cropQ: "Ruộng đang trồng gì?", cropLater: "Diện tích và các vụ khác hỏi sau, khi cần.", fldSaved: "Đã lưu ruộng. Sửa ở Khác, Ruộng của tôi.", cwUnit: "Tiền vốn và tiền lời, triệu đồng cho 1 ha, mỗi năm.", cwNino: "Tiền lời ở đây tính theo năm El Niño.", mapSalt: (m) => `Mặn ${m.toLowerCase()}:`, mapUsual: "(ước tính)", mapLatest: "(số mới nhất)", cwMine: "Cách bạn đang làm", cwProfit: "Tiền lời", cwCost: "Tiền vốn", cwSalt: "Cây gặp mặn", cwN: (n) => `${n} tháng`, cwWhy: "Vì sao & nguồn", cwPick: "Chọn cách trồng này", cwOther: "Các cách khác", cwSrc: "Ước tính từ số liệu đã công bố.", cwSrcH: "Nguồn", navWater: "Nước", planPrint: "Lịch 12 tháng, in ra giấy", seedFold: "Giống, phân bón và các bước", greenYr: "Độ xanh 12 tháng (tháng 1 đến 12)" });
   Object.assign(W.en, { sgSaltUsual: "This month is usually salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltNow: "The water is salty: measure salt before pumping water in. Rice needs water under 1‰.", sgSaltSoon: (m) => `Salt may come from ${MLONG(m - 1)}: store enough fresh water for about 15 days in ponds, canals or tanks.`,
     sgOpen: "Change plan", rmSow: "Sow", rmStock: "Stock", onlyFresh: ", only when the water is under 1‰.", compare: "Compare ways to grow", cropQ: "What is in the field now?", cropLater: "Size and the other seasons can wait.", fldSaved: "Field saved. Edit it in More, My fields.", cwUnit: "Cost and profit for 1 ha, per year.", cwNino: "Profit here assumes an El Niño year.", mapSalt: (m) => `Salt in ${m}:`, mapUsual: "(estimate)", mapLatest: "(latest)", cwMine: "What you do now", cwProfit: "Profit", cwCost: "Cost", cwSalt: "Crops in salt", cwN: (n) => `${n} month${n === 1 ? "" : "s"}`, cwWhy: "Why, and sources", cwPick: "Choose this way", cwOther: "Other ways", cwSrc: "Estimated from published figures.", cwSrcH: "Sources", navWater: "Water", planPrint: "12-month calendar and print", seedFold: "Seed, fertiliser and steps", greenYr: "Greenness over 12 months (January to December)" });
+  const inMonth = (d) => (lang() === "vi" ? "tháng " + (d.getMonth() + 1) : MLONG(d.getMonth()));   /* mid-sentence */
   const MNUM = (m) => (lang() === "vi" ? "T" + (m + 1) : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]);
   Object.assign(W.vi, {
     demoB: "Dùng ruộng mẫu", tourL: "Cách dùng ứng dụng", demoP: "Ruộng mẫu ở xã Mỹ Xuyên, đang có lúa còn 6 tuần nữa gặt. Xoá được bất cứ lúc nào.", demoN: "Ruộng mẫu",
@@ -301,7 +303,7 @@ const Dash = (() => {
     moreFields: "Ruộng của tôi", moreFieldsS: "Thêm, sửa hoặc xoá ruộng", moreMap: "Bản đồ Đồng bằng sông Cửu Long", moreMapS: "Độ mặn cả vùng, từng tháng", moreSheet: "Tờ kế hoạch vụ Hè Thu 2027", moreSheetS: "So ba cách làm cho một xã, để in hoặc gửi", moreSet: "Cài đặt và nguồn dữ liệu", moreSetS: "Ngôn ngữ, cỡ chữ, nền sáng hoặc tối, số liệu lấy từ đâu", moreFb: "Góp ý, báo lỗi", moreFbS: "Gửi tin nhắn Zalo, hoặc mở trang GitHub",
     navNeed: "Tạo ruộng trước, rồi lịch mùa vụ sẽ hiện ở đây.", 
 
-    daysTo: { R: "ngày nữa gặt", S: "ngày nữa thu tôm", U: "ngày nữa thu hoạch" }, daysSow: (k, n) => `ngày nữa ${k === "S" ? "thả" : "sạ"} ${n}`,
+    daysTo: { R: "ngày nữa gặt", S: "ngày nữa thu tôm", U: "ngày nữa thu hoạch" },
     sowA: (d) => `sạ ≈ ${d}`, stockA: (d) => `thả ≈ ${d}`, harA: (d) => `thu ≈ ${d}`, 
 
     todoH: "Việc cần làm", seedSrc: "Nguồn của lượng giống và phân:", flSort: "Xếp theo việc gấp: nước mặn trước, rồi ngày gần nhất.", flGuess: "tạm tính", flActH: "Làm gì với ruộng này", todoTemp: "Tạm tính theo lịch chung của xã. Cho biết ruộng đang có gì ở trang Mùa vụ.", todoNow: (m) => `Tháng ${m}`, todoNext: (m) => `Tháng ${m}`, 
@@ -345,7 +347,7 @@ const Dash = (() => {
     moreFields: "My fields", moreFieldsS: "Add, edit or remove a field", moreMap: "Mekong Delta map", moreMapS: "Salt across the region, month by month", moreSheet: "Summer–autumn 2027 sheet", moreSheetS: "Three options for a commune, to print or send", moreSet: "Settings and data sources", moreSetS: "Language, text size, light or dark, where the numbers come from", moreFb: "Feedback and problems", moreFbS: "Send a Zalo message, or open GitHub",
     navNeed: "Create a field first. Then your season plan shows here.", 
 
-    daysTo: { R: "days to harvest", S: "days to shrimp harvest", U: "days to harvest" }, daysSow: (k, n) => `days to ${k === "S" ? "stock" : "sow"} ${n}`,
+    daysTo: { R: "days to harvest", S: "days to shrimp harvest", U: "days to harvest" },
     sowA: (d) => `sow ≈ ${d}`, stockA: (d) => `stock ≈ ${d}`, harA: (d) => `harvest ≈ ${d}`, 
 
     todoH: "What to do", seedSrc: "Source of the seed and fertiliser amounts:", flSort: "Most urgent first: salty water, then the nearest date.", flGuess: "rough guess", flActH: "What to do with this field", todoTemp: "A rough guess from the area's usual calendar. Tell us what is in the field on the Season page.", todoNow: (m) => MLONG(m - 1), todoNext: (m) => MLONG(m - 1), 
@@ -572,7 +574,7 @@ const Dash = (() => {
       ${n && n.state === "on" ? bulletinSalt(id, n, isNino(f)) : usualSalt(s, isNino(f), saltLine(f).txt, n)}
       ${st.fields.some((x) => x.site === id && !x.demo) ? "" : `<div class="dv-acts"><button type="button" class="btn gold" data-dv="keepsite" data-id="${id}">${ic("plus", 16)}<span>${esc(T("saveSalt"))}</span></button></div>`}`);
   }
-  const reapedCard = (f) => (reaped(f.now) ? `<section class="t-card t-ask" aria-labelledby="tRpH"><span class="t-aki" aria-hidden="true">${ic("basket", 28)}</span><div><h3 id="tRpH">${esc(T("reapedH"))}</h3><p>${esc(T("reapedP")(fD(Season.harvestOf(f.now))))}</p></div>
+  const reapedCard = (f) => (reaped(f.now) ? `<section class="t-card t-ask" aria-labelledby="tRpH"><span class="t-aki" aria-hidden="true">${ic("basket", 28)}</span><div><h3 id="tRpH">${esc(T("reapedH"))}</h3><p>${esc(f.now.guess ? T("reapedPm")(inMonth(Season.harvestOf(f.now))) : T("reapedP")(fD(Season.harvestOf(f.now))))}</p></div>
       <button type="button" class="btn gold" data-dv="nownow"><span>${esc(T("nowAskB"))}</span>${ic("chev", 16)}</button></section>` : "");
   /* 12: Safari clears a site's storage after 7 days of use without a visit; a Home Screen app is spared but starts empty */
   /* keeps the fields in the address, for Add to Home Screen (Farm, load.js); a shared link there is left alone */
@@ -679,7 +681,7 @@ const Dash = (() => {
     const f0 = fieldSel();
     /* one line per field for an officer with several: days to the next harvest or sowing, and the water now */
     const next = (f) => { const p = planOf(f), a = Season.at(p, Season.now()), g = Season.valid(f.now) ? "" : ` (${T("flGuess")})`;   // before the weeks are answered it is the area's usual calendar (critique 6 F10)
-      return a.run ? `${a.left} ${T("daysTo")[a.run.k]}${g}` : a.next ? `${a.wait} ${T("daysSow")(a.next.k, cropName(p, a.next.code))}${g}` : "" };
+      return a.run ? `${told(f, a.run) ? `${a.left} ${T("daysTo")[a.run.k]}` : T("harA")(inMonth(a.run.har))}${g}` : a.next ? `${T(a.next.k === "S" ? "stockA" : "sowA")(inMonth(a.next.sow))} · ${cropName(p, a.next.code)}${g}` : "" };
     /* the fields that need you first: salty water, then the nearest harvest or sowing (critique 7 F14) */
     const urgency = (f) => { const p = planOf(f), a = Season.at(p, Season.now()); return [-{ unk: 0, ngot: 0, lo: 1, man: 2 }[facts(f).lv], a.run ? a.left : a.next ? a.wait : 9999] };
     const ordered = st.fields.slice().sort((a, b) => { const x = urgency(a), y = urgency(b); return x[0] - y[0] || x[1] - y[1] });
@@ -743,7 +745,7 @@ const Dash = (() => {
     const at = (k) => ((nino && s.el && s.el[k]) || s[k] || []), rain = at("rain")[m], need = at("et0")[m], nd = at("ndvi"), q = pestAt(f, code[0], m), mon = shownMoney(f, facts(f)), price = Ahead.price();
     const fact = (ico, k, v, src) => `<dt>${ic(ico, 16)}${esc(k)}</dt><dd>${v}${src ? `<small class="a-src">${esc(src)}</small>` : ""}</dd>`;
     sheet(`<h2>${esc(MLONG(m))}: ${esc(cropName(c, code))}</h2><p class="dv-job sm">${iconOf(code)}<span>${esc(jobAt(c, m))}</span></p>
-      ${run ? `<p class="sd-note">${esc(T(run.k === "S" ? "stockA" : "sowA")(fDs(run.sow)))} · ${esc(T("harA")(fDs(run.har)))}</p>` : ""}
+      ${run ? `<p class="sd-note">${esc(T(run.k === "S" ? "stockA" : "sowA")(inMonth(run.sow)))} · ${esc(T("harA")(told(f, run) ? fDs(run.har) : inMonth(run.har)))}</p>` : ""}
       <div class="dv-salt"><span class="sd-dot lv-${LVC[lvCls(lv, g)]}"></span><div><b>${esc(said ? `${said.word} ${nf(said.v, 1)}‰` : sWord(f.site, lv, g))}${(code[0] === "R" || code[0] === "U") && sNote(lv, g) ? `: ${esc(sNote(lv, g))}` : ""}</b><small>${esc(T(!said ? "est" : said.by === "own" ? "youNow" : "saltH"))}</small></div></div>
       <dl class="dv-dl dv-facts">${rain != null ? fact("drop", T("tRain"), `${big(rain)} mm${need != null && code !== "-" ? ` · ${esc(T("tNeed").toLowerCase())} ${big(need)} mm` : ""}`, "") : ""}
         ${q ? fact("bug", T("pestWho")[q.k], esc(T("pestLv")[pestLv(q.p)]), T(nino ? "pestSrcN" : "pestSrc")) : ""}
