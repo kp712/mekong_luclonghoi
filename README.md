@@ -2,13 +2,13 @@
 
 **Tiếng Việt** · [English](#english)
 
-Ứng dụng trên điện thoại giúp bà con trồng lúa ven biển Đồng bằng sông Cửu Long (Sóc Trăng, Bạc Liêu, Trà Vinh) so sánh cách luân canh đang làm với các cách khác ở địa phương: lúa – tôm, lúa xen cây màu mùa khô, lúa chịu mặn có tháng nghỉ. Ứng dụng xếp hạng các cách theo điều bà con quan tâm nhất (tiết kiệm nước, thu nhập, đất tốt hơn, ít rủi ro mặn và nắng nóng, ít sâu bệnh), rồi biến cách đã chọn thành lịch 12 tháng cho từng thửa ruộng.
+Ứng dụng trên điện thoại giúp bà con trồng lúa ven biển Đồng bằng sông Cửu Long (Sóc Trăng, Bạc Liêu, Trà Vinh) biết nước đang mặn thế nào, khi nào nên sạ, và so sánh cách luân canh đang làm với các cách khác ở địa phương: lúa – tôm, lúa xen cây màu mùa khô, lúa chịu mặn có tháng nghỉ.
 
-**Mở ứng dụng:** **https://kp712.github.io/mekong_luclonghoi/** (miễn phí, không cần đăng nhập). Chạm **Xem thử với ruộng mẫu** để xem một ruộng đã lập kế hoạch, hoặc **Tạo ruộng** để chọn khu vực trên bản đồ.
+**Mở ứng dụng:** **https://kp712.github.io/mekong_luclonghoi/** (miễn phí, không cần đăng nhập). Chạm **Dùng ruộng mẫu** để xem thử, **Chỉ xem nước ở xã tôi** để xem độ mặn, hoặc **Tạo ruộng** để chọn xã trên bản đồ.
 
 | Trên điện thoại (tiếng Việt) | Trên máy tính (tiếng Anh) |
 |---|---|
-| <img src="media/phone.jpg" alt="Ứng dụng trên điện thoại, tiếng Việt: ngày hôm nay, ruộng mẫu ở Mỹ Xuyên, kế hoạch 3 vụ lúa, vụ lúa đang ở ngày 53 trên 95, còn 42 ngày tới gặt, và thanh dưới: Hôm nay, Mùa vụ, Kế hoạch, Số liệu, Ruộng" width="300"> | <img src="media/desktop.jpg" alt="The app on a computer in English: the sample field's current rice crop with days to harvest and the next step, this month's rain (CHIRPS), crop water need (ERA5) and greenness (NASA MODIS NDVI), and this month's pest level for brown planthopper" width="500"> |
+| <img src="media/phone.jpg" alt="Ứng dụng trên điện thoại, tiếng Việt: thẻ độ mặn mới nhất của ruộng mẫu, nước mặn 11,4‰ ở trạm Cổ Cò, nút Gửi Zalo, ô nhập số đo, và thanh dưới: Nước, Mùa vụ, Khác" width="300"> | <img src="media/desktop.jpg" alt="The app on a computer in English: the sample field's next 12 months, with the latest water reading, the current rice crop, rest and waiting months, and buttons to compare ways to grow and to print the calendar" width="500"> |
 
 **Dành cho bà con và cán bộ khuyến nông**
 - **Số liệu từ đâu.** Mưa lấy từ CHIRPS (Trung tâm Khí hậu của Đại học California Santa Barbara, ước tính từ vệ tinh và trạm đo mưa); nắng nóng lấy từ ERA5 (Copernicus, ECMWF); độ xanh của ruộng lấy từ vệ tinh NASA (từ tháng 12/2000 đến mùa tháng 12–11 trọn vẹn gần nhất). Số liệu tự cập nhật vào ngày 8 và 20 hằng tháng. Độ mặn là **ước tính** từ trạm đo trên sông (bản tin của Trung tâm Dự báo KTTV quốc gia và báo cáo đã công bố), không phải đo trong ruộng. Mỗi con số trong ứng dụng đều ghi nguồn.
@@ -17,6 +17,7 @@
 - **Một cách xem cho mọi người.** Lời dễ hiểu, nút lớn; chạm **Vì sao & nguồn** (và các mục gập khác) để xem mọi con số, điểm và nguồn.
 - **So với cách đang làm.** Mỗi cách luân canh ghi rõ so với cách bạn đang trồng: tiền lời và tiền vốn hơn kém bao nhiêu cho diện tích ruộng của bạn, và số tháng cây bị mặn nhiều hay ít hơn (ước tính từ số liệu đã công bố).
 - **Ruộng chỉ lưu trên điện thoại đó.** Không ai khác xem được.
+- **Đếm lượt dùng ẩn danh** qua GoatCounter, không ghi tên, số điện thoại hay xã. Đang bật sẵn; tắt được trong Cài đặt.
 - **Giới hạn.** Kế hoạch là điểm khởi đầu để bàn với cán bộ khuyến nông, không thay cho kinh nghiệm của bà con. Số liệu mô tả cả khu vực, không phải từng thửa; mưa và nắng là trung bình nhiều năm, tức là quá khứ, không phải dự báo; các dòng cho mùa sắp tới (dự báo mặn 10 ngày của KTTV, dự báo mưa SEAS5, lịch thời vụ chính thức) là dự báo và hướng dẫn chính thức, có ghi rõ nguồn. Chọn được bất kỳ xã nào trong 555 xã của Đồng bằng sông Cửu Long, xã nào cũng có kế hoạch luân canh. Cách tính được kiểm tra tại 11 điểm lập kế hoạch: 5 của Sóc Trăng cũ, 2 của Bạc Liêu cũ, 1 của Trà Vinh cũ, 1 của Bến Tre cũ và 2 của Cà Mau cũ. Bản đồ Đồng bằng sông Cửu Long và Tây Ninh có mưa và thời tiết cho 6 tỉnh (14 tỉnh cũ); điểm luân canh có ở 13 tỉnh cũ (12 tỉnh cũ của Đồng bằng sông Cửu Long và Long An), và 10 trên 14 điểm có ước tính mặn (6 điểm trong vòng 25 km của trạm KTTV, 4 điểm cách 25–50 km, độ tin cậy thấp). Bản đồ mặn tô màu cả 12 tháng: màu đậm là số đo, màu nhạt hơn là ước tính trong 50 km quanh trạm, xanh rất nhạt là vùng ngọt theo quy tắc có nguồn (mùa khô: ngoài tầm xa nhất của ranh 4‰; tháng 7–11: phía sông Mê Kông), màu xám là chưa có số đo.
 - **Cách tính điểm, nguồn số liệu, công thức:** [SOURCES.md](SOURCES.md) (tiếng Anh).
 - **Góp ý, báo lỗi, hỏi đáp:** [github.com/kp712/mekong_luclonghoi/issues](https://github.com/kp712/mekong_luclonghoi/issues).
@@ -31,14 +32,14 @@
 
 Rice farmers on the coast of Vietnam's Mekong Delta (Sóc Trăng, Bạc Liêu, Trà Vinh), grow two or three rice crops a year on land that is running short of fresh water and is reached by sea salt in the dry season. Mekong Rotation Explorer is a phone app that compares a farmer's current rotation with the local alternatives (rice–shrimp, rice plus a dry-season upland crop, salt-tolerant rice with a rest period), ranks them by what the farmer cares about using NASA Earth data for their area, and turns the chosen one into a day-by-day view of their field and a 12-month plan. It works in Vietnamese and English. It is meant for farmers and for the extension officers, local officials and researchers who bring it to them.
 
-**Try it:** **https://kp712.github.io/mekong_luclonghoi/** (no login). Tap **Try a sample field** to see a field already planned, or **Create a field** to pick an area on the map. Methods, formulas and every source: **[SOURCES.md](SOURCES.md)**. Questions and problems: **[Issues](https://github.com/kp712/mekong_luclonghoi/issues)**. Free to use and adapt: code MIT ([LICENSE](LICENSE)), content CC BY 4.0, calculated data CC BY-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
+**Try it:** **https://kp712.github.io/mekong_luclonghoi/** (no login). Tap **Try a sample field** to see a field already planned, **Just check the water in my commune**, or **Create a field** to pick your commune on the map. Methods, formulas and every source: **[SOURCES.md](SOURCES.md)**. Questions and problems: **[Issues](https://github.com/kp712/mekong_luclonghoi/issues)**. Free to use and adapt: code MIT ([LICENSE](LICENSE)), content CC BY 4.0, calculated data CC BY-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
 
 ### What it does
-1. **Pick your commune and say what you grow.** Any of the Delta's 555 communes, on the map or by name. The methods were checked at 11 planning pins: five in former Sóc Trăng, from the coast (Vĩnh Châu, Trần Đề) to inland (Ngã Năm), Vĩnh Lợi and Giá Rai (former Bạc Liêu), Cầu Kè (former Trà Vinh), Ba Tri (former Bến Tre), and Trần Văn Thời and U Minh (former Cà Mau). The farmer enters each field: its size and what is in it now.
-2. **Compare rotations.** **Plan (+)** ranks the options for that area by five priorities: save water, more income, better soil, lower weather & salt risk, fewer pests. Each card shows its calendar, its scores, why it is suggested, its benefits and its risks, with numbered sources. Each card also says how it differs from what the farmer grows now: profit and cost for their own hectares, and months with crops in salty water (estimates from published figures); the current rotation always stays on screen. The upland option lets the farmer choose watermelon, maize or mung bean. A typical year and an El Niño year can be compared; the app opens on El Niño while NOAA forecasts one.
-3. **Follow the field day by day.** **Today** shows the crop in the field (a drawn field scene, days to harvest, the next job), this month's rain against what the crop needs, field greenness and this month's pest level, each with the dataset it comes from. The date bar plays the coming 1, 2 or 3 years.
-4. **See the season and the evidence.** **Season** is the 12-month calendar. **Data** shows salt in the field and over 12 months, the months a crop is safe from salt, estimated profit, the five scores, the El Niño outlook, sowing and harvest reminders, and a multi-year view.
-5. **Several fields, one phone.** **Fields** keeps each field's area, crops, priorities and plan, saved on that phone only.
+1. **Check the water.** The **Water** tab shows the newest salt reading near the commune, with its station, distance and date, or says there is none. It says what that means for sowing rice and what to do now. A farmer can type in their own salt-pen reading, and send the card by Zalo.
+2. **Pick your commune and say what you grow.** Any of the Delta's 555 communes, on the map or by name. The methods were checked at 11 planning pins: five in former Sóc Trăng, from the coast (Vĩnh Châu, Trần Đề) to inland (Ngã Năm), Vĩnh Lợi and Giá Rai (former Bạc Liêu), Cầu Kè (former Trà Vinh), Ba Tri (former Bến Tre), and Trần Văn Thời and U Minh (former Cà Mau). The farmer enters each field: its size and what is in it now.
+3. **See the next 12 months.** **Season** shows the crop in the field and the ones after it, with salt and flood warnings, sowing and harvest months, the season ahead, and a 12-month calendar to print.
+4. **Compare ways to grow.** Each option for the field shows its profit, cost and months in salty water, with why it is suggested, its confidence and its sources. While NOAA forecasts El Niño, the app plans this season as an El Niño year.
+5. **Everything else is under More.** **My fields** (several fields on one phone, saved on that phone only), the Delta salt map, the summer–autumn 2027 sheet for officers, settings and sources, and feedback.
 
 One view for everyone: plain words and big buttons; tap **Why & sources** (and the other folds) for every number, score and source. **Works with no signal, and installs like an app.** On the first visit the phone saves the app and its data (about 0.9 MB, `docs/sw.js`); after that it opens with no connection, shows a small "Ngoại tuyến · đang dùng bản đã lưu" (offline · using the saved copy) chip, and keeps each map tile the farmer has looked at. A new version downloads quietly and shows the next time the app is opened. "Add to Home Screen" gives it its own icon (`docs/manifest.webmanifest`). Live weather and place search still need a connection. If the map library fails to load, the rotation cards and plan still appear.
 
@@ -66,7 +67,7 @@ Each rotation gets five scores from 1.0 to 5.0 (higher is better), computed for 
 | Weather & salt | Crops in the field during the area's salt months, hot days and canal water needed when water is salty. |
 | Pests | Monthly pest pressure on each crop (brown planthopper on rice from ERA5 temperature), lowered by rest and non-rice months that break the pest cycle. |
 
-The match is the average of the five, weighted by the farmer's priorities. Every card states **High, Medium or Low confidence**, worked out from the evidence behind it: thin profit figures, a salinity station with few recent readings, or a team estimate each lower it, and the reasons are listed on the card. Formulas, constants and the published profit table: [SOURCES.md](SOURCES.md#how-the-scores-are-set).
+The match is the average of the five, all weighted equally (a field saved with priorities keeps them). Every card states **High, Medium or Low confidence**, worked out from the evidence behind it: thin profit figures, a salinity station with few recent readings, or a team estimate each lower it. Formulas, constants and the published profit table: [SOURCES.md](SOURCES.md#how-the-scores-are-set).
 
 ### How we know it holds up
 - **Pins sit on rice.** Each area's pin must look like rice in NASA MODIS (250 m) and NASA HLS (30 m) greenness. The 30 m check moved the Vĩnh Châu pin off shrimp ponds and the Ngã Năm pin off garden land in November 2026. The 11 pins show 2.0–3.4 crops a year over the last 10 seasons.
@@ -87,6 +88,7 @@ Details and numbers: [SOURCES.md](SOURCES.md#how-we-checked-it).
 - Scores are our rules from published sources, not calibrated against farm yields; profits are medians of published figures from other places and years. Some constants are team estimates, and each one lowers the card's confidence.
 - Pest pressure for rice comes from a lab temperature curve and is nearly flat across months here; upland and shrimp pests follow the calendar.
 - Fields are saved only in that phone's browser.
+- Visits are counted anonymously through GoatCounter (no name, number or commune). It is on by default; Settings turns it off.
 
 Full list: [SOURCES.md](SOURCES.md#limitations-in-full).
 
@@ -135,7 +137,7 @@ No coding experience needed. The first time takes about 10 minutes, and after th
 4. Open your web browser (Edge or Chrome) and go to **http://localhost:8000**.
 
 #### Step 4: Use it
-Click **Try a sample field**, or **Create a field** to pick your area on the map and plan your own. **What it does** (above) explains each part. The **EN / VI** switch at the top right changes the whole app's language.
+Click **Try a sample field**, **Just check the water in my commune**, or **Create a field** to pick your commune on the map. **What it does** (above) explains each part. The **EN / VI** switch at the top right changes the whole app's language.
 
 #### Step 5: Stop the app
 Click on the PowerShell window and press **Ctrl** + **C**, then close the window. Next time, start again from **Step 3**. You don't need to repeat Steps 1 and 2.

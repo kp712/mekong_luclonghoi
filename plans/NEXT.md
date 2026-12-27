@@ -22,13 +22,13 @@ Plan doc: https://claude.ai/artifact/E4nE45QDwA2igPYkCJ2XGW (approved). In this 
 The salt card takes the farmer's own salt-pen reading and shows it beside the rice limits (no take / don't-take verdict). Research: `research/reports/Delta farmer app needs.md`. Open: an officer or agronomist confirms the three meanings in the February test, and reviews the Tools loss estimate (it shows no loss at 1‰).
 
 ## Season sheet for officers (Ken, 23 Dec)
-Design: https://claude.ai/artifact/RRp6XVgXc6pryBsKnaaaFm (layout picked: current rotation beside two options, April 2027 to March 2028). Built (`docs/app/sheet.js`, More → the sheet row, link `#ht=`). Open: put official summer–autumn 2027 dates into `planting` in the data when published; ask an officer to try printing and the Zalo link on a phone. The row in More hides after July 2027.
+Design: https://claude.ai/artifact/RRp6XVgXc6pryBsKnaaaFm (layout picked: current rotation beside two options, April 2027 to March 2028). Built (`docs/app/sheet.js`, More → the sheet row, link `#ht=`). Open: put official summer–autumn 2027 dates into `planting` in the data when published; ask an officer to try printing and the Zalo link on a phone. 27 Dec: Ken put off asking anyone to check the water advice (card), and left out sharing a single field. The row in More hides after July 2027.
 
 ## Salt station records (22 Dec)
 - `research/salt-stations.md` lists the networks and where their records are. The irrigation institute's samples are in (Ngã Năm, Vĩnh Lợi, Giá Rai; `pipeline/fetch_institute.py`). The daily GitHub run reaches marinemekong.com and the Tiền Giang company (first run 23 Dec). The Tiền Giang report (`data/raw/tiengiang_water.json`) and the planning institute's samples (SIWRP, `pipeline/fetch_siwrp.py`) feed the commune salt cards. SIWRP's fetch failed on that first run: its index page came back to GitHub without the bulletin links it shows elsewhere (its newest samples are from May 2026).
 
 ## Critique of 24 Dec: all 72 findings (Ken, 24 Dec)
-Plan and stages: `plans/2026-12-24-critique-fixes.md`. Stages 1 (one water answer), 2 (no silent crop switch, Back and close return) and 3 (salt check first and sendable) are done. Ken picked the three-tab cut (mock A) for stage 5: the three tabs (Water, Season, More) and the one-screen crop comparison are done (chooser-only strings in `dash.js` are now unused); the one-tap add (commune, then one crop) is done; next are load speed (dead CSS, `builder.js` use), then stage 4.
+Plan and stages: `plans/2026-12-24-critique-fixes.md`. Stages 1 (one water answer), 2 (no silent crop switch, Back and close return) and 3 (salt check first and sendable) are done. Ken picked the three-tab cut (mock A) for stage 5: the three tabs (Water, Season, More) and the one-screen crop comparison are done; the one-tap add (commune, then one crop) is done; next are load speed (dead CSS, `builder.js` use), then stage 4.
 
 ## Critique 7 leftovers
 - B7: English descriptors inside Vietnamese evidence lines (not located yet).
@@ -41,4 +41,3 @@ Plan and stages: `plans/2026-12-24-critique-fixes.md`. Stages 1 (one water answe
 ## Ideas not asked for
 - With equal priorities the top card at coastal pins is Low-confidence rice-shrimp above Medium salt-tolerant rice; step 4 follows it by default.
 - Splitting `build.py` by concept: rated speculative.
-- `media/desktop.jpg` still shows the old GPM label.
