@@ -670,25 +670,25 @@ const CHECKS = [
     await page.locator('[data-dv=feedback]').click();
     assert((await gitUrl()).searchParams.get('title') === 'App feedback', 'English note missing');
   } },
-  // Anonymous counters: Ken's GoatCounter is set, off until the farmer switches it on; events go out only then; no row without a service.
+  // Anonymous counters: on until the farmer switches it off; nothing goes out from localhost; no row without a service.
   { name: 'counters', async run({ page, url }) {
     await home(page, url);
     await page.evaluate(() => { window.__hits = []; window.Image = function () { const o = {}; Object.defineProperty(o, 'src', { set: (v) => window.__hits.push(v) }); return o } });
     const gear = () => page.evaluate(() => document.querySelector('#gearBtn').click());   // the top bar is hidden on the phone layout; Settings opens from More
+    const hits = () => page.evaluate(() => window.__hits);
     await gear();
-    assert(await page.locator('#countBtn').getAttribute('aria-checked') === 'false', 'the counter is not off by default');
+    assert(await page.locator('#countBtn').getAttribute('aria-checked') === 'true', 'the counter is not on by default');
     await gear(); await page.evaluate(() => { Prefs.countUrl = ''; }); await gear();
     assert(await page.locator('#countBtn').count() === 0, 'counter row shown with no service set');
     await page.evaluate(() => { Prefs.countUrl = 'https://x.example'; Prefs.count('share') });
-    assert((await page.evaluate(() => window.__hits)).length === 0, 'counted without opt-in');
+    assert((await hits()).length === 0, 'counted a localhost visit');
+    await page.evaluate(() => { Prefs.local = false; Prefs.count('share') });
+    assert((await hits()).join() === 'https://x.example/count?p=%2Fshare&e=true', 'wrong event: ' + await hits());
     await gear(); await gear();
-    await page.locator('#countBtn').click();
-    assert(await page.locator('#countBtn').getAttribute('aria-checked') === 'true', 'switch did not turn on');
-    await page.evaluate(() => Prefs.count('share'));
-    const hits = await page.evaluate(() => window.__hits);
-    assert(hits.length === 1 && hits[0] === 'https://x.example/count?p=%2Fshare&e=true', 'wrong event: ' + hits);
     await page.locator('#countBtn').click(); await page.evaluate(() => Prefs.count('share'));
-    assert((await page.evaluate(() => window.__hits)).length === 1, 'counted after switching off');
+    assert(await page.locator('#countBtn').getAttribute('aria-checked') === 'false' && (await hits()).length === 1, 'counted after switching off');
+    await page.locator('#countBtn').click(); await page.evaluate(() => Prefs.count('share'));
+    assert((await hits()).length === 2, 'not counted after switching back on');
   } },
   { name: 'rest-shape', async run({ page, url }) {   // audit 24 Dec 10: a rest month differs from a rice month by more than colour
     await home(page, url); await page.locator('.dv-welcome [data-dv=add]').click(); await picked(page); await tap(page); await compare(page);
