@@ -1271,17 +1271,22 @@ def for_communes(now, communes, picks):
     now["samples"].update(older)
     # Cần Thơ's automatic stations speak for the communes Ken approved (salt_stations.json "cantho"), unless a station has been
     # silent for longer than the app calls a sample current, or another source read that commune more lately
-    live = json.loads((RAW / "cantho_water.json").read_text(encoding="utf-8"))["rounds"]
-    for code, s in listed["cantho"].items():
-        r = max((r for r in live if code in r["ppt"]), key=lambda r: r["to"], default=None)
-        for i in s["communes"]:
-            if r and r["to"] >= lately and i in communes and r["to"] >= now["samples"].get(i, {}).get("to", ""):
-                now["samples"][i] = {"en": s["en"], "vi": s["vi"], "km": round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], s["lat"], s["lon"]), 1),
-                                     "from": r["from"], "to": r["to"], "ppt": r["ppt"][code], "url": r["url"], "by": r["by"]}
+    station_samples(now["samples"], communes, listed["cantho"], json.loads((RAW / "cantho_water.json").read_text(encoding="utf-8"))["rounds"], lately)
     now["paper"] = paper_readings(communes, listed["paper"])
     now["week"] = week_forecast(communes, picks)
     now["province"] = [dict(p, areas=p["areas"] + [i for i, a in areas.items() if a in p["areas"]]) for p in now["province"]]
     return now
+
+
+def station_samples(samples, communes, stations, rounds, lately):
+    """Put each station's newest reading on its communes, unless the station has been silent since before `lately`
+    or another source read that commune more recently."""
+    for code, s in stations.items():
+        r = max((r for r in rounds if code in r["ppt"]), key=lambda r: r["to"], default=None)
+        for i in s["communes"]:
+            if r and r["to"] >= lately and i in communes and r["to"] >= samples.get(i, {}).get("to", ""):
+                samples[i] = {"en": s["en"], "vi": s["vi"], "km": round(salinity.km_between(communes[i]["lat"], communes[i]["lon"], s["lat"], s["lon"]), 1),
+                              "from": r["from"], "to": r["to"], "ppt": r["ppt"][code], "url": r["url"], "by": r["by"]}
 
 
 def week_forecast(communes, picks):

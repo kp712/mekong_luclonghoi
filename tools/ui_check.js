@@ -995,6 +995,12 @@ server.listen(0, async () => {
       await ctx.route(/arcgisonline\.com|tile\./, r => r.fulfill({ status: 204 }));   // map tiles and the live forecast call are blocked there too
       await ctx.route(/open-meteo/, r => r.fulfill({ json: {} }));
     }
+    // Cần Thơ's stations report every day, so checks see the saved readings without them; 'live-station' mocks its own
+    await ctx.route('**/data/salt_now.json', (r) => {
+      const J = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'docs', 'data', 'salt_now.json'), 'utf8'));
+      for (const [i, s] of Object.entries(J.samples)) if (s.by === 'ct') delete J.samples[i];
+      return r.fulfill({ json: J });
+    });
     const page = await ctx.newPage();
     page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
     try { await c.run({ page, url, errs }); if (errs.length) throw new Error('page errors: ' + errs.join(' | ')); console.log('ok ' + c.name); }

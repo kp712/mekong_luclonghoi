@@ -2737,12 +2737,18 @@ def test_cantho_stations():
     communes = json.loads((build.ROOT / "docs" / "data" / "communes.json").read_text(encoding="utf-8"))["communes"]
     ids = [i for s in listed.values() for i in s["communes"]]
     assert len(ids) == len(set(ids)) and all(communes[i]["province"] == "can_tho" for i in ids), ids  # one station each
-    live = json.loads((build.RAW / "cantho_water.json").read_text(encoding="utf-8"))["rounds"]
-    code, s = next(iter(listed.items()))
-    r = max((r for r in live if code in r["ppt"]), key=lambda r: r["to"])
-    i = s["communes"][0]
-    got = build.for_communes({"samples": {}, "province": []}, {i: communes[i]}, {i: ["Trần Đề", "district already matched: tran_de"]})["samples"][i]
-    assert got["by"] == "ct" and got["ppt"] == r["ppt"][code] and got["to"] == r["to"] and got["en"] == s["en"], got
+    # made-up rounds, so the test does not depend on how lately the stations answered
+    here = {"i": {"lat": 9.4, "lon": 106.1}}
+    station = {"S": {"en": "en", "vi": "vi", "lat": 9.4, "lon": 106.1, "communes": ["i"]}}
+    rounds = [{"by": "ct", "from": "2027-01-01", "to": "2027-01-02", "url": "u", "ppt": {"S": 9.0}},
+              {"by": "ct", "from": "2027-01-02", "to": "2027-01-03", "url": "u", "ppt": {"S": 7.0}}]
+    got = {}
+    build.station_samples(got, here, station, rounds, "2026-12-01")
+    assert got["i"]["ppt"] == 7.0 and got["i"]["to"] == "2027-01-03" and got["i"]["by"] == "ct" and got["i"]["km"] == 0, got
+    quiet, newer = {}, {"i": {"to": "2027-01-04"}}
+    build.station_samples(quiet, here, station, rounds, "2027-02-01")  # silent too long
+    build.station_samples(newer, here, station, rounds, "2026-12-01")  # another source read it later
+    assert not quiet and newer == {"i": {"to": "2027-01-04"}}, (quiet, newer)
     assert "    ct: { canal: true" in (build.ROOT / "docs" / "app" / "ahead.js").read_text(encoding="utf-8")
 
 
