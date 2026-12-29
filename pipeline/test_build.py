@@ -8,6 +8,7 @@ import math
 import pathlib
 import re
 import statistics
+import unicodedata
 from datetime import date, timedelta
 
 import numpy as np
@@ -2795,6 +2796,20 @@ def test_camau_water():
         pass
     else:
         raise AssertionError("a reading with no commune was kept")
+    # from round 15 the table names no commune: the text lists each point with its commune, in the table's order
+    text = ("ngày lấy mẫu 13/12/2026. Vị trí quan trắc bao gồm: sông Cửa Lớn –\nxã Đất Mới, sông Bạc Liêu – Cà Mau – xã Hòa Bình. "
+            "2. Kết quả. Quyết định ngày 06/12/2023")
+    bare = [["STT", "Điểm quan trắc", "Độ mặn (‰)"], ["1", "Sông Cửa Lớn (Xã Đất Mới)", "23"],
+            ["2", unicodedata.normalize("NFD", "Sông Bạc Liêu – Cà Mau"), "2"]]
+    got = fc.parse_measured(text, [bare])
+    assert got == {"from": "2026-12-13", "to": "2026-12-13",
+                   "ppt": {"Sông Cửa Lớn|Xã Đất Mới": 23, "Sông Bạc Liêu – Cà Mau|Xã Hòa Bình": 2}}, got
+    for broken in ([bare[0], ["1", "Sông B", "3"], bare[2]], bare[:2]):  # a row unlike its place in the list; a listed place with no row
+        try:
+            fc.parse_measured(text, [broken])
+        except ValueError:
+            continue
+        raise AssertionError(f"kept: {broken}")
     ids = {"phú mỹ": "a", "tân thành": "b"}
     assert fc.commune("Xã Phú Mỹ", ids) == ("a", False) and fc.commune("Phường Tân Thành – 2", ids) == ("b", True) and not fc.commune("Xã Tân Phú Mỹ", ids)[0]
     rounds, points = build.camau_rounds()
