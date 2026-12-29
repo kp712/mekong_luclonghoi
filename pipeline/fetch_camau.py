@@ -100,8 +100,9 @@ def parse_measured(text, tables):
                                              for j in (0, 1, salt, place))
                 if place is None:  # no commune column: the text's list has it, at the same number and with the same river
                     point, commune_ = listed[int(no) - 1] if 0 < int(no) <= len(listed) else ("", "")
-                    said = re.search(r"\s*\(xã ([^)]*)\)", name, re.I)  # "Sông Cửa Lớn (xã Năm Căn)"
-                    name = unicodedata.normalize("NFC", name.replace(said[0], "") if said else name)  # some accents come typed apart
+                    name = unicodedata.normalize("NFC", name)  # some accents come typed apart
+                    said = re.search(r"\s*\((?:xã|phường) ([^)]*)\)", name, re.I)  # "Sông Cửa Lớn (xã Năm Căn)"
+                    name = name.replace(said[0], "") if said else name
                     if name.casefold() != point.casefold() or (said and said[1].casefold() != commune_.split(" ", 1)[1].casefold()):
                         raise ValueError(f"row {no} is not the place the text lists under that number")
                     numbers.add(int(no))

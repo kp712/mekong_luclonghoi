@@ -2799,7 +2799,7 @@ def test_camau_water():
     # from round 15 the table names no commune: the text lists each point with its commune, in the table's order
     text = ("ngày lấy mẫu 13/12/2026. Vị trí quan trắc bao gồm: sông Cửa Lớn –\nxã Đất Mới, sông Bạc Liêu – Cà Mau – xã Hòa Bình. "
             "2. Kết quả. Quyết định ngày 06/12/2023")
-    bare = [["STT", "Điểm quan trắc", "Độ mặn (‰)"], ["1", "Sông Cửa Lớn (Xã Đất Mới)", "23"],
+    bare = [["STT", "Điểm quan trắc", "Độ mặn (‰)"], ["1", unicodedata.normalize("NFD", "Sông Cửa Lớn (Xã Đất Mới)"), "23"],
             ["2", unicodedata.normalize("NFD", "Sông Bạc Liêu – Cà Mau"), "2"]]
     got = fc.parse_measured(text, [bare])
     assert got == {"from": "2026-12-13", "to": "2026-12-13",
