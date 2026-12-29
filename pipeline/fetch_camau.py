@@ -67,11 +67,19 @@ def commune(label, ids):
     return ids.get(name.split(" – ")[0].strip().casefold()), (kind or "").casefold() == "phường"
 
 
+def listed_points(text):
+    """[(river, "Xã Name")] of the sampling places a notice's text lists, in its table's order; [] when it lists none."""
+    m = re.search(r"Vị trí quan trắc bao gồm:(.*?)\.\s+2\.", " ".join(unicodedata.normalize("NFC", text).split()))
+    found = [re.match(r"\s*(.*?)\s*–\s*((?:xã|phường)\s.*)", part, re.I) for part in m[1].split(",")] if m else []
+    return [(f[1], f[2][0].upper() + f[2][1:]) for f in found] if all(found) else []
+
+
 def parse_measured(text, tables):
     """{from, to, ppt: {"river|Xã name": ‰}} from a notice's text and tables; a point listed twice keeps its higher value."""
     join = r"\s*(?:và|,|-|–)\s*(?:ngày\s+)?"  # "29 và 30/11/2026" or, across months, "30/11 và 01/12/2026"
-    day = re.search(rf"ngày\s+(\d{{1,2}})(?:/(\d{{1,2}})(?:/\d{{4}})?(?={join}))?(?:{join}(\d{{1,2}}))?/(\d{{1,2}})/(\d{{4}})",
+    day = re.search(rf"ngày\s+(?:lấy\s+mẫu\s+)?(\d{{1,2}})(?:/(\d{{1,2}})(?:/\d{{4}})?(?={join}))?(?:{join}(\d{{1,2}}))?/(\d{{1,2}})/(\d{{4}})",
                     unicodedata.normalize("NFC", text))
+    listed, numbers = listed_points(text), set()
     ppt, salt, place, width, ends = {}, None, None, 0, []
     for table in tables:
         head = [unicodedata.normalize("NFC", " ".join((c or "").split())) for c in (table[0] if table else [])]
@@ -80,7 +88,7 @@ def parse_measured(text, tables):
             salt = next((j for j, c in enumerate(head) if "mặn" in c), None)
             place = next((j for j, c in enumerate(head) if c.startswith("Xã")), None)
             width, rows = 0, table[1:]
-            if salt is None or place is None:  # the advice tables carry no salinity
+            if salt is None or (place is None and not listed):  # the advice tables carry no salinity
                 continue
             width = len(head)
             # a page of merged cells: a heading spans several columns, up to the next heading
@@ -88,12 +96,23 @@ def parse_measured(text, tables):
         for row in rows:
             if len(row) > salt and (row[0] or "").strip().isdigit():
                 # a value, or the pieces of a split name, sits anywhere under its heading; a blank raises
-                no, name, commune_, value = (" ".join("".join(c or "" for c in row[j:ends[j]]).split()) for j in (0, 1, place, salt))
+                no, name, value, commune_ = (" ".join("".join(c or "" for c in row[j:ends[j]]).split()) if j is not None else ""
+                                             for j in (0, 1, salt, place))
+                if place is None:  # no commune column: the text's list has it, at the same number and with the same river
+                    point, commune_ = listed[int(no) - 1] if 0 < int(no) <= len(listed) else ("", "")
+                    name = unicodedata.normalize("NFC", name)  # some accents come typed apart
+                    said = re.search(r"\s*\((?:xã|phường) ([^)]*)\)", name, re.I)  # "Sông Cửa Lớn (xã Năm Căn)"
+                    name = name.replace(said[0], "") if said else name
+                    if name.casefold() != point.casefold() or (said and said[1].casefold() != commune_.split(" ", 1)[1].casefold()):
+                        raise ValueError(f"row {no} is not the place the text lists under that number")
+                    numbers.add(int(no))
                 if not name or not commune_:
                     raise ValueError(f"row {no} has no name or commune")
                 key = unicodedata.normalize("NFC", f"{name}|{commune_}")
                 ppt[key] = max(ppt.get(key, 0), float(value.replace(",", ".")))
-    if not day or not ppt or max(ppt.values()) > 40:
+    if numbers and len(numbers) != len(listed):
+        raise ValueError("a place listed in the text has no row")
+    if not day or int(day[5]) < 2026 or not ppt or max(ppt.values()) > 40:  # an older year is a decision the text cites
         raise ValueError("measured table in a layout this parser does not know")
     first, last, year = int(day[2] or day[4]), int(day[4]), int(day[5])
     return {"from": f"{year - (first > last)}-{first:02d}-{int(day[1]):02d}", "to": f"{year}-{last:02d}-{int(day[3] or day[1]):02d}", "ppt": ppt}
